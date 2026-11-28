@@ -43,7 +43,7 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 780, "catalog size " + json.names.length);
+assert(json.names.length === 782, "catalog size " + json.names.length);
 assert(sw.includes('var VERSION = "2026.11.21.59"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
@@ -149,7 +149,7 @@ for (const name of OWNER_NAMES) counts[name] = 0;
 for (const game of Object.values(games)) {
   for (const name of game.owners) counts[name] += 1;
 }
-assert(counts.Cody === 184, "Cody " + counts.Cody);
+assert(counts.Cody === 186, "Cody " + counts.Cody);
 assert(counts.Zeek === 72, "Zeek " + counts.Zeek);
 assert(counts.Tim === 480, "Tim " + counts.Tim);
 assert(counts.John === 134, "John " + counts.John);

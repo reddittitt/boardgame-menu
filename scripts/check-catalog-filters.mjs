@@ -203,7 +203,7 @@ check(
 check(
   "catalog weight",
   hiddenMissingNote(hiddenMissingCounts(catalog, { players: "", best: false, time: "", weight: "light", who: [] }, ""), false),
-  "24 games hidden (no weight)"
+  "26 games hidden (no weight)"
 );
 check(
   "catalog search",
