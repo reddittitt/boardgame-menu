@@ -179,6 +179,7 @@ Each entry is an object:
 | `label` | yes, or the link is hidden | Link text. `title` is also accepted. |
 | `url` | yes, or the link is hidden | Official file or page. |
 | `kind` | no | `"rulebook"` gives the link the same treatment as the Rulebook link. |
+| `note` | no | note is optional visible text under the action links. |
 
 ```json
 "extraEssentials": [
