@@ -741,6 +741,25 @@
     text-overflow:ellipsis;
   }
   .essential-links .teach-open { margin:0; }
+  .essential-notes {
+    margin:0;
+    min-width:0;
+    max-width:100%;
+  }
+  .essential-note,
+  .essential-note-warning {
+    margin:0;
+    color:var(--muted);
+    font-size:0.95rem;
+    line-height:1.45;
+    font-weight:400;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .essential-note-warning {
+    font-weight:700;
+    margin-bottom:4px;
+  }
   .essential-link-title {
     min-width:0;
     overflow:hidden;
@@ -2288,6 +2307,7 @@
   .rulebook-search,
   .rulebook-hit,
   .essential-links,
+  .essential-notes,
   .detail-head,
   .detail-head-text,
   .aid-link {
@@ -2301,6 +2321,8 @@
   .callout,
   .components-list,
   .exp-note,
+  .essential-note,
+  .essential-note-warning,
   .aid-title,
   .aid-note,
   .character-aid,
@@ -106402,6 +106424,19 @@
         "More VP wins, and being first out is the tiebreaker."
       ],
       "rulebook": "https://www.kidstablebg.com/_files/ugd/69e02c_1d9103e6b9d049e2ab142a8f1892b607.pdf",
+      "extraEssentials": [
+        {
+          "label": "Adventurer's Pack",
+          "url": "https://gamers-hq.de/media/pdf/3c/ac/78/LRS_rules_AdventurersPack_v1-2_web.pdf",
+          "kind": "rulebook",
+          "note": "If you read them now, you will spoil the surprises for yourself, and probably be a little confused as well. Wait until you’ve opened everything in the right order."
+        },
+        {
+          "label": "Deeper Dungeons",
+          "url": "https://www.kidstablebg.com/_files/ugd/69e02c_2b2c37b116bf46f889050443604dfca5.pdf",
+          "kind": "rulebook"
+        }
+      ],
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=404883",
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=is5q61atCpo",
@@ -188669,8 +188704,25 @@
     if (ownerUnlocked() && game && game.slug) {
       items.push('<button type="button" class="essential-link" id="bag-pack" aria-haspopup="dialog" aria-expanded="false" aria-controls="bag-picker">Pack in bag</button>');
     }
-    if (!items.length) return "";
-    return '<nav class="essential-links" aria-label="Game links">' + items.join("") + "</nav>";
+    var notes = renderEssentialNotes(game);
+    if (!items.length) return notes;
+    return '<nav class="essential-links" aria-label="Game links">' + items.join("") + "</nav>" + notes;
+  }
+  function renderEssentialNotes(game) {
+    var extras = game && Array.isArray(game.extraEssentials) ? game.extraEssentials : [];
+    var blocks = [];
+    extras.forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      var note = String(item.note == null ? "" : item.note).trim();
+      if (!note) return;
+      var warning = "";
+      if (note.indexOf("spoil the surprises") !== -1) {
+        warning = '<p class="essential-note-warning">WARNING: ONLY READ PAST THIS PAGE IF YOU HAVE OPENED ALL PACKAGES!</p>';
+      }
+      blocks.push(warning + '<p class="essential-note">' + escapeHtml(note) + "</p>");
+    });
+    if (!blocks.length) return "";
+    return '<div class="essential-notes">' + blocks.join("") + "</div>";
   }
 
   var appEl = document.getElementById("app");
@@ -192032,7 +192084,10 @@
         '</div>' +
         '<a class="rulebook-ask-bgg" href="https://www.google.com/search" target="_blank" rel="noopener noreferrer" hidden><span>Search BGG forums</span>' + bggIcon + '</a>';
       var links = detail.querySelector(".essential-links");
-      if (links) links.insertAdjacentElement("afterend", section);
+      var notes = detail.querySelector(".essential-notes");
+      var anchor = links;
+      if (notes && links && (links.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING)) anchor = notes;
+      if (anchor) anchor.insertAdjacentElement("afterend", section);
       else {
         var head = detail.querySelector(".detail-head");
         if (head) head.insertAdjacentElement("afterend", section);
