@@ -3134,6 +3134,32 @@
   .setup-photo img { display:block; width:100%; height:auto; border-radius:12px; }
   .setup-photo figcaption { margin:6px 2px 0; font-size:12px; line-height:1.35; color:var(--muted); }
   .setup-photo figcaption a { color:inherit; }
+  .insert-photos { margin:12px 0 0; min-width:0; max-width:100%; }
+  .insert-photos-title {
+    margin:0 0 8px;
+    font-size:1.05rem;
+    line-height:1.3;
+    scroll-margin-top:calc(var(--header-h, 64px) + 8px);
+  }
+  .insert-photo { margin:0 0 12px; min-width:0; max-width:100%; }
+  .insert-photo-open {
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:44px;
+    margin:0;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:inherit;
+    cursor:pointer;
+  }
+  .insert-photos img { display:block; width:100%; max-width:100%; height:auto; border-radius:12px; }
+  .insert-photos figcaption,
+  .insert-photos-credit { margin:6px 2px 0; font-size:12px; line-height:1.35; color:var(--muted); }
+  .insert-photos figcaption a,
+  .insert-photos-credit a { color:inherit; }
   .piece-check { scroll-margin-top:calc(var(--header-h, 64px) + 8px); }
   .piece-progress {
     margin-left:auto;
@@ -194155,6 +194181,73 @@
       });
     });
   }
+  var insertPhotoCache = {};
+  function insertPhotoUrl(src) {
+    var s = String(src || "").trim();
+    if (!s || /^[a-z][a-z0-9+.-]*:/i.test(s) || s.indexOf("..") !== -1 || s.charAt(0) === "/" || s.charAt(0) === "\\") return "";
+    if (!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(s)) return "";
+    return basePath() + "/insert-photos/" + s.split("/").map(encodeURIComponent).join("/");
+  }
+  function loadInsertPhotoSpec(slug) {
+    if (!insertPhotoCache[slug]) {
+      insertPhotoCache[slug] = fetch(basePath() + "/insert-photos/" + encodeURIComponent(slug) + ".json", { cache: "no-store" }).then(function (res) {
+        return res.ok ? res.json() : null;
+      }).catch(function () { return null; });
+    }
+    return insertPhotoCache[slug];
+  }
+  function paintInsertPhotos(slug) {
+    var slot = document.getElementById("put-away-photos");
+    if (!slot || detailSlug !== slug) return;
+    loadInsertPhotoSpec(slug).then(function (spec) {
+      if (detailSlug !== slug || !slot.isConnected) return;
+      var list = spec && Array.isArray(spec.photos) ? spec.photos : [];
+      var items = [];
+      list.forEach(function (photo) {
+        if (!photo || typeof photo !== "object") return;
+        var src = insertPhotoUrl(photo.src);
+        var alt = String(photo.alt || "").trim();
+        var caption = String(photo.caption || "").trim();
+        if (!src || !alt) return;
+        items.push({ src: src, alt: alt, caption: caption });
+      });
+      if (!items.length) {
+        slot.hidden = true;
+        slot.innerHTML = "";
+        return;
+      }
+      var credit = String(spec.credit || "").trim();
+      var href = String(spec.href || "").trim();
+      if (!/^https:\/\/[^\s"'<>]+$/.test(href)) href = "";
+      var figures = items.map(function (photo) {
+        var title = photo.caption || photo.alt;
+        var cap = photo.caption ? "<figcaption>" + escapeHtml(photo.caption) + "</figcaption>" : "";
+        return '<figure class="insert-photo"><button type="button" class="insert-photo-open" data-url="' +
+          escapeHtml(photo.src) + '" data-title="' + escapeHtml(title) + '"><img alt="' +
+          escapeHtml(photo.alt) + '" src="' + escapeHtml(photo.src) + '" loading="lazy"></button>' + cap + "</figure>";
+      }).join("");
+      var creditHtml = "";
+      if (credit) {
+        var label = escapeHtml(credit);
+        creditHtml = href
+          ? '<p class="insert-photos-credit"><a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a></p>"
+          : '<p class="insert-photos-credit">' + label + "</p>";
+      }
+      slot.hidden = false;
+      slot.innerHTML = '<section class="insert-photos"><h3 class="insert-photos-title" id="put-it-away">Put it away</h3>' +
+        figures + creditHtml + "</section>";
+      Array.prototype.forEach.call(slot.querySelectorAll("img"), function (img) {
+        img.addEventListener("error", function () {
+          var figure = img.closest ? img.closest(".insert-photo") : null;
+          if (figure && figure.parentNode) figure.parentNode.removeChild(figure);
+          if (!slot.querySelector(".insert-photo")) {
+            slot.hidden = true;
+            slot.innerHTML = "";
+          }
+        });
+      });
+    });
+  }
   function writePackUnlock(unlock) {
     localStorage.setItem("bgqStorage", JSON.stringify({
       owner: unlock.owner,
@@ -196988,7 +197081,8 @@
       ) +
       chapterShell("end-chapter", "End of the game",
         chapterSlot("end-text", renderRuleContent(endOfGame) || "") +
-        chapterSlot("scoring-text", composeSection(endGameScoring, "", [], "scoring"), "Scoring")
+        chapterSlot("scoring-text", composeSection(endGameScoring, "", [], "scoring"), "Scoring") +
+        chapterSlot("put-away-photos", "")
       );
 
     /* --- Main detail markup --- */
@@ -197383,6 +197477,7 @@
       paintTeach();
       paintAids(selected);
       paintSetupPhoto(slug, selectedCount, selectedSetupId);
+      paintInsertPhotos(slug);
       mountPieceCheck(g, sel);
       refreshChapters();
       wrapWideTables(appEl);
@@ -197634,6 +197729,14 @@
           return;
         }
         openAid(btn.getAttribute("data-url"), btn.getAttribute("data-type") || "pdf", btn.getAttribute("data-title"));
+      });
+    }
+    var insertSlot = document.getElementById("put-away-photos");
+    if (insertSlot) {
+      insertSlot.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".insert-photo-open") : null;
+        if (!btn || !insertSlot.contains(btn)) return;
+        openAid(btn.getAttribute("data-url"), "image", btn.getAttribute("data-title"));
       });
     }
     if (aidClose) aidClose.addEventListener("click", closeAid);
