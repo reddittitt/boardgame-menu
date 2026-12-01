@@ -68,9 +68,42 @@ photos.forEach((expected, i) => {
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const endAt = html.indexOf('chapterShell("end-chapter"');
-const endChunk = html.slice(endAt, endAt + 700);
-check("loads insert-photos", html.includes('"/insert-photos/"') && html.includes('cache: "no-store"') && html.includes("function loadInsertPhotoSpec"));
-check("put-away-photos slot in the end chapter", endChunk.includes('chapterSlot("put-away-photos", "")') && endChunk.indexOf('chapterSlot("scoring-text"') < endChunk.indexOf('chapterSlot("put-away-photos"'));
+const endChunk = html.slice(endAt, html.indexOf("/* --- Main detail markup --- */", endAt));
+const ensureAt = html.indexOf("function ensurePutAwayPublic");
+const paintAt = html.indexOf("function paintInsertPhotos");
+const guideAt = html.indexOf("function mountPutAwayGuide");
+const ensure = html.slice(ensureAt, paintAt);
+const paint = html.slice(paintAt, html.indexOf("function writePackUnlock", paintAt));
+const guide = html.slice(guideAt, html.indexOf("function revealPieceJump", guideAt));
+check("loads insert-photos", html.includes("function loadInsertPhotoSpec") && html.includes('"/insert-photos/"') && html.includes('cache: "no-store"'));
+check("end chapter has no put-away gallery",
+  endChunk.includes('chapterSlot("end-text"') &&
+  endChunk.includes('chapterSlot("scoring-text"') &&
+  !endChunk.includes('chapterSlot("put-away-photos"') &&
+  !endChunk.includes("Put it away") &&
+  !endChunk.includes("insert-photos"));
+check("one public put-away section", html.split('className = "pack-away put-away-public"').length - 1 === 1);
+check("public section is the page-bottom put-away",
+  ensure.includes('section.className = "pack-away put-away-public"') &&
+  ensure.includes('section.id = "put-it-away"') &&
+  ensure.includes('heading.textContent = "Put it away"') &&
+  ensure.includes("body.appendChild(section)") &&
+  ensure.includes(".piece-check") &&
+  ensure.includes('.pack-away:not(.put-away-public)'));
+check("gallery mounts in that section",
+  paint.includes("ensurePutAwayPublic()") &&
+  paint.includes('slot.id = "put-away-photos"') &&
+  paint.includes('class="insert-photos"') &&
+  paint.includes("section.appendChild(slot)") &&
+  paint.includes("revealPutAwayJump") &&
+  !paint.includes("insert-photos-title") &&
+  !paint.includes('id="put-it-away"') &&
+  !paint.includes(">Put it away<"));
+check("checklist rebuild keeps the gallery",
+  guide.includes("ensurePutAwayPublic()") &&
+  guide.includes('section.querySelector("#put-away-photos")') &&
+  guide.includes("pack-away-title") &&
+  !guide.includes("section.innerHTML"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const fetchAt = sw.indexOf('self.addEventListener("fetch"');
