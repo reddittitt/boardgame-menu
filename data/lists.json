@@ -1,0 +1,2413 @@
+{
+ "version": 1,
+ "generated": "2026-12-02",
+ "source": "proposal.json (research of Dec 2, 2026)",
+ "sources": {
+  "ACT-COUPLES": {
+   "creator": "Actualol",
+   "title": "10 Couples Games You Should Know About",
+   "url": "https://www.boardgamevideo.com/videos/10-couples-games-you-should-know-about-67xSJ68TxEo",
+   "kind": "creator"
+  },
+  "ACT-COUPLESG": {
+   "creator": "Actualol",
+   "title": "The Ultimate Couples Board Games Guide",
+   "url": "https://www.boardgamevideo.com/videos/the-ultimate-couples-board-games-guide-lpeDuj_4_CE",
+   "kind": "creator"
+  },
+  "ACT-FAMILY": {
+   "creator": "Actualol",
+   "title": "The 10 Best Modern Family Board Games",
+   "url": "https://www.boardgamevideo.com/videos/the-10-best-modern-family-board-games-6UvCaCHjthc",
+   "kind": "creator"
+  },
+  "ACT-GATEWAY": {
+   "creator": "Actualol",
+   "title": "The Ultimate Gateway Board Games Guide",
+   "url": "https://www.boardgamevideo.com/videos/the-ultimate-gateway-board-games-guide-G7Psh1Uq4Yo",
+   "kind": "creator"
+  },
+  "ACT-NORULES": {
+   "creator": "Actualol",
+   "title": "10 Board Games for People Who Hate Rules",
+   "url": "https://www.boardgamevideo.com/videos/10-board-games-for-people-who-hate-rules-PZyULpm53mw",
+   "kind": "creator"
+  },
+  "ACT-SMALL": {
+   "creator": "Actualol",
+   "title": "The Ultimate Small Games Guide",
+   "url": "https://www.boardgamevideo.com/videos/the-ultimate-small-games-guide-cWtJGKYp70I",
+   "kind": "creator"
+  },
+  "ACT-TRAVEL": {
+   "creator": "Actualol",
+   "title": "10 Small Games Perfect For Travel (Aug 2025)",
+   "url": "https://www.boardgamevideo.com/videos/10-small-games-perfect-for-travel-zyBOpIt-2Nk",
+   "kind": "creator"
+  },
+  "BGH-2P": {
+   "creator": "Board Game Hangover",
+   "title": "Best 2 Player Board Games as of 2025 Ranked",
+   "url": "https://www.boardgamevideo.com/videos/best-2-player-board-games-as-of-2025-ranked-1zjqzCbflBI",
+   "kind": "creator"
+  },
+  "BGH-30": {
+   "creator": "Board Game Hangover",
+   "title": "Top 10 Board Games You Can Learn and Play in 30 Minutes or LESS!",
+   "url": "https://www.boardgamevideo.com/videos/top-10-board-games-you-can-learn-and-play-in-30-minutes-or-less-jMTvzWmb09c",
+   "kind": "creator"
+  },
+  "BGH-5P": {
+   "creator": "Board Game Hangover",
+   "title": "Best Board Games for 5 Players",
+   "url": "https://www.boardgamevideo.com/videos/best-board-games-for-5-players-90ekXFQ3auw",
+   "kind": "creator"
+  },
+  "BGH-CAR": {
+   "creator": "Board Game Hangover",
+   "title": "Best Car-Friendly Board Games for Road Trips",
+   "url": "https://www.boardgamevideo.com/videos/best-car-friendly-board-games-for-road-trips-hWAHgkxImZY",
+   "kind": "creator"
+  },
+  "BGH-COOPJG": {
+   "creator": "Board Game Hangover",
+   "title": "Best Co-op Board Games RANKED (JG edition)",
+   "url": "https://www.boardgamevideo.com/videos/best-co-op-board-games-ranked-jg-edition-qoUlBWkEQY",
+   "kind": "creator"
+  },
+  "BGH-COOPJT": {
+   "creator": "Board Game Hangover",
+   "title": "Top 10 Cooperative Board Games of All-Time (JT edition), Apr 2026",
+   "url": "https://www.boardgamevideo.com/videos/top-10-cooperative-board-games-of-all-time-jt-edition-5PkO0EorDW0",
+   "kind": "creator"
+  },
+  "BGH-EURO11": {
+   "creator": "Board Game Hangover",
+   "title": "Best Euro (Resource) Board Games of All Time RANKED (11-19)",
+   "url": "https://www.boardgamevideo.com/videos/best-euro-resource-board-games-of-all-time-ranked-11-19-rAEpD15zni8",
+   "kind": "creator"
+  },
+  "BGH-EURO26": {
+   "creator": "Board Game Hangover",
+   "title": "Best Euro Board Games of All Time 2026",
+   "url": "https://www.boardgamevideo.com/videos/best-euro-board-games-of-all-time-2026-Y2HTbFdEN74",
+   "kind": "creator"
+  },
+  "BGH-RESMGMT": {
+   "creator": "Board Game Hangover",
+   "title": "Best Resource Management Board Games of All Time RERANKED (1-10)",
+   "url": "https://www.boardgamevideo.com/videos/best-resource-management-board-games-of-all-time-reranked-1-10-t5Tv1XSteGA",
+   "kind": "creator"
+  },
+  "BGH-SETUP": {
+   "creator": "Board Game Hangover",
+   "title": "Top 10 Board Games You Can Set Up in Under 3 Minutes",
+   "url": "https://www.boardgamevideo.com/videos/top-10-board-games-you-can-set-up-in-under-3-minutes-fC8tTAS5Nb8",
+   "kind": "creator"
+  },
+  "BGH-SMALL": {
+   "creator": "Board Game Hangover",
+   "title": "Best Small Board Games We Haven't Talked About EVER! (fit inside a shoe)",
+   "url": "https://www.boardgamevideo.com/videos/best-small-board-games-we-havent-talked-about-ever-6dVkQe01zlQ",
+   "kind": "creator"
+  },
+  "BGH-START": {
+   "creator": "Board Game Hangover",
+   "title": "Best Board Games to Start Your Collection!",
+   "url": "https://www.boardgamevideo.com/videos/best-board-games-to-start-your-collection-K2WAjCFrEWM",
+   "kind": "creator"
+  },
+  "BGQ": {
+   "creator": "Board Game Quest",
+   "title": "Best Board Games to Play Outdoors",
+   "url": "https://www.boardgamequest.com/best-board-games-to-play-outdoors/",
+   "kind": "publication"
+  },
+  "BOARDALONE": {
+   "creator": "Board & Alone",
+   "title": "10 Best Solo Board Games for Air Travel (Aug 2026)",
+   "url": "https://boardandalone.com/2026/08/24/best-solo-board-games-air-travel/",
+   "kind": "publication"
+  },
+  "DT-2PYEAR": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Two Player Games of the Year - with Tom Vasel",
+   "url": "https://dicetower.com/video/top-10-two-player-games-year-tom-vasel",
+   "kind": "creator"
+  },
+  "DT-ADV2": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Advanced Two-Player Games",
+   "url": "https://dicetower.com/video/top-10-advanced-two-player-games",
+   "kind": "creator"
+  },
+  "DT-CAMP": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Camping Games",
+   "url": "https://dicetower.com/video/top-10-camping-games",
+   "kind": "creator"
+  },
+  "DT-CAS2A": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Casual Two-Player Games (Tom, Zee, Mike)",
+   "url": "https://dicetower.com/video/top-10-casual-two-player-games",
+   "kind": "creator"
+  },
+  "DT-CAS2B": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Casual Games for 2 Players",
+   "url": "https://dicetower.com/video/top-10-casual-games-2-players",
+   "kind": "creator"
+  },
+  "DT-CAS2C": {
+   "creator": "The Dice Tower",
+   "title": "Top Ten Casual Two-Player Games (older list)",
+   "url": "https://dicetower.com/video/top-ten-casual-two-player-games",
+   "kind": "creator"
+  },
+  "DT-COOP21": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Cooperative Games of 2021 - with Tom Vasel",
+   "url": "https://dicetower.com/video/top-10-cooperative-games-2021-tom-vasel",
+   "kind": "creator"
+  },
+  "DT-ECON": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Economic Games",
+   "url": "https://dicetower.com/video/top-10-economic-games",
+   "kind": "creator"
+  },
+  "DT-EURO19": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Euro Games of 2019 - with Tom Vasel",
+   "url": "https://dicetower.com/video/top-10-euro-games-2019-tom-vasel",
+   "kind": "creator"
+  },
+  "DT-FAM18": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Family Games of 2018",
+   "url": "https://dicetower.com/video/top-10-family-games-2018",
+   "kind": "creator"
+  },
+  "DT-FAM19": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Family Games of 2019 - with Tom Vasel",
+   "url": "https://dicetower.com/video/top-10-family-games-2019-tom-vasel",
+   "kind": "creator"
+  },
+  "DT-FILLER": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Filler Games - with Dave & Ilka Luza",
+   "url": "https://dicetower.com/video/top-10-filler-games-dave-ilka-luza",
+   "kind": "creator"
+  },
+  "DT-GATE": {
+   "creator": "The Dice Tower",
+   "title": "Top Ten Gateway Games for New Gamers",
+   "url": "https://dicetower.com/video/top-ten-gateway-games-new-gamers",
+   "kind": "creator"
+  },
+  "DT-INTRO": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Introductory Games",
+   "url": "https://dicetower.com/video/top-10-introductory-games",
+   "kind": "creator"
+  },
+  "DT-LUNCH": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Lunchtime Games",
+   "url": "https://dicetower.com/video/top-10-lunchtime-games",
+   "kind": "creator"
+  },
+  "DT-PARTY": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Party Games",
+   "url": "https://dicetower.com/video/top-10-party-games",
+   "kind": "creator"
+  },
+  "DT-PORT17": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Portable Games of 2017 - with Gary Pope",
+   "url": "https://dicetower.com/video/top-10-portable-games-2017-gary-pope",
+   "kind": "creator"
+  },
+  "DT-SIX": {
+   "creator": "The Dice Tower",
+   "title": "Top Ten Six Player Games",
+   "url": "https://dicetower.com/video/top-ten-six-player-games",
+   "kind": "creator"
+  },
+  "DT-SOLO110": {
+   "creator": "The Dice Tower",
+   "title": "Top 50 Solo Games of All Time #10-1 - with Mike DiLisio",
+   "url": "https://dicetower.com/video/top-50-solo-games-all-time-10-1-mike-dilisio",
+   "kind": "creator"
+  },
+  "DT-SOLO2011": {
+   "creator": "The Dice Tower",
+   "title": "Top 50 Solo Games of All Time #20-11 - with Mike DiLisio",
+   "url": "https://dicetower.com/video/top-50-solo-games-all-time-20-11-mike-dilisio",
+   "kind": "creator"
+  },
+  "DT-SOLO3021": {
+   "creator": "The Dice Tower",
+   "title": "Top 50 Solo Games of All Time #30-21 - with Mike DiLisio",
+   "url": "https://dicetower.com/video/top-50-solo-games-all-time-30-21-mike-dilisio",
+   "kind": "creator"
+  },
+  "DT-SOLOLIZ": {
+   "creator": "The Dice Tower",
+   "title": "Top 10 Solo Games (Featuring Liz Davidson)",
+   "url": "https://dicetower.com/video/top-10-solo-games-featuring-liz-davidson",
+   "kind": "creator"
+  },
+  "DT-WP": {
+   "creator": "The Dice Tower",
+   "title": "Top Ten Worker Placement Games",
+   "url": "https://dicetower.com/video/top-ten-worker-placement-games",
+   "kind": "creator"
+  },
+  "MU-2P": {
+   "creator": "Meeple University",
+   "title": "Top 10 Two Player Board Games to Play in 2024-2025",
+   "url": "https://www.meepleuniversity.com/2024/11/18/top-10-two-player-board-games-to-play-in-2024-2025/",
+   "kind": "creator"
+  },
+  "POLYGON": {
+   "creator": "Polygon",
+   "title": "8 great board games you can play anywhere (Jun 2023)",
+   "url": "https://www.polygon.com/tabletop-games/23767065/best-board-games-travel-portable-beach-easy/",
+   "kind": "publication"
+  },
+  "RAHDO-COUPLES": {
+   "creator": "Rahdo Runs Through",
+   "title": "Top 10 Games for Couples | The R&R Show #83",
+   "url": "https://www.boardgamevideo.com/videos/top-10-games-for-couples-or-the-randr-show-83-with-special-guest-raina-of-1minuteboardgames-SJGRggrGVF8",
+   "kind": "creator"
+  },
+  "RAHDO-TRAVEL": {
+   "creator": "Rahdo Runs Through",
+   "title": "Top 12 Travel Games | The R&R Show #87",
+   "url": "https://www.boardgamevideo.com/videos/top-12-travel-games-or-the-randr-show-episode-87-Lh6PTbtJM",
+   "kind": "creator"
+  },
+  "SUSD-2P": {
+   "creator": "Shut Up & Sit Down",
+   "title": "8 Games For Just Two Players! (Board Games Direct #4)",
+   "url": "https://www.shutupandsitdown.com/videos/8-games-for-just-two-players-board-games-direct-4/",
+   "kind": "creator"
+  },
+  "SUSD-GFT": {
+   "creator": "Shut Up & Sit Down",
+   "title": "Games Category: Games for Two",
+   "url": "https://www.shutupandsitdown.com/games-category/games-for-two/",
+   "kind": "creator"
+  },
+  "SUSD-GG23": {
+   "creator": "Shut Up & Sit Down",
+   "title": "The Ultimate Board Game Gift List 2023/2024 (Stocking Stuffers / Family / Games for Gamers)",
+   "url": "https://www.boardgamevideo.com/videos/the-ultimate-board-game-gift-list-2023-2024-1_Lkbwwd8bk",
+   "kind": "creator"
+  },
+  "SUSD-GG25": {
+   "creator": "Shut Up & Sit Down",
+   "title": "2025's Best Board Game Gifts!",
+   "url": "https://www.shutupandsitdown.com/videos/2025s-best-board-game-gifts/",
+   "kind": "creator"
+  },
+  "SUSD-HIVE": {
+   "creator": "Shut Up & Sit Down",
+   "title": "Review: Hive",
+   "url": "https://www.shutupandsitdown.com/review-hive/",
+   "kind": "creator"
+  },
+  "SUSD-XMAS23": {
+   "creator": "Shut Up & Sit Down",
+   "title": "Top 10 Games to Play with Your Family This Christmas",
+   "url": "https://www.shutupandsitdown.com/videos/top-10-games-to-play-with-your-family-this-christmas/",
+   "kind": "creator"
+  },
+  "TTOH": {
+   "creator": "Things To Take On Holiday",
+   "title": "Best Travel Games for Planes (Tested on a Tray Table)",
+   "url": "https://thingstotakeonholiday.com/best-travel-games-for-planes",
+   "kind": "publication"
+  }
+ },
+ "categories": [
+  {
+   "id": "travel",
+   "title": "Travel & Plane Games",
+   "definition": "Small box, little table space, quick to set up and pause: fits a carry-on and a tray table.",
+   "rule": "Also included by rule: small box (about 7.5 in or less on the long side, 100 cu in or less), 45 minutes or less, BGG weight 2.3 or less.",
+   "sources": [
+    "ACT-SMALL",
+    "ACT-TRAVEL",
+    "BGH-CAR",
+    "BGH-SMALL",
+    "BOARDALONE",
+    "DT-PORT17",
+    "POLYGON",
+    "RAHDO-TRAVEL",
+    "SUSD-GG23",
+    "SUSD-HIVE",
+    "TTOH"
+   ],
+   "counts": {
+    "total": 30,
+    "named": 13,
+    "similar": 1,
+    "criteria": 16
+   },
+   "games": [
+    {
+     "slug": "7-wonders-second-edition",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "RAHDO-TRAVEL"
+      }
+     ]
+    },
+    {
+     "slug": "agent-avenue",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "burgle-bros",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "cartographers",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BOARDALONE"
+      }
+     ]
+    },
+    {
+     "slug": "flip-7",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-TRAVEL"
+      },
+      {
+       "source": "ACT-SMALL"
+      },
+      {
+       "source": "BGH-CAR"
+      }
+     ]
+    },
+    {
+     "slug": "fliptoons",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "for-sale",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-SMALL"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "hive-pocket",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "ACT-SMALL",
+       "listed_as": "Hive Pocket"
+      },
+      {
+       "source": "SUSD-HIVE",
+       "listed_as": "Hive Pocket"
+      },
+      {
+       "source": "POLYGON",
+       "listed_as": "Hive Pocket"
+      },
+      {
+       "source": "TTOH",
+       "listed_as": "Hive Pocket"
+      }
+     ]
+    },
+    {
+     "slug": "sail",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "scout",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-CAR"
+      },
+      {
+       "source": "BGH-SMALL"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-TRAVEL"
+      },
+      {
+       "source": "ACT-SMALL"
+      },
+      {
+       "source": "BGH-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "splendor-duel",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      },
+      {
+       "source": "RAHDO-TRAVEL"
+      }
+     ]
+    },
+    {
+     "slug": "the-fox-in-the-forest",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-PORT17"
+      },
+      {
+       "source": "TTOH"
+      }
+     ]
+    },
+    {
+     "slug": "trio",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-TRAVEL"
+      },
+      {
+       "source": "ACT-SMALL"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "castle-combo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "cover-your-assets",
+     "basis": "criteria"
+    },
+    {
+     "slug": "five-crowns",
+     "basis": "criteria"
+    },
+    {
+     "slug": "graft",
+     "basis": "criteria"
+    },
+    {
+     "slug": "gruntz",
+     "basis": "criteria"
+    },
+    {
+     "slug": "hanabi",
+     "basis": "criteria"
+    },
+    {
+     "slug": "inkling",
+     "basis": "criteria"
+    },
+    {
+     "slug": "money",
+     "basis": "criteria"
+    },
+    {
+     "slug": "monopoly-deal",
+     "basis": "criteria"
+    },
+    {
+     "slug": "pillars-of-fate",
+     "basis": "criteria"
+    },
+    {
+     "slug": "play-nine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rage",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rook",
+     "basis": "criteria"
+    },
+    {
+     "slug": "skip-bo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tacta",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-crew-the-quest-for-planet-nine",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "outdoor",
+   "title": "Beach, Camping & Outdoor Games",
+   "definition": "Games that survive sand, wind and picnic tables: sturdy or waterproof pieces, tiny footprint, nothing fiddly to lose.",
+   "rule": "Also included by rule: small all-card games with no tokens or boards.",
+   "sources": [
+    "BGQ",
+    "DT-CAMP",
+    "POLYGON",
+    "SUSD-HIVE"
+   ],
+   "counts": {
+    "total": 14,
+    "named": 5,
+    "similar": 1,
+    "criteria": 8
+   },
+   "games": [
+    {
+     "slug": "azul",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAMP"
+      }
+     ]
+    },
+    {
+     "slug": "for-sale",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAMP"
+      }
+     ]
+    },
+    {
+     "slug": "hanabi",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAMP"
+      }
+     ]
+    },
+    {
+     "slug": "hive-pocket",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "SUSD-HIVE",
+       "listed_as": "Hive Pocket (\"waterproof… on a beach\")"
+      },
+      {
+       "source": "DT-CAMP",
+       "listed_as": "Hive"
+      },
+      {
+       "source": "POLYGON",
+       "listed_as": "Hive Pocket"
+      },
+      {
+       "source": "BGQ",
+       "listed_as": "Hive"
+      }
+     ]
+    },
+    {
+     "slug": "kingdomino",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAMP"
+      }
+     ]
+    },
+    {
+     "slug": "onitama",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAMP"
+      },
+      {
+       "source": "BGQ"
+      }
+     ]
+    },
+    {
+     "slug": "cover-your-assets",
+     "basis": "criteria"
+    },
+    {
+     "slug": "five-crowns",
+     "basis": "criteria"
+    },
+    {
+     "slug": "flip-7",
+     "basis": "criteria"
+    },
+    {
+     "slug": "monopoly-deal",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rook",
+     "basis": "criteria"
+    },
+    {
+     "slug": "scout",
+     "basis": "criteria"
+    },
+    {
+     "slug": "skip-bo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "trio",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "two-player",
+   "title": "Two-Player Games",
+   "definition": "Built for, or best with, exactly two people: couples, a pair on a trip, a late night duel.",
+   "rule": "Also included by rule: designed for exactly two players.",
+   "sources": [
+    "ACT-COUPLES",
+    "ACT-COUPLESG",
+    "BGH-2P",
+    "BGH-SETUP",
+    "DT-2PYEAR",
+    "DT-ADV2",
+    "DT-CAS2A",
+    "DT-CAS2B",
+    "DT-CAS2C",
+    "DT-FILLER",
+    "DT-WP",
+    "MU-2P",
+    "RAHDO-COUPLES",
+    "SUSD-2P",
+    "SUSD-GFT",
+    "SUSD-GG23",
+    "SUSD-GG25"
+   ],
+   "counts": {
+    "total": 39,
+    "named": 26,
+    "similar": 1,
+    "criteria": 12
+   },
+   "games": [
+    {
+     "slug": "7-wonders-duel",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "DT-CAS2B"
+      },
+      {
+       "source": "DT-ADV2"
+      },
+      {
+       "source": "DT-FILLER"
+      },
+      {
+       "source": "BGH-2P"
+      }
+     ]
+    },
+    {
+     "slug": "agent-avenue",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG25"
+      },
+      {
+       "source": "ACT-COUPLES"
+      },
+      {
+       "source": "MU-2P"
+      }
+     ]
+    },
+    {
+     "slug": "azul",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2B"
+      },
+      {
+       "source": "SUSD-GFT"
+      }
+     ]
+    },
+    {
+     "slug": "chronicles-of-crime",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "everdell-the-complete-collection",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-ADV2"
+      }
+     ]
+    },
+    {
+     "slug": "forest-shuffle",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-2P"
+      }
+     ]
+    },
+    {
+     "slug": "hanabi",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "RAHDO-COUPLES"
+      }
+     ]
+    },
+    {
+     "slug": "hive-pocket",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG",
+       "listed_as": "Hive Pocket"
+      }
+     ]
+    },
+    {
+     "slug": "jaipur",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "DT-CAS2C"
+      },
+      {
+       "source": "RAHDO-COUPLES"
+      }
+     ]
+    },
+    {
+     "slug": "kingdomino",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2B"
+      }
+     ]
+    },
+    {
+     "slug": "lost-cities",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "DT-CAS2C"
+      },
+      {
+       "source": "DT-FILLER"
+      },
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "onitama",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "DT-CAS2B"
+      },
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "pandemic",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "patchwork",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "ACT-COUPLESG"
+      },
+      {
+       "source": "RAHDO-COUPLES"
+      }
+     ]
+    },
+    {
+     "slug": "sagrada",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "sky-team",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-2P"
+      },
+      {
+       "source": "BGH-SETUP"
+      }
+     ]
+    },
+    {
+     "slug": "splendor-duel",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "RAHDO-COUPLES"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "tag-team",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG25"
+      },
+      {
+       "source": "SUSD-2P"
+      }
+     ]
+    },
+    {
+     "slug": "targi",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2A"
+      },
+      {
+       "source": "DT-ADV2"
+      },
+      {
+       "source": "DT-WP"
+      }
+     ]
+    },
+    {
+     "slug": "the-fellowship-of-the-ring-trick-taking-game",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GFT"
+      }
+     ]
+    },
+    {
+     "slug": "the-fox-in-the-forest",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2B"
+      }
+     ]
+    },
+    {
+     "slug": "the-lord-of-the-rings-duel-for-middle-earth",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLES"
+      },
+      {
+       "source": "MU-2P"
+      }
+     ]
+    },
+    {
+     "slug": "the-two-towers-trick-taking-game",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GFT"
+      }
+     ]
+    },
+    {
+     "slug": "ticket-to-ride",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-CAS2C"
+      }
+     ]
+    },
+    {
+     "slug": "toy-battle",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLES"
+      }
+     ]
+    },
+    {
+     "slug": "watergate",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-ADV2"
+      },
+      {
+       "source": "DT-2PYEAR"
+      },
+      {
+       "source": "BGH-2P"
+      },
+      {
+       "source": "ACT-COUPLESG"
+      }
+     ]
+    },
+    {
+     "slug": "a-gest-of-robin-hood",
+     "basis": "criteria"
+    },
+    {
+     "slug": "air-land-and-sea-critters-at-war",
+     "basis": "criteria"
+    },
+    {
+     "slug": "azul-duel",
+     "basis": "criteria"
+    },
+    {
+     "slug": "backgammon",
+     "basis": "criteria"
+    },
+    {
+     "slug": "caper-europe",
+     "basis": "criteria"
+    },
+    {
+     "slug": "chess",
+     "basis": "criteria"
+    },
+    {
+     "slug": "critters-at-war-flies-lies-and-supplies",
+     "basis": "criteria"
+    },
+    {
+     "slug": "gruntz",
+     "basis": "criteria"
+    },
+    {
+     "slug": "lairs",
+     "basis": "criteria"
+    },
+    {
+     "slug": "pillars-of-fate",
+     "basis": "criteria"
+    },
+    {
+     "slug": "sail",
+     "basis": "criteria"
+    },
+    {
+     "slug": "scales-of-fate",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "co-op",
+   "title": "Co-op Games",
+   "definition": "Everyone wins or loses together against the game.",
+   "rule": "Also included by rule: tagged co-op in the catalog.",
+   "sources": [
+    "ACT-COUPLESG",
+    "ACT-GATEWAY",
+    "ACT-NORULES",
+    "BGH-COOPJG",
+    "BGH-COOPJT",
+    "BGH-SETUP",
+    "BGH-START",
+    "DT-COOP21",
+    "SUSD-GFT"
+   ],
+   "counts": {
+    "total": 21,
+    "named": 8,
+    "similar": 0,
+    "criteria": 13
+   },
+   "games": [
+    {
+     "slug": "bomb-busters",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-COOPJT"
+      },
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "burgle-bros",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "chronicles-of-crime",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG"
+      },
+      {
+       "source": "ACT-GATEWAY"
+      },
+      {
+       "source": "ACT-NORULES"
+      }
+     ]
+    },
+    {
+     "slug": "pandemic",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-COUPLESG"
+      },
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "sky-team",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-COOPJT"
+      },
+      {
+       "source": "BGH-COOPJG"
+      },
+      {
+       "source": "BGH-SETUP"
+      }
+     ]
+    },
+    {
+     "slug": "the-crew-mission-deep-sea",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-COOP21"
+      }
+     ]
+    },
+    {
+     "slug": "the-fellowship-of-the-ring-trick-taking-game",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GFT"
+      }
+     ]
+    },
+    {
+     "slug": "the-two-towers-trick-taking-game",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GFT"
+      }
+     ]
+    },
+    {
+     "slug": "burgle-bros-2-the-casino-capers",
+     "basis": "criteria"
+    },
+    {
+     "slug": "burgle-bros-3-future-flip",
+     "basis": "criteria"
+    },
+    {
+     "slug": "cozy-stickerville",
+     "basis": "criteria"
+    },
+    {
+     "slug": "hanabi",
+     "basis": "criteria"
+    },
+    {
+     "slug": "kinfire-delve-vainglorys-grotto",
+     "basis": "criteria"
+    },
+    {
+     "slug": "magic-maze-pocket",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ravine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "sail",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-crew-journey-to-the-ends-of-the-earth",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-crew-the-quest-for-planet-nine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "time-to-panic",
+     "basis": "criteria"
+    },
+    {
+     "slug": "unicorn-glitterluck-cloud-stacking",
+     "basis": "criteria"
+    },
+    {
+     "slug": "winnie-the-pooh-serious-detective",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Family & Kids",
+   "definition": "Easy to teach across ages (kids to grandparents), plays with 4+, not long.",
+   "rule": "Also included by rule: BGG weight 1.6 or less, plays 4 or more, 30 minutes or less, plus games made for young kids.",
+   "sources": [
+    "ACT-FAMILY",
+    "DT-FAM18",
+    "DT-FAM19",
+    "DT-INTRO",
+    "DT-PARTY",
+    "SUSD-XMAS23"
+   ],
+   "counts": {
+    "total": 34,
+    "named": 5,
+    "similar": 2,
+    "criteria": 27
+   },
+   "games": [
+    {
+     "slug": "camel-up",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "DT-FAM18",
+       "listed_as": "Camel Up (Second Edition)"
+      },
+      {
+       "source": "DT-INTRO",
+       "listed_as": "Camel Up (Second Edition)"
+      }
+     ]
+    },
+    {
+     "slug": "codenames",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-XMAS23"
+      },
+      {
+       "source": "DT-PARTY"
+      }
+     ]
+    },
+    {
+     "slug": "kingdomino",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-FAMILY"
+      }
+     ]
+    },
+    {
+     "slug": "survive-the-island",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "ACT-FAMILY",
+       "listed_as": "Survive The Island"
+      }
+     ]
+    },
+    {
+     "slug": "the-quacks-of-quedlinburg",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-XMAS23"
+      }
+     ]
+    },
+    {
+     "slug": "tiny-towns",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-FAM19"
+      }
+     ]
+    },
+    {
+     "slug": "wandering-towers",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-XMAS23"
+      }
+     ]
+    },
+    {
+     "slug": "agent-avenue",
+     "basis": "criteria"
+    },
+    {
+     "slug": "archduke",
+     "basis": "criteria"
+    },
+    {
+     "slug": "brick-like-this",
+     "basis": "criteria"
+    },
+    {
+     "slug": "candy-land-bluey",
+     "basis": "criteria"
+    },
+    {
+     "slug": "celestia",
+     "basis": "criteria"
+    },
+    {
+     "slug": "cozy-stickerville",
+     "basis": "criteria"
+    },
+    {
+     "slug": "dutch-blitz",
+     "basis": "criteria"
+    },
+    {
+     "slug": "five-crowns",
+     "basis": "criteria"
+    },
+    {
+     "slug": "flip-7",
+     "basis": "criteria"
+    },
+    {
+     "slug": "fliptoons-season-2",
+     "basis": "criteria"
+    },
+    {
+     "slug": "for-sale",
+     "basis": "criteria"
+    },
+    {
+     "slug": "got-five",
+     "basis": "criteria"
+    },
+    {
+     "slug": "hypothetically",
+     "basis": "criteria"
+    },
+    {
+     "slug": "light-speed-arena",
+     "basis": "criteria"
+    },
+    {
+     "slug": "magic-maze-pocket",
+     "basis": "criteria"
+    },
+    {
+     "slug": "magical-athlete",
+     "basis": "criteria"
+    },
+    {
+     "slug": "money",
+     "basis": "criteria"
+    },
+    {
+     "slug": "monopoly-deal",
+     "basis": "criteria"
+    },
+    {
+     "slug": "point-salad",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ravine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "scout",
+     "basis": "criteria"
+    },
+    {
+     "slug": "sequence",
+     "basis": "criteria"
+    },
+    {
+     "slug": "skip-bo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tacta",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ticket-to-ride-first-journey-u-s",
+     "basis": "criteria"
+    },
+    {
+     "slug": "trio",
+     "basis": "criteria"
+    },
+    {
+     "slug": "unicorn-glitterluck-cloud-stacking",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "title": "Party & Big Groups (5+)",
+   "definition": "Talky, social or scalable games for 5 or more people.",
+   "rule": "Also included by rule: party or word games, or plays up to 6–12 with BGG weight 1.9 or less, 45 minutes or less, and not co-op.",
+   "sources": [
+    "BGH-5P",
+    "DT-PARTY",
+    "DT-SIX",
+    "SUSD-GG25",
+    "SUSD-XMAS23"
+   ],
+   "counts": {
+    "total": 28,
+    "named": 6,
+    "similar": 0,
+    "criteria": 22
+   },
+   "games": [
+    {
+     "slug": "7-wonders-second-edition",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-SIX"
+      }
+     ]
+    },
+    {
+     "slug": "codenames",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-PARTY"
+      },
+      {
+       "source": "SUSD-XMAS23"
+      }
+     ]
+    },
+    {
+     "slug": "earth",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-5P"
+      }
+     ]
+    },
+    {
+     "slug": "for-sale",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-SIX"
+      }
+     ]
+    },
+    {
+     "slug": "fractured-sky",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-5P"
+      }
+     ]
+    },
+    {
+     "slug": "heat-pedal-to-the-metal",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG25"
+      }
+     ]
+    },
+    {
+     "slug": "archduke",
+     "basis": "criteria"
+    },
+    {
+     "slug": "brick-like-this",
+     "basis": "criteria"
+    },
+    {
+     "slug": "camel-up",
+     "basis": "criteria"
+    },
+    {
+     "slug": "celestia",
+     "basis": "criteria"
+    },
+    {
+     "slug": "cover-your-assets",
+     "basis": "criteria"
+    },
+    {
+     "slug": "five-crowns",
+     "basis": "criteria"
+    },
+    {
+     "slug": "for-sale-autorama",
+     "basis": "criteria"
+    },
+    {
+     "slug": "hypothetically",
+     "basis": "criteria"
+    },
+    {
+     "slug": "inkling",
+     "basis": "criteria"
+    },
+    {
+     "slug": "magical-athlete",
+     "basis": "criteria"
+    },
+    {
+     "slug": "play-nine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "point-salad",
+     "basis": "criteria"
+    },
+    {
+     "slug": "project-l",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rage",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rebel-princess-deluxe-edition",
+     "basis": "criteria"
+    },
+    {
+     "slug": "rook",
+     "basis": "criteria"
+    },
+    {
+     "slug": "sequence",
+     "basis": "criteria"
+    },
+    {
+     "slug": "skip-bo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tacta",
+     "basis": "criteria"
+    },
+    {
+     "slug": "time-to-panic",
+     "basis": "criteria"
+    },
+    {
+     "slug": "trio",
+     "basis": "criteria"
+    },
+    {
+     "slug": "wandering-towers",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "title": "Gateway Games (great for non-gamers)",
+   "definition": "Rules in a few minutes; good first games for people new to the hobby.",
+   "rule": "",
+   "sources": [
+    "ACT-GATEWAY",
+    "ACT-NORULES",
+    "BGH-START",
+    "DT-GATE",
+    "DT-INTRO",
+    "SUSD-XMAS23"
+   ],
+   "counts": {
+    "total": 20,
+    "named": 18,
+    "similar": 2,
+    "criteria": 0
+   },
+   "games": [
+    {
+     "slug": "7-wonders-second-edition",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-GATE"
+      },
+      {
+       "source": "DT-INTRO"
+      }
+     ]
+    },
+    {
+     "slug": "agent-avenue",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "azul",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "bomb-busters",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "burgle-bros",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "camel-up",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "DT-INTRO",
+       "listed_as": "Camel Up (Second Edition)"
+      }
+     ]
+    },
+    {
+     "slug": "cartographers",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "catan",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "celestia",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "chronicles-of-crime",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      },
+      {
+       "source": "ACT-NORULES"
+      }
+     ]
+    },
+    {
+     "slug": "codenames",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-XMAS23"
+      }
+     ]
+    },
+    {
+     "slug": "for-sale",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-GATE"
+      },
+      {
+       "source": "DT-INTRO"
+      }
+     ]
+    },
+    {
+     "slug": "moon-colony-bloodbath",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "onitama",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-INTRO"
+      }
+     ]
+    },
+    {
+     "slug": "pandemic",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      },
+      {
+       "source": "DT-INTRO"
+      }
+     ]
+    },
+    {
+     "slug": "parks",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      }
+     ]
+    },
+    {
+     "slug": "sagrada",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      },
+      {
+       "source": "ACT-NORULES"
+      }
+     ]
+    },
+    {
+     "slug": "survive-the-island",
+     "basis": "similar",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY",
+       "listed_as": "Survive: Escape from Atlantis"
+      },
+      {
+       "source": "DT-GATE",
+       "listed_as": "Survive: Escape from Atlantis!"
+      },
+      {
+       "source": "BGH-START",
+       "listed_as": "Survive the Island"
+      }
+     ]
+    },
+    {
+     "slug": "the-quacks-of-quedlinburg",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-XMAS23"
+      },
+      {
+       "source": "BGH-START"
+      }
+     ]
+    },
+    {
+     "slug": "ticket-to-ride",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "ACT-GATEWAY"
+      },
+      {
+       "source": "DT-INTRO"
+      },
+      {
+       "source": "DT-GATE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "title": "Quick Fillers (30 minutes or less)",
+   "definition": "Short, low-setup games for a gap in the day or a warm-up.",
+   "rule": "Also included by rule: 25 minutes or less and BGG weight 2.0 or less.",
+   "sources": [
+    "ACT-SMALL",
+    "BGH-30",
+    "BGH-SETUP",
+    "DT-FILLER",
+    "DT-LUNCH",
+    "SUSD-GG23"
+   ],
+   "counts": {
+    "total": 30,
+    "named": 11,
+    "similar": 0,
+    "criteria": 19
+   },
+   "games": [
+    {
+     "slug": "7-wonders-duel",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-FILLER"
+      }
+     ]
+    },
+    {
+     "slug": "agent-avenue",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-30"
+      },
+      {
+       "source": "BGH-SETUP"
+      }
+     ]
+    },
+    {
+     "slug": "flip-7",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-30"
+      },
+      {
+       "source": "ACT-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "for-sale",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-LUNCH"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "lost-cities",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-FILLER"
+      }
+     ]
+    },
+    {
+     "slug": "onitama",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-LUNCH"
+      }
+     ]
+    },
+    {
+     "slug": "sail",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "scout",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "sky-team",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-SETUP"
+      }
+     ]
+    },
+    {
+     "slug": "splendor-duel",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "trio",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-30"
+      },
+      {
+       "source": "ACT-SMALL"
+      }
+     ]
+    },
+    {
+     "slug": "archduke",
+     "basis": "criteria"
+    },
+    {
+     "slug": "brick-like-this",
+     "basis": "criteria"
+    },
+    {
+     "slug": "castle-combo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "codenames",
+     "basis": "criteria"
+    },
+    {
+     "slug": "dutch-blitz",
+     "basis": "criteria"
+    },
+    {
+     "slug": "got-five",
+     "basis": "criteria"
+    },
+    {
+     "slug": "hanabi",
+     "basis": "criteria"
+    },
+    {
+     "slug": "kingdomino",
+     "basis": "criteria"
+    },
+    {
+     "slug": "light-speed-arena",
+     "basis": "criteria"
+    },
+    {
+     "slug": "magic-maze-pocket",
+     "basis": "criteria"
+    },
+    {
+     "slug": "monopoly-deal",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ravine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "shallow-regrets",
+     "basis": "criteria"
+    },
+    {
+     "slug": "skip-bo",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tacta",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-crew-the-quest-for-planet-nine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-fellowship-of-the-ring-trick-taking-game",
+     "basis": "criteria"
+    },
+    {
+     "slug": "toy-battle",
+     "basis": "criteria"
+    },
+    {
+     "slug": "unicorn-glitterluck-cloud-stacking",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "strategy",
+   "title": "Strategy & Heavier Euros",
+   "definition": "Meaty, planning-heavy games for a longer sit-down session.",
+   "rule": "Also included by rule: BGG weight 2.8 or more.",
+   "sources": [
+    "BGH-EURO11",
+    "BGH-EURO26",
+    "BGH-RESMGMT",
+    "DT-ECON",
+    "DT-EURO19",
+    "DT-WP",
+    "SUSD-GG23",
+    "SUSD-GG25"
+   ],
+   "counts": {
+    "total": 24,
+    "named": 11,
+    "similar": 0,
+    "criteria": 13
+   },
+   "games": [
+    {
+     "slug": "acquire",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-ECON"
+      }
+     ]
+    },
+    {
+     "slug": "ark-nova",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-EURO26"
+      },
+      {
+       "source": "BGH-RESMGMT"
+      },
+      {
+       "source": "SUSD-GG23"
+      }
+     ]
+    },
+    {
+     "slug": "brass-birmingham",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-RESMGMT"
+      }
+     ]
+    },
+    {
+     "slug": "dune-imperium-uprising",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-EURO26"
+      }
+     ]
+    },
+    {
+     "slug": "everdell-the-complete-collection",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-EURO11"
+      }
+     ]
+    },
+    {
+     "slug": "heat-pedal-to-the-metal",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "SUSD-GG23"
+      },
+      {
+       "source": "SUSD-GG25"
+      }
+     ]
+    },
+    {
+     "slug": "paladins-of-the-west-kingdom",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-EURO19"
+      }
+     ]
+    },
+    {
+     "slug": "seti",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-EURO26"
+      }
+     ]
+    },
+    {
+     "slug": "targi",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-WP"
+      }
+     ]
+    },
+    {
+     "slug": "vinhos-deluxe-edition",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-ECON"
+      }
+     ]
+    },
+    {
+     "slug": "wingspan",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "BGH-RESMGMT"
+      }
+     ]
+    },
+    {
+     "slug": "a-gest-of-robin-hood",
+     "basis": "criteria"
+    },
+    {
+     "slug": "arcs",
+     "basis": "criteria"
+    },
+    {
+     "slug": "brink",
+     "basis": "criteria"
+    },
+    {
+     "slug": "chess",
+     "basis": "criteria"
+    },
+    {
+     "slug": "container",
+     "basis": "criteria"
+    },
+    {
+     "slug": "earth",
+     "basis": "criteria"
+    },
+    {
+     "slug": "men-nefer",
+     "basis": "criteria"
+    },
+    {
+     "slug": "moonrakers-titan-edition",
+     "basis": "criteria"
+    },
+    {
+     "slug": "oath",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ostia-mariner-edition",
+     "basis": "criteria"
+    },
+    {
+     "slug": "root",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tend",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-old-kings-crown",
+     "basis": "criteria"
+    }
+   ]
+  },
+  {
+   "id": "solo",
+   "title": "Solo-Friendly",
+   "definition": "Plays well with one person, with a solo mode or solo-capable rules.",
+   "rule": "Also included by rule: plays solo (box range starts at 1) and BGG weight 2.4 or more.",
+   "sources": [
+    "DT-SOLO110",
+    "DT-SOLO2011",
+    "DT-SOLO3021",
+    "DT-SOLOLIZ"
+   ],
+   "counts": {
+    "total": 21,
+    "named": 3,
+    "similar": 0,
+    "criteria": 18
+   },
+   "games": [
+    {
+     "slug": "everdell-the-complete-collection",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-SOLO110"
+      },
+      {
+       "source": "DT-SOLOLIZ"
+      }
+     ]
+    },
+    {
+     "slug": "root",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-SOLO2011"
+      }
+     ]
+    },
+    {
+     "slug": "wingspan",
+     "basis": "named",
+     "lists": [
+      {
+       "source": "DT-SOLO3021"
+      }
+     ]
+    },
+    {
+     "slug": "ark-nova",
+     "basis": "criteria"
+    },
+    {
+     "slug": "burgle-bros-2-the-casino-capers",
+     "basis": "criteria"
+    },
+    {
+     "slug": "dune-imperium-uprising",
+     "basis": "criteria"
+    },
+    {
+     "slug": "earth",
+     "basis": "criteria"
+    },
+    {
+     "slug": "harvest",
+     "basis": "criteria"
+    },
+    {
+     "slug": "men-nefer",
+     "basis": "criteria"
+    },
+    {
+     "slug": "moonrakers-titan-edition",
+     "basis": "criteria"
+    },
+    {
+     "slug": "mycelia-2024",
+     "basis": "criteria"
+    },
+    {
+     "slug": "oath",
+     "basis": "criteria"
+    },
+    {
+     "slug": "ostia-mariner-edition",
+     "basis": "criteria"
+    },
+    {
+     "slug": "paladins-of-the-west-kingdom",
+     "basis": "criteria"
+    },
+    {
+     "slug": "parks-europe",
+     "basis": "criteria"
+    },
+    {
+     "slug": "seti",
+     "basis": "criteria"
+    },
+    {
+     "slug": "tend",
+     "basis": "criteria"
+    },
+    {
+     "slug": "the-old-kings-crown",
+     "basis": "criteria"
+    },
+    {
+     "slug": "turing-machine",
+     "basis": "criteria"
+    },
+    {
+     "slug": "welcome-to-the-moon",
+     "basis": "criteria"
+    },
+    {
+     "slug": "wingspan-asia",
+     "basis": "criteria"
+    }
+   ]
+  }
+ ]
+}
