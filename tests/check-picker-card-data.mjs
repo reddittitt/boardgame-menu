@@ -157,20 +157,7 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
-  const copy = JSON.parse(JSON.stringify(entry));
-  if (copy.picker) {
-    delete copy.picker.desc;
-    delete copy.picker.mechanic;
-    delete copy.picker.box;
-    delete copy.picker.best;
-  }
-  if (slug === "kingdomino-origins") {
-    copy.bggId = oldEntry.bggId;
-    copy.bgStatsUrl = oldEntry.bgStatsUrl;
-    delete copy.weight;
-    delete copy.bggRating;
-  }
-  assert(JSON.stringify(copy) === JSON.stringify(oldEntry), slug + " catalog fields changed");
+  assert(JSON.stringify(entry) === JSON.stringify(oldEntry), slug + " catalog fields changed");
 }
 
 const origins = json.enrich["kingdomino-origins"];
@@ -184,7 +171,7 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "67"].join(".");
+const previousVersion = ["2026", "11", "21", "68"].join(".");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -203,9 +190,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "67"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "68"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes("2026.11.21.68") || text.includes("2026\\.11\\.21\\.68"), file + " missing .68");
+  assert(text.includes("2026.11.21.69") || text.includes("2026\\.11\\.21\\.69"), file + " missing .69");
 }
 
 if (failures.length) {

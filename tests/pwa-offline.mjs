@@ -272,7 +272,7 @@ async function main() {
     });
     assert((await page.locator("h2.title").innerText()) === "Teach it", "offline teach page");
     assert((await page.locator("#teach-script").innerText()).includes("palace wall"), "offline teach script");
-    await page.locator("a.home").click();
+    await page.locator("a.header-home-link").click();
     await page.waitForSelector("#search");
     await page.locator("#search").fill("zzzqqq-no-game");
     await page.waitForSelector(".empty-note");

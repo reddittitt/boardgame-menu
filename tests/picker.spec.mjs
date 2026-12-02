@@ -213,14 +213,24 @@ test("hearts, the shortlist, and the copied link", async function ({ page }) {
 
 test("the home bar opens the picker", async function ({ page }) {
   await page.goto("/#/");
-  const link = page.getByRole("link", { name: "New to games? Find one to play" });
+  const link = page.locator("a.pick-entry");
+  await expect(link).toHaveText("Game Picker");
   await expect(link).toBeVisible();
   const size = await link.evaluate(function (el) { return parseFloat(getComputedStyle(el).fontSize); });
-  expect(size).toBeGreaterThanOrEqual(16);
+  const width = page.viewportSize().width;
+  if (width <= 400) expect(size).toBe(14);
+  else if (width >= 1280) expect(size).toBe(16);
+  else expect(size).toBeGreaterThanOrEqual(14);
   await link.click();
   await expect(page).toHaveURL(/#\/pick\?who=cody/);
   await expect(page.locator("h2.title")).toHaveText("Find a game to play");
   await expect(page.locator("a.pick-entry")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".all-games-bar")).toBeVisible();
+
+  await page.goto("/#/pick/results");
+  await expect(page.locator("#pick-results")).toBeVisible();
+  await expect(page.locator("a.pick-entry")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".all-games-bar")).toBeVisible();
 });
 
 test("a game page follows a picker link in the app", async function ({ page }) {

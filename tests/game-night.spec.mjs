@@ -37,10 +37,15 @@ async function blockLiveGameDay(page) {
 
 test("entry points, tonight's context, and the shared link", async ({ page }) => {
   await page.goto("/#/");
-  await expect(page.locator("header")).toContainText("Game night");
-  await page.getByRole("link", { name: "What should we play?" }).click();
+  await expect(page.locator("header")).not.toContainText(/Game night/i);
+  const nightLink = page.locator("nav.all-games-bar a.night-entry:not(.pick-entry)");
+  await expect(nightLink).toHaveText("Game Night");
+  await nightLink.click();
   await expect(page).toHaveURL(/#\/night/);
   await expect(page.locator("h2.title")).toHaveText("What should we play?");
+  await expect(page.locator("nav.all-games-bar")).toBeVisible();
+  await expect(nightLink).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#gn-page a.back-link")).toHaveCount(0);
   await expect(page.locator("#gn-page")).not.toContainText("reddittitt");
   await expect(page.locator("#gn-page")).toContainText("there is no server");
 
@@ -92,7 +97,10 @@ test("entry points, tonight's context, and the shared link", async ({ page }) =>
 
   await page.goto("/#/game/azul");
   await expect(page.locator("h2.title")).toHaveText("Azul");
-  await page.locator("header").getByRole("link", { name: "Game night" }).click();
+  await expect(page.locator("header")).not.toContainText(/Game night/i);
+  await expect(page.locator(".all-games-bar")).toBeHidden();
+  await page.locator("a.back-link").first().click();
+  await page.locator("nav.all-games-bar a.night-entry:not(.pick-entry)").click();
   await expect(page.locator("h2.title")).toHaveText("What should we play?");
 });
 
@@ -130,7 +138,7 @@ test("nominating, suggest, poll text, and the shareable URL", async ({ page }) =
   await expect(nominee(page, "azul")).toHaveCount(1);
   await expect(page.getByRole("button", { name: "4 players", exact: true })).toHaveAttribute("aria-pressed", "true");
 
-  await page.locator("header").getByRole("link", { name: "Game night" }).click();
+  await page.locator("nav.all-games-bar a.night-entry:not(.pick-entry)").click();
   await expect(nominee(page, "azul")).toHaveCount(1);
 
   await page.getByRole("button", { name: "Start over" }).click();
@@ -627,12 +635,12 @@ test("game night works offline and the worker still skips other origins", async 
   });
   expect(swText).toContain("url.origin !== self.location.origin");
   expect(swText.indexOf("url.origin !== self.location.origin")).toBeLessThan(swText.indexOf("respondWith"));
-  expect(swText).toContain('VERSION = "2026.11.21.68"');
+  expect(swText).toContain('VERSION = "2026.11.21.69"');
 
   await page.waitForFunction(async () => {
     const ready = await navigator.serviceWorker.ready;
     if (!ready.active) return false;
-    const cache = await caches.open("bgquick-shell-2026.11.21.68");
+    const cache = await caches.open("bgquick-shell-2026.11.21.69");
     const keys = await cache.keys();
     const urls = keys.map((req) => req.url);
     return urls.some((url) => /index\.html/.test(url)) && urls.some((url) => /game-night\.js/.test(url));
