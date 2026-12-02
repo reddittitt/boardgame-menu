@@ -362,11 +362,15 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
     expect(parts[1]).not.toContain("\u2014");
   }
   await expect(page.locator('[data-pick-slug="burgle-bros-3-future-flip"] .pick-tags')).toHaveText(/^Strategy \u00b7 Cooperative \u00b7 /);
-  await expect(page.locator('[data-pick-slug="candy-land-bluey"] .pick-tags')).toHaveText(/^Card game \u00b7 Competitive \u00b7 /);
+  await expect(page.locator('[data-pick-slug="candy-land-bluey"] .pick-tags')).toHaveText(/^Kids \u00b7 Competitive \u00b7 /);
   await expect(page.locator('[data-pick-slug="square-one"] .pick-tags')).toHaveText(/^Puzzle \/ tile \u00b7 Competitive \u00b7 /);
   await expect(page.locator('[data-pick-slug="parks-europe"] .pick-tags')).toHaveText(/^Strategy \u00b7 Competitive \u00b7 /);
   await expect(page.locator('[data-pick-slug="square-one"] .pick-blurb')).toHaveCount(0);
   await expect(page.locator('[data-pick-slug="parks-europe"] .pick-blurb')).toHaveCount(0);
+  await page.getByRole("button", { name: "Kids", exact: true }).click();
+  await expect(page).toHaveURL(/kind=kids/);
+  await expect(page.locator(".pick-card")).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="candy-land-bluey"]')).toHaveCount(1);
   await page.goto("/#/pick?who=tim");
   await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);

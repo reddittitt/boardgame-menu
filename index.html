@@ -79394,7 +79394,7 @@
       "year": "2024",
       "bggId": "429874",
       "picker": {
-        "kinds": ["card"]
+        "kinds": ["kids"]
       },
       "youtube": "",
       "quickStart": "",
@@ -198484,6 +198484,7 @@
   var PICK_DIFFICULTY = { easy: 1, medium: 1, heavy: 1 };
   var PICK_KIND_ROWS = [
     ["party", "Party"],
+    ["kids", "Kids"],
     ["coop", "Cooperative"],
     ["strategy", "Strategy"],
     ["card", "Card game"],
@@ -198571,7 +198572,7 @@
   }
   function pickTypeLabel(game) {
     var kinds = pickKinds(game);
-    var order = ["party", "word", "puzzle", "dice", "strategy", "card"];
+    var order = ["party", "kids", "word", "puzzle", "dice", "strategy", "card"];
     for (var i = 0; i < order.length; i++) {
       if (kinds.indexOf(order[i]) !== -1) return PICK_KIND_LABEL[order[i]];
     }

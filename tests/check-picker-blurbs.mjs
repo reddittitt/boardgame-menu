@@ -18,7 +18,7 @@ function slugify(value) {
 const jsonStart = html.indexOf('<script id="games-json"');
 const json = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
 const OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
-const KIND_IDS = ["party", "coop", "strategy", "card", "puzzle", "dice", "word", "duel"];
+const KIND_IDS = ["party", "kids", "coop", "strategy", "card", "puzzle", "dice", "word", "duel"];
 const KINDS_ONLY = new Set([
   "burgle-bros-3-future-flip",
   "candy-land-bluey",
@@ -107,9 +107,10 @@ for (const game of cody) {
 assert(sourced >= 150, "sourced floor " + sourced);
 assert(sourced === 178, "picker objects " + sourced);
 
-const TYPE_IDS = ["party", "word", "puzzle", "dice", "strategy", "card"];
+const TYPE_IDS = ["party", "kids", "word", "puzzle", "dice", "strategy", "card"];
 const TYPE_LABEL = {
   party: "Party",
+  kids: "Kids",
   word: "Trivia / word",
   puzzle: "Puzzle / tile",
   dice: "Dice",
@@ -299,7 +300,7 @@ assert(sky.type === "Puzzle / tile" && sky.style === "Cooperative duo" && sky.ti
 assert(sky.difficulty === "Difficulty 2.0 / 5" && sky.rating === "BGG 7.9 / 10" && sky.count === "Recommended 2", "Sky Team ratings");
 const keptTags = {
   "burgle-bros-3-future-flip": ["Strategy", "Cooperative"],
-  "candy-land-bluey": ["Card game", "Competitive"],
+  "candy-land-bluey": ["Kids", "Competitive"],
   "square-one": ["Puzzle / tile", "Competitive"],
   "parks-europe": ["Strategy", "Competitive"]
 };
