@@ -2,6 +2,38 @@ import fs from "fs";
 import { expect, test } from "@playwright/test";
 
 const ARTIFACTS = "/opt/cursor/artifacts";
+const PICK_MECHANICS = [
+  "Action points",
+  "Area control",
+  "Bidding & betting",
+  "Deck building",
+  "Deduction & guessing",
+  "Dexterity",
+  "Drafting",
+  "Engine building",
+  "Hand management",
+  "Piece movement",
+  "Push your luck",
+  "Racing",
+  "Roll and write",
+  "Set collection",
+  "Tile & pattern building",
+  "Trick-taking",
+  "Worker placement"
+];
+const PICK_RATING_DASH = new Set([
+  "air-land-and-sea-critters-at-war",
+  "candy-land-bluey",
+  "critters-at-war-flies-lies-and-supplies",
+  "explorers-of-navoria",
+  "finspan",
+  "fractured-sky",
+  "parks-europe"
+]);
+
+function sentenceParts(text) {
+  return String(text || "").trim().split(/(?<=[.!?])\s+(?=[A-Z“"])/).filter(Boolean);
+}
 
 async function blockLive(page) {
   await page.route("**/*script.google.com/**", function (route) { return route.abort(); });
@@ -105,27 +137,29 @@ test("player, time, difficulty, and kind chips filter and survive reload", async
   await expect(page.locator("#pick-hidden")).toHaveText("");
 });
 
-test("a sourced card shows the cover, blurb, and six categories", async function ({ page }) {
+test("a sourced card shows the cover, blurb, and seven categories", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
   const card = page.locator('[data-pick-slug="azul"]');
   await card.scrollIntoViewIfNeeded();
   await expect(card.locator(".pick-name")).toHaveText("Azul");
-  await expect(card.locator(".pick-blurb")).toContainText("palace wall");
-  await expect(card.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Competitive \u00b7 30\u201345 min");
-  await expect(card.locator(".pick-ratings")).toHaveText("Difficulty 1.8 / 5 \u00b7 BGG 7.6 / 10 \u00b7 Recommended 2\u20134");
+  await expect(card.locator(".pick-blurb")).toHaveText("You are decorating a Portuguese palace with colorful ceramic tiles, taking tiles from shared piles and fitting them into patterns on your board. It feels like a pretty puzzle where grabbing the tiles you want also leaves your opponents the leftovers.");
+  await expect(card.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Competitive \u00b7 Tile & pattern building \u00b7 30\u201345 min");
+  await expect(card.locator(".pick-ratings")).toHaveText("Difficulty 1.8 / 5 \u00b7 Rating 7.6 / 10 \u00b7 Players 2\u20134 \u00b7 Best 2");
   const azulMeta = (await card.locator(".pick-meta").allTextContents()).join(" ");
   expect(azulMeta).not.toMatch(/\b(Easy|Medium|Heavy)\b/);
+  expect(azulMeta).not.toContain("BGG");
+  expect(azulMeta).not.toContain("Recommended");
   await expect(card.locator("img")).toHaveAttribute("src", /azul/);
   await expect(card.locator("a.pick-card-link")).toHaveAttribute("href", /\/game\/azul\//);
   const jaipur = page.locator('[data-pick-slug="jaipur"]');
-  await expect(jaipur.locator(".pick-tags")).toHaveText("Card game \u00b7 Two-player duel \u00b7 30 min");
-  await expect(jaipur.locator(".pick-ratings")).toHaveText("Difficulty 1.5 / 5 \u00b7 BGG 7.4 / 10 \u00b7 Recommended 2");
+  await expect(jaipur.locator(".pick-tags")).toHaveText("Card game \u00b7 Two-player duel \u00b7 Set collection \u00b7 30 min");
+  await expect(jaipur.locator(".pick-ratings")).toHaveText("Difficulty 1.5 / 5 \u00b7 Rating 7.4 / 10 \u00b7 Players 2 \u00b7 Best 2");
   const pandemic = page.locator('[data-pick-slug="pandemic"]');
-  await expect(pandemic.locator(".pick-tags")).toHaveText("Strategy \u00b7 Cooperative \u00b7 45 min");
-  await expect(pandemic.locator(".pick-ratings")).toHaveText("Difficulty 2.4 / 5 \u00b7 BGG 7.4 / 10 \u00b7 Recommended 1\u20134");
+  await expect(pandemic.locator(".pick-tags")).toHaveText("Strategy \u00b7 Cooperative \u00b7 Set collection \u00b7 45 min");
+  await expect(pandemic.locator(".pick-ratings")).toHaveText("Difficulty 2.4 / 5 \u00b7 Rating 7.4 / 10 \u00b7 Players 2\u20134 \u00b7 Best 4");
   const sky = page.locator('[data-pick-slug="sky-team"]');
-  await expect(sky.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Cooperative duo \u00b7 20 min");
-  await expect(sky.locator(".pick-ratings")).toHaveText("Difficulty 2.0 / 5 \u00b7 BGG 7.9 / 10 \u00b7 Recommended 2");
+  await expect(sky.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Cooperative duo \u00b7 Worker placement \u00b7 20 min");
+  await expect(sky.locator(".pick-ratings")).toHaveText("Difficulty 2.0 / 5 \u00b7 Rating 7.9 / 10 \u00b7 Players 2 \u00b7 Best 2");
 });
 
 test("hearts, the shortlist, and the copied link", async function ({ page }) {
@@ -232,8 +266,10 @@ test("the phone page has no horizontal overflow and a visible footer", async fun
   expect(lines.length).toBeGreaterThan(100);
   for (const pair of lines) {
     expect(pair).toHaveLength(2);
-    expect(pair[0].split(" \u00b7 ")).toHaveLength(3);
-    expect(pair[1]).toMatch(/^Difficulty (?:\d+\.\d|\u2014) \/ 5 \u00b7 BGG (?:\d+\.\d|\u2014) \/ 10 \u00b7 (?:Recommended |Best |Players )/);
+    expect(pair[0].split(" \u00b7 ")).toHaveLength(4);
+    expect(pair[1]).toMatch(/^Difficulty (?:\d+\.\d|\u2014) \/ 5 \u00b7 Rating (?:\d+\.\d|\u2014) \/ 10 \u00b7 Players /);
+    expect(pair[1]).not.toContain("BGG");
+    expect(pair[1]).not.toContain("Recommended");
     expect(pair.join(" ")).not.toMatch(/\b(Easy|Medium|Heavy)\b/);
   }
   await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
@@ -376,15 +412,20 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   expect(tags).toHaveLength(161);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
+    expect(parts).toHaveLength(4);
     expect(parts[0]).not.toContain("\u2014");
     expect(parts[1]).not.toContain("\u2014");
+    expect(parts[2]).not.toContain("\u2014");
   }
   await expect(page.locator('[data-pick-slug="burgle-bros-3-future-flip"] .pick-tags')).toHaveText(/^Strategy \u00b7 Cooperative \u00b7 /);
   await expect(page.locator('[data-pick-slug="candy-land-bluey"] .pick-tags')).toHaveText(/^Kids \u00b7 Competitive \u00b7 /);
   await expect(page.locator('[data-pick-slug="square-one"] .pick-tags')).toHaveText(/^Puzzle \/ tile \u00b7 Competitive \u00b7 /);
   await expect(page.locator('[data-pick-slug="parks-europe"] .pick-tags')).toHaveText(/^Strategy \u00b7 Competitive \u00b7 /);
-  await expect(page.locator('[data-pick-slug="square-one"] .pick-blurb')).toHaveCount(0);
-  await expect(page.locator('[data-pick-slug="parks-europe"] .pick-blurb')).toHaveCount(0);
+  for (const slug of ["burgle-bros-3-future-flip", "candy-land-bluey", "square-one", "parks-europe"]) {
+    const blurb = page.locator('[data-pick-slug="' + slug + '"] .pick-blurb');
+    await expect(blurb).toHaveCount(1);
+    expect(sentenceParts(await blurb.innerText())).toHaveLength(2);
+  }
   await page.getByRole("button", { name: "Kids", exact: true }).click();
   await expect(page).toHaveURL(/kind=kids/);
   await expect(page.locator(".pick-card")).toHaveCount(1);
@@ -392,6 +433,15 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   await page.goto("/#/pick?who=tim");
   await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);
+  const spot = page.locator('[data-pick-slug="spot-it"]');
+  await expect(spot.locator(".pick-blurb")).toHaveText("Be the fastest to spot the one matching symbol shared by two cards and call that symbol out.");
+  await expect(spot.locator(".pick-tags")).toContainText("\u00b7 \u2014 \u00b7");
+  const spotRatings = await spot.locator(".pick-ratings").innerText();
+  expect(spotRatings).toMatch(/Players 2\u20138$/);
+  expect(spotRatings).not.toContain("Best");
+  expect(spotRatings).not.toContain("Recommended");
+  expect(spotRatings).not.toContain("BGG");
+  expect(spotRatings).toContain("Rating ");
 });
 
 test("send my picks shares the shortlist and falls back to copy", async function ({ page }) {
@@ -744,4 +794,159 @@ test("a voter without picks is ignored and the device cap is visible", async fun
   expect(kept).toHaveLength(40);
   expect(kept.some(function (vote) { return vote.name === "Extra"; })).toBe(false);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+});
+
+test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
+  await page.goto("/#/pick?who=cody");
+  await expect(page.locator(".pick-card")).toHaveCount(161);
+  const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
+    return cards.map(function (card) {
+      function text(sel) {
+        var el = card.querySelector(sel);
+        return el ? (el.textContent || "").trim() : "";
+      }
+      function slots(sel) {
+        return Array.prototype.map.call(card.querySelectorAll(sel + " .pick-slot"), function (el) {
+          return (el.textContent || "").trim();
+        });
+      }
+      return {
+        slug: card.getAttribute("data-pick-slug"),
+        blurb: text(".pick-blurb"),
+        tags: text(".pick-tags"),
+        ratings: text(".pick-ratings"),
+        tagSlots: slots(".pick-tags"),
+        ratingSlots: slots(".pick-ratings")
+      };
+    });
+  });
+  expect(rows).toHaveLength(161);
+  const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
+  const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
+  const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
+    return label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).join("|") + ")";
+  const tagOrder = new RegExp("^" + typeRe + " \\u00b7 " + styleRe + " \\u00b7 " + mechanicRe + " \\u00b7 \\S.+$");
+  const ratingOrder = /^Difficulty (?:\d\.\d|\u2014) \/ 5 \u00b7 Rating (?:\d\.\d|\u2014) \/ 10 \u00b7 Players \d+(?:\u2013\d+)?(?: \u00b7 Best .+)?$/;
+  const seen = new Set();
+  const noBest = new Set(["soar", "candy-land-bluey", "hypothetically"]);
+  for (const row of rows) {
+    expect(sentenceParts(row.blurb), row.slug).toHaveLength(2);
+    expect(row.tagSlots, row.slug).toHaveLength(4);
+    expect(row.ratingSlots, row.slug).toHaveLength(3);
+    expect(row.tags, row.slug).toMatch(tagOrder);
+    expect(row.ratings, row.slug).toMatch(ratingOrder);
+    expect(row.tagSlots[2], row.slug).not.toBe("\u2014");
+    expect(PICK_MECHANICS, row.slug).toContain(row.tagSlots[2]);
+    seen.add(row.tagSlots[2]);
+    expect(row.ratings, row.slug).not.toContain("BGG");
+    expect(row.ratings, row.slug).not.toContain("Recommended");
+    expect(row.blurb + " " + row.tags, row.slug).not.toContain("BGG");
+    expect(row.ratings, row.slug).not.toMatch(/Best \u2014/);
+    if (PICK_RATING_DASH.has(row.slug)) {
+      expect(row.ratings, row.slug).toContain("Rating \u2014 / 10");
+    } else {
+      expect(row.ratings, row.slug).toMatch(/Rating \d\.\d \/ 10/);
+    }
+    if (noBest.has(row.slug)) {
+      expect(row.ratings, row.slug).toMatch(/Players \d+(?:\u2013\d+)?$/);
+      expect(row.ratings, row.slug).not.toContain("Best");
+    } else {
+      expect(row.ratings, row.slug).toMatch(/Players \d+(?:\u2013\d+)? \u00b7 Best \S/);
+    }
+    expect(row.ratingSlots[0], row.slug).toMatch(/^Difficulty /);
+    expect(row.ratingSlots[1], row.slug).toMatch(/^Rating /);
+    expect(row.ratingSlots[2], row.slug).toMatch(/^Players /);
+  }
+  expect(seen).toEqual(new Set(PICK_MECHANICS));
+  const bySlug = Object.fromEntries(rows.map(function (row) { return [row.slug, row]; }));
+  expect(bySlug["moonrakers-titan-edition"].ratings).toContain("Best 4");
+  expect(bySlug["kingdomino-origins"].ratings).toMatch(/Difficulty \d\.\d \/ 5 \u00b7 Rating \d\.\d \/ 10/);
+  expect(bySlug["kingdomino-origins"].ratings).not.toContain("\u2014");
+});
+
+test("the players filter follows the box count on the card", async function ({ page }) {
+  for (const count of ["3", "4", "5", "6", "7"]) {
+    await page.goto("/#/pick?who=cody&players=" + count);
+    await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(1);
+  }
+  for (const count of ["1", "2"]) {
+    await page.goto("/#/pick?who=cody&players=" + count);
+    await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(0);
+  }
+  await page.goto("/#/pick?who=cody&players=2");
+  await expect(page.locator('[data-pick-slug="camel-up"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(0);
+  await page.goto("/#/pick?who=cody");
+  await page.getByRole("button", { name: "2 players", exact: true }).click();
+  await expect(page).toHaveURL(/players=2/);
+  await expect(page.locator('[data-pick-slug="camel-up"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "1 player", exact: true }).click();
+  await expect(page).toHaveURL(/players=1/);
+  await expect(page.locator('[data-pick-slug="camel-up"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Easy", exact: true }).click();
+  await expect(page.locator("#pick-hidden")).toContainText(/games? hidden/);
+  await expect(page.locator("#pick-hidden")).toContainText("difficulty");
+});
+
+test("picker cards stay inside a 390px screen and lists still open", async function ({ page }, testInfo) {
+  fs.mkdirSync(ARTIFACTS, { recursive: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/pick?who=cody");
+  await expect(page.locator(".pick-card")).toHaveCount(161);
+  const layout = await page.evaluate(function () {
+    var problems = [];
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
+    cards.forEach(function (card) {
+      var slug = card.getAttribute("data-pick-slug") || "";
+      if (card.scrollWidth > card.clientWidth + 1) problems.push(slug + " card");
+      [".pick-name", ".pick-blurb", ".pick-tags", ".pick-ratings"].forEach(function (sel) {
+        var el = card.querySelector(sel);
+        if (!el) {
+          if (sel !== ".pick-blurb") problems.push(slug + " missing " + sel);
+          return;
+        }
+        if (el.scrollWidth > el.clientWidth + 1) problems.push(slug + " " + sel);
+      });
+      Array.prototype.forEach.call(card.querySelectorAll(".pick-slot"), function (slot) {
+        if (slot.getClientRects().length !== 1) problems.push(slug + " split " + (slot.textContent || "").trim());
+      });
+    });
+    return {
+      problems: problems,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      cards: cards.length
+    };
+  });
+  expect(layout.cards).toBe(161);
+  expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
+  expect(layout.problems).toEqual([]);
+
+  if (testInfo.project.name === "phone") {
+    await page.evaluate(function () { window.scrollTo(0, 0); });
+    await page.screenshot({ path: ARTIFACTS + "/picker-cody-top-phone.png" });
+    for (const slug of ["acquire", "the-fellowship-of-the-ring-trick-taking-game", "azul", "soar"]) {
+      const card = page.locator('[data-pick-slug="' + slug + '"]');
+      await card.evaluate(function (el) { el.scrollIntoView({ block: "center" }); });
+      await card.screenshot({ path: ARTIFACTS + "/picker-card-" + slug + "-phone.png" });
+    }
+  }
+
+  await page.goto("/#/lists/travel");
+  await expect(page.locator("#app h1")).toHaveText("Travel & Plane Games");
+  await expect(page.locator("#game-grid a.card").first()).toBeVisible();
+  const listOverflow = await page.evaluate(function () {
+    return document.documentElement.scrollWidth <= window.innerWidth;
+  });
+  expect(listOverflow).toBe(true);
+
+  await page.goto("/#/pick?who=cody");
+  await page.locator('[data-pick-slug="azul"] a.pick-card-link').click();
+  await expect(page.locator("h2.title")).toHaveText("Azul");
+  await expect(page.locator("a.back-link").first()).toHaveText("\u2190 Find a game");
+  await page.locator("a.back-link").first().click();
+  await expect(page.locator("h2.title")).toHaveText("Find a game to play");
+  await expect(page).toHaveURL(/#\/pick\?who=cody/);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
 });

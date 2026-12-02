@@ -1,0 +1,215 @@
+/* Picker card fields. Run: node tests/check-picker-card-data.mjs */
+import fs from "fs";
+import path from "path";
+import { execFileSync } from "child_process";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+
+function assert(cond, message) {
+  if (!cond) failures.push(message);
+}
+
+function slugify(value) {
+  return String(value).toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function parseGames(html) {
+  const jsonStart = html.indexOf('<script id="games-json"');
+  return JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
+}
+
+function sentences(text) {
+  return String(text || "").trim().split(/(?<=[.!?])\s+(?=[A-Z“"])/).filter(Boolean);
+}
+
+const MECHANICS = [
+  "Action points",
+  "Area control",
+  "Bidding & betting",
+  "Deck building",
+  "Deduction & guessing",
+  "Dexterity",
+  "Drafting",
+  "Engine building",
+  "Hand management",
+  "Piece movement",
+  "Push your luck",
+  "Racing",
+  "Roll and write",
+  "Set collection",
+  "Tile & pattern building",
+  "Trick-taking",
+  "Worker placement"
+];
+const OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+const NO_BEST = ["candy-land-bluey", "hypothetically", "soar"];
+const BOX_RE = /^\d+(?:–\d+)?$/;
+
+function blankFacet(value) {
+  const text = String(value == null ? "" : value).trim();
+  return !text || /^(none|varies|n\/a|unknown|—|-)$/i.test(text);
+}
+function playerSpan(value) {
+  if (blankFacet(value)) return null;
+  const text = String(value).trim();
+  const nums = text.match(/\d+/g);
+  if (!nums) return null;
+  const values = nums.map(Number);
+  const min = Math.min(...values);
+  let max = Math.max(...values);
+  const open = /(\+|or more|and up)/i.test(text);
+  if (open) max = Math.max(max, 99);
+  return { min, max, open };
+}
+function countIncluded(span, pick) {
+  if (!span || !pick) return false;
+  if (String(pick) === "7") return span.max >= 7;
+  const n = parseInt(pick, 10);
+  if (!n) return false;
+  return n >= span.min && n <= span.max;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const oldHtml = execFileSync("git", ["show", "origin/main:index.html"], {
+  cwd: root,
+  encoding: "utf8",
+  maxBuffer: 32 * 1024 * 1024
+});
+const json = parseGames(html);
+const oldJson = parseGames(oldHtml);
+const map = json.ownersByBggId || {};
+
+function ownersFor(id) {
+  const row = map[String(id || "")];
+  return Array.isArray(row) ? row.slice() : [];
+}
+function orderOwners(list) {
+  return OWNER_NAMES.filter((name) => list.includes(name));
+}
+
+const games = {};
+for (const name of json.names) {
+  const slug = slugify(name);
+  const game = Object.assign({ name, slug }, json.enrich[slug] || {});
+  let gathered = ownersFor(game.bggId);
+  if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
+  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+    if (!gathered.includes("Cody")) gathered.push("Cody");
+  }
+  game.owners = orderOwners(gathered);
+  games[slug] = game;
+}
+
+const excludeBlock = html.match(/var PICK_CODY_VACATION_EXCLUDE = \{([\s\S]*?)\};/);
+assert(!!excludeBlock, "vacation exclude constant");
+const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
+
+const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
+assert(eligible.length === 161, "eligible " + eligible.length);
+const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
+assert(withDesc.length === 161, "desc count " + withDesc.length);
+const eligibleSlugs = new Set(eligible.map((game) => game.slug));
+for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
+
+const seenMechanics = new Set();
+const nullBest = [];
+for (const game of eligible) {
+  const picker = game.picker;
+  assert(typeof picker.desc === "string" && picker.desc.trim(), game.slug + " missing desc");
+  assert(sentences(picker.desc).length === 2, game.slug + " sentences " + sentences(picker.desc).length);
+  assert(MECHANICS.includes(picker.mechanic), game.slug + " mechanic " + picker.mechanic);
+  seenMechanics.add(picker.mechanic);
+  assert(BOX_RE.test(picker.box), game.slug + " box " + picker.box);
+  if (picker.best == null) nullBest.push(game.slug);
+  else assert(typeof picker.best === "string" && picker.best.trim(), game.slug + " best " + JSON.stringify(picker.best));
+  assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(picker.desc), game.slug + " names an owner");
+  assert(!picker.desc.includes("  "), game.slug + " double space");
+  assert(!/[\r\n]/.test(picker.desc), game.slug + " newline");
+}
+assert(seenMechanics.size === MECHANICS.length, "mechanics seen " + [...seenMechanics].sort().join(", "));
+for (const label of MECHANICS) assert(seenMechanics.has(label), "missing mechanic " + label);
+nullBest.sort();
+assert(nullBest.join() === NO_BEST.join(), "null best " + nullBest.join(","));
+
+const flip = playerSpan("3–18");
+assert(flip && flip.min === 3 && flip.max === 18 && !flip.open, "flip-7 span");
+for (const pick of ["3", "4", "5", "6", "7"]) assert(countIncluded(flip, pick), "flip-7 matches " + pick);
+for (const pick of ["1", "2"]) assert(!countIncluded(flip, pick), "flip-7 skips " + pick);
+const wide = playerSpan("2–10");
+assert(wide && wide.min === 2 && wide.max === 10, "2–10 span");
+assert(!countIncluded(wide, "1") && countIncluded(wide, "2") && countIncluded(wide, "7"), "2–10 pills");
+const crowd = playerSpan("1–100");
+assert(crowd && crowd.min === 1 && crowd.max === 100, "1–100 span");
+assert(countIncluded(crowd, "1") && countIncluded(crowd, "7"), "1–100 pills");
+
+function core(entry) {
+  if (!entry || !entry.picker) return { blurb: undefined, kinds: undefined };
+  return { blurb: entry.picker.blurb, kinds: entry.picker.kinds };
+}
+const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
+for (const slug of slugs) {
+  const oldEntry = oldJson.enrich[slug];
+  const entry = json.enrich[slug];
+  assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
+  if (!oldEntry || !entry) {
+    assert(false, slug + " enrich added or removed");
+    continue;
+  }
+  const copy = JSON.parse(JSON.stringify(entry));
+  if (copy.picker) {
+    delete copy.picker.desc;
+    delete copy.picker.mechanic;
+    delete copy.picker.box;
+    delete copy.picker.best;
+  }
+  if (slug === "kingdomino-origins") {
+    copy.bggId = oldEntry.bggId;
+    copy.bgStatsUrl = oldEntry.bgStatsUrl;
+    delete copy.weight;
+    delete copy.bggRating;
+  }
+  assert(JSON.stringify(copy) === JSON.stringify(oldEntry), slug + " catalog fields changed");
+}
+
+const origins = json.enrich["kingdomino-origins"];
+assert(origins.bggId === "340041", "kingdomino id " + origins.bggId);
+assert(origins.weight === 1.93, "kingdomino weight " + origins.weight);
+assert(origins.bggRating === 7.44, "kingdomino rating " + origins.bggRating);
+assert(origins.bgStatsUrl === "https://app.bgstatsapp.com/addPlay.html?gameId=340041", "kingdomino stats url");
+assert(!html.includes("329438"), "old kingdomino id remains");
+assert(JSON.stringify(games["kingdomino-origins"].owners) === '["Cody"]', "kingdomino owners");
+for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "critters-at-war-flies-lies-and-supplies"]) {
+  assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
+}
+
+const previousVersion = ["2026", "11", "21", "67"].join(".");
+assert(!html.includes(previousVersion), "index still says the previous version");
+const pinned = [
+  "sw.js",
+  "tests/components.mjs",
+  "tests/character-aids.mjs",
+  "tests/selection.mjs",
+  "tests/check-rules-questions.mjs",
+  "tests/check-sourced-notes.mjs",
+  "tests/expansion-guide.mjs",
+  "tests/hard-scan-indexes.mjs",
+  "tests/check-collection-gaps.mjs",
+  "tests/gameday-rules.mjs",
+  "tests/check-whose-games.mjs",
+  "tests/catalog-filters.spec.mjs",
+  "tests/game-night.spec.mjs"
+];
+for (const file of pinned) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  const previousEscaped = ["2026", "11", "21", "67"].join("\\.");
+  assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
+  assert(text.includes("2026.11.21.68") || text.includes("2026\\.11\\.21\\.68"), file + " missing .68");
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log("picker card data ok (" + eligible.length + " cards, " + MECHANICS.length + " mechanics)");

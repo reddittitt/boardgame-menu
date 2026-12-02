@@ -203,7 +203,7 @@ check(
 check(
   "catalog weight",
   hiddenMissingNote(hiddenMissingCounts(catalog, { players: "", best: false, time: "", weight: "light", who: [] }, ""), false),
-  "26 games hidden (no weight)"
+  "25 games hidden (no weight)"
 );
 check(
   "catalog search",
@@ -211,7 +211,7 @@ check(
   "2 games hidden (no weight)"
 );
 const combined = hiddenMissingCounts(catalog, { players: "2", best: false, time: "under30", weight: "light", who: [] }, "");
-check("catalog combined", hiddenMissingNote(combined, false), "12 games hidden (no play time or weight)");
+check("catalog combined", hiddenMissingNote(combined, false), "11 games hidden (no play time or weight)");
 
 if (failed) {
   console.error(failed + " check(s) failed");
