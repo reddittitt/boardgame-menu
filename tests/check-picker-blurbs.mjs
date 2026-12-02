@@ -177,7 +177,6 @@ const DASH_WEIGHT = [
   "explorers-of-navoria",
   "finspan",
   "fractured-sky",
-  "kingdomino-origins",
   "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper"
 ];
 const DASH_RATING = DASH_WEIGHT.filter((slug) => slug !== "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper");
