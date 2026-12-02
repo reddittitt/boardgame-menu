@@ -239,7 +239,8 @@
   .quick-search-results a:hover { background:color-mix(in srgb, var(--accent) 16%, transparent); }
   .all-games-bar { margin:0 0 4px; }
   main:has(a.back-link[href="#/"]) .all-games-bar,
-  main:has(a.back-link[href^="#/pick"]) .all-games-bar { display:none; }
+  main:has(a.back-link[href^="#/pick"]) .all-games-bar,
+  main:has(article.detail a.back-link[href^="#/lists"]) .all-games-bar { display:none; }
   .all-games-bar a.home {
     display:inline-flex;
     align-items:center;
@@ -251,6 +252,83 @@
     font-size:0.92rem;
   }
   .all-games-bar a.home:hover { text-decoration:underline; }
+  .all-games-bar a.lists-entry {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:6px 2px;
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+  }
+  .all-games-bar a.lists-entry:hover { text-decoration:underline; }
+  .all-games-bar a.lists-entry[aria-current="page"] {
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .lists-index, .lists-page { min-width:0; max-width:100%; }
+  .lists-index h1, .lists-page h1 { margin:0 0 6px; font-size:1.6rem; }
+  .lists-lead, .lists-definition, .lists-foot, .lists-rule, .lists-who-hint, .lists-status, .lists-missing {
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.4;
+  }
+  .lists-cards { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .lists-card {
+    display:block;
+    min-height:44px;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--card);
+    color:inherit;
+    text-decoration:none;
+  }
+  .lists-card h2 { margin:0 0 4px; font-size:1.05rem; }
+  .lists-card p { margin:0; color:var(--muted); font-size:15px; line-height:1.4; }
+  .lists-count { margin-top:6px; font-weight:700; color:var(--fg); }
+  .lists-credits { margin:0 0 12px; }
+  .lists-credits summary, .list-more summary {
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .lists-credits a, .list-note a { overflow-wrap:anywhere; }
+  .lists-credit-group h2 { margin:12px 0 4px; font-size:1rem; }
+  .lists-credit-group ul { margin:0 0 8px; padding-left:1.2rem; }
+  .lists-sort-row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 8px;
+    min-width:0;
+  }
+  .lists-sort-row label { font-weight:700; font-size:16px; }
+  #lists-sort {
+    min-height:44px;
+    flex:1 1 auto;
+    min-width:0;
+    max-width:100%;
+    font:inherit;
+    font-size:16px;
+  }
+  .lists-page .collection-filter button { min-height:44px; font-size:16px; }
+  .list-game { min-width:0; }
+  .list-note {
+    margin:2px 0 0;
+    font-size:13px;
+    line-height:1.35;
+    color:var(--muted);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .list-more { margin:0 0 8px; font-size:13px; color:var(--muted); }
 
   .header-home-link {
     display:flex;
@@ -4789,7 +4867,7 @@
 <dialog id="play-tonight-dialog" class="play-tonight-dialog" aria-labelledby="play-tonight-title"></dialog>
 
 <main>
-  <p class="all-games-bar"><a class="home" href="#/">All Games</a><a class="night-entry" href="#/night">What should we play?</a><a class="night-entry pick-entry" href="#/pick">New to games? Find one to play</a></p>
+  <p class="all-games-bar"><a class="home" href="#/">All Games</a><a class="lists-entry" href="#/lists">Lists</a><a class="night-entry" href="#/night">What should we play?</a><a class="night-entry pick-entry" href="#/pick">New to games? Find one to play</a></p>
   <div id="app"><noscript>JavaScript required.</noscript></div>
 </main>
 
@@ -189049,9 +189127,12 @@
 
   var collectionView = "all";
 
-  function inCollectionView(game) {
-    if (collectionView === "group") return game.group === true;
-    if (collectionView === "mine") {
+  function inCollectionView(game, view) {
+    /* Array.filter passes the index as the second argument. Only an explicit
+       collection name overrides the All Games toggle. */
+    var mode = (view === "all" || view === "group" || view === "mine") ? view : collectionView;
+    if (mode === "group") return game.group === true;
+    if (mode === "mine") {
       if (game.mine === true) return true;
       if (game.group === true) return false;
       return true;
@@ -189627,32 +189708,73 @@
     refreshTonight(false);
   }
 
-  function renderList() {
-    detailSlug = "";
-    clearGameAccent();
-    var linkedCollection = collectionFromHash();
-    if (linkedCollection) collectionView = linkedCollection;
-    appEl.innerHTML =
-      '<a class="game-day-entry" href="./game-day.html">' +
-        '<span class="game-day-entry-kicker">Monthly Game Day</span>' +
-        '<span class="game-day-entry-title">One Saturday a month, 3–9 PM</span>' +
-        '<span class="game-day-entry-sub">RSVP for your family and sign up for food</span>' +
-      "</a>" +
-      '<section id="recently-opened" class="recent-row" hidden>' +
-        '<div class="recent-row-head">' +
-          '<h2>Recently opened</h2>' +
-          '<button type="button" id="recent-clear">Clear recent</button>' +
-        '</div>' +
-        '<div id="recently-opened-list" class="recent-list"></div>' +
-      '</section>' +
+  function matchesFacets(game, picks) {
+    if (picks.players) {
+      var source = picks.best ? (game.playerPoll && game.playerPoll.best) : game.players;
+      if (!countIncluded(playerSpan(source), picks.players)) return false;
+    }
+    if (picks.time) {
+      var time = playMinutes(game, parseInt(picks.players, 10) || 0);
+      if (!timeHits(time, picks.time)) return false;
+    }
+    if (picks.weight) {
+      if (weightBand(game.weight) !== picks.weight) return false;
+    }
+    if (!matchesOwners(game, picks.who)) return false;
+    return true;
+  }
+  function refreshFacetVisibility(scoped) {
+    var hasPlayers = false;
+    var hasBest = false;
+    var hasTime = false;
+    var hasWeight = false;
+    scoped.forEach(function (game) {
+      if (playerSpan(game.players)) hasPlayers = true;
+      if (playerSpan(game.playerPoll && game.playerPoll.best)) hasBest = true;
+      if (playMinutes(game, 0)) hasTime = true;
+      if (weightBand(game.weight)) hasWeight = true;
+    });
+    var playerFacet = document.querySelector('.catalog-facet[data-facet="players"]');
+    var timeFacet = document.querySelector('.catalog-facet[data-facet="time"]');
+    var weightFacet = document.querySelector('.catalog-facet[data-facet="weight"]');
+    var bestChip = document.querySelector('.filter-chip[data-facet="best"]');
+    if (playerFacet) playerFacet.hidden = !(hasPlayers || hasBest);
+    if (timeFacet) timeFacet.hidden = !hasTime;
+    if (weightFacet) weightFacet.hidden = !hasWeight;
+    if (bestChip) bestChip.hidden = !hasBest;
+  }
+  function paintFilterChips(state, summaryEl) {
+    Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
+      var facet = btn.getAttribute("data-facet");
+      var value = btn.getAttribute("data-value");
+      var on = facet === "who"
+        ? state.who.indexOf(value) !== -1
+        : facet === "best" ? !!state.best : state[facet] === value;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (summaryEl) summaryEl.textContent = filterSummary(state);
+  }
+  function applyFilterChip(state, facet, value) {
+    if (facet === "who") {
+      var at = state.who.indexOf(value);
+      if (at === -1) state.who.push(value);
+      else state.who.splice(at, 1);
+      state.who = orderOwners(state.who);
+    } else if (facet === "best") state.best = !state.best;
+    else if (state[facet] === value) state[facet] = "";
+    else state[facet] = value;
+    return state;
+  }
+  function catalogBrowseHtml(view, extra) {
+    return (
       '<div class="search-bar">' +
         '<input id="search" placeholder="Search your collection..." aria-label="Search games" autocomplete="off" enterkeyhint="search">' +
         '<button type="button" id="search-clear" hidden>Clear</button>' +
       "</div>" +
       '<div class="collection-filter" role="group" aria-label="Collection">' +
-        '<button type="button" data-collection="all" aria-pressed="' + (collectionView === "all" ? "true" : "false") + '">All</button>' +
-        '<button type="button" data-collection="group" aria-pressed="' + (collectionView === "group" ? "true" : "false") + '">Group</button>' +
-        '<button type="button" data-collection="mine" aria-pressed="' + (collectionView === "mine" ? "true" : "false") + '">My games</button>' +
+        '<button type="button" data-collection="all" aria-pressed="' + (view === "all" ? "true" : "false") + '">All</button>' +
+        '<button type="button" data-collection="group" aria-pressed="' + (view === "group" ? "true" : "false") + '">Group</button>' +
+        '<button type="button" data-collection="mine" aria-pressed="' + (view === "mine" ? "true" : "false") + '">My games</button>' +
       "</div>" +
       '<div class="catalog-filters">' +
         '<div class="catalog-filter-head">' +
@@ -189706,9 +189828,32 @@
           "</div>" +
         "</div>" +
       "</div>" +
+      (extra || "") +
       '<p id="search-count" class="search-count" aria-live="polite"></p>' +
       '<p id="filter-hidden" class="filter-hidden" aria-live="polite"></p>' +
-      '<section id="game-grid" class="grid"></section>';
+      '<section id="game-grid" class="grid"></section>'
+    );
+  }
+
+  function renderList() {
+    detailSlug = "";
+    clearGameAccent();
+    var linkedCollection = collectionFromHash();
+    if (linkedCollection) collectionView = linkedCollection;
+    appEl.innerHTML =
+      '<a class="game-day-entry" href="./game-day.html">' +
+        '<span class="game-day-entry-kicker">Monthly Game Day</span>' +
+        '<span class="game-day-entry-title">One Saturday a month, 3–9 PM</span>' +
+        '<span class="game-day-entry-sub">RSVP for your family and sign up for food</span>' +
+      "</a>" +
+      '<section id="recently-opened" class="recent-row" hidden>' +
+        '<div class="recent-row-head">' +
+          '<h2>Recently opened</h2>' +
+          '<button type="button" id="recent-clear">Clear recent</button>' +
+        '</div>' +
+        '<div id="recently-opened-list" class="recent-list"></div>' +
+      '</section>' +
+      catalogBrowseHtml(collectionView);
 
     mountPlayTonight();
     bindCatalogSwipe();
@@ -189728,51 +189873,8 @@
     var gridToken = 0;
     var state = filtersFromHash() || readStoredFilters();
 
-    function matchesFacets(game, picks) {
-      if (picks.players) {
-        var source = picks.best ? (game.playerPoll && game.playerPoll.best) : game.players;
-        if (!countIncluded(playerSpan(source), picks.players)) return false;
-      }
-      if (picks.time) {
-        var time = playMinutes(game, parseInt(picks.players, 10) || 0);
-        if (!timeHits(time, picks.time)) return false;
-      }
-      if (picks.weight) {
-        if (weightBand(game.weight) !== picks.weight) return false;
-      }
-      if (!matchesOwners(game, picks.who)) return false;
-      return true;
-    }
-    function refreshFacetVisibility(scoped) {
-      var hasPlayers = false;
-      var hasBest = false;
-      var hasTime = false;
-      var hasWeight = false;
-      scoped.forEach(function (game) {
-        if (playerSpan(game.players)) hasPlayers = true;
-        if (playerSpan(game.playerPoll && game.playerPoll.best)) hasBest = true;
-        if (playMinutes(game, 0)) hasTime = true;
-        if (weightBand(game.weight)) hasWeight = true;
-      });
-      var playerFacet = document.querySelector('.catalog-facet[data-facet="players"]');
-      var timeFacet = document.querySelector('.catalog-facet[data-facet="time"]');
-      var weightFacet = document.querySelector('.catalog-facet[data-facet="weight"]');
-      var bestChip = document.querySelector('.filter-chip[data-facet="best"]');
-      if (playerFacet) playerFacet.hidden = !(hasPlayers || hasBest);
-      if (timeFacet) timeFacet.hidden = !hasTime;
-      if (weightFacet) weightFacet.hidden = !hasWeight;
-      if (bestChip) bestChip.hidden = !hasBest;
-    }
     function paintPressed() {
-      Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
-        var facet = btn.getAttribute("data-facet");
-        var value = btn.getAttribute("data-value");
-        var on = facet === "who"
-          ? state.who.indexOf(value) !== -1
-          : facet === "best" ? !!state.best : state[facet] === value;
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (summaryEl) summaryEl.textContent = filterSummary(state);
+      paintFilterChips(state, summaryEl);
     }
     function persistFilters() {
       writeStoredFilters(state);
@@ -189875,14 +189977,7 @@
       btn.addEventListener("click", function() {
         var facet = btn.getAttribute("data-facet");
         var value = btn.getAttribute("data-value");
-        if (facet === "who") {
-          var at = state.who.indexOf(value);
-          if (at === -1) state.who.push(value);
-          else state.who.splice(at, 1);
-          state.who = orderOwners(state.who);
-        } else if (facet === "best") state.best = !state.best;
-        else if (state[facet] === value) state[facet] = "";
-        else state[facet] = value;
+        applyFilterChip(state, facet, value);
         persistFilters();
         updateGrid(search.value);
       });
@@ -192619,7 +192714,7 @@
     if (url.origin !== window.location.origin) return false;
     var dest = "";
     if (hrefAttr.charAt(0) === "#") {
-      if (gamePathnameSlug() && (hrefAttr === "#/" || hrefAttr.indexOf("#/?") === 0 || hrefAttr === "#/night" || hrefAttr.indexOf("#/night?") === 0 || hrefAttr === "#/pick" || hrefAttr.indexOf("#/pick?") === 0 || hrefAttr === "#/pick/results" || hrefAttr.indexOf("#/pick/results?") === 0 || hrefAttr === "#/bags" || hrefAttr.indexOf("#/bags?") === 0 || hrefAttr.indexOf("#/game/") === 0)) {
+      if (gamePathnameSlug() && (hrefAttr === "#/" || hrefAttr.indexOf("#/?") === 0 || hrefAttr === "#/night" || hrefAttr.indexOf("#/night?") === 0 || hrefAttr === "#/pick" || hrefAttr.indexOf("#/pick?") === 0 || hrefAttr === "#/pick/results" || hrefAttr.indexOf("#/pick/results?") === 0 || hrefAttr === "#/bags" || hrefAttr.indexOf("#/bags?") === 0 || isListsHref(hrefAttr) || hrefAttr.indexOf("#/game/") === 0)) {
         dest = (basePath() || "") + "/" + hrefAttr;
       }
     } else if (gamePathnameSlug(url.pathname)) {
@@ -192633,6 +192728,7 @@
     var current = window.location.pathname + window.location.search + window.location.hash;
     if (current !== dest) {
       notePickerNavigation(link, url, hrefAttr);
+      noteListsNavigation(link, url, hrefAttr);
       var toPath = window.location.pathname;
       try { toPath = new URL(dest, window.location.href).pathname; } catch (err) {}
       pageMotion = classifyMotion(window.location.pathname, toPath);
@@ -197334,7 +197430,7 @@
     var characterAidSlotHtml = characterList(g).some(characterHasAid)
       ? '<div id="character-aids-slot"></div>'
       : "";
-    var backLinkHtml = pickerBackLinkHtml();
+    var backLinkHtml = gameBackLinkHtml();
 
     syncHeaderOffset();
     appEl.innerHTML =
@@ -198039,6 +198135,598 @@
     return { slug: slug, expansions: [] };
   }
 
+  /* lists:start */
+  var LISTS_BASIS_RANK = { named: 0, similar: 1, criteria: 2 };
+
+  function listsBlankFacet(value) {
+    var text = String(value == null ? "" : value).trim();
+    return !text || /^(none|varies|n\/a|unknown|—|-)$/i.test(text);
+  }
+  function listsPlayerSpan(value) {
+    if (listsBlankFacet(value)) return null;
+    var text = String(value).trim();
+    var nums = text.match(/\d+/g);
+    if (!nums) return null;
+    var values = nums.map(Number);
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    var open = /(\+|or more|and up)/i.test(text);
+    if (open) max = Math.max(max, 99);
+    return { min: min, max: max, open: open };
+  }
+  function listsPlayMinutes(game, pickedPlayers) {
+    if (!game) return null;
+    if (!listsBlankFacet(game.time)) {
+      var text = String(game.time).trim();
+      var nums = text.match(/\d+(?:\.\d+)?/g);
+      if (nums) {
+        var values = nums.map(Number).filter(function (n) { return isFinite(n); });
+        if (values.length) {
+          var min = Math.min.apply(null, values);
+          var max = Math.max.apply(null, values);
+          if (/\bper\s+player\b/i.test(text)) {
+            var span = listsPlayerSpan(game.players);
+            var count = pickedPlayers || 0;
+            if (count) return { min: min * count, max: max * count };
+            if (!span) return null;
+            var hi = span.open ? Math.max(span.min, 12) : span.max;
+            return { min: min * span.min, max: max * hi };
+          }
+          return { min: min, max: max };
+        }
+      }
+    }
+    var bgg = game.bggTime;
+    if (!bgg || typeof bgg !== "object") return null;
+    var bmin = Number(bgg.min);
+    var bmax = Number(bgg.max);
+    if (!isFinite(bmin) || !isFinite(bmax) || bmin <= 0 || bmax < bmin) return null;
+    return { min: bmin, max: bmax };
+  }
+  function listsByName(a, b) {
+    return a.name.localeCompare(b.name);
+  }
+  function listsSortMetric(row, sort) {
+    if (sort === "rating") {
+      var rating = typeof row.bggRating === "number" ? row.bggRating : parseFloat(row.bggRating);
+      return isFinite(rating) ? rating : null;
+    }
+    if (sort === "light") {
+      var weight = typeof row.weight === "number" ? row.weight : parseFloat(row.weight);
+      return isFinite(weight) ? weight : null;
+    }
+    if (sort === "time") {
+      var span = listsPlayMinutes(row, 0);
+      if (!span || !(span.min <= span.max)) return null;
+      return span.min;
+    }
+    return null;
+  }
+  function listsSorted(rows, sort) {
+    var copy = (rows || []).slice();
+    var mode = sort || "name";
+    copy.sort(function (a, b) {
+      if (mode === "named") {
+        var ra = Object.prototype.hasOwnProperty.call(LISTS_BASIS_RANK, a.basis) ? LISTS_BASIS_RANK[a.basis] : 9;
+        var rb = Object.prototype.hasOwnProperty.call(LISTS_BASIS_RANK, b.basis) ? LISTS_BASIS_RANK[b.basis] : 9;
+        if (ra !== rb) return ra - rb;
+        return listsByName(a, b);
+      }
+      if (mode === "rating" || mode === "light" || mode === "time") {
+        var va = listsSortMetric(a, mode);
+        var vb = listsSortMetric(b, mode);
+        var ma = va == null;
+        var mb = vb == null;
+        if (ma !== mb) return ma ? 1 : -1;
+        if (!ma && va !== vb) return mode === "rating" ? vb - va : va - vb;
+        return listsByName(a, b);
+      }
+      return listsByName(a, b);
+    });
+    return copy;
+  }
+  function listsCategoryRows(category, gamesBySlug) {
+    var rows = [];
+    ((category && category.games) || []).forEach(function (entry) {
+      var game = gamesBySlug && gamesBySlug[entry.slug];
+      if (!game) return;
+      rows.push({
+        slug: entry.slug,
+        basis: entry.basis || "",
+        lists: Array.isArray(entry.lists) ? entry.lists : [],
+        name: game.name,
+        bggRating: game.bggRating,
+        weight: game.weight,
+        time: game.time,
+        bggTime: game.bggTime,
+        players: game.players,
+        game: game
+      });
+    });
+    return rows;
+  }
+  function listsBasisCounts(entries) {
+    var counts = { total: 0, named: 0, similar: 0, criteria: 0 };
+    (entries || []).forEach(function (entry) {
+      counts.total += 1;
+      var basis = entry && entry.basis;
+      if (basis === "named" || basis === "similar" || basis === "criteria") counts[basis] += 1;
+    });
+    return counts;
+  }
+  function listsIndexCountText(category) {
+    var counts = category && category.counts ? category.counts : {};
+    var total = Number(counts.total);
+    if (!isFinite(total)) total = 0;
+    var named = Number(counts.named);
+    if (!isFinite(named)) named = 0;
+    var similar = Number(counts.similar);
+    if (!isFinite(similar)) similar = 0;
+    var text = total + " games";
+    if (named + similar > 0) text += " \u00b7 " + named + " on creator lists";
+    return text;
+  }
+  function listsNoteParts(basis, item, sources) {
+    var source = sources && item && sources[item.source];
+    if (!source || (basis !== "named" && basis !== "similar")) return null;
+    var title = String(source.title || "");
+    var creator = String(source.creator || "");
+    var prefix = basis === "similar"
+      ? "Similar to \u201c" + String(item.listed_as || "") + "\u201d on " + creator + ": "
+      : "On " + creator + ": ";
+    return {
+      text: prefix + title,
+      prefix: prefix,
+      title: title,
+      url: String(source.url || "")
+    };
+  }
+  function listsNoteLines(entry, sources) {
+    if (!entry || entry.basis === "criteria") return [];
+    var lines = [];
+    (entry.lists || []).forEach(function (item) {
+      var part = listsNoteParts(entry.basis, item, sources);
+      if (part && part.text) lines.push(part);
+    });
+    return lines;
+  }
+  function listsWhoHint(names) {
+    if (!names || !names.length) return "";
+    return "Showing games on this list that " + names.join(" or ") + " also own.";
+  }
+  function listsRuleText(category) {
+    var rule = String(category && category.rule || "");
+    if (!rule) return "";
+    var hasCriteria = ((category && category.games) || []).some(function (game) {
+      return game && game.basis === "criteria";
+    });
+    if (!hasCriteria) return "";
+    return "Games without an \"On \u2026\" note were added because they fit the rule. " + rule;
+  }
+  function listsCreditGroups(category, sources) {
+    var creators = [];
+    var creatorIndex = {};
+    var publications = [];
+    ((category && category.sources) || []).forEach(function (id) {
+      var source = sources && sources[id];
+      if (!source) return;
+      var item = {
+        id: id,
+        title: String(source.title || ""),
+        url: String(source.url || ""),
+        creator: String(source.creator || "")
+      };
+      if (source.kind === "publication") {
+        publications.push(item);
+        return;
+      }
+      var key = item.creator;
+      if (creatorIndex[key] == null) {
+        creatorIndex[key] = creators.length;
+        creators.push({ creator: key, items: [] });
+      }
+      creators[creatorIndex[key]].items.push(item);
+    });
+    return { creators: creators, publications: publications };
+  }
+  /* lists:end */
+
+  var listsData = null;
+  var listsDataPromise = null;
+  var listsRenderToken = 0;
+  var LISTS_RETURN_KEY = "bgq_lists_return";
+  var pendingListsScroll = null;
+
+  function loadListsData() {
+    if (listsData) return Promise.resolve(listsData);
+    if (listsDataPromise) return listsDataPromise;
+    listsDataPromise = fetch((basePath() || "") + "/data/lists.json").then(function (res) {
+      if (!res.ok) throw new Error("lists");
+      return res.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.categories) || !data.sources) throw new Error("lists");
+      listsData = data;
+      return data;
+    }).catch(function (err) {
+      listsDataPromise = null;
+      throw err;
+    });
+    return listsDataPromise;
+  }
+  function listsCategoryById(data, id) {
+    id = String(id || "").toLowerCase();
+    if (!id || !data) return null;
+    var cats = data.categories || [];
+    for (var i = 0; i < cats.length; i++) {
+      if (String(cats[i].id || "").toLowerCase() === id) return cats[i];
+    }
+    return null;
+  }
+  function isListsHref(href) {
+    href = String(href || "");
+    return href === "#/lists" || href.indexOf("#/lists?") === 0 || href.indexOf("#/lists/") === 0;
+  }
+  function listsSortFromHash() {
+    var hash = window.location.hash || "";
+    if (hash.indexOf("?") < 0) return "name";
+    var sort = new URLSearchParams(hash.split("?")[1] || "").get("sort") || "";
+    if (sort === "named" || sort === "rating" || sort === "light" || sort === "time") return sort;
+    return "name";
+  }
+  function writeListsHash(id, state, view, sort) {
+    var params = new URLSearchParams();
+    if (state.players) params.set("players", state.players);
+    if (state.best) params.set("best", "1");
+    if (state.time) params.set("time", state.time);
+    if (state.weight) params.set("weight", state.weight);
+    if (state.who && state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
+    if (state.q) params.set("q", state.q);
+    if (view === "group" || view === "mine") params.set("collection", view);
+    if (sort && sort !== "name") params.set("sort", sort);
+    var qs = params.toString();
+    var nextHash = "#/lists/" + id + (qs ? "?" + qs : "");
+    var next = window.location.pathname + window.location.search + nextHash;
+    if ((window.location.pathname + window.location.search + window.location.hash) !== next) {
+      history.replaceState(null, "", next);
+    }
+  }
+  function listsNoteHtml(entry, sources) {
+    var lines = listsNoteLines(entry, sources);
+    if (!lines.length) return "";
+    function one(part) {
+      return escapeHtml(part.prefix) + '<a href="' + escapeHtml(part.url) + '" target="_blank" rel="noopener">' + escapeHtml(part.title) + "</a>";
+    }
+    var html = '<p class="list-note">' + one(lines[0]) + "</p>";
+    if (lines.length > 1) {
+      var extra = lines.length - 1;
+      html += '<details class="list-more"><summary>+' + extra + " more lists</summary>";
+      for (var i = 1; i < lines.length; i++) html += '<p class="list-note">' + one(lines[i]) + "</p>";
+      html += "</details>";
+    }
+    return html;
+  }
+  function listsCreditsHtml(category, sources) {
+    var groups = listsCreditGroups(category, sources);
+    var count = (category.sources || []).length;
+    var html = '<details class="lists-credits"><summary>Lists behind this page (' + count + ")</summary>";
+    groups.creators.forEach(function (group) {
+      html += '<section class="lists-credit-group"><h2>' + escapeHtml(group.creator) + "</h2><ul>";
+      group.items.forEach(function (item) {
+        html += '<li><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></li>";
+      });
+      html += "</ul></section>";
+    });
+    if (groups.publications.length) {
+      html += '<section class="lists-credit-group"><h2>Also from sites</h2><ul>';
+      groups.publications.forEach(function (item) {
+        html += '<li><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></li>";
+      });
+      html += "</ul></section>";
+    }
+    html += "</details>";
+    return html;
+  }
+  function listsSortHtml(sort) {
+    function opt(value, label) {
+      return '<option value="' + value + '"' + (sort === value ? " selected" : "") + ">" + escapeHtml(label) + "</option>";
+    }
+    return '<div class="lists-sort-row">' +
+      '<label for="lists-sort">Sort</label>' +
+      '<select id="lists-sort">' +
+        opt("name", "Name A to Z") +
+        opt("named", "Named on lists first") +
+        opt("rating", "BGG rating, highest first") +
+        opt("light", "Weight, lightest first") +
+        opt("time", "Play time, shortest first") +
+      "</select></div>";
+  }
+  function listsIndexHtml(data, missing) {
+    var cards = (data.categories || []).map(function (category) {
+      return '<li><a class="lists-card" href="#/lists/' + escapeHtml(category.id) + '">' +
+        "<h2>" + escapeHtml(category.title) + "</h2>" +
+        "<p>" + escapeHtml(category.definition) + "</p>" +
+        '<p class="lists-count">' + escapeHtml(listsIndexCountText(category)) + "</p>" +
+      "</a></li>";
+    }).join("");
+    return (missing ? '<p class="lists-missing">That list does not exist.</p>' : "") +
+      '<article class="lists-index">' +
+        "<h1>Lists</h1>" +
+        '<p class="lists-lead">Curated groups of games from our collection, with the creator lists behind them.</p>' +
+        '<ul class="lists-cards">' + cards + "</ul>" +
+        '<p class="lists-foot">Lists use only games in our collection. "On \u2026" means a creator\'s list named the game.</p>' +
+      "</article>";
+  }
+  function paintListsError(listId) {
+    document.title = "Lists \u00b7 Board Game Quick";
+    appEl.innerHTML = '<p class="lists-status">Could not load lists. <a href="' + (listId ? "#/lists/" + escapeHtml(listId) : "#/lists") + '" id="lists-retry">Retry</a></p>';
+    var retry = document.getElementById("lists-retry");
+    if (!retry) return;
+    retry.addEventListener("click", function (event) {
+      event.preventDefault();
+      listsData = null;
+      listsDataPromise = null;
+      renderLists(listId, null, null);
+    });
+  }
+  function paintListsIndex(data, missing) {
+    document.title = "Lists \u00b7 Board Game Quick";
+    appEl.innerHTML = listsIndexHtml(data, missing);
+  }
+  function paintListsCategory(category, sources, restoreY) {
+    document.title = category.title + " \u00b7 Board Game Quick";
+    var rows = listsCategoryRows(category, DATA);
+    var state = filtersFromHash() || emptyFilters();
+    var view = collectionFromHash() || "all";
+    var sort = listsSortFromHash();
+    var rule = listsRuleText(category);
+    appEl.innerHTML =
+      '<article class="lists-page">' +
+        '<p class="page-back"><a class="back-link" href="#/lists">\u2190 Lists</a></p>' +
+        "<h1>" + escapeHtml(category.title) + "</h1>" +
+        '<p class="lists-definition">' + escapeHtml(category.definition) + "</p>" +
+        listsCreditsHtml(category, sources) +
+        (rule ? '<p class="lists-rule">' + escapeHtml(rule) + "</p>" : "") +
+        catalogBrowseHtml(view, listsSortHtml(sort) + '<p id="lists-who-hint" class="lists-who-hint" hidden></p>') +
+      "</article>";
+    var grid = document.getElementById("game-grid");
+    var search = document.getElementById("search");
+    var clearBtn = document.getElementById("search-clear");
+    var countEl = document.getElementById("search-count");
+    var hiddenEl = document.getElementById("filter-hidden");
+    var summaryEl = document.getElementById("filter-summary");
+    var catalogClear = document.getElementById("catalog-clear");
+    var filterToggle = document.getElementById("filter-toggle");
+    var filterPanel = document.getElementById("catalog-filter-panel");
+    var hintEl = document.getElementById("lists-who-hint");
+    var sortEl = document.getElementById("lists-sort");
+    var total = category.counts && category.counts.total != null ? category.counts.total : rows.length;
+    function persist() {
+      writeListsHash(category.id, state, view, sort);
+    }
+    function updateGrid() {
+      var scopedRows = rows.filter(function (row) { return inCollectionView(row.game, view); });
+      refreshFacetVisibility(scopedRows.map(function (row) { return row.game; }));
+      var shown = scopedRows.filter(function (row) {
+        return matchesFacets(row.game, state) && textHits(row.game, state.q);
+      });
+      shown = listsSorted(shown, sort);
+      var narrowed = !!(state.q || filtersActive(state) || view !== "all");
+      if (countEl) {
+        countEl.textContent = narrowed
+          ? (shown.length + " of " + total + " games")
+          : (shown.length + " games");
+      }
+      paintFilterChips(state, summaryEl);
+      if (hintEl) {
+        var hint = listsWhoHint(state.who);
+        hintEl.textContent = hint;
+        hintEl.hidden = !hint;
+      }
+      if (hiddenEl) {
+        hiddenEl.textContent = hiddenMissingNote(hiddenMissingCounts(scopedRows.map(function (row) { return row.game; }), state, state.q), !!(state.best && state.players));
+      }
+      if (catalogClear) catalogClear.hidden = !filtersActive(state);
+      if (clearBtn) clearBtn.hidden = !state.q;
+      if (!grid) return;
+      if (!shown.length) {
+        grid.innerHTML = '<p class="empty-note">No games match.</p>';
+        return;
+      }
+      grid.innerHTML = shown.map(function (row) {
+        return '<div class="list-game">' + listRow(row.game) + listsNoteHtml(row, sources) + "</div>";
+      }).join("");
+    }
+    if (search) search.value = state.q;
+    bindCatalogSwipe();
+    persist();
+    updateGrid();
+    var searchTimer = 0;
+    if (search) {
+      search.addEventListener("input", function (event) {
+        state.q = event.target.value;
+        persist();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(updateGrid, 80);
+      });
+    }
+    if (clearBtn && search) {
+      clearBtn.addEventListener("click", function () {
+        clearTimeout(searchTimer);
+        state.q = "";
+        search.value = "";
+        persist();
+        updateGrid();
+        search.focus();
+      });
+    }
+    if (catalogClear) {
+      catalogClear.addEventListener("click", function () {
+        clearTimeout(searchTimer);
+        state.players = "";
+        state.best = false;
+        state.time = "";
+        state.weight = "";
+        state.who = [];
+        state.q = "";
+        if (search) search.value = "";
+        persist();
+        updateGrid();
+        if (filterToggle) filterToggle.focus();
+      });
+    }
+    if (filterToggle && filterPanel) {
+      filterToggle.addEventListener("click", function () {
+        var open = filterToggle.getAttribute("aria-expanded") === "true";
+        filterToggle.setAttribute("aria-expanded", open ? "false" : "true");
+        filterPanel.hidden = open;
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilterChip(state, btn.getAttribute("data-facet"), btn.getAttribute("data-value"));
+        persist();
+        updateGrid();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".collection-filter button"), function (btn) {
+      btn.addEventListener("click", function () {
+        view = btn.getAttribute("data-collection") || "all";
+        Array.prototype.forEach.call(document.querySelectorAll(".collection-filter button"), function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        persist();
+        updateGrid();
+      });
+    });
+    if (sortEl) {
+      sortEl.addEventListener("change", function () {
+        var next = sortEl.value;
+        sort = (next === "named" || next === "rating" || next === "light" || next === "time") ? next : "name";
+        persist();
+        updateGrid();
+      });
+    }
+    if (restoreY == null) {
+      scrollPageToTop();
+      requestAnimationFrame(scrollPageToTop);
+    } else {
+      restoreListsScroll(restoreY);
+    }
+  }
+  function renderLists(listId, params, restoreY) {
+    var token = ++listsRenderToken;
+    var listsLink = document.querySelector(".all-games-bar a.lists-entry");
+    if (listsLink) listsLink.setAttribute("aria-current", "page");
+    function still() { return token === listsRenderToken; }
+    function paint(data) {
+      if (!still()) return;
+      var category = listsCategoryById(data, listId);
+      if (!listId) {
+        paintListsIndex(data, false);
+        if (restoreY == null) {
+          scrollPageToTop();
+          requestAnimationFrame(scrollPageToTop);
+        } else restoreListsScroll(restoreY);
+        return;
+      }
+      if (!category) {
+        paintListsIndex(data, true);
+        if (restoreY == null) {
+          scrollPageToTop();
+          requestAnimationFrame(scrollPageToTop);
+        } else restoreListsScroll(restoreY);
+        return;
+      }
+      paintListsCategory(category, data.sources || {}, restoreY);
+    }
+    if (listsData) {
+      paint(listsData);
+      return;
+    }
+    document.title = "Lists \u00b7 Board Game Quick";
+    appEl.innerHTML = '<p class="lists-status">Loading lists\u2026</p>';
+    loadListsData().then(function (data) {
+      if (!still()) return;
+      paint(data);
+    }, function () {
+      if (!still()) return;
+      paintListsError(listId);
+    });
+  }
+  function saveListsReturn() {
+    try {
+      sessionStorage.setItem(LISTS_RETURN_KEY, JSON.stringify({
+        hash: window.location.hash || "#/lists",
+        scrollY: window.scrollY || window.pageYOffset || 0,
+        at: Date.now()
+      }));
+    } catch (err) {}
+  }
+  function clearListsReturn() {
+    pendingListsScroll = null;
+    try { sessionStorage.removeItem(LISTS_RETURN_KEY); } catch (err) {}
+  }
+  function readListsReturn() {
+    try {
+      var raw = JSON.parse(sessionStorage.getItem(LISTS_RETURN_KEY) || "null");
+      if (!raw || typeof raw !== "object") return null;
+      var hash = String(raw.hash || "");
+      if (!isListsHref(hash)) return null;
+      var y = Number(raw.scrollY);
+      if (!isFinite(y) || y < 0) y = 0;
+      var at = Number(raw.at);
+      if (!isFinite(at) || at < 0) return null;
+      return { hash: hash, scrollY: y, at: at };
+    } catch (err) {
+      return null;
+    }
+  }
+  function armListsScrollRestore() {
+    var saved = readListsReturn();
+    pendingListsScroll = saved ? saved.scrollY : 0;
+  }
+  function restoreListsScroll(y) {
+    function apply() {
+      window.scrollTo(0, y);
+      var scroller = document.scrollingElement;
+      if (scroller) scroller.scrollTop = y;
+      document.documentElement.scrollTop = y;
+      document.body.scrollTop = y;
+    }
+    apply();
+    requestAnimationFrame(apply);
+  }
+  function forgetStaleListsReturn() {
+    if (!gamePathnameSlug()) return;
+    var type = "";
+    try {
+      var navs = performance.getEntriesByType("navigation");
+      type = navs && navs[0] ? navs[0].type : "";
+    } catch (err) {}
+    if (type === "navigate") clearListsReturn();
+  }
+  function noteListsNavigation(link, url, hrefAttr) {
+    var hashNav = String(hrefAttr || "").charAt(0) === "#";
+    var toGame = !hashNav && !!(url && gamePathnameSlug(url.pathname));
+    var toLists = isListsHref(hrefAttr) || (!hashNav && isListsHref(url && url.hash));
+    var onGame = !!gamePathnameSlug();
+    var onLists = !onGame && isListsHref(window.location.hash || "");
+    if (toGame) {
+      if (onLists && link && link.classList && link.classList.contains("card")) saveListsReturn();
+      else clearListsReturn();
+      return;
+    }
+    if (onGame && toLists && link && link.classList && link.classList.contains("back-link")) armListsScrollRestore();
+  }
+  function gameBackLinkHtml() {
+    var saved = readListsReturn();
+    if (saved) {
+      return '<p class="page-back"><a class="back-link" href="' + escapeHtml(saved.hash) + '">\u2190 Lists</a></p>';
+    }
+    return pickerBackLinkHtml();
+  }
+
+
   function parseHash() {
     var h = window.location.hash || "#/";
     var parts = h.slice(2).split("?");
@@ -198058,6 +198746,9 @@
         return { route: "pick-results", pickQuery: params };
       }
       return { route: "pick", pickQuery: params };
+    }
+    if ((pieces[0] || "").toLowerCase() === "lists") {
+      return { route: "lists", listId: (pieces[1] || "").toLowerCase(), listQuery: params };
     }
     /* game-night:end */
     if (pieces[0] === "game" && pieces[1]) {
@@ -199622,6 +200313,8 @@
     if (nightLink) nightLink.removeAttribute("aria-current");
     var pickLink = document.querySelector(".all-games-bar a.pick-entry");
     if (pickLink) pickLink.removeAttribute("aria-current");
+    var listsLink = document.querySelector(".all-games-bar a.lists-entry");
+    if (listsLink) listsLink.removeAttribute("aria-current");
     syncOwnerNav();
     ensureBagSync();
     var bagsLink = document.querySelector("header a.header-bags");
@@ -199648,6 +200341,9 @@
       setCanonical("");
     } else if (parsed.route === "pick-results") {
       document.title = "Vote results · Board Game Quick";
+      setCanonical("");
+    } else if (parsed.route === "lists") {
+      document.title = "Lists · Board Game Quick";
       setCanonical("");
     } else {
       document.title = "Board Game Quick";
@@ -199692,6 +200388,10 @@
       renderPickResults(parsed.pickQuery);
       if (restoreResultsY == null) requestAnimationFrame(scrollPageToTop);
       else restorePickerScroll(restoreResultsY);
+    } else if (parsed.route === "lists") {
+      var restoreListsY = pendingListsScroll;
+      pendingListsScroll = null;
+      renderLists(parsed.listId, parsed.listQuery, restoreListsY);
     } else if (parsed.route === "bags") {
       if (!ownerUnlocked()) {
         history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
@@ -199721,6 +200421,7 @@
     var fromPath = navFromPath;
     var toPath = window.location.pathname;
     if (gamePathnameSlug(fromPath) && (isPickerHash(window.location.hash || "") || isPickResultsHash(window.location.hash || ""))) armPickerScrollRestore();
+    if (gamePathnameSlug(fromPath) && isListsHref(window.location.hash || "")) armListsScrollRestore();
     pageMotion = classifyMotion(fromPath, toPath);
     navFromPath = toPath;
     leaveThen(function () {
@@ -200222,6 +200923,7 @@
     bindQuickSearch();
     bindFirstPlayerPicker();
     forgetStalePickerReturn();
+    forgetStaleListsReturn();
     render();
     loadFirstPlayerRules();
     loadLayoutFixture();

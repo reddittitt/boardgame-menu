@@ -2,7 +2,8 @@
   "name": "boardgame-menu",
   "private": true,
   "scripts": {
-    "test:filters": "playwright test"
+    "test:filters": "playwright test",
+    "test:check": "node scripts/run-check-tests.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2"
