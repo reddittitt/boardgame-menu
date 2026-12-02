@@ -96,21 +96,27 @@ test("player, time, difficulty, and kind chips filter and survive reload", async
   await expect(page.locator("#pick-hidden")).toContainText(/games? hidden/);
 });
 
-test("a sourced card shows the cover, blurb, kind, and difficulty", async function ({ page }) {
+test("a sourced card shows the cover, blurb, and six categories", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
   const card = page.locator('[data-pick-slug="azul"]');
   await card.scrollIntoViewIfNeeded();
   await expect(card.locator(".pick-name")).toHaveText("Azul");
   await expect(card.locator(".pick-blurb")).toContainText("palace wall");
-  await expect(card.locator(".pick-meta")).toContainText("Puzzle / tile");
-  await expect(card.locator(".pick-meta")).toContainText("Easy");
-  await expect(card.locator(".pick-meta")).toContainText(/\d+\u2013?\d* min/);
-  await expect(card.locator(".pick-meta")).toContainText("2");
+  await expect(card.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Competitive \u00b7 30\u201345 min");
+  await expect(card.locator(".pick-ratings")).toHaveText("Difficulty 1.8 / 5 \u00b7 BGG 7.6 / 10 \u00b7 Recommended 2\u20134");
+  const azulMeta = (await card.locator(".pick-meta").allTextContents()).join(" ");
+  expect(azulMeta).not.toMatch(/\b(Easy|Medium|Heavy)\b/);
   await expect(card.locator("img")).toHaveAttribute("src", /azul/);
   await expect(card.locator("a.pick-card-link")).toHaveAttribute("href", /\/game\/azul\//);
   const jaipur = page.locator('[data-pick-slug="jaipur"]');
-  await expect(jaipur.locator(".pick-meta")).toContainText("Card game");
-  await expect(jaipur.locator(".pick-meta")).toContainText("Two-player duel");
+  await expect(jaipur.locator(".pick-tags")).toHaveText("Card game \u00b7 Two-player duel \u00b7 30 min");
+  await expect(jaipur.locator(".pick-ratings")).toHaveText("Difficulty 1.5 / 5 \u00b7 BGG 7.4 / 10 \u00b7 Recommended 2");
+  const pandemic = page.locator('[data-pick-slug="pandemic"]');
+  await expect(pandemic.locator(".pick-tags")).toHaveText("Strategy \u00b7 Cooperative \u00b7 45 min");
+  await expect(pandemic.locator(".pick-ratings")).toHaveText("Difficulty 2.4 / 5 \u00b7 BGG 7.4 / 10 \u00b7 Recommended 1\u20134");
+  const sky = page.locator('[data-pick-slug="sky-team"]');
+  await expect(sky.locator(".pick-tags")).toHaveText("Puzzle / tile \u00b7 Cooperative duo \u00b7 20 min");
+  await expect(sky.locator(".pick-ratings")).toHaveText("Difficulty 2.0 / 5 \u00b7 BGG 7.9 / 10 \u00b7 Recommended 2");
 });
 
 test("hearts, the shortlist, and the copied link", async function ({ page }) {
@@ -196,6 +202,25 @@ test("the phone page has no horizontal overflow and a visible footer", async fun
   expect(footer.y).toBeGreaterThan(500);
   expect(footer.y + footer.height).toBeLessThanOrEqual(844 + 1);
   await expect(page.locator("#pick-footer")).toBeVisible();
+  await expect(page.locator("#pick-send")).toBeHidden();
+  const lines = await page.locator(".pick-card").evaluateAll(function (cards) {
+    return cards.map(function (card) {
+      return Array.prototype.map.call(card.querySelectorAll(".pick-meta"), function (el) {
+        return (el.textContent || "").trim();
+      });
+    });
+  });
+  expect(lines.length).toBeGreaterThan(100);
+  for (const pair of lines) {
+    expect(pair).toHaveLength(2);
+    expect(pair[0].split(" \u00b7 ")).toHaveLength(3);
+    expect(pair[1]).toMatch(/^Difficulty (?:\d+\.\d|\u2014) \/ 5 \u00b7 BGG (?:\d+\.\d|\u2014) \/ 10 \u00b7 (?:Recommended |Best |Players )/);
+    expect(pair.join(" ")).not.toMatch(/\b(Easy|Medium|Heavy)\b/);
+  }
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="lairs"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="brass-pittsburgh"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);
 
   if (testInfo.project.name === "phone") {
     await page.evaluate(function () { window.scrollTo(0, 0); });
@@ -203,10 +228,39 @@ test("the phone page has no horizontal overflow and a visible footer", async fun
     const card = page.locator('[data-pick-slug="azul"]');
     await card.evaluate(function (el) { el.scrollIntoView({ block: "center" }); });
     await card.screenshot({ path: ARTIFACTS + "/picker-card-phone.png" });
-    await clickHeart(page, "Save Azul to your list");
+  }
+
+  await clickHeart(page, "Save Azul to your list");
+  await expect(page.getByRole("button", { name: "Send my picks", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy link", exact: true })).toBeVisible();
+  await expect(page.locator("#pick-footer")).not.toContainText("Cody");
+  const sent = await page.getByRole("button", { name: "Send my picks", exact: true }).boundingBox();
+  const listed = await page.getByRole("button", { name: "Your list", exact: true }).boundingBox();
+  const copied = await page.getByRole("button", { name: "Copy link", exact: true }).boundingBox();
+  for (const box of [sent, listed, copied]) {
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+  }
+  const withSend = await page.locator("#pick-footer").boundingBox();
+  expect(withSend.y).toBeGreaterThan(400);
+  expect(withSend.y + withSend.height).toBeLessThanOrEqual(844 + 1);
+  const overflowAfter = await page.evaluate(function () {
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  expect(overflowAfter).toBeLessThanOrEqual(1);
+
+  if (testInfo.project.name === "phone") {
+    await page.locator("#pick-footer").screenshot({ path: ARTIFACTS + "/picker-footer-send-phone.png" });
     await page.getByRole("button", { name: "Your list", exact: true }).click();
     await page.evaluate(function () { window.scrollTo(0, 0); });
     await page.screenshot({ path: ARTIFACTS + "/picker-shortlist-phone.png" });
+    await page.locator('[data-pick-slug="azul"] a.pick-card-link').click();
+    await expect(page.locator("a.back-link").first()).toHaveText("\u2190 Find a game");
+    const gameOverflow = await page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    expect(gameOverflow).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: ARTIFACTS + "/picker-back-link-phone.png" });
   }
 });
 
@@ -236,7 +290,7 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
     return {
       blurb: measure(blurb),
       name: measure(card.querySelector(".pick-name")),
-      meta: measure(card.querySelector(".pick-meta"))
+      metas: Array.prototype.map.call(card.querySelectorAll(".pick-meta"), measure)
     };
   });
   expect(measured.blurb.text.length).toBeGreaterThan(80);
@@ -245,7 +299,8 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
   expect(measured.blurb.textOverflow).not.toBe("ellipsis");
   expect(measured.blurb.overflowY).not.toBe("hidden");
   expect(measured.blurb.maxHeight).toBe("none");
-  for (const part of [measured.name, measured.meta]) {
+  expect(measured.metas.length).toBe(2);
+  for (const part of [measured.name].concat(measured.metas)) {
     expect(part.scroll).toBeLessThanOrEqual(part.client);
     expect(part.lineClamp === "none" || part.lineClamp === "").toBe(true);
     expect(part.textOverflow).not.toBe("ellipsis");
@@ -263,4 +318,179 @@ test("a locked visit has no pack or bags controls in the picker", async function
   expect(text).not.toMatch(/\bPack\b/);
   expect(text).not.toMatch(/\bBags\b/);
   await expect(page.locator(".all-games-bar a.bags-entry")).toHaveCount(0);
+});
+
+test("preordered and unowned games stay off Cody's list", async function ({ page }) {
+  await page.goto("/#/pick?who=cody");
+  for (const slug of [
+    "brass-pittsburgh",
+    "growing-grounds",
+    "wyrmspan",
+    "john-company-second-edition",
+    "moonrakers",
+    "marvel-villainous",
+    "spot-it",
+    "sea-salt-and-paper",
+    "air-land-and-sea"
+  ]) {
+    await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
+  }
+  await expect(page.locator('[data-pick-slug="magical-athlete"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="tag-team"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="tend"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="moonrakers-titan-edition"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="lairs"]')).toHaveCount(1);
+  await page.goto("/#/pick?who=tim");
+  await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);
+});
+
+test("send my picks shares the shortlist and falls back to copy", async function ({ page }) {
+  await page.goto("/#/pick?who=cody");
+  await expect(page.locator("#pick-send")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Copy link", exact: true })).toBeVisible();
+  await clickHeart(page, "Save Azul to your list");
+  await clickHeart(page, "Save Jaipur to your list");
+  const send = page.getByRole("button", { name: "Send my picks", exact: true });
+  await expect(send).toBeVisible();
+  await expect(send).toHaveText("Send my picks");
+  await expect(page.locator("#pick-footer")).not.toContainText("Cody");
+  await expect(page.locator("#pick-send")).toHaveClass(/pick-footer-btn--primary/);
+  await expect(page.locator("#pick-copy")).not.toHaveClass(/pick-footer-btn--primary/);
+
+  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  const copied = await page.locator("#pick-share-url").innerText();
+  expect(copied).toContain("#/pick?");
+  expect(copied).toContain("who=cody");
+  expect(copied).toContain("azul");
+  expect(copied).toContain("jaipur");
+  expect(copied).not.toContain("players=");
+  expect(copied).not.toContain("difficulty=");
+  await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
+
+  await page.evaluate(function () {
+    window.__pickShare = [];
+    Object.defineProperty(Navigator.prototype, "share", {
+      configurable: true,
+      writable: true,
+      value: function (data) {
+        window.__pickShare.push(data);
+        return Promise.resolve();
+      }
+    });
+  });
+  await send.click();
+  await expect.poll(function () {
+    return page.evaluate(function () { return window.__pickShare.length; });
+  }).toBe(1);
+  const shared = await page.evaluate(function () { return window.__pickShare[0]; });
+  expect(shared.url).toBe(copied);
+  expect(shared.title).toBe("Games I'd like to try");
+  expect(shared.text).toBe("A list of games I'd like to try.");
+  expect(shared.title + shared.text).not.toMatch(/Cody|sister/i);
+  const stored = await page.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); });
+  expect(JSON.parse(stored)).toEqual(["azul", "jaipur"]);
+
+  const fresh = await page.context().browser().newContext();
+  const page2 = await fresh.newPage();
+  await blockLive(page2);
+  await page2.addInitScript(function () {
+    localStorage.setItem("bgq_picker_picks", JSON.stringify(["catan"]));
+  });
+  await page2.goto(shared.url);
+  await expect(page2.locator(".pick-name")).toHaveText(["Azul", "Jaipur"]);
+  const kept = await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); });
+  expect(kept).toContain("catan");
+  expect(kept).not.toContain("azul");
+  await fresh.close();
+
+  await page.evaluate(function () {
+    Object.defineProperty(Navigator.prototype, "share", {
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+  });
+  await send.click();
+  await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
+  await expect(page.locator("#pick-share-url")).toHaveText(copied);
+
+  await page.evaluate(function () {
+    Object.defineProperty(Navigator.prototype, "share", {
+      configurable: true,
+      writable: true,
+      value: function () {
+        var err = new Error("Share canceled");
+        err.name = "AbortError";
+        return Promise.reject(err);
+      }
+    });
+  });
+  await page.locator("#pick-share-status").evaluate(function (el) { el.textContent = ""; });
+  await send.click();
+  await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
+  await expect(page.locator("#pick-share-url")).toHaveText(copied);
+  await expect(page.getByRole("button", { name: "Copy link", exact: true })).toBeVisible();
+});
+
+test("opening a picker card comes back to that list", async function ({ page }) {
+  await page.goto("/#/pick?who=cody&time=30-60");
+  await expect(page.locator(".pick-card").nth(8)).toBeVisible();
+  const target = await page.evaluate(function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
+    var card = cards[Math.min(8, cards.length - 1)];
+    card.scrollIntoView({ block: "center" });
+    return { slug: card.getAttribute("data-pick-slug"), y: window.scrollY };
+  });
+  expect(target.y).toBeGreaterThan(80);
+  const name = await page.locator('[data-pick-slug="' + target.slug + '"] .pick-name').innerText();
+  await clickHeart(page, "Save " + name + " to your list");
+  const y = await page.evaluate(function (slug) {
+    var card = document.querySelector('[data-pick-slug="' + slug + '"]');
+    card.scrollIntoView({ block: "center" });
+    return window.scrollY;
+  }, target.slug);
+  expect(y).toBeGreaterThan(80);
+  await page.locator('[data-pick-slug="' + target.slug + '"] a.pick-card-link').click();
+  await expect(page.locator("h2.title")).toHaveText(name);
+  const back = page.locator("a.back-link").first();
+  await expect(back).toHaveText("\u2190 Find a game");
+  const href = await back.getAttribute("href");
+  expect(href).toContain("#/pick?");
+  expect(href).toContain("who=cody");
+  expect(href).toContain("time=30-60");
+  expect(href).toContain(target.slug);
+  await expect(page.locator(".all-games-bar")).toBeHidden();
+  await back.click();
+  await expect(page.locator("h2.title")).toHaveText("Find a game to play");
+  await expect(page).toHaveURL(/time=30-60/);
+  await expect(page).toHaveURL(new RegExp("picks=[^&]*" + target.slug));
+  await expect.poll(function () { return page.evaluate(function () { return window.scrollY; }); }).toBeGreaterThan(40);
+
+  await page.locator('[data-pick-slug="' + target.slug + '"] a.pick-card-link').click();
+  await expect(page.locator("h2.title")).toHaveText(name);
+  await page.goBack();
+  await expect(page.locator("h2.title")).toHaveText("Find a game to play");
+  await expect(page).toHaveURL(/time=30-60/);
+  await expect(page).toHaveURL(new RegExp(target.slug));
+  await expect.poll(function () { return page.evaluate(function () { return window.scrollY; }); }).toBeGreaterThan(40);
+});
+
+test("a game opened outside the picker still goes back to all games", async function ({ page }) {
+  await page.goto("/#/");
+  await page.locator('a[href$="/game/azul/"]').first().click();
+  await expect(page.locator("h2.title")).toHaveText("Azul");
+  await expect(page.locator("a.back-link").first()).toHaveText("\u2190 All games");
+  await expect(page.locator("a.back-link").first()).toHaveAttribute("href", "#/");
+  await page.locator("a.back-link").first().click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.locator("h2.title")).toHaveCount(0);
+
+  await page.evaluate(function () {
+    sessionStorage.setItem("bgq_picker_return", JSON.stringify({ hash: "#/pick?who=cody&time=under30", scrollY: 500 }));
+  });
+  await page.goto("/game/azul/");
+  await expect(page.locator("a.back-link").first()).toHaveText("\u2190 All games");
+  await expect(page.locator("a.back-link").first()).toHaveAttribute("href", "#/");
+  await expect(page.locator(".all-games-bar")).toBeHidden();
 });

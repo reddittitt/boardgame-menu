@@ -238,7 +238,8 @@
   .quick-search-results a[aria-selected="true"],
   .quick-search-results a:hover { background:color-mix(in srgb, var(--accent) 16%, transparent); }
   .all-games-bar { margin:0 0 4px; }
-  main:has(a.back-link[href="#/"]) .all-games-bar { display:none; }
+  main:has(a.back-link[href="#/"]) .all-games-bar,
+  main:has(a.back-link[href^="#/pick"]) .all-games-bar { display:none; }
   .all-games-bar a.home {
     display:inline-flex;
     align-items:center;
@@ -4415,7 +4416,7 @@
 .pick-page {
   min-width: 0;
   max-width: 100%;
-  padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px));
 }
 .pick-lead,
 .pick-hidden,
@@ -4613,12 +4614,15 @@
 .pick-footer-btn {
   appearance: none;
   flex: 1 1 140px;
+  min-width: 44px;
+  max-width: 100%;
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--hig-sep, var(--border));
   background: var(--hig-fill, rgba(118, 118, 128, 0.12));
   color: inherit;
+  white-space: normal;
 }
 .pick-footer-btn--primary {
   border: 0;
@@ -13870,7 +13874,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=413246",
       "picker": {
         "blurb": "As one bomb-disposal team, cut wires together before a red wire or the detonator ends the mission.",
-        "kinds": ["coop"]
+        "kinds": ["puzzle","coop"]
       }
     },
     "brass-birmingham": {
@@ -19819,7 +19823,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=239188",
       "picker": {
         "blurb": "Discuss the case, scan a card, follow the app, and close it when you answer the questions at the station.",
-        "kinds": ["coop"]
+        "kinds": ["puzzle","coop"]
       }
     },
     "codenames": {
@@ -46270,7 +46274,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=30549",
       "picker": {
         "blurb": "You win or lose together, and you win as soon as cures have been discovered for all four diseases.",
-        "kinds": ["coop"]
+        "kinds": ["strategy","coop"]
       }
     },
     "parks": {
@@ -52430,7 +52434,7 @@
       },
       "picker": {
         "blurb": "Work together to survive until rescue, and each day forage at the same time before you reveal those cards.",
-        "kinds": ["coop"]
+        "kinds": ["card","coop"]
       }
     },
     "rook": {
@@ -61986,7 +61990,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=373106",
       "picker": {
         "blurb": "Land the plane together on the basic Montreal approach, and you either win that landing or you do not.",
-        "kinds": ["coop","duel"]
+        "kinds": ["puzzle","coop","duel"]
       }
     },
     "sniper-elite-the-board-game": {
@@ -67656,7 +67660,7 @@
       },
       "picker": {
         "blurb": "Work together to put the timeline in order from the smallest number to the largest, with fewer mistakes scoring better.",
-        "kinds": ["coop"]
+        "kinds": ["party","coop"]
       }
     },
     "tiny-towns": {
@@ -69108,7 +69112,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=434654",
       "picker": {
         "blurb": "Draw troops onto your rack or place one and use its effect, trying to take the enemy headquarters or earn medals.",
-        "kinds": ["duel"]
+        "kinds": ["card","duel"]
       }
     },
     "trio": {
@@ -78048,7 +78052,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=286537",
       "picker": {
         "blurb": "The crew hits a casino together, and you win by cracking the safe and finishing the finale before anyone reaches 6 heat.",
-        "kinds": ["coop"]
+        "kinds": ["strategy","coop"]
       }
     },
     "burgle-bros": {
@@ -78475,7 +78479,7 @@
       },
       "picker": {
         "blurb": "Sneak a crew through three hidden floors, open every safe, and get everyone to the roof with the loot.",
-        "kinds": ["coop"]
+        "kinds": ["strategy","coop"]
       }
     },
     "burgle-bros-3-future-flip": {
@@ -81782,7 +81786,7 @@
       ],
       "picker": {
         "blurb": "Draw one village event and take one action, changing the village together over ten years, with no way to lose.",
-        "kinds": ["coop"]
+        "kinds": ["puzzle","coop"]
       }
     },
     "the-crew-journey-to-the-ends-of-the-earth": {
@@ -88746,7 +88750,7 @@
       ],
       "picker": {
         "blurb": "Move two units and deploy one unit, and be the first to earn three victory stars.",
-        "kinds": ["duel"]
+        "kinds": ["strategy","duel"]
       }
     },
     "hanabi": {
@@ -93542,7 +93546,7 @@
       ],
       "picker": {
         "blurb": "Move heroes in real time with only your own action, and everyone wins if each hero steals an item and leaves in time.",
-        "kinds": ["coop"]
+        "kinds": ["puzzle","coop"]
       }
     },
     "magical-athlete": {
@@ -106089,7 +106093,7 @@
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=449448",
       "picker": {
         "blurb": "Play together as detectives and tackle the three cases in order, where solving the case is the goal.",
-        "kinds": ["coop"]
+        "kinds": ["puzzle","coop"]
       }
     },
     "corps-of-discovery-duo": {
@@ -106445,7 +106449,7 @@
       },
       "picker": {
         "blurb": "Secretly build a lair, then explore your rival's lair and draw a map while they build in return.",
-        "kinds": ["duel"]
+        "kinds": ["strategy","duel"]
       }
     },
     "parks-europe": {
@@ -192504,6 +192508,7 @@
     event.stopPropagation();
     var current = window.location.pathname + window.location.search + window.location.hash;
     if (current !== dest) {
+      notePickerNavigation(link, url, hrefAttr);
       var toPath = window.location.pathname;
       try { toPath = new URL(dest, window.location.href).pathname; } catch (err) {}
       pageMotion = classifyMotion(window.location.pathname, toPath);
@@ -197205,7 +197210,7 @@
     var characterAidSlotHtml = characterList(g).some(characterHasAid)
       ? '<div id="character-aids-slot"></div>'
       : "";
-    var backLinkHtml = '<p class="page-back"><a class="back-link" href="#/">\u2190 All games</a></p>';
+    var backLinkHtml = pickerBackLinkHtml();
 
     syncHeaderOffset();
     appEl.innerHTML =
@@ -198295,6 +198300,80 @@
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }
+  var PICK_RETURN_KEY = "bgq_picker_return";
+  var pendingPickerScroll = null;
+  function isPickerHash(hash) {
+    hash = String(hash || "");
+    return hash === "#/pick" || hash.indexOf("#/pick?") === 0;
+  }
+  function savePickerReturn() {
+    try {
+      sessionStorage.setItem(PICK_RETURN_KEY, JSON.stringify({
+        hash: window.location.hash || "#/pick",
+        scrollY: window.scrollY || window.pageYOffset || 0
+      }));
+    } catch (err) {}
+  }
+  function clearPickerReturn() {
+    pendingPickerScroll = null;
+    try { sessionStorage.removeItem(PICK_RETURN_KEY); } catch (err) {}
+  }
+  function readPickerReturn() {
+    try {
+      var raw = JSON.parse(sessionStorage.getItem(PICK_RETURN_KEY) || "null");
+      if (!raw || typeof raw !== "object") return null;
+      var hash = String(raw.hash || "");
+      if (!isPickerHash(hash)) return null;
+      var y = Number(raw.scrollY);
+      if (!isFinite(y) || y < 0) y = 0;
+      return { hash: hash, scrollY: y };
+    } catch (err) {
+      return null;
+    }
+  }
+  function armPickerScrollRestore() {
+    var saved = readPickerReturn();
+    pendingPickerScroll = saved ? saved.scrollY : 0;
+  }
+  function restorePickerScroll(y) {
+    function apply() {
+      window.scrollTo(0, y);
+      var scroller = document.scrollingElement;
+      if (scroller) scroller.scrollTop = y;
+      document.documentElement.scrollTop = y;
+      document.body.scrollTop = y;
+    }
+    apply();
+    requestAnimationFrame(apply);
+  }
+  function forgetStalePickerReturn() {
+    if (!gamePathnameSlug()) return;
+    var type = "";
+    try {
+      var navs = performance.getEntriesByType("navigation");
+      type = navs && navs[0] ? navs[0].type : "";
+    } catch (err) {}
+    if (type === "navigate") clearPickerReturn();
+  }
+  function notePickerNavigation(link, url, hrefAttr) {
+    var hashNav = String(hrefAttr || "").charAt(0) === "#";
+    var toGame = !hashNav && !!(url && gamePathnameSlug(url.pathname));
+    var toPick = isPickerHash(hrefAttr) || (!hashNav && isPickerHash(url && url.hash));
+    var onGame = !!gamePathnameSlug();
+    var onPick = !onGame && isPickerHash(window.location.hash || "");
+    if (toGame) {
+      if (onPick && link && link.classList && link.classList.contains("pick-card-link")) savePickerReturn();
+      else clearPickerReturn();
+      return;
+    }
+    if (onGame && toPick && link && link.classList && link.classList.contains("back-link")) armPickerScrollRestore();
+  }
+  function pickerBackLinkHtml() {
+    var saved = readPickerReturn();
+    var href = saved ? saved.hash : "#/";
+    var label = saved ? "\u2190 Find a game" : "\u2190 All games";
+    return '<p class="page-back"><a class="back-link" href="' + escapeHtml(href) + '">' + label + "</a></p>";
+  }
 
   function unlockRequested() {
     if (new URL(window.location.href).searchParams.has("unlock")) return true;
@@ -198470,14 +198549,80 @@
     if (!time) return "";
     return /min|hour|hr/i.test(time) ? time : time + " min";
   }
-  function pickKindLabels(game) {
-    var kinds = game && game.picker && Array.isArray(game.picker.kinds) ? game.picker.kinds : [];
-    var labels = [];
-    kinds.forEach(function (id) {
-      if (labels.length >= 2) return;
-      if (PICK_KIND_LABEL[id]) labels.push(PICK_KIND_LABEL[id]);
-    });
-    return labels;
+  function pickKinds(game) {
+    return game && game.picker && Array.isArray(game.picker.kinds) ? game.picker.kinds : [];
+  }
+  function pickOneDecimal(value) {
+    var n = typeof value === "number" ? value : parseFloat(value);
+    if (!isFinite(n)) return "";
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function pickTypeLabel(game) {
+    var kinds = pickKinds(game);
+    var order = ["party", "word", "puzzle", "dice", "strategy", "card"];
+    for (var i = 0; i < order.length; i++) {
+      if (kinds.indexOf(order[i]) !== -1) return PICK_KIND_LABEL[order[i]];
+    }
+    return "\u2014";
+  }
+  function pickStyleLabel(game) {
+    var kinds = pickKinds(game);
+    var coop = kinds.indexOf("coop") !== -1;
+    var duel = kinds.indexOf("duel") !== -1;
+    if (coop && duel) return "Cooperative duo";
+    if (coop) return "Cooperative";
+    if (duel) return "Two-player duel";
+    return "Competitive";
+  }
+  function pickTimeSlot(game) {
+    return pickTimeLabel(game && game.time) || "\u2014";
+  }
+  function pickDifficultySlot(game) {
+    var text = pickOneDecimal(game && game.weight);
+    return "Difficulty " + (text || "\u2014") + " / 5";
+  }
+  function pickRatingSlot(game) {
+    var text = pickOneDecimal(game && game.bggRating);
+    return "BGG " + (text || "\u2014") + " / 10";
+  }
+  function pickCountSlot(game) {
+    var poll = game && game.playerPoll;
+    var recommended = poll && poll.recommended ? String(poll.recommended).trim() : "";
+    if (recommended) return "Recommended " + recommended;
+    var best = poll && poll.best ? String(poll.best).trim() : "";
+    if (best) return "Best " + best;
+    var players = game && game.players ? String(game.players).trim() : "";
+    if (players) return "Players " + players;
+    return "Players \u2014";
+  }
+  /* Not on Cody's vacation list. Hidden when Cody is why the card would show. */
+  var PICK_CODY_VACATION_EXCLUDE = {
+    "air-land-and-sea": 1,
+    "air-land-and-sea-spies-lies-and-supplies": 1,
+    "brass-pittsburgh": 1,
+    "corps-of-discovery-duo": 1,
+    "growing-grounds": 1,
+    "john-company-second-edition": 1,
+    "magical-athlete-second-wind": 1,
+    "marvel-villainous": 1,
+    "moonrakers": 1,
+    "mythic-mischief": 1,
+    "ra-the-dice-game": 1,
+    "sea-salt-and-paper": 1,
+    "spot-it": 1,
+    "star-wars-the-deckbuilding-game": 1,
+    "star-wars-villainous": 1,
+    "tag-team-arthurs-legacy": 1,
+    "wyrmspan": 1
+  };
+  function pickVacationEligible(game, who) {
+    if (!game || !PICK_CODY_VACATION_EXCLUDE[game.slug]) return true;
+    if (!who || who.indexOf("Cody") === -1) return true;
+    var owners = game.owners || [];
+    for (var i = 0; i < who.length; i++) {
+      if (who[i] !== "Cody" && owners.indexOf(who[i]) !== -1) return true;
+    }
+    return false;
   }
   function pickFacetFit(game, facet, state) {
     if (!game) return "missing";
@@ -198512,6 +198657,7 @@
     if (!facets.length) return "";
     var counts = { games: 0, players: 0, time: 0, difficulty: 0, kind: 0 };
     games.forEach(function (game) {
+      if (!pickVacationEligible(game, state.who)) return;
       if (!textHits(game, state.q)) return;
       if (!ownersHit(game, state.who)) return;
       var missing = [];
@@ -198541,6 +198687,7 @@
     return noun + " (no " + why + ")";
   }
   function pickMatches(game, state) {
+    if (!pickVacationEligible(game, state.who)) return false;
     if (!ownersHit(game, state.who)) return false;
     if (!textHits(game, state.q)) return false;
     if (state.players && pickFacetFit(game, "players", state) !== "match") return false;
@@ -198556,11 +198703,8 @@
     return '<button type="button" class="pick-chip" data-pick-facet="' + facet + '" data-pick-value="' + escapeHtml(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(aria) + '">' + escapeHtml(label) + "</button>";
   }
   function pickCard(game, saved) {
-    var bits = pickKindLabels(game);
-    if (game.players) bits.push(String(game.players));
-    if (game.time) bits.push(pickTimeLabel(game.time));
-    var difficulty = pickerDifficultyLabel(pickerDifficulty(game));
-    if (difficulty) bits.push(difficulty);
+    var tags = [pickTypeLabel(game), pickStyleLabel(game), pickTimeSlot(game)];
+    var ratings = [pickDifficultySlot(game), pickRatingSlot(game), pickCountSlot(game)];
     var blurb = game.picker && game.picker.blurb ? String(game.picker.blurb).trim() : "";
     var heart = saved
       ? "Remove " + game.name + " from your list"
@@ -198571,7 +198715,8 @@
         '<span class="pick-card-body">' +
           '<span class="pick-name">' + escapeHtml(game.name) + "</span>" +
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
-          (bits.length ? '<span class="pick-meta">' + escapeHtml(bits.join(" \u00b7 ")) + "</span>" : "") +
+          '<span class="pick-meta pick-tags">' + escapeHtml(tags.join(" \u00b7 ")) + "</span>" +
+          '<span class="pick-meta pick-ratings">' + escapeHtml(ratings.join(" \u00b7 ")) + "</span>" +
         "</span>" +
       "</a>" +
       '<button type="button" class="pick-heart" data-pick-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + escapeHtml(heart) + '">' +
@@ -198624,6 +198769,40 @@
     var path = window.location.pathname || "/";
     return window.location.origin + path + "#/pick?" + params.toString();
   }
+  function showPickLinkStatus(url) {
+    var box = document.getElementById("pick-share-url");
+    var status = document.getElementById("pick-share-status");
+    if (box) {
+      box.hidden = false;
+      box.textContent = url;
+    }
+    copyPickText(url).then(function (ok) {
+      if (status) status.textContent = ok ? "Link copied." : "Select the link below and copy it.";
+    });
+  }
+  function sendPickList(state) {
+    var url = pickShareUrl(state);
+    var payload = {
+      title: "Games I'd like to try",
+      text: "A list of games I'd like to try.",
+      url: url
+    };
+    if (!navigator.share) {
+      showPickLinkStatus(url);
+      return;
+    }
+    var pending;
+    try { pending = navigator.share(payload); }
+    catch (err) {
+      showPickLinkStatus(url);
+      return;
+    }
+    if (!pending || typeof pending.then !== "function") {
+      showPickLinkStatus(url);
+      return;
+    }
+    pending.then(function () {}, function () { showPickLinkStatus(url); });
+  }
   function pickCountText(count) {
     if (!count) return "No games on your list yet";
     if (count === 1) return "1 game you'd like";
@@ -198670,6 +198849,14 @@
       if (count) count.textContent = pickCountText(state.picks.length);
       var toggle = document.getElementById("pick-your-list");
       if (toggle) toggle.setAttribute("aria-pressed", state.shortlist ? "true" : "false");
+      var hasPicks = state.picks.length >= 1;
+      var send = document.getElementById("pick-send");
+      var copyBtn = document.getElementById("pick-copy");
+      if (send) {
+        send.hidden = !hasPicks;
+        send.classList.toggle("pick-footer-btn--primary", hasPicks);
+      }
+      if (copyBtn) copyBtn.classList.toggle("pick-footer-btn--primary", !hasPicks);
     }
     var whoChips = OWNER_NAMES.map(function (name) {
       return pickChip("who", name, name, name + "\u2019s games", state.who.indexOf(name) !== -1);
@@ -198737,6 +198924,7 @@
         '<div class="pick-footer" id="pick-footer">' +
           '<p id="pick-count" class="pick-count">No games on your list yet</p>' +
           '<div class="pick-footer-actions">' +
+            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-send" hidden>Send my picks</button>' +
             '<button type="button" class="pick-footer-btn" id="pick-your-list" aria-pressed="false">Your list</button>' +
             '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-copy">Copy link</button>' +
           "</div>" +
@@ -198775,17 +198963,12 @@
         paint();
         return;
       }
+      if (btn.id === "pick-send") {
+        sendPickList(state);
+        return;
+      }
       if (btn.id === "pick-copy") {
-        var url = pickShareUrl(state);
-        var box = document.getElementById("pick-share-url");
-        var status = document.getElementById("pick-share-status");
-        if (box) {
-          box.hidden = false;
-          box.textContent = url;
-        }
-        copyPickText(url).then(function (ok) {
-          if (status) status.textContent = ok ? "Link copied." : "Select the link below and copy it.";
-        });
+        showPickLinkStatus(pickShareUrl(state));
         return;
       }
       var facet = btn.getAttribute("data-pick-facet");
@@ -198980,9 +199163,12 @@
       renderGameNight(parsed.nightQuery);
       requestAnimationFrame(scrollPageToTop);
     } else if (parsed.route === "pick") {
-      scrollPageToTop();
+      var restoreY = pendingPickerScroll;
+      pendingPickerScroll = null;
+      if (restoreY == null) scrollPageToTop();
       renderPicker(parsed.pickQuery);
-      requestAnimationFrame(scrollPageToTop);
+      if (restoreY == null) requestAnimationFrame(scrollPageToTop);
+      else restorePickerScroll(restoreY);
     } else if (parsed.route === "bags") {
       if (!ownerUnlocked()) {
         history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
@@ -199009,8 +199195,10 @@
   });
   window.addEventListener("hashchange", render);
   window.addEventListener("popstate", function () {
+    var fromPath = navFromPath;
     var toPath = window.location.pathname;
-    pageMotion = classifyMotion(navFromPath, toPath);
+    if (gamePathnameSlug(fromPath) && isPickerHash(window.location.hash || "")) armPickerScrollRestore();
+    pageMotion = classifyMotion(fromPath, toPath);
     navFromPath = toPath;
     leaveThen(function () {
       render();
@@ -199510,6 +199698,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     bindQuickSearch();
     bindFirstPlayerPicker();
+    forgetStalePickerReturn();
     render();
     loadFirstPlayerRules();
     loadLayoutFixture();
