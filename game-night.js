@@ -621,7 +621,6 @@
       }).join("");
       ctx.appEl.innerHTML =
         '<article class="gn" id="gn-page">' +
-          '<p class="page-back"><a class="back-link" href="#/">\u2190 All games</a></p>' +
           '<h2 class="title">What should we play?</h2>' +
           '<p class="gn-lead">Set tonight, nominate a few games, then decide on this phone.</p>' +
           '<section class="gn-card" aria-labelledby="gn-context-title">' +

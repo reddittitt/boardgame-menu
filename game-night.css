@@ -2,55 +2,6 @@
    without editing these rules. Selected chips match the New look: blue pill,
    white label, no checkmark. */
 
-.all-games-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-  margin: 0 0 4px;
-}
-.all-games-bar a.night-entry {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 2px;
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 16px;
-}
-.all-games-bar a.night-entry:hover { text-decoration: underline; }
-.all-games-bar a.night-entry:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
-header a.header-night {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  color: #fff;
-}
-:root[data-look="hig"] header a.header-night {
-  color: var(--brand);
-  font-weight: 400;
-}
-header a.header-night[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-header a.header-night:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
 .gn {
   display: flex;
   flex-direction: column;
