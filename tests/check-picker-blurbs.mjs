@@ -19,6 +19,12 @@ const jsonStart = html.indexOf('<script id="games-json"');
 const json = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
 const OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
 const KIND_IDS = ["party", "coop", "strategy", "card", "puzzle", "dice", "word", "duel"];
+const KINDS_ONLY = new Set([
+  "burgle-bros-3-future-flip",
+  "candy-land-bluey",
+  "parks-europe",
+  "square-one"
+]);
 const UNSOURCED = [
   "altera",
   "annulet",
@@ -78,11 +84,16 @@ for (const game of cody) {
   if (!picker) continue;
   sourced += 1;
   const blurb = typeof picker.blurb === "string" ? picker.blurb.trim() : "";
-  assert(blurb.length > 0, game.slug + " empty blurb");
-  const words = blurb.split(/\s+/).filter(Boolean);
-  assert(words.length <= 40, game.slug + " blurb words " + words.length);
-  assert(/^[^.!?]*\.$/.test(blurb), game.slug + " blurb is not one sentence");
-  assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blurb), game.slug + " blurb names an owner");
+  const kindsOnly = KINDS_ONLY.has(game.slug);
+  if (kindsOnly) {
+    assert(blurb.length === 0, game.slug + " should not invent a blurb");
+  } else {
+    assert(blurb.length > 0, game.slug + " empty blurb");
+    const words = blurb.split(/\s+/).filter(Boolean);
+    assert(words.length <= 40, game.slug + " blurb words " + words.length);
+    assert(/^[^.!?]*\.$/.test(blurb), game.slug + " blurb is not one sentence");
+    assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blurb), game.slug + " blurb names an owner");
+  }
   assert(Array.isArray(picker.kinds) && picker.kinds.length > 0, game.slug + " kinds");
   const seen = {};
   (picker.kinds || []).forEach((id) => {
@@ -94,7 +105,7 @@ for (const game of cody) {
 }
 
 assert(sourced >= 150, "sourced floor " + sourced);
-assert(sourced === 174, "sourced picker objects " + sourced);
+assert(sourced === 178, "picker objects " + sourced);
 
 const TYPE_IDS = ["party", "word", "puzzle", "dice", "strategy", "card"];
 const TYPE_LABEL = {
@@ -139,7 +150,25 @@ const VACATION_EXCLUDE = [
   "star-wars-the-deckbuilding-game",
   "star-wars-villainous",
   "tag-team-arthurs-legacy",
-  "wyrmspan"
+  "wyrmspan",
+  "altera",
+  "annulet",
+  "an-infamous-traffic-second-edition",
+  "corps-of-discovery-ultimate-edition",
+  "everdell-journeys",
+  "gather-an-everdell-card-game",
+  "honors-end",
+  "tag-team-snk-arcade-legends"
+];
+const EXCLUDE_WITHOUT_PICKER = [
+  "altera",
+  "annulet",
+  "an-infamous-traffic-second-edition",
+  "corps-of-discovery-ultimate-edition",
+  "everdell-journeys",
+  "gather-an-everdell-card-game",
+  "honors-end",
+  "tag-team-snk-arcade-legends"
 ];
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",
@@ -200,7 +229,7 @@ assert(pageExclude.join() === VACATION_EXCLUDE.slice().sort().join(), "exclude l
 assert(!json.enrich["we-are-venom"] && !json.names.some((name) => slugify(name) === "we-are-venom"), "no We Are Venom picker entry");
 
 const pickerGames = Object.values(games).filter((game) => game.picker);
-assert(pickerGames.length === 174, "picker games " + pickerGames.length);
+assert(pickerGames.length === 178, "picker games " + pickerGames.length);
 for (const [slug, typeId] of Object.entries(TYPE_FILLS)) {
   const game = games[slug];
   assert(!!game && game.picker && game.picker.kinds.includes(typeId), slug + " missing type " + typeId);
@@ -225,11 +254,20 @@ for (const game of pickerGames) {
   assert(/^BGG (?:\d+\.\d|\u2014) \/ 10$/.test(cats.rating), game.slug + " " + cats.rating);
   assert(/^(?:Recommended |Best |Players )/.test(cats.count), game.slug + " " + cats.count);
 }
-assert(ineligible === 17, "ineligible " + ineligible);
-assert(eligible === 157, "eligible " + eligible);
+assert(ineligible === 17, "ineligible picker games " + ineligible);
+assert(eligible === 161, "eligible picker games " + eligible);
+const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
+assert(visibleCody.length === 161, "visible Cody cards " + visibleCody.length);
+for (const game of visibleCody) {
+  const cats = pickCategories(game);
+  assert(cats.type !== "\u2014", game.slug + " type dash");
+  assert(cats.style !== "\u2014", game.slug + " style dash");
+}
 for (const slug of VACATION_EXCLUDE) {
   const game = games[slug];
-  assert(!!game && game.picker, slug + " should stay sourced");
+  assert(!!game, "missing excluded " + slug);
+  if (EXCLUDE_WITHOUT_PICKER.includes(slug)) assert(!game.picker, slug + " should stay without a blurb");
+  else assert(!!game.picker, slug + " should stay sourced");
   assert(!vacationEligible(game, ["Cody"]), slug + " still eligible for Cody");
 }
 assert(vacationEligible(games["moonrakers-titan-edition"], ["Cody"]), "Titan Edition stays eligible");
@@ -259,11 +297,27 @@ assert(pandemic.difficulty === "Difficulty 2.4 / 5" && pandemic.rating === "BGG 
 const sky = pickCategories(games["sky-team"]);
 assert(sky.type === "Puzzle / tile" && sky.style === "Cooperative duo" && sky.time === "20 min", "Sky Team tags");
 assert(sky.difficulty === "Difficulty 2.0 / 5" && sky.rating === "BGG 7.9 / 10" && sky.count === "Recommended 2", "Sky Team ratings");
+const keptTags = {
+  "burgle-bros-3-future-flip": ["Strategy", "Cooperative"],
+  "candy-land-bluey": ["Card game", "Competitive"],
+  "square-one": ["Puzzle / tile", "Competitive"],
+  "parks-europe": ["Strategy", "Competitive"]
+};
+for (const [slug, pair] of Object.entries(keptTags)) {
+  const cats = pickCategories(games[slug]);
+  assert(cats.type === pair[0] && cats.style === pair[1], slug + " " + cats.type + " / " + cats.style);
+  assert(vacationEligible(games[slug], ["Cody"]), slug + " should stay visible");
+}
 
 for (const slug of UNSOURCED) {
   const game = games[slug];
   assert(!!game, "missing unsourced " + slug);
   if (!game || !game.picker) continue;
+  if (KINDS_ONLY.has(slug)) {
+    const blurb = typeof game.picker.blurb === "string" ? game.picker.blurb.trim() : "";
+    assert(blurb.length === 0, slug + " kinds-only entry invented a blurb");
+    continue;
+  }
   assert(hasRepoSource(slug, game), slug + " has picker without a repo source");
 }
 
@@ -271,4 +325,4 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log("picker blurbs ok (" + sourced + " sourced, " + eligible + " Cody-eligible, " + ineligible + " ineligible, " + cody.length + " Cody, " + json.names.length + " names)");
+console.log("picker blurbs ok (" + sourced + " picker, " + visibleCody.length + " visible for Cody, " + VACATION_EXCLUDE.length + " excluded, " + cody.length + " Cody, " + json.names.length + " names)");

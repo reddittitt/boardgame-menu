@@ -74,6 +74,7 @@ test("player, time, difficulty, and kind chips filter and survive reload", async
   await page.getByRole("button", { name: "Easy", exact: true }).click();
   await expect(page).toHaveURL(/difficulty=easy/);
   await expect(page.locator('[data-pick-slug="azul"]')).toBeVisible();
+  await expect(page.locator("#pick-hidden")).toContainText(/games? hidden/);
   const easy = await page.locator(".pick-card").count();
   await page.getByRole("button", { name: "Heavy", exact: true }).click();
   await expect(page).toHaveURL(/difficulty=heavy/);
@@ -93,7 +94,7 @@ test("player, time, difficulty, and kind chips filter and survive reload", async
   await page.reload();
   await expect(page.getByRole("button", { name: "Card game", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".pick-card")).toHaveCount(cards);
-  await expect(page.locator("#pick-hidden")).toContainText(/games? hidden/);
+  await expect(page.locator("#pick-hidden")).toHaveText("");
 });
 
 test("a sourced card shows the cover, blurb, and six categories", async function ({ page }) {
@@ -340,6 +341,32 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   await expect(page.locator('[data-pick-slug="tend"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="moonrakers-titan-edition"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="lairs"]')).toHaveCount(1);
+  for (const slug of [
+    "altera",
+    "annulet",
+    "honors-end",
+    "corps-of-discovery-ultimate-edition",
+    "everdell-journeys",
+    "gather-an-everdell-card-game",
+    "an-infamous-traffic-second-edition",
+    "tag-team-snk-arcade-legends"
+  ]) {
+    await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
+  }
+  await expect(page.locator(".pick-card")).toHaveCount(161);
+  const tags = await page.locator(".pick-tags").allTextContents();
+  expect(tags).toHaveLength(161);
+  for (const line of tags) {
+    const parts = line.split(" \u00b7 ");
+    expect(parts[0]).not.toContain("\u2014");
+    expect(parts[1]).not.toContain("\u2014");
+  }
+  await expect(page.locator('[data-pick-slug="burgle-bros-3-future-flip"] .pick-tags')).toHaveText(/^Strategy \u00b7 Cooperative \u00b7 /);
+  await expect(page.locator('[data-pick-slug="candy-land-bluey"] .pick-tags')).toHaveText(/^Card game \u00b7 Competitive \u00b7 /);
+  await expect(page.locator('[data-pick-slug="square-one"] .pick-tags')).toHaveText(/^Puzzle \/ tile \u00b7 Competitive \u00b7 /);
+  await expect(page.locator('[data-pick-slug="parks-europe"] .pick-tags')).toHaveText(/^Strategy \u00b7 Competitive \u00b7 /);
+  await expect(page.locator('[data-pick-slug="square-one"] .pick-blurb')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="parks-europe"] .pick-blurb')).toHaveCount(0);
   await page.goto("/#/pick?who=tim");
   await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);
