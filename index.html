@@ -4641,11 +4641,123 @@
   border: 1px solid var(--hig-sep, var(--border));
   border-radius: 12px;
 }
+.pick-voter {
+  min-width: 0;
+  max-width: 100%;
+}
+.pick-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pick-footer-meta .pick-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pick-footer-meta a {
+  flex: 0 0 auto;
+  color: var(--accent, #007aff);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.pick-vote-banner,
+.pick-results,
+.pick-result,
+.pick-result-link {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.pick-vote-banner {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--hig-sep, var(--border));
+}
+.pick-vote-banner p,
+.pick-vote-banner li,
+.pick-result-count,
+.pick-result-names,
+.pick-results-note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.pick-vote-banner ul {
+  margin: 8px 0;
+  padding-left: 1.2em;
+}
+.pick-vote-actions,
+.pick-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick-vote-actions {
+  margin-top: 8px;
+}
+.pick-vote-actions .pick-footer-btn,
+.pick-results-actions .pick-footer-btn,
+.pick-voter-row .pick-footer-btn {
+  flex: 1 1 140px;
+}
+.pick-results-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.pick-voter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pick-voter-row span {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pick-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--hig-sep, var(--border));
+  border-radius: 12px;
+  padding: 8px;
+  margin: 0 0 8px;
+}
+.pick-result-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.pick-result-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
 .pick-chip:focus-visible,
 .pick-heart:focus-visible,
 .pick-footer-btn:focus-visible,
 .pick-search input:focus-visible,
-.pick-card-link:focus-visible {
+.pick-card-link:focus-visible,
+.pick-result-link:focus-visible,
+.pick-footer-meta a:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
@@ -192507,7 +192619,7 @@
     if (url.origin !== window.location.origin) return false;
     var dest = "";
     if (hrefAttr.charAt(0) === "#") {
-      if (gamePathnameSlug() && (hrefAttr === "#/" || hrefAttr.indexOf("#/?") === 0 || hrefAttr === "#/night" || hrefAttr.indexOf("#/night?") === 0 || hrefAttr === "#/pick" || hrefAttr.indexOf("#/pick?") === 0 || hrefAttr === "#/bags" || hrefAttr.indexOf("#/bags?") === 0 || hrefAttr.indexOf("#/game/") === 0)) {
+      if (gamePathnameSlug() && (hrefAttr === "#/" || hrefAttr.indexOf("#/?") === 0 || hrefAttr === "#/night" || hrefAttr.indexOf("#/night?") === 0 || hrefAttr === "#/pick" || hrefAttr.indexOf("#/pick?") === 0 || hrefAttr === "#/pick/results" || hrefAttr.indexOf("#/pick/results?") === 0 || hrefAttr === "#/bags" || hrefAttr.indexOf("#/bags?") === 0 || hrefAttr.indexOf("#/game/") === 0)) {
         dest = (basePath() || "") + "/" + hrefAttr;
       }
     } else if (gamePathnameSlug(url.pathname)) {
@@ -197942,6 +198054,9 @@
       return { route: "bags" };
     }
     if ((pieces[0] || "").toLowerCase() === "pick") {
+      if ((pieces[1] || "").toLowerCase() === "results") {
+        return { route: "pick-results", pickQuery: params };
+      }
       return { route: "pick", pickQuery: params };
     }
     /* game-night:end */
@@ -198318,6 +198433,10 @@
     hash = String(hash || "");
     return hash === "#/pick" || hash.indexOf("#/pick?") === 0;
   }
+  function isPickResultsHash(hash) {
+    hash = String(hash || "");
+    return hash === "#/pick/results" || hash.indexOf("#/pick/results?") === 0;
+  }
   function savePickerReturn() {
     try {
       sessionStorage.setItem(PICK_RETURN_KEY, JSON.stringify({
@@ -198335,7 +198454,7 @@
       var raw = JSON.parse(sessionStorage.getItem(PICK_RETURN_KEY) || "null");
       if (!raw || typeof raw !== "object") return null;
       var hash = String(raw.hash || "");
-      if (!isPickerHash(hash)) return null;
+      if (!isPickerHash(hash) && !isPickResultsHash(hash)) return null;
       var y = Number(raw.scrollY);
       if (!isFinite(y) || y < 0) y = 0;
       return { hash: hash, scrollY: y };
@@ -198371,19 +198490,23 @@
     var hashNav = String(hrefAttr || "").charAt(0) === "#";
     var toGame = !hashNav && !!(url && gamePathnameSlug(url.pathname));
     var toPick = isPickerHash(hrefAttr) || (!hashNav && isPickerHash(url && url.hash));
+    var toResults = isPickResultsHash(hrefAttr) || (!hashNav && isPickResultsHash(url && url.hash));
     var onGame = !!gamePathnameSlug();
     var onPick = !onGame && isPickerHash(window.location.hash || "");
+    var onResults = !onGame && isPickResultsHash(window.location.hash || "");
     if (toGame) {
       if (onPick && link && link.classList && link.classList.contains("pick-card-link")) savePickerReturn();
+      else if (onResults && link && link.classList && link.classList.contains("pick-result-link")) savePickerReturn();
       else clearPickerReturn();
       return;
     }
-    if (onGame && toPick && link && link.classList && link.classList.contains("back-link")) armPickerScrollRestore();
+    if (onGame && (toPick || toResults) && link && link.classList && link.classList.contains("back-link")) armPickerScrollRestore();
   }
   function pickerBackLinkHtml() {
     var saved = readPickerReturn();
     var href = saved ? saved.hash : "#/";
-    var label = saved ? "\u2190 Find a game" : "\u2190 All games";
+    var label = "\u2190 All games";
+    if (saved) label = isPickResultsHash(saved.hash) ? "\u2190 Vote results" : "\u2190 Find a game";
     return '<p class="page-back"><a class="back-link" href="' + escapeHtml(href) + '">' + label + "</a></p>";
   }
 
@@ -198551,7 +198674,7 @@
     if (!who.length) who = ["Cody"];
     var next = new URLSearchParams();
     next.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
-    ["players", "time", "difficulty", "kind", "q", "picks"].forEach(function (key) {
+    ["players", "time", "difficulty", "kind", "q", "picks", "voter"].forEach(function (key) {
       var value = params.get(key);
       if (value) next.set(key, value);
     });
@@ -198745,6 +198868,179 @@
       "</button>" +
     "</article>";
   }
+  /* picker-votes:start */
+  /* One voter per link. Do not put a roster or a Game Night pool in the URL. */
+  var PICK_VOTES_KEY = "bgq_picker_votes";
+  var PICK_VOTER_NAMES_KEY = "bgq_picker_voter_names";
+  var PICK_VOTES_MAX = 40;
+  var PICK_VOTE_PICKS_MAX = 100;
+  var PICK_VOTER_NAMES_MAX = 12;
+
+  function cleanVoterName(raw) {
+    var name = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!name) return "";
+    if (name.length > 24) name = name.slice(0, 24).trim();
+    return name;
+  }
+
+  function voteParam(params, key) {
+    if (!params) return "";
+    if (typeof params.get === "function") {
+      var value = params.get(key);
+      return value == null ? "" : String(value);
+    }
+    if (Object.prototype.hasOwnProperty.call(params, key) && params[key] != null) return String(params[key]);
+    return "";
+  }
+
+  function parseVoteSlugs(raw, known) {
+    var seen = {};
+    var next = [];
+    String(raw || "").split(",").forEach(function (part) {
+      if (next.length >= PICK_VOTE_PICKS_MAX) return;
+      var slug = String(part || "").trim().toLowerCase();
+      if (!slug || seen[slug]) return;
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+      if (typeof known !== "function" || !known(slug)) return;
+      seen[slug] = true;
+      next.push(slug);
+    });
+    return next;
+  }
+
+  function parsePickerVote(params, known) {
+    var name = cleanVoterName(voteParam(params, "voter"));
+    if (!name) return null;
+    var picks = parseVoteSlugs(voteParam(params, "picks"), known);
+    if (!picks.length) return null;
+    return { name: name, picks: picks };
+  }
+
+  function picksWrittenForVisitor(params, storedPicks, known) {
+    var stored = parseVoteSlugs(Array.isArray(storedPicks) ? storedPicks.join(",") : String(storedPicks || ""), known);
+    if (parsePickerVote(params, known)) return stored;
+    return stored;
+  }
+
+  function normalizeVoteList(raw, known) {
+    var votes = [];
+    var seen = {};
+    if (!Array.isArray(raw)) return votes;
+    raw.forEach(function (entry) {
+      if (!entry || typeof entry !== "object") return;
+      var name = cleanVoterName(entry.name);
+      if (!name) return;
+      var picks = parseVoteSlugs(Array.isArray(entry.picks) ? entry.picks.join(",") : "", known);
+      if (!picks.length) return;
+      var key = name.toLowerCase();
+      if (seen[key]) votes = votes.filter(function (vote) { return vote.name.toLowerCase() !== key; });
+      if (!seen[key] && votes.length >= PICK_VOTES_MAX) return;
+      seen[key] = true;
+      votes.push({ name: name, picks: picks });
+    });
+    return votes;
+  }
+
+  function addOrReplaceVote(votes, vote, known) {
+    var list = normalizeVoteList(votes, known);
+    var name = cleanVoterName(vote && vote.name);
+    var picks = parseVoteSlugs(vote && Array.isArray(vote.picks) ? vote.picks.join(",") : voteParam(vote, "picks"), known);
+    if (!name || !picks.length) return { ok: false, reason: "invalid", votes: list };
+    var key = name.toLowerCase();
+    var index = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name.toLowerCase() === key) { index = i; break; }
+    }
+    if (index === -1 && list.length >= PICK_VOTES_MAX) return { ok: false, reason: "cap", votes: list };
+    var next = { name: name, picks: picks };
+    if (index === -1) list.push(next);
+    else list[index] = next;
+    return { ok: true, votes: list };
+  }
+
+  function removeVoter(votes, name, known) {
+    var key = cleanVoterName(name).toLowerCase();
+    if (!key) return normalizeVoteList(votes, known);
+    return normalizeVoteList(votes, known).filter(function (vote) {
+      return vote.name.toLowerCase() !== key;
+    });
+  }
+
+  function clearVotes() {
+    return [];
+  }
+
+  function tallyVotes(votes, nameOf) {
+    var by = {};
+    (Array.isArray(votes) ? votes : []).forEach(function (vote) {
+      (vote && vote.picks ? vote.picks : []).forEach(function (slug) {
+        if (!by[slug]) by[slug] = { slug: slug, count: 0, names: [] };
+        by[slug].count += 1;
+        by[slug].names.push(vote.name);
+      });
+    });
+    var rows = [];
+    Object.keys(by).forEach(function (slug) { rows.push(by[slug]); });
+    rows.sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      var an = typeof nameOf === "function" ? nameOf(a.slug) : a.slug;
+      var bn = typeof nameOf === "function" ? nameOf(b.slug) : b.slug;
+      return String(an || "").localeCompare(String(bn || ""), undefined, { sensitivity: "base" });
+    });
+    return rows;
+  }
+
+  function readVoteStore(storage, known) {
+    try {
+      var raw = JSON.parse(storage.getItem(PICK_VOTES_KEY) || "null");
+      return normalizeVoteList(raw, known);
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function writeVoteStore(storage, votes) {
+    try { storage.setItem(PICK_VOTES_KEY, JSON.stringify(votes)); } catch (err) {}
+  }
+
+  function readVoterNames(storage) {
+    try {
+      var list = JSON.parse(storage.getItem(PICK_VOTER_NAMES_KEY) || "[]");
+      if (!Array.isArray(list)) return [];
+      var next = [];
+      var seen = {};
+      list.forEach(function (item) {
+        var name = cleanVoterName(item);
+        var key = name.toLowerCase();
+        if (!name || seen[key] || next.length >= PICK_VOTER_NAMES_MAX) return;
+        seen[key] = true;
+        next.push(name);
+      });
+      return next;
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function rememberVoterName(storage, name) {
+    var clean = cleanVoterName(name);
+    var list = readVoterNames(storage).filter(function (item) {
+      return !clean || item.toLowerCase() !== clean.toLowerCase();
+    });
+    if (clean) list.unshift(clean);
+    list = list.slice(0, PICK_VOTER_NAMES_MAX);
+    try { storage.setItem(PICK_VOTER_NAMES_KEY, JSON.stringify(list)); } catch (err) {}
+    return list;
+  }
+  /* picker-votes:end */
+
+  function pickerKnownSlug(slug) {
+    return !!DATA[slug];
+  }
+  function pickWhoQuery(who) {
+    var names = who && who.length ? who : ["Cody"];
+    return names.map(function (name) { return String(name || "").toLowerCase(); }).join(",");
+  }
   function readPickState(params) {
     params = params || new URLSearchParams();
     var whoSource = params.has("who") ? params.get("who") : (params.has("owner") ? params.get("owner") : null);
@@ -198754,7 +199050,10 @@
     var time = String(params.get("time") || "");
     var difficulty = String(params.get("difficulty") || "");
     var kind = String(params.get("kind") || "");
-    var fromUrl = params.has("picks");
+    var pendingVote = parsePickerVote(params, pickerKnownSlug);
+    var fromUrl = !pendingVote && params.has("picks");
+    var stored = picksWrittenForVisitor(params, readStoredPicks(), pickerKnownSlug);
+    var remembered = readVoterNames(localStorage);
     return {
       who: who,
       players: PLAYER_PICKS[players] ? players : "",
@@ -198762,9 +199061,11 @@
       difficulty: PICK_DIFFICULTY[difficulty] ? difficulty : "",
       kind: PICK_KIND_LABEL[kind] ? kind : "",
       q: String(params.get("q") || ""),
-      picks: fromUrl ? parsePickSlugs(params.get("picks")) : readStoredPicks(),
+      picks: fromUrl ? parsePickSlugs(params.get("picks")) : stored,
       shortlist: fromUrl,
-      urlPicks: fromUrl
+      urlPicks: fromUrl,
+      voterName: remembered.length ? remembered[0] : "",
+      pendingVote: pendingVote
     };
   }
   function writePickHash(state) {
@@ -198775,7 +199076,12 @@
     if (state.difficulty) params.set("difficulty", state.difficulty);
     if (state.kind) params.set("kind", state.kind);
     if (state.q) params.set("q", state.q);
-    if (state.urlPicks && state.picks.length) params.set("picks", state.picks.join(","));
+    if (state.pendingVote) {
+      params.set("voter", state.pendingVote.name);
+      if (state.pendingVote.picks.length) params.set("picks", state.pendingVote.picks.join(","));
+    } else if (state.urlPicks && state.picks.length) {
+      params.set("picks", state.picks.join(","));
+    }
     var nextHash = "#/pick?" + params.toString();
     var next = window.location.pathname + window.location.search + nextHash;
     if ((window.location.pathname + window.location.search + window.location.hash) !== next) {
@@ -198786,9 +199092,20 @@
     var params = new URLSearchParams();
     var who = state.who.length ? state.who : ["Cody"];
     params.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
+    var voter = cleanVoterName(state.voterName);
+    if (voter) params.set("voter", voter);
     if (state.picks.length) params.set("picks", state.picks.join(","));
     var path = window.location.pathname || "/";
     return window.location.origin + path + "#/pick?" + params.toString();
+  }
+  function showPickStatus(text) {
+    var box = document.getElementById("pick-share-url");
+    var status = document.getElementById("pick-share-status");
+    if (box) {
+      box.hidden = true;
+      box.textContent = "";
+    }
+    if (status) status.textContent = text;
   }
   function showPickLinkStatus(url) {
     var box = document.getElementById("pick-share-url");
@@ -198801,7 +199118,32 @@
       if (status) status.textContent = ok ? "Link copied." : "Select the link below and copy it.";
     });
   }
+  function currentVoterName(state) {
+    var input = document.getElementById("pick-voter-name");
+    if (input) state.voterName = input.value;
+    return cleanVoterName(state.voterName);
+  }
+  function copyPickLink(state) {
+    var name = currentVoterName(state);
+    if (state.picks.length && !name) {
+      showPickStatus("Type a name first.");
+      return;
+    }
+    if (name) {
+      state.voterName = name;
+      rememberVoterName(localStorage, name);
+    }
+    showPickLinkStatus(pickShareUrl(state));
+  }
   function sendPickList(state) {
+    var name = currentVoterName(state);
+    if (!name) {
+      showPickStatus("Type a name first.");
+      return;
+    }
+    if (!state.picks.length) return;
+    state.voterName = name;
+    rememberVoterName(localStorage, name);
     var url = pickShareUrl(state);
     var payload = {
       title: "Games I'd like to try",
@@ -198845,6 +199187,7 @@
     function paint() {
       Array.prototype.forEach.call(document.querySelectorAll("#pick-page .pick-chip"), function (btn) {
         var facet = btn.getAttribute("data-pick-facet");
+        if (!facet) return;
         var value = btn.getAttribute("data-pick-value") || "";
         var on = false;
         if (facet === "who") on = state.who.indexOf(value) !== -1;
@@ -198878,6 +199221,8 @@
         send.classList.toggle("pick-footer-btn--primary", hasPicks);
       }
       if (copyBtn) copyBtn.classList.toggle("pick-footer-btn--primary", !hasPicks);
+      var resultsLink = document.getElementById("pick-results-link");
+      if (resultsLink) resultsLink.setAttribute("href", "#/pick/results?who=" + pickWhoQuery(state.who));
     }
     var whoChips = OWNER_NAMES.map(function (name) {
       return pickChip("who", name, name, name + "\u2019s games", state.who.indexOf(name) !== -1);
@@ -198913,10 +199258,39 @@
     var kindRows = [["", "Any", "Any kind of game"]].concat(PICK_KIND_ROWS.map(function (row) {
       return [row[0], row[1], row[1]];
     }));
+    var voterValue = cleanVoterName(state.voterName);
+    var recentNames = readVoterNames(localStorage).filter(function (name) {
+      return name.toLowerCase() !== voterValue.toLowerCase();
+    });
+    var recentHtml = recentNames.map(function (name) {
+      return '<button type="button" class="pick-chip" data-recent-voter="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
+    }).join("");
+    function pickVoteBannerHtml(vote) {
+      if (!vote) return "";
+      var games = vote.picks.map(function (slug) {
+        var game = DATA[slug];
+        return "<li>" + escapeHtml(game && game.name ? game.name : slug) + "</li>";
+      }).join("");
+      var sent = vote.picks.length === 1 ? "sent 1 game" : "sent " + vote.picks.length + " games";
+      return '<section class="pick-vote-banner" id="pick-vote-banner" aria-label="Incoming vote">' +
+        "<p><strong>" + escapeHtml(vote.name) + "</strong> " + sent + ".</p>" +
+        "<ul>" + games + "</ul>" +
+        '<div class="pick-vote-actions">' +
+          '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-add-vote">Add to results</button>' +
+          '<button type="button" class="pick-footer-btn" id="pick-dismiss-vote">Not now</button>' +
+        "</div>" +
+        '<p id="pick-vote-status" class="pick-share-status" role="status"></p>' +
+      "</section>";
+    }
     appEl.innerHTML =
       '<article class="pick-page" id="pick-page">' +
         '<h2 class="title">Find a game to play</h2>' +
         '<p class="pick-lead" id="pick-lead">Browse the collection and heart the games you\'d like to try. You can copy a link to send the list back.</p>' +
+        pickVoteBannerHtml(state.pendingVote) +
+        '<label class="pick-search pick-voter" for="pick-voter-name">Your name' +
+          '<input id="pick-voter-name" type="text" maxlength="24" autocomplete="name" enterkeyhint="done" placeholder="Sam" value="' + escapeHtml(voterValue) + '">' +
+        "</label>" +
+        (recentHtml ? '<div class="pick-chips" aria-label="Recent names">' + recentHtml + "</div>" : "") +
         '<div class="pick-facet">' +
           '<span class="pick-label" id="pick-who-label">Whose games</span>' +
           '<div class="pick-chips" role="group" aria-labelledby="pick-who-label">' + whoChips + "</div>" +
@@ -198943,7 +199317,10 @@
         '<p id="pick-hidden" class="pick-hidden" role="status"></p>' +
         '<div id="pick-list" class="pick-list"></div>' +
         '<div class="pick-footer" id="pick-footer">' +
-          '<p id="pick-count" class="pick-count">No games on your list yet</p>' +
+          '<div class="pick-footer-meta">' +
+            '<p id="pick-count" class="pick-count">No games on your list yet</p>' +
+            '<a id="pick-results-link" href="#/pick/results?who=' + escapeHtml(pickWhoQuery(state.who)) + '">Results</a>' +
+          "</div>" +
           '<div class="pick-footer-actions">' +
             '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-send" hidden>Send my picks</button>' +
             '<button type="button" class="pick-footer-btn" id="pick-your-list" aria-pressed="false">Your list</button>' +
@@ -198989,7 +199366,41 @@
         return;
       }
       if (btn.id === "pick-copy") {
-        showPickLinkStatus(pickShareUrl(state));
+        copyPickLink(state);
+        return;
+      }
+      if (btn.id === "pick-add-vote") {
+        var vote = state.pendingVote;
+        if (!vote) return;
+        var added = addOrReplaceVote(readVoteStore(localStorage, pickerKnownSlug), vote, pickerKnownSlug);
+        var voteStatus = document.getElementById("pick-vote-status");
+        if (!added.ok) {
+          if (voteStatus) {
+            voteStatus.textContent = added.reason === "cap"
+              ? "This device already has " + PICK_VOTES_MAX + " voters. Remove one before adding another."
+              : "That vote could not be added.";
+          }
+          return;
+        }
+        writeVoteStore(localStorage, added.votes);
+        history.pushState(null, "", window.location.pathname + window.location.search + "#/pick/results?who=" + pickWhoQuery(state.who));
+        render();
+        return;
+      }
+      if (btn.id === "pick-dismiss-vote") {
+        state.pendingVote = null;
+        var banner = document.getElementById("pick-vote-banner");
+        if (banner) banner.remove();
+        writePickHash(state);
+        return;
+      }
+      var recentBtn = btn.hasAttribute("data-recent-voter") ? btn : null;
+      if (recentBtn) {
+        var pickedName = recentBtn.getAttribute("data-recent-voter") || "";
+        var nameInput = document.getElementById("pick-voter-name");
+        if (nameInput) nameInput.value = pickedName;
+        state.voterName = pickedName;
+        rememberVoterName(localStorage, pickedName);
         return;
       }
       var facet = btn.getAttribute("data-pick-facet");
@@ -199015,6 +199426,87 @@
         paint();
       });
     }
+    var voterInput = document.getElementById("pick-voter-name");
+    if (voterInput) {
+      voterInput.addEventListener("input", function () {
+        state.voterName = voterInput.value;
+      });
+      voterInput.addEventListener("blur", function () {
+        state.voterName = voterInput.value;
+        var clean = cleanVoterName(voterInput.value);
+        if (clean) rememberVoterName(localStorage, clean);
+      });
+      voterInput.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        voterInput.blur();
+      });
+    }
+  }
+  function renderPickResults(params) {
+    detailSlug = "";
+    clearGameAccent();
+    params = params || new URLSearchParams();
+    var who = cleanWho(params.get("who") || "");
+    if (!who.length) who = ["Cody"];
+    var backHref = "#/pick?who=" + pickWhoQuery(who);
+    function voteName(slug) {
+      return DATA[slug] && DATA[slug].name ? DATA[slug].name : slug;
+    }
+    function paintResults() {
+      var votes = readVoteStore(localStorage, pickerKnownSlug);
+      var rows = tallyVotes(votes, voteName);
+      var voters = votes.map(function (vote) {
+        return '<div class="pick-voter-row">' +
+          "<span>" + escapeHtml(vote.name) + "</span>" +
+          '<button type="button" class="pick-footer-btn" data-remove-voter="' + escapeHtml(vote.name) + '">Remove ' + escapeHtml(vote.name) + "</button>" +
+        "</div>";
+      }).join("");
+      var list = rows.map(function (row) {
+        var game = DATA[row.slug];
+        var name = game && game.name ? game.name : row.slug;
+        var count = row.count === 1 ? "1 vote" : row.count + " votes";
+        return '<article class="pick-result" data-pick-slug="' + escapeHtml(row.slug) + '">' +
+          '<a class="pick-result-link" href="' + escapeHtml(gamePath(row.slug)) + '">' +
+            '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(row.slug)) + '">' +
+            '<span class="pick-result-copy">' +
+              '<span class="pick-name">' + escapeHtml(name) + "</span>" +
+              '<span class="pick-result-count">' + escapeHtml(count) + "</span>" +
+              '<span class="pick-result-names">' + escapeHtml(row.names.join(", ")) + "</span>" +
+            "</span>" +
+          "</a>" +
+        "</article>";
+      }).join("");
+      var body = votes.length
+        ? '<h3 class="pick-label">Voters</h3>' + voters +
+          '<div class="pick-results-actions"><button type="button" class="pick-footer-btn" id="pick-clear-votes">Clear all</button></div>' +
+          '<div class="pick-list">' + list + "</div>"
+        : '<p id="pick-results-empty" class="pick-empty">No votes on this device yet.</p>';
+      appEl.innerHTML =
+        '<article class="pick-results" id="pick-results">' +
+          '<p class="page-back"><a class="back-link" href="' + escapeHtml(backHref) + '">\u2190 Find a game</a></p>' +
+          '<h2 class="title">Vote results</h2>' +
+          '<p class="pick-results-note" id="pick-results-note">Results stay on this device. There is no server.</p>' +
+          body +
+        "</article>";
+      var page = document.getElementById("pick-results");
+      if (!page) return;
+      page.addEventListener("click", function (event) {
+        var remove = event.target.closest ? event.target.closest("[data-remove-voter]") : null;
+        if (remove && page.contains(remove)) {
+          var name = remove.getAttribute("data-remove-voter") || "";
+          writeVoteStore(localStorage, removeVoter(readVoteStore(localStorage, pickerKnownSlug), name, pickerKnownSlug));
+          paintResults();
+          return;
+        }
+        var clear = event.target.closest ? event.target.closest("#pick-clear-votes") : null;
+        if (clear && page.contains(clear)) {
+          writeVoteStore(localStorage, clearVotes());
+          paintResults();
+        }
+      });
+    }
+    paintResults();
   }
   function renderGameNight(params) {
     detailSlug = "";
@@ -199154,6 +199646,9 @@
     } else if (parsed.route === "pick") {
       document.title = "Find a game to play · Board Game Quick";
       setCanonical("");
+    } else if (parsed.route === "pick-results") {
+      document.title = "Vote results · Board Game Quick";
+      setCanonical("");
     } else {
       document.title = "Board Game Quick";
       setCanonical("");
@@ -199190,6 +199685,13 @@
       renderPicker(parsed.pickQuery);
       if (restoreY == null) requestAnimationFrame(scrollPageToTop);
       else restorePickerScroll(restoreY);
+    } else if (parsed.route === "pick-results") {
+      var restoreResultsY = pendingPickerScroll;
+      pendingPickerScroll = null;
+      if (restoreResultsY == null) scrollPageToTop();
+      renderPickResults(parsed.pickQuery);
+      if (restoreResultsY == null) requestAnimationFrame(scrollPageToTop);
+      else restorePickerScroll(restoreResultsY);
     } else if (parsed.route === "bags") {
       if (!ownerUnlocked()) {
         history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
@@ -199218,7 +199720,7 @@
   window.addEventListener("popstate", function () {
     var fromPath = navFromPath;
     var toPath = window.location.pathname;
-    if (gamePathnameSlug(fromPath) && isPickerHash(window.location.hash || "")) armPickerScrollRestore();
+    if (gamePathnameSlug(fromPath) && (isPickerHash(window.location.hash || "") || isPickResultsHash(window.location.hash || ""))) armPickerScrollRestore();
     pageMotion = classifyMotion(fromPath, toPath);
     navFromPath = toPath;
     leaveThen(function () {

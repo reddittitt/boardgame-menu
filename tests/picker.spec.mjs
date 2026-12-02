@@ -1,3 +1,4 @@
+import fs from "fs";
 import { expect, test } from "@playwright/test";
 
 const ARTIFACTS = "/opt/cursor/artifacts";
@@ -27,6 +28,13 @@ test("opening the picker defaults to Cody", async function ({ page }) {
   await expect(page.getByRole("button", { name: "Cody\u2019s games" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "4 players", exact: true })).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("#pick-count")).toHaveText("No games on your list yet");
+  const name = page.getByRole("textbox", { name: "Your name" });
+  await expect(name).toHaveValue("");
+  await expect(name).toHaveAttribute("placeholder", "Sam");
+  await expect(name).toHaveAttribute("maxlength", "24");
+  await expect(name).toHaveAttribute("autocomplete", "name");
+  await expect(name).toHaveAttribute("enterkeyhint", "done");
+  await expect(page.locator('[aria-labelledby="pick-who-label"]')).not.toContainText("Your name");
 });
 
 test("a search-string owner link becomes the hash picker", async function ({ page }) {
@@ -135,14 +143,23 @@ test("hearts, the shortlist, and the copied link", async function ({ page }) {
   await expect(page.locator("#pick-count")).toHaveText("2 games you'd like");
 
   await page.getByRole("button", { name: "Copy link" }).click();
+  await expect(page.locator("#pick-share-status")).toHaveText("Type a name first.");
+  await expect(page.locator("#pick-share-url")).toBeHidden();
+  await expect(page.locator("#pick-footer")).not.toContainText("Cody");
+
+  await page.locator("#pick-voter-name").fill("Sam");
+  await expect(page).not.toHaveURL(/voter=/);
+  await page.getByRole("button", { name: "Copy link" }).click();
   const shared = await page.locator("#pick-share-url").innerText();
   expect(shared).toContain("#/pick?");
   expect(shared).toContain("who=cody");
+  expect(shared).toContain("voter=Sam");
   expect(shared).toContain("azul");
   expect(shared).toContain("jaipur");
   expect(shared).not.toContain("players=");
+  expect(shared).not.toContain("pool=");
   await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
-  await expect(page.locator("#pick-footer")).not.toContainText("Cody");
+  await expect(page).not.toHaveURL(/voter=/);
 
   const fresh = await page.context().browser().newContext();
   const page2 = await fresh.newPage();
@@ -150,8 +167,9 @@ test("hearts, the shortlist, and the copied link", async function ({ page }) {
   await page2.addInitScript(function () {
     localStorage.setItem("bgq_picker_picks", JSON.stringify(["catan"]));
   });
-  await page2.goto(shared);
+  await page2.goto("/#/pick?who=cody&picks=azul,jaipur");
   await expect(page2.locator("h2.title")).toHaveText("Find a game to play");
+  await expect(page2.locator("#pick-vote-banner")).toHaveCount(0);
   await expect(page2.locator(".pick-name")).toHaveText(["Azul", "Jaipur"]);
   const kept = await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); });
   expect(kept).toContain("catan");
@@ -389,16 +407,6 @@ test("send my picks shares the shortlist and falls back to copy", async function
   await expect(page.locator("#pick-send")).toHaveClass(/pick-footer-btn--primary/);
   await expect(page.locator("#pick-copy")).not.toHaveClass(/pick-footer-btn--primary/);
 
-  await page.getByRole("button", { name: "Copy link", exact: true }).click();
-  const copied = await page.locator("#pick-share-url").innerText();
-  expect(copied).toContain("#/pick?");
-  expect(copied).toContain("who=cody");
-  expect(copied).toContain("azul");
-  expect(copied).toContain("jaipur");
-  expect(copied).not.toContain("players=");
-  expect(copied).not.toContain("difficulty=");
-  await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
-
   await page.evaluate(function () {
     window.__pickShare = [];
     Object.defineProperty(Navigator.prototype, "share", {
@@ -411,6 +419,28 @@ test("send my picks shares the shortlist and falls back to copy", async function
     });
   });
   await send.click();
+  await expect(page.locator("#pick-share-status")).toHaveText("Type a name first.");
+  expect(await page.evaluate(function () { return window.__pickShare.length; })).toBe(0);
+
+  await page.locator("#pick-voter-name").fill("Sam");
+  await expect(page).not.toHaveURL(/voter=/);
+  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  const copied = await page.locator("#pick-share-url").innerText();
+  expect(copied).toContain("#/pick?");
+  expect(copied).toContain("who=cody");
+  expect(copied).toContain("voter=Sam");
+  expect(copied).toContain("azul");
+  expect(copied).toContain("jaipur");
+  expect(copied).not.toContain("players=");
+  expect(copied).not.toContain("difficulty=");
+  expect(copied).not.toContain("pool=");
+  const copiedParams = new URLSearchParams(copied.split("#/pick?")[1]);
+  expect(copiedParams.get("voter")).toBe("Sam");
+  expect(copiedParams.getAll("voter")).toHaveLength(1);
+  expect(copiedParams.get("who")).toBe("cody");
+  await expect(page.locator("#pick-share-status")).toHaveText(/Link copied\.|Select the link below and copy it\./);
+
+  await send.click();
   await expect.poll(function () {
     return page.evaluate(function () { return window.__pickShare.length; });
   }).toBe(1);
@@ -419,6 +449,7 @@ test("send my picks shares the shortlist and falls back to copy", async function
   expect(shared.title).toBe("Games I'd like to try");
   expect(shared.text).toBe("A list of games I'd like to try.");
   expect(shared.title + shared.text).not.toMatch(/Cody|sister/i);
+  expect(shared.url).not.toMatch(/pool=/);
   const stored = await page.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); });
   expect(JSON.parse(stored)).toEqual(["azul", "jaipur"]);
 
@@ -429,10 +460,13 @@ test("send my picks shares the shortlist and falls back to copy", async function
     localStorage.setItem("bgq_picker_picks", JSON.stringify(["catan"]));
   });
   await page2.goto(shared.url);
-  await expect(page2.locator(".pick-name")).toHaveText(["Azul", "Jaipur"]);
+  await expect(page2.locator("#pick-vote-banner")).toContainText("Sam");
+  await expect(page2.getByRole("button", { name: "Add to results" })).toBeVisible();
+  await expect(page2.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page2.locator('[data-pick-heart="jaipur"]')).toHaveAttribute("aria-pressed", "false");
+  expect(await page2.locator(".pick-card").count()).toBeGreaterThan(2);
   const kept = await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); });
-  expect(kept).toContain("catan");
-  expect(kept).not.toContain("azul");
+  expect(JSON.parse(kept)).toEqual(["catan"]);
   await fresh.close();
 
   await page.evaluate(function () {
@@ -524,4 +558,190 @@ test("a game opened outside the picker still goes back to all games", async func
   await expect(page.locator("a.back-link").first()).toHaveText("\u2190 All games");
   await expect(page.locator("a.back-link").first()).toHaveAttribute("href", "#/");
   await expect(page.locator(".all-games-bar")).toBeHidden();
+});
+
+async function pageOverflow(page) {
+  return page.evaluate(function () {
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+}
+
+test("a vote link is added explicitly and stays off the picker", async function ({ page }) {
+  test.setTimeout(120000);
+  fs.mkdirSync(ARTIFACTS, { recursive: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/pick?who=cody");
+  await expect(page.locator("#pick-voter-name")).toHaveValue("");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await clickHeart(page, "Save Azul to your list");
+  await clickHeart(page, "Save Jaipur to your list");
+  const send = page.getByRole("button", { name: "Send my picks", exact: true });
+  await expect(send).toBeVisible();
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+  const nameBox = await page.locator("#pick-voter-name").boundingBox();
+  expect(nameBox.height).toBeGreaterThanOrEqual(44);
+  const footer = await page.locator("#pick-footer").boundingBox();
+  expect(footer.y + footer.height).toBeLessThanOrEqual(845);
+  await page.evaluate(function () { window.scrollTo(0, 0); });
+  await page.screenshot({ path: ARTIFACTS + "/picker-vote-name-phone.png" });
+  await page.locator('[data-pick-slug="azul"]').evaluate(function (el) { el.scrollIntoView({ block: "center" }); });
+  await page.screenshot({ path: ARTIFACTS + "/picker-vote-heart-phone.png" });
+
+  const fresh = await page.context().browser().newContext();
+  const page2 = await fresh.newPage();
+  await page2.setViewportSize({ width: 390, height: 844 });
+  await blockLive(page2);
+  await page2.addInitScript(function () {
+    localStorage.setItem("bgq_picker_picks", JSON.stringify(["catan"]));
+  });
+  const voteUrl = "/#/pick?who=cody&voter=Sam&picks=azul,jaipur";
+  await page2.goto(voteUrl);
+  await expect(page2.locator("#pick-voter-name")).toHaveValue("");
+  await expect(page2.locator("#pick-vote-banner")).toContainText("Sam sent 2 games.");
+  await expect(page2.locator("#pick-vote-banner")).toContainText("Azul");
+  await expect(page2.locator("#pick-vote-banner")).toContainText("Jaipur");
+  await expect(page2.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page2.locator('[data-pick-heart="jaipur"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page2.locator("#pick-your-list")).toHaveAttribute("aria-pressed", "false");
+  expect(await page2.locator(".pick-card").count()).toBeGreaterThan(2);
+  expect(JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); }))).toEqual(["catan"]);
+  expect(await pageOverflow(page2)).toBeLessThanOrEqual(1);
+
+  await page2.getByRole("button", { name: "Not now", exact: true }).click();
+  await expect(page2.locator("#pick-vote-banner")).toHaveCount(0);
+  await expect(page2).not.toHaveURL(/voter=/);
+  expect(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_votes"); })).toBeNull();
+  expect(JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); }))).toEqual(["catan"]);
+
+  await page2.goto(voteUrl);
+  await page2.locator("#pick-vote-banner").scrollIntoViewIfNeeded();
+  await page2.screenshot({ path: ARTIFACTS + "/picker-vote-add-phone.png" });
+  const addBox = await page2.getByRole("button", { name: "Add to results", exact: true }).boundingBox();
+  expect(addBox.height).toBeGreaterThanOrEqual(44);
+  await page2.getByRole("button", { name: "Add to results", exact: true }).click();
+  await expect(page2.locator("h2.title")).toHaveText("Vote results");
+  await expect(page2).toHaveTitle(/Vote results/);
+  await expect(page2).toHaveURL(/#\/pick\/results\?who=cody/);
+  await expect(page2.locator("#pick-results-note")).toContainText("There is no server");
+  await expect(page2.locator("a.back-link")).toHaveText("\u2190 Find a game");
+  await expect(page2.locator("a.back-link")).toHaveAttribute("href", /#\/pick\?who=cody/);
+  await expect(page2.locator('[data-pick-slug="azul"] .pick-result-names')).toHaveText("Sam");
+  await expect(page2.locator('[data-pick-slug="jaipur"] .pick-result-names')).toHaveText("Sam");
+  expect(JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); }))).toEqual(["catan"]);
+
+  await page2.goto("/#/pick?who=cody&voter=Jo&picks=azul,codenames");
+  await expect(page2.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page2.locator("#pick-vote-banner")).toContainText("Jo sent 2 games.");
+  await page2.getByRole("button", { name: "Add to results", exact: true }).click();
+  await expect(page2.locator(".pick-result")).toHaveCount(3);
+  const slugs = await page2.locator(".pick-result").evaluateAll(function (rows) {
+    return rows.map(function (row) { return row.getAttribute("data-pick-slug"); });
+  });
+  expect(slugs).toEqual(["azul", "codenames", "jaipur"]);
+  await expect(page2.locator('[data-pick-slug="azul"] .pick-result-count')).toHaveText("2 votes");
+  await expect(page2.locator('[data-pick-slug="azul"] .pick-result-names')).toHaveText("Sam, Jo");
+  await expect(page2.locator('[data-pick-slug="jaipur"] .pick-result-count')).toHaveText("1 vote");
+  await expect(page2.locator('[data-pick-slug="codenames"] .pick-result-names')).toHaveText("Jo");
+  const resultsText = await page2.locator("#pick-results").innerText();
+  expect(resultsText).not.toMatch(/Picked by/);
+  expect(resultsText).not.toMatch(/Cody's results/);
+  expect(await pageOverflow(page2)).toBeLessThanOrEqual(1);
+  await page2.locator('[data-pick-slug="azul"]').scrollIntoViewIfNeeded();
+  await page2.screenshot({ path: ARTIFACTS + "/picker-vote-results-phone.png" });
+
+  await page2.goto("/#/pick?who=cody");
+  await expect(page2.locator("#pick-vote-banner")).toHaveCount(0);
+  await expect(page2.locator(".pick-result")).toHaveCount(0);
+  await expect(page2.locator("#pick-page")).not.toContainText("There is no server");
+  await expect(page2.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page2.locator('[data-pick-heart="jaipur"]')).toHaveAttribute("aria-pressed", "false");
+  expect(JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_picks"); }))).toEqual(["catan"]);
+  await page2.getByRole("link", { name: "Results", exact: true }).click();
+  await expect(page2.locator("h2.title")).toHaveText("Vote results");
+  await expect(page2.locator('[data-pick-slug="azul"] .pick-result-names')).toHaveText("Sam, Jo");
+
+  await page2.goto("/#/pick?who=cody&voter=sam&picks=jaipur");
+  await page2.getByRole("button", { name: "Add to results", exact: true }).click();
+  const saved = JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_votes"); }));
+  const sam = saved.filter(function (vote) { return vote.name.toLowerCase() === "sam"; });
+  expect(sam).toHaveLength(1);
+  expect(sam[0].name).toBe("sam");
+  expect(sam[0].picks).toEqual(["jaipur"]);
+  expect(saved).toHaveLength(2);
+  await expect(page2.locator('[data-pick-slug="azul"] .pick-result-names')).toHaveText("Jo");
+  await expect(page2.locator('[data-pick-slug="jaipur"] .pick-result-names')).toHaveText("sam");
+
+  await page2.locator('[data-pick-slug="jaipur"] a.pick-result-link').click();
+  await expect(page2.locator("h2.title")).toHaveText("Jaipur");
+  await expect(page2.locator("a.back-link").first()).toHaveText("\u2190 Vote results");
+  expect(await page2.locator("a.back-link").first().getAttribute("href")).toContain("#/pick/results");
+  await page2.locator("a.back-link").first().click();
+  await expect(page2.locator("h2.title")).toHaveText("Vote results");
+  await expect(page2.locator('[data-pick-slug="jaipur"]')).toBeVisible();
+
+  const removeJo = page2.getByRole("button", { name: "Remove Jo", exact: true });
+  expect((await removeJo.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await removeJo.click();
+  await expect(page2.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+  await expect(page2.locator('[data-pick-slug="codenames"]')).toHaveCount(0);
+  await expect(page2.locator('[data-pick-slug="jaipur"] .pick-result-names')).toHaveText("sam");
+  const clear = page2.getByRole("button", { name: "Clear all", exact: true });
+  expect((await clear.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await clear.click();
+  await expect(page2.locator("#pick-results-empty")).toHaveText("No votes on this device yet.");
+  expect(JSON.parse(await page2.evaluate(function () { return localStorage.getItem("bgq_picker_votes"); }))).toEqual([]);
+  expect(await pageOverflow(page2)).toBeLessThanOrEqual(1);
+  await fresh.close();
+});
+
+test("a typed name is remembered without using game night storage", async function ({ page }) {
+  await page.goto("/#/pick?who=cody");
+  await expect(page.locator("#pick-voter-name")).toHaveValue("");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await page.locator("#pick-voter-name").blur();
+  await page.reload();
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Sam");
+  await page.locator("#pick-voter-name").fill("Jo");
+  await page.locator("#pick-voter-name").blur();
+  await page.reload();
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Jo");
+  await page.getByRole("button", { name: "Sam", exact: true }).click();
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Sam");
+  const stored = await page.evaluate(function () {
+    return {
+      voter: JSON.parse(localStorage.getItem("bgq_picker_voter_names") || "null"),
+      night: localStorage.getItem("bgq_night_names")
+    };
+  });
+  expect(stored.night).toBeNull();
+  expect(stored.voter[0]).toBe("Sam");
+  expect(stored.voter).toContain("Jo");
+});
+
+test("a voter without picks is ignored and the device cap is visible", async function ({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?pick&who=cody&voter=Sam&picks=azul");
+  await expect(page).toHaveURL(/#\/pick\?/);
+  await expect(page).toHaveURL(/voter=Sam/);
+  await expect(page.locator("#pick-vote-banner")).toContainText("Sam sent 1 game.");
+  await page.goto("/#/pick?who=cody&voter=%20%20&picks=azul");
+  await expect(page.locator("#pick-vote-banner")).toHaveCount(0);
+  await page.goto("/#/pick?who=cody&voter=Sam&picks=not-a-real-game-xyz");
+  await expect(page.locator("#pick-vote-banner")).toHaveCount(0);
+  expect(await page.evaluate(function () { return localStorage.getItem("bgq_picker_votes"); })).toBeNull();
+
+  const seeded = [];
+  for (let i = 0; i < 40; i += 1) seeded.push({ name: "N" + i, picks: ["azul"] });
+  await page.evaluate(function (votes) {
+    localStorage.setItem("bgq_picker_votes", JSON.stringify(votes));
+  }, seeded);
+  await page.goto("/#/pick?who=cody&voter=Extra&picks=jaipur");
+  await page.getByRole("button", { name: "Add to results", exact: true }).click();
+  await expect(page.locator("#pick-vote-status")).toHaveText("This device already has 40 voters. Remove one before adding another.");
+  await expect(page).toHaveURL(/voter=Extra/);
+  await expect(page.locator("h2.title")).toHaveText("Find a game to play");
+  const kept = JSON.parse(await page.evaluate(function () { return localStorage.getItem("bgq_picker_votes"); }));
+  expect(kept).toHaveLength(40);
+  expect(kept.some(function (vote) { return vote.name === "Extra"; })).toBe(false);
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 });
