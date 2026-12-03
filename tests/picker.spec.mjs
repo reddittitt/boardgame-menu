@@ -405,7 +405,10 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
     "marvel-villainous",
     "spot-it",
     "sea-salt-and-paper",
-    "air-land-and-sea"
+    "air-land-and-sea",
+    "jibber-jabble",
+    "just-one",
+    "so-clover"
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
