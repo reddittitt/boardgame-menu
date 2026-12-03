@@ -1,4 +1,4 @@
-/* Expansion badges on catalog cards. Run: node tests/check-expansion-badges.mjs */
+/* Expansion symbols on game pages. Run: node tests/check-expansion-badges.mjs */
 import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
@@ -22,7 +22,7 @@ const end = html.indexOf("/* expansion-badges:end */");
 assert(start > 0 && end > start, "badge helpers are marked in index.html");
 const api = new Function(
   html.slice(start, end) +
-    "\nreturn { expansionShortLabel, visibleExpansionList, cardExpansionsHtml };"
+    "\nreturn { expansionShortLabel, visibleExpansionList, gameExpansionsHtml };"
 )();
 
 const oldHtml = execFileSync("git", ["show", "origin/main:index.html"], {
@@ -86,15 +86,25 @@ assert(api.expansionShortLabel("Moonrakers: Titan Edition", "Moonrakers: Vanguar
 assert(api.expansionShortLabel("Root", "Root: Homeland Hirelings Pack") === "Homeland Hirelings Pack", "long label is not renamed");
 assert(api.expansionShortLabel("Wandering Towers", "Mini-Spell Expansion #1") === "Mini-Spell Expansion #1", "numbered mini-spell");
 
-function row(game, who) {
-  return api.cardExpansionsHtml(game, who, "list");
+function section(game, who) {
+  return api.gameExpansionsHtml(game, who);
+}
+function rosterNames(htmlRow) {
+  return [...String(htmlRow || "").matchAll(/class="exp-roster-name">([^<]*)</g)].map((match) =>
+    match[1].replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&")
+  );
 }
 
-assert(row(games.azul, ["Cody"]) === "", "Cody's Azul has one expansion and no row");
-assert(row(games["azul-duel"], ["Cody"]) === "", "Azul Duel has no row");
-assert(row(games.catan, ["Cody"]) === "", "Cody's Catan has one expansion and no row");
-assert(row(games.finspan, []) === "", "a single expansion does not render a row");
-assert(api.visibleExpansionList(games["wingspan-asia"], []).length === 0, "Wingspan Asia does not badge the other regions");
+assert(section(games.azul, ["Cody"]).includes("Azul: Crystal Mosaic"), "Cody's Azul lists Crystal Mosaic");
+assert(!section(games.azul, ["Cody"]).includes("Joker Tiles"), "Cody's Azul hides Tim's Joker Tiles");
+assert(section(games.azul, ["Zeek"]) === "", "Zeek's Azul has no section");
+assert(section(games["azul-duel"], ["Cody"]) === "", "Azul Duel has no section");
+assert(section(games.catan, ["Cody"]).includes("Catan: 5-6 Player Expansion"), "Cody's Catan lists the 5-6 player box");
+assert(!section(games.catan, ["Cody"]).includes("Cities"), "Cody's Catan hides the other boxes");
+assert(!section(games.catan, ["Cody"]).includes("Seafarers"), "Cody's Catan hides Seafarers");
+assert(rosterNames(section(games.finspan, [])).join("|") === "Sharks & Reefs", "a single expansion still lists");
+assert(api.visibleExpansionList(games["wingspan-asia"], []).length === 0, "Wingspan Asia does not list the other regions");
+assert(section(games["wingspan-asia"], []) === "", "Wingspan Asia has no section");
 
 const everdellNames = [
   "Bellfaire",
@@ -109,10 +119,10 @@ const everdellNames = [
 const everdell = api.visibleExpansionList(games["everdell-the-complete-collection"], ["Cody"]);
 assert(everdell.map((exp) => exp.name).join("|") === everdellNames.join("|"), "Everdell Complete for Cody is " + everdell.map((exp) => exp.name).join(", "));
 assert(everdell.some((exp) => exp.owners && exp.owners.includes("John") && !exp.owners.includes("Cody")), "John-logged Everdell expansions stay visible");
-const everHtml = row(games["everdell-the-complete-collection"], ["Cody"]);
-for (const name of everdellNames) assert(everHtml.includes(name), "Everdell badge " + name);
-assert(everHtml.includes('title="Bellfaire"'), "first Everdell chip keeps the full name");
-assert(everHtml.includes("Mistwood, Everdell: Extra! Extra!, Everdell: Legends, Everdell: Rugwort Pack"), "Everdell +N lists the rest");
+const everHtml = section(games["everdell-the-complete-collection"], ["Cody"]);
+assert(rosterNames(everHtml).join("|") === everdellNames.join("|"), "Everdell section is " + rosterNames(everHtml).join(", "));
+assert(!everHtml.includes("card-exp-more"), "Everdell section truncates with +N");
+assert(everHtml.includes('fill="currentColor"'), "Everdell symbols use currentColor");
 
 const titanNeed = [
   "Binding Ties",
@@ -161,23 +171,32 @@ for (const game of Object.values(json.enrich || {})) {
 const whos = [null, ...OWNER_NAMES.map((name) => [name])];
 for (const game of Object.values(games)) {
   for (const who of whos) {
-    const htmlRow = api.cardExpansionsHtml(game, who, who && game.slug === "azul" ? "pick" : "list");
-    if (!htmlRow) {
-      assert(api.visibleExpansionList(game, who).length === 0, game.slug + " hid a 2+ set");
+    const htmlRow = api.gameExpansionsHtml(game, who);
+    const shown = api.visibleExpansionList(game, who);
+    if (!shown.length) {
+      assert(htmlRow === "", game.slug + " showed an empty section");
       continue;
     }
+    assert(htmlRow.startsWith('<section class="game-section" id="expansions-section"'), game.slug + " section markup");
+    assert(rosterNames(htmlRow).join("|") === shown.map((exp) => exp.name).join("|"), game.slug + " truncated or renamed an expansion");
     assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(htmlRow), game.slug + " prints an owner");
-    assert(!htmlRow.includes("<img"), game.slug + " badge uses a thumbnail");
-    assert(!htmlRow.includes("covers/expansions/"), game.slug + " badge hotlinks a cover");
-    const limit = who && game.slug === "azul" ? 3 : 4;
-    const shown = api.visibleExpansionList(game, who).slice(0, limit);
+    assert(!htmlRow.includes("<img"), game.slug + " section uses a thumbnail");
+    assert(!htmlRow.includes("covers/expansions/"), game.slug + " section hotlinks a cover");
+    assert(!htmlRow.includes("card-exp"), game.slug + " still renders a card chip");
     const sourced = shown.filter((exp) => exp.symbolSource);
     const plain = shown.filter((exp) => !exp.symbolSource);
-    if (sourced.length) assert(htmlRow.includes("card-exp-symbol"), game.slug + " hid a sourced symbol");
-    if (plain.length) assert(htmlRow.includes("card-exp-glyph"), game.slug + " hid the generic mark");
-    if (!sourced.length) assert(!htmlRow.includes("card-exp-symbol"), game.slug + " drew a symbol without a source");
+    if (sourced.length) assert(htmlRow.includes("exp-roster-symbol"), game.slug + " hid a sourced symbol");
+    if (plain.length) assert(htmlRow.includes("exp-roster-glyph"), game.slug + " hid the generic mark");
+    if (!sourced.length) assert(!htmlRow.includes("exp-roster-symbol"), game.slug + " drew a symbol without a source");
+    assert(htmlRow.includes('fill="currentColor"'), game.slug + " symbol is not currentColor");
+    assert(htmlRow.includes('height="22"'), game.slug + " symbol is not 22px");
   }
 }
+const listFn = html.slice(html.indexOf("function listRow("), html.indexOf("function hapticTap("));
+assert(listFn.includes("function listRow(") && !listFn.includes("card-exp") && !listFn.includes("gameExpansionsHtml"), "home cards still render expansion chips");
+const pickFn = html.slice(html.indexOf("function pickCard("), html.indexOf("/* picker-votes:start */"));
+assert(pickFn.includes("function pickCard(") && !pickFn.includes("card-exp") && !pickFn.includes("gameExpansionsHtml"), "picker cards still render expansion chips");
+assert(html.includes("gameExpansionsHtml(g, readStoredFilters().who)"), "game page does not list expansions");
 
 for (const game of Object.values(json.enrich || {})) {
   for (const exp of game.expansions || []) {
@@ -192,23 +211,25 @@ for (const game of Object.values(json.enrich || {})) {
     if (!source) assert(exp.symbol == null && exp.symbolBox == null, exp.name + " has a symbol without a source");
   }
 }
-const drawn = api.cardExpansionsHtml({
+const drawn = api.gameExpansionsHtml({
   name: "Sample",
   slug: "sample",
   expansions: [
     { name: "Marked", symbol: '<circle cx="10" cy="10" r="3"/>', symbolSource: "https://example.com/symbol" },
     { name: "Plain", symbolSource: null }
   ]
-}, null, "list");
+}, null);
 assert(drawn.includes("<circle"), "a sourced symbol is drawn");
-assert(drawn.includes("card-exp-glyph"), "an unsourced expansion keeps the generic mark");
+assert(drawn.includes("exp-roster-glyph"), "an unsourced expansion keeps the generic mark");
+assert(drawn.includes('fill="currentColor"'), "drawn symbols set fill to currentColor");
+assert(rosterNames(drawn).join("|") === "Marked|Plain", "both expansions are listed");
 assert(!html.includes("covers/expansions/"), "thumbnail files are still referenced");
 const everdellIds = ["289057", "259996", "289056", "332390", "332397", "297973", "297972", "261142"];
 const everdellSource = "https://boardgamegeek.com/thread/2963938/article/41089713#41089713";
 for (const exp of games["everdell-the-complete-collection"].expansions) {
   assert(everdellIds.includes(String(exp.bggId)), "unexpected Everdell expansion " + exp.name);
   assert(exp.symbolSource === everdellSource, exp.name + " source");
-  assert(api.cardExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null, "list").includes("card-exp-symbol"), exp.name + " does not draw");
+  assert(api.gameExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null).includes("exp-roster-symbol"), exp.name + " does not draw");
 }
 const titanExps = games["moonrakers-titan-edition"].expansions;
 const vanguard = titanExps.find((exp) => /Vanguard/.test(exp.name));
@@ -246,8 +267,8 @@ for (const [slug, id, source, box, holes] of wave) {
   assert((exp.symbol.match(/<path\b/g) || []).length === 1, exp.name + " is not one path");
   assert(exp.symbol.startsWith("<path ") && exp.symbol.endsWith("/>"), exp.name + " path shape");
   assert(!holes === !exp.symbol.includes('fill-rule="evenodd"'), exp.name + " even-odd " + holes);
-  const drawnOne = api.cardExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null, "list");
-  assert(drawnOne.includes("card-exp-symbol") && drawnOne.includes("card-exp-glyph"), exp.name + " did not mix a traced mark with the generic glyph");
+  const drawnOne = api.gameExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null);
+  assert(drawnOne.includes("exp-roster-symbol") && drawnOne.includes("exp-roster-glyph"), exp.name + " did not mix a traced mark with the generic glyph");
 }
 const saltGame = games["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper"];
 const extraSalt = saltGame.expansions.find((exp) => exp.name === "Extra Salt");
@@ -277,7 +298,7 @@ assert(games["7-wonders-second-edition"].expansions.some((exp) => exp.name === "
 
 let versionHits = "";
 try {
-  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.71"], {
+  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.72"], {
     cwd: root,
     encoding: "utf8"
   });
@@ -285,7 +306,7 @@ try {
   if (err.status !== 1) throw err;
   versionHits = err.stdout || "";
 }
-assert(!String(versionHits).trim(), "leftover .71 pin\n" + versionHits);
+assert(!String(versionHits).trim(), "leftover .72 pin\n" + versionHits);
 
 if (failures.length) {
   console.error(failures.join("\n"));

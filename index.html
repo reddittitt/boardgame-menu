@@ -795,60 +795,6 @@
     text-overflow:ellipsis;
   }
   .card { min-width:0; max-width:100%; flex-wrap:wrap; align-items:flex-start; }
-  .card-exps {
-    flex:1 0 100%;
-    display:flex;
-    flex-wrap:wrap;
-    align-content:flex-start;
-    gap:6px;
-    min-width:0;
-    max-width:100%;
-    margin:0;
-  }
-  .card-exp {
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    box-sizing:border-box;
-    height:24px;
-    max-width:calc(50% - 3px);
-    min-width:0;
-    padding:0 6px;
-    border:1px solid var(--border);
-    border-radius:6px;
-    background:var(--card);
-    color:var(--fg);
-    font-size:12px;
-    font-weight:650;
-    line-height:1;
-  }
-  .card-exps--pick .card-exp { height:22px; }
-  .card-exps--pick .card-exp img,
-  .card-exps--pick .card-exp-glyph { width:18px; height:18px; }
-  .card-exp-art {
-    display:inline-flex;
-    flex:0 0 auto;
-    align-items:center;
-    width:auto;
-    height:18px;
-  }
-  .card-exps--pick .card-exp-art { height:16px; }
-  .card-exp-glyph {
-    width:18px;
-    height:18px;
-    flex:0 0 auto;
-    display:block;
-  }
-  .card-exps--pick .card-exp-glyph { width:16px; height:16px; }
-  .card-exp-symbol { display:block; }
-  .card-exp-label {
-    min-width:0;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-    max-width:22ch;
-  }
-  .card-exp-more { font-variant-numeric:tabular-nums; }
   .catalog-swipe {
     position:relative;
     overflow:hidden;
@@ -1562,6 +1508,48 @@
   .components-list li {
     margin-bottom:0.2rem;
     font-size:0.9rem;
+  }
+  .exp-roster {
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr);
+    gap:8px 20px;
+    min-width:0;
+    max-width:100%;
+  }
+  @media (min-width:720px) {
+    .exp-roster { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  .exp-roster li {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    min-height:28px;
+  }
+  .exp-roster-art {
+    display:inline-flex;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:center;
+    height:24px;
+    color:var(--fg);
+  }
+  .exp-roster-art svg {
+    display:block;
+    width:auto;
+    height:22px;
+    max-width:none;
+    max-height:22px;
+    fill:currentColor;
+  }
+  .exp-roster-name {
+    min-width:0;
+    font-size:0.95rem;
+    line-height:1.35;
+    overflow-wrap:anywhere;
   }
 
   /* Player-count buttons and expansion toggles share one chip style. */
@@ -2729,13 +2717,15 @@
   .game-section h3 {
     color:var(--fg);
   }
-  .components-list li {
+  .components-list li,
+  .exp-roster-name {
     font-size:1.02rem;
     line-height:1.45;
   }
   .rule-group,
   .expansion,
-  .scoring-summary {
+  .scoring-summary,
+  #expansions-section {
     scroll-margin-top:calc(var(--header-h, 64px) + 8px);
   }
   /* Floor at 16px. iOS Safari zooms the page when a focused field is smaller. */
@@ -4755,10 +4745,6 @@
 .pick-tags,
 .pick-ratings {
   overflow-wrap: normal;
-}
-.pick-card-body .card-exps {
-  flex:0 1 auto;
-  margin-top:4px;
 }
 .pick-slot {
   display: inline;
@@ -190341,14 +190327,6 @@
     name = name.replace(/ Mini-Expansion$/i, "").replace(/ Mini Expansion$/i, "").replace(/ Expansion$/i, "");
     return name.trim();
   }
-  function expansionBadgeLimit(kind) {
-    var wide = false;
-    try {
-      wide = !!(window.matchMedia && window.matchMedia("(min-width: 900px)").matches);
-    } catch (err) {}
-    if (kind === "pick") return wide ? 6 : 3;
-    return wide ? 6 : 4;
-  }
   function expansionBoxProduct(game) {
     return /Complete Collection|Titan Edition|Deluxe Edition|Includes Expansions/.test(String(game && game.name || ""));
   }
@@ -190360,7 +190338,7 @@
     });
     var selected = who && who.length ? who : null;
     var box = expansionBoxProduct(game);
-    var visible = all.filter(function (exp) {
+    return all.filter(function (exp) {
       if (box || !selected) return true;
       var owners = exp.owners;
       if (!owners || !owners.length) return true;
@@ -190369,7 +190347,6 @@
       }
       return false;
     });
-    return visible.length >= 2 ? visible : [];
   }
   function badgeEscape(value) {
     return String(value == null ? "" : value)
@@ -190377,9 +190354,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-  function expansionGlyph(px) {
-    return '<svg class="card-exp-glyph" viewBox="0 0 20 20" width="' + px + '" height="' + px + '" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="16.5" height="16.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M10 6v8M6 10h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>';
   }
   /* A symbol is drawn only when symbolSource is a real reference URL and symbol is
      inner SVG copied from that image. Anything else stays the generic mark. */
@@ -190391,47 +190365,34 @@
     if (!/<(path|circle|rect|polygon|polyline|line|ellipse|g)\b/.test(symbol)) return "";
     return symbol;
   }
-  function expansionArtHtml(exp, px) {
+  function expansionMarkHtml(exp) {
+    var h = 22;
     var symbol = verifiedSymbol(exp);
-    if (!symbol) return '<span class="card-exp-art">' + expansionGlyph(px) + "</span>";
+    if (!symbol) {
+      return '<span class="exp-roster-art"><svg class="exp-roster-glyph" viewBox="0 0 20 20" width="' + h + '" height="' + h + '" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="16.5" height="16.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M10 6v8M6 10h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span>';
+    }
     var box = String(exp.symbolBox || "0 0 20 20").trim();
     var parts = box.split(/\s+/).map(Number);
     var vw = parts[2] > 0 ? parts[2] : 20;
     var vh = parts[3] > 0 ? parts[3] : 20;
-    var h = Math.max(14, px - 2);
     var w = Math.max(h, Math.round(h * vw / vh));
-    return '<span class="card-exp-art"><svg class="card-exp-symbol" viewBox="' + badgeEscape(box) + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false">' + symbol + "</svg></span>";
+    return '<span class="exp-roster-art"><svg class="exp-roster-symbol" viewBox="' + badgeEscape(box) + '" width="' + w + '" height="' + h + '" fill="currentColor" aria-hidden="true" focusable="false">' + symbol + "</svg></span>";
   }
-  function cardExpansionsHtml(game, who, kind) {
+  function gameExpansionsHtml(game, who) {
     var list = visibleExpansionList(game, who);
-    if (list.length < 2) return "";
-    var limit = expansionBadgeLimit(kind);
-    var shown = list.slice(0, limit);
-    var rest = list.slice(limit);
-    var px = kind === "pick" ? 18 : 20;
-    var base = game && game.name;
-    var chips = shown.map(function (exp) {
+    if (!list.length) return "";
+    var items = list.map(function (exp) {
       var full = String(exp.name || "").trim();
-      var short = expansionShortLabel(base, full);
-      return '<span class="card-exp" title="' + badgeEscape(full) + '">' +
-        expansionArtHtml(exp, px) +
-        '<span class="card-exp-label" aria-hidden="true">' + badgeEscape(short) + "</span>" +
-        '<span class="u-hidden-text">' + badgeEscape(full) + "</span>" +
-      "</span>";
+      return "<li>" + expansionMarkHtml(exp) + '<span class="exp-roster-name">' + badgeEscape(full) + "</span></li>";
     });
-    if (rest.length) {
-      var names = rest.map(function (exp) { return String(exp.name || "").trim(); }).join(", ");
-      chips.push('<span class="card-exp card-exp-more" title="' + badgeEscape(names) + '">' +
-        '<span aria-hidden="true">+' + rest.length + "</span>" +
-        '<span class="u-hidden-text">' + badgeEscape(names) + "</span>" +
-      "</span>");
-    }
-    var extra = kind === "pick" ? " card-exps--pick" : "";
-    return '<span class="card-exps' + extra + '">' + chips.join("") + "</span>";
+    return '<section class="game-section" id="expansions-section" aria-labelledby="expansions-heading">' +
+      '<h3 id="expansions-heading">Expansions</h3>' +
+      '<ul class="exp-roster">' + items.join("") + "</ul>" +
+    "</section>";
   }
   /* expansion-badges:end */
 
-  function listRow(g, who) {
+  function listRow(g) {
     var bits = [];
     if (g.players) bits.push(g.players);
     if (g.time) bits.push(g.time + " min");
@@ -190446,7 +190407,6 @@
           "<h2>" + g.name + "</h2>" +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
-        cardExpansionsHtml(g, who, "list") +
       "</a>"
     );
     if (!ownerUnlocked()) return card;
@@ -191415,7 +191375,7 @@
         if (token !== gridToken) return;
         var html = "";
         var end = Math.min(i + 48, games.length);
-        for (; i < end; i++) html += listRow(games[i], picks.who);
+        for (; i < end; i++) html += listRow(games[i]);
         grid.insertAdjacentHTML("beforeend", html);
         if (i < games.length) requestAnimationFrame(paintChunk);
       }
@@ -198957,6 +198917,7 @@
               quickBlocksHtml +
             "</div>" +
             '<div id="player-aids-slot">' + renderPlayerAids(g, []) + "</div>" +
+            gameExpansionsHtml(g, readStoredFilters().who) +
             componentsHtml +
             rulesGlossaryHtml +
             renderGoDeeper(g) +
@@ -200012,7 +199973,7 @@
         return;
       }
       grid.innerHTML = shown.map(function (row) {
-        return '<div class="list-game">' + listRow(row.game, state.who) + listsNoteHtml(row, sources) + "</div>";
+        return '<div class="list-game">' + listRow(row.game) + listsNoteHtml(row, sources) + "</div>";
       }).join("");
     }
     if (search) search.value = state.q;
@@ -201037,7 +200998,7 @@
   function pickChip(facet, value, label, aria, pressed) {
     return '<button type="button" class="pick-chip" data-pick-facet="' + facet + '" data-pick-value="' + escapeHtml(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(aria) + '">' + escapeHtml(label) + "</button>";
   }
-  function pickCard(game, saved, who) {
+  function pickCard(game, saved) {
     var tags = [pickTypeLabel(game), pickStyleLabel(game), pickMechanicSlot(game), pickTimeSlot(game)];
     var ratings = [pickDifficultySlot(game), pickRatingSlot(game), pickCountSlot(game)];
     var blurb = pickBlurbText(game);
@@ -201052,7 +201013,6 @@
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
           '<span class="pick-meta pick-tags">' + pickMetaHtml(tags) + "</span>" +
           '<span class="pick-meta pick-ratings">' + pickMetaHtml(ratings) + "</span>" +
-          cardExpansionsHtml(game, who, "pick") +
         "</span>" +
       "</a>" +
       '<button type="button" class="pick-heart" data-pick-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + escapeHtml(heart) + '">' +
@@ -201398,7 +201358,7 @@
         } else {
           var saved = {};
           state.picks.forEach(function (slug) { saved[slug] = true; });
-          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug], state.who); }).join("");
+          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug]); }).join("");
         }
       }
       var count = document.getElementById("pick-count");
