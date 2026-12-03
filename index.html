@@ -143603,7 +143603,15 @@
         "title": "All the Games with Steph: Jibber Jabble - Teach",
         "channel": "Steph Hodge"
       },
-      "rulebook": "https://assets.allplay.com/board-games-jibber-jabble-rulebook-link.pdf"
+      "rulebook": "https://assets.allplay.com/board-games-jibber-jabble-rulebook-link.pdf",
+      "picker": {
+        "blurb": "Spell three clue words one letter at a time, without discussing the clue, so the guesser can name a secret word.",
+        "desc": "The team tries to get a secret word across to the guesser by spelling three clues. Each player says one letter, and nobody may discuss the clue they are spelling.",
+        "mechanic": "Deduction & guessing",
+        "box": "3–10",
+        "best": "4–6",
+        "kinds": ["party", "word", "coop"]
+      }
     },
     "joraku": {
       "bggTime": {
@@ -144403,6 +144411,14 @@
       "bggRank": 160,
       "mine": true,
       "group": true,
+      "picker": {
+        "blurb": "Write one clue each for a mystery word, drop any clue that matches another, and help the active player guess it.",
+        "desc": "Everyone but the active player sees a mystery word and writes one clue, then any clue that matches another is taken away. The active player tries to name the word from the clues that remain.",
+        "mechanic": "Deduction & guessing",
+        "box": "3–7",
+        "best": "6–7",
+        "kinds": ["party", "word", "coop"]
+      },
       "rulebook": "https://cdn.svc.asmodee.net/production-rprod/storage/games/justone/NEW/jo-en02-rules-mkt-1749635213L3H57.pdf",
       "quickStart": {
         "text": "A cooperative word game for 3 to 7.",
@@ -167723,6 +167739,14 @@
       "bggRank": 265,
       "mine": true,
       "group": true,
+      "picker": {
+        "blurb": "Secretly write what your keywords have in common, then work together to figure those keywords out.",
+        "desc": "Each player gets keywords and secretly writes what those words have in common. The team then tries to figure those keywords out from the clues.",
+        "mechanic": "Deduction & guessing",
+        "box": "3–6",
+        "best": "3–4",
+        "kinds": ["party", "word", "coop"]
+      },
       "rulebook": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/so-clover/sc-en01-rules-16197761427wP8d.pdf",
       "quickStart": {
         "bullets": [
@@ -201686,10 +201710,7 @@
     "everdell-journeys": 1,
     "gather-an-everdell-card-game": 1,
     "honors-end": 1,
-    "tag-team-snk-arcade-legends": 1,
-    "jibber-jabble": 1,
-    "just-one": 1,
-    "so-clover": 1
+    "tag-team-snk-arcade-legends": 1
   };
   function pickVacationEligible(game, who) {
     if (!game || !PICK_CODY_VACATION_EXCLUDE[game.slug]) return true;

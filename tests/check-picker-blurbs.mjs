@@ -105,7 +105,7 @@ for (const game of cody) {
 }
 
 assert(sourced >= 150, "sourced floor " + sourced);
-assert(sourced === 178, "picker objects " + sourced);
+assert(sourced === 181, "picker objects " + sourced);
 
 const TYPE_IDS = ["party", "kids", "word", "puzzle", "dice", "strategy", "card"];
 const TYPE_LABEL = {
@@ -159,10 +159,7 @@ const VACATION_EXCLUDE = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends",
-  "jibber-jabble",
-  "just-one",
-  "so-clover"
+  "tag-team-snk-arcade-legends"
 ];
 const EXCLUDE_WITHOUT_PICKER = [
   "altera",
@@ -172,10 +169,7 @@ const EXCLUDE_WITHOUT_PICKER = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends",
-  "jibber-jabble",
-  "just-one",
-  "so-clover"
+  "tag-team-snk-arcade-legends"
 ];
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",
@@ -235,7 +229,7 @@ assert(pageExclude.join() === VACATION_EXCLUDE.slice().sort().join(), "exclude l
 assert(!json.enrich["we-are-venom"] && !json.names.some((name) => slugify(name) === "we-are-venom"), "no We Are Venom picker entry");
 
 const pickerGames = Object.values(games).filter((game) => game.picker);
-assert(pickerGames.length === 178, "picker games " + pickerGames.length);
+assert(pickerGames.length === 181, "picker games " + pickerGames.length);
 for (const [slug, typeId] of Object.entries(TYPE_FILLS)) {
   const game = games[slug];
   assert(!!game && game.picker && game.picker.kinds.includes(typeId), slug + " missing type " + typeId);
@@ -261,9 +255,9 @@ for (const game of pickerGames) {
   assert(/^(?:Recommended |Best |Players )/.test(cats.count), game.slug + " " + cats.count);
 }
 assert(ineligible === 17, "ineligible picker games " + ineligible);
-assert(eligible === 161, "eligible picker games " + eligible);
+assert(eligible === 164, "eligible picker games " + eligible);
 const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
-assert(visibleCody.length === 161, "visible Cody cards " + visibleCody.length);
+assert(visibleCody.length === 164, "visible Cody cards " + visibleCody.length);
 for (const game of visibleCody) {
   const cats = pickCategories(game);
   assert(cats.type !== "\u2014", game.slug + " type dash");
@@ -279,11 +273,13 @@ for (const slug of VACATION_EXCLUDE) {
 assert(vacationEligible(games["moonrakers-titan-edition"], ["Cody"]), "Titan Edition stays eligible");
 assert(!vacationEligible(games["moonrakers"], ["Cody"]), "Moonrakers base is not owned");
 assert(vacationEligible(games["spot-it"], ["Tim"]), "Spot it stays for Tim");
-assert(!vacationEligible(games["jibber-jabble"], ["Cody"]), "Jibber Jabble preorder stays off Cody's picker");
-assert(!vacationEligible(games["just-one"], ["Cody"]), "Just One preorder stays off Cody's picker");
-assert(!vacationEligible(games["so-clover"], ["Cody"]), "So Clover preorder stays off Cody's picker");
+assert(vacationEligible(games["jibber-jabble"], ["Cody"]), "Jibber Jabble is on Cody's picker");
+assert(vacationEligible(games["just-one"], ["Cody"]), "Just One is on Cody's picker");
+assert(vacationEligible(games["so-clover"], ["Cody"]), "So Clover is on Cody's picker");
 assert(vacationEligible(games["just-one"], ["Tim"]), "Just One stays for Tim");
 assert(vacationEligible(games["so-clover"], ["Tim"]), "So Clover stays for Tim");
+assert(!vacationEligible(games["growing-grounds"], ["Cody"]), "Growing Grounds stays off Cody's picker");
+assert(!vacationEligible(games["magical-athlete-second-wind"], ["Cody"]), "Second Wind stays off Cody's picker");
 for (const slug of DASH_WEIGHT) {
   assert(vacationEligible(games[slug], ["Cody"]), slug + " should stay on the list");
   assert(!Number.isFinite(games[slug].weight), slug + " weight was backfilled");

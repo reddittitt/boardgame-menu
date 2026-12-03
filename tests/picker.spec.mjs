@@ -405,12 +405,12 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
     "marvel-villainous",
     "spot-it",
     "sea-salt-and-paper",
-    "air-land-and-sea",
-    "jibber-jabble",
-    "just-one",
-    "so-clover"
+    "air-land-and-sea"
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
+  }
+  for (const slug of ["jibber-jabble", "just-one", "so-clover"]) {
+    await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(1);
   }
   await expect(page.locator('[data-pick-slug="magical-athlete"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-slug="tag-team"]')).toHaveCount(1);
@@ -429,9 +429,9 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator(".pick-card")).toHaveCount(161);
+  await expect(page.locator(".pick-card")).toHaveCount(164);
   const tags = await page.locator(".pick-tags").allTextContents();
-  expect(tags).toHaveLength(161);
+  expect(tags).toHaveLength(164);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
     expect(parts).toHaveLength(4);
@@ -820,7 +820,7 @@ test("a voter without picks is ignored and the device cap is visible", async fun
 
 test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(161);
+  await expect(page.locator(".pick-card")).toHaveCount(164);
   const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
     return cards.map(function (card) {
       function text(sel) {
@@ -842,7 +842,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
       };
     });
   });
-  expect(rows).toHaveLength(161);
+  expect(rows).toHaveLength(164);
   const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
   const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
   const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
@@ -915,7 +915,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(161);
+  await expect(page.locator(".pick-card")).toHaveCount(164);
   const layout = await page.evaluate(function () {
     var problems = [];
     var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
@@ -941,7 +941,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
       cards: cards.length
     };
   });
-  expect(layout.cards).toBe(161);
+  expect(layout.cards).toBe(164);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
   expect(layout.problems).toEqual([]);
 

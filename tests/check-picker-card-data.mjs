@@ -107,9 +107,9 @@ assert(!!excludeBlock, "vacation exclude constant");
 const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
 
 const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
-assert(eligible.length === 161, "eligible " + eligible.length);
+assert(eligible.length === 164, "eligible " + eligible.length);
 const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
-assert(withDesc.length === 161, "desc count " + withDesc.length);
+assert(withDesc.length === 164, "desc count " + withDesc.length);
 const eligibleSlugs = new Set(eligible.map((game) => game.slug));
 for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
 
@@ -195,23 +195,26 @@ const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
   const entry = json.enrich[slug];
-  assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
+  const pickerAdds = slug === "just-one" || slug === "so-clover" || slug === "jibber-jabble";
+  if (!pickerAdds) {
+    assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
+  }
   if (!oldEntry || !entry) {
-    assert(slug === "jibber-jabble" && !oldEntry && !!entry, slug + " enrich added or removed");
+    assert(false, slug + " enrich added or removed");
     continue;
   }
   const current = withoutMyRating(entry);
   const previous = withoutMyRating(oldEntry);
   if (expansionEdits.has(slug)) {
     assert(JSON.stringify(withoutExpansions(current)) === JSON.stringify(withoutExpansions(previous)), slug + " changed more than expansions");
-  } else if (slug === "just-one" || slug === "so-clover") {
-    assert(entry.mine === true && entry.group === true, slug + " mine and group");
-    const stripMine = (row) => {
+  } else if (pickerAdds) {
+    assert(entry.picker && typeof entry.picker.desc === "string" && typeof entry.picker.blurb === "string", slug + " picker");
+    const stripPicker = (row) => {
       const copy = JSON.parse(JSON.stringify(row));
-      delete copy.mine;
+      delete copy.picker;
       return copy;
     };
-    assert(JSON.stringify(withoutSymbolFields(stripMine(current))) === JSON.stringify(withoutSymbolFields(stripMine(previous))), slug + " changed more than mine");
+    assert(JSON.stringify(withoutSymbolFields(stripPicker(current))) === JSON.stringify(withoutSymbolFields(stripPicker(previous))), slug + " changed more than the picker");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
@@ -228,9 +231,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "77"].join(".");
-const currentVersion = ["2026", "11", "21", "78"].join(".");
-const currentEscaped = ["2026", "11", "21", "78"].join("\\.");
+const previousVersion = ["2026", "11", "21", "78"].join(".");
+const currentVersion = ["2026", "11", "21", "79"].join(".");
+const currentEscaped = ["2026", "11", "21", "79"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -250,9 +253,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "77"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "78"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .78");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .79");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
