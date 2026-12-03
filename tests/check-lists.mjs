@@ -158,6 +158,15 @@ assert(order("name") === "ABCD", "name sort " + order("name"));
 assert(order("") === "ABCD", "default sort " + order(""));
 assert(order("named") === "ADCB", "named sort " + order("named"));
 assert(order("rating") === "DBAC", "rating sort " + order("rating"));
+assert(order("my") === "ABCD", "my rating with none falls back to name " + order("my"));
+const rated = [
+  { name: "B", myRating: 7 },
+  { name: "A", myRating: 9 },
+  { name: "C" },
+  { name: "D", myRating: 9 },
+  { name: "E", myRating: "nope" }
+];
+assert(api.listsSorted(rated, "my").map((row) => row.name).join("") === "ADBCE", "my rating sort " + api.listsSorted(rated, "my").map((row) => row.name).join(""));
 assert(order("light") === "ADBC", "light sort " + order("light"));
 assert(order("time") === "DABC", "time sort " + order("time"));
 

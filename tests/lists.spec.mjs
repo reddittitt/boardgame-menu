@@ -144,6 +144,7 @@ function rowsFor(id) {
       basis: entry.basis,
       name: game.name,
       bggRating: game.bggRating,
+      myRating: game.myRating,
       weight: game.weight,
       time: game.time,
       bggTime: game.bggTime,
@@ -153,8 +154,9 @@ function rowsFor(id) {
   });
 }
 function sortMetric(row, sort) {
-  if (sort === "rating") {
-    const rating = typeof row.bggRating === "number" ? row.bggRating : parseFloat(row.bggRating);
+  if (sort === "rating" || sort === "my") {
+    const source = sort === "my" ? row.myRating : row.bggRating;
+    const rating = typeof source === "number" ? source : parseFloat(source);
     return Number.isFinite(rating) ? rating : null;
   }
   if (sort === "light") {
@@ -176,13 +178,13 @@ function sortedSlugs(id, sort, picks, view) {
       const ra = Object.prototype.hasOwnProperty.call(BASIS_RANK, a.basis) ? BASIS_RANK[a.basis] : 9;
       const rb = Object.prototype.hasOwnProperty.call(BASIS_RANK, b.basis) ? BASIS_RANK[b.basis] : 9;
       if (ra !== rb) return ra - rb;
-    } else if (sort === "rating" || sort === "light" || sort === "time") {
+    } else if (sort === "rating" || sort === "my" || sort === "light" || sort === "time") {
       const va = sortMetric(a, sort);
       const vb = sortMetric(b, sort);
       const ma = va == null;
       const mb = vb == null;
       if (ma !== mb) return ma ? 1 : -1;
-      if (!ma && va !== vb) return sort === "rating" ? vb - va : va - vb;
+      if (!ma && va !== vb) return (sort === "rating" || sort === "my") ? vb - va : va - vb;
     }
     return a.name.localeCompare(b.name);
   });
@@ -207,6 +209,24 @@ function pickMechanicSlot(game) {
 function pickRatingSlot(game) {
   const text = pickOneDecimal(game && game.bggRating);
   return "Rating " + (text || "\u2014") + " / 10";
+}
+function listsBggRatingSlot(game) {
+  const text = pickOneDecimal(game && game.bggRating);
+  return "BGG rating " + (text || "\u2014") + " / 10";
+}
+function listsMyRatingText(value) {
+  const n = typeof value === "number" ? value : parseFloat(value);
+  if (!Number.isFinite(n)) return "";
+  const rounded = Math.round(n * 10) / 10;
+  if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
+  return rounded.toFixed(1);
+}
+function listsMyRatingSlot(game) {
+  const text = listsMyRatingText(game && game.myRating);
+  return "My rating " + (text || "\u2014");
+}
+function listsRatingsText(game) {
+  return listsBggRatingSlot(game) + " \u00b7 " + listsMyRatingSlot(game) + " \u00b7 " + pickCountSlot(game);
 }
 function pickCountSlot(game) {
   const picker = game && game.picker;
@@ -329,11 +349,11 @@ test("category pages list the json games", async ({ page }) => {
   await page.goto("/#/lists/travel");
   await waitForList(page);
   await expect(page.locator("#search-count")).toHaveText("30 games");
-  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "name", {}, "all"));
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
   await page.goto("/#/lists/family");
   await waitForList(page);
   await expect(page.locator("#search-count")).toHaveText("34 games");
-  expect(await cardSlugs(page)).toEqual(sortedSlugs("family", "name", {}, "all"));
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("family", "my", {}, "all"));
   for (const item of lists.categories) {
     if (item.id === "travel" || item.id === "family") continue;
     await page.goto("/#/lists/" + item.id);
@@ -341,8 +361,8 @@ test("category pages list the json games", async ({ page }) => {
     await expect(page.locator("#search-count")).toHaveText(item.counts.total + " games");
     const slugs = await cardSlugs(page);
     expect(slugs.length).toBe(item.counts.total);
-    expect(slugs[0]).toBe(sortedSlugs(item.id, "name", {}, "all")[0]);
-    expect(slugs[slugs.length - 1]).toBe(sortedSlugs(item.id, "name", {}, "all")[item.counts.total - 1]);
+    expect(slugs[0]).toBe(sortedSlugs(item.id, "my", {}, "all")[0]);
+    expect(slugs[slugs.length - 1]).toBe(sortedSlugs(item.id, "my", {}, "all")[item.counts.total - 1]);
   }
 });
 
@@ -357,7 +377,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   expect(await page.evaluate(() => sessionStorage.getItem("bgq_filters"))).toBe(marker);
 
   async function expectFilter(id, picks, view) {
-    const expected = sortedSlugs(id, "name", picks, view || "all");
+    const expected = sortedSlugs(id, "my", picks, view || "all");
     expect(expected.length).toBeLessThan(category(id).counts.total);
     await expect(page.locator("#search-count")).toHaveText(expected.length + " of " + category(id).counts.total + " games");
     await waitForList(page);
@@ -374,7 +394,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   await page.locator("#catalog-clear").click();
   await waitForList(page);
   await expect(page.locator("#search-count")).toHaveText("30 games");
-  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "name", {}, "all"));
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
 
   await openFilters(page);
   await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
@@ -404,7 +424,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   await page.locator('.collection-filter button[data-collection="mine"]').click();
   await expect(page).toHaveURL(/collection=mine/);
   await waitForList(page);
-  const mine = sortedSlugs("two-player", "name", {}, "mine");
+  const mine = sortedSlugs("two-player", "my", {}, "mine");
   expect(await cardSlugs(page)).toEqual(mine);
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
@@ -417,25 +437,75 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   expect(await page.evaluate(() => sessionStorage.getItem("bgq_filters"))).toBe(marker);
 });
 
-test("sort options reorder the category and survive a reload", async ({ page }) => {
+test("sort options reorder the category and survive a reload", async ({ page }, testInfo) => {
   await page.goto("/#/lists/travel");
   await waitForList(page);
-  await expect(page.locator("#lists-sort")).toHaveValue("name");
-  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "name", {}, "all"));
-  const nameOrder = await cardSlugs(page);
-  for (const sort of ["named", "rating", "light", "time"]) {
+  await expect(page.locator("#lists-sort")).toHaveValue("my");
+  await expect(page).not.toHaveURL(/[?&]sort=/);
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
+  const nameOrder = sortedSlugs("travel", "name", {}, "all");
+  expect((await cardSlugs(page)).join(",")).not.toBe(nameOrder.join(","));
+  if (testInfo.project.name === "phone") {
+    fs.mkdirSync(ARTIFACTS, { recursive: true });
+    await page.setViewportSize({ width: 390, height: 2200 });
+    await page.evaluate(() => {
+      const header = document.querySelector("header");
+      if (header) header.style.position = "static";
+      const games = document.querySelectorAll("#game-grid .list-game");
+      Array.prototype.forEach.call(games, function (el, index) { el.hidden = index > 2; });
+      window.scrollTo(0, 0);
+    });
+    const sortBox = await page.locator(".lists-sort-row").boundingBox();
+    const lastBox = await page.locator("#game-grid .list-game").nth(2).boundingBox();
+    await page.screenshot({
+      path: path.join(ARTIFACTS, "lists-travel-my-rating-phone-light.png"),
+      clip: {
+        x: 0,
+        y: Math.max(0, sortBox.y - 8),
+        width: 390,
+        height: lastBox.y + lastBox.height - Math.max(0, sortBox.y - 8) + 12
+      }
+    });
+    await page.evaluate(() => {
+      document.querySelectorAll("#game-grid .list-game").forEach(function (el) { el.hidden = false; });
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
+  for (const sort of ["name", "named", "rating", "light", "time"]) {
     await page.locator("#lists-sort").selectOption(sort);
     await expect(page).toHaveURL(new RegExp("sort=" + sort));
     await waitForList(page);
     const order = await cardSlugs(page);
     expect(order).toEqual(sortedSlugs("travel", sort, {}, "all"));
-    expect(order.join(",")).not.toBe(nameOrder.join(","));
+    expect(order.join(",")).not.toBe(sortedSlugs("travel", "my", {}, "all").join(","));
   }
   await page.reload();
   await waitForList(page);
   await expect(page.locator("#lists-sort")).toHaveValue("time");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "time", {}, "all"));
   await expect(page).toHaveURL(/sort=time/);
+  await page.locator("#lists-sort").selectOption("my");
+  await waitForList(page);
+  await expect(page).not.toHaveURL(/[?&]sort=/);
+  await expect(page.locator("#lists-sort")).toHaveValue("my");
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
+  await page.reload();
+  await waitForList(page);
+  await expect(page.locator("#lists-sort")).toHaveValue("my");
+  await expect(page).not.toHaveURL(/[?&]sort=/);
+});
+
+test("a fresh category visit uses my rating even when an older sort is stored", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("bgq_lists_return", JSON.stringify({ hash: "#/lists/travel?sort=name", scrollY: 20, at: Date.now() }));
+    sessionStorage.setItem("bgq_filters", JSON.stringify({ players: "2", sort: "name" }));
+  });
+  await page.goto("/#/lists/travel");
+  await waitForList(page);
+  await expect(page.locator("#lists-sort")).toHaveValue("my");
+  await expect(page).not.toHaveURL(/[?&]sort=/);
+  expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
+  expect(await page.evaluate(() => sessionStorage.getItem("bgq_filters"))).toContain("sort");
 });
 
 test("notes, credits, and the whose hint", async ({ page }) => {
@@ -539,7 +609,10 @@ test("category rows show the picker description and keep list notes", async ({ p
   const flip = row(page, "flip-7");
   await expect(flip.locator(".pick-blurb")).toHaveText(pickBlurbText(flipGame));
   await expect(flip.locator(".pick-tags")).toHaveText(pickMechanicSlot(flipGame));
-  await expect(flip.locator(".pick-ratings")).toHaveText(pickRatingSlot(flipGame) + " \u00b7 " + pickCountSlot(flipGame));
+  expect(Number.isFinite(flipGame.myRating)).toBe(true);
+  await expect(flip.locator(".pick-ratings")).toHaveText(listsRatingsText(flipGame));
+  await expect(flip.locator(".pick-ratings")).toContainText("BGG rating");
+  await expect(flip.locator(".pick-ratings")).toContainText("My rating " + listsMyRatingText(flipGame.myRating));
   await expect(flip.locator(".sub")).toHaveText("20 min \u2022 2024");
   await expect(flip.locator(".pick-heart")).toHaveCount(0);
   await expect(flip.locator(".list-note").first()).toContainText("On Actualol: 10 Small Games Perfect For Travel (Aug 2025)");
@@ -548,7 +621,7 @@ test("category rows show the picker description and keep list notes", async ({ p
   const hive = row(page, "hive-pocket");
   await expect(hive.locator(".pick-blurb")).toHaveText(pickBlurbText(hiveGame));
   await expect(hive.locator(".pick-tags")).toHaveText(pickMechanicSlot(hiveGame));
-  await expect(hive.locator(".pick-ratings")).toHaveText(pickRatingSlot(hiveGame) + " \u00b7 " + pickCountSlot(hiveGame));
+  await expect(hive.locator(".pick-ratings")).toHaveText(listsRatingsText(hiveGame));
   await expect(hive.locator(".list-note").first()).toContainText("Hive Pocket");
 
   await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(30);
@@ -599,9 +672,10 @@ test("category rows show the picker description and keep list notes", async ({ p
   const bluey = games["candy-land-bluey"];
   const blueyRow = row(page, "candy-land-bluey");
   await expect(blueyRow.locator(".pick-blurb")).toHaveText(pickBlurbText(bluey));
-  await expect(blueyRow.locator(".pick-ratings")).toHaveText(pickRatingSlot(bluey) + " \u00b7 " + pickCountSlot(bluey));
+  await expect(blueyRow.locator(".pick-ratings")).toHaveText(listsRatingsText(bluey));
   expect(pickCountSlot(bluey)).toBe("Players 2\u20136");
-  expect(pickRatingSlot(bluey)).toBe("Rating \u2014 / 10");
+  expect(listsBggRatingSlot(bluey)).toBe("BGG rating \u2014 / 10");
+  expect(listsMyRatingSlot(bluey)).toBe("My rating " + listsMyRatingText(bluey.myRating));
 
   await page.goto("/#/");
   await expect(page.locator("#game-grid a.card").first()).toBeVisible();

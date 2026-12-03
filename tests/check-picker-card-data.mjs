@@ -171,6 +171,11 @@ const expansionEdits = new Set([
   "wandering-towers",
   "wingspan"
 ]);
+function withoutMyRating(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  delete copy.myRating;
+  return copy;
+}
 function withoutExpansions(entry) {
   const copy = JSON.parse(JSON.stringify(entry));
   delete copy.expansions;
@@ -195,10 +200,12 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
+  const current = withoutMyRating(entry);
+  const previous = withoutMyRating(oldEntry);
   if (expansionEdits.has(slug)) {
-    assert(JSON.stringify(withoutExpansions(entry)) === JSON.stringify(withoutExpansions(oldEntry)), slug + " changed more than expansions");
+    assert(JSON.stringify(withoutExpansions(current)) === JSON.stringify(withoutExpansions(previous)), slug + " changed more than expansions");
   } else {
-    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), slug + " catalog fields changed");
+    assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
 }
 
