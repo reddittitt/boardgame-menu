@@ -354,7 +354,9 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
     var card = blurb.closest(".pick-card");
     return {
       blurb: measure(blurb),
-      name: measure(card.querySelector(".pick-name")),
+      name: Object.assign(measure(card.querySelector(".pick-name")), {
+        title: card.querySelector(".pick-name").getAttribute("title")
+      }),
       metas: Array.prototype.map.call(card.querySelectorAll(".pick-meta"), measure)
     };
   });
@@ -365,12 +367,15 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
   expect(measured.blurb.overflowY).not.toBe("hidden");
   expect(measured.blurb.maxHeight).toBe("none");
   expect(measured.metas.length).toBe(2);
-  for (const part of [measured.name].concat(measured.metas)) {
+  for (const part of measured.metas) {
     expect(part.scroll).toBeLessThanOrEqual(part.client);
     expect(part.lineClamp === "none" || part.lineClamp === "").toBe(true);
     expect(part.textOverflow).not.toBe("ellipsis");
     expect(part.maxHeight).toBe("none");
   }
+  expect(measured.name.lineClamp).toBe("2");
+  expect(measured.name.title).toBe(measured.name.text);
+  expect(measured.name.client).toBeLessThanOrEqual(42);
   const heart = await page.locator(".pick-heart").first().boundingBox();
   expect(heart.height).toBeGreaterThanOrEqual(44);
   expect(heart.width).toBeGreaterThanOrEqual(44);
