@@ -148,6 +148,43 @@ function core(entry) {
   if (!entry || !entry.picker) return { blurb: undefined, kinds: undefined };
   return { blurb: entry.picker.blurb, kinds: entry.picker.kinds };
 }
+const expansionEdits = new Set([
+  "7-wonders-second-edition",
+  "agent-avenue",
+  "arcs",
+  "container",
+  "deep-regrets",
+  "finspan",
+  "harmonies",
+  "lairs",
+  "moonrakers-titan-edition",
+  "moonrollers",
+  "mythic-mischief",
+  "night-at-the-zoo",
+  "oath",
+  "ravine",
+  "root",
+  "splendor-duel",
+  "tend",
+  "tiny-towns",
+  "unmatched",
+  "wandering-towers",
+  "wingspan"
+]);
+function withoutExpansions(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  delete copy.expansions;
+  return copy;
+}
+function withoutSymbolFields(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  for (const exp of copy.expansions || []) {
+    if (!exp || typeof exp !== "object") continue;
+    delete exp.symbol;
+    delete exp.symbolSource;
+  }
+  return copy;
+}
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
@@ -157,7 +194,11 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
-  assert(JSON.stringify(entry) === JSON.stringify(oldEntry), slug + " catalog fields changed");
+  if (expansionEdits.has(slug)) {
+    assert(JSON.stringify(withoutExpansions(entry)) === JSON.stringify(withoutExpansions(oldEntry)), slug + " changed more than expansions");
+  } else {
+    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), slug + " catalog fields changed");
+  }
 }
 
 const origins = json.enrich["kingdomino-origins"];

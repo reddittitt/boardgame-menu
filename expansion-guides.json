@@ -328,11 +328,6 @@
   "moonrollers": {
     "storedInBaseBox": true,
     "expansions": {
-      "Moonrakers: Intrepid": {
-        "adds": "Intrepid turns Moonrollers into a Moonrakers expansion. Use the Moonrollers dice to modify an odd collection of Moonrakers ship parts, crew, and contracts.",
-        "source": "BoardGameGeek",
-        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/426274"
-      },
       "Moonrollers: B3-AR Promo Card": {
         "adds": "The B3-AR card allows you to finish the current requirement if you roll 3 or more thrusters. This card was provided as part of the 2025 Dice Tower Gamefound 'Pack C'.",
         "source": "BoardGameGeek",
@@ -2728,6 +2723,11 @@
         "adds": "The Moonraker’s five factions have continued to grow roots throughout the system: establishing defenses, trade networks, and even a loose intergovernmental organization simply called the Council. The Nomad expansion adds global events, overhauls the Contract system,and adds new prototype Ship Parts to the game. Each turn a new Event card is revealed. These events can provide challenges, rewards, or even allow players to vote on policies that change the rules. Each Moonrakers faction operates out of their own sector and offers Contracts that align with its goals. Players travel between these sectors to find Contracts that fit their strengths.",
         "source": "BoardGameGeek",
         "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/366452"
+      },
+      "Moonrakers: Intrepid": {
+        "adds": "Intrepid turns Moonrollers into a Moonrakers expansion. Use the Moonrollers dice to modify an odd collection of Moonrakers ship parts, crew, and contracts.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/426274"
       }
     }
   },

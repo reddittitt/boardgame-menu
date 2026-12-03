@@ -757,7 +757,7 @@
     display:flex;
     gap:10px;
     content-visibility:auto;
-    contain-intrinsic-size:auto 86px;
+    contain-intrinsic-size:auto 148px;
     transition:transform var(--anim-fast), box-shadow var(--anim-fast), border-color var(--anim-fast);
   }
 .card:hover {
@@ -794,6 +794,63 @@
     overflow:hidden;
     text-overflow:ellipsis;
   }
+  .card { min-width:0; max-width:100%; flex-wrap:wrap; align-items:flex-start; }
+  .card-exps {
+    flex:1 0 100%;
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    gap:6px;
+    min-width:0;
+    max-width:100%;
+    margin:0;
+  }
+  .card-exp {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    box-sizing:border-box;
+    height:24px;
+    max-width:calc(50% - 3px);
+    min-width:0;
+    padding:0 6px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--card);
+    color:var(--fg);
+    font-size:12px;
+    font-weight:650;
+    line-height:1;
+  }
+  .card-exps--pick .card-exp { height:22px; }
+  .card-exps--pick .card-exp img,
+  .card-exps--pick .card-exp-glyph { width:18px; height:18px; }
+  .card-exp-art {
+    display:inline-flex;
+    flex:0 0 auto;
+    width:20px;
+    height:20px;
+  }
+  .card-exps--pick .card-exp-art { width:18px; height:18px; }
+  .card-exp img,
+  .card-exp-glyph {
+    width:20px;
+    height:20px;
+    flex:0 0 auto;
+    border-radius:3px;
+    object-fit:cover;
+    display:block;
+  }
+  .card-exp-art .card-exp-glyph { display:none; }
+  .card-exp-art:not(:has(img)) .card-exp-glyph { display:block; }
+  .card-exp-label {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    max-width:22ch;
+  }
+  .card-exp-more { font-variant-numeric:tabular-nums; }
   .catalog-swipe {
     position:relative;
     overflow:hidden;
@@ -2963,6 +3020,10 @@
     border:1px solid var(--hig-sep);
     box-shadow:none;
   }
+  :root[data-look="hig"] .card-exp {
+    background:var(--hig-fill, var(--card));
+    border-color:var(--hig-sep, var(--border));
+  }
   :root[data-look="hig"] .card:hover {
     transform:none;
     box-shadow:none;
@@ -4697,6 +4758,10 @@
 .pick-ratings {
   overflow-wrap: normal;
 }
+.pick-card-body .card-exps {
+  flex:0 1 auto;
+  margin-top:4px;
+}
 .pick-slot {
   display: inline;
   white-space: nowrap;
@@ -6311,6 +6376,7 @@
       "expansions": [
         {
           "name": "Cities",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -6728,6 +6794,7 @@
         },
         {
           "name": "Armada",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -7071,6 +7138,7 @@
         },
         {
           "name": "Leaders",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -7881,6 +7949,7 @@
       "expansions": [
         {
           "name": "Pantheon",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -8182,6 +8251,7 @@
         },
         {
           "name": "Agora",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -10497,8 +10567,14 @@
       "expansions": [
         {
           "name": "Arcs: Leaders & Lore Pack",
+          "symbolSource": null,
           "bggId": "419279",
           "rulesStatus": "pending"
+        },
+        {
+          "name": "Arcs: Lost Vaults & Fated Leaders Expansion",
+          "symbolSource": null,
+          "bggId": "468034"
         }
       ],
       "setupByPlayerCount": {
@@ -11425,6 +11501,7 @@
       "expansions": [
         {
           "name": "Marine Worlds",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -11565,11 +11642,13 @@
         },
         {
           "name": "Ark Nova: Zoo Map Pack 1",
+          "symbolSource": null,
           "bggId": "368158",
           "rulesStatus": "pending"
         },
         {
           "name": "Ark Nova: Zoo Map Pack 2",
+          "symbolSource": null,
           "bggId": "426978",
           "rulesStatus": "pending"
         }
@@ -12099,11 +12178,13 @@
       "expansions": [
         {
           "name": "Azul: Crystal Mosaic",
+          "symbolSource": null,
           "bggId": "294345",
           "rulesStatus": "pending"
         },
         {
           "name": "Azul: Joker Tiles",
+          "symbolSource": null,
           "bggId": "235739",
           "rulesStatus": "pending"
         }
@@ -13957,6 +14038,7 @@
       "expansions": [
         {
           "name": "Bomb Busters: The Pro Kit",
+          "symbolSource": null,
           "bggId": "472930",
           "setup": {
             "bullets": [
@@ -16657,21 +16739,25 @@
       "expansions": [
         {
           "name": "Brink: Bonus Hexes Vol 1",
+          "symbolSource": null,
           "bggId": "454230",
           "rulesStatus": "pending"
         },
         {
           "name": "Brink: Community Cards Vol 1",
+          "symbolSource": null,
           "bggId": "451782",
           "rulesStatus": "pending"
         },
         {
           "name": "Brink: Gencon 2025 Promo Cards",
+          "symbolSource": null,
           "bggId": "451933",
           "rulesStatus": "pending"
         },
         {
           "name": "Brink: Section 99",
+          "symbolSource": null,
           "bggId": "445487",
           "rulesStatus": "pending"
         }
@@ -18292,6 +18378,7 @@
       "expansions": [
         {
           "name": "Castle Combo: Out of the Oubliette",
+          "symbolSource": null,
           "bggId": "448182",
           "setup": {
             "bullets": [
@@ -18887,16 +18974,19 @@
       "expansions": [
         {
           "name": "Catan: 5-6 Player Expansion",
+          "symbolSource": null,
           "bggId": "2807",
           "rulesStatus": "pending"
         },
         {
           "name": "Catan: Cities & Knights",
+          "symbolSource": null,
           "bggId": "926",
           "rulesStatus": "pending"
         },
         {
           "name": "Catan: Seafarers",
+          "symbolSource": null,
           "bggId": "325",
           "rulesStatus": "pending"
         }
@@ -20124,6 +20214,7 @@
       "expansions": [
         {
           "name": "Chronicles of Crime: Noir",
+          "symbolSource": null,
           "bggId": "249811",
           "rulesStatus": "pending"
         }
@@ -20628,6 +20719,7 @@
       "expansions": [
         {
           "name": "Fairy Tales",
+          "symbolSource": null,
           "bggId": "464602",
           "setup": {
             "bullets": [
@@ -20675,6 +20767,7 @@
         },
         {
           "name": "Sci-Fi",
+          "symbolSource": null,
           "bggId": "464604",
           "setup": {
             "bullets": [
@@ -22144,6 +22237,7 @@
       "expansions": [
         {
           "name": "Lamentable Tentacles",
+          "symbolSource": null,
           "bggId": "421471",
           "setup": {
             "bullets": [
@@ -22233,7 +22327,8 @@
         },
         {
           "name": "Even Deeper Regrets",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "440640",
           "setup": {
             "bullets": [
               {
@@ -23375,6 +23470,7 @@
       "expansions": [
         {
           "name": "CHOAM Module",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -24185,11 +24281,13 @@
       "expansions": [
         {
           "name": "Earth: Abundance",
+          "symbolSource": null,
           "bggId": "414734",
           "rulesStatus": "pending"
         },
         {
           "name": "Animal Kingdom",
+          "symbolSource": null,
           "bggId": "442298",
           "setup": {
             "bullets": [
@@ -24828,6 +24926,7 @@
       "expansions": [
         {
           "name": "Bellfaire",
+          "symbolSource": null,
           "bggId": "289057",
           "setup": {
             "bullets": [
@@ -24964,6 +25063,7 @@
         },
         {
           "name": "Pearlbrook",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -25116,6 +25216,7 @@
         },
         {
           "name": "Spirecrest",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -25228,6 +25329,7 @@
         },
         {
           "name": "Newleaf",
+          "symbolSource": null,
           "bggId": "332390",
           "setup": {
             "bullets": [
@@ -25373,6 +25475,7 @@
         },
         {
           "name": "Mistwood",
+          "symbolSource": null,
           "bggId": "332397",
           "setup": {
             "bullets": [
@@ -25529,16 +25632,19 @@
         },
         {
           "name": "Everdell: Extra! Extra!",
+          "symbolSource": null,
           "bggId": "297973",
           "rulesStatus": "pending"
         },
         {
           "name": "Everdell: Legends",
+          "symbolSource": null,
           "bggId": "297972",
           "rulesStatus": "pending"
         },
         {
           "name": "Everdell: Rugwort Pack",
+          "symbolSource": null,
           "bggId": "261142",
           "rulesStatus": "pending"
         }
@@ -27408,6 +27514,7 @@
       "expansions": [
         {
           "name": "Rising Flames",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Decks",
@@ -28313,6 +28420,7 @@
       "expansions": [
         {
           "name": "For Sale: Advisors",
+          "symbolSource": null,
           "bggId": "318710",
           "rulesStatus": "pending"
         }
@@ -30928,6 +31036,7 @@
       "expansions": [
         {
           "name": "That Cold Week",
+          "symbolSource": null,
           "bggId": "468208",
           "setup": {
             "bullets": [
@@ -31771,6 +31880,7 @@
       "expansions": [
         {
           "name": "Harmonies: Pulse",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -31783,7 +31893,7 @@
               }
             ]
           },
-          "bggId": "",
+          "bggId": "466234",
           "setup": {
             "bullets": [
               {
@@ -31842,7 +31952,8 @@
         },
         {
           "name": "Harmonies: Crescendo",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "472690",
           "setup": {
             "bullets": [
               {
@@ -33255,6 +33366,7 @@
       "expansions": [
         {
           "name": "Heavy Rain",
+          "symbolSource": null,
           "bggId": "410291",
           "setup": {
             "bullets": [
@@ -33335,6 +33447,7 @@
         },
         {
           "name": "Tunnel Vision",
+          "symbolSource": null,
           "bggId": "436904",
           "setup": {
             "bullets": [
@@ -33391,6 +33504,7 @@
         },
         {
           "name": "Rocky Roads",
+          "symbolSource": null,
           "bggId": "459763",
           "setup": {
             "bullets": [
@@ -33480,6 +33594,7 @@
         },
         {
           "name": "Heat: Legends",
+          "symbolSource": null,
           "bggId": "463405",
           "setup": {
             "bullets": [
@@ -34174,6 +34289,7 @@
       "expansions": [
         {
           "name": "Hive: The Pillbug",
+          "symbolSource": null,
           "bggId": "139666",
           "rulesStatus": "pending"
         }
@@ -36845,6 +36961,7 @@
       "expansions": [
         {
           "name": "The Lost Treasures",
+          "symbolSource": null,
           "bggId": "464263",
           "setup": {
             "bullets": [
@@ -37942,6 +38059,7 @@
       "expansions": [
         {
           "name": "Mischief & Malice",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Add",
@@ -37972,6 +38090,7 @@
         },
         {
           "name": "Twisted Ambitions",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Add",
@@ -37994,6 +38113,7 @@
         },
         {
           "name": "We Are Venom",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Standalone",
@@ -40938,6 +41058,7 @@
       "expansions": [
         {
           "name": "Binding Ties",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Boards",
@@ -40960,10 +41081,11 @@
           ],
           "rulebook": "",
           "youtube": "",
-          "bggId": ""
+          "bggId": "366450"
         },
         {
           "name": "Overload",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Crew",
@@ -40982,10 +41104,11 @@
           ],
           "rulebook": "",
           "youtube": "",
-          "bggId": ""
+          "bggId": "366451"
         },
         {
           "name": "Nomad",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Map",
@@ -41004,7 +41127,58 @@
           ],
           "rulebook": "",
           "youtube": "",
-          "bggId": ""
+          "bggId": "366452"
+        },
+        {
+          "name": "Moonrakers: Celestial Crew Cards",
+          "symbolSource": null,
+          "bggId": "445594"
+        },
+        {
+          "name": "Moonrakers: Dark Matter",
+          "symbolSource": null,
+          "bggId": "407444"
+        },
+        {
+          "name": "Moonrakers: Frontier",
+          "symbolSource": null,
+          "bggId": "424408"
+        },
+        {
+          "name": "Moonrakers: Gencon 2025 Promo Crew Cards",
+          "symbolSource": null,
+          "bggId": "452127"
+        },
+        {
+          "name": "Moonrakers: Intrepid",
+          "symbolSource": null,
+          "bggId": "426274",
+          "rulesStatus": "pending"
+        },
+        {
+          "name": "Moonrakers: Marauders",
+          "symbolSource": null,
+          "bggId": "433335"
+        },
+        {
+          "name": "Moonrakers: Starfall",
+          "symbolSource": null,
+          "bggId": "409045"
+        },
+        {
+          "name": "Moonrakers: The Endless",
+          "symbolSource": null,
+          "bggId": "367402"
+        },
+        {
+          "name": "Moonrakers: The Shard",
+          "symbolSource": null,
+          "bggId": "333584"
+        },
+        {
+          "name": "Moonrakers: Vanguard Micro-expansion",
+          "symbolSource": null,
+          "bggId": "460741"
         }
       ],
       "rulebook": "https://www.dropbox.com/s/shsqw039q3604vv/Base_Manual_1125.pdf?dl=1",
@@ -41868,17 +42042,14 @@
       ],
       "expansions": [
         {
-          "name": "Moonrakers: Intrepid",
-          "bggId": "426274",
-          "rulesStatus": "pending"
-        },
-        {
           "name": "Moonrollers: B3-AR Promo Card",
+          "symbolSource": null,
           "bggId": "459841",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrollers: Gencon 2025 Promo Cards",
+          "symbolSource": null,
           "bggId": "451912",
           "rulesStatus": "pending"
         }
@@ -42504,6 +42675,7 @@
       "expansions": [
         {
           "name": "Vol. II",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -42727,6 +42899,11 @@
               }
             ]
           }
+        },
+        {
+          "name": "Mythic Mischief: Appendix A",
+          "symbolSource": null,
+          "bggId": "402247"
         }
       ],
       "howToPlayVideo": {
@@ -44839,11 +45016,13 @@
       "expansions": [
         {
           "name": "The Old King's Crown: Songs of Home",
+          "symbolSource": null,
           "bggId": "463981",
           "rulesStatus": "pending"
         },
         {
           "name": "The Old King's Crown: Waking Kingdom",
+          "symbolSource": null,
           "bggId": "404385",
           "rulesStatus": "pending"
         }
@@ -45246,6 +45425,7 @@
       "expansions": [
         {
           "name": "Onitama: Sensei's Path",
+          "symbolSource": null,
           "bggId": "219326",
           "setup": {
             "bullets": [
@@ -45307,26 +45487,31 @@
         },
         {
           "name": "Onitama: Cat and Serow Promo Cards",
+          "symbolSource": null,
           "bggId": "405817",
           "rulesStatus": "pending"
         },
         {
           "name": "Onitama: Hornet and Centipede Promo Cards",
+          "symbolSource": null,
           "bggId": "369829",
           "rulesStatus": "pending"
         },
         {
           "name": "Onitama: Moth and Butterfly Promo Cards",
+          "symbolSource": null,
           "bggId": "432308",
           "rulesStatus": "pending"
         },
         {
           "name": "Onitama: Steer and Lobster Promo Cards",
+          "symbolSource": null,
           "bggId": "355277",
           "rulesStatus": "pending"
         },
         {
           "name": "Onitama: Whale and Cricket Promo Cards",
+          "symbolSource": null,
           "bggId": "459102",
           "rulesStatus": "pending"
         }
@@ -47224,6 +47409,7 @@
       "expansions": [
         {
           "name": "Nightfall",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -47390,6 +47576,7 @@
         },
         {
           "name": "Wildlife",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -49925,6 +50112,7 @@
       "expansions": [
         {
           "name": "Project L: Ghost Piece",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Adds",
@@ -50007,6 +50195,7 @@
         },
         {
           "name": "Project L: Finesse",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Bank",
@@ -51016,6 +51205,7 @@
       "expansions": [
         {
           "name": "The Herb Witches",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -51141,6 +51331,7 @@
         },
         {
           "name": "The Alchemists",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -52171,6 +52362,7 @@
       "expansions": [
         {
           "name": "Raccoon Tycoon: The Fat Cat Expansion",
+          "symbolSource": null,
           "bggId": "279770"
         }
       ],
@@ -52900,6 +53092,7 @@
       "expansions": [
         {
           "name": "The Spirits Expansion",
+          "symbolSource": null,
           "quickStart": [
             {
               "lead": "Boards",
@@ -52930,7 +53123,7 @@
           ],
           "rulebook": "",
           "youtube": "",
-          "bggId": ""
+          "bggId": "264344"
         }
       ],
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/ravine",
@@ -54086,6 +54279,7 @@
       "expansions": [
         {
           "name": "Riverfolk Expansion",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -54391,6 +54585,7 @@
         },
         {
           "name": "Underworld Expansion",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -54651,6 +54846,7 @@
         },
         {
           "name": "Marauder Expansion",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -54879,6 +55075,7 @@
         },
         {
           "name": "Homeland Expansion",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -55042,6 +55239,7 @@
         },
         {
           "name": "Exiles and Partisans Deck",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -55126,6 +55324,7 @@
         },
         {
           "name": "Squires and Disciples Deck",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -55210,6 +55409,8 @@
         },
         {
           "name": "Landmarks Pack",
+          "symbolSource": null,
+          "bggId": "334486",
           "setup": {
             "bullets": [
               {
@@ -55317,6 +55518,7 @@
         },
         {
           "name": "Hirelings",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -55550,6 +55752,7 @@
         },
         {
           "name": "Vagabond Pack",
+          "symbolSource": null,
           "setup": {
             "bullets": [
               {
@@ -55651,6 +55854,7 @@
         },
         {
           "name": "Root: Homeland Hirelings Pack",
+          "symbolSource": null,
           "bggId": "431220",
           "rulesStatus": "pending",
           "teachingScript": {
@@ -55668,6 +55872,7 @@
         },
         {
           "name": "Root: Marauder Hirelings Pack & Hireling Box",
+          "symbolSource": null,
           "bggId": "336276",
           "rulesStatus": "pending",
           "teachingScript": {
@@ -55685,6 +55890,7 @@
         },
         {
           "name": "Root: Riverfolk Hirelings Pack",
+          "symbolSource": null,
           "bggId": "334485",
           "rulesStatus": "pending",
           "teachingScript": {
@@ -55702,6 +55908,7 @@
         },
         {
           "name": "Root: Underworld Hirelings Pack",
+          "symbolSource": null,
           "bggId": "361193",
           "rulesStatus": "pending",
           "teachingScript": {
@@ -58149,31 +58356,37 @@
       "expansions": [
         {
           "name": "Sagrada: 2025 Promo Card Collection",
+          "symbolSource": null,
           "bggId": "465171",
           "rulesStatus": "pending"
         },
         {
           "name": "Sagrada: 5-6 Player Expansion",
+          "symbolSource": null,
           "bggId": "244262",
           "rulesStatus": "pending"
         },
         {
           "name": "Sagrada: Promo 10 – Dice Tower 2020 Window Pattern Card",
+          "symbolSource": null,
           "bggId": "309221",
           "rulesStatus": "pending"
         },
         {
           "name": "Sagrada: Remastered Celebration Foil Promos",
+          "symbolSource": null,
           "bggId": "465172",
           "rulesStatus": "pending"
         },
         {
           "name": "Sagrada: The Great Facades – Passion",
+          "symbolSource": null,
           "bggId": "263695",
           "rulesStatus": "pending"
         },
         {
           "name": "Panorama",
+          "symbolSource": null,
           "bggId": "466710",
           "setup": {
             "bullets": [
@@ -58840,6 +59053,7 @@
       "expansions": [
         {
           "name": "Sail: Seafarers",
+          "symbolSource": null,
           "bggId": "393101",
           "setup": {
             "bullets": [
@@ -60950,11 +61164,13 @@
       "expansions": [
         {
           "name": "SETI: Search for Extraterrestrial Intelligence – Gateway to Mars Promo Card",
+          "symbolSource": null,
           "bggId": "437940",
           "rulesStatus": "pending"
         },
         {
           "name": "SETI: Space Agencies",
+          "symbolSource": null,
           "bggId": "445048",
           "rulesStatus": "pending"
         }
@@ -61287,11 +61503,13 @@
       "expansions": [
         {
           "name": "Shallow Regrets: Lingering Remorse",
+          "symbolSource": null,
           "bggId": "437439",
           "rulesStatus": "pending"
         },
         {
           "name": "Shallow Regrets: The Fisher & the Frod",
+          "symbolSource": null,
           "bggId": "437440",
           "rulesStatus": "pending"
         }
@@ -62365,6 +62583,7 @@
       "expansions": [
         {
           "name": "Sky Team: Turbulence",
+          "symbolSource": null,
           "bggId": "423177",
           "rulesStatus": "pending"
         }
@@ -63531,16 +63750,19 @@
       "expansions": [
         {
           "name": "Sniper Elite: Eagle's Nest",
+          "symbolSource": null,
           "bggId": "363022",
           "rulesStatus": "pending"
         },
         {
           "name": "Sniper Elite: Escalation",
+          "symbolSource": null,
           "bggId": "444238",
           "rulesStatus": "pending"
         },
         {
           "name": "Sniper Elite: Operation Kraken",
+          "symbolSource": null,
           "bggId": "444239",
           "rulesStatus": "pending"
         }
@@ -66022,6 +66244,7 @@
       "expansions": [
         {
           "name": "Survive The Island: Monster Pack",
+          "symbolSource": null,
           "bggId": "436998",
           "rulesStatus": "pending"
         }
@@ -66938,7 +67161,18 @@
           "file": ""
         }
       ],
-      "expansions": [],
+      "expansions": [
+        {
+          "name": "Tend: Cellar",
+          "symbolSource": null,
+          "bggId": "477842"
+        },
+        {
+          "name": "Tend: Hive",
+          "symbolSource": null,
+          "bggId": "477856"
+        }
+      ],
       "setupByPlayerCount": {
         "1": [
           {
@@ -67456,6 +67690,7 @@
       "expansions": [
         {
           "name": "Ticket to Ride: USA 1910",
+          "symbolSource": null,
           "bggId": "24439",
           "rulesStatus": "pending"
         }
@@ -68662,7 +68897,8 @@
       "expansions": [
         {
           "name": "Fortune",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "287576",
           "setup": [
             {
               "lead": "Coins",
@@ -68789,7 +69025,8 @@
         },
         {
           "name": "Architects",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "388566",
           "setup": [
             {
               "lead": "Mix",
@@ -68927,7 +69164,8 @@
         },
         {
           "name": "Villagers",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "311441",
           "setup": [
             {
               "lead": "Lodge",
@@ -69074,7 +69312,8 @@
         },
         {
           "name": "Underground",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "452647",
           "setup": [
             {
               "lead": "Turf Home",
@@ -69195,6 +69434,7 @@
         },
         {
           "name": "Tiny Towns: Tiny Trees",
+          "symbolSource": null,
           "bggId": "321679",
           "setup": {
             "bullets": [
@@ -69257,13 +69497,20 @@
         },
         {
           "name": "Tiny Towns: FLGS and Larkstone Promo Cards",
+          "symbolSource": null,
           "bggId": "311714",
           "rulesStatus": "pending"
         },
         {
           "name": "Tiny Towns: McPherson Manor Promo Card",
+          "symbolSource": null,
           "bggId": "370580",
           "rulesStatus": "pending"
+        },
+        {
+          "name": "Tiny Towns: Lodge",
+          "symbolSource": null,
+          "bggId": "463639"
         }
       ],
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/tiny-towns",
@@ -69680,6 +69927,7 @@
       "expansions": [
         {
           "name": "Toy Battle: La Croisette",
+          "symbolSource": null,
           "bggId": "465499",
           "rulesStatus": "pending"
         }
@@ -71790,6 +72038,7 @@
       "expansions": [
         {
           "name": "Mini-Spell Expansion #1",
+          "symbolSource": null,
           "bggId": "392106",
           "setup": {
             "bullets": [
@@ -71874,6 +72123,7 @@
         },
         {
           "name": "Mini-Spell Expansion #2",
+          "symbolSource": null,
           "bggId": "398755",
           "setup": {
             "bullets": [
@@ -71962,6 +72212,7 @@
         },
         {
           "name": "Mini-Spell Expansion #3",
+          "symbolSource": null,
           "bggId": "402302",
           "setup": {
             "bullets": [
@@ -72037,6 +72288,7 @@
         },
         {
           "name": "Spell Pack",
+          "symbolSource": null,
           "bggId": "",
           "setup": [
             {
@@ -72146,7 +72398,8 @@
         },
         {
           "name": "Wandering Towers: The Magic Tower",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "456246",
           "setup": {
             "bullets": [
               {
@@ -73473,6 +73726,7 @@
       "expansions": [
         {
           "name": "Watergate: Change in History",
+          "symbolSource": null,
           "bggId": "320416",
           "rulesStatus": "pending"
         }
@@ -74514,6 +74768,7 @@
       "expansions": [
         {
           "name": "Europe Expansion",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -74598,6 +74853,7 @@
         },
         {
           "name": "Oceania Expansion",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -74726,6 +74982,7 @@
         },
         {
           "name": "Asia Expansion",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -74913,6 +75170,7 @@
         },
         {
           "name": "Americas Expansion",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -75041,6 +75299,11 @@
             ],
             "details": ""
           }
+        },
+        {
+          "name": "Wingspan: Americas Flock Mode Pack",
+          "symbolSource": null,
+          "bggId": "482446"
         }
       ],
       "rulebook": "wingspan",
@@ -75431,6 +75694,8 @@
       "expansions": [
         {
           "name": "Edifice",
+          "symbolSource": null,
+          "bggId": "378839",
           "setup": {
             "text": "Second Edition setup, plus:",
             "bullets": [
@@ -75586,6 +75851,8 @@
         },
         {
           "name": "Armada",
+          "symbolSource": null,
+          "bggId": "316382",
           "setup": {
             "text": "Follow base setup, then:",
             "bullets": [
@@ -75933,11 +76200,13 @@
         },
         {
           "name": "7 Wonders: Manneken Pis",
+          "symbolSource": null,
           "bggId": "83445",
           "rulesStatus": "pending"
         },
         {
           "name": "7 Wonders: The Great Wall",
+          "symbolSource": null,
           "bggId": "447859",
           "rulesStatus": "pending"
         }
@@ -77009,7 +77278,8 @@
       "expansions": [
         {
           "name": "Division M",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "450196",
           "setup": {
             "bullets": [
               {
@@ -77096,6 +77366,11 @@
             ]
           },
           "rulebook": "https://gamers-hq.de/media/pdf/f2/4b/a3/Agent_Avenue_Division_M_Rules_Leaflet_ENGLISH.pdf"
+        },
+        {
+          "name": "Agent Avenue: Four Seasons",
+          "symbolSource": null,
+          "bggId": "474854"
         }
       ],
       "bggRating": 7.02,
@@ -79317,6 +79592,7 @@
       "expansions": [
         {
           "name": "Burgle Bros 3: Future Flip – Runners",
+          "symbolSource": null,
           "bggId": "463777",
           "rulesStatus": "pending"
         }
@@ -81741,7 +82017,8 @@
       "expansions": [
         {
           "name": "More Containers",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "468181",
           "setup": {
             "bullets": [
               {
@@ -83868,6 +84145,7 @@
       "expansions": [
         {
           "name": "The Crew: Mission Deep Sea – Captain for the Day",
+          "symbolSource": null,
           "bggId": "350373",
           "rulesStatus": "pending"
         }
@@ -84502,6 +84780,7 @@
       "expansions": [
         {
           "name": "The Crew: Flight to the ISS",
+          "symbolSource": null,
           "bggId": "307204",
           "rulesStatus": "pending"
         }
@@ -86134,11 +86413,13 @@
       "expansions": [
         {
           "name": "Flamecraft: Dragons & Dragons",
+          "symbolSource": null,
           "bggId": "445543",
           "rulesStatus": "pending"
         },
         {
           "name": "Flamecraft: Dragons of the Past Promo Pack",
+          "symbolSource": null,
           "bggId": "447867",
           "rulesStatus": "pending"
         }
@@ -87472,11 +87753,13 @@
       "expansions": [
         {
           "name": "FlipToons: Big Button 2 Mini-Expansion",
+          "symbolSource": null,
           "bggId": "474020",
           "rulesStatus": "pending"
         },
         {
           "name": "FlipToons: Big Button Mini-Expansion",
+          "symbolSource": null,
           "bggId": "449362",
           "rulesStatus": "pending"
         }
@@ -89374,6 +89657,7 @@
       "expansions": [
         {
           "name": "Gruntz: Supplies",
+          "symbolSource": null,
           "bggId": "468575",
           "rulesStatus": "pending"
         }
@@ -92994,6 +93278,7 @@
       "expansions": [
         {
           "name": "The Lord of the Rings: Duel for Middle-earth – Allies",
+          "symbolSource": null,
           "bggId": "450429",
           "setup": {
             "bullets": [
@@ -93572,6 +93857,7 @@
       "expansions": [
         {
           "name": "Lost Cities: Expedition 6 – The Lost Expedition",
+          "symbolSource": null,
           "bggId": "206374",
           "rulesStatus": "pending"
         }
@@ -95746,56 +96032,67 @@
       "expansions": [
         {
           "name": "Moonrakers: Binding Ties",
+          "symbolSource": null,
           "bggId": "366450",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Celestial Crew Cards",
+          "symbolSource": null,
           "bggId": "445594",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Dark Matter",
+          "symbolSource": null,
           "bggId": "407444",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Frontier",
+          "symbolSource": null,
           "bggId": "424408",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Gencon 2025 Promo Crew Cards",
+          "symbolSource": null,
           "bggId": "452127",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Marauders",
+          "symbolSource": null,
           "bggId": "433335",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Nomad",
+          "symbolSource": null,
           "bggId": "366452",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Overload",
+          "symbolSource": null,
           "bggId": "366451",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: Starfall",
+          "symbolSource": null,
           "bggId": "409045",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: The Endless",
+          "symbolSource": null,
           "bggId": "367402",
           "rulesStatus": "pending"
         },
         {
           "name": "Moonrakers: The Shard",
+          "symbolSource": null,
           "bggId": "333584",
           "rulesStatus": "pending"
         }
@@ -96349,7 +96646,8 @@
       "expansions": [
         {
           "name": "Night at the Zoo: Latecomers",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "465741",
           "setup": {
             "bullets": [
               {
@@ -96458,6 +96756,11 @@
             ]
           },
           "rulebook": "https://albi.cz/data/files/products/61332/1778504873-albi-night-at-the-zoo_latecomers-rules.pdf"
+        },
+        {
+          "name": "Night at the Zoo: Unicorn",
+          "symbolSource": null,
+          "bggId": "470816"
         }
       ],
       "bggRating": 5.81,
@@ -97403,7 +97706,8 @@
       "expansions": [
         {
           "name": "Oath: New Foundations",
-          "bggId": "",
+          "symbolSource": null,
+          "bggId": "420719",
           "setup": {
             "bullets": [
               {
@@ -97546,6 +97850,11 @@
             ]
           },
           "rulebook": "https://rules.buriedgiant.com/?product=oathnf"
+        },
+        {
+          "name": "Oath: Denizen Deck",
+          "symbolSource": null,
+          "bggId": "439774"
         }
       ],
       "bggRating": 7.17,
@@ -100302,21 +100611,25 @@
       "expansions": [
         {
           "name": "Rebel Princess: Deluxe Edition – Beauty",
+          "symbolSource": null,
           "bggId": "442868",
           "rulesStatus": "pending"
         },
         {
           "name": "Rebel Princess: Deluxe Edition – Carmesina",
+          "symbolSource": null,
           "bggId": "423469",
           "rulesStatus": "pending"
         },
         {
           "name": "Rebel Princess: Deluxe Edition – Happily Never After",
+          "symbolSource": null,
           "bggId": "438511",
           "rulesStatus": "pending"
         },
         {
           "name": "Rebel Princess: Deluxe Edition – Marianne",
+          "symbolSource": null,
           "bggId": "474162",
           "rulesStatus": "pending"
         }
@@ -101062,6 +101375,7 @@
       "expansions": [
         {
           "name": "The Counterfeiters",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -101078,7 +101392,7 @@
               }
             ]
           },
-          "bggId": "",
+          "bggId": "462460",
           "setup": {
             "bullets": [
               {
@@ -102698,6 +103012,7 @@
       "expansions": [
         {
           "name": "Targi: The Expansion",
+          "symbolSource": null,
           "bggId": "202453",
           "rulesStatus": "pending"
         }
@@ -104834,6 +105149,7 @@
       "expansions": [
         {
           "name": "Big Rig and the Final Five",
+          "symbolSource": null,
           "bggId": "347977",
           "setup": {
             "bullets": [
@@ -104948,6 +105264,7 @@
         },
         {
           "name": "Carnage at Devil's Run",
+          "symbolSource": null,
           "bggId": "",
           "setup": {
             "bullets": [
@@ -105048,6 +105365,7 @@
         },
         {
           "name": "Choppe Shoppe",
+          "symbolSource": null,
           "bggId": "",
           "setup": {
             "bullets": [
@@ -105135,6 +105453,7 @@
         },
         {
           "name": "Extra Ammo",
+          "symbolSource": null,
           "bggId": "",
           "setup": {
             "bullets": [
@@ -105241,6 +105560,7 @@
         },
         {
           "name": "German Engineering",
+          "symbolSource": null,
           "bggId": "",
           "setup": {
             "bullets": [
@@ -107250,7 +107570,23 @@
         ],
         "details": "https://www.kidstablebg.com/_files/ugd/69e02c_1d9103e6b9d049e2ab142a8f1892b607.pdf"
       },
-      "expansions": [],
+      "expansions": [
+        {
+          "name": "Lairs: Adventurer's Pack",
+          "symbolSource": null,
+          "bggId": "463577"
+        },
+        {
+          "name": "Lairs: Box Zero",
+          "symbolSource": null,
+          "bggId": "478119"
+        },
+        {
+          "name": "Lairs: Deeper Dungeons",
+          "symbolSource": null,
+          "bggId": "463578"
+        }
+      ],
       "bggRating": 6.15,
       "bggRank": 2480,
       "weight": 2.26,
@@ -107919,6 +108255,7 @@
       "expansions": [
         {
           "name": "Thunder Road: Vendetta – Carnival of Chaos",
+          "symbolSource": null,
           "bggId": "415878",
           "rulesStatus": "pending"
         }
@@ -108751,6 +109088,7 @@
       "expansions": [
         {
           "name": "Wyrmspan: Dragon Academy",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -109221,6 +109559,7 @@
       "expansions": [
         {
           "name": "Sharks & Reefs",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -109233,7 +109572,7 @@
               }
             ]
           },
-          "bggId": "",
+          "bggId": "468426",
           "setup": {
             "bullets": [
               {
@@ -111121,6 +111460,7 @@
       "expansions": [
         {
           "name": "A Feast for Odin: The Norwegians",
+          "symbolSource": null,
           "bggId": "216788",
           "rulesStatus": "pending"
         }
@@ -111721,11 +112061,13 @@
       "expansions": [
         {
           "name": "After the Empire: Captain of the Guard",
+          "symbolSource": null,
           "bggId": "292072",
           "rulesStatus": "pending"
         },
         {
           "name": "After the Empire: Solo Mode",
+          "symbolSource": null,
           "bggId": "372725",
           "rulesStatus": "pending"
         }
@@ -112337,11 +112679,13 @@
       "expansions": [
         {
           "name": "Agricola: All Creatures Big and Small – Even More Buildings Big and Small",
+          "symbolSource": null,
           "bggId": "145355",
           "rulesStatus": "pending"
         },
         {
           "name": "Agricola: All Creatures Big and Small – More Buildings Big and Small",
+          "symbolSource": null,
           "bggId": "130752",
           "rulesStatus": "pending"
         }
@@ -113860,6 +114204,7 @@
       "expansions": [
         {
           "name": "Aquatica: Cold Waters",
+          "symbolSource": null,
           "bggId": "300872",
           "rulesStatus": "pending"
         }
@@ -114505,6 +114850,7 @@
       "expansions": [
         {
           "name": "Atlantis Rising: Monstrosities",
+          "symbolSource": null,
           "bggId": "321302",
           "rulesStatus": "pending"
         }
@@ -115261,6 +115607,7 @@
       "expansions": [
         {
           "name": "BANG! The Dice Game: Old Saloon",
+          "symbolSource": null,
           "bggId": "193614",
           "rulesStatus": "pending"
         }
@@ -117101,6 +117448,7 @@
       "expansions": [
         {
           "name": "Bohnanza: Bohnaparte & High Bohn",
+          "symbolSource": null,
           "bggId": "174239",
           "rulesStatus": "pending"
         }
@@ -118397,6 +118745,7 @@
       "expansions": [
         {
           "name": "Calico: Kickstarter Promo Cats",
+          "symbolSource": null,
           "bggId": "293834",
           "rulesStatus": "pending"
         }
@@ -119193,11 +119542,13 @@
       "expansions": [
         {
           "name": "Captain Sonar: Chicago Map",
+          "symbolSource": null,
           "bggId": "207122",
           "rulesStatus": "pending"
         },
         {
           "name": "Captain Sonar: New York Map",
+          "symbolSource": null,
           "bggId": "207123",
           "rulesStatus": "pending"
         }
@@ -119331,26 +119682,31 @@
       "expansions": [
         {
           "name": "Carcassonne: Mage & Witch",
+          "symbolSource": null,
           "bggId": "118618",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Ferries",
+          "symbolSource": null,
           "bggId": "118614",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Festival",
+          "symbolSource": null,
           "bggId": "123905",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Messengers",
+          "symbolSource": null,
           "bggId": "118619",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Robbers",
+          "symbolSource": null,
           "bggId": "118616",
           "rulesStatus": "pending"
         }
@@ -120501,76 +120857,91 @@
       "expansions": [
         {
           "name": "Carcassonne: Catapult",
+          "symbolSource": null,
           "bggId": "38855",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Dragon & Fairy",
+          "symbolSource": null,
           "bggId": "15158",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Expansion 5 – Abbey & Mayor",
+          "symbolSource": null,
           "bggId": "31784",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Expansion 6 – Count, King & Robber",
+          "symbolSource": null,
           "bggId": "33458",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Expansion 8 – Bridges, Castles and Bazaars",
+          "symbolSource": null,
           "bggId": "66646",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: GQ Promo Tiles",
+          "symbolSource": null,
           "bggId": "26615",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Halb so wild II",
+          "symbolSource": null,
           "bggId": "169392",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Inns & Cathedrals",
+          "symbolSource": null,
           "bggId": "2993",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Sheep & Shepherds",
+          "symbolSource": null,
           "bggId": "153773",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Flying Machines",
+          "symbolSource": null,
           "bggId": "118615",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The Gold Mines",
+          "symbolSource": null,
           "bggId": "118617",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The River",
+          "symbolSource": null,
           "bggId": "2591",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: The School",
+          "symbolSource": null,
           "bggId": "104634",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Towers & Thieves",
+          "symbolSource": null,
           "bggId": "21385",
           "rulesStatus": "pending"
         },
         {
           "name": "Carcassonne: Traders & Builders",
+          "symbolSource": null,
           "bggId": "5405",
           "rulesStatus": "pending"
         }
@@ -121638,6 +122009,7 @@
       "expansions": [
         {
           "name": "Castles of Mad King Ludwig: Secrets",
+          "symbolSource": null,
           "bggId": "174296",
           "rulesStatus": "pending"
         }
@@ -121742,6 +122114,7 @@
       "expansions": [
         {
           "name": "Castles of Mad King Ludwig: Renovations",
+          "symbolSource": null,
           "bggId": "369683",
           "rulesStatus": "pending"
         }
@@ -121955,6 +122328,7 @@
       "expansions": [
         {
           "name": "Catacombs: Cavern of Soloth (Third Edition)",
+          "symbolSource": null,
           "bggId": "198576",
           "rulesStatus": "pending"
         }
@@ -122914,6 +123288,7 @@
       "expansions": [
         {
           "name": "Jarl Edition",
+          "symbolSource": null,
           "bggId": "245646",
           "setup": {
             "bullets": [
@@ -122955,6 +123330,7 @@
         },
         {
           "name": "The Dark Mountains",
+          "symbolSource": null,
           "bggId": "219787",
           "rulebook": "https://cdn.shopify.com/s/files/1/0669/3961/7510/files/Dark_Mountains_Rulebook_english.pdf?v=1706297793",
           "setup": {
@@ -123034,6 +123410,7 @@
         },
         {
           "name": "Valhalla",
+          "symbolSource": null,
           "bggId": "219788",
           "rulebook": "https://cdn.shopify.com/s/files/1/0669/3961/7510/files/Valhalla_rulebook_english.pdf?v=1706297794",
           "setup": {
@@ -123108,6 +123485,7 @@
         },
         {
           "name": "Polyhedral Dice Promo Tiles",
+          "symbolSource": null,
           "bggId": "357337",
           "setup": {
             "bullets": [
@@ -124259,6 +124637,7 @@
       "expansions": [
         {
           "name": "CloudAge: Rollo Promo Card",
+          "symbolSource": null,
           "bggId": "327262",
           "rulesStatus": "pending"
         }
@@ -124971,6 +125350,7 @@
       "expansions": [
         {
           "name": "Codenames: Bonus Pack – Board Gaming (English)",
+          "symbolSource": null,
           "bggId": "224198",
           "rulesStatus": "pending"
         }
@@ -127532,6 +127912,7 @@
       "expansions": [
         {
           "name": "Deception: Undercover Allies",
+          "symbolSource": null,
           "bggId": "227748",
           "rulesStatus": "pending"
         }
@@ -128775,11 +129156,13 @@
       "expansions": [
         {
           "name": "Distilled: Africa & Middle East Expansion",
+          "symbolSource": null,
           "bggId": "342219",
           "rulesStatus": "pending"
         },
         {
           "name": "Distilled: Promo Pack 1",
+          "symbolSource": null,
           "bggId": "376295",
           "rulesStatus": "pending"
         }
@@ -129440,41 +129823,49 @@
       "expansions": [
         {
           "name": "Dixit: \"Merry Christmas\" Promo Card",
+          "symbolSource": null,
           "bggId": "261027",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: \"The Elephants\" Promo Card",
+          "symbolSource": null,
           "bggId": "261025",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Candide Promo Card",
+          "symbolSource": null,
           "bggId": "261026",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Harmonies",
+          "symbolSource": null,
           "bggId": "234553",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Memories",
+          "symbolSource": null,
           "bggId": "174090",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Mirrors",
+          "symbolSource": null,
           "bggId": "301112",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Quest",
+          "symbolSource": null,
           "bggId": "55660",
           "rulesStatus": "pending"
         },
         {
           "name": "Dixit: Revelations",
+          "symbolSource": null,
           "bggId": "205761",
           "rulesStatus": "pending"
         }
@@ -130592,6 +130983,7 @@
       "expansions": [
         {
           "name": "Encyclopedia: Magna Itinera",
+          "symbolSource": null,
           "bggId": "374924",
           "rulesStatus": "pending"
         }
@@ -131716,6 +132108,7 @@
       "expansions": [
         {
           "name": "Bellfaire",
+          "symbolSource": null,
           "bggId": "289057",
           "setup": {
             "bullets": [
@@ -131852,6 +132245,7 @@
         },
         {
           "name": "Pearlbrook",
+          "symbolSource": null,
           "bggId": "259996",
           "setup": {
             "bullets": [
@@ -131992,6 +132386,7 @@
         },
         {
           "name": "Spirecrest",
+          "symbolSource": null,
           "bggId": "289056",
           "setup": {
             "bullets": [
@@ -132092,6 +132487,7 @@
         },
         {
           "name": "Newleaf",
+          "symbolSource": null,
           "bggId": "332390",
           "setup": {
             "bullets": [
@@ -132237,6 +132633,7 @@
         },
         {
           "name": "Mistwood",
+          "symbolSource": null,
           "bggId": "332397",
           "setup": {
             "bullets": [
@@ -132393,16 +132790,19 @@
         },
         {
           "name": "Everdell: Extra! Extra!",
+          "symbolSource": null,
           "bggId": "297973",
           "rulesStatus": "pending"
         },
         {
           "name": "Everdell: Legends",
+          "symbolSource": null,
           "bggId": "297972",
           "rulesStatus": "pending"
         },
         {
           "name": "Everdell: Rugwort Pack",
+          "symbolSource": null,
           "bggId": "261142",
           "rulesStatus": "pending"
         }
@@ -134518,26 +134918,31 @@
       "expansions": [
         {
           "name": "Fireball Island: The Curse of Vul-Kar – Crouching Tiger, Hidden Bees!",
+          "symbolSource": null,
           "bggId": "249326",
           "rulesStatus": "pending"
         },
         {
           "name": "Fireball Island: The Curse of Vul-Kar – Spider Springs",
+          "symbolSource": null,
           "bggId": "274536",
           "rulesStatus": "pending"
         },
         {
           "name": "Fireball Island: The Curse of Vul-Kar – The Last Adventurer",
+          "symbolSource": null,
           "bggId": "249325",
           "rulesStatus": "pending"
         },
         {
           "name": "Fireball Island: The Curse of Vul-Kar – Treasure Trove",
+          "symbolSource": null,
           "bggId": "250648",
           "rulesStatus": "pending"
         },
         {
           "name": "Fireball Island: The Curse of Vul-Kar – Wreck of the Crimson Cutlass",
+          "symbolSource": null,
           "bggId": "249792",
           "rulesStatus": "pending"
         }
@@ -134789,6 +135194,7 @@
       "expansions": [
         {
           "name": "Five Tribes: The Artisans of Naqala",
+          "symbolSource": null,
           "bggId": "176677",
           "rulesStatus": "pending"
         }
@@ -135103,11 +135509,13 @@
       "expansions": [
         {
           "name": "Flick 'em Up!: Red Rock Tomahawk",
+          "symbolSource": null,
           "bggId": "196114",
           "rulesStatus": "pending"
         },
         {
           "name": "Flick 'em Up!: Stallion Canyon",
+          "symbolSource": null,
           "bggId": "183099",
           "rulesStatus": "pending"
         }
@@ -135228,6 +135636,7 @@
       "expansions": [
         {
           "name": "Flip City: Reuse",
+          "symbolSource": null,
           "bggId": "193495",
           "rulesStatus": "pending"
         }
@@ -138267,6 +138676,7 @@
       "expansions": [
         {
           "name": "Grand Austria Hotel: Let's Waltz!",
+          "symbolSource": null,
           "bggId": "320780",
           "rulesStatus": "pending"
         }
@@ -138563,16 +138973,19 @@
       "expansions": [
         {
           "name": "Great Western Trail: 13th Building Tile",
+          "symbolSource": null,
           "bggId": "295953",
           "rulesStatus": "pending"
         },
         {
           "name": "Great Western Trail: Promo Station Master Tiles",
+          "symbolSource": null,
           "bggId": "225704",
           "rulesStatus": "pending"
         },
         {
           "name": "Great Western Trail: The Eleventh Building Tile",
+          "symbolSource": null,
           "bggId": "238620",
           "rulesStatus": "pending"
         }
@@ -139109,11 +139522,13 @@
       "expansions": [
         {
           "name": "Harry Potter: Hogwarts Battle – The Charms and Potions Expansion",
+          "symbolSource": null,
           "bggId": "304297",
           "rulesStatus": "pending"
         },
         {
           "name": "Harry Potter: Hogwarts Battle – The Monster Box of Monsters Expansion",
+          "symbolSource": null,
           "bggId": "223494",
           "rulesStatus": "pending"
         }
@@ -139877,16 +140292,19 @@
       "expansions": [
         {
           "name": "Hive: The Ladybug",
+          "symbolSource": null,
           "bggId": "70704",
           "rulesStatus": "pending"
         },
         {
           "name": "Hive: The Mosquito",
+          "symbolSource": null,
           "bggId": "30323",
           "rulesStatus": "pending"
         },
         {
           "name": "Hive: The Pillbug",
+          "symbolSource": null,
           "bggId": "139666",
           "rulesStatus": "pending"
         }
@@ -141837,6 +142255,7 @@
       "expansions": [
         {
           "name": "Isle of Skye: Journeyman",
+          "symbolSource": null,
           "bggId": "232226",
           "rulesStatus": "pending"
         }
@@ -142489,6 +142908,7 @@
       "expansions": [
         {
           "name": "Jamaica: The Crew",
+          "symbolSource": null,
           "bggId": "204807",
           "rulesStatus": "pending"
         }
@@ -143960,6 +144380,7 @@
       "expansions": [
         {
           "name": "Kanban EV: Upgrade Pack",
+          "symbolSource": null,
           "bggId": "321238",
           "rulesStatus": "pending"
         }
@@ -144435,36 +144856,43 @@
       "expansions": [
         {
           "name": "King of Tokyo/New York: Monster Pack – Anubis",
+          "symbolSource": null,
           "bggId": "250532",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo/New York: Monster Pack – Cthulhu",
+          "symbolSource": null,
           "bggId": "207292",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo/New York: Monster Pack – Cybertooth",
+          "symbolSource": null,
           "bggId": "282788",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo/New York: Monster Pack – King Kong",
+          "symbolSource": null,
           "bggId": "233076",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo: Fish Market promo card",
+          "symbolSource": null,
           "bggId": "211103",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo: Halloween",
+          "symbolSource": null,
           "bggId": "147183",
           "rulesStatus": "pending"
         },
         {
           "name": "King of Tokyo: Power Up!",
+          "symbolSource": null,
           "bggId": "127067",
           "rulesStatus": "pending"
         }
@@ -144689,11 +145117,13 @@
       "expansions": [
         {
           "name": "King's Forge: Glassworks",
+          "symbolSource": null,
           "bggId": "191595",
           "rulesStatus": "pending"
         },
         {
           "name": "King's Forge: Queen's Jubilee",
+          "symbolSource": null,
           "bggId": "147420",
           "rulesStatus": "pending"
         }
@@ -145818,6 +146248,7 @@
       "expansions": [
         {
           "name": "Lewis & Clark: Promo Cards",
+          "symbolSource": null,
           "bggId": "314494",
           "rulesStatus": "pending"
         }
@@ -147290,16 +147721,19 @@
       "expansions": [
         {
           "name": "Magic Maze: 9 new tiles",
+          "symbolSource": null,
           "bggId": "238664",
           "rulesStatus": "pending"
         },
         {
           "name": "Magic Maze: Maximum Security",
+          "symbolSource": null,
           "bggId": "230359",
           "rulesStatus": "pending"
         },
         {
           "name": "Magic Maze: Roundabout Tile",
+          "symbolSource": null,
           "bggId": "234154",
           "rulesStatus": "pending"
         }
@@ -147573,6 +148007,7 @@
       "expansions": [
         {
           "name": "Maracaibo: The Uprising",
+          "symbolSource": null,
           "bggId": "338013",
           "rulesStatus": "pending"
         }
@@ -148994,6 +149429,7 @@
       "expansions": [
         {
           "name": "Menara: Rituals & Ruins",
+          "symbolSource": null,
           "bggId": "286655",
           "rulesStatus": "pending"
         }
@@ -150278,6 +150714,7 @@
       "expansions": [
         {
           "name": "Mr. Jack: Extension",
+          "symbolSource": null,
           "bggId": "30362",
           "rulesStatus": "pending"
         }
@@ -151242,6 +151679,7 @@
       "expansions": [
         {
           "name": "Mycelia: North American Expansion",
+          "symbolSource": null,
           "bggId": "450078",
           "rulesStatus": "pending"
         }
@@ -152586,11 +153024,13 @@
       "expansions": [
         {
           "name": "New Bedford: Rising Tide",
+          "symbolSource": null,
           "bggId": "204420",
           "rulesStatus": "pending"
         },
         {
           "name": "New Bedford: White Whale Promo",
+          "symbolSource": null,
           "bggId": "205077",
           "rulesStatus": "pending"
         }
@@ -152701,6 +153141,7 @@
       "expansions": [
         {
           "name": "New York 1901: Goons of New York",
+          "symbolSource": null,
           "bggId": "204242",
           "rulesStatus": "pending"
         }
@@ -155304,6 +155745,7 @@
       "expansions": [
         {
           "name": "Paperback: Unabridged",
+          "symbolSource": null,
           "bggId": "225732",
           "rulesStatus": "pending"
         }
@@ -156795,11 +157237,13 @@
       "expansions": [
         {
           "name": "Power Grid: Benelux/Central Europe",
+          "symbolSource": null,
           "bggId": "25031",
           "rulesStatus": "pending"
         },
         {
           "name": "Power Grid: The Robots",
+          "symbolSource": null,
           "bggId": "108667",
           "rulesStatus": "pending"
         }
@@ -157767,6 +158211,7 @@
       "expansions": [
         {
           "name": "Kingdomino: Age of Giants",
+          "symbolSource": null,
           "bggId": "240909",
           "rulesStatus": "pending"
         }
@@ -160425,11 +160870,13 @@
       "expansions": [
         {
           "name": "Rivals for Catan: Age of Darkness",
+          "symbolSource": null,
           "bggId": "93401",
           "rulesStatus": "pending"
         },
         {
           "name": "Rivals for Catan: Age of Enlightenment",
+          "symbolSource": null,
           "bggId": "127437",
           "rulesStatus": "pending"
         }
@@ -160782,11 +161229,13 @@
       "expansions": [
         {
           "name": "Robinson Crusoe: Adventures on the Cursed Island – Mystery Tales",
+          "symbolSource": null,
           "bggId": "238391",
           "rulesStatus": "pending"
         },
         {
           "name": "Robinson Crusoe: Adventures on the Cursed Island – Treasure Chest",
+          "symbolSource": null,
           "bggId": "304337",
           "rulesStatus": "pending"
         }
@@ -161289,6 +161738,7 @@
       "expansions": [
         {
           "name": "Rush M.D.: ICU",
+          "symbolSource": null,
           "bggId": "307299",
           "rulesStatus": "pending"
         }
@@ -161762,6 +162212,7 @@
       "expansions": [
         {
           "name": "Hiding in the Underworld",
+          "symbolSource": null,
           "bggId": "432117",
           "setup": [
             {
@@ -161784,6 +162235,7 @@
         },
         {
           "name": "Seasons of Chaos",
+          "symbolSource": null,
           "bggId": "432115",
           "setup": [
             {
@@ -161806,6 +162258,7 @@
         },
         {
           "name": "Soaring over Olympus",
+          "symbolSource": null,
           "bggId": "432112",
           "setup": [
             {
@@ -161828,6 +162281,7 @@
         },
         {
           "name": "Tides of Poseidon",
+          "symbolSource": null,
           "bggId": "432114",
           "setup": [
             {
@@ -162496,6 +162950,7 @@
       "expansions": [
         {
           "name": "Scythe: Encounters",
+          "symbolSource": null,
           "bggId": "262151",
           "rulesStatus": "pending"
         }
@@ -162918,6 +163373,7 @@
       "expansions": [
         {
           "name": "Extra Salt",
+          "symbolSource": null,
           "rulebook": "https://studiobombyx.com/assets/EXTRA_SALT_rules_EN.pdf",
           "setup": [
             {
@@ -162956,6 +163412,7 @@
         },
         {
           "name": "Extra Pepper",
+          "symbolSource": null,
           "rulebook": "https://studiobombyx.com/assets/EXTRAPEPPER_rules_EN.pdf",
           "setup": [
             {
@@ -163251,6 +163708,7 @@
       "expansions": [
         {
           "name": "10-Minute Games: Expansions",
+          "symbolSource": null,
           "bggId": "326972",
           "rulesStatus": "pending"
         }
@@ -163466,6 +163924,7 @@
       "expansions": [
         {
           "name": "Shadows over Camelot: Merlin's Company",
+          "symbolSource": null,
           "bggId": "35704",
           "rulesStatus": "pending"
         }
@@ -165176,41 +165635,49 @@
       "expansions": [
         {
           "name": "Smash Up: All Stars",
+          "symbolSource": null,
           "bggId": "220266",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Goblins",
+          "symbolSource": null,
           "bggId": "322233",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Knights of the Round Table",
+          "symbolSource": null,
           "bggId": "344066",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Penguins",
+          "symbolSource": null,
           "bggId": "285585",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Sheep",
+          "symbolSource": null,
           "bggId": "220188",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Teens",
+          "symbolSource": null,
           "bggId": "400087",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: The Bigger Geekier Box",
+          "symbolSource": null,
           "bggId": "247898",
           "rulesStatus": "pending"
         },
         {
           "name": "Smash Up: Titans",
+          "symbolSource": null,
           "bggId": "255207",
           "rulesStatus": "pending"
         }
@@ -167120,6 +167587,7 @@
       "expansions": [
         {
           "name": "Space Cadets: Dice Duel – Die Fighter",
+          "symbolSource": null,
           "bggId": "155072",
           "rulesStatus": "pending"
         }
@@ -167228,6 +167696,7 @@
       "expansions": [
         {
           "name": "Spirit Island: Branch & Claw",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -167297,19 +167766,23 @@
         },
         {
           "name": "Spirit Island: Promo Pack 1",
+          "symbolSource": null,
           "bggId": "232394"
         },
         {
           "name": "Spirit Island: Jagged Earth",
+          "symbolSource": null,
           "bggId": "262722",
           "rulebook": "https://www.dropbox.com/scl/fi/9zlryihagv128x2d8qtci/SI_JE_Rulebook-low-res.pdf?rlkey=l8w8qyph5y3ot615swjxuzz20&dl=0"
         },
         {
           "name": "Spirit Island: Promo Pack 2",
+          "symbolSource": null,
           "bggId": "263778"
         },
         {
           "name": "Horizons of Spirit Island",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -167337,11 +167810,13 @@
         },
         {
           "name": "Spirit Island: Nature Incarnate",
+          "symbolSource": null,
           "bggId": "365137",
           "rulebook": "https://www.dropbox.com/scl/fi/h5afz14hti4ldfz69dx7l/SISL-NINC-Rulebook_Web.pdf?rlkey=c8de84rz5wea7xvvsnebgan6s&dl=0"
         },
         {
           "name": "Spirit Island: Feather & Flame",
+          "symbolSource": null,
           "bggId": "356510",
           "rulesStatus": "pending"
         }
@@ -170055,11 +170530,13 @@
       "expansions": [
         {
           "name": "Squire for Hire: Luna",
+          "symbolSource": null,
           "bggId": "298360",
           "rulesStatus": "pending"
         },
         {
           "name": "Squire for Hire: Squire Pack 1",
+          "symbolSource": null,
           "bggId": "305600",
           "rulesStatus": "pending"
         }
@@ -170523,46 +171000,55 @@
       "expansions": [
         {
           "name": "Star Realms: Crisis – Bases & Battleships",
+          "symbolSource": null,
           "bggId": "166702",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Crisis – Events",
+          "symbolSource": null,
           "bggId": "166707",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Crisis – Fleets & Fortresses",
+          "symbolSource": null,
           "bggId": "166704",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Crisis – Heroes",
+          "symbolSource": null,
           "bggId": "166708",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Federal Transport",
+          "symbolSource": null,
           "bggId": "255240",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Gambit Set",
+          "symbolSource": null,
           "bggId": "158957",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Merc Battlecruiser Promo Card",
+          "symbolSource": null,
           "bggId": "231021",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Pact Cutter Promo Card",
+          "symbolSource": null,
           "bggId": "258592",
           "rulesStatus": "pending"
         },
         {
           "name": "Star Realms: Promo Pack I",
+          "symbolSource": null,
           "bggId": "203074",
           "rulesStatus": "pending"
         }
@@ -170784,6 +171270,7 @@
       "expansions": [
         {
           "name": "Steam Park: Essen Special Cards",
+          "symbolSource": null,
           "bggId": "150153",
           "rulesStatus": "pending"
         }
@@ -170943,6 +171430,7 @@
       "expansions": [
         {
           "name": "Stockpile: Continuing Corruption",
+          "symbolSource": null,
           "bggId": "195034",
           "rulesStatus": "pending"
         }
@@ -171264,6 +171752,7 @@
       "expansions": [
         {
           "name": "Stroganov: Turukhan",
+          "symbolSource": null,
           "bggId": "387401",
           "rulesStatus": "pending"
         }
@@ -171355,6 +171844,7 @@
       "expansions": [
         {
           "name": "Suburbia: Con Tiles",
+          "symbolSource": null,
           "bggId": "176806",
           "rulebook": "https://gamers-hq.de/media/pdf/5f/3a/5a/Suburbia_Expansions_Online_Rules.pdf",
           "setup": [
@@ -171533,21 +172023,25 @@
       "expansions": [
         {
           "name": "Suburbia: Collector's Edition – Man vs. Meeple Studios",
+          "symbolSource": null,
           "bggId": "290858",
           "rulesStatus": "pending"
         },
         {
           "name": "Suburbia: Collector's Edition – Sax Serenade Jazz Club",
+          "symbolSource": null,
           "bggId": "275850",
           "rulesStatus": "pending"
         },
         {
           "name": "Suburbia: Collector's Edition – Tantrum House",
+          "symbolSource": null,
           "bggId": "277302",
           "rulesStatus": "pending"
         },
         {
           "name": "Suburbia: Collector's Edition – The Dice Towers",
+          "symbolSource": null,
           "bggId": "277303",
           "rulesStatus": "pending"
         }
@@ -171704,6 +172198,7 @@
       "expansions": [
         {
           "name": "Survive: Dolphins & Squids & 5-6 Players...Oh My!",
+          "symbolSource": null,
           "bggId": "177156",
           "rulesStatus": "pending"
         }
@@ -172861,36 +173356,43 @@
       "expansions": [
         {
           "name": "Tang Garden: Apricot Tree",
+          "symbolSource": null,
           "bggId": "267249",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: Ghost Stories",
+          "symbolSource": null,
           "bggId": "267245",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: Golden Age",
+          "symbolSource": null,
           "bggId": "270753",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: Seasons",
+          "symbolSource": null,
           "bggId": "354718",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: The Herbalist",
+          "symbolSource": null,
           "bggId": "285244",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: The Swan",
+          "symbolSource": null,
           "bggId": "267248",
           "rulesStatus": "pending"
         },
         {
           "name": "Tang Garden: The Wayfarer",
+          "symbolSource": null,
           "bggId": "267247",
           "rulesStatus": "pending"
         }
@@ -172966,6 +173468,7 @@
       "expansions": [
         {
           "name": "Tang Garden: Golden Cat",
+          "symbolSource": null,
           "bggId": "427779",
           "rulesStatus": "pending"
         }
@@ -173080,6 +173583,7 @@
       "expansions": [
         {
           "name": "Tekhenu: Time of Seth",
+          "symbolSource": null,
           "bggId": "341943",
           "rulesStatus": "pending"
         }
@@ -174411,31 +174915,37 @@
       "expansions": [
         {
           "name": "The 7th Continent: Facing the Elements",
+          "symbolSource": null,
           "bggId": "186987",
           "rulesStatus": "pending"
         },
         {
           "name": "The 7th Continent: Path of Repentance",
+          "symbolSource": null,
           "bggId": "185743",
           "rulesStatus": "pending"
         },
         {
           "name": "The 7th Continent: Swamp of Madness",
+          "symbolSource": null,
           "bggId": "184904",
           "rulesStatus": "pending"
         },
         {
           "name": "The 7th Continent: The Forbidden Sanctuary",
+          "symbolSource": null,
           "bggId": "184186",
           "rulesStatus": "pending"
         },
         {
           "name": "The 7th Continent: The Icy Maze",
+          "symbolSource": null,
           "bggId": "183660",
           "rulesStatus": "pending"
         },
         {
           "name": "The 7th Continent: What Goes Up, Must Come Down",
+          "symbolSource": null,
           "bggId": "236206",
           "rulesStatus": "pending"
         }
@@ -174677,6 +175187,7 @@
       "expansions": [
         {
           "name": "The Castles of Burgundy: 8th Expansion – Trade Routes",
+          "symbolSource": null,
           "bggId": "214005",
           "rulesStatus": "pending"
         }
@@ -174971,11 +175482,13 @@
       "expansions": [
         {
           "name": "The Gallerist: KS Stretch Goal Pack #2",
+          "symbolSource": null,
           "bggId": "193148",
           "rulesStatus": "pending"
         },
         {
           "name": "The Gallerist: Scoring Expansion",
+          "symbolSource": null,
           "bggId": "256676",
           "rulesStatus": "pending"
         }
@@ -175330,6 +175843,7 @@
       "expansions": [
         {
           "name": "The Lord of the Rings: The Card Game – Khazad-dûm",
+          "symbolSource": null,
           "bggId": "107933",
           "rulesStatus": "pending"
         }
@@ -175484,6 +175998,7 @@
       "expansions": [
         {
           "name": "The Lost Expedition: The Fountain of Youth & Other Adventures",
+          "symbolSource": null,
           "bggId": "248181",
           "rulesStatus": "pending"
         }
@@ -175993,6 +176508,7 @@
       "expansions": [
         {
           "name": "The Networks: On the Air",
+          "symbolSource": null,
           "bggId": "194003",
           "rulesStatus": "pending"
         }
@@ -176730,6 +177246,7 @@
       "expansions": [
         {
           "name": "Things in Rings: Pop Culture Promo Pack",
+          "symbolSource": null,
           "bggId": "426189",
           "rulesStatus": "pending"
         }
@@ -177204,16 +177721,19 @@
       "expansions": [
         {
           "name": "Ticket to Ride Map Collection 1: Asia + Legendary Asia",
+          "symbolSource": null,
           "bggId": "106637",
           "rulesStatus": "pending"
         },
         {
           "name": "Ticket to Ride Map Collection 2: India & Switzerland",
+          "symbolSource": null,
           "bggId": "106645",
           "rulesStatus": "pending"
         },
         {
           "name": "Ticket to Ride: Europa 1912",
+          "symbolSource": null,
           "bggId": "53383",
           "rulesStatus": "pending"
         }
@@ -178290,11 +178810,13 @@
       "expansions": [
         {
           "name": "Tiny Epic Western: Kickstarter Deluxe Promo Pack",
+          "symbolSource": null,
           "bggId": "211691",
           "rulesStatus": "pending"
         },
         {
           "name": "Tiny Epic Western: The Tycoon",
+          "symbolSource": null,
           "bggId": "211240",
           "rulesStatus": "pending"
         }
@@ -179335,6 +179857,7 @@
       "expansions": [
         {
           "name": "Two Rooms and a Boom: Necroboomicon Expansion Pack",
+          "symbolSource": null,
           "bggId": "219444",
           "rulesStatus": "pending"
         }
@@ -179562,6 +180085,7 @@
       "expansions": [
         {
           "name": "Tzolk'in: The Mayan Calendar – Tribes & Prophecies",
+          "symbolSource": null,
           "bggId": "143065",
           "rulesStatus": "pending"
         }
@@ -181271,6 +181795,7 @@
       "expansions": [
         {
           "name": "Battle of Legends, Vol. 1",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -181296,6 +181821,7 @@
         },
         {
           "name": "Houdini vs. the Genie",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -181337,6 +181863,7 @@
         },
         {
           "name": "Brains and Brawn",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -181382,6 +181909,7 @@
         },
         {
           "name": "Stars and Stripes",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -181412,6 +181940,7 @@
         },
         {
           "name": "Tales to Amaze",
+          "symbolSource": null,
           "teachingScript": {
             "bullets": [
               {
@@ -181519,6 +182048,21 @@
             ],
             "details": "There is no point total. IELLO Adventures rules, copyright 2023 Restoration Games. Hands may be open. The competitive use of these heroes is a different game and is not restated here."
           }
+        },
+        {
+          "name": "Unmatched: For King and Country",
+          "symbolSource": null,
+          "bggId": "326937"
+        },
+        {
+          "name": "Unmatched: Little Red Riding Hood vs. Beowulf",
+          "symbolSource": null,
+          "bggId": "325635"
+        },
+        {
+          "name": "Unmatched: Robin Hood vs. Bigfoot",
+          "symbolSource": null,
+          "bggId": "274638"
         }
       ],
       "rulesGlossary": [
@@ -181954,6 +182498,7 @@
       "expansions": [
         {
           "name": "Vinhos: The Advertisers",
+          "symbolSource": null,
           "bggId": "163274",
           "rulesStatus": "pending"
         }
@@ -182106,6 +182651,7 @@
       "expansions": [
         {
           "name": "Viral: The Hive",
+          "symbolSource": null,
           "bggId": "328560",
           "rulesStatus": "pending"
         }
@@ -183125,6 +183671,7 @@
       "expansions": [
         {
           "name": "Windmill Valley: Blooming Sails",
+          "symbolSource": null,
           "bggId": "434507",
           "rulesStatus": "pending"
         }
@@ -183346,46 +183893,55 @@
       "expansions": [
         {
           "name": "Wingspan: Americas Expansion",
+          "symbolSource": null,
           "bggId": "461932",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: European Expansion",
+          "symbolSource": null,
           "bggId": "290448",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – Additional Asian Avians",
+          "symbolSource": null,
           "bggId": "455581",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – Birds of Canada",
+          "symbolSource": null,
           "bggId": "455579",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – Birds of Continental Europe",
+          "symbolSource": null,
           "bggId": "455576",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – Birds of New Zealand",
+          "symbolSource": null,
           "bggId": "455580",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – Birds of the U.S.A.",
+          "symbolSource": null,
           "bggId": "455577",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Fan-Designed Bird Promo Pack – British Birds",
+          "symbolSource": null,
           "bggId": "455578",
           "rulesStatus": "pending"
         },
         {
           "name": "Wingspan: Oceania Expansion",
+          "symbolSource": null,
           "bggId": "300580",
           "rulesStatus": "pending"
         }
@@ -184060,6 +184616,7 @@
       "expansions": [
         {
           "name": "Word on the Street: Expansion 1",
+          "symbolSource": null,
           "bggId": "112384",
           "rulesStatus": "pending"
         }
@@ -184720,16 +185277,19 @@
       "expansions": [
         {
           "name": "A Game of Thrones: The Board Game (Second Edition) – A Dance with Dragons",
+          "symbolSource": null,
           "bggId": "124693",
           "rulesStatus": "pending"
         },
         {
           "name": "A Game of Thrones: The Board Game (Second Edition) – A Feast for Crows",
+          "symbolSource": null,
           "bggId": "140261",
           "rulesStatus": "pending"
         },
         {
           "name": "A Game of Thrones: The Board Game (Second Edition) – Mother of Dragons",
+          "symbolSource": null,
           "bggId": "257496",
           "rulesStatus": "pending"
         }
@@ -184782,16 +185342,19 @@
       "expansions": [
         {
           "name": "Blood Rage: 5th Player Expansion",
+          "symbolSource": null,
           "bggId": "174506",
           "rulesStatus": "pending"
         },
         {
           "name": "Blood Rage: Gods of Ásgard",
+          "symbolSource": null,
           "bggId": "174801",
           "rulesStatus": "pending"
         },
         {
           "name": "Blood Rage: Mystics of Midgard",
+          "symbolSource": null,
           "bggId": "175100",
           "rulesStatus": "pending"
         }
@@ -184919,6 +185482,7 @@
       "expansions": [
         {
           "name": "Gloomhaven: Solo Scenarios",
+          "symbolSource": null,
           "bggId": "226868",
           "rulesStatus": "pending"
         }
@@ -185046,16 +185610,19 @@
       "expansions": [
         {
           "name": "Mage Knight Board Game: Krang Character Expansion",
+          "symbolSource": null,
           "bggId": "144763",
           "rulesStatus": "pending"
         },
         {
           "name": "Mage Knight Board Game: Shades of Tezla Expansion",
+          "symbolSource": null,
           "bggId": "176130",
           "rulesStatus": "pending"
         },
         {
           "name": "Mage Knight Board Game: The Lost Legion Expansion",
+          "symbolSource": null,
           "bggId": "130704",
           "rulesStatus": "pending"
         }
@@ -185123,6 +185690,7 @@
       "expansions": [
         {
           "name": "Sidereal Confluence: Bifurcation",
+          "symbolSource": null,
           "bggId": "349344",
           "rulesStatus": "pending"
         }
@@ -185295,11 +185863,13 @@
       "expansions": [
         {
           "name": "War of the Ring: Lords of Middle-earth",
+          "symbolSource": null,
           "bggId": "122328",
           "rulesStatus": "pending"
         },
         {
           "name": "War of the Ring: Warriors of Middle-earth",
+          "symbolSource": null,
           "bggId": "179404",
           "rulesStatus": "pending"
         }
@@ -185322,31 +185892,37 @@
       "expansions": [
         {
           "name": "Warhammer Underworlds: Shadespire – Ironskull's Boyz",
+          "symbolSource": null,
           "bggId": "238542",
           "rulesStatus": "pending"
         },
         {
           "name": "Warhammer Underworlds: Shadespire – Magore's Fiends",
+          "symbolSource": null,
           "bggId": "250462",
           "rulesStatus": "pending"
         },
         {
           "name": "Warhammer Underworlds: Shadespire – Sepulchral Guard",
+          "symbolSource": null,
           "bggId": "238541",
           "rulesStatus": "pending"
         },
         {
           "name": "Warhammer Underworlds: Shadespire – Spiteclaw's Swarm",
+          "symbolSource": null,
           "bggId": "246472",
           "rulesStatus": "pending"
         },
         {
           "name": "Warhammer Underworlds: Shadespire – The Chosen Axes",
+          "symbolSource": null,
           "bggId": "246473",
           "rulesStatus": "pending"
         },
         {
           "name": "Warhammer Underworlds: Shadespire – The Farstriders",
+          "symbolSource": null,
           "bggId": "250464",
           "rulesStatus": "pending"
         }
@@ -189642,7 +190218,122 @@
   }
   preloadCovers(16);
 
-  function listRow(g) {
+  /* expansion-badges:start */
+  function expansionShortLabel(baseName, expName) {
+    var name = String(expName || "").trim();
+    var base = String(baseName || "").trim();
+    var candidates = [];
+    if (base) {
+      candidates.push(base);
+      var colon = base.split(/\s*:\s*/)[0];
+      if (colon && colon !== base) candidates.push(colon.trim());
+      var paren = base.replace(/\s*\([^)]*\)\s*$/, "").trim();
+      if (paren && paren !== base) candidates.push(paren);
+    }
+    candidates.sort(function (a, b) { return b.length - a.length; });
+    var seps = [": ", " \u2013 ", " - "];
+    for (var i = 0; i < candidates.length; i++) {
+      var stripped = false;
+      for (var j = 0; j < seps.length; j++) {
+        var prefix = candidates[i] + seps[j];
+        if (name.indexOf(prefix) === 0) {
+          name = name.slice(prefix.length).trim();
+          stripped = true;
+          break;
+        }
+      }
+      if (stripped) break;
+    }
+    name = name.replace(/ Mini-Expansion$/i, "").replace(/ Mini Expansion$/i, "").replace(/ Expansion$/i, "");
+    return name.trim();
+  }
+  function expansionBadgeLimit(kind) {
+    var wide = false;
+    try {
+      wide = !!(window.matchMedia && window.matchMedia("(min-width: 900px)").matches);
+    } catch (err) {}
+    if (kind === "pick") return wide ? 6 : 3;
+    return wide ? 6 : 4;
+  }
+  function expansionBoxProduct(game) {
+    return /Complete Collection|Titan Edition|Deluxe Edition|Includes Expansions/.test(String(game && game.name || ""));
+  }
+  function visibleExpansionList(game, who) {
+    if (!game || game.slug === "wingspan-asia") return [];
+    var all = [];
+    (game.expansions || []).forEach(function (exp) {
+      if (exp && String(exp.name || "").trim()) all.push(exp);
+    });
+    var selected = who && who.length ? who : null;
+    var box = expansionBoxProduct(game);
+    var visible = all.filter(function (exp) {
+      if (box || !selected) return true;
+      var owners = exp.owners;
+      if (!owners || !owners.length) return true;
+      for (var i = 0; i < selected.length; i++) {
+        if (owners.indexOf(selected[i]) !== -1) return true;
+      }
+      return false;
+    });
+    return visible.length >= 2 ? visible : [];
+  }
+  function badgeEscape(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function expansionGlyph(px) {
+    return '<svg class="card-exp-glyph" viewBox="0 0 20 20" width="' + px + '" height="' + px + '" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="16.5" height="16.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M10 6v8M6 10h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>';
+  }
+  /* A symbol is drawn only when symbolSource is a real reference URL and symbol is
+     inner SVG copied from that image. Anything else stays the generic mark. */
+  function verifiedSymbol(exp) {
+    var source = String(exp && exp.symbolSource || "");
+    var symbol = String(exp && exp.symbol || "");
+    if (!/^https:\/\//i.test(source) || !symbol) return "";
+    if (/on\w+\s*=/i.test(symbol) || /<script/i.test(symbol)) return "";
+    if (!/<(path|circle|rect|polygon|polyline|line|ellipse|g)\b/.test(symbol)) return "";
+    return symbol;
+  }
+  function expansionArtHtml(exp, px) {
+    var symbol = verifiedSymbol(exp);
+    if (symbol) {
+      return '<span class="card-exp-art"><svg class="card-exp-symbol" viewBox="0 0 20 20" width="' + px + '" height="' + px + '" aria-hidden="true" focusable="false">' + symbol + "</svg></span>";
+    }
+    return '<span class="card-exp-art">' + expansionGlyph(px) + "</span>";
+  }
+  function cardExpansionsHtml(game, who, kind) {
+    var list = visibleExpansionList(game, who);
+    if (list.length < 2) return "";
+    var limit = expansionBadgeLimit(kind);
+    var shown = list.slice(0, limit);
+    var rest = list.slice(limit);
+    var px = kind === "pick" ? 18 : 20;
+    var base = game && game.name;
+    var chips = shown.map(function (exp) {
+      var full = String(exp.name || "").trim();
+      var short = expansionShortLabel(base, full);
+      return '<span class="card-exp" title="' + badgeEscape(full) + '">' +
+        expansionArtHtml(exp, px) +
+        '<span class="card-exp-label" aria-hidden="true">' + badgeEscape(short) + "</span>" +
+        '<span class="u-hidden-text">' + badgeEscape(full) + "</span>" +
+      "</span>";
+    });
+    if (rest.length) {
+      var names = rest.map(function (exp) { return String(exp.name || "").trim(); }).join(", ");
+      chips.push('<span class="card-exp card-exp-more" title="' + badgeEscape(names) + '">' +
+        '<span aria-hidden="true">+' + rest.length + "</span>" +
+        '<span class="u-hidden-text">' + badgeEscape(names) + "</span>" +
+      "</span>");
+    }
+    var extra = kind === "pick" ? " card-exps--pick" : "";
+    return '<span class="card-exps' + extra + '">' + chips.join("") + "</span>";
+  }
+  /* expansion-badges:end */
+
+  function listRow(g, who) {
     var bits = [];
     if (g.players) bits.push(g.players);
     if (g.time) bits.push(g.time + " min");
@@ -189657,6 +190348,7 @@
           "<h2>" + g.name + "</h2>" +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
+        cardExpansionsHtml(g, who, "list") +
       "</a>"
     );
     if (!ownerUnlocked()) return card;
@@ -189780,6 +190472,8 @@
         horizontal = Math.abs(dx) > Math.abs(dy);
         if (!horizontal) {
           tracking = false;
+          suppressLinkUntil = Date.now() + 500;
+          suppressUntil = suppressLinkUntil;
           reset(row);
           row = null;
           return;
@@ -189796,9 +190490,14 @@
       var held = row;
       var slug = held.getAttribute("data-pack-slug") || "";
       var go = horizontal && Math.abs(dx) >= 56;
+      var moved = horizontal || Math.abs(dx) >= 10;
       tracking = false;
       row = null;
       reset(held);
+      if (moved) {
+        suppressLinkUntil = Date.now() + 500;
+        suppressUntil = suppressLinkUntil;
+      }
       if (!go || !slug) return;
       hapticTap();
       suppressUntil = Date.now() + 800;
@@ -190618,7 +191317,7 @@
         if (token !== gridToken) return;
         var html = "";
         var end = Math.min(i + 48, games.length);
-        for (; i < end; i++) html += listRow(games[i]);
+        for (; i < end; i++) html += listRow(games[i], picks.who);
         grid.insertAdjacentHTML("beforeend", html);
         if (i < games.length) requestAnimationFrame(paintChunk);
       }
@@ -199215,7 +199914,7 @@
         return;
       }
       grid.innerHTML = shown.map(function (row) {
-        return '<div class="list-game">' + listRow(row.game) + listsNoteHtml(row, sources) + "</div>";
+        return '<div class="list-game">' + listRow(row.game, state.who) + listsNoteHtml(row, sources) + "</div>";
       }).join("");
     }
     if (search) search.value = state.q;
@@ -200240,7 +200939,7 @@
   function pickChip(facet, value, label, aria, pressed) {
     return '<button type="button" class="pick-chip" data-pick-facet="' + facet + '" data-pick-value="' + escapeHtml(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(aria) + '">' + escapeHtml(label) + "</button>";
   }
-  function pickCard(game, saved) {
+  function pickCard(game, saved, who) {
     var tags = [pickTypeLabel(game), pickStyleLabel(game), pickMechanicSlot(game), pickTimeSlot(game)];
     var ratings = [pickDifficultySlot(game), pickRatingSlot(game), pickCountSlot(game)];
     var blurb = pickBlurbText(game);
@@ -200255,6 +200954,7 @@
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
           '<span class="pick-meta pick-tags">' + pickMetaHtml(tags) + "</span>" +
           '<span class="pick-meta pick-ratings">' + pickMetaHtml(ratings) + "</span>" +
+          cardExpansionsHtml(game, who, "pick") +
         "</span>" +
       "</a>" +
       '<button type="button" class="pick-heart" data-pick-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + escapeHtml(heart) + '">' +
@@ -200600,7 +201300,7 @@
         } else {
           var saved = {};
           state.picks.forEach(function (slug) { saved[slug] = true; });
-          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug]); }).join("");
+          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug], state.who); }).join("");
         }
       }
       var count = document.getElementById("pick-count");

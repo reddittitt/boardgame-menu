@@ -1,0 +1,216 @@
+/* Expansion badges on catalog cards. Run: node tests/check-expansion-badges.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+
+function assert(cond, message) {
+  if (!cond) failures.push(message);
+}
+
+function parseGames(html) {
+  const jsonStart = html.indexOf('<script id="games-json"');
+  return JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const start = html.indexOf("/* expansion-badges:start */");
+const end = html.indexOf("/* expansion-badges:end */");
+assert(start > 0 && end > start, "badge helpers are marked in index.html");
+const api = new Function(
+  html.slice(start, end) +
+    "\nreturn { expansionShortLabel, visibleExpansionList, cardExpansionsHtml };"
+)();
+
+const oldHtml = execFileSync("git", ["show", "origin/main:index.html"], {
+  cwd: root,
+  encoding: "utf8",
+  maxBuffer: 32 * 1024 * 1024
+});
+const json = parseGames(html);
+const oldJson = parseGames(oldHtml);
+const OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+const map = json.ownersByBggId || {};
+
+function ownersFor(id) {
+  const row = map[String(id || "")];
+  return Array.isArray(row) ? row.slice() : [];
+}
+function orderOwners(list) {
+  return OWNER_NAMES.filter((name) => list.includes(name));
+}
+function slugify(value) {
+  return String(value).toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+const games = {};
+for (const name of json.names) {
+  const slug = slugify(name);
+  const game = Object.assign({ name, slug }, json.enrich[slug] || {});
+  let gathered = ownersFor(game.bggId);
+  if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
+  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+    if (!gathered.includes("Cody")) gathered.push("Cody");
+  }
+  game.owners = orderOwners(gathered);
+  (game.expansions || []).forEach((exp) => {
+    if (!exp || typeof exp !== "object") return;
+    const expOwners = orderOwners(ownersFor(exp.bggId));
+    if (expOwners.length) exp.owners = expOwners;
+  });
+  games[slug] = game;
+}
+
+const ever = "Everdell: The Complete Collection";
+assert(api.expansionShortLabel(ever, "Pearlbrook") === "Pearlbrook", "Pearlbrook");
+assert(api.expansionShortLabel(ever, "Spirecrest") === "Spirecrest", "Spirecrest");
+assert(api.expansionShortLabel(ever, "Bellfaire") === "Bellfaire", "Bellfaire");
+assert(api.expansionShortLabel(ever, "Newleaf") === "Newleaf", "Newleaf");
+assert(api.expansionShortLabel(ever, "Mistwood") === "Mistwood", "Mistwood");
+assert(api.expansionShortLabel(ever, "Everdell: Extra! Extra!") === "Extra! Extra!", "Extra! Extra!");
+assert(api.expansionShortLabel(ever, "Everdell: Legends") === "Legends", "Legends");
+assert(api.expansionShortLabel(ever, "Everdell: Rugwort Pack") === "Rugwort Pack", "Rugwort Pack");
+assert(api.expansionShortLabel("Ark Nova", "Ark Nova: Zoo Map Pack 1") === "Zoo Map Pack 1", "Zoo Map Pack 1");
+assert(api.expansionShortLabel("Ark Nova", "Marine Worlds") === "Marine Worlds", "Marine Worlds");
+assert(api.expansionShortLabel("Wingspan", "Europe Expansion") === "Europe", "Europe Expansion");
+assert(api.expansionShortLabel("FlipToons: Season 2", "FlipToons: Big Button 2 Mini-Expansion") === "Big Button 2", "Big Button 2");
+assert(api.expansionShortLabel("FlipToons: Season 2", "FlipToons: Big Button Mini-Expansion") === "Big Button", "Big Button");
+assert(api.expansionShortLabel("Rebel Princess: Deluxe Edition", "Rebel Princess: Deluxe Edition – Beauty") === "Beauty", "Beauty");
+assert(api.expansionShortLabel("Moonrakers: Titan Edition", "Binding Ties") === "Binding Ties", "Binding Ties");
+assert(api.expansionShortLabel("Root", "Riverfolk Expansion") === "Riverfolk", "Riverfolk");
+assert(api.expansionShortLabel("7 Wonders (Second Edition)", "7 Wonders: Manneken Pis") === "Manneken Pis", "Manneken Pis");
+assert(api.expansionShortLabel("Moonrakers: Titan Edition", "Moonrakers: Vanguard Micro-expansion") === "Vanguard Micro-expansion", "Vanguard stays");
+assert(api.expansionShortLabel("Root", "Root: Homeland Hirelings Pack") === "Homeland Hirelings Pack", "long label is not renamed");
+assert(api.expansionShortLabel("Wandering Towers", "Mini-Spell Expansion #1") === "Mini-Spell Expansion #1", "numbered mini-spell");
+
+function row(game, who) {
+  return api.cardExpansionsHtml(game, who, "list");
+}
+
+assert(row(games.azul, ["Cody"]) === "", "Cody's Azul has one expansion and no row");
+assert(row(games["azul-duel"], ["Cody"]) === "", "Azul Duel has no row");
+assert(row(games.catan, ["Cody"]) === "", "Cody's Catan has one expansion and no row");
+assert(row(games.finspan, []) === "", "a single expansion does not render a row");
+assert(api.visibleExpansionList(games["wingspan-asia"], []).length === 0, "Wingspan Asia does not badge the other regions");
+
+const everdellNames = [
+  "Bellfaire",
+  "Pearlbrook",
+  "Spirecrest",
+  "Newleaf",
+  "Mistwood",
+  "Everdell: Extra! Extra!",
+  "Everdell: Legends",
+  "Everdell: Rugwort Pack"
+];
+const everdell = api.visibleExpansionList(games["everdell-the-complete-collection"], ["Cody"]);
+assert(everdell.map((exp) => exp.name).join("|") === everdellNames.join("|"), "Everdell Complete for Cody is " + everdell.map((exp) => exp.name).join(", "));
+assert(everdell.some((exp) => exp.owners && exp.owners.includes("John") && !exp.owners.includes("Cody")), "John-logged Everdell expansions stay visible");
+const everHtml = row(games["everdell-the-complete-collection"], ["Cody"]);
+for (const name of everdellNames) assert(everHtml.includes(name), "Everdell badge " + name);
+assert(everHtml.includes('title="Bellfaire"'), "first Everdell chip keeps the full name");
+assert(everHtml.includes("Mistwood, Everdell: Extra! Extra!, Everdell: Legends, Everdell: Rugwort Pack"), "Everdell +N lists the rest");
+
+const titanNeed = [
+  "Binding Ties",
+  "Overload",
+  "Nomad",
+  "Moonrakers: Celestial Crew Cards",
+  "Moonrakers: Dark Matter",
+  "Moonrakers: Frontier",
+  "Moonrakers: Gencon 2025 Promo Crew Cards",
+  "Moonrakers: Intrepid",
+  "Moonrakers: Marauders",
+  "Moonrakers: Starfall",
+  "Moonrakers: The Endless",
+  "Moonrakers: The Shard",
+  "Moonrakers: Vanguard Micro-expansion"
+];
+const titan = api.visibleExpansionList(games["moonrakers-titan-edition"], ["Cody"]).map((exp) => exp.name);
+for (const name of titanNeed) assert(titan.includes(name), "Titan missing " + name);
+assert(titan.length === titanNeed.length, "Titan count " + titan.length);
+assert(!(games.moonrollers.expansions || []).some((exp) => exp.name === "Moonrakers: Intrepid"), "moonrollers still lists Intrepid");
+assert((games["moonrakers-titan-edition"].expansions || []).some((exp) => exp.name === "Moonrakers: Intrepid" && String(exp.bggId) === "426274" && exp.rulesStatus === "pending"), "Intrepid kept its record");
+
+const appendixIds = new Set([
+  "378839", "316382", "450196", "468181", "440640", "468426", "466234", "472690",
+  "366450", "366451", "366452", "465741", "420719", "334486", "287576", "388566",
+  "311441", "452647", "456246", "474854", "468034", "445594", "407444", "424408",
+  "452127", "426274", "433335", "409045", "367402", "333584", "460741", "402247",
+  "470816", "439774", "264344", "462460", "463577", "478119", "463578", "477842",
+  "477856", "463639", "326937", "325635", "274638", "482446"
+]);
+const originalIds = new Set();
+for (const game of Object.values(oldJson.enrich || {})) {
+  for (const exp of game.expansions || []) {
+    if (exp && exp.bggId) originalIds.add(String(exp.bggId));
+  }
+}
+for (const game of Object.values(json.enrich || {})) {
+  for (const exp of game.expansions || []) {
+    if (!exp || !exp.bggId) continue;
+    const id = String(exp.bggId);
+    assert(/^\d+$/.test(id), "non-numeric bggId " + id);
+    assert(originalIds.has(id) || appendixIds.has(id), "invented bggId " + id + " on " + exp.name);
+  }
+}
+
+const whos = [null, ...OWNER_NAMES.map((name) => [name])];
+for (const game of Object.values(games)) {
+  for (const who of whos) {
+    const htmlRow = api.cardExpansionsHtml(game, who, who && game.slug === "azul" ? "pick" : "list");
+    if (!htmlRow) {
+      assert(api.visibleExpansionList(game, who).length === 0, game.slug + " hid a 2+ set");
+      continue;
+    }
+    assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(htmlRow), game.slug + " prints an owner");
+    assert(!htmlRow.includes("<img"), game.slug + " badge uses a thumbnail");
+    assert(!htmlRow.includes("covers/expansions/"), game.slug + " badge hotlinks a cover");
+    assert(htmlRow.includes("card-exp-glyph"), game.slug + " badge is missing the generic mark");
+  }
+}
+
+for (const game of Object.values(json.enrich || {})) {
+  for (const exp of game.expansions || []) {
+    if (!exp || typeof exp !== "object") continue;
+    assert(Object.prototype.hasOwnProperty.call(exp, "symbolSource"), (game.bggId || exp.name) + " missing symbolSource");
+    const source = exp.symbolSource;
+    assert(source === null || /^https:\/\//.test(String(source)), exp.name + " symbolSource " + source);
+    if (source) assert(typeof exp.symbol === "string" && /<(path|circle|rect|polygon|polyline|line|ellipse|g)\b/.test(exp.symbol), exp.name + " sourced symbol is not svg");
+    if (!source) assert(exp.symbol == null, exp.name + " has a symbol without a source");
+  }
+}
+const drawn = api.cardExpansionsHtml({
+  name: "Sample",
+  slug: "sample",
+  expansions: [
+    { name: "Marked", symbol: '<circle cx="10" cy="10" r="3"/>', symbolSource: "https://example.com/symbol" },
+    { name: "Plain", symbolSource: null }
+  ]
+}, null, "list");
+assert(drawn.includes("<circle"), "a sourced symbol is drawn");
+assert(drawn.includes("card-exp-glyph"), "an unsourced expansion keeps the generic mark");
+assert(!html.includes("covers/expansions/"), "thumbnail files are still referenced");
+assert(games["everdell-the-complete-collection"].expansions.every((exp) => exp.symbolSource === null), "Everdell symbols are unverified");
+assert(games["moonrakers-titan-edition"].expansions.every((exp) => exp.symbolSource === null), "Titan symbols are unverified");
+
+let versionHits = "";
+try {
+  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.69"], {
+    cwd: root,
+    encoding: "utf8"
+  });
+} catch (err) {
+  if (err.status !== 1) throw err;
+  versionHits = err.stdout || "";
+}
+assert(!String(versionHits).trim(), "leftover .69 pin\n" + versionHits);
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log("expansion badges ok");
