@@ -9369,6 +9369,7 @@
       "time": "20",
       "year": "2021",
       "bggId": "342857",
+      "myRating": 7,
       "quickStart": [
         {
           "lead": "Players",
@@ -21638,6 +21639,7 @@
       "time": "15–30",
       "year": "2022",
       "bggId": "367807",
+      "myRating": 7,
       "youtube": "",
       "quickStart": {
         "bullets": [
@@ -40905,6 +40907,7 @@
       "cover": "covers/moonrakers-titan-edition.webp",
       "weight": 3,
       "bggRating": 5.66,
+      "myRating": 10,
       "players": "1–5",
       "time": "60–120",
       "year": "2020",
@@ -190174,6 +190177,17 @@
 
   var DATA = {};
   var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+  /* Owner-confirmed ratings. These three slugs do not use their own bggId.
+     The numbers are Cody's codybumpus collection ratings on the ids below.
+     This is not a name search. Azul Duel and Burgle Bros 2 and 3 stay unrated.
+     moonrakers-titan-edition: Cody owns and plays only Titan Edition. His 10 is logged on base Moonrakers, 270239.
+     air-land-and-sea-critters-at-war: the collection title is this game. His 7 is on 247367. This entry's id is 342857.
+     critters-at-war-flies-lies-and-supplies: the collection title matches. His 7 is on 358981. This entry's id is 367807. */
+  var MY_RATING_OVERRIDES = {
+    "moonrakers-titan-edition": { bggId: "270239", rating: 10 },
+    "air-land-and-sea-critters-at-war": { bggId: "247367", rating: 7 },
+    "critters-at-war-flies-lies-and-supplies": { bggId: "358981", rating: 7 }
+  };
   function ownersForId(bggId) {
     var map = RAW.ownersByBggId || {};
     var row = map[String(bggId || "")];
@@ -190198,6 +190212,8 @@
     );
     /* Base-game owners only. An expansion owner is recorded on that chip,
        and counts toward this game only when that person also owns the base. */
+    var ratingOverride = MY_RATING_OVERRIDES[slug];
+    if (ratingOverride) game.myRating = ratingOverride.rating;
     var gathered = ownersForId(game.bggId);
     if (String(game.bggId) === "13") gathered = gathered.concat(ownersForId("152959"));
     if (game.mine === true || (game.mine !== true && game.group !== true)) {

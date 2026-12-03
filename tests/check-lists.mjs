@@ -115,6 +115,18 @@ const raw = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
 const known = new Set((raw.names || []).map(slugify));
 [...distinct].forEach((slug) => assert(known.has(slug), "slug missing from games-json " + slug));
 
+const ratingOverrides = {
+  "moonrakers-titan-edition": { bggId: "270239", rating: 10 },
+  "air-land-and-sea-critters-at-war": { bggId: "247367", rating: 7 },
+  "critters-at-war-flies-lies-and-supplies": { bggId: "358981", rating: 7 }
+};
+Object.entries(ratingOverrides).forEach(([slug, override]) => {
+  assert(raw.enrich[slug].myRating === override.rating, slug + " myRating " + raw.enrich[slug].myRating);
+  assert(String(raw.enrich[slug].bggId) !== override.bggId, slug + " override should not be its own id");
+  assert(html.includes('"' + slug + '": { bggId: "' + override.bggId + '", rating: ' + override.rating + " }"), slug + " override map");
+});
+assert((html.match(/MY_RATING_OVERRIDES = \{[\s\S]*?\};/) || [""])[0].match(/bggId:/g).length === 3, "only the three rating overrides");
+
 const excludeStart = html.indexOf("var PICK_CODY_VACATION_EXCLUDE = {");
 const excludeEnd = html.indexOf("};", excludeStart);
 const excluded = new Set([...html.slice(excludeStart, excludeEnd).matchAll(/"([a-z0-9-]+)"\s*:/g)].map((match) => match[1]));
