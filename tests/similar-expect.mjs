@@ -68,7 +68,8 @@ export function loadSimilarModel() {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const jsonStart = html.indexOf('<script id="games-json"');
   const json = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
-  const similar = JSON.parse(fs.readFileSync(path.join(root, "data", "similar-games.json"), "utf8"));
+  const dir = path.join(root, "data", "similar");
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, "_meta.json"), "utf8"));
   const games = {};
   const order = [];
   for (const name of json.names || []) {
@@ -78,11 +79,14 @@ export function loadSimilarModel() {
     order.push(slug);
   }
   const slugById = {};
+  const byId = {};
   order.forEach(function (slug) {
     const id = games[slug].bggId ? String(games[slug].bggId) : "";
     if (id && !slugById[id]) slugById[id] = slug;
+    const rows = JSON.parse(fs.readFileSync(path.join(dir, slug + ".json"), "utf8"));
+    if (id) byId[id] = rows;
   });
-  return { games, order, slugById, similar, owners: json.ownersByBggId || {} };
+  return { games, order, slugById, similar: Object.assign({}, meta, { byId: byId }), owners: json.ownersByBggId || {} };
 }
 
 export function cardsFor(model, slug) {

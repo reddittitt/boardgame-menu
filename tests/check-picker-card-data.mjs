@@ -246,10 +246,9 @@ for (const file of pinned) {
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
   assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .77");
 }
-const similarPath = path.join(root, "data", "similar-games.json");
-assert(fs.existsSync(similarPath), "similar-games.json is the allowed recs addition");
-const similar = JSON.parse(fs.readFileSync(similarPath, "utf8"));
-assert(similar && similar.byId && typeof similar.byId === "object" && !Array.isArray(similar.byId), "recs stay in similar-games.json");
+const similarDir = path.join(root, "data", "similar");
+assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
+assert(!fs.existsSync(path.join(root, "data", "similar-games.json")), "recs monolith is not an enrich rewrite");
 assert(!Object.prototype.hasOwnProperty.call(json, "similar"), "recs were not written into the catalog json");
 
 if (failures.length) {

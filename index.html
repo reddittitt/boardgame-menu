@@ -190878,12 +190878,12 @@
     return groupRatingsPromise;
   }
 
-  /* BoardGameGeek fans-also-like, prefetched into data/similar-games.json.
-     The browser never calls geekdo. Cap 6, in the stored order. */
+  /* BoardGameGeek fans-also-like, one small file per game under data/similar/.
+     Fetched only while a game page is open. The browser never calls geekdo. */
   var SIMILAR_CAP = 6;
   var SIMILAR_GAMES = { byId: {} };
-  var similarGamesReady = false;
-  var similarGamesPromise = null;
+  var similarCache = {};
+  var similarMount = 0;
   var similarSlugById = null;
   function similarSlugMap() {
     if (similarSlugById) return similarSlugById;
@@ -191027,24 +191027,43 @@
       '<h3 id="also-enjoy-heading">You may also enjoy</h3>' +
       '<ul class="also-enjoy-list">' + items + "</ul></section>";
   }
-  function ensureSimilarGames() {
-    if (similarGamesReady) return Promise.resolve();
-    if (similarGamesPromise) return similarGamesPromise;
-    similarGamesPromise = fetch((basePath() || "") + "/data/similar-games.json", { credentials: "same-origin" })
+  function fetchSimilar(slug) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || "")) return Promise.resolve([]);
+    if (Object.prototype.hasOwnProperty.call(similarCache, slug)) return Promise.resolve(similarCache[slug]);
+    return fetch((basePath() || "") + "/data/similar/" + slug + ".json", { credentials: "same-origin" })
       .then(function (res) {
         if (!res.ok) throw new Error("similar games");
         return res.json();
       })
       .then(function (data) {
-        if (data && data.byId && typeof data.byId === "object" && !Array.isArray(data.byId)) SIMILAR_GAMES = data;
+        var rows = Array.isArray(data) ? data : [];
+        similarCache[slug] = rows;
+        return rows;
       })
       .catch(function () {
-        SIMILAR_GAMES = { byId: {} };
-      })
-      .then(function () {
-        similarGamesReady = true;
+        return [];
       });
-    return similarGamesPromise;
+  }
+  function paintSimilarGames(game, rows) {
+    if (!game || detailSlug !== game.slug) return;
+    var head = document.querySelector(".detail .detail-head");
+    if (!head) return;
+    var old = document.querySelector(".detail .also-enjoy");
+    if (old) old.remove();
+    SIMILAR_GAMES = { byId: {} };
+    SIMILAR_GAMES.byId[String(game.bggId)] = Array.isArray(rows) ? rows : [];
+    var html = similarGamesHtml(game);
+    if (!html) return;
+    head.insertAdjacentHTML("afterend", html);
+  }
+  function mountSimilarGames(game) {
+    var slug = game && game.slug;
+    var mount = ++similarMount;
+    if (!slug || !game.bggId) return;
+    fetchSimilar(slug).then(function (rows) {
+      if (mount !== similarMount || detailSlug !== slug) return;
+      paintSimilarGames(game, rows);
+    });
   }
 
   function listRow(g) {
@@ -191320,6 +191339,17 @@
   }
   function writeStoredFilters(state) {
     try { sessionStorage.setItem(FILTER_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  /* Catalog filters, including who, are stored before any fetch. Only the
+     All Games hash owns bgq_filters. Picker and list pages also use who. */
+  function applyUrlFilters() {
+    var path = (window.location.hash || "#/").replace(/^#\/?/, "").split("?")[0];
+    if (path) return;
+    var fromUrl = filtersFromHash();
+    if (!fromUrl) return;
+    var linked = collectionFromHash();
+    if (linked) collectionView = linked;
+    writeStoredFilters(fromUrl);
   }
   function writeFilterHash(state) {
     var path = (window.location.hash || "#/").replace(/^#\/?/, "").split("?")[0];
@@ -199551,7 +199581,6 @@
             '<p class="first-player-actions"><button type="button" class="first-player-open" id="first-player-open">Pick a first player</button></p>' +
           "</div>" +
         "</div>" +
-        similarGamesHtml(g) +
         renderEssentialLinks(g, rulebookHref, gameHasTeach(g) ? teachHref(g.slug, {
           count: selectedCount,
           exps: Object.keys(presetOn).filter(function (name) { return presetOn[name]; }),
@@ -199596,6 +199625,7 @@
         "</dialog>" +
       "</article>";
 
+    mountSimilarGames(g);
     requestAnimationFrame(syncHeaderOffset);
 
     /* --- Share button --- */
@@ -202507,8 +202537,9 @@
     if (el) el.setAttribute("aria-current", "page");
   }
   function render() {
-    if (!groupRatingsReady || !similarGamesReady) {
-      Promise.all([ensureGroupRatings(), ensureSimilarGames()]).then(render);
+    applyUrlFilters();
+    if (!groupRatingsReady) {
+      ensureGroupRatings().then(render);
       return;
     }
     closeRulebookViewer();

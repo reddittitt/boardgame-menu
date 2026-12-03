@@ -9,7 +9,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outPath = path.join(root, "data", "similar-games.json");
+const outDir = path.join(root, "data", "similar");
 const progressPath = "/tmp/similar-games-progress.json";
 const STORE_CAP = 12;
 const WORKERS = 3;
@@ -38,15 +38,18 @@ function catalogIds() {
   const ids = [];
   const seen = new Set();
   const inCatalog = new Set();
+  const slugById = {};
   (json.names || []).forEach(function (name) {
-    const entry = json.enrich && json.enrich[slugify(name)];
+    const slug = slugify(name);
+    const entry = json.enrich && json.enrich[slug];
     const id = entry && entry.bggId ? String(entry.bggId) : "";
     if (!/^\d+$/.test(id) || seen.has(id)) return;
     seen.add(id);
     inCatalog.add(id);
     ids.push(id);
+    slugById[id] = slug;
   });
-  return { ids, inCatalog };
+  return { ids, inCatalog, slugById };
 }
 
 function sleep(ms) {
@@ -123,7 +126,7 @@ function saveProgress(progress) {
   fs.writeFileSync(progressPath, JSON.stringify(progress));
 }
 
-const { ids, inCatalog } = catalogIds();
+const { ids, inCatalog, slugById } = catalogIds();
 const progress = loadProgress();
 let finished = Object.keys(progress.byId).length;
 console.log("catalog " + ids.length + ", already stored " + finished);
@@ -173,21 +176,30 @@ saveProgress(progress);
 
 const missing = ids.filter(function (id) { return !Object.prototype.hasOwnProperty.call(progress.byId, id); });
 if (missing.length) {
-  console.error("missing " + missing.length + " ids, not writing " + outPath);
+  console.error("missing " + missing.length + " ids, not writing " + outDir);
   process.exit(1);
 }
 
-const body = {
+fs.mkdirSync(outDir, { recursive: true });
+let bytes = 0;
+ids.forEach(function (id) {
+  const slug = slugById[id];
+  if (!slug) throw new Error("no slug for " + id);
+  const file = path.join(outDir, slug + ".json");
+  const text = JSON.stringify(progress.byId[id]) + "\n";
+  fs.writeFileSync(file, text);
+  bytes += text.length;
+});
+const meta = {
   source: "https://api.geekdo.com/api/geekitem/recs",
   objecttype: "thing",
   fetched: "2026-12-03",
   order: "BoardGameGeek fans-also-like order",
-  omitted: "Source game, /boardgameexpansion/ links, and any href that is not /boardgame/{id}/{slug}. Marketing taglines are not stored. At most 12 recs per game; the page shows 6.",
-  byId: {}
+  omitted: "Source game, /boardgameexpansion/ links, and any href that is not /boardgame/{id}/{slug}. Marketing taglines are not stored. At most 12 recs per game; the page shows 6."
 };
-ids.forEach(function (id) { body.byId[id] = progress.byId[id]; });
-fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, JSON.stringify(body) + "\n");
+fs.writeFileSync(path.join(outDir, "_meta.json"), JSON.stringify(meta, null, 2) + "\n");
+const monolith = path.join(root, "data", "similar-games.json");
+if (fs.existsSync(monolith)) fs.unlinkSync(monolith);
 const empty = ids.filter(function (id) { return progress.byId[id].length === 0; }).length;
 const withRecs = ids.length - empty;
 console.log(JSON.stringify({
@@ -196,5 +208,5 @@ console.log(JSON.stringify({
   empty: empty,
   errors: Object.keys(progress.errors).length,
   skips: progress.skips,
-  bytes: fs.statSync(outPath).size
+  bytes: bytes
 }, null, 2));

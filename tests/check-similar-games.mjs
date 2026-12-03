@@ -27,14 +27,29 @@ assert(!html.includes("geekitem/recs"), "page does not request recs");
 assert(html.includes("You may also enjoy"), "section title");
 assert(html.includes("Not in a collection"), "unowned marker");
 assert(html.includes("BGG fans also like"), "BGG citation");
-assert(html.includes('"/data/similar-games.json"'), "page reads the prefetched file");
-assert(sw.includes("./data/similar-games.json"), "recs file is in the shell");
+assert(html.includes('"/data/similar/"'), "page reads one rec file per game");
+assert(!html.includes("similar-games.json"), "page does not fetch the monolith");
+assert(!sw.includes("similar-games.json"), "shell does not precache the monolith");
+assert(!sw.includes("./data/similar/"), "shell does not precache every rec shard");
+const renderAt = html.indexOf("function render()");
+const renderBody = html.slice(renderAt, html.indexOf("closeRulebookViewer", renderAt));
+assert(renderBody.includes("applyUrlFilters()"), "render applies URL filters");
+assert(renderBody.indexOf("applyUrlFilters()") < renderBody.indexOf("ensureGroupRatings"), "filters are stored before the ratings fetch");
+assert(!renderBody.includes("Similar") && !renderBody.includes("similar"), "render does not wait on similar games");
 assert(sw.includes('var VERSION = "2026.11.21.77";'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 assert(originAt > fetchAt && originAt < sw.indexOf("respondWith", fetchAt), "cross-origin fetch returns before other work");
 assert(sw.includes("if (url.origin !== self.location.origin) return Promise.resolve(\"skip\");"), "cache helper still skips other origins");
 
+const shardDir = path.join(root, "data", "similar");
+let largest = 0;
+model.order.forEach(function (slug) {
+  const size = fs.statSync(path.join(shardDir, slug + ".json")).size;
+  if (size > largest) largest = size;
+  assert(size < 16000, slug + " shard is " + size + " bytes");
+});
+assert(largest < 16000, "largest shard " + largest);
 const ids = new Set();
 model.order.forEach(function (slug) {
   const id = model.games[slug].bggId ? String(model.games[slug].bggId) : "";

@@ -134,7 +134,9 @@ test("an off-catalog recommendation links to BoardGameGeek", async function ({ p
 
 test("Annulet has no similar-games section", async function ({ page }) {
   expect(cardsFor(model, "annulet")).toEqual([]);
+  const pending = page.waitForResponse(function (res) { return res.url().includes("/data/similar/annulet.json"); });
   await page.goto("/game/annulet/");
+  await pending;
   await expect(page.locator("h2.title")).toHaveText(model.games.annulet.name);
   await expect(page.locator(".also-enjoy")).toHaveCount(0);
   await expect(page.locator(".detail")).not.toContainText("You may also enjoy");
@@ -148,13 +150,12 @@ test("a game with no recs and no shared picker data has no section", async funct
     return game.bggId && !mechanic && !kinds;
   });
   expect(slug).toBeTruthy();
-  const id = String(model.games[slug].bggId);
-  await page.route("**/data/similar-games.json", async function (route) {
-    const body = JSON.parse(JSON.stringify(model.similar));
-    body.byId[id] = [];
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+  await page.route("**/data/similar/" + slug + ".json", async function (route) {
+    await route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
   });
+  const pending = page.waitForResponse(function (res) { return res.url().includes("/data/similar/" + slug + ".json"); });
   await page.goto("/game/" + slug + "/");
+  await pending;
   await expect(page.locator("h2.title")).toHaveText(model.games[slug].name);
   await expect(page.locator(".also-enjoy")).toHaveCount(0);
 });

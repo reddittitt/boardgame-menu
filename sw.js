@@ -42,8 +42,7 @@ var SHELL_FILES = [
   "./selection.mjs",
   "./data/game-days.json",
   "./data/lists.json",
-  "./data/group-ratings.json",
-  "./data/similar-games.json"
+  "./data/group-ratings.json"
 ];
 var lastQuota = false;
 
