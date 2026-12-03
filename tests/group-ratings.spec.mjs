@@ -181,12 +181,11 @@ test("the game page lists who rated it and skips everyone else", async function 
   });
   expect(outside).not.toMatch(/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/);
   expect(outside).not.toContain("Owned by");
-  await expect(page.locator(".detail")).not.toContainText("codybumpus");
-  await expect(page.locator(".detail")).not.toContainText("BronzeToe");
-  await expect(page.locator(".detail")).not.toContainText("flying penguin");
-  await expect(page.locator(".detail")).not.toContainText("jjleavelle");
-  await expect(page.locator(".detail")).not.toContainText("rholla27");
-  await expect(page.locator(".detail")).not.toContainText("foreigner56");
+  const ratingKeys = await page.evaluate(async function () {
+    const res = await fetch("/data/group-ratings.json");
+    return Object.keys(await res.json());
+  });
+  expect(ratingKeys).toEqual(["m1", "m2", "m3", "m4", "m5", "m6"]);
   const overflow = await page.evaluate(function () {
     return document.documentElement.scrollWidth - document.documentElement.clientWidth;
   });

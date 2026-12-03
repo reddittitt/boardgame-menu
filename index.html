@@ -190291,7 +190291,7 @@
   var DATA = {};
   var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
   /* Owner-confirmed ratings. These three slugs do not use their own bggId.
-     The numbers are Cody's codybumpus collection ratings on the ids below.
+     The numbers are Cody's collection ratings on the ids below.
      This is not a name search. Azul Duel and Burgle Bros 2 and 3 stay unrated.
      moonrakers-titan-edition: Cody owns and plays only Titan Edition. His 10 is logged on base Moonrakers, 270239.
      air-land-and-sea-critters-at-war: the collection title is this game. His 7 is on 247367. This entry's id is 342857.
@@ -190303,14 +190303,15 @@
   };
   /* Display names for group ratings. Configurable here, not in the markup.
      Same first names as the Whose games filter. Cody asked for this list on
-     the game page so people can see who rated a game. Usernames stay off the page. */
+     the game page so people can see who rated a game. id is the key in
+     data/group-ratings.json. It is not a BoardGameGeek username. */
   var GROUP_RATING_MEMBERS = [
-    { username: "codybumpus", name: "Cody" },
-    { username: "BronzeToe", name: "Zeek" },
-    { username: "flying penguin", name: "Tim" },
-    { username: "jjleavelle", name: "John" },
-    { username: "rholla27", name: "Ryan" },
-    { username: "foreigner56", name: "Andrew" }
+    { id: "m1", name: "Cody" },
+    { id: "m2", name: "Zeek" },
+    { id: "m3", name: "Tim" },
+    { id: "m4", name: "John" },
+    { id: "m5", name: "Ryan" },
+    { id: "m6", name: "Andrew" }
   ];
   /* BGG rating badges from geekui_master2_69534c9e26e70.css, archived 30 Dec 2025
      (https://cf.geekdo-static.com/static/geekui_master2_69534c9e26e70.css).
@@ -190707,7 +190708,7 @@
     if (!id || !GROUP_RATINGS) return [];
     var rows = [];
     GROUP_RATING_MEMBERS.forEach(function (member) {
-      var book = GROUP_RATINGS[member.username];
+      var book = GROUP_RATINGS[member.id];
       if (!book || typeof book !== "object") return;
       if (!Object.prototype.hasOwnProperty.call(book, id)) return;
       var n = typeof book[id] === "number" ? book[id] : parseFloat(book[id]);

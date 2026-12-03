@@ -25,12 +25,12 @@ function round1(rating) {
 }
 
 const MEMBERS = [
-  ["codybumpus", "Cody"],
-  ["BronzeToe", "Zeek"],
-  ["flying penguin", "Tim"],
-  ["jjleavelle", "John"],
-  ["rholla27", "Ryan"],
-  ["foreigner56", "Andrew"]
+  ["m1", "Cody", 198],
+  ["m2", "Zeek", 2],
+  ["m3", "Tim", 383],
+  ["m4", "John", 0],
+  ["m5", "Ryan", 44],
+  ["m6", "Andrew", 0]
 ];
 const OVERRIDES = {
   "moonrakers-titan-edition": "270239",
@@ -48,9 +48,10 @@ assert(!html.includes("Owned by"), "no Owned by line");
 assert(!html.includes("xmlapi2"), "browser does not call the BGG collection API");
 
 MEMBERS.forEach(function (pair) {
-  assert(html.includes('{ username: "' + pair[0] + '", name: "' + pair[1] + '" }'), "member map " + pair[1]);
+  assert(html.includes('{ id: "' + pair[0] + '", name: "' + pair[1] + '" }'), "member map " + pair[1]);
 });
 const memberBlock = html.slice(html.indexOf("var GROUP_RATING_MEMBERS"), html.indexOf("var GROUP_RATING_COLORS"));
+assert(!memberBlock.includes("username"), "member map has no username field");
 MEMBERS.forEach(function (pair, index) {
   const at = memberBlock.indexOf(pair[1]);
   const prev = index === 0 ? -1 : memberBlock.indexOf(MEMBERS[index - 1][1]);
@@ -60,21 +61,13 @@ COLORS.forEach(function (hex) {
   assert(html.includes(hex), "missing BGG color " + hex);
 });
 
-const expectedCounts = {
-  codybumpus: 198,
-  BronzeToe: 2,
-  "flying penguin": 383,
-  jjleavelle: 0,
-  rholla27: 44,
-  foreigner56: 0
-};
 MEMBERS.forEach(function (pair) {
   const book = ratings[pair[0]];
   assert(book && typeof book === "object" && !Array.isArray(book), "book " + pair[0]);
-  assert(Object.keys(book || {}).length === expectedCounts[pair[0]], pair[0] + " count " + Object.keys(book || {}).length);
+  assert(Object.keys(book).length === pair[2], pair[0] + " count " + Object.keys(book).length);
 });
-assert(ratings["flying penguin"]["39856"] === 8.5, "later Dixit rating kept");
-assert(Object.keys(ratings).length === MEMBERS.length, "no extra usernames");
+assert(ratings.m3["39856"] === 8.5, "later Dixit rating kept");
+assert(Object.keys(ratings).join() === "m1,m2,m3,m4,m5,m6", "rating keys " + Object.keys(ratings).join());
 
 const jsonStart = html.indexOf('<script id="games-json"');
 const catalog = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
@@ -126,7 +119,7 @@ assert(company.rows === "Cody 9, Zeek 10" && company.avg === 9.5, "john company 
 const titan = summary("moonrakers-titan-edition");
 assert(titan.rows === "Cody 10" && titan.avg === 10, "titan " + JSON.stringify(titan));
 assert(String(catalog.enrich["moonrakers-titan-edition"].bggId) === "438924", "titan keeps its own id");
-assert(!ratings.codybumpus["438924"], "titan rating is not on the catalog id");
+assert(!ratings.m1["438924"], "titan rating is not on the catalog id");
 ["azul-duel", "burgle-bros-2-the-casino-capers", "60-second-city"].forEach(function (slug) {
   assert((games[slug] || []).length === 0, slug + " stays unrated");
 });
@@ -143,6 +136,36 @@ assert(!listsCard.includes("group-rating") && !listsCard.includes("groupRating")
 assert(html.includes("groupRatingsSectionHtml(g)"), "game page asks for the section");
 assert(html.includes('flex-wrap:nowrap'), "rated cards stay on one line");
 assert(html.includes("min-height:calc(1.15em * 2)"), "two-line name clamp remains");
+
+/* Pieces stay split so this file does not contain a BoardGameGeek username. */
+const bannedNames = [
+  ["cody", "bumpus"],
+  ["Bronze", "Toe"],
+  ["flying", " penguin"],
+  ["jj", "leavelle"],
+  ["rholla", "27"],
+  ["foreigner", "56"]
+].map(function (parts) { return parts.join(""); });
+
+function scanSite(dir, hits) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  entries.forEach(function (entry) {
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "docs") return;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanSite(full, hits);
+      return;
+    }
+    if (!/\.(html|js|mjs|json|css|svg|md|txt)$/.test(entry.name)) return;
+    const text = fs.readFileSync(full, "utf8");
+    bannedNames.forEach(function (needle) {
+      if (text.includes(needle)) hits.push(path.relative(root, full) + " contains a BGG username");
+    });
+  });
+}
+const leaked = [];
+scanSite(root, leaked);
+assert(leaked.length === 0, "BGG username in the site:\n" + leaked.join("\n"));
 
 if (failures.length) {
   console.error(failures.join("\n"));
