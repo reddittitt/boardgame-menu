@@ -68,6 +68,27 @@ async function openGame(page, slug) {
   await page.waitForSelector("h2.title");
 }
 
+async function gotoWho(page, url, name) {
+  const hits = [];
+  function onRequest(req) {
+    if (req.url().includes("/data/similar")) hits.push(req.url());
+  }
+  page.on("request", onRequest);
+  await page.goto(url);
+  await page.waitForFunction(function (expected) {
+    try {
+      const raw = sessionStorage.getItem("bgq_filters");
+      if (!raw) return false;
+      const who = JSON.parse(raw).who;
+      return Array.isArray(who) && who.length === 1 && who[0] === expected;
+    } catch (err) {
+      return false;
+    }
+  }, name, { timeout: 2000 });
+  page.off("request", onRequest);
+  expect(hits).toEqual([]);
+}
+
 async function expectNoChips(locator) {
   await expect(locator.locator(".card-exps, .card-exp, .exp-roster")).toHaveCount(0);
 }
@@ -176,7 +197,7 @@ test("game page lists every expansion with its symbol and full name", async ({ p
 });
 
 test("whose games keeps ownership on the game page", async ({ page }) => {
-  await page.goto("/#/?who=zeek&q=Azul");
+  await gotoWho(page, "/#/?who=zeek&q=Azul", "Zeek");
   await waitForList(page);
   const azul = card(page, "azul");
   await expect(azul).toHaveCount(1);
@@ -187,18 +208,24 @@ test("whose games keeps ownership on the game page", async ({ page }) => {
   await expect(page.locator("h2.title")).toHaveText("Azul");
   await expect(roster(page)).toHaveCount(0);
 
-  await page.goto("/#/?who=cody");
+  await gotoWho(page, "/#/?who=cody", "Cody");
   await openGame(page, "azul");
+  await expect.poll(async function () {
+    return page.evaluate(function () {
+      const raw = sessionStorage.getItem("bgq_filters");
+      return raw ? JSON.parse(raw).who : [];
+    });
+  }).toEqual(["Cody"]);
   await expect(roster(page).locator(".exp-roster-name")).toHaveText(["Azul: Crystal Mosaic"]);
   await expect(roster(page)).not.toContainText("Joker Tiles");
 
-  await page.goto("/#/?who=john");
+  await gotoWho(page, "/#/?who=john", "John");
   await openGame(page, "everdell-the-complete-collection");
   await expect(roster(page).locator(".exp-roster-name")).toHaveText(EVERDELL);
   const rowText = await roster(page).innerText();
   for (const owner of OWNERS) expect(rowText).not.toContain(owner);
 
-  await page.goto("/#/?who=tim");
+  await gotoWho(page, "/#/?who=tim", "Tim");
   await openGame(page, "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper");
   await expect(roster(page).locator(".exp-roster-name")).toHaveText(["Extra Salt", "Extra Pepper"]);
   await expect(roster(page).locator(".exp-roster-symbol")).toHaveCount(1);

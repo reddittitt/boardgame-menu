@@ -176,7 +176,7 @@ test("the game page lists who rated it and skips everyone else", async function 
   }
   const outside = await page.locator(".detail").evaluate(function (el) {
     const clone = el.cloneNode(true);
-    clone.querySelectorAll(".group-ratings").forEach(function (node) { node.remove(); });
+    clone.querySelectorAll(".group-ratings, .also-enjoy").forEach(function (node) { node.remove(); });
     return clone.textContent || "";
   });
   expect(outside).not.toMatch(/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/);

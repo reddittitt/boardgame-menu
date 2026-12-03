@@ -95,7 +95,7 @@ test("selection still works after an offline reload", async ({ page, context }, 
   await expect(page.locator("article.detail")).not.toContainText("Owned by");
   const detailText = await page.locator("article.detail").evaluate(function (el) {
     var clone = el.cloneNode(true);
-    clone.querySelectorAll(".group-ratings").forEach(function (node) { node.remove(); });
+    clone.querySelectorAll(".group-ratings, .also-enjoy").forEach(function (node) { node.remove(); });
     return clone.innerText || "";
   });
   ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"].forEach(function (name) {

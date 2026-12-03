@@ -1,0 +1,7 @@
+{
+  "source": "https://api.geekdo.com/api/geekitem/recs",
+  "objecttype": "thing",
+  "fetched": "2026-12-03",
+  "order": "BoardGameGeek fans-also-like order",
+  "omitted": "Source game, /boardgameexpansion/ links, and any href that is not /boardgame/{id}/{slug}. Marketing taglines are not stored. At most 12 recs per game; the page shows 6."
+}
