@@ -20,6 +20,14 @@
     document.head.insertBefore(base, document.head.firstChild);
   }
 })();
+/* A direct /game/<slug>/ load writes this shell into the stub document.
+   Drop the stub's fallback link so it does not sit above the header. */
+(function () {
+  var nodes = document.querySelectorAll("body > p > a[href^='?game=']");
+  Array.prototype.forEach.call(nodes, function (link) {
+    if (link.parentElement && link.parentElement.parentElement) link.parentElement.parentElement.removeChild(link.parentElement);
+  });
+})();
 </script>
 <title>Board Game Quick</title>
 <link rel="icon" type="image/png" href="./favicon.png" />
@@ -262,8 +270,7 @@
     background:var(--hig-fill, color-mix(in srgb, var(--border) 70%, transparent));
   }
   body[data-section="game"] .all-games-bar,
-  body[data-section="teach"] .all-games-bar,
-  body[data-section="bags"] .all-games-bar { display:none; }
+  body[data-section="teach"] .all-games-bar { display:none; }
   nav.all-games-bar a {
     display:flex;
     flex:1 1 0;
@@ -4112,19 +4119,6 @@
     .bag-move-sheet { margin:auto; width:min(480px, calc(100vw - 32px)); }
     .bag-set-card,
     .bag-picker-card { border-radius:16px; padding:16px; }
-  }
-  header a.header-bags[aria-current="page"] {
-    text-decoration:none;
-    background:#fff;
-    color:var(--brand);
-  }
-  :root[data-look="hig"] header a.header-bags[aria-current="page"] {
-    background:var(--hig-fill);
-    color:var(--fg);
-  }
-  header a.header-bags:focus-visible {
-    outline:3px solid var(--brand);
-    outline-offset:2px;
   }
   .teach-page .byline { margin-top:0; }
   .teach-script {
@@ -196751,22 +196745,6 @@
   }
   function syncOwnerNav() {
     var on = ownerUnlocked();
-    var headerLink = document.querySelector("header a.header-bags");
-    if (on && !headerLink) {
-      var theme = document.getElementById("themeToggle");
-      var link = document.createElement("a");
-      link.className = "toggle header-bags";
-      link.href = "#/bags";
-      link.textContent = "Bags";
-      if (theme && theme.parentNode) theme.parentNode.insertBefore(link, theme.nextSibling);
-      else {
-        var actions = document.querySelector("header .header-actions");
-        if (actions) actions.appendChild(link);
-      }
-      link.addEventListener("click", onOwnerNavClick);
-    } else if (!on && headerLink) {
-      headerLink.remove();
-    }
     var bar = document.querySelector(".all-games-bar");
     var barLink = bar && bar.querySelector("a.bags-entry");
     if (on && bar && !barLink) {
@@ -197433,8 +197411,6 @@
     detailSlug = "";
     clearGameAccent();
     setUnlockRobots(true);
-    var headerLink = document.querySelector("header a.header-bags");
-    if (headerLink) headerLink.setAttribute("aria-current", "page");
     var bagsBar = document.querySelector(".all-games-bar a.bags-entry");
     if (bagsBar) bagsBar.setAttribute("aria-current", "page");
     var games = readBagState();
@@ -201033,7 +201009,7 @@
   }
 
   function clearBarCurrent() {
-    var nodes = document.querySelectorAll(".all-games-bar a, header a.header-bags");
+    var nodes = document.querySelectorAll(".all-games-bar a");
     Array.prototype.forEach.call(nodes, function (el) {
       el.removeAttribute("aria-current");
     });
@@ -201055,13 +201031,9 @@
     else if (section === "lists") sel = ".all-games-bar a.lists-entry";
     else if (section === "night") sel = ".all-games-bar a.night-entry:not(.pick-entry)";
     else if (section === "pick") sel = ".all-games-bar a.pick-entry";
-    else if (section === "bags") sel = "header a.header-bags";
+    else if (section === "bags") sel = ".all-games-bar a.bags-entry";
     var el = sel && document.querySelector(sel);
     if (el) el.setAttribute("aria-current", "page");
-    if (section === "bags") {
-      var bar = document.querySelector(".all-games-bar a.bags-entry");
-      if (bar) bar.setAttribute("aria-current", "page");
-    }
   }
   function render() {
     closeRulebookViewer();

@@ -208,9 +208,10 @@ test("Bags is injected only when the owner is unlocked", async function ({ page 
     localStorage.setItem("bgqStorage", JSON.stringify(saved));
   }, TOKEN);
   await page.reload();
-  await expect(page.locator("header a.header-bags")).toHaveText("Bags");
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
   await expect(page.locator(".all-games-bar a.bags-entry")).toHaveText("Bags");
   const open = await barState(page);
+  expect(open.headerText).not.toMatch(/\bBags\b/);
   expect(open.scrollWidth).toBeLessThanOrEqual(open.innerWidth);
   expect(open.headerH).toBeGreaterThanOrEqual(56);
   expect(open.headerH).toBeLessThanOrEqual(80);
@@ -222,8 +223,9 @@ test("Bags is injected only when the owner is unlocked", async function ({ page 
 
   await page.goto("/#/bags");
   await expect(page.locator("h2.title")).toHaveText("Bags");
-  await expect(page.locator("header a.header-bags")).toHaveAttribute("aria-current", "page");
-  await expect(page.locator(".all-games-bar")).toBeHidden();
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar")).toBeVisible();
+  await expect(page.locator(".all-games-bar a.bags-entry")).toHaveAttribute("aria-current", "page");
   await expect(page.locator("a.back-link").first()).toHaveText("\u2190 All games");
 });
 
