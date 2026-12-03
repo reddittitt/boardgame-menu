@@ -213,7 +213,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "72"].join(".");
+const previousVersion = ["2026", "11", "21", "73"].join(".");
+const currentVersion = ["2026", "11", "21", "74"].join(".");
+const currentEscaped = ["2026", "11", "21", "74"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -232,9 +234,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "72"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "73"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes("2026.11.21.73") || text.includes("2026\\.11\\.21\\.73"), file + " missing .73");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .74");
 }
 
 if (failures.length) {

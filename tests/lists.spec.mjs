@@ -188,6 +188,38 @@ function sortedSlugs(id, sort, picks, view) {
   });
   return rows.map((row) => row.slug);
 }
+function pickOneDecimal(value) {
+  const n = typeof value === "number" ? value : parseFloat(value);
+  if (!Number.isFinite(n)) return "";
+  return (Math.round(n * 10) / 10).toFixed(1);
+}
+function pickBlurbText(game) {
+  const picker = game && game.picker;
+  if (!picker) return "";
+  const desc = picker.desc ? String(picker.desc).trim() : "";
+  if (desc) return desc;
+  return picker.blurb ? String(picker.blurb).trim() : "";
+}
+function pickMechanicSlot(game) {
+  const mechanic = game && game.picker && game.picker.mechanic ? String(game.picker.mechanic).trim() : "";
+  return mechanic || "\u2014";
+}
+function pickRatingSlot(game) {
+  const text = pickOneDecimal(game && game.bggRating);
+  return "Rating " + (text || "\u2014") + " / 10";
+}
+function pickCountSlot(game) {
+  const picker = game && game.picker;
+  const box = picker && picker.box ? String(picker.box).trim() : "";
+  if (box) {
+    const best = picker.best != null ? String(picker.best).trim() : "";
+    if (best) return "Players " + box + " \u00b7 Best " + best;
+    return "Players " + box;
+  }
+  const players = game && game.players ? String(game.players).trim() : "";
+  if (players) return "Players " + players;
+  return "Players \u2014";
+}
 function indexCount(item) {
   const named = item.counts.named;
   const similar = item.counts.similar;
@@ -498,6 +530,83 @@ test("a direct game visit ignores a stored lists return", async ({ page }) => {
   await page.goto("/game/azul/");
   await expect(page.locator("a.back-link").first()).toHaveAttribute("href", "#/");
   await expect(page.locator(".all-games-bar")).toBeHidden();
+});
+
+test("category rows show the picker description and keep list notes", async ({ page }, testInfo) => {
+  await page.goto("/#/lists/travel");
+  await waitForList(page);
+  const flipGame = games["flip-7"];
+  const flip = row(page, "flip-7");
+  await expect(flip.locator(".pick-blurb")).toHaveText(pickBlurbText(flipGame));
+  await expect(flip.locator(".pick-tags")).toHaveText(pickMechanicSlot(flipGame));
+  await expect(flip.locator(".pick-ratings")).toHaveText(pickRatingSlot(flipGame) + " \u00b7 " + pickCountSlot(flipGame));
+  await expect(flip.locator(".sub")).toHaveText("20 min \u2022 2024");
+  await expect(flip.locator(".pick-heart")).toHaveCount(0);
+  await expect(flip.locator(".list-note").first()).toContainText("On Actualol: 10 Small Games Perfect For Travel (Aug 2025)");
+
+  const hiveGame = games["hive-pocket"];
+  const hive = row(page, "hive-pocket");
+  await expect(hive.locator(".pick-blurb")).toHaveText(pickBlurbText(hiveGame));
+  await expect(hive.locator(".pick-tags")).toHaveText(pickMechanicSlot(hiveGame));
+  await expect(hive.locator(".pick-ratings")).toHaveText(pickRatingSlot(hiveGame) + " \u00b7 " + pickCountSlot(hiveGame));
+  await expect(hive.locator(".list-note").first()).toContainText("Hive Pocket");
+
+  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(30);
+  async function descriptionOverflow() {
+    return page.evaluate(() => {
+      const nodes = document.querySelectorAll("#game-grid .pick-blurb, #game-grid .pick-meta");
+      return Array.from(nodes).filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1).map((el) => {
+        const card = el.closest(".list-game") && el.closest(".list-game").querySelector("a.card");
+        const slug = card ? card.getAttribute("href") : "";
+        return slug + " " + el.className;
+      });
+    });
+  }
+  await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+  await noOverflow(page);
+  expect(await descriptionOverflow()).toEqual([]);
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  await noOverflow(page);
+  expect(await descriptionOverflow()).toEqual([]);
+  await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+
+  if (testInfo.project.name === "phone" || testInfo.project.name === "desktop") {
+    fs.mkdirSync(ARTIFACTS, { recursive: true });
+    const label = testInfo.project.name === "phone" ? "phone" : "desktop";
+    async function shoot(theme) {
+      await page.evaluate((value) => {
+        if (value) document.documentElement.setAttribute("data-theme", value);
+        else document.documentElement.removeAttribute("data-theme");
+        const header = document.querySelector("header");
+        if (header) header.style.position = "static";
+        const games = document.querySelectorAll("#game-grid .list-game");
+        Array.prototype.forEach.call(games, function (el, index) { el.hidden = index > 3; });
+      }, theme);
+      const file = "lists-travel-descriptions-" + label + "-" + (theme || "light") + ".png";
+      await page.locator("#game-grid").screenshot({ path: path.join(ARTIFACTS, file) });
+      await page.evaluate(() => {
+        const games = document.querySelectorAll("#game-grid .list-game");
+        Array.prototype.forEach.call(games, function (el) { el.hidden = false; });
+      });
+    }
+    await shoot("");
+    await shoot("dark");
+    await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+  }
+
+  await page.goto("/#/lists/family");
+  await waitForList(page);
+  const bluey = games["candy-land-bluey"];
+  const blueyRow = row(page, "candy-land-bluey");
+  await expect(blueyRow.locator(".pick-blurb")).toHaveText(pickBlurbText(bluey));
+  await expect(blueyRow.locator(".pick-ratings")).toHaveText(pickRatingSlot(bluey) + " \u00b7 " + pickCountSlot(bluey));
+  expect(pickCountSlot(bluey)).toBe("Players 2\u20136");
+  expect(pickRatingSlot(bluey)).toBe("Rating \u2014 / 10");
+
+  await page.goto("/#/");
+  await expect(page.locator("#game-grid a.card").first()).toBeVisible();
+  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(0);
+  await expect(page.locator("#game-grid .pick-ratings")).toHaveCount(0);
 });
 
 test("picker routes still load", async ({ page }) => {

@@ -385,6 +385,31 @@
   }
   .lists-page .collection-filter button { min-height:44px; font-size:16px; }
   .list-game { min-width:0; }
+  .lists-page .grid { grid-template-columns:minmax(0, 1fr); }
+  .list-game .card {
+    align-items:flex-start;
+    content-visibility:visible;
+    contain-intrinsic-size:auto;
+  }
+  .list-game .metaWrap {
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    flex:1 1 0;
+    min-width:0;
+  }
+  .list-game .list-picker {
+    flex:1 0 100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .list-game .card h2,
+  .list-game .sub { margin:0; }
+  @media (min-width:800px) {
+    .lists-page .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
   .list-note {
     margin:2px 0 0;
     font-size:13px;
@@ -199845,6 +199870,35 @@
     }
     return html;
   }
+  function listsCategoryCard(g) {
+    var bits = [];
+    if (g.time) bits.push(g.time + " min");
+    if (g.year) bits.push(g.year);
+    var sub = bits.join(" \u2022 ");
+    var blurb = pickBlurbText(g);
+    var card = (
+      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '">' +
+        '<div class="thumb">' +
+          '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
+        "</div>" +
+        '<div class="metaWrap">' +
+          "<h2>" + g.name + "</h2>" +
+          (sub ? '<p class="sub">' + sub + "</p>" : "") +
+        "</div>" +
+        '<div class="list-picker">' +
+          (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
+          '<span class="pick-meta pick-tags">' + pickMetaHtml([pickMechanicSlot(g)]) + "</span>" +
+          '<span class="pick-meta pick-ratings">' + pickMetaHtml([pickRatingSlot(g), pickCountSlot(g)]) + "</span>" +
+        "</div>" +
+      "</a>"
+    );
+    if (!ownerUnlocked()) return card;
+    var cue = bagSwipeGlyph("move") + '<span class="bag-swipe-label">Pack</span>';
+    return '<div class="catalog-swipe bag-game">' +
+      '<div class="bag-swipe-reveal bag-swipe-reveal--move" aria-hidden="true"><span class="bag-swipe-cue">' + cue + "</span></div>" +
+      '<div class="bag-swipe-reveal bag-swipe-reveal--pack" aria-hidden="true"><span class="bag-swipe-cue">' + cue + "</span></div>" +
+      '<div class="bag-swipe catalog-swipe-row" data-pack-slug="' + escapeHtml(g.slug) + '">' + card + "</div></div>";
+  }
   function listsCreditsHtml(category, sources) {
     var groups = listsCreditGroups(category, sources);
     var count = (category.sources || []).length;
@@ -199973,7 +200027,7 @@
         return;
       }
       grid.innerHTML = shown.map(function (row) {
-        return '<div class="list-game">' + listRow(row.game) + listsNoteHtml(row, sources) + "</div>";
+        return '<div class="list-game">' + listsCategoryCard(row.game) + listsNoteHtml(row, sources) + "</div>";
       }).join("");
     }
     if (search) search.value = state.q;
