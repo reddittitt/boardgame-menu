@@ -157,12 +157,13 @@ assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
 const myGames = Object.values(games).filter((game) => game.mine === true || (game.mine !== true && game.group !== true));
-assert(myGames.length === 187, "My games " + myGames.length);
+assert(myGames.length === 189, "My games " + myGames.length);
+assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");
 for (const slug of ["just-one", "so-clover"]) {
-  assert(games[slug].group === true && games[slug].mine !== true, slug + " stays a group game");
+  assert(games[slug].group === true && games[slug].mine === true, slug + " mine and group");
   assert(games[slug].owners.includes("Cody"), slug + " Cody preorder");
-  assert(!myGames.includes(games[slug]), slug + " stays out of My games");
+  assert(myGames.includes(games[slug]), slug + " is in My games");
 }
 assert(games["just-one"].owners.includes("Tim") && games["just-one"].owners.includes("John") && games["just-one"].owners.includes("Ryan"), "just one other owners");
 assert(games["so-clover"].owners.includes("Tim"), "so clover Tim");

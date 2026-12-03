@@ -204,6 +204,14 @@ for (const slug of slugs) {
   const previous = withoutMyRating(oldEntry);
   if (expansionEdits.has(slug)) {
     assert(JSON.stringify(withoutExpansions(current)) === JSON.stringify(withoutExpansions(previous)), slug + " changed more than expansions");
+  } else if (slug === "just-one" || slug === "so-clover") {
+    assert(entry.mine === true && entry.group === true, slug + " mine and group");
+    const stripMine = (row) => {
+      const copy = JSON.parse(JSON.stringify(row));
+      delete copy.mine;
+      return copy;
+    };
+    assert(JSON.stringify(withoutSymbolFields(stripMine(current))) === JSON.stringify(withoutSymbolFields(stripMine(previous))), slug + " changed more than mine");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }

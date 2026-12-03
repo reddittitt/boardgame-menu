@@ -41,7 +41,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
   await page.locator('.collection-filter button[data-collection="mine"]').click();
   await waitForList(page);
   const myGames = leadingCount(await page.locator("#search-count").innerText());
-  expect(myGames).toBe(187);
+  expect(myGames).toBe(189);
 
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
