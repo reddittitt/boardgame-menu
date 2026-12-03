@@ -221,9 +221,63 @@ for (const exp of titanExps) {
 }
 assert(games.azul.expansions.every((exp) => exp.symbolSource === null), "other games stay generic");
 
+const keptMarks = ["everdell", "everdell-the-complete-collection", "moonrakers", "moonrakers-titan-edition"];
+for (const slug of keptMarks) {
+  const now = (json.enrich[slug].expansions || []).map((exp) => [exp.name, exp.bggId || "", exp.symbolSource, exp.symbolBox || "", exp.symbol || ""]);
+  const before = (oldJson.enrich[slug].expansions || []).map((exp) => [exp.name, exp.bggId || "", exp.symbolSource, exp.symbolBox || "", exp.symbol || ""]);
+  assert(JSON.stringify(now) === JSON.stringify(before), slug + " marks changed");
+}
+
+const wave = [
+  ["7-wonders-second-edition", "316382", "https://play.7wonders-online.com/assets/rules/2nd/armada-rules.pdf", "0 0 32 54", false],
+  ["7-wonders-duel", "202976", "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel-pantheon/en/7dpa-rules-en-1624535175WPszB.pdf", "0 0 62 58", false],
+  ["7-wonders-duel", "309116", "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel-agora/en/7dag-rules-en-1624535505VDrdL.pdf", "0 0 36 37", false],
+  ["ark-nova", "368966", "https://cdn.meepletron.com/rulebooks/ark-nova-marine-worlds/ark-nova-marine-worlds-rulebook.pdf", "0 0 120 170", true],
+  ["parks", "298729", "https://gamers-hq.de/media/pdf/e6/4c/b7/Parks_Nightfall_Rules_in_English.pdf", "0 0 50 50", true],
+  ["the-quacks-of-quedlinburg", "269259", "https://www.schmidtspiele.de/files/Retail/300dpi_JPG/88319_Alchemisten_GB_web.pdf", "0 0 64 54", false],
+  ["the-quacks-of-quedlinburg", "316597", "https://www.schmidtspiele.de/files/Retail/300dpi_JPG/88319_Alchemisten_GB_web.pdf", "0 0 64 56", true],
+  ["seti", "445048", "https://filemanager.czechgames.com/storage/files/seti-space-agencies/rules/SE2%20rulebook%20EN%2016.pdf", "0 0 112 114", false]
+];
+for (const [slug, id, source, box, holes] of wave) {
+  const exp = games[slug].expansions.find((item) => String(item.bggId) === id);
+  assert(exp, slug + " missing " + id);
+  assert(exp.symbolSource === source, exp.name + " source");
+  assert(exp.symbolBox === box, exp.name + " box " + exp.symbolBox);
+  assert((exp.symbol.match(/<path\b/g) || []).length === 1, exp.name + " is not one path");
+  assert(exp.symbol.startsWith("<path ") && exp.symbol.endsWith("/>"), exp.name + " path shape");
+  assert(!holes === !exp.symbol.includes('fill-rule="evenodd"'), exp.name + " even-odd " + holes);
+  const drawnOne = api.cardExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null, "list");
+  assert(drawnOne.includes("card-exp-symbol") && drawnOne.includes("card-exp-glyph"), exp.name + " did not mix a traced mark with the generic glyph");
+}
+const saltGame = games["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper"];
+const extraSalt = saltGame.expansions.find((exp) => exp.name === "Extra Salt");
+const extraPepper = saltGame.expansions.find((exp) => exp.name === "Extra Pepper");
+assert(extraSalt.symbolSource === "https://studiobombyx.com/assets/EXTRA_SALT_rules_EN.pdf", "Extra Salt source");
+assert(extraSalt.symbolBox === "0 0 72 68", "Extra Salt box");
+assert(!extraSalt.symbol.includes("evenodd"), "Extra Salt is a filled star");
+assert(extraPepper.symbolSource === null && extraPepper.symbol == null, "Extra Pepper stays generic");
+assert(!games["sea-salt-and-paper"].expansions || games["sea-salt-and-paper"].expansions.length === 0, "base Sea Salt card has no separate expansion list");
+const genericNames = {
+  "7-wonders-second-edition": ["Edifice", "7 Wonders: Manneken Pis", "7 Wonders: The Great Wall"],
+  "ark-nova": ["Ark Nova: Zoo Map Pack 1", "Ark Nova: Zoo Map Pack 2"],
+  parks: ["Wildlife"],
+  seti: ["SETI: Search for Extraterrestrial Intelligence – Gateway to Mars Promo Card"]
+};
+for (const [slug, names] of Object.entries(genericNames)) {
+  for (const name of names) {
+    const exp = games[slug].expansions.find((item) => item.name === name);
+    assert(exp && exp.symbolSource === null && exp.symbol == null, name + " should stay generic");
+  }
+}
+assert(!games["7-wonders-second-edition"].expansions.some((exp) => exp.name === "Cities"), "Cities was not attached to Second Edition");
+const firstCities = games["7-wonders"].expansions.find((exp) => exp.name === "Cities");
+const firstArmada = games["7-wonders"].expansions.find((exp) => exp.name === "Armada");
+assert(firstCities.symbolSource === null && firstArmada.symbolSource === null, "first-edition 7 Wonders marks stay generic");
+assert(games["7-wonders-second-edition"].expansions.some((exp) => exp.name === "Armada" && exp.symbolSource && String(exp.bggId) === "316382"), "Armada trident is on the Second Edition card");
+
 let versionHits = "";
 try {
-  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.69|2026\\.11\\.21\\.70"], {
+  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.71"], {
     cwd: root,
     encoding: "utf8"
   });
@@ -231,7 +285,7 @@ try {
   if (err.status !== 1) throw err;
   versionHits = err.stdout || "";
 }
-assert(!String(versionHits).trim(), "leftover .69 pin\n" + versionHits);
+assert(!String(versionHits).trim(), "leftover .71 pin\n" + versionHits);
 
 if (failures.length) {
   console.error(failures.join("\n"));

@@ -231,3 +231,45 @@ test("dark theme keeps expansion chips readable", async ({ page }, testInfo) => 
   if (suffix === "390") await revealMore(card(page, "moonrakers-titan-edition"));
   await page.screenshot({ path: ARTIFACTS + "/expansions-titan-dark-" + suffix + ".png" });
 });
+
+const WAVE_CARDS = [
+  ["7-wonders-second-edition", "7 Wonders (Second Edition)", "7w-2e", "glyph"],
+  ["7-wonders-duel", "7 Wonders Duel", "7w-duel", "symbols"],
+  ["ark-nova", "Ark Nova", "ark-nova", "glyph"],
+  ["parks", "PARKS", "parks", "glyph"],
+  ["the-quacks-of-quedlinburg", "Quacks of Quedlinburg", "quacks", "symbols"],
+  ["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "Includes Expansions", "sea-salt", "glyph"],
+  ["seti", "SETI", "seti", "glyph"]
+];
+
+async function shotWave(page, theme) {
+  for (const [slug, query, file, kind] of WAVE_CARDS) {
+    await page.goto("/#/?q=" + encodeURIComponent(query));
+    await waitForList(page);
+    const box = card(page, slug);
+    await expect(box).toHaveCount(1);
+    await box.scrollIntoViewIfNeeded();
+    await expect(box.locator(".card-exp-symbol").first()).toBeVisible();
+    if (kind === "glyph") await expect(box.locator(".card-exp-glyph").first()).toBeVisible();
+    if (kind === "symbols") await expect(box.locator(".card-exp-glyph")).toHaveCount(0);
+    await expect(box.locator(".card-exps")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
+    await chipsStayInCard(box);
+    await finishCardFade(page);
+    const suffix = theme === "dark" ? "-dark-390" : "-390";
+    await box.screenshot({ path: ARTIFACTS + "/expansions-" + file + suffix + ".png" });
+  }
+}
+
+test("printed marks show on the seven game cards", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "390px card shots");
+  await shotWave(page, "light");
+});
+
+test("printed marks stay visible on dark 390px cards", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "390px card shots");
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.goto("/#/?q=Ark%20Nova");
+  await waitForList(page);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await shotWave(page, "dark");
+});
