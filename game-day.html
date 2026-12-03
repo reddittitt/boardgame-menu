@@ -55,57 +55,83 @@ try {
     position:sticky;
     top:0;
     z-index:5;
+    box-sizing:border-box;
+    max-width:100%;
     background:var(--hig-header);
+    color:var(--fg);
     border-bottom:1px solid var(--hig-sep);
     backdrop-filter:saturate(180%) blur(20px);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     padding:max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    font-size:18px;
+    line-height:1.35;
+    letter-spacing:-0.011em;
   }
   header .wrap {
-    max-width:40rem;
+    max-width:1000px;
     margin:0 auto;
     display:flex;
     flex-wrap:wrap;
-    gap:8px;
+    gap:10px;
     align-items:center;
+    min-width:0;
   }
   header h1 {
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-    font-size:1rem;
+    margin:0;
+    min-width:0;
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    font-size:1em;
     font-weight:600;
+    letter-spacing:-0.02em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
   .header-home-link {
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:12px;
     min-width:0;
     color:inherit;
     text-decoration:none;
   }
-  .header-logo { height:32px; width:auto; display:block; }
+  .header-logo { height:36px; width:auto; display:block; }
   header .spacer { flex:1; }
+  header .header-actions {
+    display:flex;
+    flex:0 1 auto;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    max-width:100%;
+  }
+  header .header-actions > .toggle { flex:0 0 auto; }
   header .toggle {
     appearance:none;
-    border:0;
+    border:1px solid transparent;
     background:transparent;
     color:var(--accent);
-    min-height:44px;
-    padding:8px 10px;
     border-radius:8px;
+    padding:8px 12px;
+    min-height:44px;
+    box-sizing:border-box;
+    cursor:pointer;
     font:inherit;
-    font-size:16px;
+    font-weight:400;
     text-decoration:none;
     white-space:nowrap;
-    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
   }
+  header .quick-search-open {
+    width:44px;
+    min-width:44px;
+    padding:8px;
+  }
+  .quick-search-open svg { display:block; }
   main {
     max-width:40rem;
     margin:0 auto;
@@ -315,19 +341,42 @@ try {
     line-height:1.2;
   }
   #offline-flag[hidden] { display:none; }
-  @media (min-width:521px) {
-    header h1 {
-      position:static;
-      width:auto;
-      height:auto;
-      margin:0;
-      overflow:visible;
-      clip:auto;
-      white-space:nowrap;
+  @media (max-width:840px) {
+    header { font-size:16px; }
+    .header-logo { height:32px; }
+  }
+  @media (max-width:600px) {
+    header .wrap,
+    .header-home-link {
+      max-width:100%;
+      min-width:0;
     }
   }
-  @media (min-width:841px) {
-    .header-logo { height:36px; }
+  @media (max-width:520px) {
+    header .wrap { gap:6px; flex-wrap:nowrap; }
+    header .header-actions { gap:6px; }
+    header .toggle {
+      padding:6px 8px;
+      font-size:0.92em;
+    }
+    header h1 {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+    header .header-home-link { flex:0 0 auto; min-width:max-content; }
+    header .header-actions {
+      overflow-x:auto;
+      overscroll-behavior-x:contain;
+      scrollbar-width:none;
+    }
+    header .header-actions::-webkit-scrollbar { display:none; }
   }
   :root[data-theme="dark"] #gd-error,
   :root[data-theme="darkwood"] #gd-error,
@@ -344,6 +393,60 @@ try {
     background:rgba(255, 159, 10, 0.22);
     color:#ffd60a;
   }
+  .u-hidden-text {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0, 0, 0, 0);
+    white-space:nowrap;
+    border:0;
+  }
+  .quick-search {
+    width:min(520px, calc(100vw - 24px));
+    margin:12vh auto auto;
+    padding:0;
+    border:0;
+    border-radius:16px;
+    background:var(--bg);
+    color:inherit;
+  }
+  .quick-search::backdrop { background:rgba(0,0,0,0.45); }
+  .quick-search-card { padding:12px; }
+  .quick-search-bar { display:flex; gap:8px; }
+  .quick-search-bar input {
+    flex:1;
+    width:auto;
+    min-width:0;
+    min-height:44px;
+    font-size:16px;
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid var(--hig-sep);
+    background:var(--card);
+    color:inherit;
+  }
+  .quick-search-results {
+    list-style:none;
+    margin:8px 0 0;
+    padding:0;
+    max-height:50vh;
+    overflow:auto;
+  }
+  .quick-search-results a {
+    display:flex;
+    align-items:center;
+    min-height:44px;
+    padding:8px 10px;
+    border-radius:10px;
+    color:inherit;
+    text-decoration:none;
+    font-weight:650;
+  }
+  .quick-search-results a[aria-selected="true"],
+  .quick-search-results a:hover { background:color-mix(in srgb, var(--accent) 16%, transparent); }
 </style>
 </head>
 <body>
@@ -355,8 +458,13 @@ try {
     </a>
     <div class="spacer"></div>
     <p id="offline-flag" hidden>Offline</p>
-    <a class="toggle" href="./#/">All Games</a>
-    <button id="themeToggle" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
+    <div class="header-actions">
+      <a class="toggle" href="./game-day.html" aria-current="page">Game Day</a>
+      <button type="button" id="quick-search-open" class="toggle quick-search-open" aria-label="Jump to a game">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="themeToggle" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
   </div>
 </header>
 <div id="app-update" hidden role="status" aria-live="polite">
@@ -365,6 +473,16 @@ try {
 <main id="gd">
   <p>Loading Game Day…</p>
 </main>
+<dialog id="quick-search" class="quick-search" aria-labelledby="quick-search-title">
+  <div class="quick-search-card">
+    <h2 id="quick-search-title" class="u-hidden-text">Jump to a game</h2>
+    <div class="quick-search-bar">
+      <input id="quick-search-input" type="search" placeholder="Jump to a game" aria-label="Type a game name" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="quick-search-close">Close</button>
+    </div>
+    <ul id="quick-search-results" class="quick-search-results" role="listbox"></ul>
+  </div>
+</dialog>
 <script src="./game-day.js"></script>
 </body>
 </html>

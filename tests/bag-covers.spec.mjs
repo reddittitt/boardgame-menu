@@ -11,6 +11,13 @@ const TOKEN = {
 
 const ARTIFACTS = "/opt/cursor/artifacts";
 
+async function openBags(page) {
+  const chip = page.locator(".all-games-bar a.bags-entry");
+  if (!(await chip.isVisible())) await page.goto("/#/");
+  await expect(chip).toBeVisible();
+  await chip.click();
+}
+
 async function blockLiveWrites(page) {
   await page.route("https://api.github.com/**", function (route) {
     return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
@@ -94,8 +101,9 @@ test("bag lists show cover thumbnails at 390px", async function ({ page }) {
 
   await page.goto("/?unlock");
   await expect(page.getByRole("heading", { name: "Private storage" })).toBeVisible();
-  await expect(page.locator("header a.header-bags")).toBeVisible();
-  await page.locator("header a.header-bags").click();
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar a.bags-entry")).toBeVisible();
+  await openBags(page);
   await expect(page).toHaveURL(/#\/bags$/);
   await expect(page.locator("h2.title")).toHaveText("Bags");
 
@@ -195,7 +203,7 @@ test("bag lists show cover thumbnails at 390px", async function ({ page }) {
   await picker.getByRole("button", { name: "Big bag", exact: true }).click();
   await expect(picker).toBeHidden();
 
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("h2.title")).toHaveText("Bags");
   await page.getByRole("button", { name: "Actions for Wingspan" }).click();
   const sheet = page.locator("#bag-move-sheet");

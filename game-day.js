@@ -273,6 +273,7 @@
       out.push({
         name: title,
         slug: slug,
+        aliases: Array.isArray(game.aliases) ? game.aliases.slice() : [],
         players: game.players || "",
         playerPoll: game.playerPoll || null,
         maxPlayers: maxPlayersFromGame(game)
@@ -1769,12 +1770,96 @@
       var close = html.indexOf("</script>", open);
       if (open < 0 || close < 0) return;
       state.catalog = parseCatalog(JSON.parse(html.slice(open + 1, close)));
+      refreshQuickSearch();
     }).catch(function () {
       state.catalog = [];
+      refreshQuickSearch();
+    });
+  }
+
+  function quickSearchGames(query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return [];
+    var games = (state.catalog || []).filter(function (game) {
+      if (!game) return false;
+      if (String(game.name || "").toLowerCase().indexOf(q) !== -1) return true;
+      var aliases = game.aliases;
+      return Array.isArray(aliases) && aliases.some(function (name) {
+        return String(name || "").toLowerCase().indexOf(q) !== -1;
+      });
+    });
+    games.sort(function (a, b) {
+      var aStart = String(a.name || "").toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      var bStart = String(b.name || "").toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      if (aStart !== bStart) return aStart - bStart;
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    });
+    return games.slice(0, 12);
+  }
+
+  function paintQuickSearch(query) {
+    var list = document.getElementById("quick-search-results");
+    if (!list) return;
+    var games = quickSearchGames(query);
+    list.innerHTML = games.map(function (game) {
+      return '<li role="presentation"><a role="option" href="./game/' + escapeHtml(game.slug) + '/">' + escapeHtml(game.name) + "</a></li>";
+    }).join("");
+  }
+
+  function refreshQuickSearch() {
+    var input = document.getElementById("quick-search-input");
+    if (input) paintQuickSearch(input.value);
+  }
+
+  function openQuickSearch() {
+    var dialog = document.getElementById("quick-search");
+    var input = document.getElementById("quick-search-input");
+    if (!dialog || !input) return;
+    input.value = "";
+    paintQuickSearch("");
+    if (typeof dialog.showModal === "function") {
+      try { dialog.showModal(); } catch (err) { dialog.setAttribute("open", ""); }
+    } else dialog.setAttribute("open", "");
+    input.focus();
+  }
+
+  function bindQuickSearch() {
+    var openBtn = document.getElementById("quick-search-open");
+    var dialog = document.getElementById("quick-search");
+    var input = document.getElementById("quick-search-input");
+    var closeBtn = document.getElementById("quick-search-close");
+    if (!openBtn || !dialog || !input || openBtn.getAttribute("data-bound") === "1") return;
+    openBtn.setAttribute("data-bound", "1");
+    openBtn.addEventListener("click", openQuickSearch);
+    if (closeBtn) closeBtn.addEventListener("click", function () {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    });
+    input.addEventListener("input", function () { paintQuickSearch(input.value); });
+    input.addEventListener("keydown", function (event) {
+      var options = Array.prototype.slice.call(dialog.querySelectorAll(".quick-search-results a"));
+      var current = dialog.querySelector(".quick-search-results a[aria-selected='true']");
+      var index = current ? options.indexOf(current) : -1;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!options.length) return;
+        index += event.key === "ArrowDown" ? 1 : -1;
+        if (index < 0) index = options.length - 1;
+        if (index >= options.length) index = 0;
+        options.forEach(function (option, i) { option.setAttribute("aria-selected", i === index ? "true" : "false"); });
+        return;
+      }
+      if (event.key === "Enter") {
+        var chosen = current || options[0];
+        if (!chosen) return;
+        event.preventDefault();
+        chosen.click();
+      }
     });
   }
 
   function init() {
+    bindQuickSearch();
     initTheme();
     window.addEventListener("online", syncOfflineFlag);
     window.addEventListener("offline", syncOfflineFlag);

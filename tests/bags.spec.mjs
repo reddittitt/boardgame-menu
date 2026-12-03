@@ -23,6 +23,13 @@ async function unlock(page) {
   }, TOKEN);
 }
 
+async function openBags(page) {
+  const chip = page.locator(".all-games-bar a.bags-entry");
+  if (!(await chip.isVisible())) await page.goto("/#/");
+  await expect(chip).toBeVisible();
+  await chip.click();
+}
+
 async function metrics(locator) {
   return locator.evaluate(function (el) {
     var rect = el.getBoundingClientRect();
@@ -126,7 +133,7 @@ test("public visitors do not see bags", async function ({ page }) {
 test("owner can pack a game in one bag and manage both bags", async function ({ page }, testInfo) {
   await unlock(page);
   await page.goto("/");
-  await expect(page.locator("header a.header-bags")).toHaveText("Bags");
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
   await expect(page.locator(".all-games-bar a.bags-entry")).toHaveText("Bags");
 
   await page.goto("/#/game/wingspan");
@@ -177,7 +184,7 @@ test("owner can pack a game in one bag and manage both bags", async function ({ 
   await pickBag(page, "Big bag");
   await expect(page.locator("#bag-label")).toHaveText("Big bag");
 
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("h2.title")).toHaveText("Bags");
   await expect(page).toHaveTitle("Bags · Board Game Quick");
   const big = page.locator(".bag-card--big");
@@ -230,7 +237,7 @@ test("owner can pack a game in one bag and manage both bags", async function ({ 
 
   await page.goto("/#/game/wingspan");
   await pickBag(page, "Small bag");
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator(".bag-card--small .bag-count")).toHaveText("1 game");
   await page.locator(".bag-card--small").getByRole("button", { name: "Actions for Wingspan" }).click();
   await page.locator("#bag-move-sheet").getByRole("button", { name: "Remove", exact: true }).click();
@@ -254,7 +261,7 @@ test("owner can pack a game in one bag and manage both bags", async function ({ 
     await page.locator("#bag-picker").getByRole("button", { name: "Big bag", exact: true }).click();
     await expect(page.locator("#bag-label")).toBeVisible();
     await page.locator(".detail-head").screenshot({ path: dir + "/bags-phone-label.png" });
-    await page.locator("header a.header-bags").click();
+    await openBags(page);
     await expect(page.locator(".bag-card--big")).toBeVisible();
     await page.evaluate(function () { window.scrollTo(0, 0); });
     await page.screenshot({ path: dir + "/bags-phone-list.png", animations: "disabled" });
@@ -270,7 +277,7 @@ test("owner can pack a game in one bag and manage both bags", async function ({ 
   await expect(page.getByText("Big bag")).toHaveCount(0);
 });
 
-test("Bags in the header leaves a game page", async function ({ page }) {
+test("Bags in the bar leaves a game page", async function ({ page }) {
   await unlock(page);
   await page.goto("/#/game/azul");
   await expect(page.locator(".title")).toContainText("Azul");
@@ -280,10 +287,12 @@ test("Bags in the header leaves a game page", async function ({ page }) {
   await card.click();
   await expect(page).toHaveURL(/\/game\/azul\/?/);
   await expect(page.locator("#bag-label")).toHaveText("Small bag");
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page).toHaveURL(/#\/bags$/);
   await expect(page.locator(".bag-card--small a.bag-game-link")).toHaveText("Azul");
-  await expect(page.locator("header a.header-bags")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar")).toBeVisible();
+  await expect(page.locator(".all-games-bar a.bags-entry")).toHaveAttribute("aria-current", "page");
 });
 
 function bagFile(obj, sha) {
@@ -467,7 +476,7 @@ test("a writable token syncs bags.json and shows Synced", async function ({ page
   expect(puts[0].v).toBe(1);
   expect(puts[0].games.wingspan.bag).toBe("small");
   expect(page.url()).not.toContain(TOKEN.token);
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("#bag-sync-note")).toHaveText("Synced. A game is in one location at a time.");
   await expect(page.locator(".bag-card--small a.bag-game-link")).toHaveText("Wingspan");
   if (testInfo.project.name === "phone") {
@@ -512,7 +521,7 @@ test("a read-only token keeps bags on this device", async function ({ page }) {
   expect(await page.evaluate(function () {
     return document.documentElement.getAttribute("data-bag-sync");
   })).toBe("local");
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("#bag-sync-note")).toHaveText("On this device only. A game is in one location at a time.");
   const stored = await page.evaluate(function () {
     return JSON.parse(localStorage.getItem("bgqBags"));
@@ -578,7 +587,7 @@ test("a 409 on bags.json is retried and the newest change wins", async function 
   expect(puts[1].json.games.azul).toEqual({ bag: "small", at: 9999999999999 });
   expect(puts[1].json.games.root).toEqual({ bag: "big", at: 9999999999999 });
   expect(page.url()).not.toContain(TOKEN.token);
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("#bag-sync-note")).toHaveText("Synced. A game is in one location at a time.");
   await expect(page.locator(".bag-card--big a.bag-game-link")).toHaveText("Root");
   await expect(page.locator(".bag-card--small a.bag-game-link")).toHaveText(["Azul", "Wingspan"]);
@@ -639,7 +648,7 @@ test("free carry is a third location and old bag data still loads", async functi
   });
   expect(stored).toEqual({ azul: "small", wingspan: "free" });
 
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator(".bag-card--free a.bag-game-link")).toHaveText("Wingspan");
   await expect(page.locator(".bag-card--free .bag-count")).toHaveText("1 game");
   await expect(page.locator(".bag-card--big .bag-count")).toHaveText("0 games");
@@ -728,7 +737,7 @@ test("swiping a row removes with undo or moves to another location", async funct
 
   await bigRow.locator("a").click();
   await expect(page).toHaveURL(/\/game\/wingspan/);
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator(".bag-card--big a.bag-game-link")).toHaveText("Wingspan");
 
   const row = page.locator(".bag-card--big .bag-swipe");
@@ -1118,7 +1127,7 @@ test("bag rows show stored chips and a session filter across every location", as
 
   await page.goto("/#/game/azul");
   await expect(page.locator(".title")).toContainText("Azul");
-  await page.locator("header a.header-bags").click();
+  await openBags(page);
   await expect(page.locator("#bag-filter-count")).toHaveText("3 games fit");
   await expect(page.getByRole("button", { name: "2 players", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "45 minutes or less" })).toHaveAttribute("aria-pressed", "true");

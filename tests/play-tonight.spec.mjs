@@ -153,7 +153,8 @@ test("packed games lead the list only after unlock", async function ({ page }) {
     localStorage.setItem("bgqStorage", JSON.stringify(saved));
   }, TOKEN);
   await page.reload();
-  await expect(page.locator("header a.header-bags")).toBeVisible();
+  await expect(page.locator("header a.header-bags")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar a.bags-entry")).toBeVisible();
   await openTonight(page);
   const homeFlags = await page.locator("#play-tonight-list li").evaluateAll(function (els) {
     return els.map(function (el) { return !!el.querySelector(".play-tonight-packed"); });
