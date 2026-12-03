@@ -385,6 +385,31 @@
   }
   .lists-page .collection-filter button { min-height:44px; font-size:16px; }
   .list-game { min-width:0; }
+  .lists-page .grid { grid-template-columns:minmax(0, 1fr); }
+  .list-game .card {
+    align-items:flex-start;
+    content-visibility:visible;
+    contain-intrinsic-size:auto;
+  }
+  .list-game .metaWrap {
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    flex:1 1 0;
+    min-width:0;
+  }
+  .list-game .list-picker {
+    flex:1 0 100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .list-game .card h2,
+  .list-game .sub { margin:0; }
+  @media (min-width:800px) {
+    .lists-page .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
   .list-note {
     margin:2px 0 0;
     font-size:13px;
@@ -5898,6 +5923,7 @@
       "weight": 2.31,
       "bggRank": 117,
       "bggRating": 7.54,
+      "myRating": 9,
       "players": "2–7",
       "time": "30",
       "year": "2010",
@@ -7506,6 +7532,7 @@
       "weight": 2.23,
       "bggRank": 24,
       "bggRating": 7.95,
+      "myRating": 9,
       "youtube": "https://www.youtube.com/watch?v=SxQkMRUvCJ8",
       "players": "2",
       "time": "30",
@@ -8851,6 +8878,7 @@
       "weight": 2.49,
       "bggRank": 370,
       "bggRating": 7.13,
+      "myRating": 7,
       "youtube": "https://www.youtube.com/watch?v=PRQDB7FFaVs",
       "players": "2–6",
       "time": "90",
@@ -9341,6 +9369,7 @@
       "time": "20",
       "year": "2021",
       "bggId": "342857",
+      "myRating": 7,
       "quickStart": [
         {
           "lead": "Players",
@@ -9728,6 +9757,7 @@
       "weight": 1.27,
       "bggRank": 7688,
       "bggRating": 5.65,
+      "myRating": 7,
       "players": "2–6",
       "time": "15–25",
       "year": "2020",
@@ -10129,6 +10159,7 @@
       "weight": 3.45,
       "bggRank": 106,
       "bggRating": 7.59,
+      "myRating": 8,
       "players": "2–4",
       "time": "60–120",
       "playTimeByPlayerCount": {
@@ -11015,6 +11046,7 @@
       "weight": 3.8,
       "bggRank": 2,
       "bggRating": 8.35,
+      "myRating": 7,
       "youtube": "https://www.youtube.com/watch?v=Vn_UFsjz6jA",
       "players": "1–4",
       "time": "90–150",
@@ -11857,6 +11889,7 @@
       "weight": 1.77,
       "bggRank": 99,
       "bggRating": 7.6,
+      "myRating": 7,
       "players": "2–4",
       "time": "30–45",
       "year": "2017",
@@ -12849,6 +12882,7 @@
       "weight": 2,
       "bggRank": 1665,
       "bggRating": 6.38,
+      "myRating": 7,
       "players": "2",
       "time": "30",
       "year": "*",
@@ -13404,6 +13438,7 @@
       "weight": 1.73,
       "bggRank": 915,
       "bggRating": 6.71,
+      "myRating": 4,
       "players": "2–4",
       "time": "30",
       "year": "2000",
@@ -13747,6 +13782,7 @@
       "weight": 2.01,
       "bggRank": 82,
       "bggRating": 7.66,
+      "myRating": 9,
       "players": "2–5",
       "time": "30",
       "year": "2024",
@@ -14300,6 +14336,7 @@
       "weight": 3.86,
       "bggRank": 1,
       "bggRating": 8.39,
+      "myRating": 7,
       "players": "2–4",
       "time": "60–120",
       "year": "2018",
@@ -15549,6 +15586,7 @@
       "weight": 3.27,
       "bggRank": 3575,
       "bggRating": 5.95,
+      "myRating": 9,
       "players": "2–5",
       "time": "90–120",
       "rulebookTime": "90–120 min",
@@ -17133,6 +17171,7 @@
       "weight": 1.5,
       "bggRank": 653,
       "bggRating": 6.87,
+      "myRating": 7,
       "players": "3–8",
       "time": "30–45",
       "year": "2014",
@@ -17809,6 +17848,7 @@
       "weight": 2.11,
       "bggRank": 526,
       "bggRating": 6.99,
+      "myRating": 7,
       "players": "2",
       "time": "25–35",
       "year": "2022",
@@ -18068,6 +18108,7 @@
       "weight": 1.74,
       "bggRank": 203,
       "bggRating": 7.36,
+      "myRating": 8,
       "players": "2–5",
       "time": "25",
       "year": "2024",
@@ -18518,6 +18559,7 @@
       "weight": 2.28,
       "bggRank": 625,
       "bggRating": 6.9,
+      "myRating": 8,
       "players": "3–4",
       "time": "60–120",
       "year": "1995",
@@ -19681,6 +19723,7 @@
       "weight": 3.64,
       "bggRank": 466,
       "bggRating": 7.04,
+      "myRating": 8,
       "players": "2",
       "time": "30–60",
       "year": "1475",
@@ -20291,6 +20334,7 @@
       "weight": 1.25,
       "bggRank": 163,
       "bggRating": 7.43,
+      "myRating": 6,
       "players": "2–8",
       "time": "15",
       "year": "2015",
@@ -21015,6 +21059,7 @@
       "weight": 1.2,
       "bggRank": 3522,
       "bggRating": 5.95,
+      "myRating": 6,
       "players": "2–6",
       "time": "20–40",
       "year": "2008",
@@ -21594,6 +21639,7 @@
       "time": "15–30",
       "year": "2022",
       "bggId": "367807",
+      "myRating": 7,
       "youtube": "",
       "quickStart": {
         "bullets": [
@@ -22044,6 +22090,7 @@
       "weight": 2.34,
       "bggRank": 1091,
       "bggRating": 6.62,
+      "myRating": 9,
       "players": "1–5",
       "time": "30–150",
       "playTimeByPlayerCount": {
@@ -23698,6 +23745,7 @@
       "weight": 1.26,
       "bggRank": 1899,
       "bggRating": 6.3,
+      "myRating": 8,
       "players": "2–4",
       "time": "1–15",
       "year": "1960",
@@ -24574,6 +24622,7 @@
       "weight": 2.84,
       "bggRank": 47,
       "bggRating": 7.8,
+      "myRating": 9,
       "players": "1–4",
       "time": "40–80",
       "year": "2018",
@@ -25905,6 +25954,7 @@
       "weight": 1.91,
       "bggRank": 126,
       "bggRating": 7.53,
+      "myRating": 8,
       "players": "1–4",
       "time": "20",
       "year": "2024",
@@ -26739,6 +26789,7 @@
       "weight": 1.21,
       "bggRank": 4256,
       "bggRating": 5.86,
+      "myRating": 7,
       "players": "1–7",
       "time": "30",
       "year": "1996",
@@ -27289,6 +27340,7 @@
       "weight": 1.73,
       "bggRank": 2010,
       "bggRating": 6.27,
+      "myRating": 6,
       "players": "2–4",
       "time": "15–30",
       "year": "2019",
@@ -27772,6 +27824,7 @@
       "weight": 1.04,
       "bggRank": 519,
       "bggRating": 6.99,
+      "myRating": 7,
       "players": "3+",
       "time": "20",
       "year": "2024",
@@ -28171,6 +28224,7 @@
       "weight": 1.25,
       "bggRank": 358,
       "bggRating": 7.14,
+      "myRating": 7,
       "players": "3–6",
       "time": "20–30",
       "rulebookTime": "20–30 min",
@@ -29329,6 +29383,7 @@
       "weight": 2,
       "bggRank": 1255,
       "bggRating": 6.54,
+      "myRating": 8,
       "players": "2–4",
       "time": "60",
       "year": "2024",
@@ -30056,6 +30111,7 @@
       "weight": 3.04,
       "bggRank": 1407,
       "bggRating": 6.47,
+      "myRating": 6,
       "players": "2",
       "time": "45–90",
       "year": "2024",
@@ -30598,6 +30654,7 @@
       "weight": 2,
       "bggRank": 6885,
       "bggRating": 5.68,
+      "myRating": 7,
       "players": "3–5",
       "time": "40",
       "rulebookTime": "about 40 min",
@@ -31164,6 +31221,7 @@
       "weight": 2.01,
       "bggRank": 51,
       "bggRating": 7.78,
+      "myRating": 9,
       "players": "1–4",
       "defaultPlayerCount": "4",
       "time": "30–45",
@@ -32920,6 +32978,7 @@
       "weight": 2.2,
       "bggRank": 48,
       "bggRating": 7.79,
+      "myRating": 9,
       "players": "1–8",
       "time": "30–60",
       "year": "2022",
@@ -33999,6 +34058,7 @@
       "cover": "covers/hive-pocket.webp",
       "weight": 2.2,
       "bggRating": 7.34,
+      "myRating": 7,
       "players": "2",
       "time": "20",
       "year": "2010",
@@ -34329,6 +34389,7 @@
       "weight": 2.5,
       "bggRank": 13455,
       "bggRating": 5.55,
+      "myRating": 9,
       "players": "1–4",
       "time": "90–120",
       "year": "2027",
@@ -34826,6 +34887,7 @@
       "time": "90–240",
       "year": "2022",
       "bggId": "332686",
+      "myRating": 9,
       "rulebook": "https://www.dropbox.com/scl/fi/v1p712l0dkgiqa0jx0vr8/John-Company-Rules.pdf?rlkey=xtek9x06fla1cb5d8b8ov3q7b&dl=1",
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=VcEJh47rWMI",
@@ -36611,6 +36673,7 @@
       "weight": 1.24,
       "bggRank": 334,
       "bggRating": 7.17,
+      "myRating": 6,
       "players": "2–4",
       "time": "15",
       "year": "2016",
@@ -39033,6 +39096,7 @@
       "weight": 3.69,
       "bggRank": 477,
       "bggRating": 7.03,
+      "myRating": 9,
       "players": "1–4",
       "time": "60–120",
       "year": "2024",
@@ -39360,6 +39424,7 @@
       "weight": 1.56,
       "bggRank": 2385,
       "bggRating": 6.17,
+      "myRating": 6,
       "players": "2–5",
       "time": "15–30",
       "year": "1999",
@@ -39881,6 +39946,7 @@
       "weight": 1.99,
       "bggRank": 1869,
       "bggRating": 6.31,
+      "myRating": 7,
       "players": "2–4",
       "time": "45",
       "year": "2024",
@@ -40288,6 +40354,7 @@
       "weight": 1.31,
       "bggRank": 2703,
       "bggRating": 6.1,
+      "myRating": 7,
       "players": "2–5",
       "time": "15",
       "year": "2008",
@@ -40840,6 +40907,7 @@
       "cover": "covers/moonrakers-titan-edition.webp",
       "weight": 3,
       "bggRating": 5.66,
+      "myRating": 10,
       "players": "1–5",
       "time": "60–120",
       "year": "2020",
@@ -41437,6 +41505,7 @@
       "weight": 1.83,
       "bggRank": 2774,
       "bggRating": 6.09,
+      "myRating": 8,
       "players": "2–5",
       "time": "30–45",
       "rulebookTime": "30–45 min",
@@ -42165,6 +42234,7 @@
       "weight": 1.89,
       "bggRank": 1517,
       "bggRating": 6.43,
+      "myRating": 8,
       "players": "1–4",
       "time": "30",
       "year": "2022",
@@ -44865,6 +44935,7 @@
       "weight": 3.7,
       "bggRank": 430,
       "bggRating": 7.07,
+      "myRating": 8,
       "players": "1–4",
       "time": "60–120",
       "year": "2025",
@@ -45198,6 +45269,7 @@
       "weight": 1.66,
       "bggRank": 368,
       "bggRating": 7.13,
+      "myRating": 8,
       "players": "2",
       "time": "15",
       "rulebookTime": "usually 15 min",
@@ -46093,6 +46165,7 @@
       "weight": 2.41,
       "bggRank": 459,
       "bggRating": 7.05,
+      "myRating": 7,
       "players": "2–4",
       "time": "60",
       "year": "2020",
@@ -46537,6 +46610,7 @@
       "weight": 2.39,
       "bggRank": 176,
       "bggRating": 7.4,
+      "myRating": 7,
       "players": "2–4",
       "time": "45",
       "year": "2008",
@@ -47042,6 +47116,7 @@
       "weight": 2.13,
       "bggRank": 183,
       "bggRating": 7.39,
+      "myRating": 8,
       "players": "1–5",
       "time": "30–60",
       "year": "2019",
@@ -48340,6 +48415,7 @@
       "weight": 2.26,
       "bggRank": 1033,
       "bggRating": 6.64,
+      "myRating": 8,
       "players": "1–5",
       "time": "30–60",
       "year": "2025",
@@ -48607,6 +48683,7 @@
       "weight": 1.6,
       "bggRank": 149,
       "bggRating": 7.47,
+      "myRating": 7,
       "players": "2",
       "time": "15–30",
       "year": "2014",
@@ -48998,6 +49075,7 @@
       "weight": 1.89,
       "bggRank": 4918,
       "bggRating": 5.8,
+      "myRating": 7,
       "players": "2",
       "time": "30–45",
       "year": "2025",
@@ -49485,6 +49563,7 @@
       "weight": 1.14,
       "bggRank": 5245,
       "bggRating": 5.77,
+      "myRating": 7,
       "players": "2–6",
       "time": "45",
       "year": "2004",
@@ -49883,6 +49962,7 @@
       "weight": 1.56,
       "bggRank": 389,
       "bggRating": 7.11,
+      "myRating": 7,
       "players": "1–6",
       "time": "20–40",
       "year": "2020",
@@ -50767,6 +50847,7 @@
       "weight": 1.94,
       "bggRank": 81,
       "bggRating": 7.66,
+      "myRating": 9,
       "players": "2–4",
       "time": "45",
       "year": "2018",
@@ -51823,6 +51904,7 @@
       "weight": 2.16,
       "bggRank": 982,
       "bggRating": 6.67,
+      "myRating": 7,
       "youtube": "",
       "players": "2–5",
       "time": "60–90",
@@ -52527,6 +52609,7 @@
       "time": "20–30",
       "year": "2021",
       "bggId": "329082",
+      "myRating": 4,
       "quickStart": "- Each player gets 3 camps.\n- Shuffle your deck and draw 6 cards.\n- Choose 3 to keep; discard the other 3.\n- Set water tokens in the center.",
       "startingResources": "- 3 camps.\n- 3 water each turn (not stored between turns).\n- 3 kept cards in hand.",
       "remindersText": "- Play cards with water.\n- People go in the front row; events go in the back row.\n- Attacks target front row first.\n- Destroy all 3 enemy camps to win.",
@@ -52571,6 +52654,7 @@
       "weight": 1.47,
       "bggRank": 4942,
       "bggRating": 5.79,
+      "myRating": 6,
       "players": "2–8",
       "time": "45",
       "year": "1983",
@@ -52817,6 +52901,7 @@
       "weight": 1.14,
       "bggRank": 4967,
       "bggRating": 5.79,
+      "myRating": 6,
       "players": "3–6",
       "time": "15–20",
       "rulebookTime": "20 min",
@@ -53194,6 +53279,7 @@
       "weight": 1.87,
       "bggRank": 3166,
       "bggRating": 6.01,
+      "myRating": 9,
       "players": "2–6",
       "time": "45",
       "year": "1906",
@@ -53793,6 +53879,7 @@
       "weight": 3.84,
       "bggRank": 34,
       "bggRating": 7.88,
+      "myRating": 10,
       "players": "2–4",
       "time": "60–90",
       "year": "2018",
@@ -57828,6 +57915,7 @@
       "weight": 1.71,
       "bggRank": 1742,
       "bggRating": 6.35,
+      "myRating": 6,
       "players": "2–6",
       "time": "60",
       "year": "1977",
@@ -58156,6 +58244,7 @@
       "weight": 1.92,
       "bggRank": 229,
       "bggRating": 7.33,
+      "myRating": 8,
       "players": "1–4",
       "time": "30–45",
       "rulebookTime": "30 min",
@@ -58736,6 +58825,7 @@
       "weight": 2.21,
       "bggRank": 947,
       "bggRating": 6.69,
+      "myRating": 6,
       "players": "2",
       "time": "20",
       "year": "2023",
@@ -59291,6 +59381,7 @@
       "weight": 2.29,
       "bggRank": 3182,
       "bggRating": 6.01,
+      "myRating": 7,
       "youtube": "",
       "players": "2",
       "time": "30",
@@ -59736,6 +59827,7 @@
       "weight": 1.4,
       "bggRank": 111,
       "bggRating": 7.57,
+      "myRating": 7,
       "youtube": "",
       "players": "2–5",
       "time": "20",
@@ -60256,6 +60348,7 @@
       "weight": 1.31,
       "bggRank": 3326,
       "bggRating": 5.98,
+      "myRating": 6,
       "players": "2–12",
       "time": "10–30",
       "year": "1981",
@@ -60800,6 +60893,7 @@
       "weight": 3.84,
       "bggRank": 14,
       "bggRating": 8.06,
+      "myRating": 8,
       "players": "1–4",
       "time": "40–160",
       "year": "2024",
@@ -61308,6 +61402,7 @@
       "weight": 1.69,
       "bggRank": 5886,
       "bggRating": 5.73,
+      "myRating": 7,
       "youtube": "",
       "players": "2–3",
       "time": "15",
@@ -61583,6 +61678,7 @@
       "weight": 1.19,
       "bggRank": 13270,
       "bggRating": 5.55,
+      "myRating": 7,
       "players": "2–6",
       "time": "20",
       "year": "1967",
@@ -62078,6 +62174,7 @@
       "weight": 2.04,
       "bggRank": 32,
       "bggRating": 7.89,
+      "myRating": 7,
       "players": "2",
       "time": "20",
       "year": "2023",
@@ -64416,6 +64513,7 @@
       "weight": 1.77,
       "bggRank": 244,
       "bggRating": 7.29,
+      "myRating": 9,
       "players": "2–4",
       "time": "30",
       "year": "2014",
@@ -64936,6 +65034,7 @@
       "weight": 1.82,
       "bggRank": 6032,
       "bggRating": 5.72,
+      "myRating": 8,
       "players": "1–4",
       "time": "30–50",
       "year": "2025",
@@ -66137,6 +66236,7 @@
       "weight": 1.48,
       "bggRank": 999,
       "bggRating": 6.66,
+      "myRating": 6,
       "youtube": "",
       "players": "2–5",
       "time": "45",
@@ -66652,6 +66752,7 @@
       "weight": 3.07,
       "bggRank": 1323,
       "bggRating": 6.51,
+      "myRating": 8,
       "players": "1–6",
       "time": "60–90",
       "rulebookTime": "60–90 min",
@@ -68648,6 +68749,7 @@
       "weight": 2.06,
       "bggRank": 538,
       "bggRating": 6.98,
+      "myRating": 8,
       "players": "1–6",
       "time": "30",
       "year": "2019",
@@ -69809,6 +69911,7 @@
       "weight": 1.49,
       "bggRank": 257,
       "bggRating": 7.27,
+      "myRating": 7,
       "players": "2",
       "time": "15",
       "year": "2025",
@@ -70547,6 +70650,7 @@
       "weight": 2.52,
       "bggRank": 328,
       "bggRating": 7.18,
+      "myRating": 6,
       "youtube": "",
       "players": "1–4",
       "time": "20",
@@ -71399,6 +71503,7 @@
       "weight": 1.6,
       "bggRank": 704,
       "bggRating": 6.84,
+      "myRating": 7,
       "youtube": "",
       "players": "1–6",
       "time": "30",
@@ -72989,6 +73094,7 @@
       "weight": 2.31,
       "bggRank": 193,
       "bggRating": 7.37,
+      "myRating": 8,
       "players": "2",
       "time": "30–60",
       "year": "2019",
@@ -74056,6 +74162,7 @@
       "weight": 2.46,
       "bggRank": 216,
       "bggRating": 7.35,
+      "myRating": 8,
       "players": "1–6",
       "time": "25–30",
       "year": "2021",
@@ -74526,6 +74633,7 @@
       "weight": 2.48,
       "bggRank": 38,
       "bggRating": 7.84,
+      "myRating": 9,
       "players": "1–5",
       "time": "40–70",
       "year": "2019",
@@ -76252,6 +76360,7 @@
         }
       ],
       "bggRating": 7.37,
+      "myRating": 8,
       "bggRank": 192,
       "weight": 2.27,
       "rulebook": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders/en/sev-en02-rules-1716388903zBEZx.pdf",
@@ -77414,6 +77523,7 @@
         }
       ],
       "bggRating": 7.02,
+      "myRating": 8,
       "bggRank": 494,
       "weight": 1.2,
       "endOfGame": {
@@ -78044,6 +78154,7 @@
       },
       "expansions": [],
       "bggRating": 5.73,
+      "myRating": 6,
       "bggRank": 5928,
       "weight": 1.25,
       "endOfGame": {
@@ -79312,6 +79423,7 @@
       ],
       "expansions": [],
       "bggRating": 7.07,
+      "myRating": 8,
       "bggRank": 431,
       "weight": 2.31,
       "setupByPlayerCount": {
@@ -80214,6 +80326,7 @@
       ],
       "expansions": [],
       "bggRating": 6.8,
+      "myRating": 7,
       "bggRank": 769,
       "weight": 1.14,
       "rulesGlossary": [
@@ -80369,6 +80482,7 @@
       "time": "15",
       "year": "2024",
       "bggId": "429874",
+      "myRating": 5,
       "picker": {
         "desc": "Kids pick a Bluey character, like Bluey, Bingo, Muffin, Socks, Dad, or Mum, and race along a Bluey-themed board to be the first to reach Bluey's home. It feels like a simple, friendly race for little kids that needs no strategy.",
         "mechanic": "Racing",
@@ -81442,6 +81556,7 @@
       ],
       "expansions": [],
       "bggRating": 6.66,
+      "myRating": 7,
       "bggRank": 1006,
       "weight": 1.32,
       "setupByPlayerCount": {
@@ -82272,6 +82387,7 @@
         }
       ],
       "bggRating": 6.55,
+      "myRating": 8,
       "bggRank": 1219,
       "weight": 2.83,
       "endOfGame": {
@@ -82599,6 +82715,7 @@
       },
       "expansions": [],
       "bggRating": 7.01,
+      "myRating": 8,
       "bggRank": 506,
       "weight": 1.21,
       "endOfGame": {
@@ -85429,6 +85546,7 @@
       ],
       "expansions": [],
       "bggRating": 7.16,
+      "myRating": 7,
       "bggRank": 345,
       "weight": 2.26,
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/cryptid",
@@ -87138,6 +87256,7 @@
       },
       "expansions": [],
       "bggRating": 6.63,
+      "myRating": 8,
       "bggRank": 1062,
       "weight": 1.66,
       "endOfGame": {
@@ -87805,6 +87924,7 @@
         }
       ],
       "bggRating": 5.99,
+      "myRating": 8,
       "bggRank": 3280,
       "weight": 1.5,
       "endOfGame": {
@@ -88450,6 +88570,7 @@
       },
       "expansions": [],
       "bggRating": 5.85,
+      "myRating": 8,
       "bggRank": 4321,
       "weight": 1.79,
       "endOfGame": {
@@ -90267,6 +90388,7 @@
       ],
       "expansions": [],
       "bggRating": 6.92,
+      "myRating": 8,
       "bggRank": 608,
       "weight": 1.69,
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/hanabi",
@@ -90899,6 +91021,7 @@
       },
       "expansions": [],
       "bggRating": 5.53,
+      "myRating": 8,
       "bggRank": 16466,
       "weight": 1,
       "endOfGame": {
@@ -91429,6 +91552,7 @@
       },
       "expansions": [],
       "bggRating": 5.64,
+      "myRating": 7,
       "bggRank": 7835,
       "weight": 2.12,
       "endOfGame": {
@@ -92662,6 +92786,7 @@
       },
       "expansions": [],
       "bggRating": 6.33,
+      "myRating": 8,
       "bggRank": 1796,
       "weight": 1.12,
       "endOfGame": {
@@ -94336,6 +94461,7 @@
       },
       "expansions": [],
       "bggRating": 5.59,
+      "myRating": 8,
       "bggRank": 9881,
       "weight": 1.33,
       "endOfGame": {
@@ -94913,6 +95039,7 @@
       },
       "expansions": [],
       "bggRating": 7.24,
+      "myRating": 7,
       "bggRank": 274,
       "weight": 1.19,
       "howToPlayVideo": {
@@ -95275,6 +95402,7 @@
       },
       "expansions": [],
       "bggRating": 7.08,
+      "myRating": 8,
       "bggRank": 414,
       "weight": 2.16,
       "endOfGame": {
@@ -96160,6 +96288,7 @@
         }
       ],
       "bggRating": 6.77,
+      "myRating": 10,
       "bggRank": 803,
       "weight": 2.47,
       "endOfGame": {
@@ -101677,6 +101806,7 @@
         }
       ],
       "bggRating": 7.57,
+      "myRating": 9,
       "bggRank": 110,
       "weight": 2.05,
       "rulebook": "https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/SCSPL2P01EN_Rules_Planche_BD.pdf",
@@ -102155,6 +102285,7 @@
       },
       "expansions": [],
       "bggRating": 6.07,
+      "myRating": 8,
       "bggRank": 2842,
       "weight": 1.32,
       "endOfGame": {
@@ -102618,6 +102749,7 @@
       },
       "expansions": [],
       "bggRating": 6.86,
+      "myRating": 7,
       "bggRank": 665,
       "weight": 2.12,
       "endOfGame": {
@@ -103642,6 +103774,7 @@
       },
       "expansions": [],
       "bggRating": 6.39,
+      "myRating": 8,
       "bggRank": 1634,
       "weight": 2.08,
       "endOfGame": {
@@ -106498,6 +106631,7 @@
       },
       "expansions": [],
       "bggRating": 5.57,
+      "myRating": 6,
       "bggRank": 11182,
       "weight": 1,
       "endOfGame": {
@@ -106867,6 +107001,7 @@
       },
       "expansions": [],
       "bggRating": 6.59,
+      "myRating": 8,
       "bggRank": 1137,
       "weight": 1.95,
       "endOfGame": {
@@ -107441,6 +107576,7 @@
       "endGameScoring": "",
       "expansions": [],
       "bggRating": 5.67,
+      "myRating": 7,
       "bggRank": 0,
       "weight": 2.6,
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=444291",
@@ -112915,6 +113051,7 @@
       "year": "2019",
       "weight": 1.73,
       "bggRating": 7.4,
+      "myRating": 7,
       "bggRank": 424,
       "mine": true,
       "group": true,
@@ -113213,6 +113350,7 @@
       "year": "2022",
       "weight": 1.78,
       "bggRating": 7.7,
+      "myRating": 7,
       "bggRank": 1533,
       "mine": true,
       "group": true,
@@ -123768,6 +123906,7 @@
       "year": "2022",
       "weight": 2.24,
       "bggRating": 7.3,
+      "myRating": 7,
       "bggRank": 3842,
       "group": true,
       "rulesStatus": "pending"
@@ -124968,6 +125107,7 @@
       "year": "2004",
       "weight": 1.1,
       "bggRating": 6.8,
+      "myRating": 6,
       "bggRank": 1115,
       "group": true,
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/cockroach-poker",
@@ -131579,6 +131719,7 @@
       "year": "2022",
       "weight": 3.09,
       "bggRating": 8.8,
+      "myRating": 9,
       "mine": true,
       "group": true,
       "quickStart": {
@@ -142980,6 +143121,7 @@
       "year": "2007",
       "weight": 1.66,
       "bggRating": 7.1,
+      "myRating": 6,
       "bggRank": 656,
       "group": true,
       "rulebook": "https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/59baa2_78a0a418f3b1464e87c0b72b851028ee.pdf",
@@ -144043,6 +144185,7 @@
       "year": "2018",
       "weight": 1.03,
       "bggRating": 7.6,
+      "myRating": 6,
       "bggRank": 160,
       "group": true,
       "rulebook": "https://cdn.svc.asmodee.net/production-rprod/storage/games/justone/NEW/jo-en02-rules-mkt-1749635213L3H57.pdf",
@@ -144272,6 +144415,7 @@
       "year": "1940",
       "weight": 1.6,
       "bggRating": 6,
+      "myRating": 7,
       "bggRank": 4354,
       "group": true,
       "rulesStatus": "pending"
@@ -151751,6 +151895,7 @@
       "year": "2024",
       "weight": 2.45,
       "bggRating": 7.3,
+      "myRating": 7,
       "bggRank": 2372,
       "mine": true,
       "group": true,
@@ -157608,6 +157753,7 @@
       "year": "2002",
       "weight": 3.27,
       "bggRating": 7.9,
+      "myRating": 8,
       "bggRank": 58,
       "group": true,
       "rulebook": "https://bgquick-rulebooks-relay.bgquick.workers.dev/puerto-rico",
@@ -169949,6 +170095,7 @@
       "year": "2009",
       "weight": 1.04,
       "bggRating": 6.5,
+      "myRating": 6,
       "bggRank": 1727,
       "mine": true,
       "group": true,
@@ -183967,6 +184114,7 @@
       "year": "2022",
       "weight": 2.63,
       "bggRating": 8.2,
+      "myRating": 9,
       "bggRank": 89,
       "mine": true,
       "group": true,
@@ -190029,6 +190177,17 @@
 
   var DATA = {};
   var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+  /* Owner-confirmed ratings. These three slugs do not use their own bggId.
+     The numbers are Cody's codybumpus collection ratings on the ids below.
+     This is not a name search. Azul Duel and Burgle Bros 2 and 3 stay unrated.
+     moonrakers-titan-edition: Cody owns and plays only Titan Edition. His 10 is logged on base Moonrakers, 270239.
+     air-land-and-sea-critters-at-war: the collection title is this game. His 7 is on 247367. This entry's id is 342857.
+     critters-at-war-flies-lies-and-supplies: the collection title matches. His 7 is on 358981. This entry's id is 367807. */
+  var MY_RATING_OVERRIDES = {
+    "moonrakers-titan-edition": { bggId: "270239", rating: 10 },
+    "air-land-and-sea-critters-at-war": { bggId: "247367", rating: 7 },
+    "critters-at-war-flies-lies-and-supplies": { bggId: "358981", rating: 7 }
+  };
   function ownersForId(bggId) {
     var map = RAW.ownersByBggId || {};
     var row = map[String(bggId || "")];
@@ -190053,6 +190212,8 @@
     );
     /* Base-game owners only. An expansion owner is recorded on that chip,
        and counts toward this game only when that person also owns the base. */
+    var ratingOverride = MY_RATING_OVERRIDES[slug];
+    if (ratingOverride) game.myRating = ratingOverride.rating;
     var gathered = ownersForId(game.bggId);
     if (String(game.bggId) === "13") gathered = gathered.concat(ownersForId("152959"));
     if (game.mine === true || (game.mine !== true && game.group !== true)) {
@@ -199627,8 +199788,9 @@
     return a.name.localeCompare(b.name);
   }
   function listsSortMetric(row, sort) {
-    if (sort === "rating") {
-      var rating = typeof row.bggRating === "number" ? row.bggRating : parseFloat(row.bggRating);
+    if (sort === "rating" || sort === "my") {
+      var source = sort === "my" ? row.myRating : row.bggRating;
+      var rating = typeof source === "number" ? source : parseFloat(source);
       return isFinite(rating) ? rating : null;
     }
     if (sort === "light") {
@@ -199652,13 +199814,13 @@
         if (ra !== rb) return ra - rb;
         return listsByName(a, b);
       }
-      if (mode === "rating" || mode === "light" || mode === "time") {
+      if (mode === "rating" || mode === "my" || mode === "light" || mode === "time") {
         var va = listsSortMetric(a, mode);
         var vb = listsSortMetric(b, mode);
         var ma = va == null;
         var mb = vb == null;
         if (ma !== mb) return ma ? 1 : -1;
-        if (!ma && va !== vb) return mode === "rating" ? vb - va : va - vb;
+        if (!ma && va !== vb) return (mode === "rating" || mode === "my") ? vb - va : va - vb;
         return listsByName(a, b);
       }
       return listsByName(a, b);
@@ -199676,6 +199838,7 @@
         lists: Array.isArray(entry.lists) ? entry.lists : [],
         name: game.name,
         bggRating: game.bggRating,
+        myRating: game.myRating,
         weight: game.weight,
         time: game.time,
         bggTime: game.bggTime,
@@ -199808,10 +199971,10 @@
   }
   function listsSortFromHash() {
     var hash = window.location.hash || "";
-    if (hash.indexOf("?") < 0) return "name";
+    if (hash.indexOf("?") < 0) return "my";
     var sort = new URLSearchParams(hash.split("?")[1] || "").get("sort") || "";
-    if (sort === "named" || sort === "rating" || sort === "light" || sort === "time") return sort;
-    return "name";
+    if (sort === "name" || sort === "named" || sort === "rating" || sort === "light" || sort === "time" || sort === "my") return sort;
+    return "my";
   }
   function writeListsHash(id, state, view, sort) {
     var params = new URLSearchParams();
@@ -199822,7 +199985,7 @@
     if (state.who && state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
     if (state.q) params.set("q", state.q);
     if (view === "group" || view === "mine") params.set("collection", view);
-    if (sort && sort !== "name") params.set("sort", sort);
+    if (sort && sort !== "my") params.set("sort", sort);
     var qs = params.toString();
     var nextHash = "#/lists/" + id + (qs ? "?" + qs : "");
     var next = window.location.pathname + window.location.search + nextHash;
@@ -199844,6 +200007,50 @@
       html += "</details>";
     }
     return html;
+  }
+  function listsRatingNumber(value) {
+    var n = typeof value === "number" ? value : parseFloat(value);
+    if (!isFinite(n)) return "";
+    var rounded = Math.round(n * 10) / 10;
+    if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
+    return rounded.toFixed(1);
+  }
+  function listsBggRatingSlot(game) {
+    var text = pickOneDecimal(game && game.bggRating);
+    return "BGG rating " + (text || "\u2014") + " / 10";
+  }
+  function listsMyRatingSlot(game) {
+    var text = listsRatingNumber(game && game.myRating);
+    return "My rating " + (text || "\u2014");
+  }
+  function listsCategoryCard(g) {
+    var bits = [];
+    if (g.time) bits.push(g.time + " min");
+    if (g.year) bits.push(g.year);
+    var sub = bits.join(" \u2022 ");
+    var blurb = pickBlurbText(g);
+    var card = (
+      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '">' +
+        '<div class="thumb">' +
+          '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
+        "</div>" +
+        '<div class="metaWrap">' +
+          "<h2>" + g.name + "</h2>" +
+          (sub ? '<p class="sub">' + sub + "</p>" : "") +
+        "</div>" +
+        '<div class="list-picker">' +
+          (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
+          '<span class="pick-meta pick-tags">' + pickMetaHtml([pickMechanicSlot(g)]) + "</span>" +
+          '<span class="pick-meta pick-ratings">' + pickMetaHtml([listsBggRatingSlot(g), listsMyRatingSlot(g), pickCountSlot(g)]) + "</span>" +
+        "</div>" +
+      "</a>"
+    );
+    if (!ownerUnlocked()) return card;
+    var cue = bagSwipeGlyph("move") + '<span class="bag-swipe-label">Pack</span>';
+    return '<div class="catalog-swipe bag-game">' +
+      '<div class="bag-swipe-reveal bag-swipe-reveal--move" aria-hidden="true"><span class="bag-swipe-cue">' + cue + "</span></div>" +
+      '<div class="bag-swipe-reveal bag-swipe-reveal--pack" aria-hidden="true"><span class="bag-swipe-cue">' + cue + "</span></div>" +
+      '<div class="bag-swipe catalog-swipe-row" data-pack-slug="' + escapeHtml(g.slug) + '">' + card + "</div></div>";
   }
   function listsCreditsHtml(category, sources) {
     var groups = listsCreditGroups(category, sources);
@@ -199873,6 +200080,7 @@
     return '<div class="lists-sort-row">' +
       '<label for="lists-sort">Sort</label>' +
       '<select id="lists-sort">' +
+        opt("my", "My rating, highest first") +
         opt("name", "Name A to Z") +
         opt("named", "Named on lists first") +
         opt("rating", "BGG rating, highest first") +
@@ -199973,7 +200181,7 @@
         return;
       }
       grid.innerHTML = shown.map(function (row) {
-        return '<div class="list-game">' + listRow(row.game) + listsNoteHtml(row, sources) + "</div>";
+        return '<div class="list-game">' + listsCategoryCard(row.game) + listsNoteHtml(row, sources) + "</div>";
       }).join("");
     }
     if (search) search.value = state.q;
@@ -200041,7 +200249,7 @@
     if (sortEl) {
       sortEl.addEventListener("change", function () {
         var next = sortEl.value;
-        sort = (next === "named" || next === "rating" || next === "light" || next === "time") ? next : "name";
+        sort = (next === "name" || next === "named" || next === "rating" || next === "light" || next === "time" || next === "my") ? next : "my";
         persist();
         updateGrid();
       });

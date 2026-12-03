@@ -171,6 +171,11 @@ const expansionEdits = new Set([
   "wandering-towers",
   "wingspan"
 ]);
+function withoutMyRating(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  delete copy.myRating;
+  return copy;
+}
 function withoutExpansions(entry) {
   const copy = JSON.parse(JSON.stringify(entry));
   delete copy.expansions;
@@ -195,10 +200,12 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
+  const current = withoutMyRating(entry);
+  const previous = withoutMyRating(oldEntry);
   if (expansionEdits.has(slug)) {
-    assert(JSON.stringify(withoutExpansions(entry)) === JSON.stringify(withoutExpansions(oldEntry)), slug + " changed more than expansions");
+    assert(JSON.stringify(withoutExpansions(current)) === JSON.stringify(withoutExpansions(previous)), slug + " changed more than expansions");
   } else {
-    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), slug + " catalog fields changed");
+    assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
 }
 
@@ -213,7 +220,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "72"].join(".");
+const previousVersion = ["2026", "11", "21", "73"].join(".");
+const currentVersion = ["2026", "11", "21", "74"].join(".");
+const currentEscaped = ["2026", "11", "21", "74"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -232,9 +241,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "72"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "73"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes("2026.11.21.73") || text.includes("2026\\.11\\.21\\.73"), file + " missing .73");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .74");
 }
 
 if (failures.length) {
