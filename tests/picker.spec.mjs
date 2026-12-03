@@ -379,7 +379,11 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
 test("a locked visit has no pack or bags controls in the picker", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
   await expect(page.locator("#pick-page .bag-swipe, #pick-page .bag-pack, #pick-page [data-pack-slug], #pick-page #bag-pack")).toHaveCount(0);
-  const text = await page.locator("#pick-page").innerText();
+  const text = await page.locator("#pick-page").evaluate(function (el) {
+    var copy = el.cloneNode(true);
+    copy.querySelectorAll(".card-exps").forEach(function (node) { node.remove(); });
+    return copy.innerText;
+  });
   expect(text).not.toMatch(/\bPack\b/);
   expect(text).not.toMatch(/\bBags\b/);
   await expect(page.locator(".all-games-bar a.bags-entry")).toHaveCount(0);

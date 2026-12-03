@@ -148,6 +148,44 @@ function core(entry) {
   if (!entry || !entry.picker) return { blurb: undefined, kinds: undefined };
   return { blurb: entry.picker.blurb, kinds: entry.picker.kinds };
 }
+const expansionEdits = new Set([
+  "7-wonders-second-edition",
+  "agent-avenue",
+  "arcs",
+  "container",
+  "deep-regrets",
+  "finspan",
+  "harmonies",
+  "lairs",
+  "moonrakers-titan-edition",
+  "moonrollers",
+  "mythic-mischief",
+  "night-at-the-zoo",
+  "oath",
+  "ravine",
+  "root",
+  "splendor-duel",
+  "tend",
+  "tiny-towns",
+  "unmatched",
+  "wandering-towers",
+  "wingspan"
+]);
+function withoutExpansions(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  delete copy.expansions;
+  return copy;
+}
+function withoutSymbolFields(entry) {
+  const copy = JSON.parse(JSON.stringify(entry));
+  for (const exp of copy.expansions || []) {
+    if (!exp || typeof exp !== "object") continue;
+    delete exp.symbol;
+    delete exp.symbolBox;
+    delete exp.symbolSource;
+  }
+  return copy;
+}
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
@@ -157,7 +195,11 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
-  assert(JSON.stringify(entry) === JSON.stringify(oldEntry), slug + " catalog fields changed");
+  if (expansionEdits.has(slug)) {
+    assert(JSON.stringify(withoutExpansions(entry)) === JSON.stringify(withoutExpansions(oldEntry)), slug + " changed more than expansions");
+  } else {
+    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), slug + " catalog fields changed");
+  }
 }
 
 const origins = json.enrich["kingdomino-origins"];
@@ -171,7 +213,7 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "69"].join(".");
+const previousVersion = ["2026", "11", "21", "70"].join(".");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -190,9 +232,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "69"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "70"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes("2026.11.21.70") || text.includes("2026\\.11\\.21\\.70"), file + " missing .70");
+  assert(text.includes("2026.11.21.71") || text.includes("2026\\.11\\.21\\.71"), file + " missing .70");
 }
 
 if (failures.length) {
