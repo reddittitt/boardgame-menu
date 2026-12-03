@@ -130,7 +130,7 @@ assert((html.match(/MY_RATING_OVERRIDES = \{[\s\S]*?\};/) || [""])[0].match(/bgg
 const excludeStart = html.indexOf("var PICK_CODY_VACATION_EXCLUDE = {");
 const excludeEnd = html.indexOf("};", excludeStart);
 const excluded = new Set([...html.slice(excludeStart, excludeEnd).matchAll(/"([a-z0-9-]+)"\s*:/g)].map((match) => match[1]));
-assert(excluded.size === 25, "vacation exclude size " + excluded.size);
+assert(excluded.size === 28, "vacation exclude size " + excluded.size);
 [...distinct].forEach((slug) => assert(!excluded.has(slug), "list slug is vacation-excluded " + slug));
 
 const start = html.indexOf("/* lists:start */");

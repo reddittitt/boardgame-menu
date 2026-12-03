@@ -65,9 +65,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 782, "catalog size " + json.names.length);
+assert(json.names.length === 783, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 186, "Cody " + cody.length);
+assert(cody.length === 189, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -159,7 +159,10 @@ const VACATION_EXCLUDE = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "jibber-jabble",
+  "just-one",
+  "so-clover"
 ];
 const EXCLUDE_WITHOUT_PICKER = [
   "altera",
@@ -169,7 +172,10 @@ const EXCLUDE_WITHOUT_PICKER = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "jibber-jabble",
+  "just-one",
+  "so-clover"
 ];
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",
@@ -273,6 +279,11 @@ for (const slug of VACATION_EXCLUDE) {
 assert(vacationEligible(games["moonrakers-titan-edition"], ["Cody"]), "Titan Edition stays eligible");
 assert(!vacationEligible(games["moonrakers"], ["Cody"]), "Moonrakers base is not owned");
 assert(vacationEligible(games["spot-it"], ["Tim"]), "Spot it stays for Tim");
+assert(!vacationEligible(games["jibber-jabble"], ["Cody"]), "Jibber Jabble preorder stays off Cody's picker");
+assert(!vacationEligible(games["just-one"], ["Cody"]), "Just One preorder stays off Cody's picker");
+assert(!vacationEligible(games["so-clover"], ["Cody"]), "So Clover preorder stays off Cody's picker");
+assert(vacationEligible(games["just-one"], ["Tim"]), "Just One stays for Tim");
+assert(vacationEligible(games["so-clover"], ["Tim"]), "So Clover stays for Tim");
 for (const slug of DASH_WEIGHT) {
   assert(vacationEligible(games[slug], ["Cody"]), slug + " should stay on the list");
   assert(!Number.isFinite(games[slug].weight), slug + " weight was backfilled");
