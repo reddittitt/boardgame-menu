@@ -910,6 +910,80 @@
     min-width:0;
   }
   .group-ratings-name { font-weight:650; min-width:0; }
+  /* Similar games sit under the lead, full width, before the chapters. */
+  .also-enjoy { margin:0; min-width:0; max-width:100%; }
+  .also-enjoy h3 { margin:0 0 8px; font-size:1rem; line-height:1.2; }
+  .also-enjoy-list {
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr);
+    gap:8px;
+    min-width:0;
+  }
+  @media (min-width:840px) {
+    .also-enjoy-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  .also-card {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    min-width:0;
+    max-width:100%;
+    padding:10px;
+    box-sizing:border-box;
+    border-radius:12px;
+    border:1px solid var(--hig-sep, var(--border));
+    background:var(--hig-fill, var(--bg));
+    color:inherit;
+    text-decoration:none;
+  }
+  .also-card:focus-visible {
+    outline:3px solid var(--brand);
+    outline-offset:2px;
+  }
+  .also-card .thumb {
+    width:64px;
+    height:64px;
+    border-radius:8px;
+    background:#00000011;
+    flex:0 0 auto;
+    overflow:hidden;
+  }
+  .also-card .thumb img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .also-card-text { flex:1 1 auto; min-width:0; }
+  .also-card-name {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    line-clamp:2;
+    overflow:hidden;
+    font-weight:700;
+    font-size:1rem;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+  .also-card-flag {
+    display:block;
+    margin-top:2px;
+    font-size:0.85rem;
+    font-weight:650;
+    line-height:1.3;
+    color:var(--fg);
+  }
+  .also-card-meta {
+    display:block;
+    margin-top:2px;
+    color:var(--muted);
+    font-size:0.85rem;
+    line-height:1.3;
+    overflow-wrap:anywhere;
+  }
   .card { min-width:0; max-width:100%; flex-wrap:wrap; align-items:flex-start; }
   .catalog-swipe {
     position:relative;
@@ -190804,6 +190878,175 @@
     return groupRatingsPromise;
   }
 
+  /* BoardGameGeek fans-also-like, prefetched into data/similar-games.json.
+     The browser never calls geekdo. Cap 6, in the stored order. */
+  var SIMILAR_CAP = 6;
+  var SIMILAR_GAMES = { byId: {} };
+  var similarGamesReady = false;
+  var similarGamesPromise = null;
+  var similarSlugById = null;
+  function similarSlugMap() {
+    if (similarSlugById) return similarSlugById;
+    var map = {};
+    Object.keys(DATA).forEach(function (slug) {
+      var id = DATA[slug] && DATA[slug].bggId ? String(DATA[slug].bggId) : "";
+      if (id && !map[id]) map[id] = slug;
+    });
+    similarSlugById = map;
+    return map;
+  }
+  function similarImageUrl(value) {
+    var url = String(value || "").trim();
+    if (!/^https:\/\/cf\.geekdo-images\.com\/[A-Za-z0-9_@./:=()+-]+$/.test(url)) return "";
+    return url;
+  }
+  function similarBoardgameHref(value) {
+    var href = String(value || "").trim();
+    if (!/^\/boardgame\/\d+\/[a-z0-9-]+$/i.test(href)) return "";
+    return href;
+  }
+  function similarMechanic(game) {
+    var mechanic = game && game.picker && game.picker.mechanic ? String(game.picker.mechanic).trim() : "";
+    return mechanic;
+  }
+  function similarKindPhrase(source, other) {
+    var a = pickKinds(source);
+    var b = pickKinds(other);
+    var i;
+    for (i = 0; i < PICK_KIND_ROWS.length; i++) {
+      var code = PICK_KIND_ROWS[i][0];
+      if (a.indexOf(code) !== -1 && b.indexOf(code) !== -1) return "Same kind: " + PICK_KIND_ROWS[i][1];
+    }
+    return "";
+  }
+  function similarWhy(source, other, fromBgg) {
+    var parts = [];
+    if (fromBgg) parts.push("BGG fans also like");
+    var mechanic = similarMechanic(source);
+    var otherMechanic = similarMechanic(other);
+    if (mechanic && otherMechanic && mechanic === otherMechanic) parts.push("Same mechanic: " + mechanic);
+    if (!fromBgg) {
+      var kind = other ? similarKindPhrase(source, other) : "";
+      if (kind) parts.push(kind);
+    }
+    return parts.join(". ");
+  }
+  function similarCards(game) {
+    var cards = [];
+    if (!game || !game.bggId) return cards;
+    var used = {};
+    used[game.slug] = true;
+    var book = SIMILAR_GAMES && SIMILAR_GAMES.byId;
+    var rows = book && Array.isArray(book[String(game.bggId)]) ? book[String(game.bggId)] : [];
+    var map = similarSlugMap();
+    rows.forEach(function (row) {
+      if (cards.length >= SIMILAR_CAP || !row || typeof row !== "object") return;
+      var id = String(row.id || "").trim();
+      if (!/^\d+$/.test(id) || id === String(game.bggId)) return;
+      var name = String(row.name || "").replace(/\s+/g, " ").trim();
+      if (!name || name.length > 180) return;
+      var href = similarBoardgameHref(row.href);
+      if (!href) return;
+      var slug = map[id] || "";
+      if (slug && !DATA[slug]) slug = "";
+      if (slug && used[slug]) return;
+      if (slug) {
+        used[slug] = true;
+        cards.push({
+          name: DATA[slug].name || name,
+          href: gamePath(slug),
+          cover: coverUrl(slug),
+          flag: "",
+          meta: similarWhy(game, DATA[slug], true) || "BGG fans also like",
+          fallback: false
+        });
+        return;
+      }
+      if (used["bgg:" + id]) return;
+      used["bgg:" + id] = true;
+      /* No catalog slug, so the card stays on BoardGameGeek. The marker is only
+         for a rec nobody in ownersByBggId has; an owned expansion with no page
+         is not labeled as unowned, and owner names stay off this section. */
+      cards.push({
+        name: name,
+        href: "https://boardgamegeek.com" + href,
+        cover: similarImageUrl(row.image),
+        flag: ownersForId(id).length ? "" : "Not in a collection",
+        meta: "BGG fans also like",
+        fallback: false
+      });
+    });
+    if (cards.length >= SIMILAR_CAP) return cards;
+    var extra = [];
+    Object.keys(DATA).forEach(function (slug) {
+      if (used[slug]) return;
+      var other = DATA[slug];
+      if (!other || !other.name) return;
+      var mechanic = similarMechanic(game);
+      var sameMech = !!(mechanic && similarMechanic(other) === mechanic);
+      var kind = similarKindPhrase(game, other);
+      if (!sameMech && !kind) return;
+      extra.push({ slug: slug, name: other.name, score: sameMech ? 2 : 1 });
+    });
+    extra.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+    extra.forEach(function (item) {
+      if (cards.length >= SIMILAR_CAP) return;
+      var other = DATA[item.slug];
+      var meta = similarWhy(game, other, false);
+      if (!meta) return;
+      used[item.slug] = true;
+      cards.push({
+        name: other.name,
+        href: gamePath(item.slug),
+        cover: coverUrl(item.slug),
+        flag: "",
+        meta: meta,
+        fallback: true
+      });
+    });
+    return cards;
+  }
+  function similarGamesHtml(game) {
+    var cards = similarCards(game);
+    if (!cards.length) return "";
+    var items = cards.map(function (card) {
+      var cover = card.cover
+        ? '<span class="thumb"><img alt="" loading="lazy" decoding="async" src="' + escapeHtml(card.cover) + '" onerror="this.parentNode.style.display=\'none\'"></span>'
+        : "";
+      var flag = card.flag ? '<span class="also-card-flag">' + escapeHtml(card.flag) + "</span>" : "";
+      return '<li><a class="also-card' + (card.fallback ? " also-card--overlap" : "") + '" href="' + escapeHtml(card.href) + '"' + externalAttrs(card.href) + ">" +
+        cover +
+        '<span class="also-card-text"><span class="also-card-name">' + escapeHtml(card.name) + "</span>" +
+        flag +
+        '<span class="also-card-meta">' + escapeHtml(card.meta) + "</span></span></a></li>";
+    }).join("");
+    return '<section class="also-enjoy" aria-labelledby="also-enjoy-heading">' +
+      '<h3 id="also-enjoy-heading">You may also enjoy</h3>' +
+      '<ul class="also-enjoy-list">' + items + "</ul></section>";
+  }
+  function ensureSimilarGames() {
+    if (similarGamesReady) return Promise.resolve();
+    if (similarGamesPromise) return similarGamesPromise;
+    similarGamesPromise = fetch((basePath() || "") + "/data/similar-games.json", { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("similar games");
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && data.byId && typeof data.byId === "object" && !Array.isArray(data.byId)) SIMILAR_GAMES = data;
+      })
+      .catch(function () {
+        SIMILAR_GAMES = { byId: {} };
+      })
+      .then(function () {
+        similarGamesReady = true;
+      });
+    return similarGamesPromise;
+  }
+
   function listRow(g) {
     var bits = [];
     if (g.players) bits.push(g.players);
@@ -199308,6 +199551,7 @@
             '<p class="first-player-actions"><button type="button" class="first-player-open" id="first-player-open">Pick a first player</button></p>' +
           "</div>" +
         "</div>" +
+        similarGamesHtml(g) +
         renderEssentialLinks(g, rulebookHref, gameHasTeach(g) ? teachHref(g.slug, {
           count: selectedCount,
           exps: Object.keys(presetOn).filter(function (name) { return presetOn[name]; }),
@@ -202263,8 +202507,8 @@
     if (el) el.setAttribute("aria-current", "page");
   }
   function render() {
-    if (!groupRatingsReady) {
-      ensureGroupRatings().then(render);
+    if (!groupRatingsReady || !similarGamesReady) {
+      Promise.all([ensureGroupRatings(), ensureSimilarGames()]).then(render);
       return;
     }
     closeRulebookViewer();

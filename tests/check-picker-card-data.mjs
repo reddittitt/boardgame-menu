@@ -220,9 +220,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "75"].join(".");
-const currentVersion = ["2026", "11", "21", "76"].join(".");
-const currentEscaped = ["2026", "11", "21", "76"].join("\\.");
+const previousVersion = ["2026", "11", "21", "76"].join(".");
+const currentVersion = ["2026", "11", "21", "77"].join(".");
+const currentEscaped = ["2026", "11", "21", "77"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -237,14 +237,20 @@ const pinned = [
   "tests/gameday-rules.mjs",
   "tests/check-whose-games.mjs",
   "tests/catalog-filters.spec.mjs",
-  "tests/game-night.spec.mjs"
+  "tests/game-night.spec.mjs",
+  "tests/check-group-ratings.mjs"
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "75"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "76"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .76");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .77");
 }
+const similarPath = path.join(root, "data", "similar-games.json");
+assert(fs.existsSync(similarPath), "similar-games.json is the allowed recs addition");
+const similar = JSON.parse(fs.readFileSync(similarPath, "utf8"));
+assert(similar && similar.byId && typeof similar.byId === "object" && !Array.isArray(similar.byId), "recs stay in similar-games.json");
+assert(!Object.prototype.hasOwnProperty.call(json, "similar"), "recs were not written into the catalog json");
 
 if (failures.length) {
   console.error(failures.join("\n"));
