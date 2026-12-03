@@ -868,6 +868,48 @@
     overflow:hidden;
     text-overflow:ellipsis;
   }
+  /* Fixed square on the right. Shorter than the 64px cover so a rated card
+     stays the same height as the card beside it. metaWrap still shrinks. */
+  .group-rating {
+    box-sizing:border-box;
+    flex:0 0 48px;
+    width:48px;
+    height:48px;
+    min-width:48px;
+    min-height:48px;
+    max-height:48px;
+    border-radius:8px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:15px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    text-align:center;
+  }
+  a.card > .group-rating { align-self:center; }
+  .card.card--rated { flex-wrap:nowrap; }
+  .group-ratings { margin:0.15rem 0 0.85rem; min-width:0; }
+  .group-ratings h3 { margin:0 0 8px; font-size:1rem; line-height:1.2; }
+  .group-ratings-list {
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .group-ratings-list li {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+  }
+  .group-ratings-name { font-weight:650; min-width:0; }
   .card { min-width:0; max-width:100%; flex-wrap:wrap; align-items:flex-start; }
   .catalog-swipe {
     position:relative;
@@ -190259,6 +190301,36 @@
     "air-land-and-sea-critters-at-war": { bggId: "247367", rating: 7 },
     "critters-at-war-flies-lies-and-supplies": { bggId: "358981", rating: 7 }
   };
+  /* Display names for group ratings. Configurable here, not in the markup.
+     Same first names as the Whose games filter. Cody asked for this list on
+     the game page so people can see who rated a game. Usernames stay off the page. */
+  var GROUP_RATING_MEMBERS = [
+    { username: "codybumpus", name: "Cody" },
+    { username: "BronzeToe", name: "Zeek" },
+    { username: "flying penguin", name: "Tim" },
+    { username: "jjleavelle", name: "John" },
+    { username: "rholla27", name: "Ryan" },
+    { username: "foreigner56", name: "Andrew" }
+  ];
+  /* BGG rating badges from geekui_master2_69534c9e26e70.css, archived 30 Dec 2025
+     (https://cf.geekdo-static.com/static/geekui_master2_69534c9e26e70.css).
+     Classes .has-rating-1 through .has-rating-10. BGG's ratingColor filter
+     floors the 1-decimal number, so 7.5 uses 7 and 8.3 uses 8. */
+  var GROUP_RATING_COLORS = {
+    1: "#b2151f",
+    2: "#b2151f",
+    3: "#d71925",
+    4: "#d71925",
+    5: "#5369a2",
+    6: "#5369a2",
+    7: "#1978b3",
+    8: "#1d804c",
+    9: "#186b40",
+    10: "#186b40"
+  };
+  var GROUP_RATINGS = {};
+  var groupRatingsReady = false;
+  var groupRatingsPromise = null;
   function ownersForId(bggId) {
     var map = RAW.ownersByBggId || {};
     var row = map[String(bggId || "")];
@@ -190624,14 +190696,122 @@
   }
   /* expansion-badges:end */
 
+  function groupRatingLookupId(game) {
+    if (!game) return "";
+    var override = MY_RATING_OVERRIDES[game.slug];
+    if (override && override.bggId) return String(override.bggId);
+    return game.bggId ? String(game.bggId) : "";
+  }
+  function groupRatingRows(game) {
+    var id = groupRatingLookupId(game);
+    if (!id || !GROUP_RATINGS) return [];
+    var rows = [];
+    GROUP_RATING_MEMBERS.forEach(function (member) {
+      var book = GROUP_RATINGS[member.username];
+      if (!book || typeof book !== "object") return;
+      if (!Object.prototype.hasOwnProperty.call(book, id)) return;
+      var n = typeof book[id] === "number" ? book[id] : parseFloat(book[id]);
+      if (!isFinite(n) || n <= 0) return;
+      rows.push({ name: member.name, rating: n });
+    });
+    return rows;
+  }
+  function groupRatingRound(rating) {
+    var n = Number(rating);
+    if (!isFinite(n)) return null;
+    return Math.round((n + 1e-9) * 10) / 10;
+  }
+  function groupRatingText(rating) {
+    var n = groupRatingRound(rating);
+    if (n == null) return "";
+    return n.toFixed(1);
+  }
+  function groupRatingAverage(rows) {
+    if (!rows || !rows.length) return null;
+    var sum = 0;
+    rows.forEach(function (row) { sum += Number(row.rating); });
+    return groupRatingRound(sum / rows.length);
+  }
+  function groupRatingBucket(rating) {
+    var n = groupRatingRound(rating);
+    if (n == null) return 0;
+    var bucket = Math.floor(n + 1e-9);
+    if (bucket < 1) return 1;
+    if (bucket > 10) return 10;
+    return bucket;
+  }
+  function groupRatingChannel(hex, index) {
+    var c = parseInt(String(hex || "").slice(index, index + 2), 16) / 255;
+    if (!isFinite(c)) return 0;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  /* Light swatches get dark text. BGG's current badge colors are all dark, so
+     those steps use white, the same ink BGG puts on .rating-angular. */
+  function groupRatingInk(hex) {
+    var raw = String(hex || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(raw)) return "#ffffff";
+    var L = 0.2126 * groupRatingChannel(raw, 0) + 0.7152 * groupRatingChannel(raw, 2) + 0.0722 * groupRatingChannel(raw, 4);
+    return L > 0.45 ? "#1a1a1a" : "#ffffff";
+  }
+  function groupRatingSwatch(rating) {
+    var bg = GROUP_RATING_COLORS[groupRatingBucket(rating)] || "#666e75";
+    return { background: bg, color: groupRatingInk(bg) };
+  }
+  function groupRatingCountLabel(text, count) {
+    return "Group rating " + text + " from " + count + (count === 1 ? " rating." : " ratings.");
+  }
+  function groupRatingSquareHtml(text, label) {
+    var swatch = groupRatingSwatch(parseFloat(text));
+    return '<span class="group-rating" role="img" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '" style="background-color:' + swatch.background + ';color:' + swatch.color + '">' + escapeHtml(text) + "</span>";
+  }
+  function groupRatingCardHtml(game) {
+    var rows = groupRatingRows(game);
+    if (!rows.length) return "";
+    var text = groupRatingText(groupRatingAverage(rows));
+    if (!text) return "";
+    return groupRatingSquareHtml(text, groupRatingCountLabel(text, rows.length));
+  }
+  function groupRatingsSectionHtml(game) {
+    var rows = groupRatingRows(game);
+    if (!rows.length) return "";
+    var items = rows.map(function (row) {
+      var text = groupRatingText(row.rating);
+      return "<li>" + groupRatingSquareHtml(text, row.name + ", " + text) + '<span class="group-ratings-name">' + escapeHtml(row.name) + "</span></li>";
+    }).join("");
+    return '<section class="group-ratings" aria-labelledby="group-ratings-heading">' +
+      '<h3 id="group-ratings-heading">Group ratings</h3>' +
+      '<ul class="group-ratings-list">' + items + "</ul>" +
+    "</section>";
+  }
+  function ensureGroupRatings() {
+    if (groupRatingsReady) return Promise.resolve();
+    if (groupRatingsPromise) return groupRatingsPromise;
+    groupRatingsPromise = fetch((basePath() || "") + "/data/group-ratings.json", { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("group ratings");
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && typeof data === "object" && !Array.isArray(data)) GROUP_RATINGS = data;
+      })
+      .catch(function () {
+        GROUP_RATINGS = {};
+      })
+      .then(function () {
+        groupRatingsReady = true;
+      });
+    return groupRatingsPromise;
+  }
+
   function listRow(g) {
     var bits = [];
     if (g.players) bits.push(g.players);
     if (g.time) bits.push(g.time + " min");
     if (g.year) bits.push(g.year);
     var sub = bits.join(" \u2022 ");
+    var ratingHtml = groupRatingCardHtml(g);
     var card = (
-      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
+      '<a class="card fade-in' + (ratingHtml ? " card--rated" : "") + '" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
           '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
         "</div>" +
@@ -190639,6 +190819,7 @@
           "<h2>" + escapeHtml(g.name) + "</h2>" +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
+        ratingHtml +
       "</a>"
     );
     if (!ownerUnlocked()) return card;
@@ -199121,6 +199302,7 @@
             bagLabelHtml(g.slug) +
             buildMetaBar(g, selectedCount) +
             gamePageDescHtml(g) +
+            groupRatingsSectionHtml(g) +
             '<div id="first-player-slot">' + firstPlayerHtml(g) + "</div>" +
             '<p class="first-player-actions"><button type="button" class="first-player-open" id="first-player-open">Pick a first player</button></p>' +
           "</div>" +
@@ -202080,6 +202262,10 @@
     if (el) el.setAttribute("aria-current", "page");
   }
   function render() {
+    if (!groupRatingsReady) {
+      ensureGroupRatings().then(render);
+      return;
+    }
     closeRulebookViewer();
     hidePlayTonight();
     clearMiniBar();
