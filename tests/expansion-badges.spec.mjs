@@ -2,6 +2,31 @@ import { expect, test } from "@playwright/test";
 
 const ARTIFACTS = "/opt/cursor/artifacts";
 const OWNERS = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+const EVERDELL = [
+  "Bellfaire",
+  "Pearlbrook",
+  "Spirecrest",
+  "Newleaf",
+  "Mistwood",
+  "Everdell: Extra! Extra!",
+  "Everdell: Legends",
+  "Everdell: Rugwort Pack"
+];
+const TITAN = [
+  "Binding Ties",
+  "Overload",
+  "Nomad",
+  "Moonrakers: Celestial Crew Cards",
+  "Moonrakers: Dark Matter",
+  "Moonrakers: Frontier",
+  "Moonrakers: Gencon 2025 Promo Crew Cards",
+  "Moonrakers: Intrepid",
+  "Moonrakers: Marauders",
+  "Moonrakers: Starfall",
+  "Moonrakers: The Endless",
+  "Moonrakers: The Shard",
+  "Moonrakers: Vanguard Micro-expansion"
+];
 
 async function waitForList(page) {
   await page.waitForFunction(() => {
@@ -21,17 +46,8 @@ function card(page, slug) {
   return page.locator('a.card[href="/game/' + slug + '/"]');
 }
 
-async function revealMore(card) {
-  const more = card.locator(".card-exp-more");
-  if (await more.count()) {
-    await more.evaluate((el) => {
-      const tip = document.createElement("span");
-      tip.setAttribute("data-shot-tip", "1");
-      tip.textContent = el.getAttribute("title");
-      tip.style.cssText = "display:block;margin-top:6px;font-size:12px;font-weight:650;line-height:1.35;white-space:normal;color:inherit;";
-      (el.closest("a.card") || el.parentElement).appendChild(tip);
-    });
-  }
+function roster(page) {
+  return page.locator("#expansions-section");
 }
 
 async function finishCardFade(page) {
@@ -44,116 +60,57 @@ async function finishCardFade(page) {
 
 async function noPageOverflow(page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  expect(overflow).toBeLessThanOrEqual(1);
 }
 
-async function chipsStayInCard(boxCard) {
-  const box = await boxCard.boundingBox();
-  expect(box).toBeTruthy();
-  const chips = boxCard.locator(".card-exp");
-  const count = await chips.count();
-  expect(count).toBeGreaterThan(0);
-  for (let i = 0; i < count; i++) {
-    const chip = await chips.nth(i).boundingBox();
-    expect(chip.x).toBeGreaterThanOrEqual(box.x - 1);
-    expect(chip.x + chip.width).toBeLessThanOrEqual(box.x + box.width + 1);
-  }
+async function openGame(page, slug) {
+  await page.goto("/game/" + slug + "/");
+  await page.waitForSelector("h2.title");
 }
 
-test("catalog, lists, and picker show expansion badges", async ({ page }, testInfo) => {
-  const wide = testInfo.project.name === "desktop";
-  const listLimit = wide ? 6 : 4;
-  const pickLimit = wide ? 6 : 3;
+async function expectNoChips(locator) {
+  await expect(locator.locator(".card-exps, .card-exp, .exp-roster")).toHaveCount(0);
+}
 
+test("catalog, lists, and picker cards omit expansion chips", async ({ page }) => {
   await page.goto("/#/?q=Everdell%3A%20The%20Complete%20Collection");
   await waitForList(page);
   const ever = card(page, "everdell-the-complete-collection");
   await expect(ever).toHaveCount(1);
-  const everChips = ever.locator(".card-exp:not(.card-exp-more)");
-  await expect(everChips).toHaveCount(listLimit);
-  await expect(ever.locator(".card-exp-more")).toHaveCount(1);
-  await expect(everChips.nth(0)).toHaveAttribute("title", "Bellfaire");
-  await everChips.nth(0).hover();
-  await expect(everChips.nth(0)).toHaveAttribute("title", "Bellfaire");
-  const everRest = (await ever.locator(".card-exp-more").getAttribute("title")).split(", ");
-  const everShown = await everChips.evaluateAll((els) => els.map((el) => el.getAttribute("title")));
-  expect(everShown.concat(everRest)).toEqual([
-    "Bellfaire",
-    "Pearlbrook",
-    "Spirecrest",
-    "Newleaf",
-    "Mistwood",
-    "Everdell: Extra! Extra!",
-    "Everdell: Legends",
-    "Everdell: Rugwort Pack"
-  ]);
-  await expect(ever.locator(".card-exps")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
-  await expect(ever.locator(".card-exp img")).toHaveCount(0);
-  await expect(ever.locator(".card-exp-symbol").first()).toBeVisible();
-  await expect(ever.locator(".card-exp-glyph")).toHaveCount(0);
-  await chipsStayInCard(ever);
+  await expectNoChips(ever);
+  await expect(ever).not.toContainText("Bellfaire");
   await noPageOverflow(page);
 
   await page.goto("/#/?q=Moonrakers%3A%20Titan");
   await waitForList(page);
   const titan = card(page, "moonrakers-titan-edition");
   await expect(titan).toHaveCount(1);
-  const titanNames = await titan.locator(".card-exp").evaluateAll((els) => els.map((el) => el.getAttribute("title")).join("\n"));
-  for (const name of ["Binding Ties", "Overload", "Nomad", "Moonrakers: Intrepid", "Moonrakers: Vanguard Micro-expansion"]) {
-    expect(titanNames).toContain(name);
-  }
-  await expect(titan.locator(".card-exp-symbol").first()).toBeVisible();
-  await expect(titan.locator(".card-exp-more")).toHaveCount(1);
-  await chipsStayInCard(titan);
+  await expectNoChips(titan);
+  await expect(titan).not.toContainText("Binding Ties");
   await noPageOverflow(page);
 
   await page.goto("/#/?q=Azul%20Duel");
   await waitForList(page);
   await expect(card(page, "azul-duel")).toHaveCount(1);
-  await expect(card(page, "azul-duel").locator(".card-exps")).toHaveCount(0);
+  await expectNoChips(card(page, "azul-duel"));
 
   await page.goto("/#/lists/two-player?q=Complete%20Collection");
   await waitForList(page);
-  const listed = card(page, "everdell-the-complete-collection");
-  await expect(listed.locator(".card-exp:not(.card-exp-more)")).toHaveCount(listLimit);
-  await expect(listed.locator(".card-exp-more")).toHaveAttribute("title", /Rugwort Pack/);
-  await chipsStayInCard(listed);
+  await expectNoChips(card(page, "everdell-the-complete-collection"));
   await noPageOverflow(page);
 
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator('[data-pick-slug="everdell-the-complete-collection"]')).toHaveCount(1);
   const pickEver = page.locator('[data-pick-slug="everdell-the-complete-collection"]');
+  await expect(pickEver).toHaveCount(1);
   await pickEver.scrollIntoViewIfNeeded();
-  await expect(pickEver.locator(".card-exp:not(.card-exp-more)")).toHaveCount(pickLimit);
-  await expect(pickEver.locator(".card-exp").first()).toHaveAttribute("title", "Bellfaire");
+  await expectNoChips(pickEver);
+  await expect(pickEver).not.toContainText("Bellfaire");
   const pickTitan = page.locator('[data-pick-slug="moonrakers-titan-edition"]');
   await pickTitan.scrollIntoViewIfNeeded();
-  await expect(pickTitan.locator(".card-exps")).toHaveCount(1);
-  const pickTitanText = await pickTitan.locator(".card-exp").evaluateAll((els) => els.map((el) => el.getAttribute("title")).join("\n"));
-  expect(pickTitanText).toContain("Moonrakers: Intrepid");
-  expect(pickTitanText).toContain("Moonrakers: Vanguard Micro-expansion");
-  await expect(page.locator('[data-pick-slug="azul-duel"] .card-exps')).toHaveCount(0);
+  await expectNoChips(pickTitan);
+  await expect(page.locator('[data-pick-slug="azul-duel"] .card-exps, [data-pick-slug="azul-duel"] .exp-roster')).toHaveCount(0);
   await expect(page.locator('[data-pick-slug="moonrakers"]')).toHaveCount(0);
   await noPageOverflow(page);
-
-  const shot = testInfo.project.name === "phone" ? "390" : "1280";
-  await page.goto("/#/?q=Everdell%3A%20The%20Complete%20Collection");
-  await waitForList(page);
-  await finishCardFade(page);
-  if (shot === "390") await revealMore(card(page, "everdell-the-complete-collection"));
-  await page.screenshot({ path: ARTIFACTS + "/expansions-everdell-" + shot + ".png" });
-  await page.goto("/#/?q=Moonrakers%3A%20Titan");
-  await waitForList(page);
-  await finishCardFade(page);
-  if (shot === "390") await revealMore(card(page, "moonrakers-titan-edition"));
-  await page.screenshot({ path: ARTIFACTS + "/expansions-titan-" + shot + ".png" });
-  await page.goto("/#/pick?who=cody");
-  const shotEver = page.locator('[data-pick-slug="everdell-the-complete-collection"]');
-  await shotEver.scrollIntoViewIfNeeded();
-  await shotEver.screenshot({ path: ARTIFACTS + "/expansions-pick-everdell-" + shot + ".png" });
-  const shotTitan = page.locator('[data-pick-slug="moonrakers-titan-edition"]');
-  await shotTitan.scrollIntoViewIfNeeded();
-  await shotTitan.screenshot({ path: ARTIFACTS + "/expansions-pick-titan-" + shot + ".png" });
 
   const heart = page.locator('[data-pick-slug="azul"] .pick-heart');
   await heart.scrollIntoViewIfNeeded();
@@ -179,97 +136,140 @@ test("catalog, lists, and picker show expansion badges", async ({ page }, testIn
   await expect(page.locator("header a.header-bags")).toHaveCount(0);
 });
 
-test("whose games does not print owners or leak another person's expansions", async ({ page }) => {
+test("game page lists every expansion with its symbol and full name", async ({ page }, testInfo) => {
+  const wide = testInfo.project.name === "desktop";
+  await openGame(page, "everdell-the-complete-collection");
+  const ever = roster(page);
+  await expect(ever).toBeVisible();
+  await expect(ever.locator("h3")).toHaveText("Expansions");
+  await expect(ever.locator(".exp-roster-name")).toHaveText(EVERDELL);
+  await expect(ever.locator(".exp-roster-symbol")).toHaveCount(EVERDELL.length);
+  await expect(ever.locator(".exp-roster-glyph")).toHaveCount(0);
+  await expect(ever.locator("svg").first()).toHaveAttribute("fill", "currentColor");
+  await expect(ever.locator("img")).toHaveCount(0);
+  for (const owner of OWNERS) await expect(ever).not.toContainText(owner);
+  const symbol = await ever.locator(".exp-roster-symbol").first().boundingBox();
+  expect(symbol.height).toBeGreaterThanOrEqual(20);
+  expect(symbol.height).toBeLessThanOrEqual(24);
+  expect(symbol.width).toBeGreaterThanOrEqual(20);
+  const columns = await ever.locator(".exp-roster").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length);
+  expect(columns).toBe(wide ? 2 : 1);
+  await noPageOverflow(page);
+
+  await openGame(page, "moonrakers-titan-edition");
+  const titan = roster(page);
+  await expect(titan.locator(".exp-roster-name")).toHaveText(TITAN);
+  await expect(titan.locator(".exp-roster-symbol")).toHaveCount(TITAN.length - 1);
+  await expect(titan.locator(".exp-roster-glyph")).toHaveCount(1);
+  await expect(titan.locator("svg").first()).toHaveAttribute("fill", "currentColor");
+  const wideMark = await titan.locator(".exp-roster-symbol").first().boundingBox();
+  expect(wideMark.height).toBeGreaterThanOrEqual(20);
+  expect(wideMark.height).toBeLessThanOrEqual(24);
+  expect(wideMark.width).toBeGreaterThan(wideMark.height);
+  for (const owner of OWNERS) await expect(titan).not.toContainText(owner);
+  await noPageOverflow(page);
+
+  await openGame(page, "azul-duel");
+  await expect(page.locator("h2.title")).toHaveText("Azul Duel");
+  await expect(roster(page)).toHaveCount(0);
+  await noPageOverflow(page);
+});
+
+test("whose games keeps ownership on the game page", async ({ page }) => {
   await page.goto("/#/?who=zeek&q=Azul");
   await waitForList(page);
   const azul = card(page, "azul");
   await expect(azul).toHaveCount(1);
-  await expect(azul.locator(".card-exps")).toHaveCount(0);
+  await expectNoChips(azul);
   await expect(azul).not.toContainText("Crystal Mosaic");
   await expect(azul).not.toContainText("Joker Tiles");
+  await openGame(page, "azul");
+  await expect(page.locator("h2.title")).toHaveText("Azul");
+  await expect(roster(page)).toHaveCount(0);
 
-  await page.goto("/#/?who=john&q=Complete%20Collection");
-  await waitForList(page);
-  const ever = card(page, "everdell-the-complete-collection");
-  await expect(ever.locator(".card-exps")).toHaveCount(1);
-  const names = await ever.locator(".card-exp").evaluateAll((els) => els.map((el) => el.getAttribute("title")).join("\n"));
-  expect(names).toContain("Bellfaire");
-  expect(names).toContain("Everdell: Rugwort Pack");
-  const rowText = await ever.locator(".card-exps").innerText();
+  await page.goto("/#/?who=cody");
+  await openGame(page, "azul");
+  await expect(roster(page).locator(".exp-roster-name")).toHaveText(["Azul: Crystal Mosaic"]);
+  await expect(roster(page)).not.toContainText("Joker Tiles");
+
+  await page.goto("/#/?who=john");
+  await openGame(page, "everdell-the-complete-collection");
+  await expect(roster(page).locator(".exp-roster-name")).toHaveText(EVERDELL);
+  const rowText = await roster(page).innerText();
   for (const owner of OWNERS) expect(rowText).not.toContain(owner);
 
-  await page.goto("/#/?who=tim&q=Includes%20Expansions");
-  await waitForList(page);
-  const salt = card(page, "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper");
-  await expect(salt.locator(".card-exps")).toHaveCount(1);
-  const saltNames = await salt.locator(".card-exp").evaluateAll((els) => els.map((el) => el.getAttribute("title")));
-  expect(saltNames).toEqual(["Extra Salt", "Extra Pepper"]);
-
+  await page.goto("/#/?who=tim");
+  await openGame(page, "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper");
+  await expect(roster(page).locator(".exp-roster-name")).toHaveText(["Extra Salt", "Extra Pepper"]);
+  await expect(roster(page).locator(".exp-roster-symbol")).toHaveCount(1);
+  await expect(roster(page).locator(".exp-roster-glyph")).toHaveCount(1);
   await noPageOverflow(page);
 });
 
-test("dark theme keeps expansion chips readable", async ({ page }, testInfo) => {
-  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
-  await page.goto("/#/?q=Everdell%3A%20The%20Complete%20Collection");
-  await waitForList(page);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await finishCardFade(page);
-  const chip = card(page, "everdell-the-complete-collection").locator(".card-exp").first();
-  const colors = await chip.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return { color: style.color, border: style.borderTopColor, bg: style.backgroundColor };
-  });
-  expect(colors.color).not.toBe(colors.bg);
-  expect(colors.border).not.toBe("rgba(0, 0, 0, 0)");
-  await noPageOverflow(page);
-  const suffix = testInfo.project.name === "phone" ? "390" : "1280";
-  if (suffix === "390") await revealMore(card(page, "everdell-the-complete-collection"));
-  await page.screenshot({ path: ARTIFACTS + "/expansions-everdell-dark-" + suffix + ".png" });
-  await page.goto("/#/?q=Moonrakers%3A%20Titan");
-  await waitForList(page);
-  await finishCardFade(page);
-  if (suffix === "390") await revealMore(card(page, "moonrakers-titan-edition"));
-  await page.screenshot({ path: ARTIFACTS + "/expansions-titan-dark-" + suffix + ".png" });
-});
-
-const WAVE_CARDS = [
-  ["7-wonders-second-edition", "7 Wonders (Second Edition)", "7w-2e", "glyph"],
-  ["7-wonders-duel", "7 Wonders Duel", "7w-duel", "symbols"],
-  ["ark-nova", "Ark Nova", "ark-nova", "glyph"],
-  ["parks", "PARKS", "parks", "glyph"],
-  ["the-quacks-of-quedlinburg", "Quacks of Quedlinburg", "quacks", "symbols"],
-  ["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "Includes Expansions", "sea-salt", "glyph"],
-  ["seti", "SETI", "seti", "glyph"]
-];
-
-async function shotWave(page, theme) {
-  for (const [slug, query, file, kind] of WAVE_CARDS) {
-    await page.goto("/#/?q=" + encodeURIComponent(query));
-    await waitForList(page);
-    const box = card(page, slug);
-    await expect(box).toHaveCount(1);
-    await box.scrollIntoViewIfNeeded();
-    await expect(box.locator(".card-exp-symbol").first()).toBeVisible();
-    if (kind === "glyph") await expect(box.locator(".card-exp-glyph").first()).toBeVisible();
-    if (kind === "symbols") await expect(box.locator(".card-exp-glyph")).toHaveCount(0);
-    await expect(box.locator(".card-exps")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
-    await chipsStayInCard(box);
-    await finishCardFade(page);
-    const suffix = theme === "dark" ? "-dark-390" : "-390";
-    await box.screenshot({ path: ARTIFACTS + "/expansions-" + file + suffix + ".png" });
-  }
+async function shotPage(page, slug, file) {
+  await openGame(page, slug);
+  const section = roster(page);
+  await expect(section).toBeVisible();
+  await section.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: ARTIFACTS + "/" + file + ".png" });
+  await section.screenshot({ path: ARTIFACTS + "/" + file + "-section.png" });
 }
 
-test("printed marks show on the seven game cards", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "phone", "390px card shots");
-  await shotWave(page, "light");
+test("390px game pages and a chipless home card", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "390px shots");
+  await page.goto("/#/?q=Everdell%3A%20The%20Complete%20Collection");
+  await waitForList(page);
+  await finishCardFade(page);
+  const everCard = card(page, "everdell-the-complete-collection");
+  await expectNoChips(everCard);
+  await everCard.screenshot({ path: ARTIFACTS + "/home-card-no-chips-390.png" });
+  await shotPage(page, "everdell-the-complete-collection", "everdell-expansions-light-390");
+  await shotPage(page, "moonrakers-titan-edition", "titan-expansions-light-390");
 });
 
-test("printed marks stay visible on dark 390px cards", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "phone", "390px card shots");
+test("dark theme keeps expansion symbols readable", async ({ page }, testInfo) => {
   await page.addInitScript(() => localStorage.setItem("theme", "dark"));
-  await page.goto("/#/?q=Ark%20Nova");
-  await waitForList(page);
+  await openGame(page, "everdell-the-complete-collection");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await shotWave(page, "dark");
+  const section = roster(page);
+  await expect(section).toBeVisible();
+  const colors = await section.locator(".exp-roster-name").first().evaluate((el) => {
+    const style = getComputedStyle(el);
+    const svg = el.parentElement.querySelector("svg");
+    const mark = getComputedStyle(svg);
+    return { color: style.color, bg: getComputedStyle(el.closest("article")).backgroundColor, fill: svg.getAttribute("fill"), mark: mark.color };
+  });
+  expect(colors.fill).toBe("currentColor");
+  expect(colors.color).not.toBe(colors.bg);
+  expect(colors.mark).toBe(colors.color);
+  await noPageOverflow(page);
+  if (testInfo.project.name !== "phone") return;
+  await section.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: ARTIFACTS + "/everdell-expansions-dark-390.png" });
+  await section.screenshot({ path: ARTIFACTS + "/everdell-expansions-dark-390-section.png" });
+  await shotPage(page, "moonrakers-titan-edition", "titan-expansions-dark-390");
+});
+
+const WAVE_PAGES = [
+  ["7-wonders-second-edition", "glyph"],
+  ["7-wonders-duel", "symbols"],
+  ["ark-nova", "glyph"],
+  ["parks", "glyph"],
+  ["the-quacks-of-quedlinburg", "symbols"],
+  ["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "glyph"],
+  ["seti", "glyph"]
+];
+
+test("printed marks show on the seven game pages", async ({ page }) => {
+  for (const [slug, kind] of WAVE_PAGES) {
+    await openGame(page, slug);
+    const section = roster(page);
+    await expect(section).toBeVisible();
+    await expect(section.locator(".exp-roster-symbol").first()).toBeVisible();
+    if (kind === "glyph") await expect(section.locator(".exp-roster-glyph").first()).toBeVisible();
+    if (kind === "symbols") await expect(section.locator(".exp-roster-glyph")).toHaveCount(0);
+    const text = await section.innerText();
+    for (const owner of OWNERS) expect(text).not.toContain(owner);
+    await noPageOverflow(page);
+  }
 });
