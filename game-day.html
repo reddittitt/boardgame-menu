@@ -447,6 +447,42 @@ try {
   }
   .quick-search-results a[aria-selected="true"],
   .quick-search-results a:hover { background:color-mix(in srgb, var(--accent) 16%, transparent); }
+  .site-footer {
+    box-sizing:border-box;
+    max-width:40rem;
+    margin:8px auto 28px;
+    padding:4px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    color:var(--fg);
+  }
+  .site-footer-credit {
+    margin:0 0 8px;
+    font-size:16px;
+    line-height:1.35;
+    color:var(--fg);
+  }
+  .site-footer-bgg {
+    display:inline-block;
+    max-width:100%;
+    line-height:0;
+    border-radius:6px;
+    vertical-align:top;
+  }
+  .site-footer-bgg:focus-visible {
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+  }
+  .bgg-mark {
+    width:456px;
+    max-width:100%;
+    height:auto;
+  }
+  .bgg-mark--for-dark { display:none; }
+  :root[data-theme="dark"] .bgg-mark--for-light,
+  :root[data-theme="darkwood"] .bgg-mark--for-light,
+  :root[data-theme="neongrid"] .bgg-mark--for-light { display:none; }
+  :root[data-theme="dark"] .bgg-mark--for-dark,
+  :root[data-theme="darkwood"] .bgg-mark--for-dark,
+  :root[data-theme="neongrid"] .bgg-mark--for-dark { display:block; }
 </style>
 </head>
 <body>
@@ -473,6 +509,13 @@ try {
 <main id="gd">
   <p>Loading Game Day…</p>
 </main>
+<footer class="site-footer">
+  <p class="site-footer-credit">Game data from BoardGameGeek.</p>
+  <a class="site-footer-bgg" href="https://boardgamegeek.com" aria-label="Powered by BGG">
+    <img class="bgg-mark bgg-mark--for-light" src="./powered-by-bgg-rgb.svg" alt="">
+    <img class="bgg-mark bgg-mark--for-dark" src="./powered-by-bgg-reversed-rgb.svg" alt="" aria-hidden="true">
+  </a>
+</footer>
 <dialog id="quick-search" class="quick-search" aria-labelledby="quick-search-title">
   <div class="quick-search-card">
     <h2 id="quick-search-title" class="u-hidden-text">Jump to a game</h2>

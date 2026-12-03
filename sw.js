@@ -13,7 +13,7 @@
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
 */
-var VERSION = "2026.11.21.74";
+var VERSION = "2026.11.21.75";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -27,6 +27,8 @@ var SHELL_FILES = [
   "./offline.html",
   "./manifest.json",
   "./logo.png",
+  "./powered-by-bgg-rgb.svg",
+  "./powered-by-bgg-reversed-rgb.svg",
   "./favicon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

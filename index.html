@@ -438,9 +438,51 @@
 
   main {
     max-width:min(1000px, 100%);
-    margin:16px auto 40px;
+    margin:16px auto 24px;
     padding:0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
     box-sizing:border-box;
+  }
+  .site-footer {
+    box-sizing:border-box;
+    max-width:min(1000px, 100%);
+    margin:0 auto 28px;
+    padding:4px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    color:var(--fg);
+  }
+  .site-footer-credit {
+    margin:0 0 8px;
+    font-size:16px;
+    line-height:1.35;
+    color:var(--fg);
+  }
+  .site-footer-bgg {
+    display:inline-block;
+    max-width:100%;
+    line-height:0;
+    border-radius:6px;
+    vertical-align:top;
+  }
+  .site-footer-bgg:focus-visible {
+    outline:3px solid var(--brand);
+    outline-offset:2px;
+  }
+  .bgg-mark {
+    width:456px;
+    max-width:100%;
+    height:auto;
+  }
+  .bgg-mark--for-dark { display:none; }
+  :root[data-theme="dark"] .bgg-mark--for-light,
+  :root[data-theme="darkwood"] .bgg-mark--for-light,
+  :root[data-theme="neongrid"] .bgg-mark--for-light { display:none; }
+  :root[data-theme="dark"] .bgg-mark--for-dark,
+  :root[data-theme="darkwood"] .bgg-mark--for-dark,
+  :root[data-theme="neongrid"] .bgg-mark--for-dark { display:block; }
+  body:has(#play-tonight-open:not([hidden])) .site-footer {
+    margin-bottom:calc(80px + env(safe-area-inset-bottom));
+  }
+  body:has(.pick-footer) .site-footer {
+    margin-bottom:calc(180px + env(safe-area-inset-bottom));
   }
 
   /* Micro-animations */
@@ -803,17 +845,24 @@
     height:100%;
     object-fit:cover;
   }
-  .metaWrap { min-width:0; }
+  .metaWrap { flex:1 1 0; min-width:0; }
   .card h2 {
-    margin:0.1rem 0 0.25rem;
-    font-size:1rem;
-    white-space:nowrap;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    line-clamp:2;
     overflow:hidden;
-    text-overflow:ellipsis;
+    margin:0 0 2px;
+    font-size:1rem;
+    line-height:1.15;
+    min-height:calc(1.15em * 2);
+    white-space:normal;
+    overflow-wrap:break-word;
   }
   .sub {
     color:var(--muted);
     font-size:0.85rem;
+    line-height:1.2;
     margin:0;
     white-space:nowrap;
     overflow:hidden;
@@ -1332,6 +1381,14 @@
     display:inline-flex;
     align-items:center;
     gap:0.3rem;
+  }
+  .detail-desc {
+    margin:0.15rem 0 0.75rem;
+    font-size:16px;
+    line-height:1.35;
+    color:var(--fg);
+    overflow-wrap:break-word;
+    word-break:normal;
   }
   .game-meta-icon {
     font-size:0.95em;
@@ -4751,10 +4808,17 @@
   white-space: normal;
 }
 .pick-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  max-height: 42px;
   font-weight: 700;
   font-size: 16px;
   line-height: 21px;
-  overflow-wrap: anywhere;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .pick-blurb {
   font-size: 16px;
@@ -4992,6 +5056,13 @@
   <nav class="all-games-bar" aria-label="Site"><a class="home" href="#/">All Games</a><a class="lists-entry" href="#/lists">Lists</a><a class="night-entry" href="#/night">Game Night</a><a class="night-entry pick-entry" href="#/pick">Game Picker</a></nav>
   <div id="app"><noscript>JavaScript required.</noscript></div>
 </main>
+<footer class="site-footer">
+  <p class="site-footer-credit">Game data from BoardGameGeek.</p>
+  <a class="site-footer-bgg" href="https://boardgamegeek.com" aria-label="Powered by BGG">
+    <img class="bgg-mark bgg-mark--for-light" src="./powered-by-bgg-rgb.svg" alt="">
+    <img class="bgg-mark bgg-mark--for-dark" src="./powered-by-bgg-reversed-rgb.svg" alt="" aria-hidden="true">
+  </a>
+</footer>
 
 <dialog class="rulebook-viewer" id="rulebook-viewer" aria-labelledby="rulebook-viewer-title">
   <div class="rulebook-viewer-bar">
@@ -190560,12 +190631,12 @@
     if (g.year) bits.push(g.year);
     var sub = bits.join(" \u2022 ");
     var card = (
-      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '">' +
+      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
           '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
         "</div>" +
         '<div class="metaWrap">' +
-          "<h2>" + g.name + "</h2>" +
+          "<h2>" + escapeHtml(g.name) + "</h2>" +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
       "</a>"
@@ -199049,6 +199120,7 @@
             '<h2 class="title">' + escapeHtml(g.name) + "</h2>" +
             bagLabelHtml(g.slug) +
             buildMetaBar(g, selectedCount) +
+            gamePageDescHtml(g) +
             '<div id="first-player-slot">' + firstPlayerHtml(g) + "</div>" +
             '<p class="first-player-actions"><button type="button" class="first-player-open" id="first-player-open">Pick a first player</button></p>' +
           "</div>" +
@@ -200030,12 +200102,12 @@
     var sub = bits.join(" \u2022 ");
     var blurb = pickBlurbText(g);
     var card = (
-      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '">' +
+      '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
           '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
         "</div>" +
         '<div class="metaWrap">' +
-          "<h2>" + g.name + "</h2>" +
+          "<h2>" + escapeHtml(g.name) + "</h2>" +
           (sub ? '<p class="sub">' + sub + "</p>" : "") +
         "</div>" +
         '<div class="list-picker">' +
@@ -201075,6 +201147,12 @@
     if (desc) return desc;
     return picker.blurb ? String(picker.blurb).trim() : "";
   }
+  function gamePageDescHtml(game) {
+    var picker = game && game.picker;
+    var desc = picker && picker.desc ? String(picker.desc).trim() : "";
+    if (!desc) return "";
+    return '<p class="detail-desc">' + escapeHtml(desc) + "</p>";
+  }
   function pickCountSlot(game) {
     var box = pickPlayersBox(game);
     if (box) {
@@ -201217,7 +201295,7 @@
       '<a class="pick-card-link" href="' + escapeHtml(gamePath(game.slug)) + '">' +
         '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(game.slug)) + '">' +
         '<span class="pick-card-body">' +
-          '<span class="pick-name">' + escapeHtml(game.name) + "</span>" +
+          '<span class="pick-name" title="' + escapeHtml(game.name) + '">' + escapeHtml(game.name) + "</span>" +
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
           '<span class="pick-meta pick-tags">' + pickMetaHtml(tags) + "</span>" +
           '<span class="pick-meta pick-ratings">' + pickMetaHtml(ratings) + "</span>" +
@@ -201832,7 +201910,7 @@
           '<a class="pick-result-link" href="' + escapeHtml(gamePath(row.slug)) + '">' +
             '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(row.slug)) + '">' +
             '<span class="pick-result-copy">' +
-              '<span class="pick-name">' + escapeHtml(name) + "</span>" +
+              '<span class="pick-name" title="' + escapeHtml(name) + '">' + escapeHtml(name) + "</span>" +
               '<span class="pick-result-count">' + escapeHtml(count) + "</span>" +
               '<span class="pick-result-names">' + escapeHtml(row.names.join(", ")) + "</span>" +
             "</span>" +
