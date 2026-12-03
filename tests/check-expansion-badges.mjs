@@ -169,7 +169,13 @@ for (const game of Object.values(games)) {
     assert(!/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(htmlRow), game.slug + " prints an owner");
     assert(!htmlRow.includes("<img"), game.slug + " badge uses a thumbnail");
     assert(!htmlRow.includes("covers/expansions/"), game.slug + " badge hotlinks a cover");
-    assert(htmlRow.includes("card-exp-glyph"), game.slug + " badge is missing the generic mark");
+    const limit = who && game.slug === "azul" ? 3 : 4;
+    const shown = api.visibleExpansionList(game, who).slice(0, limit);
+    const sourced = shown.filter((exp) => exp.symbolSource);
+    const plain = shown.filter((exp) => !exp.symbolSource);
+    if (sourced.length) assert(htmlRow.includes("card-exp-symbol"), game.slug + " hid a sourced symbol");
+    if (plain.length) assert(htmlRow.includes("card-exp-glyph"), game.slug + " hid the generic mark");
+    if (!sourced.length) assert(!htmlRow.includes("card-exp-symbol"), game.slug + " drew a symbol without a source");
   }
 }
 
@@ -179,8 +185,11 @@ for (const game of Object.values(json.enrich || {})) {
     assert(Object.prototype.hasOwnProperty.call(exp, "symbolSource"), (game.bggId || exp.name) + " missing symbolSource");
     const source = exp.symbolSource;
     assert(source === null || /^https:\/\//.test(String(source)), exp.name + " symbolSource " + source);
-    if (source) assert(typeof exp.symbol === "string" && /<(path|circle|rect|polygon|polyline|line|ellipse|g)\b/.test(exp.symbol), exp.name + " sourced symbol is not svg");
-    if (!source) assert(exp.symbol == null, exp.name + " has a symbol without a source");
+    if (source) {
+      assert(typeof exp.symbol === "string" && /<(path|circle|rect|polygon|polyline|line|ellipse|g)\b/.test(exp.symbol), exp.name + " sourced symbol is not svg");
+      assert(exp.symbol.includes("currentColor"), exp.name + " symbol is not single-color");
+    }
+    if (!source) assert(exp.symbol == null && exp.symbolBox == null, exp.name + " has a symbol without a source");
   }
 }
 const drawn = api.cardExpansionsHtml({
@@ -194,12 +203,27 @@ const drawn = api.cardExpansionsHtml({
 assert(drawn.includes("<circle"), "a sourced symbol is drawn");
 assert(drawn.includes("card-exp-glyph"), "an unsourced expansion keeps the generic mark");
 assert(!html.includes("covers/expansions/"), "thumbnail files are still referenced");
-assert(games["everdell-the-complete-collection"].expansions.every((exp) => exp.symbolSource === null), "Everdell symbols are unverified");
-assert(games["moonrakers-titan-edition"].expansions.every((exp) => exp.symbolSource === null), "Titan symbols are unverified");
+const everdellIds = ["289057", "259996", "289056", "332390", "332397", "297973", "297972", "261142"];
+const everdellSource = "https://boardgamegeek.com/thread/2963938/article/41089713#41089713";
+for (const exp of games["everdell-the-complete-collection"].expansions) {
+  assert(everdellIds.includes(String(exp.bggId)), "unexpected Everdell expansion " + exp.name);
+  assert(exp.symbolSource === everdellSource, exp.name + " source");
+  assert(api.cardExpansionsHtml({ name: "Sample", slug: "sample", expansions: [exp, { name: "Other", symbolSource: null }] }, null, "list").includes("card-exp-symbol"), exp.name + " does not draw");
+}
+const titanExps = games["moonrakers-titan-edition"].expansions;
+const vanguard = titanExps.find((exp) => /Vanguard/.test(exp.name));
+assert(vanguard && vanguard.symbolSource === null && vanguard.symbol == null, "Vanguard stays generic");
+const moonSource = "https://boardgamegeek.com/filepage/251303/key-for-each-of-the-expansions";
+for (const exp of titanExps) {
+  if (exp === vanguard) continue;
+  assert(exp.symbolSource === moonSource, exp.name + " moon source");
+  assert(exp.symbolBox && exp.symbolBox !== "0 0 20 20", exp.name + " keeps a wide mark");
+}
+assert(games.azul.expansions.every((exp) => exp.symbolSource === null), "other games stay generic");
 
 let versionHits = "";
 try {
-  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.69"], {
+  versionHits = execFileSync("rg", ["-n", "--glob", "!.git", "2026\\.11\\.21\\.69|2026\\.11\\.21\\.70"], {
     cwd: root,
     encoding: "utf8"
   });

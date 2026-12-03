@@ -181,6 +181,7 @@ function withoutSymbolFields(entry) {
   for (const exp of copy.expansions || []) {
     if (!exp || typeof exp !== "object") continue;
     delete exp.symbol;
+    delete exp.symbolBox;
     delete exp.symbolSource;
   }
   return copy;
@@ -212,7 +213,7 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "69"].join(".");
+const previousVersion = ["2026", "11", "21", "70"].join(".");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -231,9 +232,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "69"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "70"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes("2026.11.21.70") || text.includes("2026\\.11\\.21\\.70"), file + " missing .70");
+  assert(text.includes("2026.11.21.71") || text.includes("2026\\.11\\.21\\.71"), file + " missing .70");
 }
 
 if (failures.length) {

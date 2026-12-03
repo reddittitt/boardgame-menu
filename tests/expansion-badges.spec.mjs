@@ -21,6 +21,19 @@ function card(page, slug) {
   return page.locator('a.card[href="/game/' + slug + '/"]');
 }
 
+async function revealMore(card) {
+  const more = card.locator(".card-exp-more");
+  if (await more.count()) {
+    await more.evaluate((el) => {
+      const tip = document.createElement("span");
+      tip.setAttribute("data-shot-tip", "1");
+      tip.textContent = el.getAttribute("title");
+      tip.style.cssText = "display:block;margin-top:6px;font-size:12px;font-weight:650;line-height:1.35;white-space:normal;color:inherit;";
+      (el.closest("a.card") || el.parentElement).appendChild(tip);
+    });
+  }
+}
+
 async function finishCardFade(page) {
   await page.evaluate(() => {
     document.querySelectorAll(".fade-in").forEach((el) => {
@@ -76,7 +89,8 @@ test("catalog, lists, and picker show expansion badges", async ({ page }, testIn
   ]);
   await expect(ever.locator(".card-exps")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
   await expect(ever.locator(".card-exp img")).toHaveCount(0);
-  await expect(ever.locator(".card-exp-glyph").first()).toBeVisible();
+  await expect(ever.locator(".card-exp-symbol").first()).toBeVisible();
+  await expect(ever.locator(".card-exp-glyph")).toHaveCount(0);
   await chipsStayInCard(ever);
   await noPageOverflow(page);
 
@@ -88,6 +102,7 @@ test("catalog, lists, and picker show expansion badges", async ({ page }, testIn
   for (const name of ["Binding Ties", "Overload", "Nomad", "Moonrakers: Intrepid", "Moonrakers: Vanguard Micro-expansion"]) {
     expect(titanNames).toContain(name);
   }
+  await expect(titan.locator(".card-exp-symbol").first()).toBeVisible();
   await expect(titan.locator(".card-exp-more")).toHaveCount(1);
   await chipsStayInCard(titan);
   await noPageOverflow(page);
@@ -125,10 +140,12 @@ test("catalog, lists, and picker show expansion badges", async ({ page }, testIn
   await page.goto("/#/?q=Everdell%3A%20The%20Complete%20Collection");
   await waitForList(page);
   await finishCardFade(page);
+  if (shot === "390") await revealMore(card(page, "everdell-the-complete-collection"));
   await page.screenshot({ path: ARTIFACTS + "/expansions-everdell-" + shot + ".png" });
   await page.goto("/#/?q=Moonrakers%3A%20Titan");
   await waitForList(page);
   await finishCardFade(page);
+  if (shot === "390") await revealMore(card(page, "moonrakers-titan-edition"));
   await page.screenshot({ path: ARTIFACTS + "/expansions-titan-" + shot + ".png" });
   await page.goto("/#/pick?who=cody");
   const shotEver = page.locator('[data-pick-slug="everdell-the-complete-collection"]');
@@ -206,5 +223,11 @@ test("dark theme keeps expansion chips readable", async ({ page }, testInfo) => 
   expect(colors.border).not.toBe("rgba(0, 0, 0, 0)");
   await noPageOverflow(page);
   const suffix = testInfo.project.name === "phone" ? "390" : "1280";
+  if (suffix === "390") await revealMore(card(page, "everdell-the-complete-collection"));
   await page.screenshot({ path: ARTIFACTS + "/expansions-everdell-dark-" + suffix + ".png" });
+  await page.goto("/#/?q=Moonrakers%3A%20Titan");
+  await waitForList(page);
+  await finishCardFade(page);
+  if (suffix === "390") await revealMore(card(page, "moonrakers-titan-edition"));
+  await page.screenshot({ path: ARTIFACTS + "/expansions-titan-dark-" + suffix + ".png" });
 });
