@@ -79,6 +79,17 @@ function updatedStamp() {
   return new Date().toISOString();
 }
 
+function cellText(v) {
+  if (v instanceof Date) {
+    return Utilities.formatDate(v, SpreadsheetApp.getActive().getSpreadsheetTimeZone(), "yyyy-MM-dd");
+  }
+  return String(v == null ? "" : v);
+}
+
+function cellStamp(v) {
+  return v instanceof Date ? v.toISOString() : String(v == null ? "" : v);
+}
+
 function doGet(e) {
   return emit(handleGet(e || {}));
 }
@@ -287,6 +298,7 @@ function sheet(name, headers) {
   var sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
+    sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).setNumberFormat("@");
     sh.appendRow(headers);
     return sh;
   }
@@ -308,9 +320,9 @@ function locate(sh, eventId, id, editKey, collapseEmptyId) {
   var keyRow = 0;
   var i;
   for (i = 1; i < values.length; i++) {
-    var rowEvent = String(values[i][0] || "");
-    var rowId = String(values[i][1] || "");
-    var rowKey = String(values[i][2] || "");
+    var rowEvent = cellText(values[i][0]);
+    var rowId = cellText(values[i][1]);
+    var rowKey = cellText(values[i][2]);
     if (id && rowId === id) {
       if (rowEvent !== eventId || rowKey !== editKey) return { error: "That can't be edited from this device." };
       return { row: i + 1 };
@@ -342,7 +354,7 @@ function saveRsvp(eventId, body) {
   var rowId = id.value || newId();
   if (found.row) {
     var existing = valuesOf(sh)[found.row - 1];
-    rowId = String(existing[1] || rowId);
+    rowId = cellText(existing[1]) || rowId;
   }
   var record = [eventId, rowId, key.value, family.value, adults, kids, status, note.value, new Date().toISOString()];
   if (found.row) writeRow(sh, found.row, record);
@@ -369,7 +381,7 @@ function saveFood(eventId, body) {
   var rowId = id.value || newId();
   if (found.row) {
     var existing = valuesOf(sh)[found.row - 1];
-    rowId = String(existing[1] || rowId);
+    rowId = cellText(existing[1]) || rowId;
   }
   var record = [eventId, rowId, key.value, itemId, name.value, bringing.value, quantity, new Date().toISOString()];
   if (found.row) writeRow(sh, found.row, record);
@@ -444,11 +456,11 @@ function locateTable(sh, eventId, tableId) {
   var values = valuesOf(sh);
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (String(values[i][1] || "") !== tableId) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (cellText(values[i][1]) !== tableId) continue;
     return {
       row: i + 1,
-      editKey: String(values[i][2] || ""),
+      editKey: cellText(values[i][2]),
       game: String(values[i][3] || ""),
       startTime: String(values[i][4] || ""),
       seats: Number(values[i][5]) || 0,
@@ -657,7 +669,7 @@ function voterCount(sh, eventId) {
   var n = 0;
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") === eventId && values[i][1]) n += 1;
+    if (cellText(values[i][0]) === eventId && cellText(values[i][1])) n += 1;
   }
   return n;
 }
@@ -667,8 +679,8 @@ function nameTaken(sh, eventId, name, editKey) {
   var target = String(name || "").toLowerCase();
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (String(values[i][2] || "") === editKey) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (cellText(values[i][2]) === editKey) continue;
     if (String(values[i][3] || "").toLowerCase() === target) return true;
   }
   return false;
@@ -679,13 +691,13 @@ function publicVotes(eventId) {
   var out = [];
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (!values[i][1]) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (!cellText(values[i][1])) continue;
     out.push({
-      id: String(values[i][1]),
+      id: cellText(values[i][1]),
       name: String(values[i][3] || ""),
       picks: parseStoredPicks(values[i][4]),
-      updated: String(values[i][5] || "")
+      updated: cellStamp(values[i][5])
     });
   }
   out.sort(function (a, b) {
@@ -728,7 +740,7 @@ function saveVote(eventId, body) {
   var rowId = id.value || newId();
   if (found.row) {
     var existing = valuesOf(sh)[found.row - 1];
-    rowId = String(existing[1] || rowId);
+    rowId = cellText(existing[1]) || rowId;
   }
   var record = [eventId, rowId, key.value, name.value, JSON.stringify(picks.value), updatedStamp()];
   if (found.row) writeRow(sh, found.row, record);
@@ -766,12 +778,12 @@ function publicTables(eventId) {
   var out = [];
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (!values[i][1]) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (!cellText(values[i][1])) continue;
     var seats = Number(values[i][5]) || 0;
     var players = publicPlayers(parsePlayers(values[i][6]));
     out.push({
-      id: String(values[i][1]),
+      id: cellText(values[i][1]),
       game: String(values[i][3] || ""),
       startTime: String(values[i][4] || ""),
       seats: seats,
@@ -791,10 +803,10 @@ function publicRsvps(eventId) {
   var out = [];
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (!values[i][1]) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (!cellText(values[i][1])) continue;
     out.push({
-      id: String(values[i][1]),
+      id: cellText(values[i][1]),
       family: String(values[i][3] || ""),
       adults: Number(values[i][4]) || 0,
       kids: Number(values[i][5]) || 0,
@@ -810,10 +822,10 @@ function publicFood(eventId) {
   var out = [];
   var i;
   for (i = 1; i < values.length; i++) {
-    if (String(values[i][0] || "") !== eventId) continue;
-    if (!values[i][1]) continue;
+    if (cellText(values[i][0]) !== eventId) continue;
+    if (!cellText(values[i][1])) continue;
     out.push({
-      id: String(values[i][1]),
+      id: cellText(values[i][1]),
       itemId: String(values[i][3] || ""),
       name: String(values[i][4] || ""),
       bringing: String(values[i][5] || ""),

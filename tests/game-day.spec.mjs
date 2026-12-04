@@ -1286,3 +1286,87 @@ test("voter names in the counts cannot inject markup", async function ({ page })
   expect(html).toContain("Sam&lt;img/src=x&gt;");
   expect(html).not.toContain("<img");
 });
+
+const UNCONFIRMED = "We couldn't confirm your vote saved. Please try again in a minute.";
+
+function voteBody(votes) {
+  return {
+    ok: true,
+    eventId: "2026-12-19",
+    open: true,
+    closesAt: "2026-12-19T14:00",
+    closesLabel: "2:00 PM ET",
+    votes: votes
+  };
+}
+
+test("a save response with no vote does not say hearts saved", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.clock.install();
+  const seen = { posts: 0, confirmGets: 0 };
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    if (req.method() === "POST") {
+      seen.posts += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify(voteBody([]))
+      });
+      return;
+    }
+    if (seen.posts > 0 && req.method() === "GET" && new URL(req.url()).searchParams.get("view") === "votes") {
+      seen.confirmGets += 1;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-error")).toHaveText(UNCONFIRMED);
+  await expect(page.locator("#gd-vote-status")).not.toHaveText("Hearts saved.");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#gd-vote-counts")).not.toContainText("Alex");
+  const stored = await page.evaluate(function () { return localStorage.getItem("bgq-gameday-vote-2026-12-19"); });
+  expect(stored).toBeNull();
+  expect(seen.posts).toBe(1);
+  expect(seen.confirmGets).toBe(1);
+});
+
+test("a save response that includes the vote says hearts saved", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.clock.install();
+  const id = hexId(21);
+  let posts = 0;
+  let getsAfter = 0;
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    if (req.method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify(voteBody([{ id: id, name: "Alex", picks: ["azul"] }]))
+      });
+      return;
+    }
+    if (posts > 0 && req.method() === "GET") getsAfter += 1;
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-status")).toHaveText("Hearts saved.");
+  await expect(page.locator("#gd-vote-error")).toHaveText("");
+  const stored = await page.evaluate(function () { return localStorage.getItem("bgq-gameday-vote-2026-12-19"); });
+  expect(stored).toBe(id);
+  expect(posts).toBe(1);
+  expect(getsAfter).toBe(0);
+});

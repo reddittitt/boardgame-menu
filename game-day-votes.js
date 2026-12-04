@@ -269,6 +269,27 @@
     });
   }
 
+  var UNCONFIRMED_VOTE = "We couldn't confirm your vote saved. Please try again in a minute.";
+
+  function confirmSaved(result, id, name) {
+    if (!result || result.ok !== true) return false;
+    var votes = result.votes || [];
+    var wantedId = String(id || "");
+    var wantedName = cleanVoterName(name).toLowerCase();
+    var i;
+    for (i = 0; i < votes.length; i++) {
+      var row = votes[i] || {};
+      if (wantedId && String(row.id || "") === wantedId) return true;
+      var rowName = cleanVoterName(row.name).toLowerCase();
+      if (wantedName && rowName === wantedName) return true;
+    }
+    return false;
+  }
+
+  function unconfirmedVote() {
+    return { ok: false, error: UNCONFIRMED_VOTE, unconfirmed: true };
+  }
+
   function postVote(fetchFn, endpoint, payload, fallback, picksMax) {
     var url = String(endpoint || "").trim();
     if (!endpointOpen(url)) return Promise.resolve({ ok: false, error: "Voting isn't open yet." });
@@ -281,7 +302,7 @@
     }).then(function (res) {
       return readBody(res, fallback);
     }).then(function (data) {
-      if (!data || data.ok === false) return { ok: false, error: (data && data.error) || fallback };
+      if (!data || data.ok !== true) return { ok: false, error: (data && data.error) || fallback };
       return withParsed(data, payload.eventId, picksMax);
     }).catch(function () {
       return { ok: false, error: fallback };
@@ -321,7 +342,14 @@
       editKey: editKey,
       name: name,
       picks: picks
-    }, "That didn't save. Check the connection and try again.", cap);
+    }, "That didn't save. Check the connection and try again.", cap).then(function (result) {
+      if (!result || result.ok !== true) return result;
+      if (confirmSaved(result, id, name)) return result;
+      return loadVotes(fetchFn, endpoint, eventId, null, cap).then(function (loaded) {
+        if (confirmSaved(loaded, id, name)) return loaded;
+        return unconfirmedVote();
+      });
+    });
   }
 
   /* closesAt is an Eastern Time wall clock, "YYYY-MM-DDTHH:mm".
@@ -404,7 +432,14 @@
       eventId: eventId,
       id: id,
       editKey: editKey
-    }, "That didn't save. Check the connection and try again.", resolvePickCap(source.picksMax));
+    }, "That didn't save. Check the connection and try again.", resolvePickCap(source.picksMax)).then(function (result) {
+      if (!result || result.ok !== true) return result;
+      if (!confirmSaved(result, id, "")) return result;
+      return loadVotes(fetchFn, endpoint, eventId, null, resolvePickCap(source.picksMax)).then(function (loaded) {
+        if (loaded && loaded.ok === true && !confirmSaved(loaded, id, "")) return loaded;
+        return unconfirmedVote();
+      });
+    });
   }
 
   root.GameDayVotes = {
@@ -418,6 +453,7 @@
     rememberVote: rememberVote,
     forgetVote: forgetVote,
     loadVotes: loadVotes,
+    confirmSaved: confirmSaved,
     saveVote: saveVote,
     clearVote: clearVote,
     etWallMillis: etWallMillis,

@@ -686,6 +686,167 @@ function checkVotes() {
   assert(/votePicks:\s*8/.test(gs), "game day pick cap stays 8");
   assert(/voters:\s*40/.test(gs), "voter cap stays 40");
   assert(gs.includes('"2027-01-18": 100'), "vacation event allows 100 hearts");
+  assert(gs.includes('setNumberFormat("@")'), "new sheets are plain text");
+  assert(gs.includes("function cellText(") && gs.includes("function cellStamp("), "dates are read through cellText");
+}
+
+function isDateCell(value) {
+  return Object.prototype.toString.call(value) === "[object Date]";
+}
+
+function checkSheetDates() {
+  ["2026-12-19", "2027-01-18"].forEach(function (date) {
+    const backend = createBackend();
+    const now = date === "2027-01-18" ? etMillis("2026-12-04", "12:00") : etMillis(date, "10:00");
+    backend.setNow(now);
+    const key = "c".repeat(32);
+    const other = "d".repeat(32);
+    const created = backend.post({
+      op: "vote",
+      eventId: date,
+      id: id(1),
+      editKey: key,
+      name: "Sam",
+      picks: ["azul", "jaipur"]
+    });
+    assert(created.ok === true && created.votes.length === 1 && created.votes[0].id === id(1), date + " vote post " + JSON.stringify(created));
+    assert(created.votes[0].name === "Sam" && created.votes[0].picks.join(",") === "azul,jaipur", date + " vote fields");
+    assert(isDateCell(backend.peek("Votes", 2, 1)), date + " event id is stored as a Date");
+    assert(isDateCell(backend.peek("Votes", 2, 6)), date + " updated is stored as a Date");
+    assert(backend.textFormat("Votes") === true, date + " votes tab is plain text");
+    const got = backend.getVotes(date);
+    assert(got.ok === true && got.votes.length === 1 && got.votes[0].id === id(1) && got.votes[0].name === "Sam", date + " vote get " + JSON.stringify(got));
+    const again = backend.post({
+      op: "vote",
+      eventId: date,
+      id: id(1),
+      editKey: key,
+      name: "Sam",
+      picks: ["jaipur"]
+    });
+    assert(again.ok === true && again.votes.length === 1 && again.votes[0].id === id(1) && again.votes[0].picks[0] === "jaipur", date + " second save is one row " + JSON.stringify(again));
+    const taken = backend.post({
+      op: "vote",
+      eventId: date,
+      id: id(2),
+      editKey: other,
+      name: "sam",
+      picks: ["azul"]
+    });
+    assert(taken.ok === false && taken.error === "That name is taken. Add a last initial.", date + " name taken " + JSON.stringify(taken));
+    assert(backend.getVotes(date).votes.length === 1, date + " taken name was not stored");
+    const cleared = backend.post({ op: "unvote", eventId: date, id: id(1), editKey: key });
+    assert(cleared.ok === true && cleared.votes.length === 0, date + " unvote " + JSON.stringify(cleared));
+    assert(backend.getVotes(date).votes.length === 0, date + " unvote get");
+    let n = 0;
+    for (; n < 40; n++) {
+      const row = backend.post({
+        op: "vote",
+        eventId: date,
+        id: id(100 + n),
+        editKey: id(400 + n),
+        name: "Voter " + n,
+        picks: ["azul"]
+      });
+      if (!row.ok) failures.push(date + " voter cap tripped early at " + n + " " + JSON.stringify(row));
+    }
+    const full = backend.post({
+      op: "vote",
+      eventId: date,
+      id: id(900),
+      editKey: id(901),
+      name: "Extra",
+      picks: ["jaipur"]
+    });
+    assert(full.ok === false && full.error === "Voting is full for this game day.", date + " 41st voter " + JSON.stringify(full));
+    assert(backend.getVotes(date).votes.length === 40, date + " full list stays at 40");
+
+    const rsvpRow = backend.post({
+      op: "rsvp",
+      eventId: date,
+      id: id(11),
+      editKey: key,
+      family: "The Garcias",
+      adults: 2,
+      kids: 1,
+      status: "going",
+      note: "We'll bring a game"
+    });
+    assert(rsvpRow.ok === true && rsvpRow.rsvps.length === 1 && rsvpRow.rsvps[0].family === "The Garcias", date + " rsvp " + JSON.stringify(rsvpRow));
+    assert(isDateCell(backend.peek("RSVPs", 2, 1)), date + " rsvp event id is a Date");
+    assert(backend.textFormat("RSVPs") === true, date + " rsvp tab is plain text");
+    const rsvpAgain = backend.post({
+      op: "rsvp",
+      eventId: date,
+      id: id(11),
+      editKey: key,
+      family: "The Garcias",
+      adults: 4,
+      kids: 1,
+      status: "going",
+      note: "Running late"
+    });
+    assert(rsvpAgain.ok === true && rsvpAgain.rsvps.length === 1 && rsvpAgain.rsvps[0].adults === 4, date + " rsvp updates one row");
+    assert(backend.get(date).rsvps.length === 1 && backend.get(date).rsvps[0].note === "Running late", date + " rsvp get");
+
+    const food = backend.post({
+      op: "food",
+      eventId: date,
+      id: id(12),
+      editKey: key,
+      itemId: "drinks",
+      name: "The Garcias",
+      bringing: "seltzer",
+      quantity: 12
+    });
+    assert(food.ok === true && food.food.length === 1 && food.food[0].quantity === 12, date + " food " + JSON.stringify(food));
+    assert(isDateCell(backend.peek("Food", 2, 1)), date + " food event id is a Date");
+    assert(backend.textFormat("Food") === true, date + " food tab is plain text");
+    const foodAgain = backend.post({
+      op: "food",
+      eventId: date,
+      id: id(12),
+      editKey: key,
+      itemId: "drinks",
+      name: "The Garcias",
+      bringing: "water",
+      quantity: 18
+    });
+    assert(foodAgain.ok === true && foodAgain.food.length === 1 && foodAgain.food[0].bringing === "water", date + " food updates one row");
+    assert(backend.get(date).food.length === 1, date + " food get");
+
+    const table = backend.post({
+      op: "nominate",
+      eventId: date,
+      id: id(13),
+      playerId: id(14),
+      editKey: key,
+      game: "Azul",
+      startTime: "15:30",
+      seats: 4,
+      name: "Alex",
+      experience: "played"
+    });
+    assert(table.ok === true && table.tables.length === 1 && table.tables[0].id === id(13) && table.tables[0].game === "Azul", date + " table " + JSON.stringify(table));
+    assert(isDateCell(backend.peek("Tables", 2, 1)), date + " table event id is a Date");
+    assert(backend.textFormat("Tables") === true, date + " tables tab is plain text");
+    const snap = backend.get(date);
+    assert(snap.tables.length === 1 && snap.tables[0].players.length === 1 && snap.tables[0].players[0].name === "Alex", date + " table get");
+    assert(!Object.prototype.hasOwnProperty.call(snap, "votes"), date + " snapshot has no votes");
+  });
+
+  const raw = createBackend({ raw: true });
+  raw.setNow(etMillis("2026-12-19", "10:00"));
+  const rawVote = raw.post({
+    op: "vote",
+    eventId: "2026-12-19",
+    id: id(1),
+    editKey: "c".repeat(32),
+    name: "Sam",
+    picks: ["azul"]
+  });
+  assert(rawVote.ok === true && rawVote.votes.length === 1 && rawVote.votes[0].id === id(1), "raw mode still returns the vote");
+  assert(typeof raw.peek("Votes", 2, 1) === "string" && raw.peek("Votes", 2, 1) === "2026-12-19", "raw mode keeps the event id string");
 }
 
 const page = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
@@ -697,7 +858,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.85"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.86"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -804,6 +965,7 @@ checkBallot(loadGameDay());
 checkScript();
 checkTableScript();
 checkVotes();
+checkSheetDates();
 
 if (failures.length) {
   console.error(failures.join("\n\n"));

@@ -298,6 +298,235 @@ api.forgetVote(storage, "2026-12-19");
 assert(api.storedVoteId(storage, "2026-12-19") === "", "forget vote id");
 assert(api.deviceKey(storage) === seeded, "clearing a vote keeps the device key");
 
+const UNCONFIRMED = "We couldn't confirm your vote saved. Please try again in a minute.";
+const voteId = "cd".repeat(16);
+
+function jsonFetch(handler) {
+  return function (url, options) {
+    const method = options && options.method ? options.method : "GET";
+    const href = String(url || "");
+    if (href.indexOf("script.google") !== -1) throw new Error("refusing live endpoint");
+    const payload = handler(href, options || {}, method);
+    return Promise.resolve({
+      text: function () { return Promise.resolve(JSON.stringify(payload)); }
+    });
+  };
+}
+
+const emptyCalls = [];
+const emptySaved = await api.saveVote(jsonFetch(function (url, options, method) {
+  emptyCalls.push({ method: method, cache: options.cache, credentials: options.credentials });
+  return {
+    ok: true,
+    eventId: "2026-12-19",
+    votes: [],
+    open: true,
+    closesAt: "2026-12-19T14:00",
+    closesLabel: "2:00 PM ET"
+  };
+}), FAKE, { eventId: "2026-12-19", editKey: seeded, name: "Sam", picks: ["azul"] });
+assert(emptySaved.ok === false && emptySaved.unconfirmed === true && emptySaved.error === UNCONFIRMED, "ok with no vote is not saved " + JSON.stringify(emptySaved));
+assert(emptyCalls.length === 2 && emptyCalls[0].method === "POST" && emptyCalls[1].method === "GET", "empty save does one confirm GET " + JSON.stringify(emptyCalls));
+assert(emptyCalls[1].cache === "no-store" && emptyCalls[1].credentials === "omit", "confirm GET is read-only");
+assert(!emptyCalls[1].method || emptyCalls[1].method === "GET", "confirm is not a second POST");
+const quiet = memoryStorage();
+assert(api.storedVoteId(quiet, "2026-12-19") === "", "unconfirmed save does not write a vote id");
+
+let missingCalls = 0;
+const missingOk = await api.saveVote(jsonFetch(function () {
+  missingCalls += 1;
+  return { eventId: "2026-12-19", votes: [{ id: voteId, name: "Sam", picks: ["azul"] }], open: true };
+}), FAKE, { eventId: "2026-12-19", editKey: seeded, name: "Sam", picks: ["azul"] });
+assert(missingOk.ok === false && missingOk.unconfirmed !== true, "missing ok is not success " + JSON.stringify(missingOk));
+assert(missingCalls === 1, "missing ok does not confirm with a GET");
+
+const presentCalls = [];
+const present = await api.saveVote(jsonFetch(function (url, options, method) {
+  presentCalls.push(method);
+  return {
+    ok: true,
+    eventId: "2026-12-19",
+    open: true,
+    closesAt: "2026-12-19T14:00",
+    closesLabel: "2:00 PM ET",
+    votes: [{ id: voteId, name: "Sam", picks: ["azul"] }]
+  };
+}), FAKE, { eventId: "2026-12-19", editKey: seeded, name: "Sam", picks: ["azul"] });
+assert(present.ok === true && present.votes.length === 1 && present.votes[0].id === voteId, "ok with the vote succeeds " + JSON.stringify(present));
+assert(presentCalls.join(",") === "POST", "a confirmed save does not GET");
+assert(api.confirmSaved(present, "", "sam") === true, "confirmSaved matches the name");
+assert(api.confirmSaved({ ok: true, votes: [] }, voteId, "Sam") === false, "confirmSaved rejects an empty list");
+
+let recoveredCalls = 0;
+const recovered = await api.saveVote(jsonFetch(function (url, options, method) {
+  recoveredCalls += 1;
+  if (method === "POST") {
+    return { ok: true, eventId: "2026-12-19", votes: [], open: true, closesAt: "2026-12-19T14:00", closesLabel: "2:00 PM ET" };
+  }
+  return {
+    ok: true,
+    eventId: "2026-12-19",
+    open: true,
+    closesAt: "2026-12-19T14:00",
+    closesLabel: "2:00 PM ET",
+    votes: [{ id: voteId, name: "Sam", picks: ["azul"] }]
+  };
+}), FAKE, { eventId: "2026-12-19", editKey: seeded, name: "Sam", picks: ["azul"] });
+assert(recovered.ok === true && recovered.votes[0].id === voteId, "a follow-up GET can confirm the save");
+assert(recoveredCalls === 2, "recovery is one GET");
+
+const clearGone = [];
+const clearOk = await api.clearVote(jsonFetch(function (url, options, method) {
+  clearGone.push(method);
+  return { ok: true, eventId: "2026-12-19", votes: [], open: true };
+}), FAKE, { eventId: "2026-12-19", id: voteId, editKey: seeded });
+assert(clearOk.ok === true && clearOk.votes.length === 0, "clear succeeds when the vote is gone");
+assert(clearGone.join(",") === "POST", "a confirmed clear does not GET");
+
+const clearStuck = [];
+const clearMissing = await api.clearVote(jsonFetch(function (url, options, method) {
+  clearStuck.push(method);
+  return { ok: true, eventId: "2026-12-19", votes: [{ id: voteId, name: "Sam", picks: ["azul"] }], open: true };
+}), FAKE, { eventId: "2026-12-19", id: voteId, editKey: seeded });
+assert(clearMissing.ok === false && clearMissing.unconfirmed === true && clearMissing.error === UNCONFIRMED, "clear stays unconfirmed while the vote remains");
+assert(clearStuck.join(",") === "POST,GET", "stuck clear does one GET");
+
+function hex(n) {
+  return n.toString(16).padStart(32, "0");
+}
+
+for (const date of ["2026-12-19", "2027-01-18"]) {
+  const local = createBackend();
+  const now = date === "2027-01-18" ? etMillis("2026-12-04", "12:00") : etMillis(date, "10:00");
+  local.setNow(now);
+  const sheetCalls = [];
+  function sheetFetch(url, options) {
+    const href = String(url || "");
+    if (href.indexOf("script.google") !== -1 || href.indexOf(liveId) !== -1) throw new Error("refusing live endpoint");
+    sheetCalls.push(options && options.method ? options.method : "GET");
+    const method = options && options.method ? options.method : "GET";
+    let payload;
+    if (method === "GET") {
+      const parsedUrl = new URL(href);
+      const eventId = parsedUrl.searchParams.get("event") || "";
+      payload = parsedUrl.searchParams.get("view") === "votes" ? local.getVotes(eventId) : local.get(eventId);
+    } else {
+      payload = local.post(JSON.parse(options.body));
+    }
+    return Promise.resolve({ text: function () { return Promise.resolve(JSON.stringify(payload)); } });
+  }
+  const keyA = "e".repeat(32);
+  const keyB = "f".repeat(32);
+  const first = await api.saveVote(sheetFetch, FAKE, {
+    eventId: date,
+    id: hex(1),
+    editKey: keyA,
+    name: "Sam",
+    picks: ["azul"]
+  });
+  assert(first.ok === true && first.votes.length === 1 && first.votes[0].name === "Sam" && first.votes[0].id === hex(1), date + " client vote " + JSON.stringify(first));
+  const listed = await api.loadVotes(sheetFetch, FAKE, date);
+  assert(listed.ok === true && listed.votes.length === 1 && listed.votes[0].id === hex(1), date + " client get");
+  const second = await api.saveVote(sheetFetch, FAKE, {
+    eventId: date,
+    id: hex(1),
+    editKey: keyA,
+    name: "Sam",
+    picks: ["jaipur"]
+  });
+  assert(second.ok === true && second.votes.length === 1 && second.votes[0].picks[0] === "jaipur" && second.votes[0].id === hex(1), date + " client updates one row " + JSON.stringify(second));
+  const taken = await api.saveVote(sheetFetch, FAKE, {
+    eventId: date,
+    id: hex(2),
+    editKey: keyB,
+    name: "sam",
+    picks: ["azul"]
+  });
+  assert(taken.ok === false && taken.error === "That name is taken. Add a last initial." && taken.unconfirmed !== true, date + " client name taken " + JSON.stringify(taken));
+  const removed = await api.clearVote(sheetFetch, FAKE, { eventId: date, id: hex(1), editKey: keyA });
+  assert(removed.ok === true && removed.votes.length === 0, date + " client unvote " + JSON.stringify(removed));
+  for (let n = 0; n < 40; n++) {
+    const row = await api.saveVote(sheetFetch, FAKE, {
+      eventId: date,
+      id: hex(100 + n),
+      editKey: hex(400 + n),
+      name: "Voter " + n,
+      picks: ["azul"]
+    });
+    if (!row.ok) failures.push(date + " client cap tripped early at " + n + " " + JSON.stringify(row));
+  }
+  const extra = await api.saveVote(sheetFetch, FAKE, {
+    eventId: date,
+    id: hex(900),
+    editKey: hex(901),
+    name: "Extra",
+    picks: ["jaipur"]
+  });
+  assert(extra.ok === false && extra.error === "Voting is full for this game day.", date + " client 41st " + JSON.stringify(extra));
+  const rsvpRow = local.post({
+    op: "rsvp",
+    eventId: date,
+    id: hex(11),
+    editKey: keyA,
+    family: "The Garcias",
+    adults: 2,
+    kids: 1,
+    status: "going",
+    note: ""
+  });
+  assert(rsvpRow.ok === true && rsvpRow.rsvps.length === 1, date + " rsvp round trip " + JSON.stringify(rsvpRow));
+  const rsvpAgain = local.post({
+    op: "rsvp",
+    eventId: date,
+    id: hex(11),
+    editKey: keyA,
+    family: "The Garcias",
+    adults: 3,
+    kids: 0,
+    status: "going",
+    note: ""
+  });
+  assert(rsvpAgain.ok === true && rsvpAgain.rsvps.length === 1 && rsvpAgain.rsvps[0].adults === 3, date + " rsvp updates");
+  const food = local.post({
+    op: "food",
+    eventId: date,
+    id: hex(12),
+    editKey: keyA,
+    itemId: "drinks",
+    name: "The Garcias",
+    bringing: "seltzer",
+    quantity: 6
+  });
+  assert(food.ok === true && food.food.length === 1 && food.food[0].quantity === 6, date + " food round trip");
+  const foodAgain = local.post({
+    op: "food",
+    eventId: date,
+    id: hex(12),
+    editKey: keyA,
+    itemId: "drinks",
+    name: "The Garcias",
+    bringing: "water",
+    quantity: 8
+  });
+  assert(foodAgain.ok === true && foodAgain.food.length === 1 && foodAgain.food[0].bringing === "water", date + " food updates");
+  const table = local.post({
+    op: "nominate",
+    eventId: date,
+    id: hex(13),
+    playerId: hex(14),
+    editKey: keyA,
+    game: "Azul",
+    startTime: "15:30",
+    seats: 4,
+    name: "Alex",
+    experience: "played"
+  });
+  assert(table.ok === true && table.tables.length === 1 && table.tables[0].id === hex(13), date + " table round trip " + JSON.stringify(table));
+  const snap = local.get(date);
+  assert(snap.rsvps.length === 1 && snap.food.length === 1 && snap.tables.length === 1, date + " snapshot round trip");
+  assert(local.getVotes(date).votes.length === 40, date + " votes stay visible beside rsvps");
+}
+
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const dayPage = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
 const homeVotes = home.indexOf('src="./game-day-votes.js"');
@@ -312,7 +541,7 @@ const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.85"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.86"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");
