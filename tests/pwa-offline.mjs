@@ -13,6 +13,7 @@ async function loadChromium() {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const config = { version: "build-1", imageCap: 80, drop: false, freezeBare: false, frozenBare: "" };
+const fetchCounts = Object.create(null);
 const failures = [];
 
 function assert(cond, message) {
@@ -62,6 +63,7 @@ function checkStatic() {
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json",
   ".png": "image/png",
   ".webp": "image/webp",
@@ -111,6 +113,7 @@ function serveFile(req, res) {
     res.end("missing");
     return;
   }
+  fetchCounts[rel] = (fetchCounts[rel] || 0) + 1;
   let body = fs.readFileSync(file);
   const ext = path.extname(file);
   let type = mime[ext] || "application/octet-stream";
@@ -214,6 +217,40 @@ async function main() {
     await page.waitForSelector("h2.title");
     assert((await page.locator("h2.title").innerText()) === "Azul", "game title");
     await page.waitForFunction(function () { return navigator.serviceWorker.controller; });
+    const beforeAuth = {
+      "auth.js": fetchCounts["auth.js"] || 0,
+      "auth-core.mjs": fetchCounts["auth-core.mjs"] || 0,
+      "auth-config.mjs": fetchCounts["auth-config.mjs"] || 0
+    };
+    const authNet = await page.evaluate(async function () {
+      const files = ["auth.js", "auth-core.mjs", "auth-config.mjs"];
+      const out = [];
+      for (const file of files) {
+        const res = await fetch("/" + file);
+        const text = await res.text();
+        out.push({ file: file, status: res.status, bytes: text.length });
+      }
+      return out;
+    });
+    authNet.forEach(function (row) {
+      assert(row.status === 200 && row.bytes > 40, row.file + " network status " + row.status);
+      assert((fetchCounts[row.file] || 0) > beforeAuth[row.file], row.file + " was served without a new network fetch");
+    });
+    await page.route("https://www.gstatic.com/**", function (route) {
+      return route.fulfill({
+        status: 200,
+        contentType: "text/javascript; charset=utf-8",
+        body: "export const gstaticStub = true;\n"
+      });
+    });
+    const gstaticBody = await page.evaluate(async function () {
+      const res = await fetch("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+      return res.text();
+    });
+    assert(gstaticBody.indexOf("gstaticStub") !== -1, "cross-origin gstatic fetch was not stubbed");
+    const gstaticDump = await cacheDump(page);
+    const cachedGstatic = urlsOf(gstaticDump).filter(function (url) { return url.indexOf("gstatic.com") !== -1; });
+    assert(cachedGstatic.length === 0, "gstatic entered Cache Storage: " + cachedGstatic.join(" "));
     await page.waitForSelector("html[data-game-cached='azul']");
     await page.waitForFunction(function () {
       const img = document.querySelector("#setup-photo img");
@@ -258,6 +295,12 @@ async function main() {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForSelector("h2.title");
     assert((await page.locator("h2.title").innerText()) === "Azul", "offline game title");
+    const authOffline = await page.evaluate(async function () {
+      const res = await fetch("/auth.js");
+      const text = await res.text();
+      return { status: res.status, hit: text.indexOf("BGQAuth") !== -1 };
+    });
+    assert(authOffline.status === 200 && authOffline.hit, "auth.js is available offline from the shell");
     assert(await page.locator("#offline-flag").isVisible(), "offline indicator while offline");
     await page.waitForFunction(function () {
       const img = document.querySelector("#setup-photo img");

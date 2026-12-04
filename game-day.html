@@ -137,6 +137,37 @@ try {
     padding:8px;
   }
   .quick-search-open svg { display:block; }
+  header .account-open { position:relative; gap:6px; }
+  header .account-open svg { display:block; width:20px; height:20px; flex:0 0 auto; }
+  header .account-pending-dot {
+    position:absolute;
+    top:7px;
+    right:7px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ffd60a;
+    box-shadow:0 0 0 2px currentColor;
+  }
+  header .account-pending-dot[hidden] { display:none !important; }
+  @media (max-width:519px) {
+    header .account-open {
+      width:44px;
+      min-width:44px;
+      padding:8px;
+    }
+    header .account-open-label {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+  }
   main {
     max-width:40rem;
     margin:0 auto;
@@ -616,6 +647,11 @@ try {
       <button type="button" id="quick-search-open" class="toggle quick-search-open" aria-label="Jump to a game">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
+      <button type="button" id="account-open" class="toggle account-open" aria-haspopup="dialog" aria-label="Sign in">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 19.5c1.15-2.9 3.3-4.4 6.5-4.4s5.35 1.5 6.5 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="account-open-label">Sign in</span>
+        <span class="account-pending-dot" hidden></span>
+      </button>
       <button id="themeToggle" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
   </div>
@@ -645,5 +681,6 @@ try {
 </dialog>
 <script src="./game-day-votes.js"></script>
 <script src="./game-day.js"></script>
+<script defer src="./auth.js"></script>
 </body>
 </html>

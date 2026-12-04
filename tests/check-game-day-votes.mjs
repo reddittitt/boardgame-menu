@@ -541,7 +541,7 @@ const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.86"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.87"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");
