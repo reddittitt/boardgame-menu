@@ -39,7 +39,7 @@ const OVERRIDES = {
 };
 const COLORS = ["#b2151f", "#d71925", "#5369a2", "#1978b3", "#1d804c", "#186b40"];
 
-assert(sw.includes('var VERSION = "2026.11.21.82";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.83";'), "service worker version");
 assert(sw.includes("./data/group-ratings.json"), "ratings file is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

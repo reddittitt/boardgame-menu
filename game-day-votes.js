@@ -1,6 +1,6 @@
 /* Game Day votes. Pure helpers plus a fetch wrapper.
    Nothing here touches the network or storage unless a caller passes it in.
-   The page does not load this file yet. */
+   Loaded by game-day.html. Callers pass fetch and storage in. */
 (function (root) {
   var KEY_NAME = "bgq-gameday-key";
   var NAME_MAX = 24;

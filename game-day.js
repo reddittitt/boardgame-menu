@@ -14,6 +14,11 @@
     "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
     "18:00", "18:30", "19:00", "19:30", "20:00", "20:30"
   ];
+  var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+  var BALLOT_PAGE = 40;
+  var VOTER_NAMES_KEY = "bgq-gameday-voter-names";
+  var VOTER_NAMES_MAX = 12;
+  var CLOSED_FALLBACK = "Voting closed at 2:00 PM ET";
 
   function pad(n) {
     return (n < 10 ? "0" : "") + n;
@@ -260,9 +265,37 @@
     return out;
   }
 
+  function ownersForId(map, bggId) {
+    var row = map && map[String(bggId || "")];
+    return Array.isArray(row) ? row.slice() : [];
+  }
+
+  function orderOwners(list) {
+    var source = Array.isArray(list) ? list : [];
+    var seen = {};
+    var next = [];
+    OWNER_NAMES.forEach(function (name) {
+      if (source.indexOf(name) !== -1 && !seen[name]) {
+        seen[name] = true;
+        next.push(name);
+      }
+    });
+    return next;
+  }
+
+  function resolveOwners(game, map) {
+    var gathered = ownersForId(map, game && game.bggId);
+    if (String(game && game.bggId) === "13") gathered = gathered.concat(ownersForId(map, "152959"));
+    if (game && (game.mine === true || (game.mine !== true && game.group !== true))) {
+      if (gathered.indexOf("Cody") === -1) gathered.push("Cody");
+    }
+    return orderOwners(gathered);
+  }
+
   function parseCatalog(raw) {
     var data = raw && typeof raw === "object" ? raw : {};
     var enrich = data.enrich && typeof data.enrich === "object" ? data.enrich : {};
+    var map = data.ownersByBggId && typeof data.ownersByBggId === "object" ? data.ownersByBggId : {};
     var names = Array.isArray(data.names) ? data.names : [];
     var out = [];
     names.forEach(function (name) {
@@ -270,16 +303,104 @@
       if (!title) return;
       var slug = title.toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       var game = Object.assign({ name: title, slug: slug }, enrich[slug] || {});
-      out.push({
+      var row = {
         name: title,
         slug: slug,
         aliases: Array.isArray(game.aliases) ? game.aliases.slice() : [],
         players: game.players || "",
         playerPoll: game.playerPoll || null,
-        maxPlayers: maxPlayersFromGame(game)
-      });
+        maxPlayers: maxPlayersFromGame(game),
+        bggId: game.bggId == null || game.bggId === "" ? "" : String(game.bggId),
+        owners: resolveOwners(game, map)
+      };
+      if (Object.prototype.hasOwnProperty.call(game, "group")) row.group = game.group;
+      if (Object.prototype.hasOwnProperty.call(game, "mine")) row.mine = game.mine;
+      if (game.cover) row.cover = String(game.cover);
+      if (game.weight != null && game.weight !== "") row.weight = game.weight;
+      out.push(row);
     });
     return out;
+  }
+
+  function ballotFitsSize(game, size) {
+    var key = String(size || "all");
+    if (!key || key === "all") return true;
+    var span = playerSpan(game && game.players);
+    if (!span) return true;
+    if (key === "6+") return span.max >= 6;
+    var count = Number(key);
+    if (!isFinite(count)) return true;
+    return span.min <= count && count <= span.max;
+  }
+
+  function ballotQueryMatch(game, query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return true;
+    if (String(game && game.name || "").toLowerCase().indexOf(q) !== -1) return true;
+    var aliases = game && game.aliases;
+    if (!Array.isArray(aliases)) return false;
+    var i;
+    for (i = 0; i < aliases.length; i++) {
+      if (String(aliases[i] || "").toLowerCase().indexOf(q) !== -1) return true;
+    }
+    return false;
+  }
+
+  function ballotOwnerMatch(game, selected) {
+    var owners = game && Array.isArray(game.owners) ? game.owners : [];
+    var list = Array.isArray(selected) ? selected : [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (owners.indexOf(list[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function sortBallot(games, countOf) {
+    return (Array.isArray(games) ? games.slice() : []).sort(function (a, b) {
+      var ac = typeof countOf === "function" ? Number(countOf(a && a.slug)) || 0 : 0;
+      var bc = typeof countOf === "function" ? Number(countOf(b && b.slug)) || 0 : 0;
+      if (bc !== ac) return bc - ac;
+      var byName = String(a && a.name || "").localeCompare(String(b && b.name || ""), undefined, { sensitivity: "base" });
+      if (byName) return byName;
+      var as = String(a && a.slug || "");
+      var bs = String(b && b.slug || "");
+      if (as < bs) return -1;
+      if (as > bs) return 1;
+      return 0;
+    });
+  }
+
+  function ballotGames(games, options) {
+    var opts = options || {};
+    var selected = Array.isArray(opts.owners) ? opts.owners : [];
+    var draft = {};
+    var picked = Array.isArray(opts.draft) ? opts.draft : [];
+    var i;
+    for (i = 0; i < picked.length; i++) draft[picked[i]] = true;
+    var hearted = [];
+    var rest = [];
+    var list = Array.isArray(games) ? games : [];
+    for (i = 0; i < list.length; i++) {
+      var game = list[i];
+      if (!game || !game.slug) continue;
+      if (draft[game.slug]) {
+        hearted.push(game);
+        continue;
+      }
+      if (!selected.length) continue;
+      if (!ballotOwnerMatch(game, selected)) continue;
+      if (!ballotFitsSize(game, opts.size)) continue;
+      if (!ballotQueryMatch(game, opts.query)) continue;
+      rest.push(game);
+    }
+    return sortBallot(hearted, opts.countOf).concat(sortBallot(rest, opts.countOf));
+  }
+
+  function voteClosedCopy(label) {
+    var text = String(label || "").trim();
+    if (!text) return CLOSED_FALLBACK;
+    return "Voting closed at " + text;
   }
 
   root.GameDay = {
@@ -302,6 +423,14 @@
     tableFull: tableFull,
     filterGames: filterGames,
     parseCatalog: parseCatalog,
+    ballotFitsSize: ballotFitsSize,
+    ballotQueryMatch: ballotQueryMatch,
+    ballotOwnerMatch: ballotOwnerMatch,
+    sortBallot: sortBallot,
+    ballotGames: ballotGames,
+    voteClosedCopy: voteClosedCopy,
+    OWNER_NAMES: OWNER_NAMES,
+    BALLOT_PAGE: BALLOT_PAGE,
     START_TIMES: START_TIMES,
     EXPERIENCE_LABELS: EXPERIENCE_LABELS
   };
@@ -322,6 +451,31 @@
   };
   var ui = { editingId: "", error: "", status: "", saving: false, gameQuery: "", pickedMax: null, touched: false, actionHost: null, statusTimer: 0 };
   var drafts = {};
+  var voteGen = 0;
+  var vote = {
+    ready: false,
+    loaded: false,
+    loadError: "",
+    open: true,
+    closesLabel: "",
+    votes: [],
+    authoritative: [],
+    draft: [],
+    name: "",
+    savedId: "",
+    savedPicks: [],
+    savedName: "",
+    error: "",
+    status: "",
+    saving: false,
+    owners: OWNER_NAMES.slice(),
+    size: "all",
+    query: "",
+    limit: BALLOT_PAGE,
+    touched: false,
+    focusError: false,
+    hashDone: false
+  };
   var mainEl = document.getElementById("gd");
 
   function pageToday() {
@@ -866,8 +1020,618 @@
     return '<div id="gd-gaps"><p id="gd-unclaimed">' + escapeHtml(unclaimedText) + "</p>" + shortHtml + "</div>";
   }
 
+  function votesApi() {
+    return root.GameDayVotes || null;
+  }
+
+  function pageFetch(url, options) {
+    return fetch(url, options);
+  }
+
+  function copyVote(row) {
+    return { id: row.id, name: row.name, picks: row.picks.slice() };
+  }
+
+  function knownSlug(slug) {
+    var i;
+    for (i = 0; i < state.catalog.length; i++) {
+      if (state.catalog[i].slug === slug) return true;
+    }
+    return false;
+  }
+
+  function nameOfSlug(slug) {
+    var i;
+    for (i = 0; i < state.catalog.length; i++) {
+      if (state.catalog[i].slug === slug) return state.catalog[i].name;
+    }
+    return "";
+  }
+
+  function heartCountMap() {
+    var api = votesApi();
+    var map = {};
+    if (!api) return map;
+    var rows = api.tally(vote.votes, nameOfSlug);
+    var i;
+    for (i = 0; i < rows.length; i++) map[rows[i].slug] = rows[i].count;
+    return map;
+  }
+
+  function heartWord(count) {
+    return count === 1 ? "1 heart" : count + " hearts";
+  }
+
+  function readRecentNames() {
+    var api = votesApi();
+    if (!api) return [];
+    var raw = [];
+    try { raw = JSON.parse(localStorage.getItem(VOTER_NAMES_KEY) || "[]"); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    var seen = {};
+    var i;
+    for (i = 0; i < raw.length; i++) {
+      var name = api.cleanVoterName(raw[i]);
+      if (!name) continue;
+      var key = name.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push(name);
+      if (out.length >= VOTER_NAMES_MAX) break;
+    }
+    return out;
+  }
+
+  function rememberRecentName(name) {
+    var api = votesApi();
+    if (!api) return;
+    var clean = api.cleanVoterName(name);
+    if (!clean) return;
+    var next = [clean];
+    var seen = {};
+    seen[clean.toLowerCase()] = true;
+    var prior = readRecentNames();
+    var i;
+    for (i = 0; i < prior.length; i++) {
+      var key = prior[i].toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = true;
+      next.push(prior[i]);
+      if (next.length >= VOTER_NAMES_MAX) break;
+    }
+    try { localStorage.setItem(VOTER_NAMES_KEY, JSON.stringify(next)); } catch (e) {}
+  }
+
+  function resetVote() {
+    voteGen += 1;
+    vote.ready = false;
+    vote.loaded = false;
+    vote.loadError = "";
+    vote.open = true;
+    vote.closesLabel = "";
+    vote.votes = [];
+    vote.authoritative = [];
+    vote.draft = [];
+    vote.name = "";
+    vote.savedId = "";
+    vote.savedPicks = [];
+    vote.savedName = "";
+    vote.error = "";
+    vote.status = "";
+    vote.saving = false;
+    vote.owners = OWNER_NAMES.slice();
+    vote.size = "all";
+    vote.query = "";
+    vote.limit = BALLOT_PAGE;
+    vote.touched = false;
+    vote.focusError = false;
+  }
+
+  function syncDraftFromStored() {
+    var api = votesApi();
+    if (!api || !state.event) return;
+    var id = api.storedVoteId(localStorage, state.event.id);
+    var row = null;
+    var i;
+    for (i = 0; i < vote.votes.length; i++) {
+      if (vote.votes[i].id === id) row = vote.votes[i];
+    }
+    if (!id || !row) {
+      if (id) api.forgetVote(localStorage, state.event.id);
+      vote.savedId = "";
+      vote.savedPicks = [];
+      vote.savedName = "";
+      vote.draft = [];
+      vote.name = "";
+      return;
+    }
+    vote.savedId = row.id;
+    vote.savedPicks = row.picks.slice();
+    vote.savedName = row.name;
+    vote.draft = row.picks.slice();
+    vote.name = row.name;
+  }
+
+  function draftChanged() {
+    var api = votesApi();
+    var name = api ? api.cleanVoterName(vote.name) : String(vote.name || "").trim();
+    if (!vote.savedId) return true;
+    if (name.toLowerCase() !== String(vote.savedName || "").toLowerCase()) return true;
+    if (vote.draft.join(",") !== vote.savedPicks.join(",")) return true;
+    return false;
+  }
+
+  function canSaveVote() {
+    var api = votesApi();
+    if (vote.saving || !vote.open || !vote.ready || !api) return false;
+    if (!api.cleanVoterName(vote.name) || !vote.draft.length) return false;
+    if (!draftChanged()) return false;
+    return true;
+  }
+
+  function ballotRows() {
+    var counts = heartCountMap();
+    return ballotGames(state.catalog, {
+      owners: vote.owners,
+      size: vote.size,
+      query: vote.query,
+      draft: vote.draft,
+      countOf: function (slug) { return counts[slug] || 0; }
+    });
+  }
+
+  function coverSrc(cover) {
+    var text = String(cover || "").trim();
+    if (!text || /^(javascript|data|vbscript):/i.test(text)) return "";
+    if (/^https?:\/\//i.test(text)) return text;
+    if (text.charAt(0) === "/") return "." + text;
+    return "./" + text.replace(/^\.\//, "");
+  }
+
+  function voteChip(attrs, label, pressed) {
+    return '<button type="button" class="gd-vote-chip" ' + attrs + ' aria-pressed="' + (pressed ? "true" : "false") + '">' + escapeHtml(label) + "</button>";
+  }
+
+  function ballotHtml() {
+    var rows = ballotRows();
+    var shown = rows.slice(0, vote.limit);
+    var counts = heartCountMap();
+    var parts = [];
+    if (!vote.owners.length) {
+      parts.push('<p id="gd-vote-empty" role="status">Select at least one shelf</p>');
+    }
+    if (!shown.length && vote.owners.length) {
+      parts.push('<p id="gd-vote-none" class="gd-muted">No games match.</p>');
+    }
+    var i;
+    for (i = 0; i < shown.length; i++) {
+      var game = shown[i];
+      var pressed = vote.draft.indexOf(game.slug) !== -1;
+      var label = (pressed ? "Remove heart from " : "Heart ") + game.name;
+      var count = counts[game.slug] || 0;
+      var src = game.cover ? coverSrc(game.cover) : "";
+      var cover = src
+        ? '<img class="gd-vote-cover" alt="" width="44" height="44" src="' + escapeHtml(src) + '">'
+        : "";
+      var countLine = count > 0 ? '<p class="gd-vote-row-count">' + escapeHtml(heartWord(count)) + "</p>" : "";
+      parts.push(
+        '<article class="gd-vote-row" data-slug="' + escapeHtml(game.slug) + '">' +
+          cover +
+          '<div class="gd-vote-row-body">' +
+            '<p class="gd-vote-name">' + escapeHtml(game.name) + "</p>" +
+            countLine +
+          "</div>" +
+          '<button type="button" class="gd-vote-heart" data-vote-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '"' + (vote.saving ? " disabled" : "") + ">" +
+            (pressed ? "\u2665" : "\u2661") +
+          "</button>" +
+        "</article>"
+      );
+    }
+    if (rows.length > shown.length) {
+      parts.push('<button type="button" id="gd-vote-more">Show more</button>');
+    }
+    return '<div id="gd-ballot">' + parts.join("") + "</div>";
+  }
+
+  function countsHtml() {
+    var api = votesApi();
+    var rows = api ? api.tally(vote.votes, nameOfSlug) : [];
+    var visible = [];
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      var title = nameOfSlug(rows[i].slug);
+      if (!title) continue;
+      visible.push({ name: title, count: rows[i].count, names: rows[i].names });
+    }
+    var people = vote.votes.length;
+    var summary = people
+      ? (people === 1 ? "1 person voted." : people + " people voted.")
+      : "No hearts yet. Be the first to vote.";
+    var note = vote.open
+      ? "These counts are as of the last save or refresh."
+      : "These counts are the final counts for this load.";
+    var items = visible.map(function (row) {
+      var who = row.names && row.names.length ? " · " + row.names.join(", ") : "";
+      return "<li>" + escapeHtml(row.name + " — " + heartWord(row.count) + who) + "</li>";
+    }).join("");
+    return (
+      '<section id="gd-vote-counts">' +
+        "<h3>Current hearts</h3>" +
+        '<p id="gd-vote-asof" class="gd-muted">' + escapeHtml(note) + "</p>" +
+        '<p id="gd-vote-people">' + escapeHtml(summary) + "</p>" +
+        (items ? "<ol>" + items + "</ol>" : "") +
+      "</section>"
+    );
+  }
+
+  function footerHtml() {
+    if (!vote.open || !vote.ready) return "";
+    var saveLabel = "Save my hearts (" + vote.draft.length + " of 8)";
+    var remove = vote.savedId
+      ? '<button type="button" id="gd-vote-clear"' + (vote.saving ? " disabled" : "") + ">Remove my vote</button>"
+      : "";
+    return (
+      '<div class="gd-vote-footer">' +
+        '<div class="gd-vote-footer-inner">' +
+          '<button type="button" id="gd-vote-save"' + (canSaveVote() ? "" : " disabled") + ">" + escapeHtml(saveLabel) + "</button>" +
+          remove +
+          '<p id="gd-vote-status" role="status">' + escapeHtml(vote.status) + "</p>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function voteErrorHtml() {
+    return '<p id="gd-vote-error" role="alert" tabindex="-1">' + escapeHtml(vote.error) + "</p>";
+  }
+
+  function voteSection(stats) {
+    var heading = '<h2 id="gd-vote-heading" tabindex="-1">Vote on games</h2>';
+    if (!state.open) {
+      return (
+        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+          heading +
+          '<p id="gd-vote-closed-endpoint" class="gd-muted">Voting isn\'t open yet.</p>' +
+        "</section>"
+      );
+    }
+    if (!votesApi()) {
+      return (
+        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+          heading +
+          '<p id="gd-vote-error" role="alert" tabindex="-1">Votes couldn\'t be loaded.</p>' +
+        "</section>"
+      );
+    }
+    if (vote.loadError) {
+      return (
+        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+          heading +
+          '<p id="gd-vote-error" role="alert" tabindex="-1">' + escapeHtml(vote.loadError) + "</p>" +
+          '<button type="button" id="gd-vote-retry">Try again</button>' +
+        "</section>"
+      );
+    }
+    if (!vote.loaded) {
+      return '<section class="gd-card" id="gd-vote" aria-busy="true">' + heading + "<p>Loading votes…</p></section>";
+    }
+    if (!vote.ready) {
+      return (
+        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+          heading +
+          '<p id="gd-vote-soon" role="status">Voting opens after the next update.</p>' +
+        "</section>"
+      );
+    }
+    if (!vote.open) {
+      return (
+        '<section class="gd-card" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
+          heading +
+          '<p id="gd-vote-closed" role="status">' + escapeHtml(voteClosedCopy(vote.closesLabel)) + "</p>" +
+          voteErrorHtml() +
+          countsHtml() +
+        "</section>"
+      );
+    }
+    var people = stats && isFinite(stats.people) ? formatNum(stats.people) : "0";
+    var owners = OWNER_NAMES.map(function (name) {
+      return voteChip('data-vote-owner="' + escapeHtml(name) + '"', name, vote.owners.indexOf(name) !== -1);
+    }).join("");
+    var sizes = [
+      ["all", "All"],
+      ["2", "2"],
+      ["3", "3"],
+      ["4", "4"],
+      ["5", "5"],
+      ["6+", "6+"]
+    ].map(function (pair) {
+      return voteChip('data-vote-size="' + pair[0] + '"', pair[1], vote.size === pair[0]);
+    }).join("");
+    var recent = readRecentNames();
+    var recentHtml = recent.length
+      ? '<div class="gd-choices" role="group" aria-label="Recent names">' + recent.map(function (name) {
+          return voteChip('data-vote-recent="' + escapeHtml(name) + '"', name, false);
+        }).join("") + "</div>"
+      : "";
+    return (
+      '<section class="gd-card gd-vote-open" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
+        heading +
+        '<p id="gd-vote-headcount" class="gd-muted">About ' + escapeHtml(people) + " people so far, at tables of whatever size you pick</p>" +
+        '<label class="gd-field">Your first name. <input id="gd-vote-name" name="voter" maxlength="24" autocomplete="given-name" autocapitalize="words" value="' + escapeHtml(vote.name) + '"></label>' +
+        recentHtml +
+        '<p class="gd-field" id="gd-vote-shelves-label">Shelves coming</p>' +
+        '<div class="gd-choices" role="group" aria-labelledby="gd-vote-shelves-label">' + owners + "</div>" +
+        '<p class="gd-field" id="gd-vote-size-label">Table size</p>' +
+        '<div class="gd-choices" role="group" aria-labelledby="gd-vote-size-label">' + sizes + "</div>" +
+        '<label class="gd-field">Search games <input id="gd-vote-search" type="search" maxlength="80" autocomplete="off" value="' + escapeHtml(vote.query) + '"></label>' +
+        ballotHtml() +
+        voteErrorHtml() +
+        countsHtml() +
+        footerHtml() +
+      "</section>"
+    );
+  }
+
+  function refreshBallot() {
+    var host = document.getElementById("gd-ballot");
+    if (!host) {
+      render();
+      return;
+    }
+    var wrap = document.createElement("div");
+    wrap.innerHTML = ballotHtml();
+    host.replaceWith(wrap.firstChild);
+    var counts = document.getElementById("gd-vote-counts");
+    if (counts) {
+      var countWrap = document.createElement("div");
+      countWrap.innerHTML = countsHtml();
+      counts.replaceWith(countWrap.firstChild);
+    }
+    var footer = document.querySelector(".gd-vote-footer");
+    var nextFooter = footerHtml();
+    if (footer && nextFooter) {
+      var footerWrap = document.createElement("div");
+      footerWrap.innerHTML = nextFooter;
+      footer.replaceWith(footerWrap.firstChild);
+    } else if (!footer && nextFooter) {
+      var section = document.getElementById("gd-vote");
+      if (section) section.insertAdjacentHTML("beforeend", nextFooter);
+    }
+    var sectionBusy = document.getElementById("gd-vote");
+    if (sectionBusy) sectionBusy.setAttribute("aria-busy", vote.saving ? "true" : "false");
+  }
+
+  function applyVotePayload(result) {
+    vote.ready = !!result.ready;
+    vote.open = !!result.open;
+    vote.closesLabel = result.closesLabel || "";
+    vote.votes = (result.votes || []).map(copyVote);
+    vote.authoritative = vote.votes.map(copyVote);
+    vote.loaded = true;
+    vote.loadError = "";
+  }
+
+  function matchSavedId(result, name) {
+    var api = votesApi();
+    var cleaned = api ? api.cleanVoterName(name).toLowerCase() : "";
+    var votes = result && result.votes ? result.votes : [];
+    var i;
+    for (i = 0; i < votes.length; i++) {
+      if (String(votes[i].name || "").toLowerCase() === cleaned && cleaned) return votes[i].id;
+    }
+    var prev = api && state.event ? api.storedVoteId(localStorage, state.event.id) : "";
+    for (i = 0; i < votes.length; i++) {
+      if (prev && votes[i].id === prev) return prev;
+    }
+    return "";
+  }
+
+  function optimisticVotes(name, picks) {
+    var api = votesApi();
+    var cleaned = api ? api.cleanVoterName(name) : String(name || "").trim();
+    var id = vote.savedId || (api && state.event ? api.storedVoteId(localStorage, state.event.id) : "") || "";
+    var next = [];
+    var replaced = false;
+    var i;
+    for (i = 0; i < vote.authoritative.length; i++) {
+      var row = vote.authoritative[i];
+      if (id && row.id === id) {
+        next.push({ id: id, name: cleaned, picks: picks.slice() });
+        replaced = true;
+      } else {
+        next.push(copyVote(row));
+      }
+    }
+    if (!replaced) next.push({ id: id || "pending", name: cleaned, picks: picks.slice() });
+    return next;
+  }
+
+  function loadVotes() {
+    var api = votesApi();
+    var gen = ++voteGen;
+    if (!state.open || !state.event || !api) {
+      vote.loaded = false;
+      vote.ready = false;
+      render();
+      return Promise.resolve();
+    }
+    var showLoading = !!(vote.loadError || vote.loaded);
+    vote.loadError = "";
+    vote.loaded = false;
+    if (showLoading) render();
+    return api.loadVotes(pageFetch, state.config.endpoint, state.event.id, knownSlug).then(function (result) {
+      if (gen !== voteGen) return;
+      if (!result || result.ok === false) {
+        vote.loaded = false;
+        vote.ready = false;
+        vote.loadError = (result && result.error) || "Votes couldn't be loaded.";
+        render();
+        return;
+      }
+      applyVotePayload(result);
+      if (!vote.touched) syncDraftFromStored();
+      render();
+    });
+  }
+
+  function onVoteSave() {
+    var api = votesApi();
+    var nameInput = document.getElementById("gd-vote-name");
+    if (nameInput) vote.name = nameInput.value;
+    if (!api || vote.saving || !canSaveVote() || !state.event) return;
+    var name = vote.name;
+    var picks = vote.draft.slice();
+    var previous = vote.authoritative.map(copyVote);
+    var gen = voteGen;
+    vote.votes = optimisticVotes(name, picks);
+    vote.saving = true;
+    vote.error = "";
+    vote.status = "";
+    refreshBallot();
+    api.saveVote(pageFetch, state.config.endpoint, {
+      eventId: state.event.id,
+      id: api.storedVoteId(localStorage, state.event.id) || "",
+      editKey: api.deviceKey(localStorage),
+      name: name,
+      picks: picks
+    }).then(function (result) {
+      if (gen !== voteGen) return;
+      vote.saving = false;
+      if (!result || result.ok === false) {
+        vote.votes = previous.map(copyVote);
+        vote.authoritative = previous.map(copyVote);
+        vote.error = (result && result.error) || "That didn't save. Check the connection and try again.";
+        vote.status = "";
+        if (vote.error === "Voting for this game day has closed.") {
+          vote.open = false;
+          if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+        }
+        vote.focusError = true;
+        render();
+        return;
+      }
+      applyVotePayload(result);
+      var id = matchSavedId(result, name);
+      if (id) {
+        api.rememberVote(localStorage, state.event.id, id);
+        vote.savedId = id;
+      }
+      var saved = null;
+      var i;
+      for (i = 0; i < vote.votes.length; i++) {
+        if (vote.votes[i].id === vote.savedId) saved = vote.votes[i];
+      }
+      vote.savedName = saved ? saved.name : api.cleanVoterName(name);
+      vote.savedPicks = saved ? saved.picks.slice() : picks.slice();
+      vote.draft = vote.savedPicks.slice();
+      vote.name = vote.savedName;
+      vote.touched = false;
+      vote.error = "";
+      vote.status = "Hearts saved.";
+      rememberRecentName(vote.name);
+      render();
+    });
+  }
+
+  function onVoteClear() {
+    var api = votesApi();
+    if (!api || vote.saving || !state.event || !vote.savedId) return;
+    var previous = vote.authoritative.map(copyVote);
+    var id = vote.savedId;
+    var gen = voteGen;
+    vote.votes = previous.filter(function (row) { return row.id !== id; });
+    vote.saving = true;
+    vote.error = "";
+    vote.status = "";
+    refreshBallot();
+    api.clearVote(pageFetch, state.config.endpoint, {
+      eventId: state.event.id,
+      id: id,
+      editKey: api.deviceKey(localStorage)
+    }).then(function (result) {
+      if (gen !== voteGen) return;
+      vote.saving = false;
+      if (!result || result.ok === false) {
+        vote.votes = previous.map(copyVote);
+        vote.authoritative = previous.map(copyVote);
+        vote.error = (result && result.error) || "That didn't save. Check the connection and try again.";
+        vote.status = "";
+        if (vote.error === "Voting for this game day has closed.") {
+          vote.open = false;
+          if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+        }
+        vote.focusError = true;
+        render();
+        return;
+      }
+      applyVotePayload(result);
+      api.forgetVote(localStorage, state.event.id);
+      vote.savedId = "";
+      vote.savedPicks = [];
+      vote.savedName = "";
+      vote.draft = [];
+      vote.error = "";
+      vote.status = "Vote removed.";
+      render();
+    });
+  }
+
+  function toggleHeart(slug) {
+    if (vote.saving || !vote.open || !vote.ready) return;
+    var idx = vote.draft.indexOf(slug);
+    if (idx !== -1) {
+      vote.draft.splice(idx, 1);
+      vote.status = "";
+    } else if (vote.draft.length >= 8) {
+      vote.status = "Pick up to 8 games.";
+    } else {
+      vote.draft.push(slug);
+      vote.status = "";
+    }
+    vote.touched = true;
+    refreshBallot();
+  }
+
+  function focusVoteError() {
+    var el = document.getElementById("gd-vote-error");
+    if (!el || !el.textContent) return false;
+    if (!fieldOffscreen(el)) return false;
+    if (el.scrollIntoView) el.scrollIntoView({ block: "center" });
+    try { el.focus({ preventScroll: true }); }
+    catch (err) {
+      try { el.focus(); } catch (e) {}
+    }
+    return true;
+  }
+
+  function focusVoteHash() {
+    if (vote.hashDone) return;
+    if (vote.touched) {
+      vote.hashDone = true;
+      return;
+    }
+    var hash = "";
+    try { hash = window.location.hash || ""; } catch (e) {}
+    if (hash !== "#vote") return;
+    var heading = document.getElementById("gd-vote-heading");
+    if (!heading) return;
+    vote.hashDone = true;
+    var header = document.querySelector("header");
+    var headerH = header && header.getBoundingClientRect ? header.getBoundingClientRect().height : 0;
+    var section = document.getElementById("gd-vote") || heading;
+    var top = section.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo(0, Math.max(0, top));
+    try { heading.focus({ preventScroll: true }); }
+    catch (err) {
+      try { heading.focus(); } catch (e) {}
+    }
+  }
+
   function render() {
     ui.touched = false;
+    var scrollY = 0;
+    try { scrollY = window.scrollY || 0; } catch (e) {}
     if (!state.config) {
       mainEl.innerHTML = '<p role="alert">Game Day couldn\'t be loaded.</p>';
       return;
@@ -911,6 +1675,7 @@
       datePicker(upcoming(), event) +
       closed +
       live +
+      voteSection(stats) +
       tablesSection() +
       '<section class="gd-food" id="gd-food">' +
         "<h2>Food</h2>" +
@@ -920,6 +1685,11 @@
       "</section>" +
       playLinks();
     fillGameDatalist();
+    if (scrollY) window.scrollTo(0, scrollY);
+    if (vote.focusError) {
+      vote.focusError = false;
+      focusVoteError();
+    }
   }
 
   function fillGameDatalist() {
@@ -1475,6 +2245,58 @@
   }, true);
 
   mainEl.addEventListener("click", function (event) {
+    var heart = event.target.closest ? event.target.closest("[data-vote-heart]") : null;
+    if (heart && mainEl.contains(heart)) {
+      toggleHeart(heart.getAttribute("data-vote-heart") || "");
+      return;
+    }
+    var ownerChip = event.target.closest ? event.target.closest("[data-vote-owner]") : null;
+    if (ownerChip && mainEl.contains(ownerChip)) {
+      var ownerName = ownerChip.getAttribute("data-vote-owner") || "";
+      if (vote.owners.indexOf(ownerName) === -1) vote.owners.push(ownerName);
+      else vote.owners = vote.owners.filter(function (name) { return name !== ownerName; });
+      vote.owners = OWNER_NAMES.filter(function (name) { return vote.owners.indexOf(name) !== -1; });
+      vote.limit = BALLOT_PAGE;
+      ownerChip.setAttribute("aria-pressed", vote.owners.indexOf(ownerName) === -1 ? "false" : "true");
+      refreshBallot();
+      return;
+    }
+    var sizeChip = event.target.closest ? event.target.closest("[data-vote-size]") : null;
+    if (sizeChip && mainEl.contains(sizeChip)) {
+      vote.size = sizeChip.getAttribute("data-vote-size") || "all";
+      vote.limit = BALLOT_PAGE;
+      Array.prototype.forEach.call(sizeChip.parentNode.querySelectorAll("[data-vote-size]"), function (other) {
+        other.setAttribute("aria-pressed", other === sizeChip ? "true" : "false");
+      });
+      refreshBallot();
+      return;
+    }
+    var recentChip = event.target.closest ? event.target.closest("[data-vote-recent]") : null;
+    if (recentChip && mainEl.contains(recentChip)) {
+      vote.name = recentChip.getAttribute("data-vote-recent") || "";
+      vote.touched = true;
+      var nameInput = document.getElementById("gd-vote-name");
+      if (nameInput) nameInput.value = vote.name;
+      refreshBallot();
+      return;
+    }
+    if (event.target.id === "gd-vote-more") {
+      vote.limit += BALLOT_PAGE;
+      refreshBallot();
+      return;
+    }
+    if (event.target.id === "gd-vote-save") {
+      onVoteSave();
+      return;
+    }
+    if (event.target.id === "gd-vote-clear") {
+      onVoteClear();
+      return;
+    }
+    if (event.target.id === "gd-vote-retry") {
+      loadVotes();
+      return;
+    }
     var choice = event.target.closest ? event.target.closest(".gd-choice") : null;
     if (choice && mainEl.contains(choice)) {
       var wasPressed = choice.getAttribute("aria-pressed") === "true";
@@ -1527,6 +2349,18 @@
   });
 
   mainEl.addEventListener("input", function (event) {
+    if (event.target.id === "gd-vote-search") {
+      vote.query = event.target.value || "";
+      vote.limit = BALLOT_PAGE;
+      refreshBallot();
+      return;
+    }
+    if (event.target.id === "gd-vote-name") {
+      vote.name = event.target.value || "";
+      vote.touched = true;
+      refreshBallot();
+      return;
+    }
     if (event.target.id !== "gd-game") return;
     ui.gameQuery = event.target.value || "";
     ui.pickedMax = lookupMaxPlayers(ui.gameQuery);
@@ -1564,6 +2398,7 @@
         }
         ui.gameQuery = "";
         ui.pickedMax = null;
+        resetVote();
         try {
           var url = new URL(window.location.href);
           url.searchParams.set("date", id);
@@ -1571,6 +2406,7 @@
         } catch (e) {}
         render();
         loadRsvps();
+        loadVotes();
         return;
       }
     }
@@ -1877,7 +2713,9 @@
       render();
       watchUpdateToast();
       registerSw();
-      return loadRsvps();
+      return Promise.all([loadRsvps(), loadVotes()]).then(function () {
+        focusVoteHash();
+      });
     }).catch(function () {
       state.config = null;
       render();

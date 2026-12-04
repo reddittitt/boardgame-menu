@@ -14,7 +14,7 @@ let server;
 let execUrl;
 
 function listen() {
-  const seen = { options: 0, types: [] };
+  const seen = { options: 0, types: [], votePosts: 0, voteGets: 0, snapGets: 0, live: [], guard: false };
   const srv = http.createServer(function (req, res) {
     const url = new URL(req.url, "http://127.0.0.1");
     const cors = {
@@ -29,8 +29,12 @@ function listen() {
       return;
     }
     if (req.method === "GET" && url.pathname === "/exec") {
+      const eventId = url.searchParams.get("event") || "";
+      const votes = url.searchParams.get("view") === "votes";
+      if (votes) seen.voteGets += 1;
+      else seen.snapGets += 1;
       res.writeHead(200, cors);
-      res.end(JSON.stringify(backend.get(url.searchParams.get("event") || "")));
+      res.end(JSON.stringify(votes ? backend.getVotes(eventId) : backend.get(eventId)));
       return;
     }
     if (req.method === "POST" && url.pathname === "/exec") {
@@ -38,6 +42,10 @@ function listen() {
       let raw = "";
       req.on("data", function (chunk) { raw += chunk; });
       req.on("end", function () {
+        try {
+          const body = JSON.parse(raw);
+          if (body && (body.op === "vote" || body.op === "unvote")) seen.votePosts += 1;
+        } catch (err) {}
         res.writeHead(200, cors);
         res.end(JSON.stringify(backend.handlePost({ postData: { contents: raw } })));
       });
@@ -65,14 +73,28 @@ async function fulfillGameDays(route, endpoint) {
   });
 }
 
+async function guardLiveHosts(page) {
+  server.seen.guard = true;
+  page.on("request", function (req) {
+    if (/script\.google(usercontent)?\.com/i.test(req.url())) {
+      server.seen.live.push(req.method() + " " + req.url());
+    }
+  });
+  await page.context().route(/script\.google(usercontent)?\.com/i, function (route) {
+    return route.abort("blockedbyclient");
+  });
+}
+
 async function installMock(page) {
-  await page.route("**/data/game-days.json", async function (route) {
+  await guardLiveHosts(page);
+  await page.context().route("**/data/game-days.json", async function (route) {
     await fulfillGameDays(route, execUrl);
   });
 }
 
 async function installClosedMock(page) {
-  await page.route("**/data/game-days.json", async function (route) {
+  await guardLiveHosts(page);
+  await page.context().route("**/data/game-days.json", async function (route) {
     await fulfillGameDays(route, "");
   });
 }
@@ -128,6 +150,17 @@ test.beforeEach(function () {
   backend.reset();
   server.seen.options = 0;
   server.seen.types = [];
+  server.seen.votePosts = 0;
+  server.seen.voteGets = 0;
+  server.seen.snapGets = 0;
+  server.seen.live = [];
+  server.seen.guard = false;
+});
+
+test.afterEach(function () {
+  if (server && server.seen.guard) {
+    expect(server.seen.live).toEqual([]);
+  }
 });
 
 test("closed page shows the next Saturday and keeps the location private", async function ({ page }, testInfo) {
@@ -202,12 +235,12 @@ test("home and header link to Game Day", async function ({ page }, testInfo) {
   await waitForList(page);
   await expect(page.getByRole("link", { name: "Game Day", exact: true })).toBeVisible();
   await expect(page.locator(".game-day-entry")).toContainText("3–9 PM");
-  await expect(page.locator(".game-day-entry")).toContainText("RSVP");
+  await expect(page.locator(".game-day-entry")).toContainText("RSVP, vote on games, and sign up for food");
   if (testInfo.project.name === "phone") {
     await page.screenshot({ path: path.join(artifacts, "game-day-home-phone.png") });
   }
   await page.locator(".game-day-entry").click();
-  await expect(page).toHaveURL(/game-day\.html/);
+  await expect(page).toHaveURL(/game-day\.html#vote/);
   await expect(page.locator(".gd-kicker")).toHaveText("Monthly Game Day");
   await expect(page.locator("#gd-form")).toBeVisible();
 
@@ -633,4 +666,326 @@ test("the update toast sits at the bottom and a nominate click still posts", asy
   expect(dialogs).toEqual([]);
   expect(live).toEqual([]);
   await expect(nominate).toBeVisible();
+});
+
+function etMillis(date, hm) {
+  const parts = date.split("-").map(Number);
+  const clock = hm.split(":").map(Number);
+  const offsets = [4, 5, 6];
+  for (let i = 0; i < offsets.length; i++) {
+    const utc = Date.UTC(parts[0], parts[1] - 1, parts[2], clock[0] + offsets[i], clock[1]);
+    const formatted = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date(utc));
+    const map = {};
+    formatted.forEach(function (part) { map[part.type] = part.value; });
+    let hour = map.hour;
+    if (hour === "24") hour = "00";
+    if (map.year + "-" + map.month + "-" + map.day + " " + hour + ":" + map.minute === date + " " + hm) return utc;
+  }
+  throw new Error("no Eastern Time instant for " + date + " " + hm);
+}
+
+function hexId(n) {
+  return n.toString(16).padStart(32, "0");
+}
+
+const VOTE_ON = "/game-day.html?on=2026-12-18";
+
+function openVoteClock() {
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+}
+
+function seedVote(n, name, picks) {
+  const saved = backend.post({
+    op: "vote",
+    eventId: "2026-12-19",
+    id: hexId(n),
+    editKey: hexId(800 + n),
+    name: name,
+    picks: picks
+  });
+  expect(saved.ok, JSON.stringify(saved)).toBe(true);
+  return saved;
+}
+
+async function heartGame(page, name) {
+  await page.locator("#gd-vote-search").fill(name);
+  await page.getByRole("button", { name: "Heart " + name, exact: true }).click();
+}
+
+async function setTheme(page, theme) {
+  await page.evaluate(function (value) {
+    if (value) document.documentElement.setAttribute("data-theme", value);
+    else document.documentElement.removeAttribute("data-theme");
+  }, theme);
+}
+
+async function shootVote(page, filename) {
+  await page.evaluate(function () {
+    var footer = document.querySelector(".gd-vote-footer");
+    if (footer) footer.style.position = "static";
+    var vote = document.getElementById("gd-vote");
+    var header = document.querySelector("header");
+    if (!vote) return;
+    var headerH = header ? header.getBoundingClientRect().height : 0;
+    var top = vote.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo(0, Math.max(0, top));
+  });
+  await page.locator("#gd-vote").screenshot({ path: path.join(artifacts, filename) });
+  const overflow = await page.evaluate(function () {
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  expect(overflow).toBeLessThanOrEqual(1);
+}
+
+test("an old vote script says voting opens after the next update", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.route("**/exec**", async function (route) {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") === "votes") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify({ ok: true, eventId: "2026-12-19", rsvps: [], food: [], tables: [] })
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-soon")).toHaveText("Voting opens after the next update.");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
+  await expect(page.locator("#gd-form")).toBeVisible();
+});
+
+test("a failed vote load can be retried without reloading RSVPs", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  let failVotes = true;
+  let voteFetches = 0;
+  let snapFetches = 0;
+  await page.route("**/exec**", async function (route) {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") === "votes") {
+      voteFetches += 1;
+      if (failVotes) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: execFulfillHeaders(),
+          body: JSON.stringify({ ok: false, error: "Votes couldn't be loaded." })
+        });
+        return;
+      }
+    } else if (route.request().method() === "GET") {
+      snapFetches += 1;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-error")).toHaveText("Votes couldn't be loaded.");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  const snaps = snapFetches;
+  failVotes = false;
+  await page.locator("#gd-vote-retry").click();
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  expect(voteFetches).toBe(2);
+  expect(snapFetches).toBe(snaps);
+});
+
+test("a voter can heart two games, save, and reload the same hearts", async function ({ page }, testInfo) {
+  openVoteClock();
+  seedVote(1, "Priya", ["catan"]);
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  const nameSize = await page.locator("#gd-vote-name").evaluate(function (el) {
+    return parseFloat(getComputedStyle(el).fontSize);
+  });
+  expect(nameSize).toBeGreaterThanOrEqual(16);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await heartGame(page, "Just One");
+  await page.locator("#gd-vote-search").fill("zzzz");
+  await expect(page.locator("#gd-vote-save")).toHaveText("Save my hearts (2 of 8)");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Catan");
+  await expect(page.locator(".gd-vote-row")).toHaveCount(2);
+  const rowText = (await page.locator(".gd-vote-row").allTextContents()).join("\n");
+  expect(rowText).not.toMatch(/owns/i);
+  await expect(page.locator("#gd-vote")).not.toContainText("View on publisher");
+  await expect(page.locator("#gd-location")).toHaveText("Location shared after you RSVP");
+  const hrefs = await page.locator("#gd-vote a").evaluateAll(function (els) {
+    return els.map(function (el) { return el.getAttribute("href") || ""; });
+  });
+  expect(hrefs.join(" ")).not.toMatch(/tag=|utm_|[?&]ref=/);
+
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await shootVote(page, "game-day-vote-open-light.png");
+    await setTheme(page, "dark");
+    await shootVote(page, "game-day-vote-open-dark.png");
+    await setTheme(page, "");
+  }
+
+  const posts = server.seen.votePosts;
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-counts")).toContainText("Alex");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Just One");
+  await expect(page.locator("#gd-vote-counts")).toContainText("1 heart");
+  await expect(page.locator("#gd-vote-error")).toBeHidden();
+  expect(server.seen.votePosts).toBe(posts + 1);
+  expect(server.seen.options).toBe(0);
+  expect(server.seen.types.some(function (type) { return /text\/plain/i.test(type); })).toBe(true);
+
+  if (testInfo.project.name === "phone") {
+    await shootVote(page, "game-day-vote-saved-light.png");
+    await setTheme(page, "dark");
+    await shootVote(page, "game-day-vote-saved-dark.png");
+    await setTheme(page, "");
+  }
+
+  await page.reload();
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Just One"]')).toHaveAttribute("aria-pressed", "true");
+  const heartSize = await page.locator(".gd-vote-heart").first().evaluate(function (el) {
+    const box = el.getBoundingClientRect();
+    return { width: box.width, height: box.height };
+  });
+  expect(heartSize.width).toBeGreaterThanOrEqual(44);
+  expect(heartSize.height).toBeGreaterThanOrEqual(44);
+});
+
+test("changing hearts and removing a vote updates the counts", async function ({ page }) {
+  openVoteClock();
+  seedVote(2, "Priya", ["catan"]);
+  await installMock(page);
+  const dialogs = [];
+  page.on("dialog", async function (dialog) {
+    dialogs.push(dialog.message());
+    await dialog.dismiss();
+  });
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await heartGame(page, "Just One");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-counts")).toContainText("Just One");
+
+  await page.getByRole("button", { name: "Remove heart from Just One", exact: true }).click();
+  await heartGame(page, "Catan");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Catan");
+  await expect(page.locator("#gd-vote-counts")).not.toContainText("Just One");
+  await expect(page.locator("#gd-vote-counts")).toContainText("2 hearts");
+
+  await page.locator("#gd-vote-clear").click();
+  await expect(page.locator("#gd-vote-status")).toHaveText("Vote removed.");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator('.gd-vote-heart[aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).not.toContainText("Alex");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  expect(dialogs).toEqual([]);
+  const stored = await page.evaluate(function () {
+    return localStorage.getItem("bgq-gameday-vote-2026-12-19") || "";
+  });
+  expect(stored).toBe("");
+});
+
+test("a ninth heart is blocked and does not save", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  for (let i = 0; i < 8; i++) {
+    await page.locator('#gd-ballot .gd-vote-heart[aria-pressed="false"]').first().click();
+  }
+  await expect(page.locator('#gd-ballot .gd-vote-heart[aria-pressed="true"]')).toHaveCount(8);
+  await expect(page.locator("#gd-vote-save")).toHaveText("Save my hearts (8 of 8)");
+  const posts = server.seen.votePosts;
+  await page.locator('#gd-ballot .gd-vote-heart[aria-pressed="false"]').first().click();
+  await expect(page.locator("#gd-vote-status")).toHaveText("Pick up to 8 games.");
+  await expect(page.locator('#gd-ballot .gd-vote-heart[aria-pressed="true"]')).toHaveCount(8);
+  expect(server.seen.votePosts).toBe(posts);
+});
+
+test("a taken first name is rejected and the other vote stays", async function ({ page }, testInfo) {
+  openVoteClock();
+  seedVote(3, "Sam", ["azul"]);
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Sam");
+  await heartGame(page, "Just One");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-error")).toHaveText("That name is taken. Add a last initial.");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-counts")).not.toContainText("Just One");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Sam");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Just One"]')).toHaveAttribute("aria-pressed", "true");
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await shootVote(page, "game-day-vote-name-taken-light.png");
+  }
+});
+
+test("voting is closed at 2:00 PM ET and a late save says so", async function ({ page }, testInfo) {
+  openVoteClock();
+  seedVote(4, "Sam", ["azul"]);
+  backend.setNow(etMillis("2026-12-19", "14:00"));
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-closed")).toHaveText("Voting closed at 2:00 PM ET");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  await expect(page.locator("#gd-vote-asof")).toHaveText("These counts are the final counts for this load.");
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await shootVote(page, "game-day-vote-closed-light.png");
+    await setTheme(page, "dark");
+    await shootVote(page, "game-day-vote-closed-dark.png");
+  }
+});
+
+test("a stale open form reports that voting has closed", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  backend.setNow(etMillis("2026-12-19", "14:00"));
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-error")).toHaveText("Voting for this game day has closed.");
+  await expect(page.locator("#gd-vote-closed")).toHaveText("Voting closed at 2:00 PM ET");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).toContainText("No hearts yet");
+});
+
+test("the vote hash scrolls to the vote heading", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.goto(VOTE_ON + "#vote");
+  await expect(page.locator("#gd-vote-heading")).toBeFocused();
+  const place = await page.evaluate(function () {
+    const header = document.querySelector("header").getBoundingClientRect();
+    const vote = document.getElementById("gd-vote").getBoundingClientRect();
+    return { headerBottom: header.bottom, voteTop: vote.top };
+  });
+  expect(place.voteTop).toBeGreaterThanOrEqual(place.headerBottom - 2);
+  expect(place.voteTop).toBeLessThan(place.headerBottom + 24);
 });

@@ -648,7 +648,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.82"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -656,9 +656,92 @@ assert(originAt > fetchAt && originAt < respondAt, "cross-origin requests return
 assert(page.includes("gd-badge") || script.includes("Needs a teacher"), "needs-teacher badge");
 assert(script.includes("Table sign-ups open soon"), "closed tables copy");
 assert(script.includes('op: "nominate"') && script.includes('op: "join"') && script.includes('op: "leave"'), "table client ops");
+const votesSrc = page.indexOf('src="./game-day-votes.js"');
+const pageSrc = page.indexOf('src="./game-day.js"');
+assert(votesSrc > 0 && pageSrc > votesSrc, "vote module loads before the page");
+assert(script.includes("Voting opens after the next update."), "old vote copy");
+assert(script.includes("Select at least one shelf"), "empty shelf copy");
+assert(script.includes("Save my hearts"), "save label");
+assert(script.includes("bgq-gameday-voter-names"), "recent voter names");
+assert(script.includes("Pick up to 8 games."), "heart cap copy");
+assert(!script.includes("bgquick-storage"), "vote page does not read picker storage");
+assert(!script.includes("visibilitychange"), "votes do not refetch when the tab is shown");
+assert(!/vote\.opens|vote\.bringing/.test(script + page), "vote schedule fields stay out of this page");
+
+function checkBallot(GameDay) {
+  same(GameDay.voteClosedCopy(""), "Voting closed at 2:00 PM ET", "closed fallback");
+  same(GameDay.voteClosedCopy("2:00 PM ET"), "Voting closed at 2:00 PM ET", "closed label");
+  same(GameDay.voteClosedCopy(" 3:00 PM ET "), "Voting closed at 3:00 PM ET", "closed label trimmed");
+
+  const fixture = GameDay.parseCatalog({
+    names: ["Azul", "Mystery Box", "Catan", "Party"],
+    ownersByBggId: { "13": ["Zeek"], "152959": ["Tim"], "99": ["Andrew"] },
+    enrich: {
+      azul: { players: "2–4", bggId: "230802", mine: true, cover: "covers/azul.webp", weight: 1.8, aliases: ["Azul mosaic"] },
+      "mystery-box": { players: "", bggId: "99", group: true },
+      catan: { players: "3–4", bggId: "13", group: true },
+      party: { players: "6+", bggId: "1", mine: true }
+    }
+  });
+  assert(fixture[0].maxPlayers === 4 && fixture[0].bggId === "230802", "azul keeps max and id");
+  assert(fixture[0].cover === "covers/azul.webp" && fixture[0].weight === 1.8 && fixture[0].mine === true, "azul cover, weight, mine");
+  same(fixture[0].owners, ["Cody"], "mine adds Cody");
+  assert(fixture[1].maxPlayers == null && fixture[1].cover == null && fixture[1].weight == null, "sparse game adds no cover or weight");
+  assert(fixture[1].group === true && fixture[1].mine == null, "group is copied and mine stays absent");
+  same(fixture[1].owners, ["Andrew"], "group shelf does not add Cody");
+  same(fixture[2].owners, ["Zeek", "Tim"], "catan gathers the paired id without inventing Cody");
+  same(fixture[3].owners, ["Cody"], "party mine");
+
+  const sample = [
+    { name: "Party", slug: "party", owners: ["Cody"], players: "6+", aliases: [] },
+    { name: "Azul", slug: "azul", owners: ["Cody"], players: "2–4", aliases: ["mosaic"] },
+    { name: "Mystery", slug: "mystery", owners: ["Zeek"], players: "", aliases: [] }
+  ];
+  same(GameDay.sortBallot(sample, function (slug) {
+    return { party: 3, azul: 2 }[slug] || 0;
+  }).map(function (game) { return game.slug; }), ["party", "azul", "mystery"], "sort by hearts then name");
+  same(GameDay.ballotGames(sample, { owners: ["Cody"], size: "2" }).map(function (game) { return game.slug; }), ["azul"], "size 2 uses the player span");
+  same(GameDay.ballotGames(sample, { owners: ["Cody", "Zeek"], size: "5" }).map(function (game) { return game.slug; }), ["mystery"], "missing player span stays visible");
+  same(GameDay.ballotGames(sample, { owners: ["Cody", "Zeek"], size: "6+" }).map(function (game) { return game.slug; }).sort(), ["mystery", "party"], "6+ keeps large games and unknown spans");
+  same(GameDay.ballotGames(sample, { owners: ["Cody"], query: "mosaic" }).map(function (game) { return game.slug; }), ["azul"], "search matches aliases");
+  same(GameDay.ballotGames(sample, { owners: ["Cody"], query: "nope", draft: ["mystery"] }).map(function (game) { return game.slug; }), ["mystery"], "hearted game stays when it fails the filter");
+  same(GameDay.ballotGames(sample, { owners: [], draft: ["azul"] }).map(function (game) { return game.slug; }), ["azul"], "no shelf still shows hearted games");
+  assert(GameDay.ballotGames(sample, { owners: [] }).length === 0, "no shelf is an empty ballot");
+
+  const many = [];
+  for (let n = 1; n <= 13; n++) many.push("Quest " + n);
+  const quests = GameDay.parseCatalog({ names: many });
+  assert(GameDay.ballotGames(quests, { owners: ["Cody"], query: "quest" }).length === 13, "search is not capped at 12");
+
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const jsonStart = html.indexOf('<script id="games-json"');
+  const json = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
+  const catalog = GameDay.parseCatalog(json);
+  assert(catalog.length === 783, "ballot length " + catalog.length);
+  const bySlug = {};
+  const counts = {};
+  GameDay.OWNER_NAMES.forEach(function (name) { counts[name] = 0; });
+  catalog.forEach(function (game) {
+    bySlug[game.slug] = game;
+    let previous = -1;
+    game.owners.forEach(function (name) {
+      counts[name] += 1;
+      const rank = GameDay.OWNER_NAMES.indexOf(name);
+      assert(rank > previous, game.slug + " owner order " + game.owners.join(","));
+      previous = rank;
+    });
+  });
+  same(counts, { Cody: 189, Zeek: 72, Tim: 480, John: 134, Ryan: 39, Andrew: 13 }, "owner counts");
+  assert(bySlug.catan.bggId === "13" && bySlug.catan.owners.indexOf("Cody") !== -1 && bySlug.catan.owners.indexOf("Zeek") !== -1, "real catan owners");
+  assert(bySlug["7-wonders"].owners.indexOf("Zeek") !== -1 && bySlug["7-wonders"].owners.indexOf("Cody") === -1, "7 wonders owners");
+  assert(bySlug["just-one"].cover && bySlug["just-one"].weight != null && bySlug["just-one"].owners.indexOf("Cody") !== -1, "just one catalog fields");
+  assert(bySlug.wavelength.group === true && bySlug.wavelength.owners.join(",") === "Zeek", "wavelength shelf");
+  assert(!catalog.some(function (game) { return game.name === "Hive: The Ladybug"; }), "expansion chips are not ballot rows");
+}
 
 checkScaling(loadGameDay());
 checkTables(loadGameDay());
+checkBallot(loadGameDay());
 checkScript();
 checkTableScript();
 checkVotes();

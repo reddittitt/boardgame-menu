@@ -252,16 +252,19 @@ api.forgetVote(storage, "2026-12-19");
 assert(api.storedVoteId(storage, "2026-12-19") === "", "forget vote id");
 assert(api.deviceKey(storage) === seeded, "clearing a vote keeps the device key");
 
-["index.html", "game-day.html"].forEach(function (name) {
-  assert(!fs.readFileSync(path.join(root, name), "utf8").includes("game-day-votes.js"), name + " does not load the vote module");
-});
+const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const dayPage = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
+assert(!home.includes("game-day-votes.js"), "home page does not load the vote module");
+const votesSrc = dayPage.indexOf('src="./game-day-votes.js"');
+const daySrc = dayPage.indexOf('src="./game-day.js"');
+assert(votesSrc > 0 && daySrc > votesSrc, "game day page loads the vote module first");
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.82"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");
@@ -278,6 +281,9 @@ function walk(dir) {
   });
 }
 walk(path.join(root, "tests"));
+["game-day.js", "game-day.html"].forEach(function (name) {
+  assert(!fs.readFileSync(path.join(root, name), "utf8").includes(liveId), name + " does not contain the live endpoint id");
+});
 
 if (failures.length) {
   console.error(failures.join("\n\n"));
