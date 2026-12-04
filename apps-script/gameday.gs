@@ -3,8 +3,20 @@
  * Bound to a Google Sheet. Deploy as a web app: Execute as Me, access Anyone.
  * See apps-script/README.md. The /exec URL is public. The sheet stays private.
  *
- * doGet  ?event=YYYY-MM-DD  → RSVPs, food claims, and tables, without edit keys.
- * doPost text/plain JSON    → create or update an RSVP, food claim, or table seat.
+ * doGet  ?event=YYYY-MM-DD             → RSVPs, food claims, and tables, without edit keys.
+ * doGet  ?event=YYYY-MM-DD&view=votes  → votes for that date, without edit keys.
+ * doPost text/plain JSON               → create or update an RSVP, food claim, table seat, or vote.
+ *
+ * Game Day starts at VOTE_START_HOUR_ET (3:00 PM). Voting closes
+ * VOTE_CLOSE_BEFORE_MINUTES earlier, which is 2:00 PM America/New_York on
+ * the event date. Wall-clock strings from Utilities.formatDate are compared
+ * so this does not depend on the Apps Script project's time zone. If the
+ * start time changes, update VOTE_START_HOUR_ET here and timeLabel in
+ * data/game-days.json together.
+ *
+ * This script does not know which dates are real game days. That list lives
+ * in data/game-days.json. The horizon and the voter cap are what stop junk
+ * rows under invented dates.
  */
 var LIMITS = {
   family: 80,
@@ -18,16 +30,34 @@ var LIMITS = {
   seats: 20,
   body: 4000,
   rate: 40,
-  rateSeconds: 600
+  rateSeconds: 600,
+  voteName: 24,
+  votePicks: 8,
+  slug: 80,
+  voters: 40,
+  voteRate: 120
 };
 
 var RSVP_SHEET = "RSVPs";
 var FOOD_SHEET = "Food";
 var TABLE_SHEET = "Tables";
+var VOTE_SHEET = "Votes";
 var RSVP_HEADERS = ["eventId", "id", "editKey", "family", "adults", "kids", "status", "note", "updated"];
 var FOOD_HEADERS = ["eventId", "id", "editKey", "itemId", "name", "bringing", "quantity", "updated"];
 var TABLE_HEADERS = ["eventId", "id", "editKey", "game", "startTime", "seats", "players", "updated"];
+var VOTE_HEADERS = ["eventId", "id", "editKey", "name", "picks", "updated"];
 var EXPERIENCES = { "new": true, played: true, teach: true };
+var VOTE_START_HOUR_ET = 15;
+var VOTE_CLOSE_BEFORE_MINUTES = 60;
+var VOTE_HORIZON_DAYS = 45;
+
+function nowMs() {
+  return Date.now();
+}
+
+function updatedStamp() {
+  return new Date().toISOString();
+}
 
 function doGet(e) {
   return emit(handleGet(e || {}));
@@ -46,6 +76,7 @@ function handleGet(e) {
     var eventId = param(e, "event");
     var dateError = eventError(eventId);
     if (dateError) return fail(dateError);
+    if (param(e, "view") === "votes") return votesView(eventId);
     return snapshot(eventId);
   });
 }
@@ -66,7 +97,11 @@ function handlePost(e) {
       return fail("That update didn't make sense.");
     }
     if (body.email || body.phone || body.tel || body.mail) {
-      rateOk(eventError(String(body.eventId || "")) ? "bad" : String(body.eventId));
+      var contactEvent = String(body.eventId || "");
+      var contactOp = String(body.op || "");
+      if (eventError(contactEvent)) rateOk("bad");
+      else if (contactOp === "vote" || contactOp === "unvote") rateOk("vote:" + contactEvent, LIMITS.voteRate);
+      else rateOk(contactEvent);
       return fail("Leave out phone numbers and email addresses.");
     }
     var eventId = String(body.eventId || "").trim();
@@ -75,14 +110,22 @@ function handlePost(e) {
       rateOk("bad");
       return fail(dateError);
     }
-    if (!rateOk(eventId)) return fail("Too many updates for this date. Wait a few minutes and try again.");
     var op = String(body.op || "");
+    var bucket = eventId;
+    var limit = LIMITS.rate;
+    if (op === "vote" || op === "unvote") {
+      bucket = "vote:" + eventId;
+      limit = LIMITS.voteRate;
+    }
+    if (!rateOk(bucket, limit)) return fail("Too many updates for this date. Wait a few minutes and try again.");
     if (op === "rsvp") return saveRsvp(eventId, body);
     if (op === "food") return saveFood(eventId, body);
     if (op === "unclaim") return removeFood(eventId, body);
     if (op === "nominate") return nominateTable(eventId, body);
     if (op === "join") return joinTable(eventId, body);
     if (op === "leave") return leaveTable(eventId, body);
+    if (op === "vote") return saveVote(eventId, body);
+    if (op === "unvote") return removeVote(eventId, body);
     return fail("That update didn't make sense.");
   });
 }
@@ -131,11 +174,12 @@ function eventError(eventId) {
   return "";
 }
 
-function rateOk(bucket) {
+function rateOk(bucket, limit) {
   var cache = CacheService.getScriptCache();
   var key = "gd:" + bucket;
   var n = parseInt(cache.get(key) || "0", 10) || 0;
-  if (n >= LIMITS.rate) return false;
+  var cap = typeof limit === "number" ? limit : LIMITS.rate;
+  if (n >= cap) return false;
   cache.put(key, String(n + 1), LIMITS.rateSeconds);
   return true;
 }
@@ -156,6 +200,20 @@ function textProblem(text) {
   if (text.indexOf("@") !== -1 || /mailto:/i.test(text)) return "Leave out email addresses.";
   if (looksLikePhone(text)) return "Leave out phone numbers.";
   if (/[<>]/.test(text) || /^[=+]/.test(text)) return "That text isn't allowed.";
+  return "";
+}
+
+function voteTextProblem(value) {
+  var raw = String(value == null ? "" : value);
+  var first = raw.charAt(0);
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+    return "That text isn't allowed.";
+  }
+  var text = scrub(value);
+  first = text.charAt(0);
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+    return "That text isn't allowed.";
+  }
   return "";
 }
 
@@ -487,6 +545,189 @@ function leaveTable(eventId, body) {
   }
   writeTable(sh, found.row, eventId, tableId.value, found.editKey, found.game, found.startTime, found.seats, players);
   return snapshot(eventId);
+}
+
+function pad2(n) {
+  n = Math.floor(Math.abs(n));
+  return (n < 10 ? "0" : "") + n;
+}
+
+function voteCloseClock() {
+  var total = VOTE_START_HOUR_ET * 60 - VOTE_CLOSE_BEFORE_MINUTES;
+  if (total < 0) total = 0;
+  return pad2(Math.floor(total / 60)) + ":" + pad2(total % 60);
+}
+
+function voteCloseStamp(eventId) {
+  return eventId + " " + voteCloseClock();
+}
+
+function voteClosesAt(eventId) {
+  return eventId + "T" + voteCloseClock();
+}
+
+function voteClosesLabel() {
+  var total = VOTE_START_HOUR_ET * 60 - VOTE_CLOSE_BEFORE_MINUTES;
+  if (total < 0) total = 0;
+  var hour24 = Math.floor(total / 60);
+  var minute = total % 60;
+  var suffix = hour24 >= 12 ? "PM" : "AM";
+  var hour12 = hour24 % 12;
+  if (hour12 === 0) hour12 = 12;
+  return hour12 + ":" + pad2(minute) + " " + suffix + " ET";
+}
+
+function etNowStamp() {
+  return Utilities.formatDate(new Date(nowMs()), "America/New_York", "yyyy-MM-dd HH:mm");
+}
+
+function addIsoDays(iso, days) {
+  var parts = String(iso || "").split("-");
+  var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate());
+}
+
+function voteWriteError(eventId) {
+  var now = etNowStamp();
+  if (now >= voteCloseStamp(eventId)) return "Voting for this game day has closed.";
+  var today = now.substring(0, 10);
+  var horizon = addIsoDays(today, VOTE_HORIZON_DAYS);
+  if (eventId > horizon) return "Voting isn't open for that date yet.";
+  return "";
+}
+
+function cleanPicks(raw) {
+  if (Object.prototype.toString.call(raw) !== "[object Array]") return fail("Pick at least one game.");
+  if (raw.length > LIMITS.votePicks) return fail("Pick up to 8 games.");
+  if (!raw.length) return fail("Pick at least one game.");
+  var seen = {};
+  var out = [];
+  var i;
+  for (i = 0; i < raw.length; i++) {
+    var slug = String(raw[i] == null ? "" : raw[i]).trim();
+    if (!slug || slug.length > LIMITS.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || seen[slug]) {
+      return fail("Pick at least one game.");
+    }
+    seen[slug] = true;
+    out.push(slug);
+  }
+  return { ok: true, value: out };
+}
+
+function parseStoredPicks(raw) {
+  var parsed = raw;
+  if (Object.prototype.toString.call(raw) !== "[object Array]") {
+    try {
+      parsed = JSON.parse(String(raw || ""));
+    } catch (err) {
+      return [];
+    }
+  }
+  if (Object.prototype.toString.call(parsed) !== "[object Array]") return [];
+  var out = [];
+  var i;
+  for (i = 0; i < parsed.length; i++) out.push(String(parsed[i]));
+  return out;
+}
+
+function voterCount(sh, eventId) {
+  var values = valuesOf(sh);
+  var n = 0;
+  var i;
+  for (i = 1; i < values.length; i++) {
+    if (String(values[i][0] || "") === eventId && values[i][1]) n += 1;
+  }
+  return n;
+}
+
+function nameTaken(sh, eventId, name, editKey) {
+  var values = valuesOf(sh);
+  var target = String(name || "").toLowerCase();
+  var i;
+  for (i = 1; i < values.length; i++) {
+    if (String(values[i][0] || "") !== eventId) continue;
+    if (String(values[i][2] || "") === editKey) continue;
+    if (String(values[i][3] || "").toLowerCase() === target) return true;
+  }
+  return false;
+}
+
+function publicVotes(eventId) {
+  var values = valuesOf(sheet(VOTE_SHEET, VOTE_HEADERS));
+  var out = [];
+  var i;
+  for (i = 1; i < values.length; i++) {
+    if (String(values[i][0] || "") !== eventId) continue;
+    if (!values[i][1]) continue;
+    out.push({
+      id: String(values[i][1]),
+      name: String(values[i][3] || ""),
+      picks: parseStoredPicks(values[i][4]),
+      updated: String(values[i][5] || "")
+    });
+  }
+  out.sort(function (a, b) {
+    if (a.updated < b.updated) return -1;
+    if (a.updated > b.updated) return 1;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  });
+  return out;
+}
+
+function votesView(eventId) {
+  return {
+    ok: true,
+    eventId: eventId,
+    votes: publicVotes(eventId),
+    open: voteWriteError(eventId) === "",
+    closesAt: voteClosesAt(eventId),
+    closesLabel: voteClosesLabel()
+  };
+}
+
+function saveVote(eventId, body) {
+  var closed = voteWriteError(eventId);
+  if (closed) return fail(closed);
+  var id = cleanId(body.id, true);
+  if (!id.ok) return id;
+  var key = cleanKey(body.editKey);
+  if (!key.ok) return key;
+  var blockedName = voteTextProblem(body.name);
+  if (blockedName) return fail(blockedName);
+  var name = cleanRequired(body.name, LIMITS.voteName, "Enter your first name.");
+  if (!name.ok) return name;
+  var picks = cleanPicks(body.picks);
+  if (!picks.ok) return picks;
+  var sh = sheet(VOTE_SHEET, VOTE_HEADERS);
+  var found = locate(sh, eventId, id.value, key.value, true);
+  if (found.error) return fail(found.error);
+  if (nameTaken(sh, eventId, name.value, key.value)) return fail("That name is taken. Add a last initial.");
+  if (!found.row && voterCount(sh, eventId) >= LIMITS.voters) return fail("Voting is full for this game day.");
+  var rowId = id.value || newId();
+  if (found.row) {
+    var existing = valuesOf(sh)[found.row - 1];
+    rowId = String(existing[1] || rowId);
+  }
+  var record = [eventId, rowId, key.value, name.value, JSON.stringify(picks.value), updatedStamp()];
+  if (found.row) writeRow(sh, found.row, record);
+  else sh.appendRow(record);
+  return votesView(eventId);
+}
+
+function removeVote(eventId, body) {
+  var closed = voteWriteError(eventId);
+  if (closed) return fail(closed);
+  var id = cleanId(body.id, false);
+  if (!id.ok) return id;
+  var key = cleanKey(body.editKey);
+  if (!key.ok) return key;
+  var sh = sheet(VOTE_SHEET, VOTE_HEADERS);
+  var found = locate(sh, eventId, id.value, key.value, false);
+  if (found.error) return fail(found.error);
+  if (!found.row) return fail("That can't be edited from this device.");
+  sh.deleteRow(found.row);
+  return votesView(eventId);
 }
 
 function snapshot(eventId) {
