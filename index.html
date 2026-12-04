@@ -494,7 +494,7 @@
     margin-bottom:calc(80px + env(safe-area-inset-bottom));
   }
   body:has(.pick-footer) .site-footer {
-    margin-bottom:calc(180px + env(safe-area-inset-bottom));
+    margin-bottom:calc(220px + env(safe-area-inset-bottom));
   }
 
   /* Micro-animations */
@@ -4876,7 +4876,26 @@
 .pick-page {
   min-width: 0;
   max-width: 100%;
-  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(260px + env(safe-area-inset-bottom, 0px));
+}
+.pick-live-summary,
+#pick-vote-asof,
+#pick-vote-closed {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+#pick-vote-final {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pick-results {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 }
 .pick-lead,
 .pick-hidden,
@@ -189944,6 +189963,7 @@
   }
 }</script>
 
+<script src="./game-day-votes.js"></script>
 <script src="./game-night.js"></script>
 <script>
 (function() {
@@ -202338,8 +202358,7 @@
       picks: fromUrl ? parsePickSlugs(params.get("picks")) : stored,
       shortlist: fromUrl,
       urlPicks: fromUrl,
-      voterName: remembered.length ? remembered[0] : "",
-      pendingVote: pendingVote
+      voterName: remembered.length ? remembered[0] : ""
     };
   }
   function writePickHash(state) {
@@ -202350,10 +202369,7 @@
     if (state.difficulty) params.set("difficulty", state.difficulty);
     if (state.kind) params.set("kind", state.kind);
     if (state.q) params.set("q", state.q);
-    if (state.pendingVote) {
-      params.set("voter", state.pendingVote.name);
-      if (state.pendingVote.picks.length) params.set("picks", state.pendingVote.picks.join(","));
-    } else if (state.urlPicks && state.picks.length) {
+    if (state.urlPicks && state.picks.length) {
       params.set("picks", state.picks.join(","));
     }
     var nextHash = "#/pick?" + params.toString();
@@ -202362,13 +202378,649 @@
       history.replaceState(null, "", next);
     }
   }
+  /* vacation-votes:start */
+  var VAC_POLL_BASE = 30000;
+  var VAC_STAMP_MS = 15000;
+  var VAC_VISIBLE_MS = 2000;
+  var VAC_RETRY_NOTE = "Couldn't refresh. Trying again in a minute.";
+  var vac = {
+    eventId: "",
+    picksMax: 100,
+    endpoint: "",
+    configReady: false,
+    votesReady: false,
+    blocked: false,
+    open: false,
+    closesAt: "",
+    closesLabel: "",
+    votes: [],
+    saving: false,
+    updatedAt: 0,
+    pollNote: "",
+    status: ""
+  };
+  var vacDraft = [];
+  var vacTouched = false;
+  var vacDraftSynced = false;
+  var pickerEpoch = 0;
+  var vacFlight = null;
+  var vacGen = 0;
+  var vacPoll = {
+    timer: 0,
+    closeTimer: 0,
+    stampTimer: 0,
+    inflight: false,
+    failures: 0,
+    delay: VAC_POLL_BASE,
+    stopped: true,
+    finalArmed: false,
+    lastSuccessAt: 0,
+    listeners: false
+  };
+
+  function pickerFetch(url, options) {
+    return fetch(url, options);
+  }
+
+  function vacationApi() {
+    return window.GameDayVotes || null;
+  }
+
+  function vacationAllowSlug(slug) {
+    var game = DATA[slug];
+    if (!game) return false;
+    if (!ownersHit(game, ["Cody"])) return false;
+    return pickVacationEligible(game, ["Cody"]);
+  }
+
+  function vacationPicksFrom(list) {
+    var seen = {};
+    var out = [];
+    var i;
+    for (i = 0; i < (list || []).length; i++) {
+      var slug = list[i];
+      if (!vacationAllowSlug(slug) || seen[slug]) continue;
+      seen[slug] = true;
+      out.push(slug);
+    }
+    return out;
+  }
+
+  function mapVacationError(message) {
+    var text = String(message || "That didn't save. Check the connection and try again.");
+    if (text === "Voting for this game day has closed.") return "Voting has closed.";
+    if (text === "Voting is full for this game day.") return "Voting is full.";
+    if (text === "Voting isn't open for that date yet.") return "Voting isn't open yet.";
+    return text;
+  }
+
+  function vacationClockClosed() {
+    var api = vacationApi();
+    if (!api || !api.closesAtReached || !vac.closesAt) return false;
+    return api.closesAtReached(vac.closesAt, Date.now());
+  }
+
+  function vacationVotingOver() {
+    if (!vac.votesReady) return false;
+    if (!vac.open) return true;
+    return vacationClockClosed();
+  }
+
+  function vacationClosedLabel() {
+    var label = String(vac.closesLabel || "").trim() || "2:00 PM ET";
+    return "Voting closed at " + label;
+  }
+
+  function vacationGameName(slug) {
+    var game = DATA[slug];
+    return game && game.name ? String(game.name) : "";
+  }
+
+  function deviceVoteRow() {
+    var api = vacationApi();
+    if (!api || !vac.eventId) return null;
+    var id = api.storedVoteId(localStorage, vac.eventId);
+    if (!id) return null;
+    var i;
+    for (i = 0; i < vac.votes.length; i++) {
+      if (vac.votes[i].id === id) return vac.votes[i];
+    }
+    return null;
+  }
+
+  function copyVacVote(row) {
+    return { id: row.id, name: row.name, picks: row.picks.slice() };
+  }
+
+  function vacationSummaryText() {
+    var api = vacationApi();
+    if (!api) return "";
+    var rows = api.tally(vac.votes, vacationGameName).filter(function (row) {
+      return vacationGameName(row.slug);
+    });
+    if (!rows.length) return vac.votesReady ? "No hearts yet." : "";
+    var parts = [];
+    var i;
+    for (i = 0; i < rows.length && parts.length < 3; i++) {
+      var who = rows[i].names.slice(0, 3).join(", ");
+      parts.push(vacationGameName(rows[i].slug) + " " + rows[i].count + (who ? " · " + who : ""));
+    }
+    var text = "Current hearts: " + parts.join(", ");
+    if (rows.length > 3) text += ", and " + (rows.length - 3) + " more";
+    return text;
+  }
+
+  function vacationResultsHtml() {
+    var api = vacationApi();
+    if (!api || !vac.votesReady) return '<p id="pick-results-empty" class="pick-empty">No hearts yet.</p>';
+    var rows = api.tally(vac.votes, vacationGameName).filter(function (row) {
+      return vacationGameName(row.slug);
+    });
+    if (!rows.length) return '<p id="pick-results-empty" class="pick-empty">No hearts yet.</p>';
+    return rows.map(function (row) {
+      var name = vacationGameName(row.slug);
+      var count = row.count === 1 ? "1 heart" : row.count + " hearts";
+      var people = row.names.map(function (person) { return escapeHtml(person); }).join(", ");
+      return '<article class="pick-result" data-pick-slug="' + escapeHtml(row.slug) + '">' +
+        '<a class="pick-result-link" href="' + escapeHtml(gamePath(row.slug)) + '">' +
+          '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(row.slug)) + '">' +
+          '<span class="pick-result-copy">' +
+            '<span class="pick-name" title="' + escapeHtml(name) + '">' + escapeHtml(name) + "</span>" +
+            '<span class="pick-result-count">' + escapeHtml(count) + "</span>" +
+            '<span class="pick-result-names">' + people + "</span>" +
+          "</span>" +
+        "</a>" +
+      "</article>";
+    }).join("");
+  }
+
+  function vacationStampText() {
+    if (vac.pollNote) return vac.pollNote;
+    var api = vacationApi();
+    if (!vac.updatedAt) return vac.votesReady ? "Updated just now." : "";
+    if (api && api.updatedAgoText) return api.updatedAgoText(Date.now() - vac.updatedAt);
+    return "Updated just now.";
+  }
+
+  function syncVacationChrome() {
+    var summary = document.getElementById("pick-live-summary");
+    if (summary) summary.textContent = vacationSummaryText();
+    var asof = document.getElementById("pick-vote-asof");
+    if (asof) {
+      var stamp = vacationStampText();
+      if (asof.textContent !== stamp) asof.textContent = stamp;
+    }
+    var over = vacationVotingOver();
+    var finalEl = document.getElementById("pick-vote-final");
+    if (finalEl) finalEl.hidden = !over;
+    var closedEl = document.getElementById("pick-vote-closed");
+    if (closedEl) {
+      closedEl.hidden = !over;
+      if (over) closedEl.textContent = vacationClosedLabel();
+    }
+    var save = document.getElementById("pick-save");
+    var n = vacationPicksFrom(vacDraft).length;
+    var blocked = vac.configReady && (!vac.endpoint || vac.blocked);
+    var canSave = n > 0 && !over && !blocked;
+    if (save) {
+      save.hidden = !canSave;
+      save.textContent = "Save my hearts (" + n + " of " + vac.picksMax + ")";
+      save.classList.toggle("pick-footer-btn--primary", canSave);
+    }
+    var clearBtn = document.getElementById("pick-clear");
+    if (clearBtn) clearBtn.hidden = !deviceVoteRow() || over;
+    var copyBtn = document.getElementById("pick-copy");
+    if (copyBtn) copyBtn.classList.toggle("pick-footer-btn--primary", !canSave);
+    var list = document.getElementById("pick-live-list");
+    if (list) {
+      var html = vacationResultsHtml();
+      if (list.innerHTML !== html) list.innerHTML = html;
+    }
+  }
+
+  function applyVacationPayload(result) {
+    vac.votes = (result && result.votes ? result.votes : []).map(copyVacVote);
+    vac.open = !!(result && result.open);
+    vac.closesAt = result && result.closesAt ? String(result.closesAt) : "";
+    vac.closesLabel = result && result.closesLabel ? String(result.closesLabel) : "";
+    vac.votesReady = true;
+    if (vacationClockClosed()) vac.open = false;
+  }
+
+  function noteVacationFresh() {
+    var api = vacationApi();
+    vac.updatedAt = Date.now();
+    vac.pollNote = "";
+    vacPoll.lastSuccessAt = vac.updatedAt;
+    vacPoll.failures = 0;
+    vacPoll.delay = api && api.pollDelay ? api.pollDelay(0) : VAC_POLL_BASE;
+  }
+
+  var vacConfigFlight = null;
+  function loadVacationConfig() {
+    if (vac.configReady) return Promise.resolve(vac);
+    if (vacConfigFlight) return vacConfigFlight;
+    vacConfigFlight = pickerFetch("./data/picker-vote.json", { cache: "no-store" }).then(function (res) {
+      return res.json();
+    }).then(function (cfg) {
+      vac.eventId = cfg && cfg.eventId ? String(cfg.eventId).trim() : "";
+      var max = cfg && Number(cfg.picksMax);
+      if (isFinite(max) && max >= 1) vac.picksMax = Math.floor(max);
+      return pickerFetch("./data/game-days.json", { cache: "no-store" });
+    }).then(function (res) {
+      return res.json();
+    }).then(function (days) {
+      var dates = days && Array.isArray(days.dates) ? days.dates : [];
+      var i;
+      vac.blocked = false;
+      for (i = 0; i < dates.length; i++) {
+        var row = dates[i] || {};
+        if (row.id === vac.eventId || row.date === vac.eventId) vac.blocked = true;
+      }
+      vac.endpoint = vac.blocked ? "" : (days && days.endpoint ? String(days.endpoint).trim() : "");
+      vac.configReady = true;
+      vacConfigFlight = null;
+      return vac;
+    }).catch(function () {
+      vac.configReady = true;
+      vac.endpoint = "";
+      vacConfigFlight = null;
+      return vac;
+    });
+    return vacConfigFlight;
+  }
+
+  function fetchVacationVotes() {
+    if (vacFlight) return vacFlight;
+    var api = vacationApi();
+    if (!vac.configReady || !api || !vac.endpoint || !vac.eventId || vac.blocked) {
+      vac.votesReady = true;
+      vac.open = false;
+      return Promise.resolve(vac);
+    }
+    vacPoll.inflight = true;
+    vacFlight = api.loadVotes(pickerFetch, vac.endpoint, vac.eventId, vacationAllowSlug, vac.picksMax).then(function (result) {
+      vacFlight = null;
+      vacPoll.inflight = false;
+      if (!result || result.ok === false) {
+        if (!vac.votesReady) vac.status = mapVacationError(result && result.error);
+        else failVacationPoll();
+        return vac;
+      }
+      applyVacationPayload(result);
+      noteVacationFresh();
+      return vac;
+    }).catch(function () {
+      vacFlight = null;
+      vacPoll.inflight = false;
+      if (vac.votesReady) failVacationPoll();
+      else vac.status = "Votes couldn't be loaded.";
+      return vac;
+    });
+    return vacFlight;
+  }
+
+  function ensureVacationVotes() {
+    return loadVacationConfig().then(function () {
+      return fetchVacationVotes();
+    });
+  }
+
+  function documentVisible() {
+    if (!document.visibilityState) return true;
+    return document.visibilityState === "visible";
+  }
+
+  function clearVacTimer(name) {
+    if (!vacPoll[name]) return;
+    clearTimeout(vacPoll[name]);
+    vacPoll[name] = 0;
+  }
+
+  function stopVacationPolling(why) {
+    vacPoll.stopped = true;
+    vacPoll.why = why || "stop";
+    vacPoll.finalArmed = false;
+    clearVacTimer("timer");
+    clearVacTimer("closeTimer");
+  }
+
+  function paintVacationStamp() {
+    var asof = document.getElementById("pick-vote-asof");
+    if (!asof) return;
+    var stamp = vacationStampText();
+    if (asof.textContent !== stamp) asof.textContent = stamp;
+  }
+
+  function startVacationStamp() {
+    if (vacPoll.stampTimer) return;
+    function tick() {
+      vacPoll.stampTimer = setTimeout(function () {
+        vacPoll.stampTimer = 0;
+        paintVacationStamp();
+        if (vac.votesReady) tick();
+      }, VAC_STAMP_MS);
+    }
+    tick();
+  }
+
+  function finishVacationPolling(why) {
+    stopVacationPolling(why || "finish");
+    startVacationStamp();
+  }
+
+  function scheduleVacationPoll(delay) {
+    clearVacTimer("timer");
+    if (vacPoll.stopped || !vac.votesReady || !vac.open) return;
+    vacPoll.timer = setTimeout(onVacationPoll, delay > 0 ? delay : 0);
+  }
+
+  function scheduleVacationClose() {
+    clearVacTimer("closeTimer");
+    var api = vacationApi();
+    if (vacPoll.stopped || !vac.votesReady || !vac.open || !vac.closesAt || !api || !api.etWallMillis) return;
+    var at = api.etWallMillis(vac.closesAt);
+    if (at !== at) return;
+    var delay = at - Date.now();
+    if (delay <= 0) {
+      vacPoll.finalArmed = true;
+      clearVacTimer("timer");
+      if (!vacPoll.inflight && !vac.saving && documentVisible()) pollVacationVotes();
+      return;
+    }
+    /* setTimeout delays are 32-bit. A close more than about 24 days out would
+       fire immediately, so wake up at least daily and schedule again. */
+    var wait = delay > 86400000 ? 86400000 : delay;
+    vacPoll.closeTimer = setTimeout(function () {
+      vacPoll.closeTimer = 0;
+      if (vacPoll.stopped || !vac.open) return;
+      if (Date.now() + 500 < at) {
+        scheduleVacationClose();
+        return;
+      }
+      vacPoll.finalArmed = true;
+      clearVacTimer("timer");
+      if (!documentVisible() || vac.saving || vacPoll.inflight) return;
+      pollVacationVotes();
+    }, wait);
+  }
+
+  function onVacationPoll() {
+    vacPoll.timer = 0;
+    if (vacPoll.stopped || !documentVisible()) return;
+    if (vac.saving || vacPoll.inflight) {
+      scheduleVacationPoll(vacPoll.delay || VAC_POLL_BASE);
+      return;
+    }
+    pollVacationVotes();
+  }
+
+  function failVacationPoll() {
+    var api = vacationApi();
+    vacPoll.failures += 1;
+    vacPoll.delay = api && api.pollDelay ? api.pollDelay(vacPoll.failures) : 60000;
+    vac.pollNote = VAC_RETRY_NOTE;
+    paintVacationStamp();
+    if (!vacPoll.stopped && documentVisible()) scheduleVacationPoll(vacPoll.delay);
+  }
+
+  function pollVacationVotes() {
+    var api = vacationApi();
+    if (!api || vacPoll.stopped || !vac.votesReady || !vac.open) return;
+    if (vac.saving || vacPoll.inflight || !documentVisible()) return;
+    var gen = vacGen;
+    vacPoll.inflight = true;
+    api.loadVotes(pickerFetch, vac.endpoint, vac.eventId, vacationAllowSlug, vac.picksMax).then(function (result) {
+      vacPoll.inflight = false;
+      if (gen !== vacGen || vac.saving) {
+        if (!vacPoll.stopped && documentVisible() && vac.open) scheduleVacationPoll(vacPoll.delay || VAC_POLL_BASE);
+        return;
+      }
+      if (!result || result.ok === false || !result.ready) {
+        failVacationPoll();
+        return;
+      }
+      applyVacationPayload(result);
+      var armed = vacPoll.finalArmed;
+      noteVacationFresh();
+      var payloadClosed = !vac.open;
+      var clockClosed = vacationClockClosed();
+      syncVacationChrome();
+      if (payloadClosed || clockClosed || armed) {
+        finishVacationPolling("poll:" + (payloadClosed ? "p" : "") + (clockClosed ? "c" : "") + (armed ? "a" : ""));
+        return;
+      }
+      if (documentVisible()) {
+        scheduleVacationPoll(VAC_POLL_BASE);
+        scheduleVacationClose();
+      }
+      startVacationStamp();
+    });
+  }
+
+  function armVacationPolling() {
+    bindVacationListeners();
+    clearVacTimer("timer");
+    clearVacTimer("closeTimer");
+    if (!vac.configReady || !vac.endpoint || !vac.eventId || vac.blocked || !vacationApi()) {
+      finishVacationPolling("arm-config");
+      syncVacationChrome();
+      return;
+    }
+    if (!vac.votesReady || !vac.open || vacationClockClosed()) {
+      if (vac.votesReady && (vacationClockClosed() || !vac.open)) finishVacationPolling("arm-closed");
+      else stopVacationPolling("arm-wait");
+      syncVacationChrome();
+      return;
+    }
+    vacPoll.stopped = false;
+    vacPoll.why = "";
+    startVacationStamp();
+    if (documentVisible()) scheduleVacationPoll(VAC_POLL_BASE);
+    scheduleVacationClose();
+    syncVacationChrome();
+  }
+
+  function refreshBecauseShown() {
+    if (!documentVisible()) return;
+    if (vacPoll.stopped || !vac.votesReady || !vac.open) {
+      startVacationStamp();
+      return;
+    }
+    startVacationStamp();
+    if (vacationClockClosed()) {
+      vacPoll.finalArmed = true;
+      clearVacTimer("timer");
+      if (!vac.saving && !vacPoll.inflight) pollVacationVotes();
+      return;
+    }
+    var age = Date.now() - (vacPoll.lastSuccessAt || 0);
+    if (age > VAC_VISIBLE_MS) {
+      if (!vac.saving && !vacPoll.inflight) pollVacationVotes();
+      else scheduleVacationPoll(vacPoll.delay || VAC_POLL_BASE);
+    } else if (!vacPoll.timer) {
+      scheduleVacationPoll(VAC_POLL_BASE);
+    }
+    scheduleVacationClose();
+  }
+
+  function onVacationVisibility() {
+    if (!document.getElementById("pick-page") && !document.getElementById("pick-results")) return;
+    if (!documentVisible()) {
+      clearVacTimer("timer");
+      clearVacTimer("closeTimer");
+      return;
+    }
+    refreshBecauseShown();
+  }
+
+  function onVacationPageHide() {
+    clearVacTimer("timer");
+    clearVacTimer("closeTimer");
+    clearVacTimer("stampTimer");
+  }
+
+  function bindVacationListeners() {
+    if (vacPoll.listeners) return;
+    vacPoll.listeners = true;
+    document.addEventListener("visibilitychange", onVacationVisibility);
+    window.addEventListener("pagehide", onVacationPageHide);
+  }
+
+  function matchVacationId(result, name) {
+    var api = vacationApi();
+    var cleaned = api ? api.cleanVoterName(name).toLowerCase() : "";
+    var votes = result && result.votes ? result.votes : [];
+    var i;
+    for (i = 0; i < votes.length; i++) {
+      if (String(votes[i].name || "").toLowerCase() === cleaned && cleaned) return votes[i].id;
+    }
+    var prev = api && vac.eventId ? api.storedVoteId(localStorage, vac.eventId) : "";
+    for (i = 0; i < votes.length; i++) {
+      if (prev && votes[i].id === prev) return prev;
+    }
+    return "";
+  }
+
+  function applyServerDraft(state) {
+    if (vacTouched || vacDraftSynced) return false;
+    vacDraftSynced = true;
+    var row = deviceVoteRow();
+    if (!row) return false;
+    state.picks = row.picks.filter(vacationAllowSlug);
+    state.voterName = row.name;
+    state.urlPicks = false;
+    writeStoredPicks(state.picks);
+    var input = document.getElementById("pick-voter-name");
+    if (input && document.activeElement !== input) input.value = row.name;
+    rememberVoterName(localStorage, row.name);
+    return true;
+  }
+
+  function saveVacationHearts(state) {
+    if (vac.saving) return;
+    var epoch = pickerEpoch;
+    ensureVacationVotes().then(function () {
+      if (epoch !== pickerEpoch || !document.getElementById("pick-page")) return;
+      commitVacationHearts(state);
+    });
+  }
+
+  function commitVacationHearts(state) {
+    var api = vacationApi();
+    if (!api || !vac.endpoint || !vac.eventId || vac.blocked) {
+      showPickStatus(vac.blocked ? "Voting isn't open yet." : "Voting isn't open yet.");
+      return;
+    }
+    if (vacationVotingOver() || vacationClockClosed()) {
+      vac.open = false;
+      showPickStatus("Voting has closed.");
+      syncVacationChrome();
+      finishVacationPolling("commit-closed");
+      return;
+    }
+    var name = currentVoterName(state);
+    if (!name) {
+      showPickStatus("Type a name first.");
+      return;
+    }
+    var picks = vacationPicksFrom(state.picks);
+    if (picks.length > vac.picksMax) {
+      showPickStatus("Pick up to " + vac.picksMax + " games.");
+      return;
+    }
+    if (!picks.length) {
+      showPickStatus("Pick at least one game.");
+      return;
+    }
+    var previous = vac.votes.map(copyVacVote);
+    var editKey = api.deviceKey(localStorage);
+    var existing = api.storedVoteId(localStorage, vac.eventId);
+    vac.saving = true;
+    vacGen += 1;
+    var saveGen = vacGen;
+    vac.votes = previous.filter(function (row) { return row.id !== existing; });
+    vac.votes.push({ id: existing || "pending", name: api.cleanVoterName(name), picks: picks.slice() });
+    syncVacationChrome();
+    showPickStatus("Saving…");
+    api.saveVote(pickerFetch, vac.endpoint, {
+      eventId: vac.eventId,
+      id: existing,
+      editKey: editKey,
+      name: name,
+      picks: picks,
+      picksMax: vac.picksMax
+    }).then(function (result) {
+      vac.saving = false;
+      if (saveGen !== vacGen) return;
+      if (!document.getElementById("pick-page") && !document.getElementById("pick-results")) return;
+      if (!result || result.ok === false) {
+        vac.votes = previous;
+        showPickStatus(mapVacationError(result && result.error));
+        if (result && result.error === "Voting for this game day has closed.") {
+          vac.open = false;
+          finishVacationPolling("save-closed");
+        }
+        syncVacationChrome();
+        return;
+      }
+      applyVacationPayload(result);
+      var savedId = matchVacationId(result, name);
+      if (savedId) api.rememberVote(localStorage, vac.eventId, savedId);
+      rememberVoterName(localStorage, name);
+      state.voterName = name;
+      noteVacationFresh();
+      showPickStatus("Saved.");
+      syncVacationChrome();
+      if (!vacPoll.stopped && vac.open) {
+        scheduleVacationPoll(VAC_POLL_BASE);
+        scheduleVacationClose();
+      }
+    });
+  }
+
+  function clearVacationVote() {
+    var api = vacationApi();
+    if (!api || vac.saving || !vac.endpoint || !vac.eventId) return;
+    var id = api.storedVoteId(localStorage, vac.eventId);
+    if (!id) return;
+    if (vacationVotingOver()) {
+      showPickStatus("Voting has closed.");
+      return;
+    }
+    var previous = vac.votes.map(copyVacVote);
+    vac.saving = true;
+    vacGen += 1;
+    var clearGen = vacGen;
+    vac.votes = previous.filter(function (row) { return row.id !== id; });
+    syncVacationChrome();
+    api.clearVote(pickerFetch, vac.endpoint, {
+      eventId: vac.eventId,
+      id: id,
+      editKey: api.deviceKey(localStorage),
+      picksMax: vac.picksMax
+    }).then(function (result) {
+      vac.saving = false;
+      if (clearGen !== vacGen) return;
+      if (!result || result.ok === false) {
+        vac.votes = previous;
+        showPickStatus(mapVacationError(result && result.error));
+        syncVacationChrome();
+        return;
+      }
+      api.forgetVote(localStorage, vac.eventId);
+      applyVacationPayload(result);
+      noteVacationFresh();
+      showPickStatus("Removed.");
+      syncVacationChrome();
+    });
+  }
+  /* vacation-votes:end */
+
   function pickShareUrl(state) {
     var params = new URLSearchParams();
     var who = state.who.length ? state.who : ["Cody"];
     params.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
-    var voter = cleanVoterName(state.voterName);
-    if (voter) params.set("voter", voter);
-    if (state.picks.length) params.set("picks", state.picks.join(","));
     var path = window.location.pathname || "/";
     return window.location.origin + path + "#/pick?" + params.toString();
   }
@@ -202399,46 +203051,11 @@
   }
   function copyPickLink(state) {
     var name = currentVoterName(state);
-    if (state.picks.length && !name) {
-      showPickStatus("Type a name first.");
-      return;
-    }
     if (name) {
       state.voterName = name;
       rememberVoterName(localStorage, name);
     }
     showPickLinkStatus(pickShareUrl(state));
-  }
-  function sendPickList(state) {
-    var name = currentVoterName(state);
-    if (!name) {
-      showPickStatus("Type a name first.");
-      return;
-    }
-    if (!state.picks.length) return;
-    state.voterName = name;
-    rememberVoterName(localStorage, name);
-    var url = pickShareUrl(state);
-    var payload = {
-      title: "Games I'd like to try",
-      text: "A list of games I'd like to try.",
-      url: url
-    };
-    if (!navigator.share) {
-      showPickLinkStatus(url);
-      return;
-    }
-    var pending;
-    try { pending = navigator.share(payload); }
-    catch (err) {
-      showPickLinkStatus(url);
-      return;
-    }
-    if (!pending || typeof pending.then !== "function") {
-      showPickLinkStatus(url);
-      return;
-    }
-    pending.then(function () {}, function () { showPickLinkStatus(url); });
   }
   function pickCountText(count) {
     if (!count) return "No games on your list yet";
@@ -202446,6 +203063,7 @@
     return count + " games you'd like";
   }
   function renderPicker(params) {
+    var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
     var pickLink = document.querySelector(".all-games-bar a.pick-entry");
@@ -202487,14 +203105,8 @@
       if (count) count.textContent = pickCountText(state.picks.length);
       var toggle = document.getElementById("pick-your-list");
       if (toggle) toggle.setAttribute("aria-pressed", state.shortlist ? "true" : "false");
-      var hasPicks = state.picks.length >= 1;
-      var send = document.getElementById("pick-send");
-      var copyBtn = document.getElementById("pick-copy");
-      if (send) {
-        send.hidden = !hasPicks;
-        send.classList.toggle("pick-footer-btn--primary", hasPicks);
-      }
-      if (copyBtn) copyBtn.classList.toggle("pick-footer-btn--primary", !hasPicks);
+      vacDraft = state.picks.slice();
+      syncVacationChrome();
       var resultsLink = document.getElementById("pick-results-link");
       if (resultsLink) resultsLink.setAttribute("href", "#/pick/results?who=" + pickWhoQuery(state.who));
     }
@@ -202539,28 +203151,13 @@
     var recentHtml = recentNames.map(function (name) {
       return '<button type="button" class="pick-chip" data-recent-voter="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
     }).join("");
-    function pickVoteBannerHtml(vote) {
-      if (!vote) return "";
-      var games = vote.picks.map(function (slug) {
-        var game = DATA[slug];
-        return "<li>" + escapeHtml(game && game.name ? game.name : slug) + "</li>";
-      }).join("");
-      var sent = vote.picks.length === 1 ? "sent 1 game" : "sent " + vote.picks.length + " games";
-      return '<section class="pick-vote-banner" id="pick-vote-banner" aria-label="Incoming vote">' +
-        "<p><strong>" + escapeHtml(vote.name) + "</strong> " + sent + ".</p>" +
-        "<ul>" + games + "</ul>" +
-        '<div class="pick-vote-actions">' +
-          '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-add-vote">Add to results</button>' +
-          '<button type="button" class="pick-footer-btn" id="pick-dismiss-vote">Not now</button>' +
-        "</div>" +
-        '<p id="pick-vote-status" class="pick-share-status" role="status"></p>' +
-      "</section>";
-    }
     appEl.innerHTML =
       '<article class="pick-page" id="pick-page">' +
         '<h2 class="title">Find a game to play</h2>' +
-        '<p class="pick-lead" id="pick-lead">Browse the collection and heart the games you\'d like to try. You can copy a link to send the list back.</p>' +
-        pickVoteBannerHtml(state.pendingVote) +
+        '<p class="pick-lead" id="pick-lead">Heart the games you\'d like to try. Save them with your first name so everyone can see the results.</p>' +
+        '<p id="pick-live-summary" class="pick-live-summary"></p>' +
+        '<p id="pick-vote-final" hidden>Final</p>' +
+        '<p id="pick-vote-closed" hidden></p>' +
         '<label class="pick-search pick-voter" for="pick-voter-name">Your name' +
           '<input id="pick-voter-name" type="text" maxlength="24" autocomplete="name" enterkeyhint="done" placeholder="Sam" value="' + escapeHtml(voterValue) + '">' +
         "</label>" +
@@ -202596,11 +203193,13 @@
             '<a id="pick-results-link" href="#/pick/results?who=' + escapeHtml(pickWhoQuery(state.who)) + '">Results</a>' +
           "</div>" +
           '<div class="pick-footer-actions">' +
-            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-send" hidden>Send my picks</button>' +
+            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-save" hidden>Save my hearts (0 of 100)</button>' +
+            '<button type="button" class="pick-footer-btn" id="pick-clear" hidden>Remove my vote</button>' +
             '<button type="button" class="pick-footer-btn" id="pick-your-list" aria-pressed="false">Your list</button>' +
-            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-copy">Copy link</button>' +
+            '<button type="button" class="pick-footer-btn" id="pick-copy">Copy link</button>' +
           "</div>" +
           '<p id="pick-share-status" class="pick-share-status" role="status"></p>' +
+          '<p id="pick-vote-asof"></p>' +
           '<p id="pick-share-url" class="pick-share-url" hidden></p>' +
         "</div>" +
       "</article>";
@@ -202617,11 +203216,16 @@
         if (!DATA[slug]) return;
         var at = state.picks.indexOf(slug);
         if (at === -1) {
+          if (vacationAllowSlug(slug) && vacationPicksFrom(state.picks).length >= vac.picksMax) {
+            showPickStatus("Pick up to " + vac.picksMax + " games.");
+            return;
+          }
           if (state.picks.length >= 100) return;
           state.picks.push(slug);
         } else {
           state.picks.splice(at, 1);
         }
+        vacTouched = true;
         state.urlPicks = true;
         writeStoredPicks(state.picks);
         writePickHash(state);
@@ -202635,37 +203239,16 @@
         paint();
         return;
       }
-      if (btn.id === "pick-send") {
-        sendPickList(state);
+      if (btn.id === "pick-save") {
+        saveVacationHearts(state);
+        return;
+      }
+      if (btn.id === "pick-clear") {
+        clearVacationVote();
         return;
       }
       if (btn.id === "pick-copy") {
         copyPickLink(state);
-        return;
-      }
-      if (btn.id === "pick-add-vote") {
-        var vote = state.pendingVote;
-        if (!vote) return;
-        var added = addOrReplaceVote(readVoteStore(localStorage, pickerKnownSlug), vote, pickerKnownSlug);
-        var voteStatus = document.getElementById("pick-vote-status");
-        if (!added.ok) {
-          if (voteStatus) {
-            voteStatus.textContent = added.reason === "cap"
-              ? "This device already has " + PICK_VOTES_MAX + " voters. Remove one before adding another."
-              : "That vote could not be added.";
-          }
-          return;
-        }
-        writeVoteStore(localStorage, added.votes);
-        history.pushState(null, "", window.location.pathname + window.location.search + "#/pick/results?who=" + pickWhoQuery(state.who));
-        render();
-        return;
-      }
-      if (btn.id === "pick-dismiss-vote") {
-        state.pendingVote = null;
-        var banner = document.getElementById("pick-vote-banner");
-        if (banner) banner.remove();
-        writePickHash(state);
         return;
       }
       var recentBtn = btn.hasAttribute("data-recent-voter") ? btn : null;
@@ -202673,6 +203256,7 @@
         var pickedName = recentBtn.getAttribute("data-recent-voter") || "";
         var nameInput = document.getElementById("pick-voter-name");
         if (nameInput) nameInput.value = pickedName;
+        vacTouched = true;
         state.voterName = pickedName;
         rememberVoterName(localStorage, pickedName);
         return;
@@ -202703,6 +203287,7 @@
     var voterInput = document.getElementById("pick-voter-name");
     if (voterInput) {
       voterInput.addEventListener("input", function () {
+        vacTouched = true;
         state.voterName = voterInput.value;
       });
       voterInput.addEventListener("blur", function () {
@@ -202716,6 +203301,16 @@
         voterInput.blur();
       });
     }
+    ensureVacationVotes().then(function () {
+      if (epoch !== pickerEpoch || !document.getElementById("pick-page")) return;
+      if (applyServerDraft(state)) {
+        paint();
+        writePickHash(state);
+      } else {
+        syncVacationChrome();
+      }
+      armVacationPolling();
+    });
   }
   function renderPickResults(params) {
     detailSlug = "";
@@ -202726,63 +203321,21 @@
     var who = cleanWho(params.get("who") || "");
     if (!who.length) who = ["Cody"];
     var backHref = "#/pick?who=" + pickWhoQuery(who);
-    function voteName(slug) {
-      return DATA[slug] && DATA[slug].name ? DATA[slug].name : slug;
-    }
-    function paintResults() {
-      var votes = readVoteStore(localStorage, pickerKnownSlug);
-      var rows = tallyVotes(votes, voteName);
-      var voters = votes.map(function (vote) {
-        return '<div class="pick-voter-row">' +
-          "<span>" + escapeHtml(vote.name) + "</span>" +
-          '<button type="button" class="pick-footer-btn" data-remove-voter="' + escapeHtml(vote.name) + '">Remove ' + escapeHtml(vote.name) + "</button>" +
-        "</div>";
-      }).join("");
-      var list = rows.map(function (row) {
-        var game = DATA[row.slug];
-        var name = game && game.name ? game.name : row.slug;
-        var count = row.count === 1 ? "1 vote" : row.count + " votes";
-        return '<article class="pick-result" data-pick-slug="' + escapeHtml(row.slug) + '">' +
-          '<a class="pick-result-link" href="' + escapeHtml(gamePath(row.slug)) + '">' +
-            '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(row.slug)) + '">' +
-            '<span class="pick-result-copy">' +
-              '<span class="pick-name" title="' + escapeHtml(name) + '">' + escapeHtml(name) + "</span>" +
-              '<span class="pick-result-count">' + escapeHtml(count) + "</span>" +
-              '<span class="pick-result-names">' + escapeHtml(row.names.join(", ")) + "</span>" +
-            "</span>" +
-          "</a>" +
-        "</article>";
-      }).join("");
-      var body = votes.length
-        ? '<h3 class="pick-label">Voters</h3>' + voters +
-          '<div class="pick-results-actions"><button type="button" class="pick-footer-btn" id="pick-clear-votes">Clear all</button></div>' +
-          '<div class="pick-list">' + list + "</div>"
-        : '<p id="pick-results-empty" class="pick-empty">No votes on this device yet.</p>';
-      appEl.innerHTML =
-        '<article class="pick-results" id="pick-results">' +
-          '<p class="page-back"><a class="back-link" href="' + escapeHtml(backHref) + '">\u2190 Find a game</a></p>' +
-          '<h2 class="title">Vote results</h2>' +
-          '<p class="pick-results-note" id="pick-results-note">Results stay on this device. There is no server.</p>' +
-          body +
-        "</article>";
-      var page = document.getElementById("pick-results");
-      if (!page) return;
-      page.addEventListener("click", function (event) {
-        var remove = event.target.closest ? event.target.closest("[data-remove-voter]") : null;
-        if (remove && page.contains(remove)) {
-          var name = remove.getAttribute("data-remove-voter") || "";
-          writeVoteStore(localStorage, removeVoter(readVoteStore(localStorage, pickerKnownSlug), name, pickerKnownSlug));
-          paintResults();
-          return;
-        }
-        var clear = event.target.closest ? event.target.closest("#pick-clear-votes") : null;
-        if (clear && page.contains(clear)) {
-          writeVoteStore(localStorage, clearVotes());
-          paintResults();
-        }
-      });
-    }
-    paintResults();
+    appEl.innerHTML =
+      '<article class="pick-results" id="pick-results">' +
+        '<p class="page-back"><a class="back-link" href="' + escapeHtml(backHref) + '">\u2190 Find a game</a></p>' +
+        '<h2 class="title">Vote results</h2>' +
+        '<p id="pick-vote-final" hidden>Final</p>' +
+        '<p id="pick-vote-closed" hidden></p>' +
+        '<p class="pick-results-note" id="pick-results-note">Hearts from everyone who saved.</p>' +
+        '<p id="pick-vote-asof"></p>' +
+        '<div id="pick-live-list" class="pick-list"></div>' +
+      "</article>";
+    ensureVacationVotes().then(function () {
+      if (!document.getElementById("pick-results")) return;
+      syncVacationChrome();
+      armVacationPolling();
+    });
   }
   function renderGameNight(params) {
     detailSlug = "";
@@ -202941,6 +203494,10 @@
     normalizePickerLink();
     var parsed = parseRequest();
     markBarCurrent(parsed.route);
+    if (parsed.route !== "pick" && parsed.route !== "pick-results") {
+      pickerEpoch += 1;
+      stopVacationPolling("leave");
+    }
     if (parsed.route === "detail" || parsed.route === "teach") {
       var named = DATA[parsed.slug];
       document.title = (named && named.name ? named.name + " · " : "") + "Board Game Quick";

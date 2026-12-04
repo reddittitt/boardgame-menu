@@ -54,7 +54,22 @@
     return "";
   }
 
-  function parsePicks(raw, known) {
+  function resolvePickCap(max) {
+    if (max == null || max === "") return PICKS_MAX;
+    var n = Number(max);
+    if (!isFinite(n) || n < 1) return PICKS_MAX;
+    n = Math.floor(n);
+    if (n > 100) n = 100;
+    return n;
+  }
+
+  function picksCapMessage(cap) {
+    if (cap === PICKS_MAX) return "Pick up to 8 games.";
+    return "Pick up to " + cap + " games.";
+  }
+
+  function parsePicks(raw, known, max) {
+    var cap = resolvePickCap(max);
     var parts;
     if (Object.prototype.toString.call(raw) === "[object Array]") parts = raw;
     else parts = String(raw == null ? "" : raw).split(",");
@@ -62,7 +77,7 @@
     var next = [];
     var i;
     for (i = 0; i < parts.length; i++) {
-      if (next.length >= PICKS_MAX) break;
+      if (next.length >= cap) break;
       var slug = String(parts[i] == null ? "" : parts[i]).trim().toLowerCase();
       if (!slug || seen[slug]) continue;
       if (slug.length > SLUG_MAX || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) continue;
@@ -94,7 +109,7 @@
     return base + join + "event=" + encodeURIComponent(eventId) + "&view=votes";
   }
 
-  function parseVotesPayload(payload, known) {
+  function parseVotesPayload(payload, known, max) {
     var source = payload && Object.prototype.toString.call(payload.votes) === "[object Array]" ? payload.votes : null;
     var votes = [];
     var i;
@@ -106,7 +121,7 @@
         if (!/^[a-f0-9]{32}$/.test(id)) continue;
         var name = cleanVoterName(row.name);
         if (!name) continue;
-        var picks = parsePicks(row.picks, known);
+        var picks = parsePicks(row.picks, known, max);
         if (!picks.length) continue;
         votes.push({ id: id, name: name, picks: picks });
       }
@@ -229,14 +244,14 @@
     });
   }
 
-  function withParsed(payload, eventId) {
-    var parsed = parseVotesPayload(payload);
+  function withParsed(payload, eventId, picksMax) {
+    var parsed = parseVotesPayload(payload, null, picksMax);
     parsed.ok = true;
     parsed.eventId = payload && payload.eventId ? String(payload.eventId) : eventId;
     return parsed;
   }
 
-  function loadVotes(fetchFn, endpoint, eventId, known) {
+  function loadVotes(fetchFn, endpoint, eventId, known, picksMax) {
     var url = votesUrl(endpoint, eventId);
     if (!url) return Promise.resolve({ ok: false, error: "Voting isn't open yet." });
     return callFetch(fetchFn, url, { method: "GET", cache: "no-store", credentials: "omit" }).then(function (res) {
@@ -245,7 +260,7 @@
       if (!payload || payload.ok === false) {
         return { ok: false, error: (payload && payload.error) || "Votes couldn't be loaded." };
       }
-      var parsed = parseVotesPayload(payload, known);
+      var parsed = parseVotesPayload(payload, known, picksMax);
       parsed.ok = true;
       parsed.eventId = payload.eventId ? String(payload.eventId) : String(eventId || "");
       return parsed;
@@ -254,7 +269,7 @@
     });
   }
 
-  function postVote(fetchFn, endpoint, payload, fallback) {
+  function postVote(fetchFn, endpoint, payload, fallback, picksMax) {
     var url = String(endpoint || "").trim();
     if (!endpointOpen(url)) return Promise.resolve({ ok: false, error: "Voting isn't open yet." });
     return callFetch(fetchFn, url, {
@@ -267,7 +282,7 @@
       return readBody(res, fallback);
     }).then(function (data) {
       if (!data || data.ok === false) return { ok: false, error: (data && data.error) || fallback };
-      return withParsed(data, payload.eventId);
+      return withParsed(data, payload.eventId, picksMax);
     }).catch(function () {
       return { ok: false, error: fallback };
     });
@@ -291,8 +306,9 @@
     var nameError = voterNameProblem(source.name);
     if (nameError) return Promise.resolve({ ok: false, error: nameError });
     var name = cleanVoterName(source.name);
-    if (rawPickCount(source.picks) > PICKS_MAX) return Promise.resolve({ ok: false, error: "Pick up to 8 games." });
-    var picks = parsePicks(source.picks);
+    var cap = resolvePickCap(source.picksMax);
+    if (rawPickCount(source.picks) > cap) return Promise.resolve({ ok: false, error: picksCapMessage(cap) });
+    var picks = parsePicks(source.picks, null, cap);
     if (!picks.length) return Promise.resolve({ ok: false, error: "Pick at least one game." });
     var editKey = String(source.editKey == null ? "" : source.editKey).trim();
     if (!/^[a-f0-9]{32}$/.test(editKey)) return Promise.resolve({ ok: false, error: "That update didn't make sense." });
@@ -305,7 +321,7 @@
       editKey: editKey,
       name: name,
       picks: picks
-    }, "That didn't save. Check the connection and try again.");
+    }, "That didn't save. Check the connection and try again.", cap);
   }
 
   /* closesAt is an Eastern Time wall clock, "YYYY-MM-DDTHH:mm".
@@ -388,7 +404,7 @@
       eventId: eventId,
       id: id,
       editKey: editKey
-    }, "That didn't save. Check the connection and try again.");
+    }, "That didn't save. Check the connection and try again.", resolvePickCap(source.picksMax));
   }
 
   root.GameDayVotes = {

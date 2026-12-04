@@ -580,6 +580,50 @@ function checkVotes() {
   const past = horizon.post(voteBody({ eventId: "2026-11-21", id: id(3), editKey: id(9), name: "Past" }));
   assert(past.ok === false && past.error === "Voting for this game day has closed.", "past event uses the close rule");
 
+  const vacationDate = "2027-01-18";
+  const early = createBackend();
+  early.setNow(etMillis("2026-12-03", "12:00"));
+  assert(early.post(voteBody({ eventId: vacationDate, name: "Early" })).error === "Voting isn't open for that date yet.", "Dec 3 is still outside the horizon");
+  const vacation = createBackend();
+  vacation.setNow(etMillis("2026-12-04", "12:00"));
+  const nine = ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"];
+  const hundred = [];
+  for (let h = 0; h < 100; h++) hundred.push("g" + h);
+  const wide = vacation.post(voteBody({ eventId: vacationDate, id: id(1), name: "Sam", picks: nine }));
+  assert(wide.ok === true && wide.votes[0].picks.length === 9, "vacation allows 9 " + JSON.stringify(wide));
+  const fullHearts = vacation.post(voteBody({ eventId: vacationDate, id: id(1), picks: hundred }));
+  assert(fullHearts.ok === true && fullHearts.votes[0].picks.length === 100, "vacation allows 100");
+  assert(vacation.post(voteBody({ eventId: vacationDate, picks: hundred.concat("g100") })).error === "Pick up to 100 games.", "vacation 101");
+  assert(vacation.post(voteBody({ eventId: "2026-12-19", id: id(2), editKey: OTHER, picks: nine })).error === "Pick up to 8 games.", "game day stays at 8");
+  const vacSnap = vacation.get(vacationDate);
+  assert(vacSnap.ok === true && !Object.prototype.hasOwnProperty.call(vacSnap, "votes"), "vacation snapshot has no votes");
+  assert(Array.isArray(vacSnap.rsvps) && Array.isArray(vacSnap.food) && Array.isArray(vacSnap.tables), "vacation snapshot shape");
+  for (const badName of ["=cmd", "+cmd", "-cmd", "@cmd", "\tSam", "\rSam"]) {
+    const blockedName = vacation.post(voteBody({ eventId: vacationDate, id: id(3), editKey: id(8), name: badName }));
+    assert(blockedName.ok === false && blockedName.error === "That text isn't allowed.", "vacation name " + JSON.stringify(badName));
+  }
+  vacation.reset();
+  vacation.setNow(etMillis("2026-12-04", "12:00"));
+  for (n = 0; n < 40; n++) {
+    const row = vacation.post(voteBody({
+      eventId: vacationDate,
+      id: id(300 + n),
+      editKey: id(700 + n),
+      name: "Guest " + n,
+      picks: ["azul"]
+    }));
+    if (!row.ok) failures.push("vacation voter cap tripped early at " + n + " " + JSON.stringify(row));
+  }
+  const vacFull = vacation.post(voteBody({ eventId: vacationDate, id: id(990), editKey: id(991), name: "Extra", picks: ["jaipur"] }));
+  assert(vacFull.ok === false && vacFull.error === "Voting is full for this game day.", "vacation voter cap " + JSON.stringify(vacFull));
+  const vacOpen = vacation.getVotes(vacationDate);
+  assert(vacOpen.open === true && vacOpen.closesAt === vacationDate + "T14:00" && vacOpen.closesLabel === "2:00 PM ET", "vacation close stamp");
+  vacation.setNow(etMillis(vacationDate, "14:00"));
+  const vacLate = vacation.post(voteBody({ eventId: vacationDate, id: id(300), editKey: id(700), name: "Guest 0", picks: ["jaipur"] }));
+  assert(vacLate.ok === false && vacLate.error === "Voting for this game day has closed.", "vacation closes at 2:00 PM " + JSON.stringify(vacLate));
+  const vacShut = vacation.getVotes(vacationDate);
+  assert(vacShut.open === false && vacShut.votes.length === 40 && vacShut.votes[0].picks[0] === "azul", "closed vacation read keeps hearts");
+
   const rated = createBackend();
   rated.setNow(etMillis("2026-12-19", "10:00"));
   for (n = 0; n < 120; n++) {
@@ -637,6 +681,11 @@ function checkVotes() {
   const days = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8"));
   assert(String(days.timeLabel).startsWith("3:00"), "timeLabel starts at 3:00");
   assert(/VOTE_START_HOUR_ET\s*=\s*15\b/.test(gs), "start hour matches 3:00 PM");
+  assert(gs.includes("Pick up to 8 games."), "heart cap copy stays in the script");
+  assert(gs.includes("LockService.getScriptLock"), "script still locks the sheet");
+  assert(/votePicks:\s*8/.test(gs), "game day pick cap stays 8");
+  assert(/voters:\s*40/.test(gs), "voter cap stays 40");
+  assert(gs.includes('"2027-01-18": 100'), "vacation event allows 100 hearts");
 }
 
 const page = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
@@ -648,7 +697,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.85"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

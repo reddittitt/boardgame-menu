@@ -17,6 +17,12 @@
  * This script does not know which dates are real game days. That list lives
  * in data/game-days.json. The horizon and the voter cap are what stop junk
  * rows under invented dates.
+ *
+ * Heart caps are per event. Game Day stays at LIMITS.votePicks (8).
+ * 2027-01-18 is the vacation picker and allows 100 hearts. It is not a
+ * Game Day date. That date still uses the 45-day horizon and still closes
+ * at 2:00 PM ET on 2027-01-18. voteWriteError rejects only a date later
+ * than today plus VOTE_HORIZON_DAYS, so 2027-01-18 is open on 2026-12-04.
  */
 var LIMITS = {
   family: 80,
@@ -50,6 +56,20 @@ var EXPERIENCES = { "new": true, played: true, teach: true };
 var VOTE_START_HOUR_ET = 15;
 var VOTE_CLOSE_BEFORE_MINUTES = 60;
 var VOTE_HORIZON_DAYS = 45;
+var VOTE_PICK_CAPS = {
+  "2027-01-18": 100
+};
+
+function votePickCap(eventId) {
+  var cap = VOTE_PICK_CAPS[eventId];
+  if (typeof cap === "number" && cap >= 1 && cap === Math.floor(cap)) return cap;
+  return LIMITS.votePicks;
+}
+
+function picksOverLimitMessage(cap) {
+  if (cap === LIMITS.votePicks) return "Pick up to 8 games.";
+  return "Pick up to " + cap + " games.";
+}
 
 function nowMs() {
   return Date.now();
@@ -597,9 +617,10 @@ function voteWriteError(eventId) {
   return "";
 }
 
-function cleanPicks(raw) {
+function cleanPicks(raw, cap) {
+  var max = typeof cap === "number" ? cap : LIMITS.votePicks;
   if (Object.prototype.toString.call(raw) !== "[object Array]") return fail("Pick at least one game.");
-  if (raw.length > LIMITS.votePicks) return fail("Pick up to 8 games.");
+  if (raw.length > max) return fail(picksOverLimitMessage(max));
   if (!raw.length) return fail("Pick at least one game.");
   var seen = {};
   var out = [];
@@ -697,7 +718,7 @@ function saveVote(eventId, body) {
   if (blockedName) return fail(blockedName);
   var name = cleanRequired(body.name, LIMITS.voteName, "Enter your first name.");
   if (!name.ok) return name;
-  var picks = cleanPicks(body.picks);
+  var picks = cleanPicks(body.picks, votePickCap(eventId));
   if (!picks.ok) return picks;
   var sh = sheet(VOTE_SHEET, VOTE_HEADERS);
   var found = locate(sh, eventId, id.value, key.value, true);

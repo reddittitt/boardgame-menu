@@ -127,6 +127,24 @@ assert(!blocked.ok && blocked.reason === "cap" && blocked.votes.length === 40, "
 const swapped = api.addOrReplaceVote(blocked.votes, { name: "n0", picks: ["jaipur"] }, known);
 assert(swapped.ok && swapped.votes.length === 40 && swapped.votes[0].name === "n0" && swapped.votes[0].picks[0] === "jaipur", "replace at cap");
 
+assert(!html.includes("Send my picks"), "send-back button is gone");
+assert(!html.includes("Add to results"), "add-to-results is gone");
+assert(!html.includes('id="pick-send"'), "pick-send is gone");
+assert(!html.includes("send the list back"), "lead no longer asks for a send-back");
+assert(html.includes("Save my hearts"), "live save is the picker action");
+assert(html.includes("pickerFetch"), "picker injects fetch");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
+const respondAt = sw.indexOf("respondWith", guardAt);
+assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
+const pickerVote = JSON.parse(fs.readFileSync(path.join(root, "data/picker-vote.json"), "utf8"));
+const days = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8"));
+assert(pickerVote.eventId === "2027-01-18", "vacation event " + pickerVote.eventId);
+assert(pickerVote.picksMax === 100, "vacation cap " + pickerVote.picksMax);
+assert(/^\d{4}-\d{2}-\d{2}$/.test(pickerVote.eventId), "event id is a date");
+assert(!days.dates.some(function (row) { return row.id === pickerVote.eventId || row.date === pickerVote.eventId; }), "vacation date is not a game day");
+assert(!JSON.stringify(pickerVote).includes("script.google.com"), "picker config does not copy the endpoint");
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
