@@ -141,10 +141,8 @@ const VACATION_EXCLUDE = [
   "corps-of-discovery-duo",
   "growing-grounds",
   "john-company-second-edition",
-  "magical-athlete-second-wind",
   "marvel-villainous",
   "moonrakers",
-  "mythic-mischief",
   "ra-the-dice-game",
   "sea-salt-and-paper",
   "spot-it",
@@ -254,10 +252,10 @@ for (const game of pickerGames) {
   assert(/^BGG (?:\d+\.\d|\u2014) \/ 10$/.test(cats.rating), game.slug + " " + cats.rating);
   assert(/^(?:Recommended |Best |Players )/.test(cats.count), game.slug + " " + cats.count);
 }
-assert(ineligible === 17, "ineligible picker games " + ineligible);
-assert(eligible === 164, "eligible picker games " + eligible);
+assert(ineligible === 15, "ineligible picker games " + ineligible);
+assert(eligible === 166, "eligible picker games " + eligible);
 const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
-assert(visibleCody.length === 164, "visible Cody cards " + visibleCody.length);
+assert(visibleCody.length === 166, "visible Cody cards " + visibleCody.length);
 for (const game of visibleCody) {
   const cats = pickCategories(game);
   assert(cats.type !== "\u2014", game.slug + " type dash");
@@ -279,7 +277,9 @@ assert(vacationEligible(games["so-clover"], ["Cody"]), "So Clover is on Cody's p
 assert(vacationEligible(games["just-one"], ["Tim"]), "Just One stays for Tim");
 assert(vacationEligible(games["so-clover"], ["Tim"]), "So Clover stays for Tim");
 assert(!vacationEligible(games["growing-grounds"], ["Cody"]), "Growing Grounds stays off Cody's picker");
-assert(!vacationEligible(games["magical-athlete-second-wind"], ["Cody"]), "Second Wind stays off Cody's picker");
+assert(vacationEligible(games["magical-athlete-second-wind"], ["Cody"]), "Second Wind is on Cody's picker");
+assert(vacationEligible(games["mythic-mischief"], ["Cody"]), "Mythic Mischief is on Cody's picker");
+assert(!games["mythic-mischief-appendix-a"], "Appendix A is not its own picker page");
 for (const slug of DASH_WEIGHT) {
   assert(vacationEligible(games[slug], ["Cody"]), slug + " should stay on the list");
   assert(!Number.isFinite(games[slug].weight), slug + " weight was backfilled");
