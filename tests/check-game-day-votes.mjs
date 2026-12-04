@@ -19,7 +19,7 @@ function same(actual, expected, message) {
 }
 
 function loadApi() {
-  const context = vm.createContext({ console: console });
+  const context = vm.createContext({ console: console, Date: Date, Intl: Intl });
   context.window = context;
   context.globalThis = context;
   vm.runInContext(fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8"), context, {
@@ -93,6 +93,24 @@ assert(api.votesUrl(FAKE + "?x=1", "2026-12-19") === FAKE + "?x=1&event=2026-12-
 assert(api.votesUrl("https://evil.example/exec", "2026-12-19") === "", "votes url refuses other hosts");
 assert(api.votesUrl("", "2026-12-19") === "", "votes url refuses an empty endpoint");
 assert(api.votesUrl("https://script.google.com/macros/s/PASTE_THE_LONG_ID/exec", "2026-12-19") === "", "votes url refuses a placeholder");
+
+assert(api.pollDelay(0) === 30000, "poll base " + api.pollDelay(0));
+assert(api.pollDelay(1) === 60000, "poll backoff 1 " + api.pollDelay(1));
+assert(api.pollDelay(2) === 120000, "poll backoff 2 " + api.pollDelay(2));
+assert(api.pollDelay(3) === 180000, "poll backoff cap " + api.pollDelay(3));
+assert(api.pollDelay(6) === 180000, "poll backoff stays capped " + api.pollDelay(6));
+assert(api.updatedAgoText(0) === "Updated just now.", "updated now");
+assert(api.updatedAgoText(9000) === "Updated just now.", "updated 9s");
+assert(api.updatedAgoText(20000) === "Updated 20 seconds ago.", "updated 20s");
+assert(api.updatedAgoText(60000) === "Updated 1 minute ago.", "updated 1m");
+assert(api.updatedAgoText(120000) === "Updated 2 minutes ago.", "updated 2m");
+const closeAt = etMillis("2026-12-19", "14:00");
+assert(api.etWallMillis("2026-12-19T14:00") === closeAt, "winter wall millis");
+assert(api.etWallMillis("2026-06-20T14:00") === etMillis("2026-06-20", "14:00"), "summer wall millis");
+assert(api.closesAtReached("2026-12-19T14:00", closeAt - 1) === false, "13:59 is still open");
+assert(api.closesAtReached("2026-12-19T14:00", closeAt) === true, "14:00 has closed");
+assert(api.closesAtReached("2026-12-19T14:00Z", closeAt) === false, "zulu suffix is not a wall time");
+assert(api.closesAtReached("", closeAt) === false, "missing closesAt");
 
 const key = "b".repeat(32);
 const rowId = "c".repeat(32);
@@ -264,7 +282,7 @@ const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");

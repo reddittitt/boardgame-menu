@@ -730,15 +730,18 @@ async function setTheme(page, theme) {
 async function shootVote(page, filename) {
   await page.evaluate(function () {
     var footer = document.querySelector(".gd-vote-footer");
-    if (footer) footer.style.position = "static";
+    var last = document.querySelector("#gd-ballot .gd-vote-row:last-child");
     var vote = document.getElementById("gd-vote");
     var header = document.querySelector("header");
-    if (!vote) return;
     var headerH = header ? header.getBoundingClientRect().height : 0;
-    var top = vote.getBoundingClientRect().top + window.scrollY - headerH - 8;
-    window.scrollTo(0, Math.max(0, top));
+    if (last && footer) {
+      last.scrollIntoView({ block: "end", inline: "nearest" });
+    } else if (vote) {
+      var top = vote.getBoundingClientRect().top + window.scrollY - headerH - 8;
+      window.scrollTo(0, Math.max(0, top));
+    }
   });
-  await page.locator("#gd-vote").screenshot({ path: path.join(artifacts, filename) });
+  await page.screenshot({ path: path.join(artifacts, filename) });
   const overflow = await page.evaluate(function () {
     return document.documentElement.scrollWidth - document.documentElement.clientWidth;
   });
@@ -953,12 +956,17 @@ test("voting is closed at 2:00 PM ET and a late save says so", async function ({
   await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
   await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
   await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
-  await expect(page.locator("#gd-vote-asof")).toHaveText("These counts are the final counts for this load.");
+  await expect(page.locator("#gd-vote-final")).toHaveText("Final");
+  await expect(page.locator("#gd-vote-asof")).toHaveText(/Updated /);
+  await expect(page.locator("#gd-vote-tables a")).toHaveAttribute("href", "#gd-tables");
   if (testInfo.project.name === "phone") {
     await setTheme(page, "");
     await shootVote(page, "game-day-vote-closed-light.png");
+    await shootVote(page, "game-day-vote-live-final-light.png");
     await setTheme(page, "dark");
     await shootVote(page, "game-day-vote-closed-dark.png");
+    await shootVote(page, "game-day-vote-live-final-dark.png");
+    await setTheme(page, "");
   }
 });
 
@@ -988,4 +996,293 @@ test("the vote hash scrolls to the vote heading", async function ({ page }) {
   });
   expect(place.voteTop).toBeGreaterThanOrEqual(place.headerBottom - 2);
   expect(place.voteTop).toBeLessThan(place.headerBottom + 24);
+});
+
+function flushNetwork() {
+  return new Promise(function (resolve) { setTimeout(resolve, 400); });
+}
+
+async function hideVoteTab(page) {
+  await page.evaluate(function () {
+    Object.defineProperty(document, "hidden", { configurable: true, get: function () { return true; } });
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: function () { return "hidden"; } });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+}
+
+async function showVoteTab(page) {
+  await page.evaluate(function () {
+    Object.defineProperty(document, "hidden", { configurable: true, get: function () { return false; } });
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: function () { return "visible"; } });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+}
+
+async function shootCounts(page, filename) {
+  await page.evaluate(function () {
+    var counts = document.getElementById("gd-vote-counts");
+    if (counts && counts.scrollIntoView) counts.scrollIntoView({ block: "end", inline: "nearest" });
+  });
+  await page.screenshot({ path: path.join(artifacts, filename) });
+}
+
+test("a poll shows another voter's heart without clearing the draft", async function ({ page }, testInfo) {
+  openVoteClock();
+  seedVote(11, "Priya", ["catan"]);
+  await installMock(page);
+  await page.clock.install();
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Updated just now.");
+  expect(await page.locator("#gd-vote-asof").getAttribute("aria-live")).toBeNull();
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await page.locator("#gd-vote-name").focus();
+  const gets = server.seen.voteGets;
+  seedVote(12, "Jordan", ["azul"]);
+  await page.clock.fastForward(30000);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Jordan");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul — 1 heart · Jordan");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator("#gd-vote-name")).toBeFocused();
+  await expect(page.locator("#gd-vote-search")).toHaveValue("Azul");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]')).toHaveAttribute("aria-pressed", "true");
+  expect(server.seen.voteGets).toBe(gets + 1);
+  if (testInfo.project.name === "phone") {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await setTheme(page, "");
+    await shootCounts(page, "game-day-vote-live-poll-light.png");
+    await setTheme(page, "dark");
+    await shootCounts(page, "game-day-vote-live-poll-dark.png");
+  }
+});
+
+test("a hidden tab does not poll until it is visible again", async function ({ page }) {
+  openVoteClock();
+  seedVote(13, "Priya", ["catan"]);
+  await installMock(page);
+  await page.clock.install();
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  const before = server.seen.voteGets;
+  await hideVoteTab(page);
+  await page.clock.fastForward(35000);
+  await flushNetwork();
+  expect(server.seen.voteGets).toBe(before);
+  await showVoteTab(page);
+  await expect.poll(function () { return server.seen.voteGets; }).toBe(before + 1);
+  await page.clock.fastForward(5000);
+  await flushNetwork();
+  expect(server.seen.voteGets).toBe(before + 1);
+});
+
+test("a failed poll keeps the counts and backs off past 30 seconds", async function ({ page }) {
+  openVoteClock();
+  seedVote(14, "Priya", ["catan"]);
+  await installMock(page);
+  let fail = false;
+  let voteTries = 0;
+  await page.route("**/exec**", async function (route) {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") === "votes") {
+      voteTries += 1;
+      if (fail) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: execFulfillHeaders(),
+          body: JSON.stringify({ ok: false, error: "Votes couldn't be loaded." })
+        });
+        return;
+      }
+    }
+    await route.continue();
+  });
+  await page.clock.install();
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  const loadedTries = voteTries;
+  fail = true;
+  await page.clock.fastForward(30000);
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Couldn't refresh. Trying again in a minute.");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Catan");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator("#gd-vote-save")).toBeVisible();
+  await expect(page.locator("#gd-vote-closed")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-error")).toBeHidden();
+  expect(voteTries).toBe(loadedTries + 1);
+  await page.clock.fastForward(30000);
+  await flushNetwork();
+  expect(voteTries).toBe(loadedTries + 1);
+  await page.clock.fastForward(30000);
+  await expect.poll(function () { return voteTries; }).toBe(loadedTries + 2);
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]')).toHaveAttribute("aria-pressed", "true");
+});
+
+test("closing the poll does one final refresh and then stops", async function ({ page }) {
+  openVoteClock();
+  seedVote(15, "Sam", ["azul"]);
+  await installMock(page);
+  await page.clock.install();
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-save")).toBeVisible();
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  const before = server.seen.voteGets;
+  backend.setNow(etMillis("2026-12-19", "14:00"));
+  await page.clock.fastForward(30000);
+  await expect(page.locator("#gd-vote-final")).toHaveText("Final");
+  await expect(page.locator("#gd-vote-closed")).toHaveText("Voting closed at 2:00 PM ET");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  expect(server.seen.voteGets - before).toBe(1);
+  const after = server.seen.voteGets;
+  await page.clock.fastForward(120000);
+  await flushNetwork();
+  expect(server.seen.voteGets).toBe(after);
+});
+
+test("the Eastern Time close does one final refresh", async function ({ page }) {
+  const start = etMillis("2026-12-19", "13:59") + (40 * 1000);
+  backend.setNow(start);
+  seedVote(16, "Sam", ["azul"]);
+  await installMock(page);
+  await page.clock.install({ time: new Date(start) });
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-save")).toBeVisible();
+  const before = server.seen.voteGets;
+  backend.setNow(etMillis("2026-12-19", "14:00"));
+  await page.clock.fastForward(25000);
+  await expect(page.locator("#gd-vote-final")).toHaveText("Final");
+  await expect(page.locator("#gd-vote-closed")).toHaveText("Voting closed at 2:00 PM ET");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  expect(server.seen.voteGets - before).toBeLessThanOrEqual(1);
+  expect(server.seen.voteGets).toBeGreaterThan(before);
+  const after = server.seen.voteGets;
+  await page.clock.fastForward(90000);
+  await flushNetwork();
+  expect(server.seen.voteGets).toBe(after);
+});
+
+test("changing the date stops the previous vote poll", async function ({ page }) {
+  backend.setNow(etMillis("2026-11-21", "10:00"));
+  await installMock(page);
+  const events = [];
+  page.on("request", function (req) {
+    const url = req.url();
+    if (url.indexOf("view=votes") === -1) return;
+    events.push(new URL(url).searchParams.get("event"));
+  });
+  await page.clock.install({ time: new Date(etMillis("2026-11-21", "10:00")) });
+  await page.goto("/game-day.html?on=2026-11-20");
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  expect(events.filter(function (id) { return id === "2026-11-21"; })).toEqual(["2026-11-21"]);
+  await page.locator("#gd-date-select").evaluate(function (select) {
+    select.value = "2026-12-19";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await expect(page.locator("#gd-date")).toHaveText("Saturday, December 19, 2026");
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  await page.clock.fastForward(35000);
+  await flushNetwork();
+  expect(events.filter(function (id) { return id === "2026-11-21"; })).toEqual(["2026-11-21"]);
+  expect(events.filter(function (id) { return id === "2026-12-19"; }).length).toBeGreaterThanOrEqual(1);
+});
+
+test("the sticky save footer does not cover the last ballot row", async function ({ page }, testInfo) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  openVoteClock();
+  await installMock(page);
+  await page.clock.install();
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-clear")).toBeVisible();
+  await expect(page.locator("#gd-vote-status")).toHaveText("Hearts saved.");
+  await page.locator("#gd-vote-search").fill("");
+  await expect(page.locator("#gd-ballot .gd-vote-row")).toHaveCount(40);
+  await expect(page.locator("#gd-vote-asof")).toHaveText(/Updated /);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Alex");
+
+  async function assertClear() {
+    await page.evaluate(function () {
+      var rows = document.querySelectorAll("#gd-ballot .gd-vote-row");
+      var last = rows[rows.length - 1];
+      if (last && last.scrollIntoView) last.scrollIntoView({ block: "end", inline: "nearest" });
+    });
+    const box = await page.evaluate(function () {
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#gd-ballot .gd-vote-row"));
+      var footer = document.querySelector(".gd-vote-footer");
+      var footerBox = footer.getBoundingClientRect();
+      var visible = rows.filter(function (row) {
+        var rect = row.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.bottom > 1 && rect.top < window.innerHeight - 1;
+      });
+      var last = visible[visible.length - 1];
+      var rect = last ? last.getBoundingClientRect() : { bottom: 0 };
+      return {
+        rowBottom: rect.bottom,
+        footerTop: footerBox.top,
+        sticky: getComputedStyle(footer).position,
+        count: visible.length,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        look: document.documentElement.getAttribute("data-look")
+      };
+    });
+    expect(box.look).toBe("hig");
+    expect(box.sticky).toBe("sticky");
+    expect(box.count).toBeGreaterThan(0);
+    expect(box.rowBottom).toBeLessThanOrEqual(box.footerTop + 1);
+    expect(box.overflow).toBeLessThanOrEqual(1);
+  }
+
+  await setTheme(page, "");
+  await assertClear();
+  if (testInfo.project.name === "phone") {
+    await page.screenshot({ path: path.join(artifacts, "game-day-vote-live-open-light.png") });
+  }
+  await setTheme(page, "dark");
+  await assertClear();
+  if (testInfo.project.name === "phone") {
+    await page.screenshot({ path: path.join(artifacts, "game-day-vote-live-open-dark.png") });
+  }
+});
+
+test("voter names in the counts cannot inject markup", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.route("**/exec**", async function (route) {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") === "votes") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify({
+          ok: true,
+          eventId: "2026-12-19",
+          open: true,
+          closesAt: "2026-12-19T14:00",
+          closesLabel: "2:00 PM ET",
+          votes: [{ id: hexId(19), name: "Sam<img/src=x>", picks: ["azul"] }]
+        })
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam<img/src=x>");
+  await expect(page.locator("#gd-vote-counts img")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts script")).toHaveCount(0);
+  const html = await page.locator("#gd-vote-counts").innerHTML();
+  expect(html).toContain("Sam&lt;img/src=x&gt;");
+  expect(html).not.toContain("<img");
 });

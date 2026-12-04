@@ -648,7 +648,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -665,7 +665,17 @@ assert(script.includes("Save my hearts"), "save label");
 assert(script.includes("bgq-gameday-voter-names"), "recent voter names");
 assert(script.includes("Pick up to 8 games."), "heart cap copy");
 assert(!script.includes("bgquick-storage"), "vote page does not read picker storage");
-assert(!script.includes("visibilitychange"), "votes do not refetch when the tab is shown");
+assert(script.includes('addEventListener("visibilitychange", onVoteVisibility)'), "vote polling watches tab visibility");
+const visStart = script.indexOf("function onVoteVisibility");
+const visEnd = script.indexOf("function onVotePageHide");
+assert(visStart > 0 && visEnd > visStart, "visibility handler exists");
+assert(!script.slice(visStart, visEnd).includes("loadRsvps"), "showing the tab does not reload RSVPs");
+assert(script.includes("gd-vote-spacer"), "vote spacer keeps the last row above the footer");
+assert(script.includes("updatedAgoText"), "updated stamp uses the local clock");
+assert(script.includes("Couldn't refresh. Trying again in a minute."), "poll retry copy");
+assert(script.includes(">Final<"), "final label");
+assert(script.includes('href="#gd-tables"'), "tables link stays on this page");
+assert(!/new Date\(\s*[^)]*closesAt/.test(script), "closesAt is not parsed with Date");
 assert(!/vote\.opens|vote\.bringing/.test(script + page), "vote schedule fields stay out of this page");
 
 function checkBallot(GameDay) {
