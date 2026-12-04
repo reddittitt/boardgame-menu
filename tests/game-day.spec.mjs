@@ -52,8 +52,7 @@ function listen() {
   });
 }
 
-const PUBLISHED_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbypC0DWIPjsGqwegeym0YKgoNk3XEPzRNZezCqLpJPMXztktWuuC9VqWlQpxYcRNvDuWg/exec";
+const PUBLISHED_ENDPOINT = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8")).endpoint;
 
 async function fulfillGameDays(route, endpoint) {
   const data = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8"));

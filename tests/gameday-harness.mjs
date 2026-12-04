@@ -57,6 +57,30 @@ export function createBackend() {
     };
   }
 
+  function formatPart(date, timeZone, pattern) {
+    const options = {
+      timeZone: timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hourCycle: "h23"
+    };
+    if (pattern === "yyyy-MM-dd HH:mm") {
+      options.hour = "2-digit";
+      options.minute = "2-digit";
+    } else if (pattern !== "yyyy-MM-dd") {
+      throw new Error("unsupported format " + pattern);
+    }
+    const parts = new Intl.DateTimeFormat("en-US", options).formatToParts(date);
+    const map = {};
+    parts.forEach(function (part) { map[part.type] = part.value; });
+    let hour = map.hour || "00";
+    if (hour === "24") hour = "00";
+    const day = map.year + "-" + map.month + "-" + map.day;
+    if (pattern === "yyyy-MM-dd") return day;
+    return day + " " + hour + ":" + map.minute;
+  }
+
   const context = {
     SpreadsheetApp: {
       getActive() {
@@ -101,6 +125,9 @@ export function createBackend() {
       getUuid() {
         seq += 1;
         return "00000000-0000-4000-8000-" + String(seq).padStart(12, "0");
+      },
+      formatDate(date, timeZone, pattern) {
+        return formatPart(date instanceof Date ? date : new Date(date), timeZone, pattern);
       }
     },
     ContentService: {
@@ -120,6 +147,18 @@ export function createBackend() {
     filename: "apps-script/gameday.gs"
   });
 
+  function setNow(ms) {
+    context.nowMs = function () {
+      return ms == null ? Date.now() : ms;
+    };
+  }
+
+  function setUpdated(iso) {
+    context.updatedStamp = function () {
+      return iso == null ? new Date().toISOString() : iso;
+    };
+  }
+
   function reset() {
     Object.keys(sheets).forEach(function (key) { delete sheets[key]; });
     Object.keys(cache).forEach(function (key) { delete cache[key]; });
@@ -127,13 +166,20 @@ export function createBackend() {
     flags.lockFail = false;
     flags.lockWaits = 0;
     flags.lockHeld = false;
+    setNow(null);
+    setUpdated(null);
   }
 
   return {
     flags: flags,
     reset: reset,
+    setNow: setNow,
+    setUpdated: setUpdated,
     get: function (eventId) {
       return context.handleGet({ parameter: { event: eventId } });
+    },
+    getVotes: function (eventId) {
+      return context.handleGet({ parameter: { event: eventId, view: "votes" } });
     },
     post: function (body) {
       return context.handlePost({ postData: { contents: JSON.stringify(body) } });

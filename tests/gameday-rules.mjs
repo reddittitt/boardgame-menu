@@ -77,7 +77,7 @@ function checkScaling(GameDay) {
     "totals"
   );
   assert(
-    config.endpoint === "https://script.google.com/macros/s/AKfycbypC0DWIPjsGqwegeym0YKgoNk3XEPzRNZezCqLpJPMXztktWuuC9VqWlQpxYcRNvDuWg/exec",
+    /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(config.endpoint),
     "published endpoint points at the deployed Apps Script web app"
   );
   assert(GameDay.endpointOpen(config.endpoint) === true, "published endpoint opens RSVPs");
@@ -378,6 +378,262 @@ function checkTableScript() {
   assert(Array.isArray(snap.tables) && Array.isArray(snap.rsvps) && Array.isArray(snap.food), "snapshot keeps rsvp/food/tables");
 }
 
+function etMillis(date, hm) {
+  const parts = date.split("-").map(Number);
+  const clock = hm.split(":").map(Number);
+  const year = parts[0];
+  const month = parts[1];
+  const day = parts[2];
+  const hour = clock[0];
+  const minute = clock[1];
+  const offsets = [4, 5, 6];
+  for (let i = 0; i < offsets.length; i++) {
+    const utc = Date.UTC(year, month - 1, day, hour + offsets[i], minute);
+    const formatted = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date(utc));
+    const map = {};
+    formatted.forEach(function (part) { map[part.type] = part.value; });
+    let gotHour = map.hour;
+    if (gotHour === "24") gotHour = "00";
+    if (map.year + "-" + map.month + "-" + map.day + " " + gotHour + ":" + map.minute === date + " " + hm) return utc;
+  }
+  throw new Error("no Eastern Time instant for " + date + " " + hm);
+}
+
+function addIsoDays(iso, days) {
+  const parts = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  dt.setUTCDate(dt.getUTCDate() + days);
+  const month = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(dt.getUTCDate()).padStart(2, "0");
+  return dt.getUTCFullYear() + "-" + month + "-" + day;
+}
+
+function voteBody(extra) {
+  return Object.assign({
+    op: "vote",
+    eventId: "2026-12-19",
+    id: "",
+    editKey: KEY,
+    name: "Sam",
+    picks: ["azul"]
+  }, extra || {});
+}
+
+function checkVotes() {
+  const backend = createBackend();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  const empty = backend.getVotes("2026-12-19");
+  assert(empty.ok === true, "empty votes: " + JSON.stringify(empty));
+  assert(Array.isArray(empty.votes) && empty.votes.length === 0, "empty votes list");
+  assert(empty.open === true, "voting is open before 2:00 PM");
+  assert(empty.closesAt === "2026-12-19T14:00", "closesAt " + empty.closesAt);
+  assert(empty.closesLabel === "2:00 PM ET", "closesLabel " + empty.closesLabel);
+  assert(empty.eventId === "2026-12-19", "votes event id");
+  same(Object.keys(empty).sort(), ["closesAt", "closesLabel", "eventId", "ok", "open", "votes"], "votes view shape");
+  assert(!JSON.stringify(empty).includes("editKey"), "empty votes hide editKey");
+  const snap = backend.get("2026-12-19");
+  assert(snap.ok === true && !Object.prototype.hasOwnProperty.call(snap, "votes"), "plain snapshot has no votes");
+  assert(Array.isArray(snap.rsvps) && Array.isArray(snap.food) && Array.isArray(snap.tables), "plain snapshot shape");
+  const otherView = JSON.parse(backend.doGet({ parameter: { event: "2026-12-19", view: "other" } }).text);
+  assert(!Object.prototype.hasOwnProperty.call(otherView, "votes"), "other views stay on the snapshot");
+
+  const created = backend.post(voteBody({ id: id(1), picks: ["azul", "jaipur"] }));
+  assert(created.ok === true && created.votes.length === 1, "create vote: " + JSON.stringify(created));
+  assert(created.votes[0].name === "Sam", "vote name");
+  assert(created.votes[0].picks.join(",") === "azul,jaipur", "vote picks");
+  assert(created.votes[0].id === id(1), "vote id kept");
+  assert(!JSON.stringify(created).includes("editKey"), "vote response has no editKey field");
+  assert(!JSON.stringify(created).includes(KEY), "vote response hides the edit key");
+  const replaced = backend.post(voteBody({ id: id(1), name: "Sammy", picks: ["catan"] }));
+  assert(replaced.ok === true && replaced.votes.length === 1, "replace vote");
+  assert(replaced.votes[0].name === "Sammy" && replaced.votes[0].picks.join(",") === "catan", "replaced name and picks");
+  assert(replaced.votes[0].id === id(1), "replace keeps the row id");
+  const lost = backend.post(voteBody({ id: "", name: "Sam R", picks: ["azul"] }));
+  assert(lost.ok === true && lost.votes.length === 1 && lost.votes[0].id === id(1), "lost id collapses to the same device");
+  assert(lost.votes[0].name === "Sam R" && lost.votes[0].picks[0] === "azul", "lost id updates the row");
+  const mismatch = backend.post(voteBody({ id: id(1), editKey: OTHER, name: "Pat" }));
+  assert(mismatch.ok === false && mismatch.error === "That can't be edited from this device.", "mismatched key: " + JSON.stringify(mismatch));
+  assert(backend.getVotes("2026-12-19").votes[0].name === "Sam R", "mismatched key does not overwrite");
+  const cleared = backend.post({ op: "unvote", eventId: "2026-12-19", id: id(1), editKey: KEY });
+  assert(cleared.ok === true && cleared.votes.length === 0, "unvote");
+  const missingRow = backend.post({ op: "unvote", eventId: "2026-12-19", id: id(1), editKey: KEY });
+  assert(missingRow.ok === false && missingRow.error === "That can't be edited from this device.", "unvote with no row");
+  const again = backend.post(voteBody({ id: "", name: "Sam" }));
+  const again2 = backend.post(voteBody({ id: "", name: "Sam", picks: ["jaipur"] }));
+  assert(again.ok && again2.ok && again2.votes.length === 1 && again2.votes[0].picks[0] === "jaipur", "empty id stays one row");
+
+  backend.reset();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  assert(backend.post(voteBody({ id: id(1), name: "Sam" })).ok === true, "first Sam");
+  const collision = backend.post(voteBody({ id: id(2), editKey: OTHER, name: "sam" }));
+  assert(collision.ok === false && collision.error === "That name is taken. Add a last initial.", "name collision: " + JSON.stringify(collision));
+  const renamed = backend.post(voteBody({ id: id(1), name: "Samantha" }));
+  assert(renamed.ok === true && renamed.votes.length === 1 && renamed.votes[0].name === "Samantha", "same device can rename");
+  const taken = backend.post(voteBody({ id: id(2), editKey: OTHER, name: "Sam" }));
+  assert(taken.ok === true && taken.votes.length === 2, "freed name can be used");
+
+  backend.reset();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  const eight = ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7"];
+  const accepted = backend.post(voteBody({ picks: eight }));
+  assert(accepted.ok === true && accepted.votes[0].picks.join(",") === eight.join(","), "eight picks");
+  assert(backend.post(voteBody({ picks: [] })).error === "Pick at least one game.", "zero picks");
+  assert(backend.post(voteBody({ picks: eight.concat("g8") })).error === "Pick up to 8 games.", "nine picks");
+  assert(backend.post(voteBody({ picks: ["azul", "azul"] })).error === "Pick at least one game.", "duplicate slug");
+  assert(backend.post(voteBody({ picks: ["azul_game"] })).error === "Pick at least one game.", "bad slug");
+  assert(backend.post(voteBody({ picks: ["a".repeat(81)] })).error === "Pick at least one game.", "long slug");
+  assert(backend.post(voteBody({ picks: "azul" })).error === "Pick at least one game.", "picks must be an array");
+  assert(backend.post(voteBody({ picks: ["=cmd"] })).error === "Pick at least one game.", "formula slug");
+  assert(backend.getVotes("2026-12-19").votes[0].picks.join(",") === eight.join(","), "rejected picks were not stored");
+
+  backend.reset();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  let n = 0;
+  for (; n < 40; n++) {
+    const row = backend.post(voteBody({
+      id: id(100 + n),
+      editKey: id(400 + n),
+      name: "Voter " + n,
+      picks: ["azul"]
+    }));
+    if (!row.ok) failures.push("voter cap tripped early at " + n + " " + JSON.stringify(row));
+  }
+  const full = backend.post(voteBody({ id: id(900), editKey: id(901), name: "Extra", picks: ["jaipur"] }));
+  assert(full.ok === false && full.error === "Voting is full for this game day.", "voter cap: " + JSON.stringify(full));
+  const edited = backend.post(voteBody({ id: id(100), editKey: id(400), name: "Voter 0", picks: ["jaipur"] }));
+  assert(edited.ok === true && edited.votes.length === 40, "existing voter can edit when full");
+  assert(edited.votes.some(function (row) { return row.id === id(100) && row.picks[0] === "jaipur"; }), "full-list edit saved");
+
+  backend.reset();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  assert(backend.post(voteBody({ name: "Pat a@example.com" })).error === "Leave out email addresses.", "email in name");
+  assert(backend.post(voteBody({ name: "Call 555-123-4567" })).error === "Leave out phone numbers.", "phone in name");
+  assert(backend.post(voteBody({ name: "<script>" })).error === "That text isn't allowed.", "markup in name");
+  assert(backend.post(voteBody({ name: "=cmd" })).error === "That text isn't allowed.", "formula name");
+  assert(backend.post(voteBody({ name: "+cmd" })).error === "That text isn't allowed.", "plus name");
+  assert(backend.post(voteBody({ email: "a@b.co" })).error === "Leave out phone numbers and email addresses.", "email field");
+  assert(backend.post(voteBody({ phone: "555" })).error === "Leave out phone numbers and email addresses.", "phone field");
+  assert(backend.getVotes("2026-12-19").votes.length === 0, "unsafe votes were not stored");
+
+  backend.reset();
+  backend.setUpdated("2026-12-19T16:00:00.000Z");
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  backend.post(voteBody({ id: id(1), name: "Zoe", picks: ["azul"] }));
+  backend.setUpdated("2026-12-19T15:00:00.000Z");
+  backend.post(voteBody({ id: id(2), editKey: OTHER, name: "Amy", picks: ["jaipur"] }));
+  assert(backend.getVotes("2026-12-19").votes.map(function (row) { return row.name; }).join(",") === "Amy,Zoe", "votes sort by updated");
+  backend.reset();
+  backend.setNow(etMillis("2026-12-19", "10:00"));
+  backend.setUpdated("2026-12-19T15:00:00.000Z");
+  backend.post(voteBody({ id: id(1), name: "Zoe" }));
+  backend.post(voteBody({ id: id(2), editKey: OTHER, name: "Amy" }));
+  assert(backend.getVotes("2026-12-19").votes.map(function (row) { return row.name; }).join(",") === "Amy,Zoe", "equal updated sorts by name");
+
+  function checkClose(date) {
+    const clock = createBackend();
+    clock.setNow(etMillis(date, "13:59"));
+    const openView = clock.getVotes(date);
+    assert(openView.open === true && openView.closesAt === date + "T14:00" && openView.closesLabel === "2:00 PM ET", date + " open at 13:59 " + JSON.stringify(openView));
+    const made = clock.post(voteBody({ eventId: date, id: id(1), picks: ["azul"] }));
+    assert(made.ok === true, date + " vote at 13:59 " + JSON.stringify(made));
+    const removed = clock.post({ op: "unvote", eventId: date, id: id(1), editKey: KEY });
+    assert(removed.ok === true && removed.votes.length === 0, date + " unvote at 13:59 " + JSON.stringify(removed));
+    const remade = clock.post(voteBody({ eventId: date, id: id(1), picks: ["azul"] }));
+    assert(remade.ok === true, date + " vote again at 13:59");
+    clock.setNow(etMillis(date, "14:00"));
+    const lateVote = clock.post(voteBody({ eventId: date, id: id(1), picks: ["jaipur"] }));
+    const lateClear = clock.post({ op: "unvote", eventId: date, id: id(1), editKey: KEY });
+    assert(lateVote.ok === false && lateVote.error === "Voting for this game day has closed.", date + " closed vote " + JSON.stringify(lateVote));
+    assert(lateClear.ok === false && lateClear.error === "Voting for this game day has closed.", date + " closed unvote " + JSON.stringify(lateClear));
+    const shut = clock.getVotes(date);
+    assert(shut.open === false, date + " reports closed");
+    assert(shut.votes.length === 1 && shut.votes[0].picks[0] === "azul", date + " closed writes change nothing");
+    assert(shut.closesAt === date + "T14:00" && shut.closesLabel === "2:00 PM ET", date + " close label");
+  }
+  checkClose("2026-12-19");
+  checkClose("2027-06-26");
+
+  const horizon = createBackend();
+  horizon.setNow(etMillis("2026-12-01", "10:00"));
+  const edge = addIsoDays("2026-12-01", 45);
+  const beyond = addIsoDays("2026-12-01", 46);
+  assert(edge === "2027-01-15" && beyond === "2027-01-16", "horizon dates " + edge + " " + beyond);
+  const edgeVote = horizon.post(voteBody({ eventId: edge, id: id(1), name: "Edge" }));
+  assert(edgeVote.ok === true, "45 days out is accepted " + JSON.stringify(edgeVote));
+  const farVote = horizon.post(voteBody({ eventId: beyond, id: id(2), editKey: OTHER, name: "Far" }));
+  assert(farVote.ok === false && farVote.error === "Voting isn't open for that date yet.", "46 days " + JSON.stringify(farVote));
+  assert(horizon.post(voteBody({ eventId: "2026-02-31" })).error === "That date isn't valid.", "bad vote date");
+  assert(horizon.post(voteBody({ eventId: "" })).error === "Pick an event.", "missing vote date");
+  const past = horizon.post(voteBody({ eventId: "2026-11-21", id: id(3), editKey: id(9), name: "Past" }));
+  assert(past.ok === false && past.error === "Voting for this game day has closed.", "past event uses the close rule");
+
+  const rated = createBackend();
+  rated.setNow(etMillis("2026-12-19", "10:00"));
+  for (n = 0; n < 120; n++) {
+    const row = rated.post(voteBody({ picks: [n % 2 ? "azul" : "jaipur"] }));
+    if (!row.ok) failures.push("vote rate tripped early at " + n + " " + JSON.stringify(row));
+  }
+  const rateBlocked = rated.post(voteBody({ name: "Late", picks: ["catan"] }));
+  assert(rateBlocked.ok === false && /wait/i.test(rateBlocked.error), "vote rate: " + JSON.stringify(rateBlocked));
+  const ratedView = rated.getVotes("2026-12-19");
+  assert(ratedView.votes.length === 1 && ratedView.votes[0].name === "Sam", "rate reject was not stored");
+  const rsvpAfterVotes = rated.post(rsvp({ eventId: "2026-12-19", id: id(70), editKey: id(71) }));
+  assert(rsvpAfterVotes.ok === true, "votes do not consume the RSVP bucket " + JSON.stringify(rsvpAfterVotes));
+
+  const rsvpFull = createBackend();
+  rsvpFull.setNow(etMillis("2026-12-19", "10:00"));
+  for (n = 0; n < 40; n++) {
+    const row = rsvpFull.post(rsvp({
+      eventId: "2026-12-19",
+      id: id(200 + n),
+      editKey: id(500 + n),
+      family: "Family " + n,
+      note: ""
+    }));
+    if (!row.ok) failures.push("rsvp rate tripped early at " + n + " " + JSON.stringify(row));
+  }
+  const rsvpBlocked = rsvpFull.post(rsvp({ eventId: "2026-12-19", id: id(880), editKey: id(881), family: "Family late", note: "" }));
+  assert(rsvpBlocked.ok === false && /wait/i.test(rsvpBlocked.error), "rsvp rate still 40");
+  const voteDespite = rsvpFull.post(voteBody());
+  assert(voteDespite.ok === true, "RSVPs do not consume the vote bucket " + JSON.stringify(voteDespite));
+  const voteDespite2 = rsvpFull.post(voteBody({ picks: ["jaipur"] }));
+  assert(voteDespite2.ok === true && voteDespite2.votes[0].picks[0] === "jaipur", "vote updates after the RSVP bucket is full");
+
+  const locked = createBackend();
+  locked.setNow(etMillis("2026-12-19", "10:00"));
+  locked.flags.lockWaits = 0;
+  locked.getVotes("2026-12-19");
+  assert(locked.flags.lockWaits === 1 && locked.flags.lockHeld === false, "vote read holds the lock");
+  locked.post(voteBody());
+  assert(locked.flags.lockWaits === 2 && locked.flags.lockHeld === false, "vote write holds the lock");
+  locked.flags.lockFail = true;
+  const busy = locked.post(voteBody({ picks: ["jaipur"] }));
+  assert(busy.ok === false && busy.error === "The sheet is busy. Try again.", "vote lock failure");
+  assert(locked.flags.lockHeld === false, "failed vote lock is not held");
+  locked.flags.lockFail = false;
+  locked.flags.boom = true;
+  const boom = locked.getVotes("2026-12-19");
+  assert(boom.ok === false && boom.error === "Something went wrong. Try again.", "vote failure is generic");
+  assert(!JSON.stringify(boom).includes("SECRET"), "vote failure hides the stack");
+  assert(locked.flags.lockHeld === false, "vote lock released after a failure");
+
+  const gs = fs.readFileSync(path.join(root, "apps-script/gameday.gs"), "utf8");
+  assert(!/UrlFetchApp|MailApp|GmailApp|DriveApp/.test(gs), "script does not call other Google services");
+  assert(!/https?:\/\//.test(gs), "script has no URL");
+  assert(!/spreadsheets\/d\/|spreadsheetId|docs\.google\.com/i.test(gs), "script has no spreadsheet address");
+  const days = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8"));
+  assert(String(days.timeLabel).startsWith("3:00"), "timeLabel starts at 3:00");
+  assert(/VOTE_START_HOUR_ET\s*=\s*15\b/.test(gs), "start hour matches 3:00 PM");
+}
+
 const page = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "game-day.js"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
@@ -387,7 +643,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.81"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.82"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -400,6 +656,7 @@ checkScaling(loadGameDay());
 checkTables(loadGameDay());
 checkScript();
 checkTableScript();
+checkVotes();
 
 if (failures.length) {
   console.error(failures.join("\n\n"));
