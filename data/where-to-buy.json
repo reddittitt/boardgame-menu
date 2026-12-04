@@ -1,0 +1,1050 @@
+{
+  "currency": "USD",
+  "priceIncludesShipping": false,
+  "storePreference": [
+    "GameNerdz",
+    "Noble Knight",
+    "Gamers Guild",
+    "Miniature Market",
+    "CoolStuffInc",
+    "Amazon",
+    "Target"
+  ],
+  "checkedAt": "2026-12-04T08:18:07-05:00",
+  "source": "Box refresh.py of confirmed product URLs. Failed fetches are omitted, not guessed.",
+  "games": {
+    "7-wonders-duel": {
+      "slug": "7-wonders-duel",
+      "name": "7 Wonders Duel",
+      "bggId": 173346,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "7 Wonders: Duel",
+          "url": "https://www.gamenerdz.com/7-wonders-duel",
+          "price": 29.59,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:15-05:00",
+          "quantity": 8,
+          "msrp": 36.99,
+          "sku": "ASMSEV07"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "7 Wonders Duel",
+          "url": "https://www.nobleknight.com/P/2147601643/7-Wonders-Duel",
+          "price": 33.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:16-05:00",
+          "msrp": 36.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "7 Wonders Duel",
+          "url": "https://www.nobleknight.com/P/2147601643/7-Wonders-Duel",
+          "price": 20.37,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:15:16-05:00",
+          "notes": [
+            "VG+/NM"
+          ],
+          "msrp": 36.99
+        }
+      ]
+    },
+    "azul": {
+      "slug": "azul",
+      "name": "Azul",
+      "bggId": 230802,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Azul",
+          "url": "https://www.gamenerdz.com/azul",
+          "price": 31.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:20-05:00",
+          "quantity": 11,
+          "msrp": 39.99,
+          "sku": "ASMNM6010"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Azul (2nd Edition)",
+          "url": "https://www.nobleknight.com/P/2147740367/Azul",
+          "price": 32.36,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:21-05:00",
+          "msrp": 39.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Azul (2nd Edition)",
+          "url": "https://www.nobleknight.com/P/2147740367/Azul",
+          "price": 25.16,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:15:21-05:00",
+          "notes": [
+            "EX/NM"
+          ],
+          "msrp": 39.99
+        }
+      ]
+    },
+    "chronicles-of-crime": {
+      "slug": "chronicles-of-crime",
+      "name": "Chronicles of Crime",
+      "bggId": 239188,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Chronicles of Crime",
+          "url": "https://www.gamenerdz.com/chronicles-of-crime",
+          "price": 32.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:22-05:00",
+          "quantity": 7,
+          "msrp": 40.0,
+          "sku": "LKY035"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Chronicles of Crime",
+          "url": "https://www.nobleknight.com/P/2147749488/Chronicles-of-Crime",
+          "price": 9.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:15:23-05:00",
+          "notes": [
+            "EX/NM"
+          ],
+          "msrp": 39.99
+        }
+      ]
+    },
+    "everdell-the-complete-collection": {
+      "slug": "everdell-the-complete-collection",
+      "name": "Everdell: The Complete Collection",
+      "bggId": 332398,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Everdell: The Complete Collection",
+          "url": "https://www.gamenerdz.com/everdell-the-complete-collection",
+          "price": 349.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:25-05:00",
+          "quantity": 14,
+          "sku": "ASMSTG2662EN"
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Everdell: Complete Collection",
+          "url": "https://www.miniaturemarket.com/Everdell-Complete-Collection/STG2662EN",
+          "price": 350.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:28-05:00",
+          "sku": "STG2662EN"
+        }
+      ]
+    },
+    "forest-shuffle": {
+      "slug": "forest-shuffle",
+      "name": "Forest Shuffle",
+      "bggId": 391163,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Forest Shuffle",
+          "url": "https://www.gamenerdz.com/forest-shuffle",
+          "price": 23.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:29-05:00",
+          "quantity": 172,
+          "msrp": 29.99,
+          "sku": "LKGLK0175"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Forest Shuffle",
+          "url": "https://www.nobleknight.com/P/2148093126/Forest-Shuffle",
+          "price": 27.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:29-05:00",
+          "msrp": 29.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Forest Shuffle",
+          "url": "https://www.nobleknight.com/P/2148093126/Forest-Shuffle",
+          "price": 18.86,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:15:29-05:00",
+          "notes": [
+            "VG+/NM"
+          ],
+          "msrp": 29.99
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Forest Shuffle",
+          "url": "https://www.miniaturemarket.com/forest-shuffle-lk0175.html",
+          "price": 23.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:38-05:00",
+          "sku": "LK0175"
+        }
+      ]
+    },
+    "hive-pocket": {
+      "slug": "hive-pocket",
+      "name": "Hive Pocket",
+      "bggId": 154597,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Hive Pocket",
+          "url": "https://www.gamenerdz.com/hive-pocket",
+          "price": 24.47,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:41-05:00",
+          "quantity": 72,
+          "msrp": 32.15,
+          "sku": "TCI013"
+        }
+      ]
+    },
+    "jaipur": {
+      "slug": "jaipur",
+      "name": "Jaipur",
+      "bggId": 54043,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Jaipur",
+          "url": "https://www.gamenerdz.com/jaipur",
+          "price": 21.59,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:46-05:00",
+          "quantity": 3,
+          "msrp": 26.99,
+          "sku": "ASMJAIP01"
+        }
+      ]
+    },
+    "kingdomino": {
+      "slug": "kingdomino",
+      "name": "Kingdomino",
+      "bggId": 204583,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Kingdomino",
+          "url": "https://www.gamenerdz.com/kingdomino",
+          "price": 22.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:50-05:00",
+          "quantity": 14,
+          "msrp": 24.99,
+          "sku": "BLG03600"
+        }
+      ]
+    },
+    "lost-cities": {
+      "slug": "lost-cities",
+      "name": "Lost Cities",
+      "bggId": 50,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Lost Cities: The Card Game w/ 6th Expedition",
+          "url": "https://www.gamenerdz.com/lost-cities-the-card-game-w-6th-expedition",
+          "price": 14.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:52-05:00",
+          "quantity": 32,
+          "msrp": 19.95,
+          "sku": "TAK691821"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Lost Cities Card Game",
+          "url": "https://www.nobleknight.com/P/2147579385/Lost-Cities-Card-Game",
+          "price": 29.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:53-05:00"
+        }
+      ]
+    },
+    "onitama": {
+      "slug": "onitama",
+      "name": "Onitama",
+      "bggId": 160477,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Onitama",
+          "url": "https://www.gamenerdz.com/onitama",
+          "price": 21.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:55-05:00",
+          "quantity": 20,
+          "msrp": 29.99,
+          "sku": "AWGDTE02ON"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Onitama",
+          "url": "https://www.nobleknight.com/P/2147623088/Onitama",
+          "price": 29.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:55-05:00",
+          "msrp": 34.99
+        }
+      ]
+    },
+    "pandemic": {
+      "slug": "pandemic",
+      "name": "Pandemic",
+      "bggId": 30549,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Pandemic",
+          "url": "https://www.gamenerdz.com/pandemic",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:57-05:00",
+          "quantity": 3,
+          "msrp": 49.99,
+          "sku": "ZMGZM7101"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Pandemic (2nd Edition)",
+          "url": "https://www.nobleknight.com/P/2147525858/Pandemic-2nd-Edition",
+          "price": 44.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:15:58-05:00",
+          "msrp": 49.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Pandemic (2nd Edition)",
+          "url": "https://www.nobleknight.com/P/2147525858/Pandemic-2nd-Edition",
+          "price": 26.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:15:58-05:00",
+          "notes": [
+            "NM",
+            "rules VG+"
+          ],
+          "msrp": 49.99
+        }
+      ]
+    },
+    "patchwork": {
+      "slug": "patchwork",
+      "name": "Patchwork",
+      "bggId": 163412,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Patchwork",
+          "url": "https://www.nobleknight.com/P/2147566895/Patchwork",
+          "price": 18.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:16:00-05:00",
+          "notes": [
+            "Fair/EX",
+            "rules VG+"
+          ],
+          "msrp": 34.99
+        }
+      ]
+    },
+    "sagrada": {
+      "slug": "sagrada",
+      "name": "Sagrada",
+      "bggId": 199561,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Sagrada (2026 Edition)",
+          "url": "https://www.gamenerdz.com/sagrada-2026-edition",
+          "price": 29.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:02-05:00",
+          "quantity": 75,
+          "msrp": 39.95,
+          "sku": "FGGSA201"
+        }
+      ]
+    },
+    "sky-team": {
+      "slug": "sky-team",
+      "name": "Sky Team",
+      "bggId": 373106,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Sky Team",
+          "url": "https://www.gamenerdz.com/sky-team",
+          "price": 32.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:07-05:00",
+          "quantity": 44,
+          "sku": "HBGSMSKT01EN"
+        }
+      ]
+    },
+    "splendor-duel": {
+      "slug": "splendor-duel",
+      "name": "Splendor Duel",
+      "bggId": 364073,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Splendor: Duel",
+          "url": "https://www.gamenerdz.com/splendor-duel",
+          "price": 26.39,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:13-05:00",
+          "quantity": 24,
+          "msrp": 32.99,
+          "sku": "ASMSCSPL2P01EN"
+        }
+      ]
+    },
+    "tag-team": {
+      "slug": "tag-team",
+      "name": "Tag Team",
+      "bggId": 434906,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Tag Team",
+          "url": "https://www.gamenerdz.com/tag-team",
+          "price": 24.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:15-05:00",
+          "quantity": 109,
+          "sku": "HBGSMTT01EN"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Tag Team",
+          "url": "https://www.nobleknight.com/P/2148353323/Tag-Team",
+          "price": 21.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:16-05:00",
+          "msrp": 24.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Tag Team",
+          "url": "https://www.nobleknight.com/P/2148353323/Tag-Team",
+          "price": 14.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:16:16-05:00",
+          "notes": [
+            "EX/NM"
+          ],
+          "msrp": 24.99
+        }
+      ]
+    },
+    "targi": {
+      "slug": "targi",
+      "name": "Targi",
+      "bggId": 118048,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Targi",
+          "url": "https://www.gamenerdz.com/targi",
+          "price": 18.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:23-05:00",
+          "quantity": 2,
+          "msrp": 24.95,
+          "sku": "TAK691479"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Targi",
+          "url": "https://www.nobleknight.com/P/2147733489/Targi",
+          "price": 11.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:16:26-05:00",
+          "notes": [
+            "VG+/NM",
+            "rules VG+"
+          ],
+          "msrp": 24.95
+        }
+      ]
+    },
+    "the-fellowship-of-the-ring-trick-taking-game": {
+      "slug": "the-fellowship-of-the-ring-trick-taking-game",
+      "name": "The Fellowship of the Ring Trick-Taking Game",
+      "bggId": 429293,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "The Lord of the Rings: The Fellowship of the Ring - Trick-Taking Game",
+          "url": "https://www.gamenerdz.com/the-lord-of-the-rings-the-fellowship-of-the-ring-trick-taking-game",
+          "price": 26.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:26-05:00",
+          "quantity": 237,
+          "sku": "ODLO01EN"
+        },
+        {
+          "store": "Miniature Market",
+          "title": "The Fellowship of the Ring: Trick-Taking Game",
+          "url": "https://www.miniaturemarket.com/fellowship-ring-trick-taking-game-odlo01en.html",
+          "price": 26.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:33-05:00",
+          "sku": "ODLO01EN"
+        }
+      ]
+    },
+    "the-fox-in-the-forest": {
+      "slug": "the-fox-in-the-forest",
+      "name": "The Fox in the Forest",
+      "bggId": 221965,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Fox in the Forest, The",
+          "url": "https://www.nobleknight.com/P/2147670823/Fox-in-the-Forest-The",
+          "price": 15.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:34-05:00"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Fox in the Forest, The",
+          "url": "https://www.nobleknight.com/P/2147670823/Fox-in-the-Forest-The",
+          "price": 8.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:16:34-05:00",
+          "notes": [
+            "VG+/NM"
+          ]
+        }
+      ]
+    },
+    "the-lord-of-the-rings-duel-for-middle-earth": {
+      "slug": "the-lord-of-the-rings-duel-for-middle-earth",
+      "name": "The Lord of the Rings: Duel for Middle-earth",
+      "bggId": 421006,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "The Lord of the Rings: Duel for Middle-earth",
+          "url": "https://www.gamenerdz.com/the-lord-of-the-rings-duel-for-middle-earth",
+          "price": 31.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:36-05:00",
+          "quantity": 183,
+          "msrp": 39.99,
+          "sku": "ASM7DUMEEN01"
+        }
+      ]
+    },
+    "the-two-towers-trick-taking-game": {
+      "slug": "the-two-towers-trick-taking-game",
+      "name": "The Two Towers Trick-Taking Game",
+      "bggId": 448271,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "The Lord of the Rings: The Two Towers - Trick-Taking Game",
+          "url": "https://www.gamenerdz.com/the-lord-of-the-rings-the-two-towers-trick-taking-game",
+          "price": 21.59,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:44-05:00",
+          "quantity": 294,
+          "msrp": 26.99,
+          "sku": "ODLO05EN"
+        },
+        {
+          "store": "Miniature Market",
+          "title": "The Two Towers: Trick-Taking Game",
+          "url": "https://www.miniaturemarket.com/The-Two-Towers-Trick-Taking-Game/ODLO05EN",
+          "price": 26.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:54-05:00",
+          "sku": "ODLO05EN"
+        }
+      ]
+    },
+    "ticket-to-ride": {
+      "slug": "ticket-to-ride",
+      "name": "Ticket to Ride",
+      "bggId": 9209,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Ticket to Ride (Refresh)",
+          "url": "https://www.gamenerdz.com/ticket-to-ride-refresh",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:16:54-05:00",
+          "quantity": 151,
+          "msrp": 49.99,
+          "sku": "DOW7201N"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Ticket to Ride",
+          "url": "https://www.nobleknight.com/P/2147344771/Ticket-to-Ride",
+          "price": 22.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:16:57-05:00",
+          "notes": [
+            "Fair/VG+"
+          ],
+          "msrp": 54.99
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Ticket to Ride (Refresh)",
+          "url": "https://www.miniaturemarket.com/ticket-to-ride-refresh-dow7201n.html",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:04-05:00",
+          "sku": "DOW7201N"
+        }
+      ]
+    },
+    "toy-battle": {
+      "slug": "toy-battle",
+      "name": "Toy Battle",
+      "bggId": 434654,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Toy Battle",
+          "url": "https://www.gamenerdz.com/toy-battle",
+          "price": 26.39,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:04-05:00",
+          "quantity": 170,
+          "msrp": 32.99,
+          "sku": "ASMTOYEN01"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Toy Battle",
+          "url": "https://www.nobleknight.com/P/2148291764/Toy-Battle",
+          "price": 29.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:04-05:00",
+          "msrp": 32.99
+        }
+      ]
+    },
+    "watergate": {
+      "slug": "watergate",
+      "name": "Watergate",
+      "bggId": 274364,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Watergate",
+          "url": "https://www.gamenerdz.com/watergate",
+          "price": 27.97,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:06-05:00",
+          "quantity": 6,
+          "msrp": 34.95,
+          "sku": "CTGFG1001"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Watergate",
+          "url": "https://www.nobleknight.com/P/2147763761/Watergate",
+          "price": 34.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:09-05:00"
+        }
+      ]
+    },
+    "a-gest-of-robin-hood": {
+      "slug": "a-gest-of-robin-hood",
+      "name": "A Gest of Robin Hood",
+      "bggId": 338376,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "A Gest of Robin Hood (2nd Printing)",
+          "url": "https://www.gamenerdz.com/a-gest-of-robin-hood-2nd-printing",
+          "price": 61.47,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:09-05:00",
+          "quantity": 77,
+          "msrp": 82.0,
+          "sku": "GMT2325-24"
+        }
+      ]
+    },
+    "air-land-and-sea-critters-at-war": {
+      "slug": "air-land-and-sea-critters-at-war",
+      "name": "Air, Land &amp; Sea: Critters at War",
+      "bggId": 342857,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Air, Land, & Sea - Critters at War",
+          "url": "https://www.nobleknight.com/P/2147952148/Air-Land-and-Sea---Critters-at-War",
+          "price": 11.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:17:15-05:00",
+          "notes": [
+            "VG+/NM"
+          ],
+          "msrp": 19.99
+        }
+      ]
+    },
+    "azul-duel": {
+      "slug": "azul-duel",
+      "name": "Azul Duel",
+      "bggId": 431038,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Azul Duel",
+          "url": "https://www.gamenerdz.com/azul-duel",
+          "price": 23.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:24-05:00",
+          "quantity": 14,
+          "msrp": 29.99,
+          "sku": "NMG60160EN"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Azul Duel",
+          "url": "https://www.nobleknight.com/P/2148250753/Azul-Duel",
+          "price": 24.26,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:25-05:00",
+          "msrp": 29.99
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Azul Duel",
+          "url": "https://www.miniaturemarket.com/azul-duel-nmg60160en.html",
+          "price": 23.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:34-05:00",
+          "sku": "NMG60160EN"
+        }
+      ]
+    },
+    "caper-europe": {
+      "slug": "caper-europe",
+      "name": "Caper: Europe",
+      "bggId": 328565,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Caper - Europe",
+          "url": "https://www.nobleknight.com/P/2147963895/Caper---Europe",
+          "price": 34.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:35-05:00"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Caper - Europe",
+          "url": "https://www.nobleknight.com/P/2147963895/Caper---Europe",
+          "price": 25.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:17:35-05:00",
+          "notes": [
+            "EX/NM"
+          ]
+        }
+      ]
+    },
+    "critters-at-war-flies-lies-and-supplies": {
+      "slug": "critters-at-war-flies-lies-and-supplies",
+      "name": "Critters at War: Flies, Lies &amp; Supplies",
+      "bggId": 367807,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Air, Land & Sea: Critters at War - Flies, Lies, & Supplies",
+          "url": "https://www.gamenerdz.com/air-land-sea-critters-at-war-flies-lies-supplies",
+          "price": 14.47,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:37-05:00",
+          "quantity": 29,
+          "msrp": 19.99,
+          "sku": "AWGAW11CWX1"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Flies, Lies, & Supplies - Critters at War",
+          "url": "https://www.nobleknight.com/P/2148015858/Flies-Lies-and-Supplies---Critters-at-War",
+          "price": 17.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:37-05:00",
+          "msrp": 19.99
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Critters at War: Flies, Lies, & Supplies",
+          "url": "https://www.miniaturemarket.com/Critters-at-War-Flies-Lies-Supplies/AWGAW11CWX1",
+          "price": 14.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:44-05:00",
+          "sku": "AWGAW11CWX1"
+        }
+      ]
+    },
+    "gruntz": {
+      "slug": "gruntz",
+      "name": "Gruntz",
+      "bggId": 439561,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Gruntz",
+          "url": "https://www.nobleknight.com/P/2148485698/Gruntz",
+          "price": 17.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:17:45-05:00",
+          "notes": [
+            "NM"
+          ],
+          "msrp": 20.0
+        }
+      ]
+    },
+    "pillars-of-fate": {
+      "slug": "pillars-of-fate",
+      "name": "Pillars of Fate",
+      "bggId": 440941,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Pillars of Fate (Limited Edition)",
+          "url": "https://www.gamenerdz.com/pillars-of-fate-limited-edition",
+          "price": 29.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:55-05:00",
+          "quantity": 7,
+          "sku": "IVG800"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Pillars of Fate (Limited Edition)",
+          "url": "https://www.nobleknight.com/P/2148356393/Pillars-of-Fate-Limited-Edition",
+          "price": 29.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:17:55-05:00"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Pillars of Fate (Limited Edition)",
+          "url": "https://www.nobleknight.com/P/2148356393/Pillars-of-Fate-Limited-Edition",
+          "price": 25.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:17:55-05:00",
+          "notes": [
+            "NM"
+          ]
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Pillars of Fate (Limited Edition)",
+          "url": "https://www.miniaturemarket.com/Pillars-of-Fate-Limited-Edition/IVG800",
+          "price": 29.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:18:04-05:00",
+          "sku": "IVG800"
+        }
+      ]
+    },
+    "sail": {
+      "slug": "sail",
+      "name": "Sail",
+      "bggId": 377470,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Sail",
+          "url": "https://www.nobleknight.com/P/2148104096/Sail",
+          "price": 17.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:18:05-05:00",
+          "msrp": 19.99
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Sail",
+          "url": "https://www.nobleknight.com/P/2148104096/Sail",
+          "price": 12.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-04T08:18:05-05:00",
+          "notes": [
+            "EX/NM",
+            "rules VG+"
+          ],
+          "msrp": 19.99
+        }
+      ]
+    },
+    "scales-of-fate": {
+      "slug": "scales-of-fate",
+      "name": "Scales of Fate",
+      "bggId": 437356,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Scales of Fate",
+          "url": "https://www.nobleknight.com/P/2148397545/Scales-of-Fate",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-04T08:18:07-05:00"
+        }
+      ]
+    }
+  }
+}

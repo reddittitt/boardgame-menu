@@ -13,7 +13,7 @@
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
 */
-var VERSION = "2026.11.21.79";
+var VERSION = "2026.11.21.80";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -42,7 +42,8 @@ var SHELL_FILES = [
   "./selection.mjs",
   "./data/game-days.json",
   "./data/lists.json",
-  "./data/group-ratings.json"
+  "./data/group-ratings.json",
+  "./data/where-to-buy.json"
 ];
 var lastQuota = false;
 
