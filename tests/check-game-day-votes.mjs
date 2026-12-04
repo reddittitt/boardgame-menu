@@ -264,7 +264,7 @@ const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");
@@ -284,6 +284,40 @@ walk(path.join(root, "tests"));
 ["game-day.js", "game-day.html"].forEach(function (name) {
   assert(!fs.readFileSync(path.join(root, name), "utf8").includes(liveId), name + " does not contain the live endpoint id");
 });
+
+assert(api.POLL_BASE_MS === 30000 && api.POLL_MAX_MS === 120000, "poll bounds");
+assert(api.nextPollDelay(0) === 30000, "base poll delay");
+assert(api.nextPollDelay(1) === 60000, "first backoff");
+assert(api.nextPollDelay(2) === 120000, "second backoff");
+assert(api.nextPollDelay(3) === 120000 && api.nextPollDelay(8) === 120000, "backoff cap");
+assert(api.pollRetryNote(60000) === "Couldn't refresh. Trying again in a minute.", "minute note");
+assert(api.pollRetryNote(120000) === "Couldn't refresh. Trying again in a couple of minutes.", "capped note");
+assert(api.updatedAgoLabel(0) === "Updated just now.", "just now");
+assert(api.updatedAgoLabel(9000) === "Updated just now.", "under 10 seconds");
+assert(api.updatedAgoLabel(20000) === "Updated 20 seconds ago.", "20 seconds");
+assert(api.updatedAgoLabel(60000) === "Updated 1 minute ago.", "1 minute");
+assert(api.updatedAgoLabel(120000) === "Updated 2 minutes ago.", "2 minutes");
+const closeMs = api.closesAtMillis("2026-12-19T14:00");
+assert(closeMs === etMillis("2026-12-19", "14:00"), "closesAt is 2:00 PM Eastern");
+assert(closeMs !== Date.parse("2026-12-19T14:00Z"), "closesAt is not parsed as Zulu");
+assert(api.closesAtMillis("2026-12-19T14:00Z") === null, "zulu suffix is rejected");
+assert(api.closesAtMillis("2026-07-18T14:00") === etMillis("2026-07-18", "14:00"), "daylight close");
+assert(api.clockReachedClose("2026-12-19T14:00", closeMs - 1) === false, "one millisecond early");
+assert(api.clockReachedClose("2026-12-19T14:00", closeMs) === true, "at the close instant");
+assert(api.visibleRefreshDue(0, closeMs) === true, "missing stamp refreshes");
+assert(api.visibleRefreshDue(closeMs - 2000, closeMs) === false, "fresh stamp waits");
+assert(api.visibleRefreshDue(closeMs - 2001, closeMs) === true, "stale stamp refreshes");
+
+const pageJs = fs.readFileSync(path.join(root, "game-day.js"), "utf8");
+const pollStart = pageJs.indexOf("function pollVotes");
+const pollEnd = pageJs.indexOf("function onPollTick");
+assert(pollStart > 0 && pollEnd > pollStart, "quiet poll function");
+const pollBody = pageJs.slice(pollStart, pollEnd);
+assert(pollBody.includes("api.loadVotes(pageFetch"), "poll reuses loadVotes");
+assert(!pollBody.includes("fetch("), "poll does not call global fetch");
+assert(pageJs.includes('document.addEventListener("visibilitychange"'), "page pauses on a hidden tab");
+assert(pageJs.includes('window.addEventListener("pagehide"'), "page clears the timer on hide");
+assert(!pageJs.includes("These counts are as of the last save"), "static as-of line is gone");
 
 if (failures.length) {
   console.error(failures.join("\n\n"));

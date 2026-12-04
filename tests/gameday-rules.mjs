@@ -648,7 +648,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.83"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -665,7 +665,12 @@ assert(script.includes("Save my hearts"), "save label");
 assert(script.includes("bgq-gameday-voter-names"), "recent voter names");
 assert(script.includes("Pick up to 8 games."), "heart cap copy");
 assert(!script.includes("bgquick-storage"), "vote page does not read picker storage");
-assert(!script.includes("visibilitychange"), "votes do not refetch when the tab is shown");
+assert(script.includes('document.addEventListener("visibilitychange"'), "votes pause while the tab is hidden");
+assert(script.includes('window.addEventListener("pagehide"'), "vote polling disconnects on page hide");
+assert(script.includes("gd-vote-spacer"), "ballot keeps room above the sticky footer");
+assert(script.includes("Updated just now."), "live updated stamp");
+assert(script.includes('id="gd-vote-final"'), "final label");
+assert(!script.includes("These counts are as of the last save"), "static as-of line is gone");
 assert(!/vote\.opens|vote\.bringing/.test(script + page), "vote schedule fields stay out of this page");
 
 function checkBallot(GameDay) {
