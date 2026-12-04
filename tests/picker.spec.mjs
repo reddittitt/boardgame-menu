@@ -1081,3 +1081,86 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   await expect(page).toHaveURL(/#\/pick\?who=cody/);
   await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
 });
+
+const UNCONFIRMED = "We couldn't confirm your vote saved. Please try again in a minute.";
+
+function pickerVoteBody(votes) {
+  return {
+    ok: true,
+    eventId: "2027-01-18",
+    open: true,
+    closesAt: "2027-01-18T14:00",
+    closesLabel: "2:00 PM ET",
+    votes: votes
+  };
+}
+
+function corsHeaders() {
+  return {
+    "access-control-allow-origin": "*",
+    "cache-control": "no-store"
+  };
+}
+
+test("a vacation save with no vote does not say saved", async function ({ page }) {
+  const seen = { posts: 0, confirmGets: 0 };
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    if (req.method() === "POST") {
+      seen.posts += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: corsHeaders(),
+        body: JSON.stringify(pickerVoteBody([]))
+      });
+      return;
+    }
+    if (seen.posts > 0 && req.method() === "GET" && new URL(req.url()).searchParams.get("view") === "votes") {
+      seen.confirmGets += 1;
+    }
+    await route.continue();
+  });
+  await page.goto("/#/pick?who=cody");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await clickHeart(page, "Save Azul to your list");
+  await page.getByRole("button", { name: "Save my hearts (1 of 100)", exact: true }).click();
+  await expect(page.locator("#pick-share-status")).toHaveText(UNCONFIRMED);
+  await expect(page.locator("#pick-share-status")).not.toHaveText("Saved.");
+  await expect(page.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Sam");
+  const stored = await page.evaluate(function () { return localStorage.getItem("bgq-gameday-vote-2027-01-18"); });
+  expect(stored).toBeNull();
+  expect(seen.posts).toBe(1);
+  expect(seen.confirmGets).toBe(1);
+});
+
+test("a vacation save that includes the vote says saved", async function ({ page }) {
+  const id = hexId(21);
+  let posts = 0;
+  let getsAfter = 0;
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    if (req.method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: corsHeaders(),
+        body: JSON.stringify(pickerVoteBody([{ id: id, name: "Sam", picks: ["azul"] }]))
+      });
+      return;
+    }
+    if (posts > 0 && req.method() === "GET") getsAfter += 1;
+    await route.continue();
+  });
+  await page.goto("/#/pick?who=cody");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await clickHeart(page, "Save Azul to your list");
+  await page.getByRole("button", { name: "Save my hearts (1 of 100)", exact: true }).click();
+  await expect(page.locator("#pick-share-status")).toHaveText("Saved.");
+  const stored = await page.evaluate(function () { return localStorage.getItem("bgq-gameday-vote-2027-01-18"); });
+  expect(stored).toBe(id);
+  expect(posts).toBe(1);
+  expect(getsAfter).toBe(0);
+});

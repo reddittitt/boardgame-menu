@@ -96,7 +96,7 @@ People can nominate a table (game, start time, seat count, host name, and experi
 
 ## Votes
 
-Anyone with the link can vote. There are no accounts and no code word. The script adds a `Votes` tab the first time someone votes or the votes view is read. Do not rename `Votes` or edit its header row.
+Anyone with the link can vote. There are no accounts and no code word. The script adds a `Votes` tab the first time someone votes or the votes view is read. Do not rename `Votes` or edit its header row. Sheets turns a `YYYY-MM-DD` event id into a date under the automatic number format, so ids, edit keys, and the vote timestamp are read back through `cellText` and `cellStamp` instead of `String(cell)`.
 
 A vote is a first name (up to 24 characters) and a list of game slugs, in the order the voter tapped them. Game Day allows 1 to 8 slugs. The vacation picker date `2027-01-18` allows 1 to 100. Every other date stays at 8. The same phone or computer has one row per event, using the same private edit key as RSVPs. That key is never returned. Two people cannot use the same first name for one event (capitalization does not matter); the second person is asked to add a last initial. The same device can change its own name. An event holds at most 40 voters. A later update from someone who already voted still works when the list is full.
 

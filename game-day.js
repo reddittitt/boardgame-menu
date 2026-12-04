@@ -1839,7 +1839,7 @@
     }).then(function (result) {
       if (gen !== voteGen) return;
       vote.saving = false;
-      if (!result || result.ok === false) {
+      if (!result || result.ok !== true || result.unconfirmed) {
         vote.votes = previous.map(copyVote);
         vote.authoritative = previous.map(copyVote);
         vote.error = (result && result.error) || "That didn't save. Check the connection and try again.";
@@ -1896,7 +1896,7 @@
     }).then(function (result) {
       if (gen !== voteGen) return;
       vote.saving = false;
-      if (!result || result.ok === false) {
+      if (!result || result.ok !== true || result.unconfirmed) {
         vote.votes = previous.map(copyVote);
         vote.authoritative = previous.map(copyVote);
         vote.error = (result && result.error) || "That didn't save. Check the connection and try again.";

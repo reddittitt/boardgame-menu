@@ -202954,7 +202954,7 @@
       vac.saving = false;
       if (saveGen !== vacGen) return;
       if (!document.getElementById("pick-page") && !document.getElementById("pick-results")) return;
-      if (!result || result.ok === false) {
+      if (!result || result.ok !== true || result.unconfirmed) {
         vac.votes = previous;
         showPickStatus(mapVacationError(result && result.error));
         if (result && result.error === "Voting for this game day has closed.") {
@@ -203002,7 +203002,7 @@
     }).then(function (result) {
       vac.saving = false;
       if (clearGen !== vacGen) return;
-      if (!result || result.ok === false) {
+      if (!result || result.ok !== true || result.unconfirmed) {
         vac.votes = previous;
         showPickStatus(mapVacationError(result && result.error));
         syncVacationChrome();
