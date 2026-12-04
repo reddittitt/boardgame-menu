@@ -132,7 +132,7 @@ test("the public nav is one row and the header stays a single line", async funct
     return parseFloat(getComputedStyle(el).fontSize);
   });
   expect(font).toBe(width === 390 ? 14 : 16);
-  for (const sel of ['header a.toggle[href="./game-day.html"]', "#quick-search-open", "#themeToggle"]) {
+  for (const sel of ['header a.toggle[href="./game-day.html"]', "#quick-search-open", "#account-open", "#themeToggle"]) {
     const box = await page.locator(sel).boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(44);
   }

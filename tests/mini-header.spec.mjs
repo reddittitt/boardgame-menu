@@ -35,6 +35,8 @@ test.afterEach(async function ({ page }) {
 test("the mini header appears after the action row and opens Teach it", async function ({ page }) {
   await page.goto("/game/azul/");
   await expect(page.locator("h2.title")).toHaveText("Azul");
+  await expect(page.locator("header #account-open")).toHaveCount(1);
+  await expect(page.locator("#mini-bar #account-open")).toHaveCount(0);
   await expect(page.locator("#mini-bar")).toBeHidden();
   await scrollPastActions(page);
   const bar = page.locator("#mini-bar");

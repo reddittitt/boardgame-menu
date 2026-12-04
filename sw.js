@@ -7,13 +7,14 @@
    the cap does not evict them. Old cache names are deleted on activate.
 
    Cross-origin requests are never intercepted. That includes the rulebook
-   relay, publisher PDFs, cover CDNs, fonts, and Game Day RSVPs posted to
-   script.google.com. RSVP and food responses are never cached. Same-origin
-   PDFs are not cached either. A cache-busted read of this file is left
+   relay, publisher PDFs, cover CDNs, fonts, Firebase sign-in and Google accounts,
+   and Game Day RSVPs posted to script.google.com. RSVP and food responses
+   are never cached. Same-origin PDFs are not cached either.
+   A cache-busted read of this file is left
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
 */
-var VERSION = "2026.11.21.86";
+var VERSION = "2026.11.21.87";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -41,6 +42,9 @@ var SHELL_FILES = [
   "./expansion-guides.json",
   "./components.json",
   "./selection.mjs",
+  "./auth.js",
+  "./auth-core.mjs",
+  "./auth-config.mjs",
   "./data/game-days.json",
   "./data/picker-vote.json",
   "./data/lists.json",

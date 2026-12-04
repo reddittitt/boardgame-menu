@@ -61,6 +61,7 @@ async function readChrome(page) {
       gameDay: box(header.querySelector('.header-actions a.toggle')),
       search: box(header.querySelector("#quick-search-open")),
       theme: box(header.querySelector("#themeToggle")),
+      account: box(header.querySelector("#account-open")),
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth
     };
@@ -116,7 +117,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
   for (const route of ROUTES) {
     await openRoute(page, route.url);
     const chrome = await readChrome(page);
-    expect(chrome.controls, route.name).toEqual(["Game Day", "search", "Theme"]);
+    expect(chrome.controls, route.name).toEqual(["Game Day", "search", "Sign in", "Theme"]);
     expect(chrome.bagsInHeader, route.name).toBe(0);
     expect(chrome.headerText, route.name).not.toMatch(/\bBags\b/);
     expect(chrome.headerText, route.name).not.toMatch(/\bAll Games\b/);
@@ -131,6 +132,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
       near(chrome.gameDay, home.gameDay, route.name + " Game Day");
       near(chrome.search, home.search, route.name + " search");
       near(chrome.theme, home.theme, route.name + " Theme");
+      near(chrome.account, home.account, route.name + " account");
       if (home.title.width > 10) near(chrome.title, home.title, route.name + " title");
       else expect(chrome.title.width, route.name + " title").toBeLessThanOrEqual(2);
     }
@@ -139,6 +141,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
     expect(chrome.gameDay.height).toBeGreaterThanOrEqual(44);
     expect(chrome.search.height).toBeGreaterThanOrEqual(44);
     expect(chrome.theme.height).toBeGreaterThanOrEqual(44);
+    expect(chrome.account.height).toBeGreaterThanOrEqual(44);
     if (route.shot) await shotChrome(page, route.shot + "-" + width + ".png");
     if (route.name === "gameday") {
       await page.locator("#quick-search-open").click();
@@ -167,7 +170,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
   for (const route of ROUTES) {
     await openRoute(page, route.url);
     const chrome = await readChrome(page);
-    expect(chrome.controls, "unlocked " + route.name).toEqual(["Game Day", "search", "Theme"]);
+    expect(chrome.controls, "unlocked " + route.name).toEqual(["Game Day", "search", "Sign in", "Theme"]);
     expect(chrome.bagsInHeader, "unlocked " + route.name).toBe(0);
     expect(chrome.headerText, "unlocked " + route.name).not.toMatch(/\bBags\b/);
     if (route.name !== "gameday") {
@@ -181,6 +184,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
       near(chrome.gameDay, unlockedHome.gameDay, "unlocked " + route.name + " Game Day");
       near(chrome.search, unlockedHome.search, "unlocked " + route.name + " search");
       near(chrome.theme, unlockedHome.theme, "unlocked " + route.name + " Theme");
+      near(chrome.account, unlockedHome.account, "unlocked " + route.name + " account");
     }
     if (route.name === "home") await shotChrome(page, "header-home-unlocked-" + width + ".png");
   }
@@ -188,6 +192,7 @@ test("the header is the same on every page and Bags stays in the bar", async fun
   near(unlockedHome.gameDay, home.gameDay, "unlock Game Day");
   near(unlockedHome.search, home.search, "unlock search");
   near(unlockedHome.theme, home.theme, "unlock Theme");
+  near(unlockedHome.account, home.account, "unlock account");
 
   await page.goto("/#/bags");
   await expect(page.locator("h2.title")).toHaveText("Bags");
