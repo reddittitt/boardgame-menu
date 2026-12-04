@@ -19,6 +19,10 @@
   var VOTER_NAMES_KEY = "bgq-gameday-voter-names";
   var VOTER_NAMES_MAX = 12;
   var CLOSED_FALLBACK = "Voting closed at 2:00 PM ET";
+  var POLL_BASE_MS = 30000;
+  var STAMP_EVERY_MS = 15000;
+  var VISIBLE_REFRESH_MS = 2000;
+  var POLL_RETRY_NOTE = "Couldn't refresh. Trying again in a minute.";
 
   function pad(n) {
     return (n < 10 ? "0" : "") + n;
@@ -452,11 +456,24 @@
   var ui = { editingId: "", error: "", status: "", saving: false, gameQuery: "", pickedMax: null, touched: false, actionHost: null, statusTimer: 0 };
   var drafts = {};
   var voteGen = 0;
+  var votePoll = {
+    timer: 0,
+    closeTimer: 0,
+    stampTimer: 0,
+    delay: POLL_BASE_MS,
+    failures: 0,
+    inflight: false,
+    stopped: true,
+    finalArmed: false,
+    lastSuccessAt: 0,
+    domKey: ""
+  };
   var vote = {
     ready: false,
     loaded: false,
     loadError: "",
     open: true,
+    closesAt: "",
     closesLabel: "",
     votes: [],
     authoritative: [],
@@ -474,7 +491,9 @@
     limit: BALLOT_PAGE,
     touched: false,
     focusError: false,
-    hashDone: false
+    hashDone: false,
+    updatedAt: 0,
+    pollNote: ""
   };
   var mainEl = document.getElementById("gd");
 
@@ -1104,11 +1123,18 @@
   }
 
   function resetVote() {
+    finishVotePolling();
     voteGen += 1;
+    votePoll.inflight = false;
+    votePoll.failures = 0;
+    votePoll.delay = POLL_BASE_MS;
+    votePoll.domKey = "";
+    votePoll.lastSuccessAt = 0;
     vote.ready = false;
     vote.loaded = false;
     vote.loadError = "";
     vote.open = true;
+    vote.closesAt = "";
     vote.closesLabel = "";
     vote.votes = [];
     vote.authoritative = [];
@@ -1126,6 +1152,8 @@
     vote.limit = BALLOT_PAGE;
     vote.touched = false;
     vote.focusError = false;
+    vote.updatedAt = 0;
+    vote.pollNote = "";
   }
 
   function syncDraftFromStored() {
@@ -1248,9 +1276,6 @@
     var summary = people
       ? (people === 1 ? "1 person voted." : people + " people voted.")
       : "No hearts yet. Be the first to vote.";
-    var note = vote.open
-      ? "These counts are as of the last save or refresh."
-      : "These counts are the final counts for this load.";
     var items = visible.map(function (row) {
       var who = row.names && row.names.length ? " · " + row.names.join(", ") : "";
       return "<li>" + escapeHtml(row.name + " — " + heartWord(row.count) + who) + "</li>";
@@ -1258,7 +1283,7 @@
     return (
       '<section id="gd-vote-counts">' +
         "<h3>Current hearts</h3>" +
-        '<p id="gd-vote-asof" class="gd-muted">' + escapeHtml(note) + "</p>" +
+        '<p id="gd-vote-asof" class="gd-muted">' + escapeHtml(asofText()) + "</p>" +
         '<p id="gd-vote-people">' + escapeHtml(summary) + "</p>" +
         (items ? "<ol>" + items + "</ol>" : "") +
       "</section>"
@@ -1328,7 +1353,9 @@
       return (
         '<section class="gd-card" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
           heading +
+          '<p id="gd-vote-final" class="gd-badge">Final</p>' +
           '<p id="gd-vote-closed" role="status">' + escapeHtml(voteClosedCopy(vote.closesLabel)) + "</p>" +
+          '<p id="gd-vote-tables" class="gd-muted"><a href="#gd-tables">Turn the top games into tables</a></p>' +
           voteErrorHtml() +
           countsHtml() +
         "</section>"
@@ -1368,15 +1395,25 @@
         ballotHtml() +
         voteErrorHtml() +
         countsHtml() +
+        '<div id="gd-vote-spacer" aria-hidden="true"></div>' +
         footerHtml() +
       "</section>"
     );
   }
 
   function refreshBallot() {
+    captureVoteFields();
+    var focusSlug = "";
+    var focusId = "";
+    var active = document.activeElement;
+    if (active && active.getAttribute) {
+      focusSlug = active.getAttribute("data-vote-heart") || "";
+      focusId = active.id || "";
+    }
     var host = document.getElementById("gd-ballot");
     if (!host) {
       render();
+      restoreVoteFocus(focusSlug, focusId);
       return;
     }
     var wrap = document.createElement("div");
@@ -1400,11 +1437,14 @@
     }
     var sectionBusy = document.getElementById("gd-vote");
     if (sectionBusy) sectionBusy.setAttribute("aria-busy", vote.saving ? "true" : "false");
+    rememberVoteDom();
+    restoreVoteFocus(focusSlug, focusId);
   }
 
   function applyVotePayload(result) {
     vote.ready = !!result.ready;
     vote.open = !!result.open;
+    vote.closesAt = result && result.closesAt ? String(result.closesAt) : "";
     vote.closesLabel = result.closesLabel || "";
     vote.votes = (result.votes || []).map(copyVote);
     vote.authoritative = vote.votes.map(copyVote);
@@ -1447,9 +1487,307 @@
     return next;
   }
 
+  function documentVisible() {
+    if (!document.visibilityState) return true;
+    return document.visibilityState === "visible";
+  }
+
+  function clearPollTimer() {
+    if (!votePoll.timer) return;
+    clearTimeout(votePoll.timer);
+    votePoll.timer = 0;
+  }
+
+  function clearCloseTimer() {
+    if (!votePoll.closeTimer) return;
+    clearTimeout(votePoll.closeTimer);
+    votePoll.closeTimer = 0;
+  }
+
+  function asofText() {
+    if (vote.pollNote) return vote.pollNote;
+    var api = votesApi();
+    var age = vote.updatedAt ? Date.now() - vote.updatedAt : 0;
+    if (api && api.updatedAgoText) return api.updatedAgoText(age);
+    return "Updated just now.";
+  }
+
+  function paintUpdatedStamp() {
+    var el = document.getElementById("gd-vote-asof");
+    if (!el) return;
+    var next = asofText();
+    if (el.textContent !== next) el.textContent = next;
+  }
+
+  function startStampTimer() {
+    if (votePoll.stampTimer) return;
+    function tick() {
+      votePoll.stampTimer = setTimeout(function () {
+        votePoll.stampTimer = 0;
+        paintUpdatedStamp();
+        if (vote.loaded) tick();
+      }, STAMP_EVERY_MS);
+    }
+    tick();
+  }
+
+  function stopStampTimer() {
+    if (!votePoll.stampTimer) return;
+    clearTimeout(votePoll.stampTimer);
+    votePoll.stampTimer = 0;
+  }
+
+  function finishVotePolling() {
+    votePoll.stopped = true;
+    votePoll.finalArmed = false;
+    clearPollTimer();
+    clearCloseTimer();
+  }
+
+  function captureVoteFields() {
+    var nameInput = document.getElementById("gd-vote-name");
+    var searchInput = document.getElementById("gd-vote-search");
+    if (nameInput) vote.name = nameInput.value;
+    if (searchInput) vote.query = searchInput.value;
+  }
+
+  function restoreVoteFocus(slug, id) {
+    var next = null;
+    if (slug) next = document.querySelector('[data-vote-heart="' + String(slug).replace(/"/g, "") + '"]');
+    else if (id === "gd-vote-more" || id === "gd-vote-save" || id === "gd-vote-clear" || id === "gd-vote-name" || id === "gd-vote-search") {
+      next = document.getElementById(id);
+    }
+    if (!next || next === document.activeElement) return;
+    try { next.focus({ preventScroll: true }); }
+    catch (err) {
+      try { next.focus(); } catch (e) {}
+    }
+  }
+
+  function voteDomKey() {
+    return [
+      vote.open ? "1" : "0",
+      vote.savedId,
+      vote.draft.join(","),
+      vote.query,
+      vote.owners.join(","),
+      vote.size,
+      String(vote.limit),
+      vote.saving ? "1" : "0",
+      vote.status,
+      vote.error,
+      vote.votes.map(function (row) { return row.id + "\n" + row.name + "\n" + row.picks.join("."); }).join("/")
+    ].join("|");
+  }
+
+  function rememberVoteDom() {
+    votePoll.domKey = voteDomKey();
+  }
+
+  function noteVotesFresh() {
+    var api = votesApi();
+    vote.updatedAt = Date.now();
+    vote.pollNote = "";
+    votePoll.lastSuccessAt = vote.updatedAt;
+    votePoll.failures = 0;
+    votePoll.delay = api && api.pollDelay ? api.pollDelay(0) : POLL_BASE_MS;
+  }
+
+  function clockSaysClosed() {
+    var api = votesApi();
+    if (!api || !api.closesAtReached || !vote.closesAt) return false;
+    return api.closesAtReached(vote.closesAt, Date.now());
+  }
+
+  function schedulePoll(delay) {
+    clearPollTimer();
+    if (votePoll.stopped || !vote.ready || !vote.open || !state.open) return;
+    var wait = delay > 0 ? delay : 0;
+    votePoll.timer = setTimeout(onPollTick, wait);
+  }
+
+  function scheduleCloseTimer() {
+    clearCloseTimer();
+    var api = votesApi();
+    if (votePoll.stopped || !vote.ready || !vote.open || !vote.closesAt || !api || !api.etWallMillis) return;
+    var at = api.etWallMillis(vote.closesAt);
+    if (at !== at) return;
+    var delay = at - Date.now();
+    if (delay <= 0) {
+      votePoll.finalArmed = true;
+      clearPollTimer();
+      if (!votePoll.inflight && !vote.saving && documentVisible()) pollVotes();
+      return;
+    }
+    votePoll.closeTimer = setTimeout(onCloseClock, delay);
+  }
+
+  function onCloseClock() {
+    votePoll.closeTimer = 0;
+    if (votePoll.stopped || !vote.open) return;
+    votePoll.finalArmed = true;
+    clearPollTimer();
+    if (!documentVisible() || vote.saving || votePoll.inflight) return;
+    pollVotes();
+  }
+
+  function onPollTick() {
+    votePoll.timer = 0;
+    if (votePoll.stopped || !documentVisible()) return;
+    if (vote.saving || votePoll.inflight) {
+      schedulePoll(votePoll.delay || POLL_BASE_MS);
+      return;
+    }
+    pollVotes();
+  }
+
+  function failVotePoll() {
+    var api = votesApi();
+    votePoll.failures += 1;
+    votePoll.delay = api && api.pollDelay ? api.pollDelay(votePoll.failures) : 60000;
+    vote.pollNote = POLL_RETRY_NOTE;
+    paintUpdatedStamp();
+    if (!votePoll.stopped && documentVisible()) schedulePoll(votePoll.delay);
+  }
+
+  function syncNameInput() {
+    var nameInput = document.getElementById("gd-vote-name");
+    if (!nameInput || document.activeElement === nameInput) return;
+    if (nameInput.value !== vote.name) nameInput.value = vote.name;
+  }
+
+  function paintLiveVote() {
+    var key = voteDomKey();
+    if (key === votePoll.domKey && document.getElementById("gd-ballot")) {
+      paintUpdatedStamp();
+      return;
+    }
+    if (!vote.open || !document.getElementById("gd-ballot")) {
+      render();
+      paintUpdatedStamp();
+      return;
+    }
+    refreshBallot();
+    paintUpdatedStamp();
+  }
+
+  function pollVotes() {
+    var api = votesApi();
+    if (!api || !state.event || !state.config || !state.open) return;
+    if (votePoll.stopped || !vote.ready || !vote.loaded || !vote.open) return;
+    if (vote.saving || votePoll.inflight) return;
+    if (!documentVisible()) return;
+    var gen = voteGen;
+    votePoll.inflight = true;
+    api.loadVotes(pageFetch, state.config.endpoint, state.event.id, knownSlug).then(function (result) {
+      votePoll.inflight = false;
+      if (gen !== voteGen || vote.saving) return;
+      if (!result || result.ok === false || !result.ready) {
+        failVotePoll();
+        return;
+      }
+      var wasOpen = vote.open;
+      var touched = vote.touched;
+      captureVoteFields();
+      applyVotePayload(result);
+      if (!touched) {
+        syncDraftFromStored();
+        syncNameInput();
+      } else {
+        vote.touched = true;
+      }
+      var armed = votePoll.finalArmed;
+      noteVotesFresh();
+      var payloadClosed = !vote.open;
+      var clockClosed = clockSaysClosed();
+      if (payloadClosed || !wasOpen) {
+        finishVotePolling();
+        render();
+        startStampTimer();
+        return;
+      }
+      if (clockClosed || armed) {
+        finishVotePolling();
+        paintLiveVote();
+        startStampTimer();
+        return;
+      }
+      paintLiveVote();
+      if (documentVisible()) {
+        schedulePoll(POLL_BASE_MS);
+        scheduleCloseTimer();
+      }
+      startStampTimer();
+    });
+  }
+
+  function armVotePolling() {
+    var api = votesApi();
+    clearPollTimer();
+    clearCloseTimer();
+    if (!vote.ready || !state.open || !state.event || !api) {
+      finishVotePolling();
+      return;
+    }
+    if (!vote.open) {
+      finishVotePolling();
+      startStampTimer();
+      return;
+    }
+    votePoll.stopped = false;
+    startStampTimer();
+    if (clockSaysClosed()) {
+      votePoll.finalArmed = true;
+      if (documentVisible() && !vote.saving && !votePoll.inflight) pollVotes();
+      return;
+    }
+    if (documentVisible()) schedulePoll(POLL_BASE_MS);
+    scheduleCloseTimer();
+  }
+
+  function refreshBecauseShown() {
+    if (!documentVisible()) return;
+    if (votePoll.stopped || !vote.ready || !vote.loaded || !state.open || !vote.open) {
+      startStampTimer();
+      return;
+    }
+    startStampTimer();
+    if (clockSaysClosed()) {
+      votePoll.finalArmed = true;
+      clearPollTimer();
+      if (!vote.saving && !votePoll.inflight) pollVotes();
+      return;
+    }
+    var age = Date.now() - (votePoll.lastSuccessAt || 0);
+    if (age > VISIBLE_REFRESH_MS) {
+      if (!vote.saving && !votePoll.inflight) pollVotes();
+      else schedulePoll(votePoll.delay || POLL_BASE_MS);
+    } else if (!votePoll.timer) {
+      schedulePoll(POLL_BASE_MS);
+    }
+    scheduleCloseTimer();
+  }
+
+  function onVoteVisibility() {
+    if (!documentVisible()) {
+      clearPollTimer();
+      clearCloseTimer();
+      return;
+    }
+    refreshBecauseShown();
+  }
+
+  function onVotePageHide() {
+    clearPollTimer();
+    clearCloseTimer();
+    stopStampTimer();
+  }
+
   function loadVotes() {
     var api = votesApi();
+    finishVotePolling();
     var gen = ++voteGen;
+    votePoll.inflight = false;
     if (!state.open || !state.event || !api) {
       vote.loaded = false;
       vote.ready = false;
@@ -1466,12 +1804,15 @@
         vote.loaded = false;
         vote.ready = false;
         vote.loadError = (result && result.error) || "Votes couldn't be loaded.";
+        finishVotePolling();
         render();
         return;
       }
       applyVotePayload(result);
       if (!vote.touched) syncDraftFromStored();
+      noteVotesFresh();
       render();
+      armVotePolling();
     });
   }
 
@@ -1506,12 +1847,14 @@
         if (vote.error === "Voting for this game day has closed.") {
           vote.open = false;
           if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+          finishVotePolling();
         }
         vote.focusError = true;
         render();
         return;
       }
       applyVotePayload(result);
+      noteVotesFresh();
       var id = matchSavedId(result, name);
       if (id) {
         api.rememberVote(localStorage, state.event.id, id);
@@ -1531,6 +1874,7 @@
       vote.status = "Hearts saved.";
       rememberRecentName(vote.name);
       render();
+      armVotePolling();
     });
   }
 
@@ -1560,12 +1904,14 @@
         if (vote.error === "Voting for this game day has closed.") {
           vote.open = false;
           if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+          finishVotePolling();
         }
         vote.focusError = true;
         render();
         return;
       }
       applyVotePayload(result);
+      noteVotesFresh();
       api.forgetVote(localStorage, state.event.id);
       vote.savedId = "";
       vote.savedPicks = [];
@@ -1574,6 +1920,7 @@
       vote.error = "";
       vote.status = "Vote removed.";
       render();
+      armVotePolling();
     });
   }
 
@@ -1690,6 +2037,7 @@
       vote.focusError = false;
       focusVoteError();
     }
+    rememberVoteDom();
   }
 
   function fillGameDatalist() {
@@ -2697,6 +3045,9 @@
   function init() {
     bindQuickSearch();
     initTheme();
+    document.addEventListener("visibilitychange", onVoteVisibility);
+    window.addEventListener("pagehide", onVotePageHide);
+    window.addEventListener("pageshow", refreshBecauseShown);
     window.addEventListener("online", syncOfflineFlag);
     window.addEventListener("offline", syncOfflineFlag);
     syncOfflineFlag();

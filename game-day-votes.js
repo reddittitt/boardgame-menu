@@ -308,6 +308,72 @@
     }, "That didn't save. Check the connection and try again.");
   }
 
+  /* closesAt is an Eastern Time wall clock, "YYYY-MM-DDTHH:mm".
+     Compare it in America/New_York. Never pass it to Date.parse. */
+  function etWallMillis(wall) {
+    var text = String(wall || "");
+    var match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(text);
+    if (!match) return NaN;
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    var hour = Number(match[4]);
+    var minute = Number(match[5]);
+    if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) return NaN;
+    var offsets = [4, 5, 6];
+    var i;
+    for (i = 0; i < offsets.length; i++) {
+      var utc = Date.UTC(year, month - 1, day, hour + offsets[i], minute);
+      var formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(new Date(utc));
+      var map = {};
+      var p;
+      for (p = 0; p < formatted.length; p++) map[formatted[p].type] = formatted[p].value;
+      var gotHour = map.hour === "24" ? "00" : map.hour;
+      var got = map.year + "-" + map.month + "-" + map.day + "T" + gotHour + ":" + map.minute;
+      if (got === text) return utc;
+    }
+    return NaN;
+  }
+
+  function closesAtReached(closesAt, nowMs) {
+    var at = etWallMillis(closesAt);
+    if (at !== at) return false;
+    var now = Number(nowMs);
+    if (now !== now) return false;
+    return now >= at;
+  }
+
+  function pollDelay(failures) {
+    var n = Number(failures);
+    if (!isFinite(n) || n < 0) n = 0;
+    n = Math.floor(n);
+    var delay = 30000;
+    var i;
+    for (i = 0; i < n && delay < 180000; i++) delay *= 2;
+    if (delay > 180000) delay = 180000;
+    return delay;
+  }
+
+  function updatedAgoText(ageMs) {
+    var ms = Number(ageMs);
+    if (!isFinite(ms) || ms < 0) ms = 0;
+    var sec = Math.floor(ms / 1000);
+    if (sec < 10) return "Updated just now.";
+    if (sec < 60) return "Updated " + sec + (sec === 1 ? " second" : " seconds") + " ago.";
+    var min = Math.floor(sec / 60);
+    if (min < 60) return "Updated " + min + (min === 1 ? " minute" : " minutes") + " ago.";
+    var hr = Math.floor(min / 60);
+    return "Updated " + hr + (hr === 1 ? " hour" : " hours") + " ago.";
+  }
+
   function clearVote(fetchFn, endpoint, body) {
     var source = body && typeof body === "object" ? body : {};
     var eventId = String(source.eventId || "").trim();
@@ -337,6 +403,10 @@
     forgetVote: forgetVote,
     loadVotes: loadVotes,
     saveVote: saveVote,
-    clearVote: clearVote
+    clearVote: clearVote,
+    etWallMillis: etWallMillis,
+    closesAtReached: closesAtReached,
+    pollDelay: pollDelay,
+    updatedAgoText: updatedAgoText
   };
 })(this);
