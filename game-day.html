@@ -277,8 +277,8 @@ try {
   }
   .gd-leave { text-align:center; font-weight:650; margin-top:4px; }
   .gd-join { margin-top:8px; }
-  #gd-error, #gd-tables-error { color:#9f1239; font-weight:650; min-height:0; margin:0 0 8px; }
-  #gd-error:empty, #gd-tables-error:empty { display:none; }
+  #gd-error, #gd-tables-error, #gd-vote-error { color:#9f1239; font-weight:650; min-height:0; margin:0 0 8px; }
+  #gd-error:empty, #gd-tables-error:empty, #gd-vote-error:empty, #gd-vote-status:empty { display:none; }
   #gd-tables-status { color:var(--accent); font-weight:700; margin:0 0 8px; }
   #gd-tables-status:empty { display:none; }
   #gd-unclaimed, #gd-short, li, p, h2, h3 { overflow-wrap:anywhere; }
@@ -384,6 +384,9 @@ try {
   :root[data-theme="dark"] #gd-tables-error,
   :root[data-theme="darkwood"] #gd-tables-error,
   :root[data-theme="neongrid"] #gd-tables-error,
+  :root[data-theme="dark"] #gd-vote-error,
+  :root[data-theme="darkwood"] #gd-vote-error,
+  :root[data-theme="neongrid"] #gd-vote-error,
   :root[data-theme="dark"] .gd-full,
   :root[data-theme="darkwood"] .gd-full,
   :root[data-theme="neongrid"] .gd-full { color:#fda4af; }
@@ -393,6 +396,101 @@ try {
     background:rgba(255, 159, 10, 0.22);
     color:#ffd60a;
   }
+  #gd-vote { scroll-margin-top:72px; }
+  #gd-vote-heading:focus { outline:2px solid var(--accent); outline-offset:2px; }
+  .gd-vote-chip, #gd-vote-more, #gd-vote-retry, #gd-vote-clear {
+    appearance:none;
+    border:0;
+    background:var(--hig-fill);
+    color:var(--fg);
+    min-height:44px;
+    min-width:44px;
+    padding:8px 14px;
+    border-radius:999px;
+    font:inherit;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .gd-vote-chip[aria-pressed="true"] { background:var(--accent); color:#ffffff; }
+  #gd-vote-more, #gd-vote-retry {
+    width:100%;
+    border-radius:12px;
+    margin-top:8px;
+  }
+  .gd-vote-row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    max-width:100%;
+    padding:6px 0;
+    border-top:1px solid var(--hig-sep);
+  }
+  .gd-vote-cover {
+    width:44px;
+    height:44px;
+    flex:0 0 auto;
+    object-fit:cover;
+    border-radius:8px;
+    background:var(--hig-fill);
+  }
+  .gd-vote-row-body { flex:1 1 auto; min-width:0; }
+  .gd-vote-name { margin:0; font-weight:650; overflow-wrap:anywhere; }
+  .gd-vote-row-count { margin:2px 0 0; color:var(--muted); font-size:16px; }
+  .gd-vote-heart {
+    appearance:none;
+    flex:0 0 auto;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    min-height:44px;
+    border:0;
+    border-radius:999px;
+    background:var(--hig-fill);
+    color:var(--accent);
+    font-size:22px;
+    line-height:1;
+    padding:0;
+    cursor:pointer;
+  }
+  .gd-vote-heart[aria-pressed="true"] { background:var(--accent); color:#ffffff; }
+  #gd-vote-counts ol { margin:0; padding-left:1.2rem; }
+  #gd-vote-counts li { margin:8px 0; overflow-wrap:anywhere; }
+  #gd-vote-people, #gd-vote-asof, #gd-vote-headcount { overflow-wrap:anywhere; }
+  .gd-vote-footer {
+    position:sticky;
+    bottom:0;
+    z-index:4;
+    box-sizing:border-box;
+    max-width:100%;
+    margin:12px -12px -12px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background:var(--hig-header);
+    border-top:1px solid var(--hig-sep);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .gd-vote-footer-inner { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  #gd-vote-save {
+    width:100%;
+    min-height:44px;
+    border:0;
+    border-radius:12px;
+    background:var(--accent);
+    color:#ffffff;
+    font-size:16px;
+    font-weight:650;
+    cursor:pointer;
+  }
+  #gd-vote-clear {
+    width:100%;
+    border-radius:12px;
+    color:var(--accent);
+    background:transparent;
+  }
+  #gd-vote-status { margin:0; color:var(--accent); font-weight:700; }
+  #gd-vote-empty { font-weight:650; }
   .u-hidden-text {
     position:absolute;
     width:1px;
@@ -526,6 +624,7 @@ try {
     <ul id="quick-search-results" class="quick-search-results" role="listbox"></ul>
   </div>
 </dialog>
+<script src="./game-day-votes.js"></script>
 <script src="./game-day.js"></script>
 </body>
 </html>
