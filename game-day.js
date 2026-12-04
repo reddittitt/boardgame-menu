@@ -457,7 +457,10 @@
     loaded: false,
     loadError: "",
     open: true,
+    closesAt: "",
     closesLabel: "",
+    updatedAt: 0,
+    pollNote: "",
     votes: [],
     authoritative: [],
     draft: [],
@@ -1105,11 +1108,19 @@
 
   function resetVote() {
     voteGen += 1;
+    stopPollTimer();
+    pollInFlight = false;
+    pollFailures = 0;
+    pollStopped = false;
+    closeFollowUp = false;
     vote.ready = false;
     vote.loaded = false;
     vote.loadError = "";
     vote.open = true;
+    vote.closesAt = "";
     vote.closesLabel = "";
+    vote.updatedAt = 0;
+    vote.pollNote = "";
     vote.votes = [];
     vote.authoritative = [];
     vote.draft = [];
@@ -1193,6 +1204,29 @@
     return '<button type="button" class="gd-vote-chip" ' + attrs + ' aria-pressed="' + (pressed ? "true" : "false") + '">' + escapeHtml(label) + "</button>";
   }
 
+  function ballotRowHtml(game, counts) {
+    var pressed = vote.draft.indexOf(game.slug) !== -1;
+    var label = (pressed ? "Remove heart from " : "Heart ") + game.name;
+    var count = counts[game.slug] || 0;
+    var src = game.cover ? coverSrc(game.cover) : "";
+    var cover = src
+      ? '<img class="gd-vote-cover" alt="" width="44" height="44" src="' + escapeHtml(src) + '">'
+      : "";
+    var countLine = count > 0 ? '<p class="gd-vote-row-count">' + escapeHtml(heartWord(count)) + "</p>" : "";
+    return (
+      '<article class="gd-vote-row" data-slug="' + escapeHtml(game.slug) + '">' +
+        cover +
+        '<div class="gd-vote-row-body">' +
+          '<p class="gd-vote-name">' + escapeHtml(game.name) + "</p>" +
+          countLine +
+        "</div>" +
+        '<button type="button" class="gd-vote-heart" data-vote-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '"' + (vote.saving ? " disabled" : "") + ">" +
+          (pressed ? "\u2665" : "\u2661") +
+        "</button>" +
+      "</article>"
+    );
+  }
+
   function ballotHtml() {
     var rows = ballotRows();
     var shown = rows.slice(0, vote.limit);
@@ -1205,29 +1239,7 @@
       parts.push('<p id="gd-vote-none" class="gd-muted">No games match.</p>');
     }
     var i;
-    for (i = 0; i < shown.length; i++) {
-      var game = shown[i];
-      var pressed = vote.draft.indexOf(game.slug) !== -1;
-      var label = (pressed ? "Remove heart from " : "Heart ") + game.name;
-      var count = counts[game.slug] || 0;
-      var src = game.cover ? coverSrc(game.cover) : "";
-      var cover = src
-        ? '<img class="gd-vote-cover" alt="" width="44" height="44" src="' + escapeHtml(src) + '">'
-        : "";
-      var countLine = count > 0 ? '<p class="gd-vote-row-count">' + escapeHtml(heartWord(count)) + "</p>" : "";
-      parts.push(
-        '<article class="gd-vote-row" data-slug="' + escapeHtml(game.slug) + '">' +
-          cover +
-          '<div class="gd-vote-row-body">' +
-            '<p class="gd-vote-name">' + escapeHtml(game.name) + "</p>" +
-            countLine +
-          "</div>" +
-          '<button type="button" class="gd-vote-heart" data-vote-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '"' + (vote.saving ? " disabled" : "") + ">" +
-            (pressed ? "\u2665" : "\u2661") +
-          "</button>" +
-        "</article>"
-      );
-    }
+    for (i = 0; i < shown.length; i++) parts.push(ballotRowHtml(shown[i], counts));
     if (rows.length > shown.length) {
       parts.push('<button type="button" id="gd-vote-more">Show more</button>');
     }
@@ -1248,9 +1260,7 @@
     var summary = people
       ? (people === 1 ? "1 person voted." : people + " people voted.")
       : "No hearts yet. Be the first to vote.";
-    var note = vote.open
-      ? "These counts are as of the last save or refresh."
-      : "These counts are the final counts for this load.";
+    var note = asofText();
     var items = visible.map(function (row) {
       var who = row.names && row.names.length ? " · " + row.names.join(", ") : "";
       return "<li>" + escapeHtml(row.name + " — " + heartWord(row.count) + who) + "</li>";
@@ -1328,7 +1338,9 @@
       return (
         '<section class="gd-card" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
           heading +
+          '<p id="gd-vote-final">Final</p>' +
           '<p id="gd-vote-closed" role="status">' + escapeHtml(voteClosedCopy(vote.closesLabel)) + "</p>" +
+          '<p class="gd-muted"><a id="gd-vote-tables-link" href="#gd-tables">Turn the top games into tables</a></p>' +
           voteErrorHtml() +
           countsHtml() +
         "</section>"
@@ -1368,6 +1380,7 @@
         ballotHtml() +
         voteErrorHtml() +
         countsHtml() +
+        '<div id="gd-vote-spacer" aria-hidden="true"></div>' +
         footerHtml() +
       "</section>"
     );
@@ -1405,11 +1418,22 @@
   function applyVotePayload(result) {
     vote.ready = !!result.ready;
     vote.open = !!result.open;
+    vote.closesAt = result.closesAt || "";
     vote.closesLabel = result.closesLabel || "";
     vote.votes = (result.votes || []).map(copyVote);
     vote.authoritative = vote.votes.map(copyVote);
     vote.loaded = true;
     vote.loadError = "";
+    vote.updatedAt = Date.now();
+    vote.pollNote = "";
+    pollFailures = 0;
+  }
+
+  function asofText() {
+    if (vote.pollNote) return vote.pollNote;
+    var api = votesApi();
+    if (!vote.updatedAt || !api) return "Updated just now.";
+    return api.updatedAgoLabel(Date.now() - vote.updatedAt);
   }
 
   function matchSavedId(result, name) {
@@ -1449,6 +1473,8 @@
 
   function loadVotes() {
     var api = votesApi();
+    stopPollTimer();
+    pollInFlight = false;
     var gen = ++voteGen;
     if (!state.open || !state.event || !api) {
       vote.loaded = false;
@@ -1472,7 +1498,330 @@
       applyVotePayload(result);
       if (!vote.touched) syncDraftFromStored();
       render();
+      armPollAfterFresh();
     });
+  }
+
+  var pollTimer = 0;
+  var stampTimer = 0;
+  var pollInFlight = false;
+  var pollFailures = 0;
+  var pollStopped = false;
+  var closeFollowUp = false;
+  var pollEpoch = 0;
+  var STAMP_MS = 15000;
+
+  function stopPollTimer() {
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = 0;
+    }
+  }
+
+  function stopStampTimer() {
+    if (stampTimer) {
+      clearInterval(stampTimer);
+      stampTimer = 0;
+    }
+  }
+
+  function stopPollingForClose() {
+    pollStopped = true;
+    closeFollowUp = false;
+    stopPollTimer();
+  }
+
+  function tabVisible() {
+    return !document.visibilityState || document.visibilityState === "visible";
+  }
+
+  function schedulePoll(baseDelay) {
+    stopPollTimer();
+    var api = votesApi();
+    if (pollStopped || !vote.ready || !vote.open || !state.open || !api) return;
+    if (!tabVisible()) return;
+    var wait = baseDelay == null ? api.nextPollDelay(pollFailures) : baseDelay;
+    var closeMs = api.closesAtMillis(vote.closesAt);
+    if (closeMs != null) {
+      var until = closeMs - Date.now();
+      if (until < wait) wait = Math.max(0, until);
+    }
+    pollTimer = setTimeout(onPollTick, wait);
+  }
+
+  function ensureStampTimer(reset) {
+    if (stampTimer && !reset) return;
+    stopStampTimer();
+    stampTimer = setInterval(paintStamp, STAMP_MS);
+  }
+
+  function paintStamp() {
+    if (vote.pollNote) return;
+    var node = document.getElementById("gd-vote-asof");
+    if (!node || !vote.updatedAt) return;
+    var api = votesApi();
+    if (!api) return;
+    node.textContent = api.updatedAgoLabel(Date.now() - vote.updatedAt);
+  }
+
+  function armPollAfterFresh() {
+    ensureStampTimer(true);
+    if (!vote.ready || !state.open) return;
+    if (!vote.open) {
+      stopPollingForClose();
+      return;
+    }
+    pollStopped = false;
+    schedulePoll(votesApi().nextPollDelay(0));
+  }
+
+  function captureVoteFields() {
+    var nameInput = document.getElementById("gd-vote-name");
+    var search = document.getElementById("gd-vote-search");
+    if (nameInput) vote.name = nameInput.value;
+    if (search) vote.query = search.value;
+  }
+
+  function syncNameFromState() {
+    if (vote.touched) return;
+    var input = document.getElementById("gd-vote-name");
+    if (!input || document.activeElement === input) return;
+    if (input.value !== vote.name) input.value = vote.name;
+  }
+
+  function updateRowCount(article, count) {
+    var body = article.querySelector(".gd-vote-row-body");
+    if (!body) return;
+    var line = article.querySelector(".gd-vote-row-count");
+    if (count > 0) {
+      if (!line) {
+        line = document.createElement("p");
+        line.className = "gd-vote-row-count";
+        body.appendChild(line);
+      }
+      line.textContent = heartWord(count);
+      return;
+    }
+    if (line) line.remove();
+  }
+
+  function syncRowHeart(article, game) {
+    var btn = article.querySelector(".gd-vote-heart");
+    if (!btn) return;
+    var pressed = vote.draft.indexOf(game.slug) !== -1;
+    btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    btn.textContent = pressed ? "\u2665" : "\u2661";
+    btn.setAttribute("aria-label", (pressed ? "Remove heart from " : "Heart ") + game.name);
+    btn.disabled = !!vote.saving;
+  }
+
+  function ballotRowElement(game, counts) {
+    var wrap = document.createElement("div");
+    wrap.innerHTML = ballotRowHtml(game, counts);
+    return wrap.firstChild;
+  }
+
+  function updateBallotInPlace() {
+    var host = document.getElementById("gd-ballot");
+    if (!host) return false;
+    var counts = heartCountMap();
+    var rows = ballotRows();
+    var shown = rows.slice(0, vote.limit);
+    var current = [];
+    Array.prototype.forEach.call(host.querySelectorAll(".gd-vote-row"), function (el) {
+      current.push(el.getAttribute("data-slug"));
+    });
+    var same = current.length === shown.length;
+    var i;
+    if (same) {
+      for (i = 0; i < shown.length; i++) {
+        if (current[i] !== shown[i].slug) { same = false; break; }
+      }
+    }
+    if (same) {
+      for (i = 0; i < shown.length; i++) {
+        var sameRow = host.querySelector('.gd-vote-row[data-slug="' + shown[i].slug + '"]');
+        if (!sameRow) continue;
+        updateRowCount(sameRow, counts[shown[i].slug] || 0);
+        if (!vote.touched) syncRowHeart(sameRow, shown[i]);
+      }
+      var moreBtn = document.getElementById("gd-vote-more");
+      if (rows.length > shown.length && !moreBtn) {
+        host.insertAdjacentHTML("beforeend", '<button type="button" id="gd-vote-more">Show more</button>');
+      } else if (rows.length <= shown.length && moreBtn) {
+        moreBtn.remove();
+      }
+      return true;
+    }
+    var existing = {};
+    Array.prototype.forEach.call(host.querySelectorAll(".gd-vote-row"), function (el) {
+      existing[el.getAttribute("data-slug")] = el;
+    });
+    var more = document.getElementById("gd-vote-more");
+    for (i = 0; i < shown.length; i++) {
+      var game = shown[i];
+      var el = existing[game.slug];
+      if (!el) {
+        el = ballotRowElement(game, counts);
+      } else {
+        delete existing[game.slug];
+        updateRowCount(el, counts[game.slug] || 0);
+        if (!vote.touched) syncRowHeart(el, game);
+      }
+      host.insertBefore(el, more);
+    }
+    Object.keys(existing).forEach(function (slug) {
+      existing[slug].remove();
+    });
+    if (shown.length && vote.owners.length) {
+      var none = document.getElementById("gd-vote-none");
+      if (none) none.remove();
+    } else if (!shown.length && vote.owners.length && !document.getElementById("gd-vote-none")) {
+      host.insertAdjacentHTML("afterbegin", '<p id="gd-vote-none" class="gd-muted">No games match.</p>');
+    }
+    var needMore = rows.length > shown.length;
+    if (needMore) {
+      if (!document.getElementById("gd-vote-more")) {
+        host.insertAdjacentHTML("beforeend", '<button type="button" id="gd-vote-more">Show more</button>');
+      } else {
+        host.appendChild(document.getElementById("gd-vote-more"));
+      }
+    } else if (more) {
+      more.remove();
+    }
+    return true;
+  }
+
+  function replaceCounts() {
+    var counts = document.getElementById("gd-vote-counts");
+    if (!counts) return;
+    var wrap = document.createElement("div");
+    wrap.innerHTML = countsHtml();
+    counts.replaceWith(wrap.firstChild);
+  }
+
+  function restoreVoteFocus(active) {
+    if (!active || active === document.body || active === document.documentElement) return;
+    var slug = active.getAttribute ? (active.getAttribute("data-vote-heart") || "") : "";
+    var target = active.isConnected ? active : null;
+    if (!target && slug) target = document.querySelector('#gd-ballot [data-vote-heart="' + slug + '"]');
+    if (!target && active.id) target = document.getElementById(active.id);
+    if (!target || document.activeElement === target) return;
+    try { target.focus({ preventScroll: true }); }
+    catch (err) {
+      try { target.focus(); } catch (e) {}
+    }
+  }
+
+  function paintLiveVote() {
+    if (!vote.open || !document.getElementById("gd-ballot")) return false;
+    var active = document.activeElement;
+    updateBallotInPlace();
+    replaceCounts();
+    syncNameFromState();
+    var section = document.getElementById("gd-vote");
+    if (section) section.setAttribute("aria-busy", vote.saving ? "true" : "false");
+    restoreVoteFocus(active);
+    return true;
+  }
+
+  function failPoll() {
+    var api = votesApi();
+    pollFailures += 1;
+    var delay = api ? api.nextPollDelay(pollFailures) : 60000;
+    vote.pollNote = api ? api.pollRetryNote(delay) : "Couldn't refresh. Trying again in a minute.";
+    var node = document.getElementById("gd-vote-asof");
+    if (node) node.textContent = vote.pollNote;
+    schedulePoll(delay);
+  }
+
+  function succeedPoll(result) {
+    var api = votesApi();
+    var follow = closeFollowUp;
+    captureVoteFields();
+    var clockClosed = !!(api && api.clockReachedClose(result.closesAt || vote.closesAt, Date.now()));
+    applyVotePayload(result);
+    if (!vote.touched) syncDraftFromStored();
+    if (!result.open || !vote.ready) {
+      if (!vote.open) stopPollingForClose();
+      render();
+      ensureStampTimer(true);
+      return;
+    }
+    if (clockClosed) {
+      if (!follow) {
+        closeFollowUp = true;
+        pollVotes();
+        return;
+      }
+      vote.open = false;
+      stopPollingForClose();
+      render();
+      ensureStampTimer(true);
+      return;
+    }
+    closeFollowUp = false;
+    if (!paintLiveVote()) render();
+    armPollAfterFresh();
+  }
+
+  function pollVotes() {
+    var api = votesApi();
+    if (!api || !state.event || !state.open || !vote.ready || !vote.open || pollStopped) return Promise.resolve();
+    if (pollInFlight || vote.saving) return Promise.resolve();
+    var gen = voteGen;
+    var epoch = pollEpoch;
+    pollInFlight = true;
+    return api.loadVotes(pageFetch, state.config.endpoint, state.event.id, knownSlug).then(function (result) {
+      if (gen !== voteGen) return;
+      pollInFlight = false;
+      if (epoch !== pollEpoch || vote.saving || pollStopped) {
+        if (gen === voteGen && !pollStopped && vote.open && !vote.saving) schedulePoll(api.nextPollDelay(pollFailures));
+        return;
+      }
+      if (!result || result.ok === false) {
+        failPoll();
+        return;
+      }
+      succeedPoll(result);
+    });
+  }
+
+  function onPollTick() {
+    pollTimer = 0;
+    var api = votesApi();
+    if (pollStopped || !vote.ready || !vote.open || !state.open) return;
+    if (!tabVisible()) return;
+    if (pollInFlight || vote.saving) {
+      schedulePoll(api ? api.nextPollDelay(pollFailures) : 30000);
+      return;
+    }
+    if (api && api.clockReachedClose(vote.closesAt, Date.now())) closeFollowUp = true;
+    pollVotes();
+  }
+
+  function onVisibility() {
+    if (pollStopped || !vote.ready || !vote.open || !state.open) return;
+    if (!tabVisible()) {
+      stopPollTimer();
+      return;
+    }
+    var api = votesApi();
+    if (!api) return;
+    if (api.clockReachedClose(vote.closesAt, Date.now())) closeFollowUp = true;
+    if (api.visibleRefreshDue(vote.updatedAt, Date.now())) pollVotes();
+    else schedulePoll(api.nextPollDelay(pollFailures));
+  }
+
+  function onPageHide() {
+    stopPollTimer();
+    stopStampTimer();
+  }
+
+  function onPageShow(event) {
+    if (!event || !event.persisted) return;
+    ensureStampTimer(false);
+    onVisibility();
   }
 
   function onVoteSave() {
@@ -1480,6 +1829,7 @@
     var nameInput = document.getElementById("gd-vote-name");
     if (nameInput) vote.name = nameInput.value;
     if (!api || vote.saving || !canSaveVote() || !state.event) return;
+    pollEpoch += 1;
     var name = vote.name;
     var picks = vote.draft.slice();
     var previous = vote.authoritative.map(copyVote);
@@ -1506,6 +1856,7 @@
         if (vote.error === "Voting for this game day has closed.") {
           vote.open = false;
           if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+          stopPollingForClose();
         }
         vote.focusError = true;
         render();
@@ -1531,12 +1882,14 @@
       vote.status = "Hearts saved.";
       rememberRecentName(vote.name);
       render();
+      armPollAfterFresh();
     });
   }
 
   function onVoteClear() {
     var api = votesApi();
     if (!api || vote.saving || !state.event || !vote.savedId) return;
+    pollEpoch += 1;
     var previous = vote.authoritative.map(copyVote);
     var id = vote.savedId;
     var gen = voteGen;
@@ -1560,6 +1913,7 @@
         if (vote.error === "Voting for this game day has closed.") {
           vote.open = false;
           if (!vote.closesLabel) vote.closesLabel = "2:00 PM ET";
+          stopPollingForClose();
         }
         vote.focusError = true;
         render();
@@ -1574,6 +1928,7 @@
       vote.error = "";
       vote.status = "Vote removed.";
       render();
+      armPollAfterFresh();
     });
   }
 
@@ -2697,6 +3052,9 @@
   function init() {
     bindQuickSearch();
     initTheme();
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pageshow", onPageShow);
     window.addEventListener("online", syncOfflineFlag);
     window.addEventListener("offline", syncOfflineFlag);
     syncOfflineFlag();

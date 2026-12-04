@@ -308,6 +308,105 @@
     }, "That didn't save. Check the connection and try again.");
   }
 
+  var POLL_BASE_MS = 30000;
+  var POLL_MAX_MS = 120000;
+  var VISIBLE_FRESH_MS = 2000;
+
+  function nextPollDelay(failures) {
+    var n = Number(failures);
+    if (!isFinite(n) || n < 0) n = 0;
+    n = Math.floor(n);
+    var delay = POLL_BASE_MS;
+    var i;
+    for (i = 0; i < n; i++) {
+      if (delay >= POLL_MAX_MS) return POLL_MAX_MS;
+      delay = delay * 2;
+    }
+    if (delay > POLL_MAX_MS) return POLL_MAX_MS;
+    return delay;
+  }
+
+  function pollRetryNote(delayMs) {
+    if (Number(delayMs) >= POLL_MAX_MS) return "Couldn't refresh. Trying again in a couple of minutes.";
+    return "Couldn't refresh. Trying again in a minute.";
+  }
+
+  function updatedAgoLabel(elapsedMs) {
+    var elapsed = Number(elapsedMs);
+    if (!isFinite(elapsed) || elapsed < 0) elapsed = 0;
+    var sec = Math.floor(elapsed / 1000);
+    if (sec < 10) return "Updated just now.";
+    if (sec < 60) return "Updated " + sec + " seconds ago.";
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min === 1 ? "Updated 1 minute ago." : "Updated " + min + " minutes ago.";
+    var hr = Math.floor(min / 60);
+    return hr === 1 ? "Updated 1 hour ago." : "Updated " + hr + " hours ago.";
+  }
+
+  /* closesAt is an America/New_York wall time, YYYY-MM-DDTHH:mm, not a UTC instant. */
+  function closesAtMillis(closesAt) {
+    var text = String(closesAt || "").trim();
+    var match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(text);
+    if (!match) return null;
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    var hour = Number(match[4]);
+    var minute = Number(match[5]);
+    var second = match[6] ? Number(match[6]) : 0;
+    if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) return null;
+    var target = match[1] + "-" + match[2] + "-" + match[3] + " " + match[4] + ":" + match[5];
+    var utc = Date.UTC(year, month - 1, day, hour, minute, second);
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      });
+    } catch (e) {
+      return null;
+    }
+    function wall(ms) {
+      var bag = {};
+      fmt.formatToParts(new Date(ms)).forEach(function (part) {
+        if (part.type !== "literal") bag[part.type] = part.value;
+      });
+      var h = bag.hour === "24" ? "00" : bag.hour;
+      return bag.year + "-" + bag.month + "-" + bag.day + " " + h + ":" + bag.minute;
+    }
+    var i;
+    for (i = 0; i < 4; i++) {
+      var shown = wall(utc);
+      if (shown === target) return utc;
+      var shownMatch = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(shown);
+      if (!shownMatch) return null;
+      var shownUtc = Date.UTC(Number(shownMatch[1]), Number(shownMatch[2]) - 1, Number(shownMatch[3]), Number(shownMatch[4]), Number(shownMatch[5]), second);
+      var targetUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+      utc += targetUtc - shownUtc;
+    }
+    return wall(utc) === target ? utc : null;
+  }
+
+  function clockReachedClose(closesAt, nowMs) {
+    var at = closesAtMillis(closesAt);
+    var now = Number(nowMs);
+    if (at == null || !isFinite(now)) return false;
+    return now >= at;
+  }
+
+  function visibleRefreshDue(lastMs, nowMs) {
+    var last = Number(lastMs);
+    var now = Number(nowMs);
+    if (!isFinite(last) || last <= 0) return true;
+    if (!isFinite(now)) return true;
+    return (now - last) > VISIBLE_FRESH_MS;
+  }
+
   function clearVote(fetchFn, endpoint, body) {
     var source = body && typeof body === "object" ? body : {};
     var eventId = String(source.eventId || "").trim();
@@ -337,6 +436,15 @@
     forgetVote: forgetVote,
     loadVotes: loadVotes,
     saveVote: saveVote,
-    clearVote: clearVote
+    clearVote: clearVote,
+    POLL_BASE_MS: POLL_BASE_MS,
+    POLL_MAX_MS: POLL_MAX_MS,
+    VISIBLE_FRESH_MS: VISIBLE_FRESH_MS,
+    nextPollDelay: nextPollDelay,
+    pollRetryNote: pollRetryNote,
+    updatedAgoLabel: updatedAgoLabel,
+    closesAtMillis: closesAtMillis,
+    clockReachedClose: clockReachedClose,
+    visibleRefreshDue: visibleRefreshDue
   };
 })(this);

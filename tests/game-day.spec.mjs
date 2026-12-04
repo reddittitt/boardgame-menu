@@ -729,8 +729,6 @@ async function setTheme(page, theme) {
 
 async function shootVote(page, filename) {
   await page.evaluate(function () {
-    var footer = document.querySelector(".gd-vote-footer");
-    if (footer) footer.style.position = "static";
     var vote = document.getElementById("gd-vote");
     var header = document.querySelector("header");
     if (!vote) return;
@@ -823,6 +821,8 @@ test("a voter can heart two games, save, and reload the same hearts", async func
   await expect(page.locator(".gd-vote-row")).toHaveCount(2);
   const rowText = (await page.locator(".gd-vote-row").allTextContents()).join("\n");
   expect(rowText).not.toMatch(/owns/i);
+  await expect(page.locator("#gd-vote-asof")).toHaveText(/^Updated /);
+  await expect(page.locator("#gd-vote")).not.toContainText("These counts are as of the last save");
   await expect(page.locator("#gd-vote")).not.toContainText("View on publisher");
   await expect(page.locator("#gd-location")).toHaveText("Location shared after you RSVP");
   const hrefs = await page.locator("#gd-vote a").evaluateAll(function (els) {
@@ -953,7 +953,9 @@ test("voting is closed at 2:00 PM ET and a late save says so", async function ({
   await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
   await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
   await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
-  await expect(page.locator("#gd-vote-asof")).toHaveText("These counts are the final counts for this load.");
+  await expect(page.locator("#gd-vote-final")).toHaveText("Final");
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Updated just now.");
+  await expect(page.locator("#gd-vote-tables-link")).toHaveAttribute("href", "#gd-tables");
   if (testInfo.project.name === "phone") {
     await setTheme(page, "");
     await shootVote(page, "game-day-vote-closed-light.png");
@@ -988,4 +990,320 @@ test("the vote hash scrolls to the vote heading", async function ({ page }) {
   });
   expect(place.voteTop).toBeGreaterThanOrEqual(place.headerBottom - 2);
   expect(place.voteTop).toBeLessThan(place.headerBottom + 24);
+});
+
+async function freezeVoteClock(page, date, hm, extraMs) {
+  await page.clock.install({ time: new Date(etMillis(date, hm) + (extraMs || 0)) });
+}
+
+async function setTabHidden(page, hidden) {
+  await page.evaluate(function (isHidden) {
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: function () { return isHidden ? "hidden" : "visible"; }
+    });
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: function () { return isHidden; }
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+}
+
+function trackVoteGets(page) {
+  const hits = [];
+  page.on("request", function (req) {
+    let eventId = "";
+    let votes = false;
+    try {
+      const url = new URL(req.url());
+      votes = req.method() === "GET" && url.searchParams.get("view") === "votes";
+      eventId = url.searchParams.get("event") || "";
+    } catch (err) {
+      votes = false;
+    }
+    if (votes) hits.push(eventId);
+  });
+  return hits;
+}
+
+async function assertFooterClears(page) {
+  const box = await page.evaluate(function () {
+    var footer = document.querySelector(".gd-vote-footer");
+    var rows = document.querySelectorAll(".gd-vote-row");
+    var row = rows[rows.length - 1];
+    var counts = document.getElementById("gd-vote-counts");
+    var spacer = document.getElementById("gd-vote-spacer");
+    if (!footer || !row || !counts || !spacer) return null;
+    row.scrollIntoView({ block: "end" });
+    var fr = footer.getBoundingClientRect();
+    var rr = row.getBoundingClientRect();
+    if (rr.bottom > fr.top + 1) window.scrollBy(0, rr.bottom - fr.top + 8);
+    fr = footer.getBoundingClientRect();
+    rr = row.getBoundingClientRect();
+    var rowBox = { top: rr.top, bottom: rr.bottom, footerTop: fr.top };
+    counts.scrollIntoView({ block: "end" });
+    var fr2 = footer.getBoundingClientRect();
+    var cr = counts.getBoundingClientRect();
+    if (cr.bottom > fr2.top + 1) window.scrollBy(0, cr.bottom - fr2.top + 8);
+    fr2 = footer.getBoundingClientRect();
+    cr = counts.getBoundingClientRect();
+    var heart = row.querySelector(".gd-vote-heart");
+    if (heart) heart.focus();
+    var fr3 = footer.getBoundingClientRect();
+    var hr = heart ? heart.getBoundingClientRect() : rr;
+    return {
+      position: getComputedStyle(footer).position,
+      rowTop: rowBox.top,
+      rowBottom: rowBox.bottom,
+      rowFooterTop: rowBox.footerTop,
+      countsBottom: cr.bottom,
+      countsFooterTop: fr2.top,
+      heartTop: hr.top,
+      heartBottom: hr.bottom,
+      heartFooterTop: fr3.top,
+      footerHeight: fr3.height,
+      spacerHeight: spacer.getBoundingClientRect().height,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    };
+  });
+  expect(box).toBeTruthy();
+  expect(box.position).toBe("sticky");
+  expect(box.spacerHeight).toBeGreaterThanOrEqual(box.footerHeight - 1);
+  expect(box.rowBottom).toBeLessThanOrEqual(box.rowFooterTop + 1);
+  expect(box.rowBottom).toBeGreaterThan(0);
+  expect(box.rowTop).toBeLessThan(box.rowFooterTop);
+  expect(box.countsBottom).toBeLessThanOrEqual(box.countsFooterTop + 1);
+  expect(box.heartBottom).toBeLessThanOrEqual(box.heartFooterTop + 1);
+  expect(box.heartTop).toBeGreaterThanOrEqual(0);
+  expect(box.overflow).toBeLessThanOrEqual(1);
+}
+
+test("a poll shows another voter's hearts without clearing an unsaved draft", async function ({ page }, testInfo) {
+  await freezeVoteClock(page, "2026-12-19", "10:00");
+  openVoteClock();
+  seedVote(11, "Priya", ["catan"]);
+  await installMock(page);
+  const hits = trackVoteGets(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Updated just now.");
+  const snaps = server.seen.snapGets;
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  const heart = page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]');
+  const heartHandle = await heart.elementHandle();
+  const nameHandle = await page.locator("#gd-vote-name").elementHandle();
+  await heart.focus();
+  await expect(heart).toBeFocused();
+  const before = hits.length;
+  seedVote(12, "Jordan", ["just-one"]);
+  await page.clock.fastForward(30000);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Jordan");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Just One");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator("#gd-vote-search")).toHaveValue("Azul");
+  await expect(heart).toHaveAttribute("aria-pressed", "true");
+  await expect(heart).toBeFocused();
+  expect(await heartHandle.evaluate(function (el) { return el.isConnected; })).toBe(true);
+  expect(await nameHandle.evaluate(function (el) { return el.isConnected; })).toBe(true);
+  expect(hits.length).toBe(before + 1);
+  expect(server.seen.snapGets).toBe(snaps);
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Updated just now.");
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await page.locator("#gd-vote-counts").screenshot({ path: path.join(artifacts, "game-day-vote-poll-light.png") });
+    await setTheme(page, "dark");
+    await page.locator("#gd-vote-counts").screenshot({ path: path.join(artifacts, "game-day-vote-poll-dark.png") });
+    await setTheme(page, "");
+  }
+});
+
+test("a hidden tab does not poll, and showing it refreshes once", async function ({ page }) {
+  await freezeVoteClock(page, "2026-12-19", "10:00");
+  openVoteClock();
+  seedVote(13, "Priya", ["catan"]);
+  await installMock(page);
+  const hits = trackVoteGets(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  const loaded = hits.length;
+  expect(loaded).toBeGreaterThan(0);
+  const snaps = server.seen.snapGets;
+  await setTabHidden(page, true);
+  await page.clock.fastForward(45000);
+  expect(hits.length).toBe(loaded);
+  await setTabHidden(page, false);
+  await expect.poll(function () { return hits.length; }).toBe(loaded + 1);
+  expect(server.seen.snapGets).toBe(snaps);
+  const shown = hits.length;
+  await page.clock.fastForward(30000);
+  await expect.poll(function () { return hits.length; }).toBe(shown + 1);
+});
+
+test("a failed poll keeps the ballot and waits longer than 30 seconds", async function ({ page }) {
+  await freezeVoteClock(page, "2026-12-19", "10:00");
+  openVoteClock();
+  seedVote(14, "Priya", ["catan"]);
+  await installMock(page);
+  let failVotes = false;
+  const hits = [];
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (req.method() === "GET" && url.searchParams.get("view") === "votes") hits.push(url.searchParams.get("event") || "");
+    if (failVotes && req.method() === "GET" && url.searchParams.get("view") === "votes") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify({ ok: false, error: "Votes couldn't be loaded." })
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  const loaded = hits.length;
+  failVotes = true;
+  await page.clock.fastForward(30000);
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Couldn't refresh. Trying again in a minute.");
+  expect(hits.length).toBe(loaded + 1);
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator('.gd-vote-heart[aria-label="Remove heart from Azul"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Catan");
+  await expect(page.locator("#gd-vote-error")).toBeHidden();
+  await expect(page.locator("#gd-vote-save")).toBeVisible();
+  await expect(page.locator("#gd-vote-closed")).toHaveCount(0);
+  const failed = hits.length;
+  await page.clock.fastForward(30000);
+  expect(hits.length).toBe(failed);
+  await page.clock.fastForward(30000);
+  await expect.poll(function () { return hits.length; }).toBe(failed + 1);
+  await expect(page.locator("#gd-vote-asof")).toHaveText("Couldn't refresh. Trying again in a couple of minutes.");
+  await expect(page.locator("#gd-vote-name")).toHaveValue("Alex");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Priya");
+});
+
+test("voting stops after one refresh once 2:00 PM ET passes", async function ({ page }, testInfo) {
+  await freezeVoteClock(page, "2026-12-19", "13:59", 50000);
+  backend.setNow(etMillis("2026-12-19", "13:59"));
+  seedVote(15, "Sam", ["azul"]);
+  await installMock(page);
+  const hits = trackVoteGets(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  const loaded = hits.length;
+  backend.setNow(etMillis("2026-12-19", "14:00"));
+  await page.clock.fastForward(9000);
+  expect(hits.length).toBe(loaded);
+  await page.clock.fastForward(1000);
+  await expect(page.locator("#gd-vote-final")).toHaveText("Final");
+  await expect(page.locator("#gd-vote-closed")).toHaveText("Voting closed at 2:00 PM ET");
+  await expect(page.locator("#gd-vote-save")).toHaveCount(0);
+  await expect(page.locator(".gd-vote-heart")).toHaveCount(0);
+  await expect(page.locator("#gd-vote-counts")).toContainText("Sam");
+  await expect(page.locator("#gd-vote-counts")).toContainText("Azul");
+  await expect(page.locator("#gd-vote-asof")).toHaveText(/^Updated /);
+  expect(hits.length).toBe(loaded + 1);
+  const closed = hits.length;
+  await page.clock.fastForward(120000);
+  expect(hits.length).toBe(closed);
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await shootVote(page, "game-day-vote-final-light.png");
+    await setTheme(page, "dark");
+    await shootVote(page, "game-day-vote-final-dark.png");
+  }
+});
+
+test("changing the date polls the new game day only", async function ({ page }) {
+  await freezeVoteClock(page, "2026-12-19", "10:00");
+  openVoteClock();
+  await installMock(page);
+  const hits = trackVoteGets(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  await page.getByLabel("Date").selectOption("2027-01-23");
+  await expect(page.locator("#gd-date")).toHaveText("Saturday, January 23, 2027");
+  await expect(page.locator("#gd-vote-name")).toBeVisible();
+  hits.length = 0;
+  await page.clock.fastForward(30000);
+  await expect.poll(function () { return hits.length; }).toBeGreaterThan(0);
+  expect(hits.every(function (id) { return id === "2027-01-23"; })).toBe(true);
+});
+
+test("the sticky save footer does not cover the last ballot row", async function ({ page }, testInfo) {
+  await freezeVoteClock(page, "2026-12-19", "10:00");
+  openVoteClock();
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  await page.locator("#gd-vote-save").click();
+  await expect(page.locator("#gd-vote-clear")).toBeVisible();
+  await expect(page.locator("#gd-vote-status")).toHaveText("Hearts saved.");
+  await page.locator("#gd-vote-search").fill("");
+  await expect(page.locator(".gd-vote-row")).toHaveCount(40);
+  await assertFooterClears(page);
+  if (testInfo.project.name === "phone") {
+    await setTheme(page, "");
+    await page.evaluate(function () {
+      var row = document.querySelectorAll(".gd-vote-row");
+      var last = row[row.length - 1];
+      last.scrollIntoView({ block: "end" });
+      var footer = document.querySelector(".gd-vote-footer");
+      var gap = last.getBoundingClientRect().bottom - footer.getBoundingClientRect().top;
+      if (gap > 1) window.scrollBy(0, gap + 8);
+    });
+    await page.screenshot({ path: path.join(artifacts, "game-day-vote-footer-light.png") });
+    await setTheme(page, "dark");
+    await assertFooterClears(page);
+    await page.evaluate(function () {
+      var row = document.querySelectorAll(".gd-vote-row");
+      var last = row[row.length - 1];
+      last.scrollIntoView({ block: "end" });
+      var footer = document.querySelector(".gd-vote-footer");
+      var gap = last.getBoundingClientRect().bottom - footer.getBoundingClientRect().top;
+      if (gap > 1) window.scrollBy(0, gap + 8);
+    });
+    await page.screenshot({ path: path.join(artifacts, "game-day-vote-footer-dark.png") });
+  }
+});
+
+test("voter names in the counts cannot inject markup", async function ({ page }) {
+  openVoteClock();
+  await installMock(page);
+  await page.route("**/exec**", async function (route) {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (req.method() === "GET" && url.searchParams.get("view") === "votes") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: execFulfillHeaders(),
+        body: JSON.stringify({
+          ok: true,
+          eventId: "2026-12-19",
+          open: true,
+          closesAt: "2026-12-19T14:00",
+          closesLabel: "2:00 PM ET",
+          votes: [{ id: hexId(16), name: "<img src=x onerror=1>", picks: ["azul"] }]
+        })
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page.goto(VOTE_ON);
+  await expect(page.locator("#gd-vote-counts")).toContainText("<img src=x onerror=1>");
+  await expect(page.locator("#gd-vote-counts img")).toHaveCount(0);
+  const html = await page.locator("#gd-vote-counts").innerHTML();
+  expect(html).toContain("&lt;img");
+  expect(html).not.toContain("<img");
 });
