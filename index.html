@@ -407,6 +407,18 @@
   }
   .list-game .card h2,
   .list-game .sub { margin:0; }
+  .wtb-from {
+    display:block;
+    margin:0;
+    color:var(--muted);
+    font-size:0.85rem;
+    line-height:1.2;
+    font-weight:400;
+    min-width:0;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
   @media (min-width:800px) {
     .lists-page .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
@@ -1749,6 +1761,90 @@
     line-height:1.35;
     overflow-wrap:anywhere;
   }
+  .where-to-buy {
+    min-width:0;
+    max-width:100%;
+    scroll-margin-top:calc(var(--header-h, 64px) + 8px);
+  }
+  .where-to-buy-list {
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-width:0;
+    max-width:100%;
+  }
+  .where-to-buy-offer {
+    min-width:0;
+    max-width:100%;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+  }
+  .where-to-buy-offer:last-child {
+    padding-bottom:0;
+    border-bottom:0;
+  }
+  .where-to-buy-main,
+  .where-to-buy-meta {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 10px;
+    margin:0;
+    min-width:0;
+    max-width:100%;
+  }
+  .where-to-buy-main > *,
+  .where-to-buy-meta > * {
+    min-width:0;
+  }
+  .where-to-buy-store,
+  .where-to-buy-store:visited,
+  .where-to-buy-compare a,
+  .where-to-buy-compare a:visited {
+    font-weight:650;
+    color:var(--fg);
+    text-decoration-color:var(--brand);
+    text-underline-offset:2px;
+    overflow-wrap:anywhere;
+  }
+  .where-to-buy-condition {
+    font-weight:700;
+    color:var(--fg);
+  }
+  .where-to-buy-price {
+    font-weight:650;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .where-to-buy-msrp {
+    color:var(--muted);
+    font-size:0.85rem;
+    font-weight:400;
+    text-decoration:line-through;
+    white-space:nowrap;
+  }
+  .where-to-buy-flag,
+  .where-to-buy-stock,
+  .where-to-buy-when,
+  .where-to-buy-title,
+  .where-to-buy-ship,
+  .where-to-buy-compare {
+    color:var(--muted);
+    font-size:0.85rem;
+    line-height:1.35;
+    margin:0;
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .where-to-buy-title,
+  .where-to-buy-meta { margin-top:2px; }
+  .where-to-buy-ship,
+  .where-to-buy-compare { margin-top:10px; }
+  .where-to-buy-compare a { font-weight:400; }
 
   /* Player-count buttons and expansion toggles share one chip style. */
   .playercount-controls,
@@ -191124,6 +191220,192 @@
     });
   }
 
+  /* Prices are a committed same-origin file. The page never fetches a store. */
+  var WHERE_TO_BUY = null;
+  var whereToBuyPromise = null;
+  var whereToBuyMount = 0;
+  function loadWhereToBuy() {
+    if (whereToBuyPromise) return whereToBuyPromise;
+    whereToBuyPromise = fetch((basePath() || "") + "/data/where-to-buy.json").then(function (res) {
+      if (!res.ok) throw new Error("where to buy");
+      return res.json();
+    }).then(function (data) {
+      if (!data || typeof data !== "object" || !data.games || typeof data.games !== "object" || Array.isArray(data.games)) {
+        throw new Error("where to buy");
+      }
+      WHERE_TO_BUY = data;
+      return data;
+    }).catch(function () {
+      return null;
+    });
+    return whereToBuyPromise;
+  }
+  function whereToBuyGame(slug) {
+    var games = WHERE_TO_BUY && WHERE_TO_BUY.games;
+    if (!games || !Object.prototype.hasOwnProperty.call(games, slug)) return null;
+    var game = games[slug];
+    if (!game || typeof game !== "object") return null;
+    return game;
+  }
+  function whereToBuyUrlOk(url) {
+    var text = String(url || "").trim();
+    if (!/^https:\/\//i.test(text)) return false;
+    if (/[?&#](?:tag|ref|utm_)/i.test(text)) return false;
+    if (/\/item\/go(?:[/?#]|$)/i.test(text)) return false;
+    return true;
+  }
+  function whereToBuyOfferOk(offer) {
+    if (!offer || typeof offer !== "object") return false;
+    if (offer.inStock === false) return false;
+    if (offer.condition !== "new" && offer.condition !== "used") return false;
+    if (typeof offer.price !== "number" || !isFinite(offer.price) || !(offer.price > 0)) return false;
+    if (offer.currency && offer.currency !== "USD") return false;
+    if (!offer.store) return false;
+    return whereToBuyUrlOk(offer.url);
+  }
+  function whereToBuySorted(slug) {
+    var game = whereToBuyGame(slug);
+    if (!game || !Array.isArray(game.offers)) return [];
+    var pref = WHERE_TO_BUY && Array.isArray(WHERE_TO_BUY.storePreference) ? WHERE_TO_BUY.storePreference : [];
+    return game.offers.filter(whereToBuyOfferOk).slice().sort(function (a, b) {
+      var ia = pref.indexOf(a.store);
+      var ib = pref.indexOf(b.store);
+      if (ia < 0) ia = pref.length + 1;
+      if (ib < 0) ib = pref.length + 1;
+      if (ia !== ib) return ia - ib;
+      var ca = a.condition === "used" ? 1 : 0;
+      var cb = b.condition === "used" ? 1 : 0;
+      if (ca !== cb) return ca - cb;
+      if (a.price !== b.price) return a.price - b.price;
+      return 0;
+    });
+  }
+  function whereToBuyMoney(price) {
+    var n = Number(price);
+    if (!isFinite(n)) return "";
+    return "$" + n.toFixed(2);
+  }
+  function whereToBuyWhen(iso) {
+    var date = new Date(iso);
+    if (!isFinite(date.getTime())) return "";
+    var formatted = "";
+    try {
+      formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      }).format(date);
+    } catch (err) {
+      return "";
+    }
+    formatted = String(formatted || "").replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim();
+    if (!formatted) return "";
+    return "as of " + formatted + " ET";
+  }
+  function whereToBuyEdition(title) {
+    var text = String(title || "").replace(/\s+/g, " ").trim();
+    if (!/\([^)]+\)/.test(text)) return "";
+    return text;
+  }
+  function whereToBuyInStoreOnly(offer) {
+    var notes = offer && Array.isArray(offer.notes) ? offer.notes : [];
+    for (var i = 0; i < notes.length; i++) {
+      if (String(notes[i] || "").trim() === "In store only") return true;
+    }
+    return false;
+  }
+  function whereToBuyGrade(offer) {
+    if (!offer || offer.condition !== "used") return "";
+    var notes = Array.isArray(offer.notes) ? offer.notes : [];
+    var first = notes.length ? String(notes[0] || "").trim() : "";
+    if (!first || first === "In store only") return "Used";
+    return "Used, " + first;
+  }
+  function whereToBuyStock(offer) {
+    if (!offer || offer.inStock === false) return "";
+    if (typeof offer.quantity === "number" && isFinite(offer.quantity)) return Math.round(offer.quantity) + " in stock";
+    return "In stock";
+  }
+  function whereToBuyCompareUrl(game) {
+    var url = game && game.compareUrl ? String(game.compareUrl).trim() : "";
+    if (!url || !whereToBuyUrlOk(url)) return "";
+    return url;
+  }
+  function whereToBuySectionHtml(slug) {
+    var offers = whereToBuySorted(slug);
+    if (!offers.length) return "";
+    var items = offers.map(function (offer) {
+      var grade = whereToBuyGrade(offer);
+      var edition = whereToBuyEdition(offer.title);
+      var msrp = typeof offer.msrp === "number" && isFinite(offer.msrp) && offer.msrp > offer.price
+        ? '<s class="where-to-buy-msrp">' + escapeHtml(whereToBuyMoney(offer.msrp)) + "</s>"
+        : "";
+      var flag = whereToBuyInStoreOnly(offer) ? '<span class="where-to-buy-flag">In store only</span>' : "";
+      var when = whereToBuyWhen(offer.checkedAt);
+      return '<li class="where-to-buy-offer' + (offer.condition === "used" ? " where-to-buy-offer--used" : "") + '">' +
+        '<p class="where-to-buy-main">' +
+          '<a class="where-to-buy-store" href="' + escapeHtml(offer.url) + '" target="_blank" rel="noopener">' + escapeHtml(String(offer.store)) + "</a>" +
+          (grade ? '<span class="where-to-buy-condition">' + escapeHtml(grade) + "</span>" : "") +
+          '<span class="where-to-buy-price">' + escapeHtml(whereToBuyMoney(offer.price)) + "</span>" +
+          msrp +
+          flag +
+        "</p>" +
+        (edition ? '<p class="where-to-buy-title">' + escapeHtml(edition) + "</p>" : "") +
+        '<p class="where-to-buy-meta">' +
+          '<span class="where-to-buy-stock">' + escapeHtml(whereToBuyStock(offer)) + "</span>" +
+          (when ? '<span class="where-to-buy-when">' + escapeHtml(when) + "</span>" : "") +
+        "</p></li>";
+    }).join("");
+    var compare = whereToBuyCompareUrl(whereToBuyGame(slug));
+    var compareHtml = compare
+      ? '<p class="where-to-buy-compare"><a href="' + escapeHtml(compare) + '" target="_blank" rel="noopener">Compare more prices on BoardGamePrices</a></p>'
+      : "";
+    return '<section class="game-section where-to-buy" id="where-to-buy" aria-labelledby="where-to-buy-heading">' +
+      '<h3 id="where-to-buy-heading">Where to buy</h3>' +
+      '<ul class="where-to-buy-list">' + items + "</ul>" +
+      compareHtml +
+      '<p class="where-to-buy-ship">Prices are the item price and don\u2019t include shipping.</p>' +
+    "</section>";
+  }
+  function whereToBuyFromHtml(game) {
+    if (!game || !WHERE_TO_BUY) return "";
+    var offers = whereToBuySorted(game.slug);
+    if (!offers.length) return "";
+    var news = [];
+    var used = [];
+    offers.forEach(function (offer) {
+      if (offer.condition === "used") used.push(offer);
+      else news.push(offer);
+    });
+    var pool = news.length ? news : used;
+    if (!pool.length) return "";
+    var price = pool[0].price;
+    pool.forEach(function (offer) {
+      if (offer.price < price) price = offer.price;
+    });
+    var text = (news.length ? "From " : "Used from ") + whereToBuyMoney(price) + " \u00b7 Where to buy";
+    return '<span class="wtb-from">' + escapeHtml(text) + "</span>";
+  }
+  function paintWhereToBuy(game) {
+    if (!game || detailSlug !== game.slug) return;
+    var slot = document.getElementById("where-to-buy-slot");
+    if (!slot) return;
+    slot.innerHTML = whereToBuySectionHtml(game.slug);
+  }
+  function mountWhereToBuy(game) {
+    var slug = game && game.slug;
+    var mount = ++whereToBuyMount;
+    if (!slug) return;
+    loadWhereToBuy().then(function () {
+      if (mount !== whereToBuyMount || detailSlug !== slug) return;
+      paintWhereToBuy(game);
+    });
+  }
+
   function listRow(g) {
     var bits = [];
     if (g.players) bits.push(g.players);
@@ -199665,6 +199947,7 @@
             "</div>" +
             '<div id="player-aids-slot">' + renderPlayerAids(g, []) + "</div>" +
             gameExpansionsHtml(g, readStoredFilters().who) +
+            '<div id="where-to-buy-slot"></div>' +
             componentsHtml +
             rulesGlossaryHtml +
             renderGoDeeper(g) +
@@ -199684,6 +199967,7 @@
       "</article>";
 
     mountSimilarGames(g);
+    mountWhereToBuy(g);
     requestAnimationFrame(syncHeaderOffset);
 
     /* --- Share button --- */
@@ -200624,6 +200908,7 @@
         '<div class="metaWrap">' +
           "<h2>" + escapeHtml(g.name) + "</h2>" +
           (sub ? '<p class="sub">' + sub + "</p>" : "") +
+          whereToBuyFromHtml(g) +
         "</div>" +
         '<div class="list-picker">' +
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
@@ -200774,7 +201059,15 @@
     if (search) search.value = state.q;
     bindCatalogSwipe();
     persist();
+    var whereReady = !!WHERE_TO_BUY;
+    var whereToken = listsRenderToken;
     updateGrid();
+    if (!whereReady) {
+      loadWhereToBuy().then(function (data) {
+        if (!data || whereToken !== listsRenderToken) return;
+        updateGrid();
+      });
+    }
     var searchTimer = 0;
     if (search) {
       search.addEventListener("input", function (event) {
@@ -200849,6 +201142,7 @@
     }
   }
   function renderLists(listId, params, restoreY) {
+    loadWhereToBuy();
     var token = ++listsRenderToken;
     var listsLink = document.querySelector(".all-games-bar a.lists-entry");
     if (listsLink) listsLink.setAttribute("aria-current", "page");
