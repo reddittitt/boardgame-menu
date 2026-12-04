@@ -22,7 +22,7 @@ const enrich = JSON.parse(jsonBody).enrich;
 const guides = JSON.parse(read("expansion-guides.json"));
 const sw = read("sw.js");
 
-assert(sw.includes('var VERSION = "2026.11.21.80";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.81";'), "service worker version");
 assert(sw.includes('"./expansion-guides.json"'), "guide file is in the app shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
@@ -105,9 +105,11 @@ const covered = {
   ],
   "marvel-villainous": ["Mischief & Malice", "Twisted Ambitions"],
   "moonrakers-titan-edition": ["Binding Ties", "Overload", "Nomad"],
-  "mythic-mischief": ["Vol. II"],
   "dixit-odyssey": ["Dixit: Candide Promo Card"]
 };
+assert(guides["mythic-mischief"].storedInBaseBox === true, "Mythic Mischief is stored with the base game");
+const mythicVol = guides["mythic-mischief"].expansions["Vol. II"];
+assert(mythicVol && mythicVol.source === "BoardGameGeek" && mythicVol.sourceUrl === "https://boardgamegeek.com/boardgame/400617", "Vol. II stays sourced");
 for (const [slug, names] of Object.entries(covered)) {
   assert(guides[slug] && guides[slug].storedInBaseBox === false, slug + " is not marked stored in the base box");
   names.forEach((name) => {

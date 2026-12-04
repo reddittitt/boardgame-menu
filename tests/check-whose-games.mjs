@@ -44,7 +44,7 @@ for (const name of json.names) {
 }
 
 assert(json.names.length === 783, "catalog size " + json.names.length);
-assert(sw.includes('var VERSION = "2026.11.21.80"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.81"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -172,6 +172,15 @@ assert(!!jabble && jabble.bggId === "466909" && jabble.mine === true, "jibber ja
 assert(jabble.players === "3–10" && jabble.time === "15" && jabble.year === "2026", "jibber jabble essentials");
 assert(myGames.includes(jabble) && jabble.owners.length === 1 && jabble.owners[0] === "Cody", "jibber jabble owners");
 assert(Object.values(games).every((game) => String(game.bggId || "") !== "438964"), "2024 jibber jabble is a different game");
+for (const slug of ["magical-athlete-second-wind", "mythic-mischief"]) {
+  assert(games[slug].mine === true, slug + " mine");
+  assert(games[slug].owners.includes("Cody"), slug + " Cody owns");
+  assert(myGames.includes(games[slug]), slug + " is in My games");
+}
+assert(map["342894"] && map["342894"].includes("Cody"), "mythic mischief owners");
+assert(map["482837"] && map["482837"].includes("Cody") && map["482837"].length === 1, "second wind owners");
+assert(map["402247"] && map["402247"].length === 1 && map["402247"][0] === "Cody", "appendix a owners");
+assert(!json.names.some((name) => slugify(name) === "mythic-mischief-appendix-a"), "appendix a is not a page");
 
 if (failures.length) {
   console.error(failures.join("\n"));

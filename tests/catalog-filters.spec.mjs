@@ -244,7 +244,7 @@ test("Any keeps games that are missing a value, and a note counts the ones a fil
   await expect(card(page, "sea-salt-and-paper")).toHaveCount(0);
   await expect(card(page, "azul")).toHaveCount(1);
   await expect(card(page, "suburbia")).toHaveCount(0);
-  await expect(page.locator("#filter-hidden")).toHaveText("25 games hidden (no weight)");
+  await expect(page.locator("#filter-hidden")).toHaveText("23 games hidden (no weight)");
 
   await page.getByLabel("Search games").fill("sea salt");
   await waitForList(page);
@@ -299,7 +299,7 @@ test("missing fields stay listed until that filter is on", async ({ page }) => {
   await page.getByRole("button", { name: "Best at this player count", exact: true }).click();
   await waitForList(page);
   await expect(card(page, "suburbia")).toHaveCount(1);
-  await expect(page.locator("#filter-hidden")).toHaveText("55 games hidden (no best player count)");
+  await expect(page.locator("#filter-hidden")).toHaveText("54 games hidden (no best player count)");
 
   await page.getByRole("button", { name: "3 players", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
@@ -399,12 +399,12 @@ test("offline list still filters and the worker skips other origins", async ({ p
     return res.text();
   });
   expect(swText).toContain("url.origin !== self.location.origin");
-  expect(swText).toContain('VERSION = "2026.11.21.80"');
+  expect(swText).toContain('VERSION = "2026.11.21.81"');
 
   await page.waitForFunction(async () => {
     const ready = await navigator.serviceWorker.ready;
     if (!ready.active) return false;
-    const cache = await caches.open("bgquick-shell-2026.11.21.80");
+    const cache = await caches.open("bgquick-shell-2026.11.21.81");
     const keys = await cache.keys();
     return keys.some((req) => /index\.html/.test(req.url));
   });
