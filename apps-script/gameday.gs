@@ -203,6 +203,20 @@ function textProblem(text) {
   return "";
 }
 
+function voteTextProblem(value) {
+  var raw = String(value == null ? "" : value);
+  var first = raw.charAt(0);
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+    return "That text isn't allowed.";
+  }
+  var text = scrub(value);
+  first = text.charAt(0);
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+    return "That text isn't allowed.";
+  }
+  return "";
+}
+
 function cleanRequired(value, max, emptyMessage) {
   var text = scrub(value);
   if (!text) return fail(emptyMessage);
@@ -679,6 +693,8 @@ function saveVote(eventId, body) {
   if (!id.ok) return id;
   var key = cleanKey(body.editKey);
   if (!key.ok) return key;
+  var blockedName = voteTextProblem(body.name);
+  if (blockedName) return fail(blockedName);
   var name = cleanRequired(body.name, LIMITS.voteName, "Enter your first name.");
   if (!name.ok) return name;
   var picks = cleanPicks(body.picks);

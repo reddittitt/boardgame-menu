@@ -30,13 +30,27 @@
     return false;
   }
 
+  function voteNamePrefixProblem(text) {
+    var first = String(text == null ? "" : text).charAt(0);
+    if (first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") {
+      return "That text isn't allowed.";
+    }
+    return "";
+  }
+
   function voterNameProblem(name) {
-    if (!name) return "Enter your first name.";
-    if (name.length > NAME_MAX) return "That text is too long.";
-    if (name.indexOf("@") !== -1 || /mailto:/i.test(name)) return "Leave out email addresses.";
-    if (looksLikePhone(name)) return "Leave out phone numbers.";
-    if (/[<>]/.test(name) || /^[=+]/.test(name)) return "That text isn't allowed.";
-    if (!/[A-Za-z]/.test(name) && !/[^\u0000-\u007f]/.test(name)) return "Use letters in that name.";
+    var raw = String(name == null ? "" : name);
+    var prefix = voteNamePrefixProblem(raw);
+    if (prefix) return prefix;
+    var cleaned = cleanVoterName(raw);
+    prefix = voteNamePrefixProblem(cleaned);
+    if (prefix) return prefix;
+    if (!cleaned) return "Enter your first name.";
+    if (cleaned.length > NAME_MAX) return "That text is too long.";
+    if (cleaned.indexOf("@") !== -1 || /mailto:/i.test(cleaned)) return "Leave out email addresses.";
+    if (looksLikePhone(cleaned)) return "Leave out phone numbers.";
+    if (/[<>]/.test(cleaned) || /^[=+]/.test(cleaned)) return "That text isn't allowed.";
+    if (!/[A-Za-z]/.test(cleaned) && !/[^\u0000-\u007f]/.test(cleaned)) return "Use letters in that name.";
     return "";
   }
 
@@ -274,9 +288,9 @@
     var source = body && typeof body === "object" ? body : {};
     var eventId = String(source.eventId || "").trim();
     if (!validEventId(eventId)) return Promise.resolve({ ok: false, error: "Pick an event." });
-    var name = cleanVoterName(source.name);
-    var nameError = voterNameProblem(name);
+    var nameError = voterNameProblem(source.name);
     if (nameError) return Promise.resolve({ ok: false, error: nameError });
+    var name = cleanVoterName(source.name);
     if (rawPickCount(source.picks) > PICKS_MAX) return Promise.resolve({ ok: false, error: "Pick up to 8 games." });
     var picks = parsePicks(source.picks);
     if (!picks.length) return Promise.resolve({ ok: false, error: "Pick at least one game." });

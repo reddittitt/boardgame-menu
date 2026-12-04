@@ -519,6 +519,11 @@ function checkVotes() {
   assert(backend.post(voteBody({ name: "<script>" })).error === "That text isn't allowed.", "markup in name");
   assert(backend.post(voteBody({ name: "=cmd" })).error === "That text isn't allowed.", "formula name");
   assert(backend.post(voteBody({ name: "+cmd" })).error === "That text isn't allowed.", "plus name");
+  assert(backend.post(voteBody({ name: "-cmd" })).error === "That text isn't allowed.", "leading hyphen");
+  assert(backend.post(voteBody({ name: "-1&C3" })).error === "That text isn't allowed.", "leading hyphen formula");
+  assert(backend.post(voteBody({ name: "@cmd" })).error === "That text isn't allowed.", "leading at");
+  assert(backend.post(voteBody({ name: "\tSam" })).error === "That text isn't allowed.", "leading tab");
+  assert(backend.post(voteBody({ name: "\rSam" })).error === "That text isn't allowed.", "leading return");
   assert(backend.post(voteBody({ email: "a@b.co" })).error === "Leave out phone numbers and email addresses.", "email field");
   assert(backend.post(voteBody({ phone: "555" })).error === "Leave out phone numbers and email addresses.", "phone field");
   assert(backend.getVotes("2026-12-19").votes.length === 0, "unsafe votes were not stored");
