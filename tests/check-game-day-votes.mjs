@@ -87,6 +87,11 @@ const many = [];
 for (let i = 0; i < 10; i += 1) many.push("g" + i);
 const capped = api.parsePicks(many);
 assert(capped.length === 8 && capped[0] === "g0" && capped[7] === "g7", "parse cap " + capped.join(","));
+const hundred = [];
+for (let h = 0; h < 100; h++) hundred.push("g" + h);
+const wideParse = api.parsePicks(hundred.concat("g100"), null, 100);
+assert(wideParse.length === 100 && wideParse[0] === "g0" && wideParse[99] === "g99", "parse cap can be 100");
+assert(api.parsePicks(hundred).length === 8, "default parse cap stays 8");
 
 assert(api.votesUrl(FAKE, "2026-12-19") === FAKE + "?event=2026-12-19&view=votes", "votes url");
 assert(api.votesUrl(FAKE + "?x=1", "2026-12-19") === FAKE + "?x=1&event=2026-12-19&view=votes", "votes url keeps a query");
@@ -224,6 +229,29 @@ const tooMany = await api.saveVote(fetchFn, FAKE, {
 });
 assert(tooMany.ok === false && tooMany.error === "Pick up to 8 games.", "client rejects nine picks");
 assert(calls.length === beforeReject, "rejected votes never reach the network");
+const nine = ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"];
+const vacationNine = await api.saveVote(fetchFn, FAKE, {
+  eventId: "2027-01-18",
+  editKey: seeded,
+  name: "Sam",
+  picks: nine,
+  picksMax: 100
+});
+assert(vacationNine.ok === true && vacationNine.votes[0].picks.length === 9, "client allows nine when the cap is 100");
+const vacationBody = JSON.parse(calls[calls.length - 1].options.body);
+assert(vacationBody.picks.length === 9 && !Object.prototype.hasOwnProperty.call(vacationBody, "picksMax"), "picksMax stays off the wire");
+const beforeHundred = calls.length;
+const tooWide = [];
+for (let w = 0; w < 101; w++) tooWide.push("g" + w);
+const vacationTooMany = await api.saveVote(fetchFn, FAKE, {
+  eventId: "2027-01-18",
+  editKey: seeded,
+  name: "Sam",
+  picks: tooWide,
+  picksMax: 100
+});
+assert(vacationTooMany.ok === false && vacationTooMany.error === "Pick up to 100 games.", "client rejects 101");
+assert(calls.length === beforeHundred, "a 101st heart is not posted");
 
 const saved = await api.saveVote(fetchFn, FAKE, {
   eventId: "2026-12-19",
@@ -272,7 +300,9 @@ assert(api.deviceKey(storage) === seeded, "clearing a vote keeps the device key"
 
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const dayPage = fs.readFileSync(path.join(root, "game-day.html"), "utf8");
-assert(!home.includes("game-day-votes.js"), "home page does not load the vote module");
+const homeVotes = home.indexOf('src="./game-day-votes.js"');
+const homeNight = home.indexOf('src="./game-night.js"');
+assert(homeVotes > 0 && homeNight > homeVotes, "picker page loads the vote module before game night");
 const votesSrc = dayPage.indexOf('src="./game-day-votes.js"');
 const daySrc = dayPage.indexOf('src="./game-day.js"');
 assert(votesSrc > 0 && daySrc > votesSrc, "game day page loads the vote module first");
@@ -282,7 +312,7 @@ const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;");
 const respondAt = sw.indexOf("respondWith", guardAt);
 assert(guardAt > 0 && respondAt > guardAt, "origin guard stays before respondWith");
 assert(sw.includes('"./game-day-votes.js"'), "vote module is in the shell");
-assert(sw.includes('var VERSION = "2026.11.21.84"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.85"'), "service worker version");
 
 const clientSrc = fs.readFileSync(path.join(root, "game-day-votes.js"), "utf8");
 assert(!clientSrc.replace(/fetchFn\s*\(/g, "").includes("fetch("), "vote module does not call global fetch");

@@ -98,13 +98,13 @@ People can nominate a table (game, start time, seat count, host name, and experi
 
 Anyone with the link can vote. There are no accounts and no code word. The script adds a `Votes` tab the first time someone votes or the votes view is read. Do not rename `Votes` or edit its header row.
 
-A vote is a first name (up to 24 characters) and 1 to 8 game slugs, in the order the voter tapped them. The same phone or computer has one row per game day, using the same private edit key as RSVPs. That key is never returned. Two people cannot use the same first name for one game day (capitalization does not matter); the second person is asked to add a last initial. The same device can change its own name. An event holds at most 40 voters. A later update from someone who already voted still works when the list is full.
+A vote is a first name (up to 24 characters) and a list of game slugs, in the order the voter tapped them. Game Day allows 1 to 8 slugs. The vacation picker date `2027-01-18` allows 1 to 100. Every other date stays at 8. The same phone or computer has one row per event, using the same private edit key as RSVPs. That key is never returned. Two people cannot use the same first name for one event (capitalization does not matter); the second person is asked to add a last initial. The same device can change its own name. An event holds at most 40 voters. A later update from someone who already voted still works when the list is full.
 
 Reads use `GET ?event=YYYY-MM-DD&view=votes`. That response is votes only. The normal `?event=` snapshot does not include votes, so older pages keep working. Writes use `op` values `vote` and `unvote`.
 
 Voting closes at 2:00 PM ET on the game day, one hour before the 3:00 PM start. After that, votes cannot be saved or cleared, and the votes view reports that voting is closed. The close time is computed in America/New_York inside the script. It does not depend on the Apps Script project's time zone. If the start time ever changes, update `VOTE_START_HOUR_ET` in `apps-script/gameday.gs` and `timeLabel` in `data/game-days.json` together.
 
-The script does not know which dates are real game days. That list is in `data/game-days.json`. It rejects a vote for a date more than 45 days after today in Eastern Time, and it caps each game day at 40 voters. Those two checks are what stop junk rows under invented dates.
+The script does not know which dates are real game days. That list is in `data/game-days.json`. It rejects a vote for a date more than 45 days after today in Eastern Time, and it caps each event at 40 voters. Those two checks are what stop junk rows under invented dates. `2027-01-18` is the vacation picker, not a Game Day. On December 4, 2026 that date is exactly 45 days out, and the script allows the horizon day, so votes for it are open. Voting still closes at 2:00 PM ET on January 18, 2027.
 
 Votes have their own limit of 120 writes per 10 minutes per game day. They do not use the 40-update RSVP limit, and RSVPs do not use the vote limit.
 
