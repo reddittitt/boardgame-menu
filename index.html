@@ -5178,7 +5178,9 @@
   overflow-wrap: normal;
 }
 .pick-slot {
-  display: inline;
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
   white-space: nowrap;
 }
 .pick-heart {
@@ -5245,9 +5247,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  height: 44px;
-  transform: translateY(-50%);
+  top: -6px;
+  bottom: -6px;
 }
 #pick-summary:focus {
   outline: 3px solid var(--brand);
