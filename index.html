@@ -804,6 +804,48 @@
     color:#ffffff;
     border-color:transparent;
   }
+  .filter-chip[aria-disabled="true"] {
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  .catalog-facet[data-facet="rating"] { flex-wrap:wrap; }
+  .catalog-facet[data-facet="rating"] > .catalog-facet-label {
+    flex:1 0 100%;
+    padding-top:4px;
+  }
+  .catalog-rating-rows {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:0;
+    flex:1 1 100%;
+  }
+  .catalog-rating-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    align-items:center;
+    min-width:0;
+  }
+  .catalog-rating-row .catalog-facet-label {
+    flex:1 0 100%;
+    padding-top:2px;
+  }
+  .rating-min-hint {
+    margin:0;
+    flex:1 0 100%;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.35;
+  }
+  .rating-min-hint[hidden] { display:none; }
+  .rating-load-status {
+    margin:0 2px 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+    line-height:1.35;
+  }
+  .rating-load-status:empty { display:none; }
   .empty-note {
     grid-column:1 / -1;
     margin:8px 0;
@@ -190660,6 +190702,7 @@
   };
   var GROUP_RATINGS = {};
   var groupRatingsReady = false;
+  var groupRatingsFailed = false;
   var groupRatingsPromise = null;
   function ownersForId(bggId) {
     var map = RAW.ownersByBggId || {};
@@ -191122,10 +191165,17 @@
         return res.json();
       })
       .then(function (data) {
-        if (data && typeof data === "object" && !Array.isArray(data)) GROUP_RATINGS = data;
+        if (data && typeof data === "object" && !Array.isArray(data)) {
+          GROUP_RATINGS = data;
+          groupRatingsFailed = false;
+        } else {
+          GROUP_RATINGS = {};
+          groupRatingsFailed = true;
+        }
       })
       .catch(function () {
         GROUP_RATINGS = {};
+        groupRatingsFailed = true;
       })
       .then(function () {
         groupRatingsReady = true;
@@ -191713,8 +191763,45 @@
   var TIME_PICKS = { under30: 1, "30-60": 1, "60-120": 1, "120": 1 };
   var WEIGHT_PICKS = { light: 1, "medium-light": 1, medium: 1, "medium-heavy": 1, heavy: 1 };
 
+  /* rating-filter:start */
+  var RATING_SOURCES = { group: true, my: true, bgg: true };
+  var RATING_MINIMUMS = { "6": true, "7": true, "7.5": true, "8": true, "8.5": true, "9": true };
+  function ratingShown(value) {
+    var n = typeof value === "number" ? value : parseFloat(value);
+    if (!isFinite(n) || n <= 0) return null;
+    return Math.round((n + 1e-9) * 10) / 10;
+  }
+  function cleanRatingFields(raw) {
+    raw = raw || {};
+    var rate = String(raw.rate == null ? "" : raw.rate);
+    if (!RATING_SOURCES[rate]) rate = "";
+    var min = String(raw.min == null ? "" : raw.min);
+    if (!rate || !RATING_MINIMUMS[min]) min = "";
+    return { rate: rate, min: min };
+  }
+  function matchesRatingFilter(shown, min) {
+    if (shown == null || !isFinite(Number(shown))) return false;
+    if (min == null || min === "") return true;
+    var threshold = typeof min === "number" ? min : parseFloat(min);
+    if (!isFinite(threshold)) return true;
+    return Number(shown) >= threshold;
+  }
+  function ratingSummaryPart(rate, min) {
+    var label = rate === "group" ? "Group rating" : rate === "my" ? "My rating" : rate === "bgg" ? "BGG rating" : "";
+    if (!label) return "";
+    if (min == null || min === "") return label + " (any)";
+    return label + " " + min + "+";
+  }
+  function ratingHiddenReason(rate) {
+    if (rate === "my") return "my rating yet";
+    if (rate === "bgg") return "BGG rating yet";
+    if (rate === "group") return "group rating yet";
+    return "";
+  }
+  /* rating-filter:end */
+
   function emptyFilters() {
-    return { players: "", best: false, time: "", weight: "", who: [], q: "" };
+    return { players: "", best: false, time: "", weight: "", who: [], q: "", rate: "", min: "" };
   }
   function cleanWho(value) {
     var allowed = {};
@@ -191743,6 +191830,9 @@
     next.best = raw.best === true || raw.best === 1 || raw.best === "1";
     next.who = cleanWho(raw.who);
     next.q = String(raw.q == null ? "" : raw.q);
+    var rating = cleanRatingFields(raw);
+    next.rate = rating.rate;
+    next.min = rating.min;
     return next;
   }
   function readStoredFilters() {
@@ -191759,7 +191849,7 @@
     var params = new URLSearchParams(hash.split("?")[1] || "");
     var collection = params.get("collection") || "";
     var hasCollection = collection === "group" || collection === "mine" || collection === "all";
-    if (!params.has("players") && !params.has("time") && !params.has("weight") && !params.has("best") && !params.has("who") && !params.has("q") && !hasCollection) {
+    if (!params.has("players") && !params.has("time") && !params.has("weight") && !params.has("best") && !params.has("who") && !params.has("q") && !params.has("rate") && !params.has("min") && !hasCollection) {
       return null;
     }
     return cleanFilters({
@@ -191768,7 +191858,9 @@
       weight: params.get("weight") || "",
       best: params.get("best") || "",
       who: params.get("who") || "",
-      q: params.get("q") || ""
+      q: params.get("q") || "",
+      rate: params.get("rate") || "",
+      min: params.get("min") || ""
     });
   }
   function collectionFromHash() {
@@ -191802,6 +191894,8 @@
     if (state.weight) params.set("weight", state.weight);
     if (state.who && state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
     if (state.q) params.set("q", state.q);
+    if (state.rate) params.set("rate", state.rate);
+    if (state.rate && state.min) params.set("min", state.min);
     if (collectionView === "group" || collectionView === "mine") params.set("collection", collectionView);
     var qs = params.toString();
     var nextHash = "#/" + (qs ? "?" + qs : "");
@@ -191811,7 +191905,7 @@
     }
   }
   function filtersActive(state) {
-    return !!(state.players || state.best || state.time || state.weight || (state.who && state.who.length));
+    return !!(state.players || state.best || state.time || state.weight || (state.who && state.who.length) || state.rate);
   }
   function filterSummary(state) {
     var parts = [];
@@ -191831,15 +191925,20 @@
     else if (state.weight === "medium") parts.push("Medium");
     else if (state.weight === "medium-heavy") parts.push("Medium-heavy");
     else if (state.weight === "heavy") parts.push("Heavy");
+    if (state.rate) {
+      var ratingPart = ratingSummaryPart(state.rate, state.min);
+      if (ratingPart) parts.push(ratingPart);
+    }
     if (state.who && state.who.length) parts.push(state.who.join(" or "));
     return parts.join(" \u00b7 ");
   }
   function matchesOwners(game, who) {
     return ownersHit(game, who);
   }
-  function filterChip(facet, value, label, aria) {
+  function filterChip(facet, value, label, aria, locked) {
+    var extra = locked ? ' aria-disabled="true" aria-describedby="rating-min-hint"' : "";
     return (
-      '<button type="button" class="filter-chip" data-facet="' + facet + '" data-value="' + value + '" aria-pressed="false" aria-label="' + aria + '">' +
+      '<button type="button" class="filter-chip" data-facet="' + facet + '" data-value="' + value + '" aria-pressed="false" aria-label="' + aria + '"' + extra + ">" +
         label +
       "</button>"
     );
@@ -192287,6 +192386,60 @@
     refreshTonight(false);
   }
 
+  function shownRating(game, source) {
+    if (!game) return null;
+    if (source === "group") return groupRatingAverage(groupRatingRows(game));
+    if (source === "my") return ratingShown(game.myRating);
+    if (source === "bgg") return ratingShown(game.bggRating);
+    return null;
+  }
+  function matchesRating(game, picks) {
+    if (!picks || !picks.rate) return true;
+    if (picks.rate === "group" && groupRatingsFailed) return true;
+    return matchesRatingFilter(shownRating(game, picks.rate), picks.min);
+  }
+  function catalogHiddenNote(games, picks, query) {
+    picks = picks || {};
+    var best = !!(picks.best && picks.players);
+    var rate = picks.rate || "";
+    var applyRating = !!(rate && !(rate === "group" && groupRatingsFailed));
+    if (!applyRating) return hiddenMissingNote(hiddenMissingCounts(games, picks, query), best);
+    var counts = { games: 0, players: 0, time: 0, weight: 0, rating: 0 };
+    var facets = [];
+    if (picks.players) facets.push("players");
+    if (picks.time) facets.push("time");
+    if (picks.weight) facets.push("weight");
+    (games || []).forEach(function (game) {
+      if (!textHits(game, query)) return;
+      if (!ownersHit(game, picks.who)) return;
+      var missing = [];
+      var blocked = false;
+      facets.forEach(function (facet) {
+        var fit = facetFit(game, facet, picks);
+        if (fit === "missing") missing.push(facet);
+        else if (fit !== "match") blocked = true;
+      });
+      var shown = shownRating(game, rate);
+      if (shown == null) missing.push("rating");
+      else if (!matchesRatingFilter(shown, picks.min)) blocked = true;
+      if (blocked || !missing.length) return;
+      counts.games += 1;
+      missing.forEach(function (facet) { counts[facet] += 1; });
+    });
+    var reasons = [];
+    if (counts.players) reasons.push(best ? "best player count" : "player count");
+    if (counts.time) reasons.push("play time");
+    if (counts.weight) reasons.push("weight");
+    if (counts.rating) reasons.push(ratingHiddenReason(rate));
+    if (!counts.games || !reasons.length) return "";
+    var noun = counts.games === 1 ? "1 game hidden" : counts.games + " games hidden";
+    var why = reasons.length === 1
+      ? reasons[0]
+      : reasons.length === 2
+        ? reasons[0] + " or " + reasons[1]
+        : reasons.slice(0, -1).join(", ") + ", or " + reasons[reasons.length - 1];
+    return noun + " (no " + why + ")";
+  }
   function matchesFacets(game, picks) {
     if (picks.players) {
       var source = picks.best ? (game.playerPoll && game.playerPoll.best) : game.players;
@@ -192299,6 +192452,7 @@
     if (picks.weight) {
       if (weightBand(game.weight) !== picks.weight) return false;
     }
+    if (!matchesRating(game, picks)) return false;
     if (!matchesOwners(game, picks.who)) return false;
     return true;
   }
@@ -192307,22 +192461,39 @@
     var hasBest = false;
     var hasTime = false;
     var hasWeight = false;
+    var hasGroup = false;
+    var hasMy = false;
+    var hasBgg = false;
     scoped.forEach(function (game) {
       if (playerSpan(game.players)) hasPlayers = true;
       if (playerSpan(game.playerPoll && game.playerPoll.best)) hasBest = true;
       if (playMinutes(game, 0)) hasTime = true;
       if (weightBand(game.weight)) hasWeight = true;
+      if (groupRatingAverage(groupRatingRows(game)) != null) hasGroup = true;
+      if (ratingShown(game.myRating) != null) hasMy = true;
+      if (ratingShown(game.bggRating) != null) hasBgg = true;
     });
     var playerFacet = document.querySelector('.catalog-facet[data-facet="players"]');
     var timeFacet = document.querySelector('.catalog-facet[data-facet="time"]');
     var weightFacet = document.querySelector('.catalog-facet[data-facet="weight"]');
+    var ratingFacet = document.querySelector('.catalog-facet[data-facet="rating"]');
     var bestChip = document.querySelector('.filter-chip[data-facet="best"]');
+    var groupChip = document.querySelector('.filter-chip[data-facet="rate"][data-value="group"]');
+    var myChip = document.querySelector('.filter-chip[data-facet="rate"][data-value="my"]');
+    var bggChip = document.querySelector('.filter-chip[data-facet="rate"][data-value="bgg"]');
     if (playerFacet) playerFacet.hidden = !(hasPlayers || hasBest);
     if (timeFacet) timeFacet.hidden = !hasTime;
     if (weightFacet) weightFacet.hidden = !hasWeight;
     if (bestChip) bestChip.hidden = !hasBest;
+    if (ratingFacet) ratingFacet.hidden = !(hasGroup || hasMy || hasBgg);
+    if (groupChip) groupChip.hidden = !hasGroup;
+    if (myChip) myChip.hidden = !hasMy;
+    if (bggChip) bggChip.hidden = !hasBgg;
   }
   function paintFilterChips(state, summaryEl) {
+    var locked = !state.rate;
+    var hint = document.getElementById("rating-min-hint");
+    if (hint) hint.hidden = !locked;
     Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
       var facet = btn.getAttribute("data-facet");
       var value = btn.getAttribute("data-value");
@@ -192330,6 +192501,15 @@
         ? state.who.indexOf(value) !== -1
         : facet === "best" ? !!state.best : state[facet] === value;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (facet === "min") {
+        if (locked) {
+          btn.setAttribute("aria-disabled", "true");
+          btn.setAttribute("aria-describedby", "rating-min-hint");
+        } else {
+          btn.removeAttribute("aria-disabled");
+          btn.removeAttribute("aria-describedby");
+        }
+      }
     });
     if (summaryEl) summaryEl.textContent = filterSummary(state);
   }
@@ -192340,11 +192520,52 @@
       else state.who.splice(at, 1);
       state.who = orderOwners(state.who);
     } else if (facet === "best") state.best = !state.best;
-    else if (state[facet] === value) state[facet] = "";
+    else if (facet === "rate") {
+      if (state.rate === value) state.rate = "";
+      else state.rate = value || "";
+      if (!state.rate) state.min = "";
+    } else if (facet === "min") {
+      if (!state.rate) return state;
+      if (state.min === value) state.min = "";
+      else state.min = value || "";
+    } else if (state[facet] === value) state[facet] = "";
     else state[facet] = value;
     return state;
   }
-  function catalogBrowseHtml(view, extra) {
+  function ratingFacetHtml() {
+    var sources =
+      filterChip("rate", "", "Any", "Any rating source") +
+      filterChip("rate", "group", "Group", "Rating from the group") +
+      filterChip("rate", "my", "My rating", "My rating") +
+      filterChip("rate", "bgg", "BGG", "BGG rating");
+    var mins = [
+      ["", "Any", "Any minimum rating"],
+      ["6", "6+", "At least 6"],
+      ["7", "7+", "At least 7"],
+      ["7.5", "7.5+", "At least 7.5"],
+      ["8", "8+", "At least 8"],
+      ["8.5", "8.5+", "At least 8.5"],
+      ["9", "9+", "At least 9"]
+    ].map(function (row) {
+      return filterChip("min", row[0], row[1], row[2], true);
+    }).join("");
+    return '<div class="catalog-facet" data-facet="rating">' +
+      '<span class="catalog-facet-label" id="rating-label">Rating</span>' +
+      '<div class="catalog-rating-rows">' +
+        '<div class="catalog-rating-row">' +
+          '<span class="catalog-facet-label" id="rating-from-label">Rating from</span>' +
+          '<div class="catalog-chips" role="group" aria-labelledby="rating-from-label">' + sources + "</div>" +
+        "</div>" +
+        '<div class="catalog-rating-row">' +
+          '<span class="catalog-facet-label" id="rating-min-label">At least</span>' +
+          '<div class="catalog-chips" role="group" aria-labelledby="rating-min-label">' + mins + "</div>" +
+          '<p id="rating-min-hint" class="rating-min-hint">Choose a rating source first.</p>' +
+        "</div>" +
+      "</div>" +
+    "</div>";
+  }
+  function catalogBrowseHtml(view, extra, opts) {
+    var withRating = !!(opts && opts.rating);
     return (
       '<div class="search-bar">' +
         '<input id="search" placeholder="Search your collection..." aria-label="Search games" autocomplete="off" enterkeyhint="search">' +
@@ -192405,11 +192626,13 @@
               filterChip("weight", "heavy", "Heavy", "Heavy weight") +
             "</div>" +
           "</div>" +
+          (withRating ? ratingFacetHtml() : "") +
         "</div>" +
       "</div>" +
       (extra || "") +
       '<p id="search-count" class="search-count" aria-live="polite"></p>' +
       '<p id="filter-hidden" class="filter-hidden" aria-live="polite"></p>' +
+      (withRating ? '<p id="rating-load-status" class="rating-load-status" aria-live="polite"></p>' : "") +
       '<section id="game-grid" class="grid"></section>'
     );
   }
@@ -192434,7 +192657,7 @@
         '</div>' +
         '<div id="recently-opened-list" class="recent-list"></div>' +
       '</section>' +
-      catalogBrowseHtml(collectionView);
+      catalogBrowseHtml(collectionView, "", { rating: true });
 
     mountPlayTonight();
     bindCatalogSwipe();
@@ -192481,15 +192704,17 @@
         : collectionView === "mine"
           ? " of my games"
           : " games";
-      var narrowed = !!(filter || picks.players || picks.time || picks.weight || (picks.who && picks.who.length));
+      var narrowed = !!(filter || picks.players || picks.time || picks.weight || (picks.who && picks.who.length) || picks.rate);
       if (countEl) {
         countEl.textContent = narrowed
           ? (games.length + " of " + scoped.length + (collectionView === "mine" ? "" : suffix))
           : (scoped.length + suffix);
       }
       paintPressed();
-      if (hiddenEl) {
-        hiddenEl.textContent = hiddenMissingNote(hiddenMissingCounts(scoped, picks, filter), !!(picks.best && picks.players));
+      if (hiddenEl) hiddenEl.textContent = catalogHiddenNote(scoped, picks, filter);
+      var ratingStatus = document.getElementById("rating-load-status");
+      if (ratingStatus) {
+        ratingStatus.textContent = groupRatingsFailed ? "Group ratings couldn't load, so this filter is off." : "";
       }
       if (catalogClear) catalogClear.hidden = !filtersActive(state);
       if (clearBtn) clearBtn.hidden = !filter;
@@ -192541,6 +192766,8 @@
         state.weight = "";
         state.who = [];
         state.q = "";
+        state.rate = "";
+        state.min = "";
         search.value = "";
         persistFilters();
         updateGrid("");
@@ -192556,6 +192783,7 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
       btn.addEventListener("click", function() {
+        if (btn.getAttribute("aria-disabled") === "true") return;
         var facet = btn.getAttribute("data-facet");
         var value = btn.getAttribute("data-value");
         applyFilterChip(state, facet, value);
@@ -201097,6 +201325,9 @@
     document.title = category.title + " \u00b7 Board Game Quick";
     var rows = listsCategoryRows(category, DATA);
     var state = filtersFromHash() || emptyFilters();
+    /* Lists, Play Tonight, and Game Night ignore the All Games rating fields. */
+    state.rate = "";
+    state.min = "";
     var view = collectionFromHash() || "all";
     var sort = listsSortFromHash();
     var rule = listsRuleText(category);
@@ -201197,6 +201428,8 @@
         state.weight = "";
         state.who = [];
         state.q = "";
+        state.rate = "";
+        state.min = "";
         if (search) search.value = "";
         persist();
         updateGrid();
@@ -201212,6 +201445,7 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll(".filter-chip"), function (btn) {
       btn.addEventListener("click", function () {
+        if (btn.getAttribute("aria-disabled") === "true") return;
         applyFilterChip(state, btn.getAttribute("data-facet"), btn.getAttribute("data-value"));
         persist();
         updateGrid();
