@@ -5081,11 +5081,14 @@
   max-width: 100%;
 }
 .pick-card {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 4px;
+  align-items: center;
+  position: relative;
   min-width: 0;
   max-width: 100%;
+  min-height: 88px;
   background: var(--card);
   border: 1px solid var(--hig-sep, var(--border));
   border-radius: 12px;
@@ -5093,11 +5096,12 @@
   box-sizing: border-box;
 }
 .pick-card-link {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  flex: 1 1 auto;
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  display: block;
   min-width: 0;
+  padding-left: 82px;
   color: inherit;
   text-decoration: none;
 }
@@ -5109,12 +5113,32 @@
   border-radius: 8px;
   background: var(--hig-fill, rgba(118, 118, 128, 0.12));
 }
+.pick-card > .pick-card-link > .pick-cover {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
 .pick-card-body {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
   padding-top: 2px;
+}
+.pick-card-fields {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  margin-top: 2px;
+  padding-left: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.pick-card-fields .pick-slot,
+.pick-card-fields .pick-field-link {
+  pointer-events: auto;
 }
 .pick-name,
 .pick-blurb,
@@ -5159,6 +5183,8 @@
 }
 .pick-heart {
   appearance: none;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   flex: 0 0 auto;
   align-self: center;
   width: 44px;
@@ -5172,6 +5198,60 @@
   font-size: 22px;
   line-height: 1;
   padding: 0;
+}
+.pick-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pick-mechanic > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  max-width: 100%;
+  list-style: none;
+}
+.pick-mechanic > summary::-webkit-details-marker { display: none; }
+.pick-mechanic > summary::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  margin-right: 8px;
+  border-left: 6px solid var(--muted);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.pick-mechanic[open] > summary::before {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--muted);
+  border-bottom: 0;
+}
+.pick-mechanic[open] > .pick-chips { margin-top: 6px; }
+.pick-field-link {
+  position: relative;
+  color: var(--accent, #007aff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.pick-field-link:hover,
+.pick-field-link:active {
+  color: color-mix(in srgb, var(--accent, #007aff) 72%, var(--fg));
+}
+.pick-field-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+#pick-summary:focus {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
 }
 .pick-footer {
   position: fixed;
@@ -5337,6 +5417,8 @@
 .pick-footer-btn:focus-visible,
 .pick-search input:focus-visible,
 .pick-card-link:focus-visible,
+.pick-field-link:focus-visible,
+.pick-mechanic > summary:focus-visible,
 .pick-result-link:focus-visible,
 .pick-footer-meta a:focus-visible {
   outline: 3px solid var(--brand);
@@ -202232,7 +202314,7 @@
     if (!who.length) who = ["Cody"];
     var next = new URLSearchParams();
     next.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
-    ["players", "time", "difficulty", "kind", "q", "picks", "voter"].forEach(function (key) {
+    ["players", "time", "difficulty", "kind", "mechanic", "best", "q", "picks", "voter"].forEach(function (key) {
       var value = params.get(key);
       if (value) next.set(key, value);
     });
@@ -202342,6 +202424,243 @@
     "honors-end": 1,
     "tag-team-snk-arcade-legends": 1
   };
+  /* picker-drill-fn:start */
+  function mechanicSlug(label) {
+    return String(label || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function pickBestCounts(text) {
+    var raw = String(text == null ? "" : text).trim();
+    if (!raw || /^(none|varies|n\/a|unknown|\u2014|-)$/i.test(raw)) return null;
+    var nums = raw.match(/\d+/g);
+    if (!nums || !nums.length) return null;
+    var values = nums.map(function (part) { return parseInt(part, 10); });
+    if (values.some(function (n) { return !isFinite(n); })) return null;
+    var orList = /\bor\b/i.test(raw) && !/(\+|or more|and up)/i.test(raw);
+    if (orList) return values;
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    if (max < min) return null;
+    var list = [];
+    var hi = max - min > 40 ? min + 40 : max;
+    for (var n = min; n <= hi; n++) list.push(n);
+    return list;
+  }
+  function pickMinuteBucket(min, max) {
+    if (!(typeof min === "number" && typeof max === "number" && min <= max)) return "";
+    if (min < 30) return "under30";
+    if (max >= 30 && min <= 60) return "30-60";
+    if (max >= 60 && min <= 120) return "60-120";
+    if (max >= 120) return "120";
+    return "";
+  }
+  /* picker-drill-fn:end */
+  function pickerMechanicLabels() {
+    var seen = {};
+    var list = [];
+    Object.keys(DATA).forEach(function (slug) {
+      var game = DATA[slug];
+      var label = game && game.picker && game.picker.mechanic ? String(game.picker.mechanic).trim() : "";
+      if (!label || seen[label]) return;
+      seen[label] = true;
+      list.push(label);
+    });
+    list.sort(function (a, b) {
+      return String(a).localeCompare(String(b), undefined, { sensitivity: "base" });
+    });
+    return list;
+  }
+  function mechanicLabelForSlug(slug) {
+    var wanted = String(slug || "").trim().toLowerCase();
+    if (!wanted) return "";
+    var labels = pickerMechanicLabels();
+    for (var i = 0; i < labels.length; i++) {
+      if (mechanicSlug(labels[i]) === wanted) return labels[i];
+    }
+    return "";
+  }
+  function pickTimeBucket(game) {
+    var minutes = playMinutes(game, 0);
+    if (!minutes) return "";
+    return pickMinuteBucket(minutes.min, minutes.max);
+  }
+  function pickBestText(game) {
+    var picker = game && game.picker;
+    if (picker && picker.best != null && String(picker.best).trim() && !blankFacet(picker.best)) return String(picker.best).trim();
+    var poll = game && game.playerPoll && game.playerPoll.best;
+    if (poll != null && String(poll).trim() && !blankFacet(poll)) return String(poll).trim();
+    return "";
+  }
+  function pickBestFit(text, players) {
+    var raw = String(text == null ? "" : text).trim();
+    if (!raw || blankFacet(raw) || !playerSpan(raw)) return "missing";
+    var counts = pickBestCounts(raw);
+    if (!counts) return "missing";
+    var orList = /\bor\b/i.test(raw) && !/(\+|or more|and up)/i.test(raw);
+    if (!orList) {
+      var span = playerSpan(raw);
+      if (!span) return "missing";
+      return countIncluded(span, players) ? "match" : "miss";
+    }
+    if (String(players) === "7") return counts.some(function (n) { return n >= 7; }) ? "match" : "miss";
+    var n = parseInt(players, 10);
+    return counts.indexOf(n) !== -1 ? "match" : "miss";
+  }
+  function pickHref(state) {
+    var params = new URLSearchParams();
+    if (state.who && state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
+    if (state.players) params.set("players", state.players);
+    if (state.best && state.players) params.set("best", "1");
+    if (state.time) params.set("time", state.time);
+    if (state.difficulty) params.set("difficulty", state.difficulty);
+    if (state.kind) params.set("kind", state.kind);
+    if (state.mechanic) params.set("mechanic", state.mechanic);
+    if (state.q) params.set("q", state.q);
+    if (state.urlPicks && state.picks && state.picks.length) params.set("picks", state.picks.join(","));
+    var qs = params.toString();
+    return "#/pick" + (qs ? "?" + qs : "");
+  }
+  function copyPickDrillState(state) {
+    return {
+      who: (state.who || []).slice(),
+      players: state.players || "",
+      best: !!state.best,
+      time: state.time || "",
+      difficulty: state.difficulty || "",
+      kind: state.kind || "",
+      mechanic: state.mechanic || "",
+      q: state.q || "",
+      picks: (state.picks || []).slice(),
+      urlPicks: !!state.urlPicks,
+      shortlist: !!state.shortlist
+    };
+  }
+  function applyPickField(state, facet, value) {
+    state.shortlist = false;
+    if (facet === "players") {
+      if (state.players === value) {
+        state.players = "";
+        state.best = false;
+      } else {
+        state.players = value;
+      }
+      return;
+    }
+    if (facet === "best") {
+      if (state.best && state.players === value) state.best = false;
+      else {
+        state.players = value;
+        state.best = true;
+      }
+      return;
+    }
+    if (facet === "time" || facet === "difficulty" || facet === "kind" || facet === "mechanic") {
+      state[facet] = state[facet] === value ? "" : value;
+    }
+  }
+  function pickFieldLink(state, facet, value, text, aria) {
+    var next = copyPickDrillState(state);
+    applyPickField(next, facet, value);
+    return '<a class="pick-field-link" data-pick-facet="' + escapeHtml(facet) + '" data-pick-value="' + escapeHtml(value) + '" href="' + escapeHtml(pickHref(next)) + '" aria-label="' + escapeHtml(aria) + '">' + escapeHtml(text) + "</a>";
+  }
+  function playerChipFor(n) {
+    if (!isFinite(n) || n < 1) return "";
+    if (n >= 7) return "7";
+    return String(n);
+  }
+  function countAria(facet, chip, written) {
+    var noun = chip === "1" ? "player" : "players";
+    var count = chip === "7" && written >= 7 ? "7 or more" : chip;
+    if (facet === "best") return "Show games best at " + count + " " + noun;
+    return "Show games for " + count + " " + noun;
+  }
+  function linkCountTokens(text, state, facet) {
+    var html = "";
+    var re = /\d+/g;
+    var last = 0;
+    var match;
+    var linked = 0;
+    while ((match = re.exec(text))) {
+      html += escapeHtml(text.slice(last, match.index));
+      var n = parseInt(match[0], 10);
+      var chip = playerChipFor(n);
+      if (chip && PLAYER_PICKS[chip] && linked < 7) {
+        html += pickFieldLink(state, facet, chip, match[0], countAria(facet, chip, n));
+        linked += 1;
+      } else {
+        html += escapeHtml(match[0]);
+      }
+      last = match.index + match[0].length;
+    }
+    html += escapeHtml(text.slice(last));
+    return html;
+  }
+  function kindIdForLabel(label) {
+    for (var i = 0; i < PICK_KIND_ROWS.length; i++) {
+      if (PICK_KIND_ROWS[i][1] === label) return PICK_KIND_ROWS[i][0];
+    }
+    return "";
+  }
+  function pickTypeHtml(game, state) {
+    var label = pickTypeLabel(game);
+    var id = kindIdForLabel(label);
+    if (!id) return escapeHtml(label);
+    return pickFieldLink(state, "kind", id, label, "Show " + label + " games");
+  }
+  function pickStyleHtml(game, state) {
+    var label = pickStyleLabel(game);
+    var id = "";
+    if (label === "Cooperative" || label === "Cooperative duo") id = "coop";
+    else if (label === "Two-player duel") id = "duel";
+    if (!id) return escapeHtml(label);
+    return pickFieldLink(state, "kind", id, label, "Show " + label + " games");
+  }
+  function pickMechanicHtml(game, state) {
+    var label = pickMechanicSlot(game);
+    if (!label || label === "\u2014") return escapeHtml(label || "\u2014");
+    return pickFieldLink(state, "mechanic", mechanicSlug(label), label, "Show games with mechanic " + label);
+  }
+  function pickTimeHtml(game, state) {
+    var label = pickTimeSlot(game);
+    var bucket = pickTimeBucket(game);
+    if (!bucket || !label || label === "\u2014") return escapeHtml(label || "\u2014");
+    var around = String(label).replace(/\bmin\b/ig, "minutes");
+    return pickFieldLink(state, "time", bucket, label, "Show games around " + around);
+  }
+  function pickDifficultyHtml(game, state) {
+    var text = pickOneDecimal(game && game.weight);
+    var band = pickerDifficulty(game);
+    if (!text || !band) return escapeHtml(pickDifficultySlot(game));
+    var word = band === "easy" ? "easy" : band === "medium" ? "medium" : "heavy";
+    return pickFieldLink(state, "difficulty", band, "Difficulty " + text, "Show " + word + " games") + " / 5";
+  }
+  function pickCountHtml(game, state) {
+    var box = pickPlayersBox(game);
+    var playerText = box || (game && game.players ? String(game.players).trim() : "");
+    if (!playerText) return escapeHtml("Players \u2014");
+    var html = "Players " + linkCountTokens(playerText, state, "players");
+    var best = box && game.picker && game.picker.best != null ? String(game.picker.best).trim() : "";
+    if (!best) return html;
+    return html + " \u00b7 Best " + linkCountTokens(best, state, "best");
+  }
+  function pickSlotsHtml(parts) {
+    return parts.map(function (part) {
+      return '<span class="pick-slot">' + part + "</span>";
+    }).join(" \u00b7 ");
+  }
+  function revealPickList() {
+    var summary = document.getElementById("pick-summary");
+    if (summary && summary.focus) {
+      try { summary.focus({ preventScroll: true }); }
+      catch (err) { summary.focus(); }
+    }
+    var list = document.getElementById("pick-list");
+    if (!list) return;
+    var header = document.querySelector("header");
+    var bar = document.querySelector(".all-games-bar");
+    var offset = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+    var top = list.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset - 8;
+    window.scrollTo(0, top > 0 ? top : 0);
+  }
   function pickVacationEligible(game, who) {
     if (!game || !PICK_CODY_VACATION_EXCLUDE[game.slug]) return true;
     if (!who || who.indexOf("Cody") === -1) return true;
@@ -202373,16 +202692,27 @@
       if (!kinds.length) return "missing";
       return kinds.indexOf(state.kind) !== -1 ? "match" : "miss";
     }
+    if (facet === "mechanic") {
+      var mechanic = game.picker && game.picker.mechanic ? String(game.picker.mechanic).trim() : "";
+      if (!mechanic) return "missing";
+      return mechanicSlug(mechanic) === state.mechanic ? "match" : "miss";
+    }
+    if (facet === "best") {
+      if (!state.players) return "missing";
+      return pickBestFit(pickBestText(game), state.players);
+    }
     return "match";
   }
   function pickHiddenNote(games, state) {
     var facets = [];
     if (state.players) facets.push("players");
+    if (state.best && state.players) facets.push("best");
     if (state.time) facets.push("time");
     if (state.difficulty) facets.push("difficulty");
     if (state.kind) facets.push("kind");
+    if (state.mechanic) facets.push("mechanic");
     if (!facets.length) return "";
-    var counts = { games: 0, players: 0, time: 0, difficulty: 0, kind: 0 };
+    var counts = { games: 0, players: 0, best: 0, time: 0, difficulty: 0, kind: 0, mechanic: 0 };
     games.forEach(function (game) {
       if (!pickVacationEligible(game, state.who)) return;
       if (!textHits(game, state.q)) return;
@@ -202401,9 +202731,11 @@
     if (!counts.games) return "";
     var reasons = [];
     if (counts.players) reasons.push("player count");
+    if (counts.best) reasons.push("best player count");
     if (counts.time) reasons.push("play time");
     if (counts.difficulty) reasons.push("difficulty");
     if (counts.kind) reasons.push("kind of game");
+    if (counts.mechanic) reasons.push("mechanic");
     if (!reasons.length) return "";
     var noun = counts.games === 1 ? "1 game hidden" : counts.games + " games hidden";
     var why = reasons.length === 1
@@ -202418,34 +202750,48 @@
     if (!ownersHit(game, state.who)) return false;
     if (!textHits(game, state.q)) return false;
     if (state.players && pickFacetFit(game, "players", state) !== "match") return false;
+    if (state.best && state.players && pickFacetFit(game, "best", state) !== "match") return false;
     if (state.time && pickFacetFit(game, "time", state) !== "match") return false;
     if (state.difficulty && pickFacetFit(game, "difficulty", state) !== "match") return false;
     if (state.kind && pickFacetFit(game, "kind", state) !== "match") return false;
+    if (state.mechanic && pickFacetFit(game, "mechanic", state) !== "match") return false;
     return true;
   }
   function pickByName(a, b) {
     return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
   }
-  function pickChip(facet, value, label, aria, pressed) {
-    return '<button type="button" class="pick-chip" data-pick-facet="' + facet + '" data-pick-value="' + escapeHtml(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(aria) + '">' + escapeHtml(label) + "</button>";
+  function pickChip(facet, value, label, aria, pressed, disabled) {
+    return '<button type="button" class="pick-chip" data-pick-facet="' + facet + '" data-pick-value="' + escapeHtml(value) + '" aria-pressed="' + (pressed && !disabled ? "true" : "false") + '"' + (disabled ? " disabled" : "") + ' aria-label="' + escapeHtml(aria) + '">' + escapeHtml(label) + "</button>";
   }
-  function pickCard(game, saved) {
-    var tags = [pickTypeLabel(game), pickStyleLabel(game), pickMechanicSlot(game), pickTimeSlot(game)];
-    var ratings = [pickDifficultySlot(game), pickRatingSlot(game), pickCountSlot(game)];
+  function pickCard(game, saved, state) {
+    state = state || {};
     var blurb = pickBlurbText(game);
     var heart = saved
       ? "Remove " + game.name + " from your list"
       : "Save " + game.name + " to your list";
+    var tags = pickSlotsHtml([
+      pickTypeHtml(game, state),
+      pickStyleHtml(game, state),
+      pickMechanicHtml(game, state),
+      pickTimeHtml(game, state)
+    ]);
+    var ratings = pickSlotsHtml([
+      pickDifficultyHtml(game, state),
+      escapeHtml(pickRatingSlot(game)),
+      pickCountHtml(game, state)
+    ]);
     return '<article class="pick-card" data-pick-slug="' + escapeHtml(game.slug) + '">' +
       '<a class="pick-card-link" href="' + escapeHtml(gamePath(game.slug)) + '">' +
         '<img class="pick-cover" alt="" width="72" height="72" loading="lazy" decoding="async" src="' + escapeHtml(coverUrl(game.slug)) + '">' +
         '<span class="pick-card-body">' +
           '<span class="pick-name" title="' + escapeHtml(game.name) + '">' + escapeHtml(game.name) + "</span>" +
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
-          '<span class="pick-meta pick-tags">' + pickMetaHtml(tags) + "</span>" +
-          '<span class="pick-meta pick-ratings">' + pickMetaHtml(ratings) + "</span>" +
         "</span>" +
       "</a>" +
+      '<div class="pick-card-fields">' +
+        '<span class="pick-meta pick-tags">' + tags + "</span>" +
+        '<span class="pick-meta pick-ratings">' + ratings + "</span>" +
+      "</div>" +
       '<button type="button" class="pick-heart" data-pick-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + escapeHtml(heart) + '">' +
         (saved ? "\u2665" : "\u2661") +
       "</button>" +
@@ -202633,16 +202979,21 @@
     var time = String(params.get("time") || "");
     var difficulty = String(params.get("difficulty") || "");
     var kind = String(params.get("kind") || "");
+    var mechanic = mechanicLabelForSlug(params.get("mechanic"));
     var pendingVote = parsePickerVote(params, pickerKnownSlug);
     var fromUrl = !pendingVote && params.has("picks");
     var stored = picksWrittenForVisitor(params, readStoredPicks(), pickerKnownSlug);
     var remembered = readVoterNames(localStorage);
+    players = PLAYER_PICKS[players] ? players : "";
+    var best = String(params.get("best") || "") === "1" && !!players;
     return {
       who: who,
-      players: PLAYER_PICKS[players] ? players : "",
+      players: players,
+      best: best,
       time: TIME_PICKS[time] ? time : "",
       difficulty: PICK_DIFFICULTY[difficulty] ? difficulty : "",
       kind: PICK_KIND_LABEL[kind] ? kind : "",
+      mechanic: mechanic ? mechanicSlug(mechanic) : "",
       q: String(params.get("q") || ""),
       picks: fromUrl ? parsePickSlugs(params.get("picks")) : stored,
       shortlist: fromUrl,
@@ -202650,21 +203001,12 @@
       voterName: remembered.length ? remembered[0] : ""
     };
   }
-  function writePickHash(state) {
-    var params = new URLSearchParams();
-    if (state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
-    if (state.players) params.set("players", state.players);
-    if (state.time) params.set("time", state.time);
-    if (state.difficulty) params.set("difficulty", state.difficulty);
-    if (state.kind) params.set("kind", state.kind);
-    if (state.q) params.set("q", state.q);
-    if (state.urlPicks && state.picks.length) {
-      params.set("picks", state.picks.join(","));
-    }
-    var nextHash = "#/pick?" + params.toString();
+  function writePickHash(state, mode) {
+    var nextHash = pickHref(state);
     var next = window.location.pathname + window.location.search + nextHash;
     if ((window.location.pathname + window.location.search + window.location.hash) !== next) {
-      history.replaceState(null, "", next);
+      if (mode === "push") history.pushState(null, "", next);
+      else history.replaceState(null, "", next);
     }
   }
   /* vacation-votes:start */
@@ -203372,9 +203714,15 @@
         var value = btn.getAttribute("data-pick-value") || "";
         var on = false;
         if (facet === "who") on = state.who.indexOf(value) !== -1;
-        else on = (state[facet] || "") === value;
+        else if (facet === "best") {
+          var locked = !state.players;
+          btn.disabled = locked;
+          on = !!state.best && !locked;
+        } else on = (state[facet] || "") === value;
         btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      var mechanicBox = document.getElementById("pick-mechanic");
+      if (mechanicBox && state.mechanic) mechanicBox.open = true;
       var search = document.getElementById("pick-q");
       if (search && document.activeElement !== search && search.value !== state.q) search.value = state.q;
       var note = document.getElementById("pick-hidden");
@@ -203387,7 +203735,7 @@
         } else {
           var saved = {};
           state.picks.forEach(function (slug) { saved[slug] = true; });
-          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug]); }).join("");
+          list.innerHTML = games.map(function (game) { return pickCard(game, !!saved[game.slug], state); }).join("");
         }
       }
       var count = document.getElementById("pick-count");
@@ -203433,6 +203781,10 @@
     var kindRows = [["", "Any", "Any kind of game"]].concat(PICK_KIND_ROWS.map(function (row) {
       return [row[0], row[1], row[1]];
     }));
+    var mechanicRows = [["", "Any", "Any mechanic"]].concat(pickerMechanicLabels().map(function (label) {
+      return [mechanicSlug(label), label, label];
+    }));
+    var bestChip = pickChip("best", "1", "Best at this count", "Best at this count", !!state.best && !!state.players, !state.players);
     var voterValue = cleanVoterName(state.voterName);
     var recentNames = readVoterNames(localStorage).filter(function (name) {
       return name.toLowerCase() !== voterValue.toLowerCase();
@@ -203442,7 +203794,7 @@
     }).join("");
     appEl.innerHTML =
       '<article class="pick-page" id="pick-page">' +
-        '<h2 class="title">Find a game to play</h2>' +
+        '<h2 class="title" id="pick-summary" tabindex="-1">Find a game to play</h2>' +
         '<p class="pick-lead" id="pick-lead">Heart the games you\'d like to try. Save them with your first name so everyone can see the results.</p>' +
         '<p id="pick-live-summary" class="pick-live-summary"></p>' +
         '<p id="pick-vote-final" hidden>Final</p>' +
@@ -203457,7 +203809,7 @@
         "</div>" +
         '<div class="pick-facet">' +
           '<span class="pick-label" id="pick-players-label">Players</span>' +
-          '<div class="pick-chips" role="group" aria-labelledby="pick-players-label">' + rows("players", playerRows) + "</div>" +
+          '<div class="pick-chips" role="group" aria-labelledby="pick-players-label">' + rows("players", playerRows) + bestChip + "</div>" +
         "</div>" +
         '<div class="pick-facet">' +
           '<span class="pick-label" id="pick-time-label">Time</span>' +
@@ -203471,6 +203823,10 @@
           '<span class="pick-label" id="pick-kind-label">Kind of game</span>' +
           '<div class="pick-chips" role="group" aria-labelledby="pick-kind-label">' + rows("kind", kindRows) + "</div>" +
         "</div>" +
+        '<details class="pick-facet pick-mechanic" id="pick-mechanic"' + (state.mechanic ? " open" : "") + ">" +
+          '<summary class="pick-label" id="pick-mechanic-label">Mechanic</summary>' +
+          '<div class="pick-chips" role="group" aria-labelledby="pick-mechanic-label">' + rows("mechanic", mechanicRows) + "</div>" +
+        "</details>" +
         '<label class="pick-search" for="pick-q">Search' +
           '<input id="pick-q" type="search" value="' + escapeHtml(state.q) + '" autocomplete="off" enterkeyhint="search" aria-label="Search games">' +
         "</label>" +
@@ -203497,6 +203853,17 @@
     var page = document.getElementById("pick-page");
     if (!page) return;
     page.addEventListener("click", function (event) {
+      var field = event.target.closest ? event.target.closest("a.pick-field-link") : null;
+      if (field && page.contains(field)) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        applyPickField(state, field.getAttribute("data-pick-facet") || "", field.getAttribute("data-pick-value") || "");
+        writePickHash(state, "push");
+        paint();
+        revealPickList();
+        return;
+      }
       var heart = event.target.closest ? event.target.closest("[data-pick-heart]") : null;
       if (heart && page.contains(heart)) {
         event.preventDefault();
@@ -203559,8 +203926,12 @@
         if (index === -1) names.push(value);
         else names.splice(index, 1);
         state.who = cleanWho(names);
-      } else if (facet === "players" || facet === "time" || facet === "difficulty" || facet === "kind") {
+      } else if (facet === "best") {
+        if (!state.players) return;
+        state.best = !state.best;
+      } else if (facet === "players" || facet === "time" || facet === "difficulty" || facet === "kind" || facet === "mechanic") {
         state[facet] = state[facet] === value ? "" : value;
+        if (facet === "players" && !state.players) state.best = false;
       } else return;
       writePickHash(state);
       paint();
