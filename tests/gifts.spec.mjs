@@ -193,8 +193,8 @@ test("approved friends edit a list, claim it, and hide claims from the owner", a
     }
   }), { hint: true });
   await page.goto("/#/gifts");
-  await expect(page.locator(".all-games-bar a.gifts-entry")).toHaveText("Gift lists");
-  await expect(page.locator(".all-games-bar a.gifts-entry")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".all-games-bar a.gifts-entry")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar")).not.toContainText("Gift lists");
   await expect(page.locator("h2", { hasText: "Mina's list" })).toBeVisible();
   await expect(page.locator(".gifts-empty")).toContainText("You haven't added anything yet.");
   await expect(page.locator("a.gifts-person", { hasText: "Nia" })).toContainText("No list yet");

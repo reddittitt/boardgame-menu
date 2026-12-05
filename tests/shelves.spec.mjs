@@ -325,7 +325,8 @@ test("friends' shelves keep real games, ignore junk, and cache the read", async 
   await page.getByRole("button", { name: "All shelves" }).click();
   await page.locator(".all-games-bar a.home").click();
   await expect(page.locator("#search")).toBeVisible();
-  await page.locator(".all-games-bar a.shelves-entry").click();
+  await expect(page.locator(".all-games-bar a.shelves-entry")).toHaveCount(0);
+  await page.evaluate(function () { window.location.hash = "#/shelves"; });
   await expect(page.locator(".shelves-person-name").nth(2)).toHaveText("Nia");
   expect(await logOf(page, "getDocs")).toHaveLength(1);
   await page.getByRole("button", { name: "Refresh" }).click();
@@ -367,7 +368,8 @@ test("shelves fit the phone widths and stay readable in every theme", async func
     allowlist: { approved: true, firstName: "Mina" }
   }), { hint: true });
   await page.goto("/#/shelves");
-  await expect(page.locator(".all-games-bar a.shelves-entry")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".all-games-bar a.shelves-entry")).toHaveCount(0);
+  await expect(page.locator(".shelves-page h1").first()).toHaveText("Shelves");
   fs.mkdirSync(shotDir, { recursive: true });
   for (const width of [320, 360, 390, 768, 1280]) {
     await page.setViewportSize({ width: width, height: 800 });

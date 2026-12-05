@@ -225,7 +225,8 @@ test("an approved friend with no import sees the catalog profile only", async fu
   await expect(page.locator("#stats-plays, #stats-spend, #stats-shame")).toHaveCount(0);
   await expect(page.locator("#stats-empty")).toHaveText("No play or spend data imported yet.");
   await expect(page.locator("label[for='stats-import-file']")).toHaveText("Import my plays and prices");
-  await expect(page.locator(".all-games-bar a.stats-entry")).toHaveText("Stats");
+  await expect(page.locator(".all-games-bar a.stats-entry")).toHaveCount(0);
+  await expect(page.locator(".all-games-bar")).not.toContainText("Stats");
   assertNoOwners(await textWithoutLinks(page, "#stats-profile"));
   await page.getByRole("button", { name: "My games", exact: true }).click();
   await expect(page).toHaveURL(/#\/stats\?collection=mine/);

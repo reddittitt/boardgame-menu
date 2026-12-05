@@ -117,6 +117,7 @@
   }
 
   function syncNav(approved) {
+    if (window.BGQ_HIDE_ACCOUNT_NAV) approved = false;
     var bar = document.querySelector(".all-games-bar");
     if (!bar) return;
     var link = bar.querySelector("a.shelves-entry");
