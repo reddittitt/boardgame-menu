@@ -42,6 +42,7 @@ var SHELL_FILES = [
   "./expansion-guides.json",
   "./components.json",
   "./selection.mjs",
+  "./rating-filter.mjs",
   "./auth.js",
   "./auth-core.mjs",
   "./auth-config.mjs",
