@@ -555,7 +555,8 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  for (const slug of ["jibber-jabble", "just-one", "so-clover", "magical-athlete-second-wind", "mythic-mischief"]) {
+  await expect(page.locator('[data-pick-slug="jibber-jabble"]')).toHaveCount(0);
+  for (const slug of ["just-one", "so-clover", "magical-athlete-second-wind", "mythic-mischief"]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(1);
   }
   await expect(page.locator('[data-pick-slug="mythic-mischief-appendix-a"]')).toHaveCount(0);
@@ -576,7 +577,7 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator(".pick-card")).toHaveCount(166);
+  await expect(page.locator(".pick-card")).toHaveCount(165);
   const tags = await page.locator(".pick-tags").allTextContents();
   expect(tags).toHaveLength(166);
   for (const line of tags) {
@@ -931,7 +932,7 @@ test("an old send-back link does not add a vote", async function ({ page }) {
 
 test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(166);
+  await expect(page.locator(".pick-card")).toHaveCount(165);
   const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
     return cards.map(function (card) {
       function text(sel) {
@@ -1026,7 +1027,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(166);
+  await expect(page.locator(".pick-card")).toHaveCount(165);
   const layout = await page.evaluate(function () {
     var problems = [];
     var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));

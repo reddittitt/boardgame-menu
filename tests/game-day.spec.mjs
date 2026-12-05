@@ -126,9 +126,10 @@ async function waitForList(page) {
     const count = document.getElementById("search-count");
     const grid = document.getElementById("game-grid");
     if (!count || !grid) return false;
+    const split = (count.textContent || "").match(/(\d+)\s+owned,\s+(\d+)\s+preordered/);
     const match = (count.textContent || "").match(/^(\d+)/);
-    if (!match) return false;
-    const shown = Number(match[1]);
+    if (!split && !match) return false;
+    const shown = split ? Number(split[1]) + Number(split[2]) : Number(match[1]);
     const cards = grid.querySelectorAll("a.card").length;
     const empty = grid.querySelector(".empty-note");
     return empty ? shown === 0 : cards === shown;
