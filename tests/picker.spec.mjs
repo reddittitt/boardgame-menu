@@ -34,7 +34,8 @@ const PICK_RATING_DASH = new Set([
   "explorers-of-navoria",
   "finspan",
   "fractured-sky",
-  "parks-europe"
+  "parks-europe",
+  "radlands"
 ]);
 
 function sentenceParts(text) {

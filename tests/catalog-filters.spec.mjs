@@ -267,7 +267,7 @@ test("Any keeps games that are missing a value, and a note counts the ones a fil
   await expect(card(page, "sea-salt-and-paper")).toHaveCount(0);
   await expect(card(page, "azul")).toHaveCount(1);
   await expect(card(page, "suburbia")).toHaveCount(0);
-  await expect(page.locator("#filter-hidden")).toHaveText("23 games hidden (no weight)");
+  await expect(page.locator("#filter-hidden")).toHaveText("24 games hidden (no weight)");
 
   await page.getByLabel("Search games").fill("sea salt");
   await waitForList(page);
@@ -281,13 +281,13 @@ test("Any keeps games that are missing a value, and a note counts the ones a fil
   await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
   await waitForList(page);
-  await expect(page.locator("#filter-hidden")).toHaveText("11 games hidden (no play time or weight)");
+  await expect(page.locator("#filter-hidden")).toHaveText("12 games hidden (no play time or weight)");
   await expect(page.locator("#filter-summary")).toHaveText("2 players · Under 30 min · Light");
 
   await page.getByRole("button", { name: "Cody’s games", exact: true }).click();
   await waitForList(page);
   const note = page.locator("#filter-hidden");
-  await expect(note).toHaveText("6 games hidden (no weight)");
+  await expect(note).toHaveText("7 games hidden (no weight)");
   await expect(note).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
   await expect(page.locator("#game-grid")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
   await expect(page).toHaveURL(/players=2/);
@@ -298,7 +298,7 @@ test("Any keeps games that are missing a value, and a note counts the ones a fil
   await page.reload();
   await waitForList(page);
   await expect(page.locator("#filter-summary")).toHaveText("2 players · Under 30 min · Light · Cody");
-  await expect(note).toHaveText("6 games hidden (no weight)");
+  await expect(note).toHaveText("7 games hidden (no weight)");
   await expect(page.locator("#filter-hidden")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
 });
 
@@ -391,7 +391,7 @@ test("phone screenshots of Any and the hidden-count note", async ({ page }, test
   await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
   await waitForList(page);
-  await expect(page.locator("#filter-hidden")).toHaveText("11 games hidden (no play time or weight)");
+  await expect(page.locator("#filter-hidden")).toHaveText("12 games hidden (no play time or weight)");
   await page.locator("#filter-hidden").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(dir, "filters-hidden-note-phone.png") });
   await page.locator("#filter-toggle").click();

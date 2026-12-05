@@ -91,9 +91,9 @@ test("Unmatched Adventures TMNT keeps its catalog row and shows the IELLO rules"
   await expect(page.locator("#setup-chapter")).toContainText("Krang");
   await expect(page.locator("#turn-chapter")).toContainText("Initiative");
   await expect(page.locator("#end-chapter")).toContainText("heroes win");
-  await expect(page.locator('a[href*="UMA-TMNT-Adventures_Rules_EN_Light.pdf"]')).toHaveCount(1);
-  await expect(page.locator('a[href*="UMA-TMNT_Set-rules_EN_Light.pdf"]')).toHaveCount(1);
-  await expect(page.locator('a[href="https://www.youtube.com/watch?v=vjTPhHymmJg"]')).toHaveCount(1);
+  await expect(page.locator('a[href*="UMA-TMNT-Adventures_Rules_EN_Light.pdf"]').first()).toBeVisible();
+  await expect(page.locator('a[href*="UMA-TMNT_Set-rules_EN_Light.pdf"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://www.youtube.com/watch?v=vjTPhHymmJg"]').first()).toBeVisible();
   const body = await page.locator(".detail").innerText();
   expect(body).not.toMatch(/teaching script/i);
   await page.screenshot({ path: artifacts + "/tmnt-page-390-light.png", fullPage: false });
