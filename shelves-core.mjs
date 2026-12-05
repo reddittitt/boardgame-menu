@@ -150,6 +150,15 @@ export function catalogMatch(games, query) {
   return null;
 }
 
+function seedOwners(game) {
+  /* Same rule as BGQPreordered.playOwners: a preordered game is not Cody's to seed. */
+  var owners = game && Array.isArray(game.owners) ? game.owners.slice() : [];
+  if (game && game.preordered) {
+    return owners.filter(function (owner) { return owner !== "Cody"; });
+  }
+  return owners;
+}
+
 export function seedFromOwners(name, games) {
   if (OWNER_NAMES.indexOf(name) === -1) return [];
   var source = arguments.length > 1 ? games : catalogGames;
@@ -159,7 +168,7 @@ export function seedFromOwners(name, games) {
   var i;
   for (i = 0; i < source.length; i++) {
     var game = source[i];
-    if (!game || !Array.isArray(game.owners) || game.owners.indexOf(name) === -1) continue;
+    if (!game || seedOwners(game).indexOf(name) === -1) continue;
     var id = Number(game.bggId);
     if (!Number.isFinite(id) || Math.floor(id) !== id || seen[id]) continue;
     seen[id] = true;

@@ -475,8 +475,31 @@
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
     }
 
+    function playOwners(game) {
+      if (window.BGQPreordered && typeof window.BGQPreordered.playOwners === "function") {
+        return window.BGQPreordered.playOwners(game);
+      }
+      var owners = game && Array.isArray(game.owners) ? game.owners.slice() : [];
+      if (game && game.preordered) {
+        return owners.filter(function (name) { return name !== "Cody"; });
+      }
+      return owners;
+    }
+    function choosable(game) {
+      var owners = playOwners(game);
+      if (state.who.length) {
+        var i;
+        for (i = 0; i < state.who.length; i++) {
+          if (owners.indexOf(state.who[i]) !== -1) return true;
+        }
+        return false;
+      }
+      if (game && game.preordered && !owners.length) return false;
+      return true;
+    }
     function fits(game) {
       if (!game) return false;
+      if (!choosable(game)) return false;
       if (state.players) {
         if (!ctx.countIncluded(ctx.playerSpan(game.players), state.players)) return false;
       }
@@ -498,14 +521,6 @@
         if (idx < from || idx > to) return false;
       }
       if (!kidsAllows(game, state.kids, catalogHasAge)) return false;
-      if (state.who.length) {
-        var owners = game.owners || [];
-        var hit = false;
-        for (var i = 0; i < state.who.length; i++) {
-          if (owners.indexOf(state.who[i]) !== -1) hit = true;
-        }
-        if (!hit) return false;
-      }
       return true;
     }
 
@@ -672,6 +687,9 @@
               '<button type="button" class="gn-btn" id="gn-clear"' + (state.games.length ? "" : " hidden") + ">Clear nominees</button>" +
             "</div>" +
             '<p id="gn-suggest-note" class="gn-note gn-status" role="status"></p>' +
+            ((!window.BGQPreordered || (typeof window.BGQPreordered.failed === "function" && window.BGQPreordered.failed()))
+              ? '<p id="gn-preordered-status" class="gn-note" role="status" aria-live="polite">Preordered status couldn\'t load</p>'
+              : "") +
             '<p id="gn-dropped" class="gn-note"' + (dropped ? "" : " hidden") + "></p>" +
             '<ul id="gn-nominee-list" class="gn-list"></ul>' +
             (typeof ctx.packForNight === "function"
@@ -884,6 +902,9 @@
       var pool = ctx.games.filter(function (game) {
         if (state.games.indexOf(game.slug) !== -1) return false;
         if (!q) return fits(game);
+        /* Search can still show a game outside tonight's filters. A preorder
+           nobody selected actually owns stays out of the pool. */
+        if (game.preordered && !choosable(game)) return false;
         if (String(game.name || "").toLowerCase().indexOf(q) !== -1) return true;
         if (!Array.isArray(game.aliases)) return false;
         return game.aliases.some(function (name) {

@@ -317,6 +317,9 @@
         bggId: game.bggId == null || game.bggId === "" ? "" : String(game.bggId),
         owners: resolveOwners(game, map)
       };
+      var preApi = root.BGQPreordered;
+      var preOk = !!(preApi && typeof preApi.has === "function" && !(typeof preApi.failed === "function" && preApi.failed()));
+      row.preordered = !!(preOk && preApi.has(row.bggId));
       if (Object.prototype.hasOwnProperty.call(game, "group")) row.group = game.group;
       if (Object.prototype.hasOwnProperty.call(game, "mine")) row.mine = game.mine;
       if (game.cover) row.cover = String(game.cover);
@@ -350,8 +353,19 @@
     return false;
   }
 
+  function playOwners(game) {
+    if (root.BGQPreordered && typeof root.BGQPreordered.playOwners === "function") {
+      return root.BGQPreordered.playOwners(game);
+    }
+    var owners = game && Array.isArray(game.owners) ? game.owners.slice() : [];
+    if (game && game.preordered) {
+      return owners.filter(function (name) { return name !== "Cody"; });
+    }
+    return owners;
+  }
+
   function ballotOwnerMatch(game, selected) {
-    var owners = game && Array.isArray(game.owners) ? game.owners : [];
+    var owners = playOwners(game);
     var list = Array.isArray(selected) ? selected : [];
     var i;
     for (i = 0; i < list.length; i++) {
@@ -1392,6 +1406,7 @@
         '<p class="gd-field" id="gd-vote-size-label">Table size</p>' +
         '<div class="gd-choices" role="group" aria-labelledby="gd-vote-size-label">' + sizes + "</div>" +
         '<label class="gd-field">Search games <input id="gd-vote-search" type="search" maxlength="80" autocomplete="off" value="' + escapeHtml(vote.query) + '"></label>' +
+        preorderedStatusHtml() +
         ballotHtml() +
         voteErrorHtml() +
         countsHtml() +
@@ -2943,8 +2958,17 @@
     el.hidden = navigator.onLine !== false;
   }
 
+  function preorderedStatusHtml() {
+    var api = root.BGQPreordered;
+    if (api && !(typeof api.failed === "function" && api.failed())) return "";
+    return '<p id="gd-preordered-status" class="gd-muted" role="status" aria-live="polite">Preordered status couldn\'t load</p>';
+  }
+
   function loadCatalog() {
-    return fetch("./index.html", { credentials: "same-origin" }).then(function (res) {
+    var ready = root.BGQPreordered && root.BGQPreordered.ready ? root.BGQPreordered.ready : Promise.resolve();
+    return ready.catch(function () {}).then(function () {
+      return fetch("./index.html", { credentials: "same-origin" });
+    }).then(function (res) {
       if (!res.ok) throw new Error("catalog");
       return res.text();
     }).then(function (html) {

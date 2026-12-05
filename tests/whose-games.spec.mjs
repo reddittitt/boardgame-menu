@@ -9,9 +9,10 @@ async function waitForList(page) {
     const count = document.getElementById("search-count");
     const grid = document.getElementById("game-grid");
     if (!count || !grid) return false;
+    const split = (count.textContent || "").match(/(\d+)\s+owned,\s+(\d+)\s+preordered/);
     const match = (count.textContent || "").match(/^(\d+)/);
-    if (!match) return false;
-    const shown = Number(match[1]);
+    if (!split && !match) return false;
+    const shown = split ? Number(split[1]) + Number(split[2]) : Number(match[1]);
     const cards = grid.querySelectorAll("a.card").length;
     const empty = grid.querySelector(".empty-note");
     return empty ? shown === 0 : cards === shown;
@@ -29,6 +30,8 @@ function card(page, slug) {
 }
 
 function leadingCount(text) {
+  const split = String(text || "").match(/(\d+)\s+owned,\s+(\d+)\s+preordered/);
+  if (split) return Number(split[1]) + Number(split[2]);
   const match = String(text || "").match(/^(\d+)/);
   return match ? Number(match[1]) : -1;
 }
@@ -36,7 +39,7 @@ function leadingCount(text) {
 test("whose games is a union filter and stays off the game page", async ({ page }) => {
   await page.goto("/#/");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("783 games");
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(783);
 
   await page.locator('.collection-filter button[data-collection="mine"]').click();
   await waitForList(page);
@@ -85,7 +88,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.getByRole("button", { name: "Zeek’s games", exact: true }).click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("189 of 783 games");
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(189);
   await expect(card(page, "jibber-jabble")).toHaveCount(1);
   await expect(card(page, "just-one")).toHaveCount(1);
   await expect(card(page, "so-clover")).toHaveCount(1);
@@ -97,7 +100,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.locator("#catalog-clear").click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("783 games");
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(783);
   await expect(page).not.toHaveURL(/who=/);
 
   await page.locator('.collection-filter button[data-collection="group"]').click();

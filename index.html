@@ -671,6 +671,65 @@
     color:var(--muted);
     font-size:0.85rem;
   }
+  .catalog-split {
+    display:block;
+    min-width:0;
+    max-width:100%;
+  }
+  .catalog-section {
+    min-width:0;
+    max-width:100%;
+  }
+  .catalog-section + .catalog-section { margin-top:22px; }
+  .catalog-section-title {
+    margin:0 2px 8px;
+    font-size:1.15rem;
+    line-height:1.3;
+    color:var(--fg);
+  }
+  .catalog-section-count {
+    color:var(--muted);
+    font-weight:650;
+  }
+  .catalog-preordered-note,
+  .preordered-note,
+  .preordered-status {
+    margin:0 2px 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+    line-height:1.4;
+  }
+  .preordered-status:empty { display:none; }
+  .preordered-badge {
+    display:inline-block;
+    margin:0 0 0 8px;
+    padding:1px 8px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--bg);
+    color:var(--fg);
+    font-size:0.72rem;
+    font-weight:700;
+    line-height:1.6;
+    letter-spacing:0.01em;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .title-row {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    max-width:100%;
+  }
+  .title-row .title { margin:0.2rem 0 0.35rem; }
+  .title-row .preordered-badge { margin:0; }
+  .detail-head-text .preordered-note { margin:4px 0 8px; }
+  .card .preordered-badge { margin:2px 0 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .preordered-badge { transition:none; }
+  }
   .search-count:has(+ .filter-hidden:not(:empty)) { margin-bottom:2px; }
   .filter-hidden {
     margin:0 2px 12px;
@@ -190138,6 +190197,7 @@
   }
 }</script>
 
+<script src="./preordered.js"></script>
 <script src="./game-day-votes.js"></script>
 <script src="./game-night.js"></script>
 <script defer src="./auth.js"></script>
@@ -190787,6 +190847,7 @@
   var groupRatingsReady = false;
   var groupRatingsFailed = false;
   var groupRatingsPromise = null;
+  var preorderedReady = false;
   function ownersForId(bggId) {
     var map = RAW.ownersByBggId || {};
     var row = map[String(bggId || "")];
@@ -191640,13 +191701,14 @@
     });
   }
 
-  function listRow(g) {
+  function listRow(g, showPreordered) {
     var bits = [];
     if (g.players) bits.push(g.players);
     if (g.time) bits.push(g.time + " min");
     if (g.year) bits.push(g.year);
     var sub = bits.join(" \u2022 ");
     var ratingHtml = groupRatingCardHtml(g);
+    var badge = showPreordered ? '<span class="preordered-badge">Preordered</span>' : "";
     var card = (
       '<a class="card fade-in' + (ratingHtml ? " card--rated" : "") + '" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
@@ -191654,6 +191716,7 @@
         "</div>" +
         '<div class="metaWrap">' +
           "<h2>" + escapeHtml(g.name) + "</h2>" +
+          badge +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
         ratingHtml +
@@ -191828,6 +191891,52 @@
 
   var collectionView = "all";
 
+  function applyPreorderedFlags() {
+    var api = window.BGQPreordered;
+    var ok = !!(api && typeof api.has === "function" && !(typeof api.failed === "function" && api.failed()));
+    Object.keys(DATA).forEach(function (slug) {
+      var game = DATA[slug];
+      if (!game) return;
+      game.preordered = !!(ok && api.has(game.bggId));
+    });
+  }
+  function preorderedDateLabel() {
+    var api = window.BGQPreordered;
+    var raw = api && typeof api.asOf === "function" ? String(api.asOf() || "") : "";
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!match) return "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = months[parseInt(match[2], 10) - 1];
+    var day = parseInt(match[3], 10);
+    if (!month || !day) return "";
+    return month + " " + day;
+  }
+  function preorderedExplain() {
+    var when = preorderedDateLabel();
+    if (!when) return "Ordered, not here yet. Status from BoardGameGeek.";
+    return "Ordered, not here yet. Status from BoardGameGeek, as of " + when + ".";
+  }
+  function preorderedStatusText() {
+    var api = window.BGQPreordered;
+    if (!api || (typeof api.failed === "function" && api.failed())) return "Preordered status couldn't load";
+    return "";
+  }
+  function consideredOwners(who) {
+    if (who && who.length) return who;
+    if (collectionView === "mine") return ["Cody"];
+    return OWNER_NAMES.slice();
+  }
+  function inPreorderedSection(game, who) {
+    if (!game || !game.preordered) return false;
+    var considered = consideredOwners(who);
+    var owners = game.owners || [];
+    var i;
+    for (i = 0; i < considered.length; i++) {
+      if (considered[i] === "Cody") continue;
+      if (owners.indexOf(considered[i]) !== -1) return false;
+    }
+    return true;
+  }
   function inCollectionView(game, view) {
     /* Array.filter passes the index as the second argument. Only an explicit
        collection name overrides the All Games toggle. */
@@ -192109,6 +192218,26 @@
       }
       return false;
     }
+    function playOwners(game) {
+      var api = window.BGQPreordered;
+      if (api && typeof api.playOwners === "function") return api.playOwners(game);
+      var owners = game && Array.isArray(game.owners) ? game.owners.slice() : [];
+      if (game && game.preordered) {
+        return owners.filter(function (name) { return name !== "Cody"; });
+      }
+      return owners;
+    }
+    function ownersHitPlay(game, who) {
+      var owners = playOwners(game);
+      if (!who || !who.length) {
+        if (game && game.preordered && !owners.length) return false;
+        return true;
+      }
+      for (var i = 0; i < who.length; i++) {
+        if (owners.indexOf(who[i]) !== -1) return true;
+      }
+      return false;
+    }
     function textHits(game, query) {
       var filter = String(query || "").toLowerCase();
       if (!filter) return true;
@@ -192244,7 +192373,7 @@
     if (picks.time && !timeHits(playMinutes(game, parseInt(picks.players, 10) || 0), picks.time)) return false;
     var weights = tonightWeights(picks.weight);
     if (weights.length && weights.indexOf(weightBand(game.weight)) === -1) return false;
-    if (!ownersHit(game, picks.who)) return false;
+    if (!ownersHitPlay(game, picks.who)) return false;
     return true;
   }
   function tonightKey(state) {
@@ -192307,6 +192436,7 @@
       '<p class="play-tonight-actions"><button type="button" id="play-tonight-shuffle">Shuffle</button>' +
       '<button type="button" id="play-tonight-pick">Pick a first player</button></p>' +
       '<p id="play-tonight-note" class="play-tonight-note">Pick a player count and a time.</p>' +
+      '<p id="play-tonight-preordered" class="preordered-status" role="status" aria-live="polite"></p>' +
       '<ul id="play-tonight-list"></ul>' +
       '<p class="play-tonight-actions"><button type="button" id="play-tonight-close">Close</button></p>' +
     "</section>";
@@ -192353,6 +192483,8 @@
       else on = saved[facet] === value;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    var preStatus = document.getElementById("play-tonight-preordered");
+    if (preStatus) preStatus.textContent = preorderedStatusText();
     if (!list || !note) return;
     if (!ready) {
       saved.slugs = [];
@@ -192716,6 +192848,7 @@
       '<p id="search-count" class="search-count" aria-live="polite"></p>' +
       '<p id="filter-hidden" class="filter-hidden" aria-live="polite"></p>' +
       (withRating ? '<p id="rating-load-status" class="rating-load-status" aria-live="polite"></p>' : "") +
+      '<p id="preordered-status" class="preordered-status" role="status" aria-live="polite"></p>' +
       '<section id="game-grid" class="grid"></section>'
     );
   }
@@ -192788,10 +192921,18 @@
           ? " of my games"
           : " games";
       var narrowed = !!(filter || picks.players || picks.time || picks.weight || (picks.who && picks.who.length) || picks.rate);
+      var ownedGames = [];
+      var preorderedGames = [];
+      games.forEach(function (game) {
+        if (inPreorderedSection(game, picks.who)) preorderedGames.push(game);
+        else ownedGames.push(game);
+      });
       if (countEl) {
-        countEl.textContent = narrowed
-          ? (games.length + " of " + scoped.length + (collectionView === "mine" ? "" : suffix))
-          : (scoped.length + suffix);
+        countEl.textContent = preorderedGames.length
+          ? (ownedGames.length + " owned, " + preorderedGames.length + " preordered")
+          : (narrowed
+            ? (games.length + " of " + scoped.length + (collectionView === "mine" ? "" : suffix))
+            : (scoped.length + suffix));
       }
       paintPressed();
       if (hiddenEl) hiddenEl.textContent = catalogHiddenNote(scoped, picks, filter);
@@ -192799,23 +192940,58 @@
       if (ratingStatus) {
         ratingStatus.textContent = groupRatingsFailed ? "Group ratings couldn't load, so this filter is off." : "";
       }
+      var preStatus = document.getElementById("preordered-status");
+      if (preStatus) preStatus.textContent = preorderedStatusText();
       if (catalogClear) catalogClear.hidden = !filtersActive(state);
       if (clearBtn) clearBtn.hidden = !filter;
       grid.innerHTML = "";
       if (!games.length) {
+        grid.className = "grid";
         grid.innerHTML = '<p class="empty-note">No games match.</p>';
         return;
       }
-      var i = 0;
-      function paintChunk() {
+      if (!preorderedGames.length) {
+        grid.className = "grid";
+        var i = 0;
+        function paintChunk() {
+          if (token !== gridToken) return;
+          var html = "";
+          var end = Math.min(i + 48, games.length);
+          for (; i < end; i++) html += listRow(games[i]);
+          grid.insertAdjacentHTML("beforeend", html);
+          if (i < games.length) requestAnimationFrame(paintChunk);
+        }
+        paintChunk();
+        return;
+      }
+      grid.className = "catalog-split";
+      grid.innerHTML =
+        '<section class="catalog-section" aria-labelledby="catalog-owned-heading">' +
+          '<h2 id="catalog-owned-heading" class="catalog-section-title">Owned <span class="catalog-section-count">' + ownedGames.length + "</span></h2>" +
+          '<div class="grid" data-catalog-section="owned"></div>' +
+        "</section>" +
+        '<section class="catalog-section" aria-labelledby="catalog-preordered-heading">' +
+          '<h2 id="catalog-preordered-heading" class="catalog-section-title">Preordered <span class="catalog-section-count">' + preorderedGames.length + "</span></h2>" +
+          '<p class="catalog-preordered-note">' + escapeHtml(preorderedExplain()) + "</p>" +
+          '<div class="grid" data-catalog-section="preordered"></div>' +
+        "</section>";
+      var ownedEl = grid.querySelector('[data-catalog-section="owned"]');
+      var preEl = grid.querySelector('[data-catalog-section="preordered"]');
+      var oi = 0;
+      var pi = 0;
+      function paintSplit() {
         if (token !== gridToken) return;
         var html = "";
-        var end = Math.min(i + 48, games.length);
-        for (; i < end; i++) html += listRow(games[i]);
-        grid.insertAdjacentHTML("beforeend", html);
-        if (i < games.length) requestAnimationFrame(paintChunk);
+        var end = Math.min(oi + 48, ownedGames.length);
+        for (; oi < end; oi++) html += listRow(ownedGames[oi]);
+        if (html && ownedEl) ownedEl.insertAdjacentHTML("beforeend", html);
+        html = "";
+        end = Math.min(pi + 48, preorderedGames.length);
+        for (; pi < end; pi++) html += listRow(preorderedGames[pi], true);
+        if (html && preEl) preEl.insertAdjacentHTML("beforeend", html);
+        if (oi < ownedGames.length || pi < preorderedGames.length) requestAnimationFrame(paintSplit);
       }
-      paintChunk();
+      paintSplit();
     }
 
     search.value = state.q;
@@ -200324,7 +200500,11 @@
               : '<img src="' + links.cover + '" alt="' + escapeHtml(g.name) + ' cover" loading="lazy">') +
           "</figure>" +
           '<div class="detail-head-text">' +
-            '<h2 class="title">' + escapeHtml(g.name) + "</h2>" +
+            '<div class="title-row">' +
+              '<h2 class="title">' + escapeHtml(g.name) + "</h2>" +
+              (g.preordered ? '<span class="preordered-badge">Preordered</span>' : "") +
+            "</div>" +
+            (g.preordered ? '<p class="preordered-note">Ordered, not here yet.</p>' : "") +
             bagLabelHtml(g.slug) +
             buildMetaBar(g, selectedCount) +
             gamePageDescHtml(g) +
@@ -202717,7 +202897,7 @@
     games.forEach(function (game) {
       if (!pickVacationEligible(game, state.who)) return;
       if (!textHits(game, state.q)) return;
-      if (!ownersHit(game, state.who)) return;
+      if (!ownersHitPlay(game, state.who)) return;
       var missing = [];
       var blocked = false;
       facets.forEach(function (facet) {
@@ -202748,7 +202928,7 @@
   }
   function pickMatches(game, state) {
     if (!pickVacationEligible(game, state.who)) return false;
-    if (!ownersHit(game, state.who)) return false;
+    if (!ownersHitPlay(game, state.who)) return false;
     if (!textHits(game, state.q)) return false;
     if (state.players && pickFacetFit(game, "players", state) !== "match") return false;
     if (state.best && state.players && pickFacetFit(game, "best", state) !== "match") return false;
@@ -203728,6 +203908,8 @@
       if (search && document.activeElement !== search && search.value !== state.q) search.value = state.q;
       var note = document.getElementById("pick-hidden");
       if (note) note.textContent = state.shortlist ? "" : pickHiddenNote(catalog, state);
+      var preStatus = document.getElementById("pick-preordered-status");
+      if (preStatus) preStatus.textContent = preorderedStatusText();
       var games = visibleGames();
       var list = document.getElementById("pick-list");
       if (list) {
@@ -203832,6 +204014,7 @@
           '<input id="pick-q" type="search" value="' + escapeHtml(state.q) + '" autocomplete="off" enterkeyhint="search" aria-label="Search games">' +
         "</label>" +
         '<p id="pick-hidden" class="pick-hidden" role="status"></p>' +
+        '<p id="pick-preordered-status" class="preordered-status" role="status" aria-live="polite"></p>' +
         '<div id="pick-list" class="pick-list"></div>' +
         '<div class="pick-footer" id="pick-footer">' +
           '<div class="pick-footer-meta">' +
@@ -204133,10 +204316,18 @@
   }
   function render() {
     applyUrlFilters();
-    if (!groupRatingsReady) {
-      ensureGroupRatings().then(render);
+    if (!groupRatingsReady || !preorderedReady) {
+      var jobs = [];
+      if (!groupRatingsReady) jobs.push(ensureGroupRatings());
+      if (!preorderedReady) {
+        var api = window.BGQPreordered;
+        var pending = api && api.ready ? api.ready : Promise.resolve();
+        jobs.push(pending.then(function () { preorderedReady = true; }));
+      }
+      Promise.all(jobs).then(function () { render(); });
       return;
     }
+    applyPreorderedFlags();
     closeRulebookViewer();
     hidePlayTonight();
     clearMiniBar();
