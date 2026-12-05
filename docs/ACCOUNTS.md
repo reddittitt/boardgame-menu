@@ -50,6 +50,36 @@ Opening Shelves reads the collection once, at most 50 documents, about one read 
 
 Each later feature gets its own top-level collection keyed the same way: play logs `playLogs/{autoId}` with `ownerUid`, gift lists `giftLists/{uid}`, trade board `trades/{autoId}` with `ownerUid`. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
 
+## Stats
+
+Approved friends can open Stats at `#/stats`. Anyone else sees a short note instead of the charts. The link is shown only after approval.
+
+The collection charts use the catalog already on the page, plus `data/group-ratings.json`. They include no prices and no play counts. Preordered games stay out of those totals. The page says how many are preordered on their own line. The Group / My games toggle matches All Games. Group is the default. `#/stats?collection=mine` opens My games.
+
+Play counts and prices are a separate Firestore document, `stats/{uid}`. Only that signed-in person can read or write it. There is no list, so one friend cannot open another's document. The website never ships this data as a file.
+
+- `asOf` is the date of the import
+- `plays` holds play counts and last-played dates. It stores no player names and no locations
+- `spend` holds a price and an acquired date per purchase. Prices exclude shipping and tax. It stores no store names and no order numbers
+- `createdAt` is the server time, set once
+- `updatedAt` is the server time
+
+A missing play row means that owned game has no logged plays. Those games are the shelf of shame. A missing rating is a different list, Not rated yet.
+
+Opening Stats reads that one document once. The page keeps the result in memory for five minutes. Refresh reads again. There is no live listener. Play and price data is not stored in the browser.
+
+Import is a file the person chooses on the Stats page. The browser checks the shape, then asks before it writes. Saving replaces the previous document. Saved appears only after the write is read back and matches. Remove deletes that document after a confirm.
+
+Plays logged on base Moonrakers count toward Moonrakers: Titan Edition. The page applies that when it imports.
+
+Cody publishes the rules, then imports a file named `stats-import.json` from the Stats page. Until the rules are published, the page says stats aren't switched on yet.
+
+1. Paste `docs/accounts/firestore.rules` into Firestore, then Rules, then Publish.
+2. Sign in and open Stats.
+3. Choose Import my plays and prices, pick `stats-import.json`, check the counts, and save.
+4. Do not commit that file, email it to a public list, or paste a token into chat.
+5. Do not enable Cloud Functions, Cloud Storage, or the Blaze plan.
+
 ## Admin tasks
 
 `docs/accounts/firestore.rules` is a copy. The Firebase console is the source of truth. Paste that file into Firestore rules and publish it before sign-in can succeed. Until those rules are published, the dialog says sign-in isn't switched on yet. The rest of the site is unchanged.

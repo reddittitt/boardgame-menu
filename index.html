@@ -357,8 +357,19 @@
     padding:0 2px;
     letter-spacing:-0.03em;
   }
+  nav.all-games-bar:has(> a.stats-entry) {
+    overflow-x:auto;
+    scrollbar-width:none;
+    gap:2px;
+  }
+  nav.all-games-bar:has(> a.stats-entry)::-webkit-scrollbar { display:none; }
+  nav.all-games-bar:has(> a.stats-entry) > a {
+    padding:0 2px;
+    letter-spacing:-0.03em;
+  }
   @media (max-width:520px) {
-    nav.all-games-bar:has(> a.shelves-entry) > a {
+    nav.all-games-bar:has(> a.shelves-entry) > a,
+    nav.all-games-bar:has(> a.stats-entry) > a {
       font-size:12px;
       letter-spacing:-0.04em;
       padding:0 1px;
@@ -190202,6 +190213,7 @@
 <script src="./game-night.js"></script>
 <script defer src="./auth.js"></script>
 <script defer src="./shelves.js"></script>
+<script defer src="./stats.js"></script>
 <script>
 (function() {
   /* --- Installed-app updates and offline saves --- */
@@ -201871,6 +201883,9 @@
     if ((pieces[0] || "").toLowerCase() === "shelves") {
       return { route: "shelves" };
     }
+    if ((pieces[0] || "").toLowerCase() === "stats") {
+      return { route: "stats" };
+    }
     if ((pieces[0] || "").toLowerCase() === "pick") {
       if ((pieces[1] || "").toLowerCase() === "results") {
         return { route: "pick-results", pickQuery: params };
@@ -204297,6 +204312,7 @@
     if (route === "night") return "night";
     if (route === "bags" && ownerUnlocked()) return "bags";
     if (route === "shelves") return "shelves";
+    if (route === "stats") return "stats";
     if (route === "detail") return "game";
     if (route === "teach") return "teach";
     return "home";
@@ -204311,6 +204327,7 @@
     else if (section === "pick") sel = ".all-games-bar a.pick-entry";
     else if (section === "bags") sel = ".all-games-bar a.bags-entry";
     else if (section === "shelves") sel = ".all-games-bar a.shelves-entry";
+    else if (section === "stats") sel = ".all-games-bar a.stats-entry";
     var el = sel && document.querySelector(sel);
     if (el) el.setAttribute("aria-current", "page");
   }
@@ -204371,6 +204388,9 @@
     } else if (parsed.route === "shelves") {
       document.title = "Shelves · Board Game Quick";
       setCanonical("");
+    } else if (parsed.route === "stats") {
+      document.title = "Stats · Board Game Quick";
+      setCanonical("");
     } else {
       document.title = "Board Game Quick";
       setCanonical("");
@@ -204429,6 +204449,24 @@
         });
       } else if (appEl) {
         appEl.textContent = "Shelves did not load. Refresh and try again.";
+      }
+      requestAnimationFrame(scrollPageToTop);
+    } else if (parsed.route === "stats") {
+      scrollPageToTop();
+      var statsCollection = collectionFromHash();
+      if (statsCollection) collectionView = statsCollection;
+      var statsView = statsCollection || (collectionView === "mine" || collectionView === "group" ? collectionView : "group");
+      if (window.BGQStats && typeof window.BGQStats.render === "function") {
+        window.BGQStats.render({
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          gameHref: function (slug) { return gamePath(slug); },
+          collection: statsView,
+          groupRatings: GROUP_RATINGS,
+          memberIds: GROUP_RATING_MEMBERS.map(function (member) { return member.id; }),
+          onCollection: function (next) { collectionView = next; }
+        });
+      } else if (appEl) {
+        appEl.textContent = "Stats did not load. Refresh and try again.";
       }
       requestAnimationFrame(scrollPageToTop);
     } else if (parsed.route === "bags") {

@@ -4,7 +4,18 @@ function root() {
   if (!Array.isArray(stub.log)) stub.log = [];
   if (!stub.errors || typeof stub.errors !== "object") stub.errors = {};
   if (!stub.shelves || typeof stub.shelves !== "object") stub.shelves = {};
+  if (!stub.stats || typeof stub.stats !== "object") stub.stats = {};
   return stub;
+}
+
+function deepCopy(value) {
+  if (value == null || typeof value !== "object") return value;
+  if (value._serverTimestamp) return { _serverTimestamp: true };
+  if (value._op) return { _op: value._op, items: value.items.slice() };
+  if (Array.isArray(value)) return value.map(deepCopy);
+  var out = {};
+  Object.keys(value).forEach(function (key) { out[key] = deepCopy(value[key]); });
+  return out;
 }
 
 function push(fn, extra) {
@@ -120,7 +131,7 @@ export function getDocs(ref) {
 
 export function getDoc(ref) {
   push("getDoc", { path: ref.path, col: ref.col, id: ref.id });
-  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : null;
+  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : ref.col === "stats" ? failure("getDocStats") : null;
   var fail = specific || failure("getDoc");
   if (fail) return Promise.reject(fail);
   var stub = root();
@@ -130,11 +141,12 @@ export function getDoc(ref) {
     if (ref.col === "allowlist") data = stub.allowlist || null;
     else if (ref.col === "users") data = stub.profile || null;
     else if (ref.col === "shelves") data = stub.shelves && stub.shelves[ref.id] ? stub.shelves[ref.id] : null;
+    else if (ref.col === "stats") data = stub.stats && stub.stats[ref.id] ? stub.stats[ref.id] : null;
     var exists = !!data;
-    var copy = exists ? shelfCopy(data) : undefined;
+    var copy = exists ? (ref.col === "stats" ? deepCopy(data) : shelfCopy(data)) : undefined;
     return {
       exists: function () { return exists; },
-      data: function () { return copy ? shelfCopy(copy) : undefined; }
+      data: function () { return copy ? (ref.col === "stats" ? deepCopy(copy) : shelfCopy(copy)) : undefined; }
     };
   });
 }
@@ -162,6 +174,18 @@ export function setDoc(ref, data) {
         updatedAt: data.updatedAt
       };
     }
+    if (ref.col === "stats" && data) stub.stats[ref.id] = deepCopy(data);
+  });
+}
+
+export function deleteDoc(ref) {
+  push("deleteDoc", { path: ref.path, col: ref.col, id: ref.id });
+  var fail = failure("deleteDoc");
+  if (fail) return Promise.reject(fail);
+  var stub = root();
+  var hold = stub.hold && stub.hold.deleteDoc;
+  return Promise.resolve(hold).then(function () {
+    if (ref.col === "stats" && stub.stats) delete stub.stats[ref.id];
   });
 }
 
