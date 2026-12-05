@@ -352,8 +352,9 @@ test("a saved session restores on idle and a missing flag does not", async funct
       };
     });
     expect(api.status).toBe("approved");
-    expect(api.keys).toEqual(["firstName", "uid"]);
+    expect(api.keys).toEqual(["firstName", "shelfName", "uid"]);
     expect(api.user.firstName).toBe("Ada");
+    expect(api.user.shelfName).toBe("Ada");
     expect(JSON.stringify(api)).not.toContain("@");
   }
 });

@@ -29,6 +29,25 @@ The website reads only the signed-in person's own allowlist document, and only a
 
 The profile stores no email, no user id field, no BoardGameGeek username, and no photo.
 
+## Shelves
+
+Approved friends can open Shelves at `#/shelves` and keep a list of games they own. Anyone else sees a short note instead of the lists.
+
+A shelf is one Firestore document, `shelves/{uid}`, written only by that person.
+
+- `firstName` is the name friends see. It is the first name on that person's allowlist entry, or, if that was left blank, the first name on their profile.
+- `owned` is the BoardGameGeek ids of base games in the BGQuick catalog. The site keeps at most 1,000. The rules cap the list at 1,500.
+- `custom` is games that are not in the catalog, as plain text. At most 40 names, each 1 to 60 characters.
+- `createdAt` and `updatedAt` are server timestamps.
+
+The document stores no email, no user id field, no BoardGameGeek username, no photo, and no notes. Approved friends see each other's first name and games. They do not see emails or BoardGameGeek usernames. Those first names appear on the Shelves page only.
+
+Whose games, Game Night, the picker, and Play Tonight keep using the static owner lists. Saving a shelf does not change that data.
+
+Opening Shelves reads the collection once, at most 50 documents, about one read per friend. The page keeps that result in memory for five minutes. Refresh reads again. There is no live listener, and shelf data is not stored in the browser.
+
+Each later feature gets its own top-level collection keyed the same way: play logs `playLogs/{autoId}` with `ownerUid`, gift lists `giftLists/{uid}`, trade board `trades/{autoId}` with `ownerUid`. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
+
 ## Admin tasks
 
 `docs/accounts/firestore.rules` is a copy. The Firebase console is the source of truth. Paste that file into Firestore rules and publish it before sign-in can succeed. Until those rules are published, the dialog says sign-in isn't switched on yet. The rest of the site is unchanged.
@@ -37,6 +56,13 @@ The profile stores no email, no user id field, no BoardGameGeek username, and no
 2. Add a person by creating an allowlist document. The document id is their email in lowercase. Set `approved` to true. `firstName` is optional.
 3. Open Authentication, then Users, to see who has signed in and may be waiting.
 4. To revoke access, set `approved` to false, or disable the account in Authentication.
+
+Shelves uses the same rules file. Until it is published, Shelves says it isn't switched on yet.
+
+1. Paste `docs/accounts/firestore.rules` into Firestore, then Rules, then Publish, before friends open Shelves.
+2. On each friend's allowlist document, set `firstName` to the name that should appear on their shelf.
+3. Open Shelves and use "Start from my Whose games list" to copy the static list onto your own shelf. Remove any game that should not stay.
+4. Ask friends to sign in and fill in their shelves.
 
 ## Spark plan
 

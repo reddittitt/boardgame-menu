@@ -14,7 +14,7 @@
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
 */
-var VERSION = "2026.11.21.87";
+var VERSION = "2026.11.21.88";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -45,6 +45,8 @@ var SHELL_FILES = [
   "./auth.js",
   "./auth-core.mjs",
   "./auth-config.mjs",
+  "./shelves.js",
+  "./shelves-core.mjs",
   "./data/game-days.json",
   "./data/picker-vote.json",
   "./data/lists.json",

@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
+// Deny by default. The website can only:
+//   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
+//   - read and write ITS OWN profile (first name only), and only once approved
+// Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
+// which is not subject to these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Email/password accounts can claim any address, so an unverified email never counts.
+    // Google sign-in always arrives with email_verified == true.
+    function verified() {
+      return signedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function approved() {
+      return verified()
+        && exists(/databases/$(database)/documents/allowlist/$(myEmail()))
+        && get(/databases/$(database)/documents/allowlist/$(myEmail())).data.approved == true;
+    }
+
+    function validFirstName(name) {
+      return name is string
+        && name.size() >= 1
+        && name.size() <= 24
+        && !name.matches('.*[@<>/0-9].*');
+    }
+
+    // Allowlist: document id = the friend's email, lowercase. Field approved = true.
+    // Optional field firstName (string) pre-fills their profile.
+    match /allowlist/{email} {
+      allow get: if verified() && email == myEmail();
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Profile: document id = the person's own uid.
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create: if approved()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['firstName', 'createdAt', 'updatedAt'])
+        && validFirstName(request.resource.data.firstName)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if approved()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['firstName', 'createdAt', 'updatedAt'])
+        && validFirstName(request.resource.data.firstName)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // Everything else: closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
