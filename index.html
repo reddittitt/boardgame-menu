@@ -358,11 +358,8 @@
     letter-spacing:-0.03em;
   }
   nav.all-games-bar:has(> a.stats-entry) {
-    overflow-x:auto;
-    scrollbar-width:none;
     gap:2px;
   }
-  nav.all-games-bar:has(> a.stats-entry)::-webkit-scrollbar { display:none; }
   nav.all-games-bar:has(> a.stats-entry) > a {
     padding:0 2px;
     letter-spacing:-0.03em;
@@ -385,6 +382,18 @@
     nav.all-games-bar a {
       font-size:14px;
       letter-spacing:-0.02em;
+    }
+    nav.all-games-bar:has(> a.stats-entry) {
+      gap:1px;
+      padding-left:2px;
+      padding-right:2px;
+    }
+    nav.all-games-bar:has(> a.stats-entry) > a {
+      flex:1 1 auto;
+      min-width:min-content;
+      font-size:11px;
+      letter-spacing:-0.05em;
+      padding:0 1px;
     }
   }
   @media (min-width:1280px) {

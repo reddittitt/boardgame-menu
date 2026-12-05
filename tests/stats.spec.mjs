@@ -219,7 +219,7 @@ test("an approved friend with no import sees the catalog profile only", async fu
     allowlist: { approved: true, firstName: "Mina" }
   }), { hint: true });
   await page.goto("/#/stats");
-  await expect(page.locator("h1")).toHaveText("Stats");
+  await expect(page.locator("#stats-page h1")).toHaveText("Stats");
   await expect(page.locator("#stats-profile")).toContainText("Collection at a glance");
   await expect(page.locator("#stats-profile")).toContainText("preordered");
   await expect(page.locator("#stats-plays, #stats-spend, #stats-shame")).toHaveCount(0);
@@ -237,7 +237,7 @@ test("an approved friend with no import sees the catalog profile only", async fu
   await expect(link).toBeFocused();
   await noPageOverflow(page);
   const width = testInfo.project.name === "phone" ? "390" : "1280";
-  await page.locator("h1").scrollIntoViewIfNeeded();
+  await page.locator("#stats-page h1").scrollIntoViewIfNeeded();
   await shot(page, "stats-profile-light-" + width + ".png");
   await setTheme(page, "dark");
   await shot(page, "stats-profile-dark-" + width + ".png");
