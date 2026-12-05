@@ -675,8 +675,9 @@ function checkVotes() {
   assert(locked.flags.lockHeld === false, "vote lock released after a failure");
 
   const gs = fs.readFileSync(path.join(root, "apps-script/gameday.gs"), "utf8");
-  assert(!/UrlFetchApp|MailApp|GmailApp|DriveApp/.test(gs), "script does not call other Google services");
-  assert(!/https?:\/\//.test(gs), "script has no URL");
+  assert(!/MailApp|GmailApp|DriveApp/.test(gs), "script does not mail or touch Drive");
+  const scriptUrls = gs.match(/https?:\/\/[^"'\s)]+/g) || [];
+  assert(scriptUrls.length === 1 && scriptUrls[0] === "https://boardgamegeek.com/xmlapi2/collection?username=", "script URL is only the collection endpoint");
   assert(!/spreadsheets\/d\/|spreadsheetId|docs\.google\.com/i.test(gs), "script has no spreadsheet address");
   const days = JSON.parse(fs.readFileSync(path.join(root, "data/game-days.json"), "utf8"));
   assert(String(days.timeLabel).startsWith("3:00"), "timeLabel starts at 3:00");
@@ -858,7 +859,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.88"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.89"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

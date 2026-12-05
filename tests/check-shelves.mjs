@@ -12,8 +12,14 @@ import {
   normalizeShelf,
   searchCatalog,
   seedFromOwners,
+  applyImport,
+  importErrorMessage,
+  importPreviewText,
+  importRemovalCount,
+  matchImport,
   shelfErrorMessage,
-  useCatalog
+  useCatalog,
+  validBggUsername
 } from "../shelves-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -81,8 +87,8 @@ for (let n = 1; n <= 1001; n++) {
 }
 assert(normalizeShelf({ owned: manyIds, custom: [] }, manyKnown).owned.length === 1000, "owned cap");
 const manyCustom = [];
-for (let n = 1; n <= 41; n++) manyCustom.push("Game " + n);
-assert(normalizeShelf({ owned: [], custom: manyCustom }, known).custom.length === 40, "custom cap");
+for (let n = 1; n <= 201; n++) manyCustom.push("Game " + n);
+assert(normalizeShelf({ owned: [], custom: manyCustom }, known).custom.length === 200, "custom cap");
 
 const diff = diffShelf(
   { owned: [1, 2], custom: ["A"] },
@@ -92,6 +98,59 @@ assert(diff.ownedAdd.join(",") === "3", "owned add");
 assert(diff.ownedRemove.join(",") === "1", "owned remove");
 assert(diff.customAdd.join(",") === "B", "custom add");
 assert(diff.customRemove.length === 0, "custom remove");
+
+assert(validBggUsername("abc") === "abc", "username abc");
+assert(validBggUsername("A_b-c.d") === "A_b-c.d", "username punctuation");
+assert(validBggUsername("two words") === "two words", "username two words");
+assert(validBggUsername("z".repeat(30)) === "z".repeat(30), "username 30");
+assert(!validBggUsername(""), "username empty");
+assert(!validBggUsername("ab"), "username short");
+assert(!validBggUsername("z".repeat(31)), "username long");
+assert(!validBggUsername("a&b") && !validBggUsername("a/b") && !validBggUsername("a?x=1"), "username symbols");
+assert(!validBggUsername("a%20b") && !validBggUsername("a\nb") && !validBggUsername("<script>"), "username encoded");
+assert(!validBggUsername(" zz") && !validBggUsername("zz ") && !validBggUsername("two  words"), "username spaces");
+
+const importCatalog = { 13: { name: "Catan" }, 230802: { name: "Azul" } };
+const importShelf = { owned: [230802], custom: ["Picnic game", "Keep me"] };
+const importRows = [
+  { bggId: 230802, name: "Azul" },
+  { bggId: 13, name: "Catan" },
+  { bggId: 152959, name: "Settlers" },
+  { bggId: 999001, name: "Picnic game" },
+  { bggId: 999002, name: "Zebra" },
+  { bggId: "nope", name: "Nope" },
+  { bggId: -4, name: "Negative" },
+  { bggId: 999003, name: "<img src=x onerror=alert(1)>" },
+  { bggId: 999004, name: "x".repeat(5000) },
+  { bggId: 999002, name: "Zebra again" },
+  { bggId: 999005, name: "Azul" }
+];
+const imported = matchImport(importRows, importCatalog, importShelf, { owned: 1000, custom: 200 });
+assert(imported.found === 7, "import found " + imported.found);
+assert(imported.catalog === 2 && imported.catalogNew === 1, "import catalog " + imported.catalog + " " + imported.catalogNew);
+assert(imported.ownedAdd.join(",") === "13", "alias maps to catan");
+assert(imported.custom === 3 && imported.customNew === 2, "import custom " + imported.custom + " " + imported.customNew);
+assert(imported.customAdd.join("|") === "Zebra|img src=x onerror=alert(1)", "custom adds " + imported.customAdd.join("|"));
+assert(imported.customOverflow === 0, "no overflow");
+const tight = matchImport(
+  [{ bggId: 1, name: "One" }, { bggId: 2, name: "Two" }, { bggId: 3, name: "Three" }, { bggId: 4, name: "Four" }],
+  { 1: { name: "One" } },
+  { owned: [1], custom: ["Kept"] },
+  { owned: 2, custom: 2 }
+);
+assert(tight.catalogNew === 0 && tight.customNew === 1 && tight.customOverflow === 2, "room left " + JSON.stringify(tight));
+assert(importPreviewText(tight).includes("2 won't fit") && importPreviewText(tight).includes("2 extra games"), "preview overflow");
+assert(importPreviewText({ found: 0 }).includes("no owned games"), "empty preview");
+const added = applyImport(importShelf, imported, "add");
+assert(added.owned.join(",") === "230802,13", "merge owned");
+assert(added.custom[0] === "Picnic game" && added.custom.indexOf("Keep me") !== -1 && added.custom.indexOf("Zebra") !== -1, "merge custom");
+const replaced = applyImport(importShelf, imported, "replace");
+assert(replaced.owned.join(",") === "230802,13", "replace owned");
+assert(replaced.custom.indexOf("Keep me") === -1 && replaced.custom.indexOf("Zebra") !== -1, "replace custom");
+assert(importRemovalCount(importShelf, imported) === 1, "one hand-added game removed");
+assert(importErrorMessage("not_configured") === "Importing from BGG isn't switched on yet.", "not configured copy");
+assert(importErrorMessage("bgg_denied") === "BGG didn't accept the request. Please tell Cody.", "denied copy");
+assert(!importErrorMessage("permission-denied").includes("40") && !importErrorMessage("permission-denied").includes("200"), "import errors hide the cap");
 
 assert(shelfErrorMessage("permission-denied") === "Shelves aren't switched on yet. Please try again later.", "permission copy");
 assert(shelfErrorMessage("resource-exhausted") === "BGQuick has hit its free daily limit. Please try again tomorrow.", "quota copy");
@@ -167,7 +226,14 @@ assert(foldShelfText("7 Wonders: Duel") === "7 wonders duel", "fold punctuation"
 const rules = read("docs/accounts/firestore.rules");
 const v87 = read("tests/fixtures/firestore-rules-v87.txt");
 const briefRules = "/cursor/stores/bot/briefs/accounts-firestore.rules";
-if (fs.existsSync(briefRules)) assert(rules === fs.readFileSync(briefRules, "utf8"), "rules differ from the brief copy");
+function rulesCapNormalized(text) {
+  return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
+}
+if (fs.existsSync(briefRules)) {
+  assert(rulesCapNormalized(rules) === rulesCapNormalized(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
+}
+assert(rules.includes("d.custom.size() <= 200"), "custom cap is 200");
+assert(!rules.includes("d.custom.size() <= 40"), "old custom cap");
 assert(matchBlock(rules, "match /allowlist/{email}") === matchBlock(v87, "match /allowlist/{email}"), "allowlist block changed");
 assert(matchBlock(rules, "match /users/{uid}") === matchBlock(v87, "match /users/{uid}"), "users block changed");
 const shelvesBlock = matchBlock(rules, "match /shelves/{uid}");

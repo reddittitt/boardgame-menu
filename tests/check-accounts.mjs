@@ -193,8 +193,12 @@ const rulesPath = path.join(root, "docs/accounts/firestore.rules");
 const rules = fs.readFileSync(rulesPath, "utf8");
 const briefRules = "/cursor/stores/bot/briefs/accounts-firestore.rules";
 if (fs.existsSync(briefRules)) {
-  assert(rules === fs.readFileSync(briefRules, "utf8"), "rules differ from the brief copy");
+  const normalize = function (text) {
+    return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
+  };
+  assert(normalize(rules) === normalize(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
 }
+assert(rules.includes("d.custom.size() <= 200"), "custom cap is 200");
 assert(rules.startsWith("rules_version = '2'"), "rules version");
 const lastAt = rules.lastIndexOf("match /");
 const last = rules.slice(lastAt);

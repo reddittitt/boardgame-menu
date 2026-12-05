@@ -27,6 +27,15 @@
   var catalogOffer = null;
   var statusText = "";
   var errorMessage = "";
+  var importStatus = "";
+  var importPreview = null;
+  var importMode = "add";
+  var importBusy = false;
+  var importTimer = null;
+  var importAbort = null;
+  var importGen = 0;
+  var importSave = false;
+  var importEndpoint = "";
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -75,6 +84,12 @@
       ".shelves-row .card{flex:1 1 auto;min-width:0}",
       ".shelves-custom{margin:0;color:var(--fg,#111)}",
       ".shelves-field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:650}",
+      ".bgg-import{margin:16px 0 0;min-width:0;max-width:100%}",
+      ".bgg-import h2{font-size:1.15rem}",
+      ".bgg-import-actions,.bgg-import-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}",
+      ".bgg-import-choice{display:flex;gap:8px;align-items:flex-start;max-width:100%;font-weight:500}",
+      ".bgg-import-choice span{min-width:0}",
+      ".bgg-import-status:empty{display:none}",
       "@media (max-width:400px){.shelves-row{flex-direction:column;align-items:stretch}.shelves-row button{width:100%}}",
       "@media (prefers-reduced-motion:reduce){.shelves-page,.shelves-page *{transition:none !important;animation:none !important}}"
     ].join("");
@@ -137,6 +152,10 @@
       clearTimeout(timer);
       timer = null;
     }
+    cancelImport();
+    importStatus = "";
+    importPreview = null;
+    importSave = false;
   }
 
   function sameList(a, b) {
@@ -300,7 +319,10 @@
       timer = null;
     }
     optimistic = copyState(confirmed || { owned: [], custom: [] });
-    statusText = core.shelfErrorMessage(err && err.code);
+    var denied = err && (err.code === "permission-denied" || err.code === "firestore/permission-denied");
+    if (importSave && denied) statusText = "Saving is switched off until Cody updates the sign-in rules.";
+    else statusText = core.shelfErrorMessage(err && err.code);
+    importSave = false;
     paint();
   }
 
@@ -318,6 +340,7 @@
     writing = true;
     doWrite(target).then(function () {
       writing = false;
+      importSave = false;
       if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
       if (dirty) {
         schedule();
@@ -391,8 +414,8 @@
       paint();
       return;
     }
-    if (optimistic.custom.length >= 40) {
-      statusText = "You can add up to 40 games that aren't on BGQuick.";
+    if (optimistic.custom.length >= core.CUSTOM_CAP) {
+      statusText = "You can add up to " + core.CUSTOM_CAP + " games that aren't on BGQuick.";
       catalogOffer = null;
       paint();
       return;
@@ -579,6 +602,174 @@
     }
   }
 
+  function endpointOpen(url) {
+    var u = String(url || "").trim();
+    if (!u || /PASTE|REPLACE|YOUR_/i.test(u)) return false;
+    if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(u)) return true;
+    if (/^http:\/\/(127\.0\.0\.1|localhost):\d+\/exec\/?$/.test(u)) return true;
+    return false;
+  }
+
+  function gameDayEndpoint() {
+    if (importEndpoint) return Promise.resolve(importEndpoint);
+    return fetch("./data/game-days.json", { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("config");
+      return res.json();
+    }).then(function (data) {
+      var url = String(data && data.endpoint || "").trim();
+      if (!endpointOpen(url)) return "";
+      importEndpoint = url;
+      return url;
+    }).catch(function () { return ""; });
+  }
+
+  function cancelImport() {
+    importGen += 1;
+    importBusy = false;
+    if (importAbort) {
+      try { importAbort.abort(); } catch (err) {}
+      importAbort = null;
+    }
+    if (importTimer) {
+      clearTimeout(importTimer);
+      importTimer = null;
+    }
+  }
+
+  function finishImport(gen, message, preview) {
+    if (gen !== importGen) return;
+    importBusy = false;
+    importAbort = null;
+    if (importTimer) {
+      clearTimeout(importTimer);
+      importTimer = null;
+    }
+    importPreview = preview || null;
+    importStatus = message || "";
+    if (typeof performance !== "undefined" && performance.clearResourceTimings) {
+      try { performance.clearResourceTimings(); } catch (err) {}
+    }
+    paint();
+  }
+
+  function retryWait(seconds) {
+    var wait = Number(seconds);
+    if (!isFinite(wait)) wait = 5;
+    if (wait < 5) wait = 5;
+    if (wait > 15) wait = 15;
+    return wait * 1000;
+  }
+
+  function startImport() {
+    if (importBusy || !core) return;
+    var field = document.getElementById("bgg-import-name");
+    var typed = field ? field.value : "";
+    if (field) field.value = "";
+    var name = core.validBggUsername(typed);
+    typed = "";
+    if (!name) {
+      importPreview = null;
+      importStatus = core.importErrorMessage("invalid_username");
+      paint();
+      return;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      name = "";
+      importPreview = null;
+      importStatus = "Can't reach the import service. Check your connection.";
+      paint();
+      return;
+    }
+    importGen += 1;
+    var gen = importGen;
+    importBusy = true;
+    importPreview = null;
+    importMode = "add";
+    importStatus = "Looking up your collection...";
+    paint();
+    var attempts = 0;
+    var started = Date.now();
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    importAbort = controller;
+    function stop(message, preview) {
+      name = "";
+      finishImport(gen, message, preview);
+    }
+    gameDayEndpoint().then(function (endpoint) {
+      if (gen !== importGen) return;
+      if (!endpoint) {
+        stop(core.importErrorMessage("not_configured"));
+        return;
+      }
+      function run() {
+        if (gen !== importGen) return;
+        if (attempts >= 6 || Date.now() - started >= 60000) {
+          stop("BGG is taking a while. Please try again in a minute.");
+          return;
+        }
+        attempts += 1;
+        var url = endpoint + (endpoint.indexOf("?") === -1 ? "?" : "&") + "action=bggcollection&username=" + encodeURIComponent(name);
+        var init = { method: "GET", cache: "no-store", credentials: "omit" };
+        if (controller) init.signal = controller.signal;
+        fetch(url, init).then(function (res) {
+          return res.json();
+        }).then(function (payload) {
+          if (gen !== importGen) return;
+          url = "";
+          var status = payload && payload.status;
+          if (status === "queued" || status === "busy") {
+            if (attempts >= 6 || Date.now() - started >= 60000) {
+              stop("BGG is taking a while. Please try again in a minute.");
+              return;
+            }
+            importStatus = "BGG is preparing your collection. Trying again in a few seconds...";
+            paint();
+            importTimer = setTimeout(function () {
+              importTimer = null;
+              run();
+            }, retryWait(payload && payload.retryAfterSeconds));
+            return;
+          }
+          if (status === "done") {
+            var shelf = optimistic || { owned: [], custom: [] };
+            var match = core.matchImport(payload.games, byId, shelf, { owned: core.OWNED_CAP, custom: core.CUSTOM_CAP });
+            importMode = "add";
+            stop(core.importPreviewText(match), match.found ? match : null);
+            return;
+          }
+          stop(core.importErrorMessage(payload && payload.code));
+        }).catch(function () {
+          if (gen !== importGen) return;
+          url = "";
+          stop("Can't reach the import service. Check your connection.");
+        });
+      }
+      run();
+    }).catch(function () {
+      stop("Can't reach the import service. Check your connection.");
+    });
+  }
+
+  function saveImport() {
+    if (!importPreview || !importPreview.found || !optimistic || importBusy || !core) return;
+    var mode = importMode === "replace" ? "replace" : "add";
+    if (mode === "replace") {
+      var removed = core.importRemovalCount(optimistic, importPreview);
+      var noun = removed === 1 ? "game" : "games";
+      if (!window.confirm("Replace my shelf with this list? This removes " + removed + " " + noun + " you added by hand.")) return;
+    }
+    var next = core.applyImport(optimistic, importPreview, mode);
+    var diff = core.diffShelf(optimistic, next);
+    if (!diff.ownedAdd.length && !diff.ownedRemove.length && !diff.customAdd.length && !diff.customRemove.length) return;
+    optimistic.owned = next.owned.slice();
+    optimistic.custom = next.custom.slice();
+    importPreview = null;
+    importStatus = "";
+    importSave = true;
+    schedule();
+    paint();
+  }
+
   function paintMine(panel) {
     var search = el("input", { id: "shelves-mine-search", type: "search", "aria-label": "Search the catalog" });
     search.value = mineQuery;
@@ -659,6 +850,69 @@
       });
       panel.appendChild(offer);
     }
+    var box = el("section", { className: "bgg-import", "aria-label": "Import from BGG" });
+    box.appendChild(el("h2", null, "Import from BGG"));
+    var label = el("label", { className: "shelves-field", for: "bgg-import-name" }, "BoardGameGeek username");
+    var nameInput = el("input", {
+      id: "bgg-import-name",
+      name: "bgg-collection",
+      type: "text",
+      autocomplete: "off",
+      autocapitalize: "none",
+      spellcheck: "false"
+    });
+    label.appendChild(nameInput);
+    box.appendChild(label);
+    var actions = el("div", { className: "bgg-import-actions" });
+    var importButton = el("button", { type: "button", id: "bgg-import-go" }, "Import from BGG");
+    if (importBusy) importButton.disabled = true;
+    importButton.addEventListener("click", startImport);
+    actions.appendChild(importButton);
+    if (importBusy) {
+      var cancelWait = el("button", { type: "button", id: "bgg-import-cancel" }, "Cancel");
+      cancelWait.addEventListener("click", function () {
+        cancelImport();
+        importStatus = "";
+        importPreview = null;
+        paint();
+      });
+      actions.appendChild(cancelWait);
+    }
+    box.appendChild(actions);
+    box.appendChild(el("p", { className: "shelves-note" }, "We only look at the games you own. Your username isn't saved or shown. Collection data from BoardGameGeek."));
+    box.appendChild(el("p", { id: "bgg-import-status", className: "bgg-import-status", "aria-live": "polite" }, importStatus));
+    if (importPreview && importPreview.found) {
+      var choices = el("div", { className: "bgg-import-choices" });
+      var addLabel = el("label", { className: "bgg-import-choice" });
+      var addRadio = el("input", { type: "radio", name: "bgg-import-mode", id: "bgg-import-add", value: "add" });
+      addRadio.checked = importMode !== "replace";
+      addRadio.addEventListener("change", function () { importMode = "add"; });
+      addLabel.appendChild(addRadio);
+      addLabel.appendChild(el("span", null, "Add to my shelf (keeps what's already there)"));
+      var replaceLabel = el("label", { className: "bgg-import-choice" });
+      var replaceRadio = el("input", { type: "radio", name: "bgg-import-mode", id: "bgg-import-replace", value: "replace" });
+      replaceRadio.checked = importMode === "replace";
+      replaceRadio.addEventListener("change", function () { importMode = "replace"; });
+      replaceLabel.appendChild(replaceRadio);
+      replaceLabel.appendChild(el("span", null, "Replace my shelf with this list"));
+      choices.appendChild(addLabel);
+      choices.appendChild(replaceLabel);
+      box.appendChild(choices);
+      var saveRow = el("div", { className: "bgg-import-actions" });
+      var saveButton = el("button", { type: "button", id: "bgg-import-save", className: "shelves-primary" }, "Save to my shelf");
+      saveButton.addEventListener("click", saveImport);
+      var cancelPreview = el("button", { type: "button", id: "bgg-import-dismiss" }, "Cancel");
+      cancelPreview.addEventListener("click", function () {
+        importPreview = null;
+        importStatus = "";
+        importMode = "add";
+        paint();
+      });
+      saveRow.appendChild(saveButton);
+      saveRow.appendChild(cancelPreview);
+      box.appendChild(saveRow);
+    }
+    panel.appendChild(box);
   }
 
   function shelvesPanel() {
@@ -803,6 +1057,12 @@
   function boot() {
     syncNav(window.BGQAuth && window.BGQAuth.status === "approved");
     if (window.BGQAuth && typeof window.BGQAuth.subscribe === "function") window.BGQAuth.subscribe(onAuth);
+    window.addEventListener("hashchange", function () {
+      if (isShelves()) return;
+      cancelImport();
+      importStatus = "";
+      importPreview = null;
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

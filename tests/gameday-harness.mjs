@@ -5,6 +5,7 @@
    as exact integers become numbers. { raw: true } keeps the written values.
    Parsing stays on after setNumberFormat("@") so tests still see the Date
    cells an existing tab already holds. Real Sheets honors plain text. */
+import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 import vm from "vm";
@@ -16,8 +17,24 @@ export function createBackend(options) {
   const raw = !!(options && options.raw);
   const sheets = {};
   const cache = {};
-  const flags = { boom: false, lockFail: false, lockWaits: 0, lockHeld: false };
+  const props = new Map();
+  const scripted = [];
+  const fetchLog = [];
+  const cacheLog = [];
+  const logs = [];
+  let clockMs = null;
+  const flags = { boom: false, lockFail: false, lockWaits: 0, lockHeld: false, onFetch: null };
   let seq = 0;
+
+  function currentMs() {
+    return clockMs == null ? Date.now() : clockMs;
+  }
+
+  function remember(kind, args) {
+    const parts = [];
+    for (let i = 0; i < args.length; i++) parts.push(String(args[i]));
+    logs.push(kind + " " + parts.join(" "));
+  }
   let coerce = function (value) { return value; };
 
   function makeSheet() {
@@ -142,13 +159,70 @@ export function createBackend(options) {
       getScriptCache() {
         return {
           get(key) {
-            return Object.prototype.hasOwnProperty.call(cache, key) ? cache[key] : null;
+            const row = cache[key];
+            if (!row) return null;
+            if (row.expires != null && currentMs() >= row.expires) {
+              delete cache[key];
+              return null;
+            }
+            return row.value;
           },
-          put(key, value) {
-            cache[key] = String(value);
+          put(key, value, ttl) {
+            const seconds = typeof ttl === "number" ? ttl : 600;
+            const stored = String(value);
+            cache[key] = { value: stored, expires: currentMs() + seconds * 1000 };
+            cacheLog.push({ key: String(key), value: stored });
           }
         };
       }
+    },
+    PropertiesService: {
+      getScriptProperties() {
+        return {
+          getProperty(key) {
+            return props.has(key) ? props.get(key) : null;
+          },
+          setProperty(key, value) {
+            props.set(String(key), String(value));
+          }
+        };
+      }
+    },
+    UrlFetchApp: {
+      fetch(url, options) {
+        const recorded = {
+          url: String(url),
+          options: {
+            method: options && options.method,
+            muteHttpExceptions: !!(options && options.muteHttpExceptions),
+            followRedirects: !!(options && options.followRedirects),
+            headers: Object.assign({}, options && options.headers)
+          }
+        };
+        fetchLog.push(recorded);
+        if (typeof flags.onFetch === "function") flags.onFetch(recorded);
+        if (!scripted.length) throw new Error("unexpected network call");
+        const next = scripted.shift();
+        if (next && next.throw) throw new Error(String(next.throw));
+        const code = next && next.code != null ? next.code : 200;
+        const body = next && next.body != null ? String(next.body) : "";
+        const headers = (next && next.headers) || {};
+        return {
+          getResponseCode() { return code; },
+          getContentText() { return body; },
+          getHeaders() { return headers; }
+        };
+      }
+    },
+    Logger: {
+      log() { remember("log", arguments); }
+    },
+    console: {
+      log() { remember("console", arguments); },
+      info() { remember("console", arguments); },
+      warn() { remember("console", arguments); },
+      error() { remember("console", arguments); },
+      debug() { remember("console", arguments); }
     },
     Utilities: {
       getUuid() {
@@ -157,6 +231,14 @@ export function createBackend(options) {
       },
       formatDate(date, timeZone, pattern) {
         return formatPart(date instanceof Date ? date : new Date(date), timeZone, pattern);
+      },
+      DigestAlgorithm: { SHA_256: "SHA_256" },
+      computeDigest(algorithm, value) {
+        if (algorithm !== "SHA_256") throw new Error("unsupported digest");
+        const digest = createHash("sha256").update(String(value), "utf8").digest();
+        const signed = [];
+        for (let i = 0; i < digest.length; i++) signed.push(digest[i] > 127 ? digest[i] - 256 : digest[i]);
+        return signed;
       }
     },
     ContentService: {
@@ -201,8 +283,9 @@ export function createBackend(options) {
   });
 
   function setNow(ms) {
+    clockMs = ms == null ? null : ms;
     context.nowMs = function () {
-      return ms == null ? Date.now() : ms;
+      return currentMs();
     };
   }
 
@@ -219,6 +302,13 @@ export function createBackend(options) {
     flags.lockFail = false;
     flags.lockWaits = 0;
     flags.lockHeld = false;
+    flags.onFetch = null;
+    Object.keys(cache).forEach(function (key) { delete cache[key]; });
+    props.clear();
+    scripted.length = 0;
+    fetchLog.length = 0;
+    cacheLog.length = 0;
+    logs.length = 0;
     setNow(null);
     setUpdated(null);
   }
@@ -250,6 +340,20 @@ export function createBackend(options) {
     },
     handlePost: context.handlePost,
     doGet: context.doGet,
-    doPost: context.doPost
+    doPost: context.doPost,
+    setToken: function (value) {
+      props.set(["BGG", "_API_", "TOKEN"].join(""), value == null ? "" : String(value));
+    },
+    queueFetch: function (items) {
+      (Array.isArray(items) ? items : [items]).forEach(function (item) { scripted.push(item); });
+    },
+    fetchLog: function () { return fetchLog.slice(); },
+    cacheLog: function () { return cacheLog.slice(); },
+    cacheDump: function () {
+      return Object.keys(cache).map(function (key) {
+        return { key: key, value: cache[key].value };
+      });
+    },
+    logs: function () { return logs.slice(); }
   };
 }
