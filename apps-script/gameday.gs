@@ -5,6 +5,13 @@
  *
  * doGet  ?event=YYYY-MM-DD             → RSVPs, food claims, and tables, without edit keys.
  * doGet  ?event=YYYY-MM-DD&view=votes  → votes for that date, without edit keys.
+ * doGet  ?action=bggcollection&username=NAME
+ *        → that person's owned base games, as {bggId, name} only.
+ *        The application token is Script Property BGG_API_TOKEN. Cody adds
+ *        it himself. This file never contains the token value. The script
+ *        lock is held only for the short rate-limit bookkeeping, then
+ *        released before the collection request. HTTP 202 is returned once
+ *        as queued. This script does not sleep or poll.
  * doPost text/plain JSON               → create or update an RSVP, food claim, table seat, or vote.
  *
  * Game Day starts at VOTE_START_HOUR_ET (3:00 PM). Voting closes
@@ -41,7 +48,11 @@ var LIMITS = {
   votePicks: 8,
   slug: 80,
   voters: 40,
-  voteRate: 120
+  voteRate: 120,
+  bggUserRate: 12,
+  bggGlobalRate: 40,
+  bggDailyRate: 200,
+  bggSpacingMs: 5000
 };
 
 var RSVP_SHEET = "RSVPs";
@@ -91,6 +102,7 @@ function cellStamp(v) {
 }
 
 function doGet(e) {
+  if (param(e, "action") === "bggcollection") return emit(bggCollection(e));
   return emit(handleGet(e || {}));
 }
 
@@ -833,4 +845,229 @@ function publicFood(eventId) {
     });
   }
   return out;
+}
+
+/* Collection import. Request shape checked against BoardGameGeek's XML API
+   notes dated 2025-07-02 and re-checked for this script on 2026-12-04:
+   host without www, Bearer token, own=1, subtype=boardgame,
+   excludesubtype=boardgameexpansion, brief=1. HTTP 202 means the export
+   is queued. This function does one fetch and returns. */
+var BGG_CACHE_OK = 900;
+var BGG_CACHE_MISS = 300;
+var BGG_CACHE_MAX = 95000;
+var BGG_DAILY_SECONDS = 21600;
+var BGG_GAME_MAX = 1500;
+var BGG_NAME_MAX = 60;
+
+function bggCollection(e) {
+  var name = bggValidUsername(bggRawParam(e, "username"));
+  if (!name) return { ok: false, code: "invalid_username", error: "That doesn't look like a BGG username." };
+  var key = bggKey(name);
+  var hit = bggReadCache(key);
+  if (hit) return hit;
+  var token = PropertiesService.getScriptProperties().getProperty("BGG_API_TOKEN");
+  token = token == null ? "" : String(token).trim();
+  if (!token) return { ok: false, code: "not_configured", error: "BGG import isn't set up yet." };
+  var gate = bggEnter(key);
+  if (!gate.ok) return gate.blocked;
+  var url = "https://boardgamegeek.com/xmlapi2/collection?username=" + encodeURIComponent(name) + "&own=1&subtype=boardgame&excludesubtype=boardgameexpansion&brief=1";
+  name = "";
+  try {
+    var response = UrlFetchApp.fetch(url, {
+      method: "get",
+      headers: { Authorization: "Bearer " + token, Accept: "application/xml" },
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    token = "";
+    url = "";
+    return bggMap(key, response);
+  } catch (err) {
+    token = "";
+    url = "";
+    return { ok: false, code: "bgg_error", error: "BGG isn't answering right now. Try again later." };
+  }
+}
+
+function bggRawParam(e, pname) {
+  if (!e || !e.parameter) return "";
+  var value = e.parameter[pname];
+  if (Object.prototype.toString.call(value) === "[object Array]") value = value[0];
+  if (value == null) return "";
+  return String(value);
+}
+
+function bggValidUsername(raw) {
+  var text = String(raw == null ? "" : raw);
+  if (text !== text.trim()) return "";
+  if (text.length < 3 || text.length > 30) return "";
+  if (!/^[A-Za-z0-9_.\-]+( [A-Za-z0-9_.\-]+)*$/.test(text)) return "";
+  return text;
+}
+
+function bggKey(username) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(username).toLowerCase());
+  var hex = "";
+  var i;
+  for (i = 0; i < bytes.length; i++) {
+    var b = bytes[i];
+    if (b < 0) b += 256;
+    var h = b.toString(16);
+    if (h.length < 2) hex += "0";
+    hex += h;
+  }
+  return hex.substring(0, 16);
+}
+
+function bggReadCache(key) {
+  var text = CacheService.getScriptCache().get("bggc:" + key);
+  if (!text) return null;
+  var obj;
+  try { obj = JSON.parse(text); }
+  catch (err) { return null; }
+  if (!obj || typeof obj !== "object") return null;
+  if (obj.ok === true && obj.status === "done") {
+    obj.cached = true;
+    return obj;
+  }
+  if (obj.ok === false && obj.code === "not_found") return obj;
+  return null;
+}
+
+function bggStore(key, obj, seconds) {
+  var text = "";
+  try { text = JSON.stringify(obj); }
+  catch (err) { return; }
+  if (!text || text.length > BGG_CACHE_MAX) return;
+  CacheService.getScriptCache().put("bggc:" + key, text, seconds);
+}
+
+function bggUsed(bucket) {
+  var raw = CacheService.getScriptCache().get("gd:" + bucket);
+  return parseInt(raw || "0", 10) || 0;
+}
+
+function bggEnter(key) {
+  var lock = LockService.getScriptLock();
+  var got = false;
+  try {
+    lock.waitLock(3000);
+    got = true;
+  } catch (err) {
+    return { ok: false, blocked: { ok: false, error: "The sheet is busy. Try again." } };
+  }
+  try {
+    var cache = CacheService.getScriptCache();
+    var last = parseInt(cache.get("bggc:last") || "0", 10) || 0;
+    var now = nowMs();
+    if (last && now - last < LIMITS.bggSpacingMs) {
+      return { ok: false, blocked: { ok: true, status: "busy", retryAfterSeconds: 5 } };
+    }
+    var userBucket = "bggu:" + key;
+    var globalBucket = "bggg";
+    var dailyBucket = "bggd";
+    if (bggUsed(userBucket) >= LIMITS.bggUserRate || bggUsed(globalBucket) >= LIMITS.bggGlobalRate || bggUsed(dailyBucket) >= LIMITS.bggDailyRate) {
+      return { ok: false, blocked: { ok: false, code: "rate_limited", error: "Lots of imports right now. Please try again in a few minutes." } };
+    }
+    rateOk(userBucket, LIMITS.bggUserRate);
+    rateOk(globalBucket, LIMITS.bggGlobalRate);
+    cache.put("gd:" + dailyBucket, String(bggUsed(dailyBucket) + 1), BGG_DAILY_SECONDS);
+    cache.put("bggc:last", String(now), BGG_DAILY_SECONDS);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, blocked: { ok: false, code: "bgg_error", error: "BGG isn't answering right now. Try again later." } };
+  } finally {
+    if (got) lock.releaseLock();
+  }
+}
+
+function bggMap(key, response) {
+  var code = Number(response.getResponseCode());
+  var body = "";
+  try { body = String(response.getContentText() || ""); }
+  catch (err) { body = ""; }
+  if (code === 202) return { ok: true, status: "queued", retryAfterSeconds: 5 };
+  if (code === 200 && body.indexOf("<errors") !== -1) {
+    var missing = { ok: false, code: "not_found", error: "We couldn't find that BGG collection. Check the spelling, and that your collection is public." };
+    bggStore(key, missing, BGG_CACHE_MISS);
+    return missing;
+  }
+  if (code === 200) {
+    var parsed = bggParseCollection(body);
+    var done = { ok: true, status: "done", count: parsed.games.length, games: parsed.games, truncated: parsed.truncated };
+    bggStore(key, done, BGG_CACHE_OK);
+    return done;
+  }
+  if (code === 401 || code === 403) {
+    return { ok: false, code: "bgg_denied", error: "BGG didn't accept the request. Cody may need to check the BGG token." };
+  }
+  if (code === 429 || code === 500 || code === 502 || code === 503 || code === 504) {
+    return { ok: true, status: "busy", retryAfterSeconds: 10 };
+  }
+  return { ok: false, code: "bgg_error", error: "BGG isn't answering right now. Try again later." };
+}
+
+function bggDecodeXml(text) {
+  return String(text || "").replace(/&(amp|lt|gt|quot|apos|#x[0-9a-fA-F]+|#\d+);/g, function (all, body) {
+    if (body === "amp") return "&";
+    if (body === "lt") return "<";
+    if (body === "gt") return ">";
+    if (body === "quot") return "\"";
+    if (body === "apos") return "'";
+    var point = 0;
+    if (body.charAt(1) === "x" || body.charAt(1) === "X") point = parseInt(body.substring(2), 16);
+    else point = parseInt(body.substring(1), 10);
+    if (!point || point < 0 || point > 1114111) return "";
+    try { return String.fromCodePoint(point); }
+    catch (err) { return ""; }
+  });
+}
+
+function bggCleanName(raw) {
+  var text = bggDecodeXml(raw);
+  var out = "";
+  var i;
+  for (i = 0; i < text.length; i++) {
+    var code = text.charCodeAt(i);
+    if (code < 32 || code === 127) continue;
+    out += text.charAt(i);
+  }
+  out = out.replace(/\s+/g, " ").trim();
+  if (out.length > BGG_NAME_MAX) out = out.substring(0, BGG_NAME_MAX).trim();
+  return out;
+}
+
+function bggParseCollection(xml) {
+  var games = [];
+  var seen = {};
+  var truncated = false;
+  var re = /<item\b([^>]*?)\/>|<item\b([^>]*)>([\s\S]*?)<\/item>/gi;
+  var match;
+  while ((match = re.exec(String(xml || "")))) {
+    var attrs = match[2] != null ? match[2] : match[1];
+    var inner = match[3] || "";
+    var idMatch = /\bobjectid="(\d+)"/i.exec(attrs || "");
+    if (!idMatch) continue;
+    var id = parseInt(idMatch[1], 10);
+    if (!id) continue;
+    var nameMatch = /<name\b[^>]*>([\s\S]*?)<\/name>/i.exec(inner);
+    if (!nameMatch) continue;
+    var name = bggCleanName(nameMatch[1]);
+    if (!name) continue;
+    if (seen[id]) continue;
+    if (games.length >= BGG_GAME_MAX) {
+      truncated = true;
+      break;
+    }
+    seen[id] = true;
+    games.push({ bggId: id, name: name });
+  }
+  return { games: games, truncated: truncated };
+}
+
+/* Run this once from the Apps Script editor so Google shows the permission
+   prompt for "Connect to an external service" (the script.external_request
+   scope the collection fetch needs). It makes no request. */
+function authorizeExternalRequests() {
+  return "ok";
 }

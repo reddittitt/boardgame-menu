@@ -57,7 +57,7 @@ service cloud.firestore {
         && d.owned is list
         && d.owned.size() <= 1500
         && d.custom is list
-        && d.custom.size() <= 40
+        && d.custom.size() <= 200
         && d.updatedAt == request.time;
     }
 

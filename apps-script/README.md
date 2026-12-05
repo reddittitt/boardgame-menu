@@ -1,6 +1,6 @@
 # Game Day sheet
 
-The Game Day page on bgquick.com is a static page. RSVPs and food sign-ups are saved in a Google Sheet that belongs to you. A short script in that sheet is the only backend. You do not need Cloudflare, a server, or a token.
+The Game Day page on bgquick.com is a static page. RSVPs and food sign-ups are saved in a Google Sheet that belongs to you. A short script in that sheet is the only backend. You do not need Cloudflare or a server. You do not need a token for RSVPs, food, tables, or votes. Importing a shelf from BoardGameGeek is the one exception. That token stays in the script's properties, not in this repository.
 
 The page does not show a street address. Before someone RSVPs it says “Location shared after you RSVP”. After they RSVP on their own phone or computer it says “CRPC”.
 
@@ -109,3 +109,19 @@ The script does not know which dates are real game days. That list is in `data/g
 Votes have their own limit of 120 writes per 10 minutes per game day. They do not use the 40-update RSVP limit, and RSVPs do not use the vote limit.
 
 Keep the spreadsheet private. Do not turn on link sharing. Nothing about the sheet's address belongs in the website.
+
+## BGG import
+
+My shelf can read a public BoardGameGeek collection of owned base games. The website sends only the username, and only for that request. The script returns game ids and names. It does not store the username.
+
+This is optional. Until the steps below are done, My shelf says importing from BoardGameGeek isn't switched on yet. RSVPs, food, tables, and votes keep working either way.
+
+1. Open the Apps Script project for the Game Day sheet. Go to **Project Settings** (the gear) and open **Script properties**. Add a property named `BGG_API_TOKEN`. Paste the BoardGameGeek application token as the value. Do not put that value in the website, this repository, or a screenshot.
+2. Copy `apps-script/gameday.gs` from the `main` branch and paste it over the script, the same way as a Game Day update. Save.
+3. In the editor, choose the function `authorizeExternalRequests` and click **Run**. Google asks for permission to connect to an external service. Allow it. The function only returns `ok`. It does not call BoardGameGeek. You only need to run it once, the first time this version is saved.
+4. Click **Deploy → Manage deployments**, edit the existing web app, choose **New version**, and deploy. Do not create a new deployment. The `/exec` URL stays the same.
+5. Paste `docs/accounts/firestore.rules` into Firestore rules and publish it. That raises the shelf's extra-game cap from 40 to 200. Until you publish it, a large import cannot be saved.
+
+BoardGameGeek asks for about 5 seconds between requests. The script keeps a result for 15 minutes, limits each username to 12 lookups per 10 minutes, and limits everyone together to 40 per 10 minutes and 200 per 6 hours. Apps Script's free UrlFetch quota is 20,000 calls a day, which is far above 200 calls per 6 hours.
+
+Collection data is from BoardGameGeek. The page says so next to the import. The script reads ids and names only and does not change them, aside from trimming a name that is too long to show.

@@ -37,10 +37,12 @@ A shelf is one Firestore document, `shelves/{uid}`, written only by that person.
 
 - `firstName` is the name friends see. It is the first name on that person's allowlist entry, or, if that was left blank, the first name on their profile.
 - `owned` is the BoardGameGeek ids of base games in the BGQuick catalog. The site keeps at most 1,000. The rules cap the list at 1,500.
-- `custom` is games that are not in the catalog, as plain text. At most 40 names, each 1 to 60 characters.
+- `custom` is games that are not in the catalog, as plain text. At most 200 names, each 1 to 60 characters.
 - `createdAt` and `updatedAt` are server timestamps.
 
 The document stores no email, no user id field, no BoardGameGeek username, no photo, and no notes. Approved friends see each other's first name and games. They do not see emails or BoardGameGeek usernames. Those first names appear on the Shelves page only.
+
+My shelf can import owned base games from a BoardGameGeek collection. The username is used only for that request. It is not saved or shown. The preview counts games, and nothing is written until Save. Add keeps the current shelf. Replace asks before it removes games that were added by hand.
 
 Whose games, Game Night, the picker, and Play Tonight keep using the static owner lists. Saving a shelf does not change that data.
 

@@ -2,7 +2,7 @@
 
 export var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
 export var OWNED_CAP = 1000;
-export var CUSTOM_CAP = 40;
+export var CUSTOM_CAP = 200;
 export var CUSTOM_MAX = 60;
 
 var catalogGames = [];
@@ -177,4 +177,178 @@ export function shelfErrorMessage(code) {
     return "BGQuick has hit its free daily limit. Please try again tomorrow.";
   }
   return "Can't reach the shelf service. Check your connection.";
+}
+
+export function validBggUsername(raw) {
+  var text = String(raw == null ? "" : raw);
+  if (text !== text.trim()) return "";
+  if (text.length < 3 || text.length > 30) return "";
+  if (!/^[A-Za-z0-9_.\-]+( [A-Za-z0-9_.\-]+)*$/.test(text)) return "";
+  return text;
+}
+
+export function importErrorMessage(code) {
+  if (code === "invalid_username") return "That doesn't look like a BGG username.";
+  if (code === "not_found") return "We couldn't find that BGG collection. Check the spelling, and that your collection is public.";
+  if (code === "rate_limited") return "Lots of imports right now. Please try again in a few minutes.";
+  if (code === "not_configured") return "Importing from BGG isn't switched on yet.";
+  if (code === "bgg_denied") return "BGG didn't accept the request. Please tell Cody.";
+  if (code === "bgg_error") return "BGG isn't answering right now. Try again later.";
+  return "Can't reach the import service. Check your connection.";
+}
+
+function importPositiveId(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || Math.floor(value) !== value || value <= 0) return 0;
+  return value;
+}
+
+function importCatalogGame(catalogByBggId, id) {
+  if (!catalogByBggId || !id) return null;
+  if (catalogByBggId[id]) return catalogByBggId[id];
+  if (catalogByBggId[String(id)]) return catalogByBggId[String(id)];
+  return null;
+}
+
+export function matchImport(games, catalogByBggId, shelf, cap) {
+  var ownedCap = OWNED_CAP;
+  var customCap = CUSTOM_CAP;
+  if (typeof cap === "number" && cap > 0) customCap = cap;
+  else if (cap && typeof cap === "object") {
+    if (typeof cap.owned === "number" && cap.owned > 0) ownedCap = cap.owned;
+    if (typeof cap.custom === "number" && cap.custom > 0) customCap = cap.custom;
+  }
+  var source = Array.isArray(games) ? games : [];
+  var rows = [];
+  var seenId = {};
+  var i;
+  for (i = 0; i < source.length; i++) {
+    if (rows.length >= 1500) break;
+    var item = source[i];
+    if (!item || typeof item !== "object") continue;
+    var id = importPositiveId(item.bggId);
+    if (!id || seenId[id]) continue;
+    var name = cleanCustomGame(item.name);
+    if (!name) continue;
+    seenId[id] = true;
+    rows.push({ bggId: id, name: name });
+  }
+  var shelfOwned = shelf && Array.isArray(shelf.owned) ? shelf.owned : [];
+  var shelfCustom = shelf && Array.isArray(shelf.custom) ? shelf.custom : [];
+  var haveOwned = {};
+  var haveCustom = {};
+  for (i = 0; i < shelfOwned.length; i++) haveOwned[shelfOwned[i]] = true;
+  for (i = 0; i < shelfCustom.length; i++) haveCustom[String(shelfCustom[i]).toLowerCase()] = true;
+  var catalogNames = {};
+  if (catalogByBggId && typeof catalogByBggId === "object") {
+    Object.keys(catalogByBggId).forEach(function (key) {
+      var game = catalogByBggId[key];
+      var label = game && typeof game === "object" ? foldShelfText(game.name) : "";
+      if (label) catalogNames[label] = true;
+    });
+  }
+  var catalogIds = [];
+  var catalogSeen = {};
+  var ownedAdd = [];
+  var customNames = [];
+  var customAdd = [];
+  var customSeen = {};
+  var customTotal = 0;
+  var overflow = 0;
+  var ownedRoom = ownedCap - shelfOwned.length;
+  var customRoom = customCap - shelfCustom.length;
+  if (ownedRoom < 0) ownedRoom = 0;
+  if (customRoom < 0) customRoom = 0;
+  for (i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var mapped = row.bggId === 152959 ? 13 : row.bggId;
+    if (importCatalogGame(catalogByBggId, mapped)) {
+      if (!catalogSeen[mapped]) {
+        catalogSeen[mapped] = true;
+        catalogIds.push(mapped);
+        if (!haveOwned[mapped] && ownedAdd.length < ownedRoom) ownedAdd.push(mapped);
+      }
+      continue;
+    }
+    var folded = foldShelfText(row.name);
+    if (folded && catalogNames[folded]) continue;
+    var key = row.name.toLowerCase();
+    if (customSeen[key]) continue;
+    customSeen[key] = true;
+    customTotal += 1;
+    customNames.push(row.name);
+    if (haveCustom[key]) continue;
+    if (customAdd.length < customRoom) customAdd.push(row.name);
+    else overflow += 1;
+  }
+  return {
+    found: rows.length,
+    catalog: catalogIds.length,
+    catalogNew: ownedAdd.length,
+    custom: customTotal,
+    customNew: customAdd.length,
+    customOverflow: overflow,
+    customCap: customCap,
+    ownedAdd: ownedAdd,
+    customAdd: customAdd,
+    replaceOwned: catalogIds.slice(0, ownedCap),
+    replaceCustom: customNames.slice(0, customCap)
+  };
+}
+
+export function applyImport(shelf, match, mode) {
+  var plan = match && typeof match === "object" ? match : {};
+  if (mode === "replace") {
+    return {
+      owned: Array.isArray(plan.replaceOwned) ? plan.replaceOwned.slice() : [],
+      custom: Array.isArray(plan.replaceCustom) ? plan.replaceCustom.slice() : []
+    };
+  }
+  var owned = shelf && Array.isArray(shelf.owned) ? shelf.owned.slice() : [];
+  var custom = shelf && Array.isArray(shelf.custom) ? shelf.custom.slice() : [];
+  var ownedSeen = {};
+  var customSeen = {};
+  var i;
+  for (i = 0; i < owned.length; i++) ownedSeen[owned[i]] = true;
+  var adding = Array.isArray(plan.ownedAdd) ? plan.ownedAdd : [];
+  for (i = 0; i < adding.length; i++) {
+    if (ownedSeen[adding[i]] || owned.length >= OWNED_CAP) continue;
+    ownedSeen[adding[i]] = true;
+    owned.push(adding[i]);
+  }
+  for (i = 0; i < custom.length; i++) customSeen[String(custom[i]).toLowerCase()] = true;
+  var names = Array.isArray(plan.customAdd) ? plan.customAdd : [];
+  for (i = 0; i < names.length; i++) {
+    var key = String(names[i]).toLowerCase();
+    if (customSeen[key] || custom.length >= CUSTOM_CAP) continue;
+    customSeen[key] = true;
+    custom.push(names[i]);
+  }
+  return { owned: owned, custom: custom };
+}
+
+export function importRemovalCount(shelf, match) {
+  var next = applyImport(shelf, match, "replace");
+  var keepOwned = {};
+  var keepCustom = {};
+  var n = 0;
+  var i;
+  for (i = 0; i < next.owned.length; i++) keepOwned[next.owned[i]] = true;
+  for (i = 0; i < next.custom.length; i++) keepCustom[String(next.custom[i]).toLowerCase()] = true;
+  var owned = shelf && Array.isArray(shelf.owned) ? shelf.owned : [];
+  var custom = shelf && Array.isArray(shelf.custom) ? shelf.custom : [];
+  for (i = 0; i < owned.length; i++) if (!keepOwned[owned[i]]) n += 1;
+  for (i = 0; i < custom.length; i++) if (!keepCustom[String(custom[i]).toLowerCase()]) n += 1;
+  return n;
+}
+
+export function importPreviewText(match) {
+  if (!match || !match.found) return "That collection has no owned games, or it's private.";
+  var text = "Found " + match.found + " games you own on BGG. " +
+    match.catalog + " are on BGQuick (" + match.catalogNew + " new to your shelf). " +
+    match.custom + " aren't on BGQuick yet (" + match.customNew + " new";
+  if (match.customOverflow) {
+    text += "; " + match.customOverflow + " won't fit because a shelf can hold " + match.customCap + " extra games";
+  }
+  text += ").";
+  return text;
 }
