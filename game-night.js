@@ -901,8 +901,10 @@
       var q = String(query || "").trim().toLowerCase();
       var pool = ctx.games.filter(function (game) {
         if (state.games.indexOf(game.slug) !== -1) return false;
-        if (!choosable(game)) return false;
         if (!q) return fits(game);
+        /* Search can still show a game outside tonight's filters. A preorder
+           nobody selected actually owns stays out of the pool. */
+        if (game.preordered && !choosable(game)) return false;
         if (String(game.name || "").toLowerCase().indexOf(q) !== -1) return true;
         if (!Array.isArray(game.aliases)) return false;
         return game.aliases.some(function (name) {

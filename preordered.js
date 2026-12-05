@@ -82,7 +82,7 @@
   if (!root.document || typeof root.fetch !== "function") {
     ready = Promise.resolve();
   } else {
-    ready = root.fetch(dataUrl(), { credentials: "same-origin" }).then(function (res) {
+    ready = root.fetch(dataUrl(), { credentials: "same-origin", cache: "no-store" }).then(function (res) {
       if (!res || !res.ok) throw new Error("preordered");
       return res.json();
     }).then(function (parsed) {

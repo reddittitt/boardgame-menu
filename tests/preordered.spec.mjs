@@ -74,6 +74,7 @@ async function waitForList(page) {
 }
 
 async function fulfillPreordered(page, ids) {
+  await page.unroute("**/data/preordered.json").catch(function () {});
   await page.route("**/data/preordered.json", async function (route) {
     await route.fulfill({
       status: 200,
@@ -242,8 +243,8 @@ test("an empty preordered file keeps today's grid", async function ({ page }) {
 test("a preordered game page shows the badge and one sentence", async function ({ page }) {
   await fulfillPreordered(page, FIXTURE_IDS);
   await page.goto("/game/jibber-jabble/");
-  await expect(page.locator("h2.title")).toContainText("Jibber Jabble");
-  await expect(page.locator("h2.title .preordered-badge")).toHaveText("Preordered");
+  await expect(page.locator("h2.title")).toHaveText("Jibber Jabble");
+  await expect(page.locator(".title-row .preordered-badge")).toHaveText("Preordered");
   await expect(page.locator(".preordered-note")).toHaveText("Ordered, not here yet.");
   await expect(page.locator(".detail")).not.toContainText("View on publisher site");
   const overflow = await page.evaluate(function () {
@@ -285,44 +286,40 @@ test("the picker offers a shared preorder only for the other owner", async funct
   await expect(page.locator('[data-pick-slug="jibber-jabble"]')).toHaveCount(0);
 });
 
-test("play tonight and game night pools skip a cody-only preorder", async function ({ page }) {
+async function recordTonight(page) {
+  await page.evaluate(function () {
+    sessionStorage.removeItem("bgq_play_tonight");
+    window.__tonight = [];
+    var night = window.BGQuickNight;
+    var orig = night.tonightPicks;
+    night.tonightPicks = function (matches, packed) {
+      window.__tonight = matches.map(function (game) { return game.slug; });
+      return orig(matches, packed);
+    };
+  });
+  await page.locator("#play-tonight-open").click();
+  await page.locator('#play-tonight [data-facet="players"][data-value="4"]').click();
+  await page.locator('#play-tonight [data-facet="time"][data-value="under30"]').click();
+  return page.evaluate(function () { return window.__tonight; });
+}
+
+test("play tonight includes a short game until it is preordered", async function ({ page }) {
   await fulfillPreordered(page, []);
   await page.goto("/#/");
   await waitForList(page);
-  await page.evaluate(function () {
-    window.__tonight = [];
-    var night = window.BGQuickNight;
-    var orig = night.tonightPicks;
-    night.tonightPicks = function (matches, packed) {
-      window.__tonight = matches.map(function (game) { return game.slug; });
-      return orig(matches, packed);
-    };
-  });
-  await page.locator("#play-tonight-open").click();
-  await page.locator('#play-tonight [data-facet="players"][data-value="4"]').click();
-  await page.locator('#play-tonight [data-facet="time"][data-value="under30"]').click();
-  const openPool = await page.evaluate(function () { return window.__tonight; });
-  expect(openPool).toContain("jibber-jabble");
+  const pool = await recordTonight(page);
+  expect(pool).toContain("jibber-jabble");
+  expect(pool).toContain("just-one");
+});
 
+test("play tonight and game night pools skip a cody-only preorder", async function ({ page }) {
   await fulfillPreordered(page, FIXTURE_IDS);
   await page.goto("/#/");
   await waitForList(page);
-  await page.evaluate(function () {
-    window.__tonight = [];
-    var night = window.BGQuickNight;
-    var orig = night.tonightPicks;
-    night.tonightPicks = function (matches, packed) {
-      window.__tonight = matches.map(function (game) { return game.slug; });
-      return orig(matches, packed);
-    };
-  });
-  await page.locator("#play-tonight-open").click();
-  await page.locator('#play-tonight [data-facet="players"][data-value="4"]').click();
-  await page.locator('#play-tonight [data-facet="time"][data-value="under30"]').click();
-  const closedPool = await page.evaluate(function () { return window.__tonight; });
-  expect(closedPool).not.toContain("jibber-jabble");
-  expect(closedPool).not.toContain("archduke");
-  expect(closedPool.length).toBeGreaterThan(0);
+  const pool = await recordTonight(page);
+  expect(pool).not.toContain("jibber-jabble");
+  expect(pool).not.toContain("archduke");
+  expect(pool).toContain("just-one");
 
   await page.goto("/#/night");
   await page.locator("#gn-search").fill("Jibber Jabble");
@@ -331,7 +328,7 @@ test("play tonight and game night pools skip a cody-only preorder", async functi
   await expect(page.locator('#gn-results [data-add="azul"]')).toBeVisible();
   await page.getByRole("button", { name: "Cody’s games", exact: true }).click();
   await page.locator("#gn-search").fill("Azul");
-  await expect(page.locator("#gn-results")).toContainText("No games match that search.");
+  await expect(page.locator('#gn-results [data-add="azul"]')).toHaveCount(0);
   await page.getByRole("button", { name: "Zeek’s games", exact: true }).click();
   await page.locator("#gn-search").fill("Azul");
   await expect(page.locator('#gn-results [data-add="azul"]')).toBeVisible();
@@ -456,6 +453,7 @@ test("a failed preordered fetch hides nothing and says so", async function ({ pa
 });
 
 test("screenshots of my games, a preordered page, and the picker note", async function ({ page }, testInfo) {
+  await installExec(page);
   const width = testInfo.project.name === "phone" ? "390" : "1280";
   async function shot(name, theme) {
     await page.evaluate(function (value) {
@@ -466,16 +464,26 @@ test("screenshots of my games, a preordered page, and the picker note", async fu
   }
   await page.goto("/#/?collection=mine");
   await waitForList(page);
+  await page.addStyleTag({ content: "#game-grid .card { content-visibility: visible; }" });
   await expect(page.locator("#catalog-preordered-heading")).toBeVisible();
+  await expect(page.locator('[data-catalog-section="preordered"] .preordered-badge').first()).toBeVisible();
+  await page.locator("#catalog-preordered-heading").evaluate(function (el) {
+    var header = document.querySelector("header");
+    var top = el.getBoundingClientRect().top + window.scrollY - ((header ? header.offsetHeight : 0) + 16);
+    window.scrollTo(0, top > 0 ? top : 0);
+  });
   await shot("preordered-my-games-" + width + "-light.png", "");
   await shot("preordered-my-games-" + width + "-dark.png", "dark");
   await page.goto("/game/jibber-jabble/");
-  await expect(page.locator("h2.title .preordered-badge")).toHaveText("Preordered");
+  await expect(page.locator(".title-row .preordered-badge")).toHaveText("Preordered");
   await shot("preordered-game-" + width + "-light.png", "");
   await shot("preordered-game-" + width + "-dark.png", "dark");
   await page.route("**/data/preordered.json", function (route) { return route.abort(); });
   await page.goto("/#/pick?who=cody");
   await expect(page.locator("#pick-preordered-status")).toHaveText("Preordered status couldn't load");
+  await page.locator("#pick-preordered-status").evaluate(function (el) {
+    el.scrollIntoView({ block: "center", inline: "nearest" });
+  });
   await shot("preordered-picker-note-" + width + "-light.png", "");
   await shot("preordered-picker-note-" + width + "-dark.png", "dark");
 });

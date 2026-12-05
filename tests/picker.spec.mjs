@@ -579,7 +579,7 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   }
   await expect(page.locator(".pick-card")).toHaveCount(165);
   const tags = await page.locator(".pick-tags").allTextContents();
-  expect(tags).toHaveLength(166);
+  expect(tags).toHaveLength(165);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
     expect(parts).toHaveLength(4);
@@ -954,7 +954,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
       };
     });
   });
-  expect(rows).toHaveLength(166);
+  expect(rows).toHaveLength(165);
   const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
   const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
   const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
@@ -1053,7 +1053,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
       cards: cards.length
     };
   });
-  expect(layout.cards).toBe(166);
+  expect(layout.cards).toBe(165);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
   expect(layout.problems).toEqual([]);
 

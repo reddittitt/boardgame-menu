@@ -715,7 +715,18 @@
     vertical-align:middle;
     white-space:nowrap;
   }
+  .title-row {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    max-width:100%;
+  }
+  .title-row .title { margin:0.2rem 0 0.35rem; }
+  .title-row .preordered-badge { margin:0; }
   .detail-head-text .preordered-note { margin:4px 0 8px; }
+  .card .preordered-badge { margin:2px 0 4px; }
   @media (prefers-reduced-motion: reduce) {
     .preordered-badge { transition:none; }
   }
@@ -191704,7 +191715,8 @@
           '<img draggable="false" loading="lazy" decoding="async" src="' + coverUrl(g.slug) + '" onerror="this.parentNode.style.display=\'none\'">' +
         "</div>" +
         '<div class="metaWrap">' +
-          "<h2>" + escapeHtml(g.name) + badge + "</h2>" +
+          "<h2>" + escapeHtml(g.name) + "</h2>" +
+          badge +
           '<p class="sub">' + sub + "</p>" +
         "</div>" +
         ratingHtml +
@@ -200488,7 +200500,10 @@
               : '<img src="' + links.cover + '" alt="' + escapeHtml(g.name) + ' cover" loading="lazy">') +
           "</figure>" +
           '<div class="detail-head-text">' +
-            '<h2 class="title">' + escapeHtml(g.name) + (g.preordered ? ' <span class="preordered-badge">Preordered</span>' : "") + "</h2>" +
+            '<div class="title-row">' +
+              '<h2 class="title">' + escapeHtml(g.name) + "</h2>" +
+              (g.preordered ? '<span class="preordered-badge">Preordered</span>' : "") +
+            "</div>" +
             (g.preordered ? '<p class="preordered-note">Ordered, not here yet.</p>' : "") +
             bagLabelHtml(g.slug) +
             buildMetaBar(g, selectedCount) +
