@@ -5088,9 +5088,9 @@
     overflow-wrap:anywhere;
   }
   /* Steps mode is a column that fills the viewport under the header.
-     The script is the only scrolling child, and the nav is in that column,
-     so a long step cannot sit under Back/Next. --teach-fit is the measured
-     height from the page top to the bottom of the viewport. */
+     .teach-scroll is the only scroller. The nav is the next flex item, so a
+     long step ends above Back/Next. The 16px (8px in short landscape) is the
+     main element's top margin, not a guess at the nav. */
   body:has(.teach-page--steps) {
     overflow:hidden;
   }
@@ -5101,10 +5101,25 @@
     min-width:0;
     max-width:100%;
     min-height:0;
-    height:var(--teach-fit, calc(100dvh - var(--header-h, 64px) - 16px));
-    max-height:var(--teach-fit, calc(100dvh - var(--header-h, 64px) - 16px));
+    height:calc(100dvh - var(--header-h, 64px) - 16px);
+    max-height:calc(100dvh - var(--header-h, 64px) - 16px);
     padding-bottom:0;
     overflow:hidden;
+  }
+  @media (orientation:landscape) and (max-height:520px) {
+    .teach-page--steps {
+      height:calc(100dvh - var(--header-h, 48px) - 8px);
+      max-height:calc(100dvh - var(--header-h, 48px) - 8px);
+    }
+  }
+  .teach-page--steps .teach-scroll {
+    flex:1 1 auto;
+    min-height:0;
+    min-width:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
   }
   .teach-step-meta {
     display:flex;
@@ -5158,10 +5173,7 @@
     flex:1 1 auto;
     min-height:0;
     max-height:none;
-    overflow-x:hidden;
-    overflow-y:auto;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
+    overflow:visible;
     touch-action:pan-y;
   }
   .teach-page--steps #teach-script [data-teach-hide="true"] {
@@ -202757,11 +202769,9 @@
             el.removeAttribute("data-teach-hide");
           });
         }
-        if (page) page.style.removeProperty("--teach-fit");
         return;
       }
       if (window.scrollY) window.scrollTo(0, 0);
-      fitTeachColumn();
       if (!resumeApplied) {
         stepIndex = readResumeIndex(steps.length);
         resumeApplied = true;
@@ -202769,7 +202779,6 @@
         stepIndex = teachCore.clampIndex(stepIndex, steps.length);
       }
       showCurrentStep("");
-      fitTeachColumn();
     }
     function setStepsMode(on) {
       if (on && !stepList().length) return;
@@ -202883,6 +202892,7 @@
     var page = null;
     appEl.innerHTML =
       '<article class="detail teach-page">' +
+        '<div class="teach-scroll">' +
         '<p class="page-back"><a class="back-link" href="' + gamePath(slug) + '">\u2190 ' + escapeHtml(g.name) + "</a></p>" +
         '<h2 class="title">Teach it</h2>' +
         '<p class="byline">' + escapeHtml(g.name) + "</p>" +
@@ -202911,6 +202921,7 @@
         "</div>" +
         '<p id="teach-step-status" class="u-hidden-text" aria-live="polite" aria-atomic="true"></p>' +
         '<div class="teach-script rule-body" id="teach-script"></div>' +
+        '</div>' +
         '<div class="teach-nav" id="teach-nav" hidden>' +
           '<button type="button" id="teach-back">Back</button>' +
           '<button type="button" id="teach-next">Next</button>' +
@@ -203139,27 +203150,11 @@
     return rows;
   };
 
-  function fitTeachColumn() {
-    var page = document.querySelector(".teach-page.teach-page--steps");
-    if (!page) return;
-    var header = document.querySelector("header");
-    var headerBottom = 0;
-    if (header) {
-      var bottom = header.getBoundingClientRect().bottom;
-      if (bottom > 0) headerBottom = bottom;
-    }
-    var top = page.getBoundingClientRect().top;
-    var origin = top > headerBottom ? top : headerBottom;
-    var height = Math.floor(window.innerHeight - origin);
-    if (height < 1) height = Math.max(1, Math.floor(window.innerHeight - headerBottom));
-    page.style.setProperty("--teach-fit", height + "px");
-  }
   function syncHeaderOffset() {
     var header = document.querySelector("header");
     if (header) {
       document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
     }
-    fitTeachColumn();
   }
 
   function scrollPageToTop() {

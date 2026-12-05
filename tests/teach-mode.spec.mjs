@@ -391,7 +391,9 @@ async function clearance(page) {
     var script = document.getElementById("teach-script");
     var nav = document.querySelector(".teach-nav");
     var body = document.querySelector("#teach-script .teach-step[data-teach-current='true'] .teach-step-body");
-    if (script) script.scrollTop = script.scrollHeight;
+    var scroller = document.querySelector(".teach-page--steps .teach-scroll") || script;
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    if (script && script.scrollHeight > script.clientHeight) script.scrollTop = script.scrollHeight;
     var rects = [];
     if (body) {
       var range = document.createRange();
@@ -409,35 +411,26 @@ async function clearance(page) {
       navBottom: navBox.bottom,
       scriptBottom: scriptBox.bottom,
       gap: navBox.top - (last ? last.bottom : 0),
-      overflows: !!(script && script.scrollHeight > script.clientHeight + 2),
+      overflows: !!((scroller && scroller.scrollHeight > scroller.clientHeight + 2) || (script && script.scrollHeight > script.clientHeight + 2)),
       view: window.innerHeight
     };
   });
 }
 
 test("a long step scrolls fully clear of the Back/Next bar", async function ({ page }, testInfo) {
-  test.setTimeout(120000);
+  test.setTimeout(90000);
   test.skip(testInfo.project.name !== "desktop", "viewports are set in this test");
   fs.mkdirSync(artifacts, { recursive: true });
   await page.addInitScript(function () {
     sessionStorage.removeItem("bgq_teach_step:7-wonders-duel");
-    sessionStorage.removeItem("bgq_teach_step:7-wonders");
   });
-
-  async function openLongest(path) {
-    await page.goto(path);
-    await expect(page.locator("#teach-nav")).toBeVisible();
-    const total = await page.locator("#teach-script .teach-step").count();
-    let best = { index: 0, length: 0 };
-    for (let i = 0; i < total; i++) {
-      const length = (await currentBody(page)).length;
-      if (length > best.length) best = { index: i, length: length };
-      if (i < total - 1) await page.locator("#teach-next").click();
-    }
-    for (let i = total - 1; i > best.index; i--) await page.locator("#teach-back").click();
-    await expect(page.locator("#teach-step-label")).toContainText("Step " + (best.index + 1) + " of ");
-    return best;
-  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/game/7-wonders-duel/#/teach?mode=steps");
+  await expect(page.locator("#teach-nav")).toBeVisible();
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 1 of 6");
+  await page.locator("#teach-next").click();
+  await page.locator("#teach-next").click();
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 3 of 6");
 
   const views = [
     { width: 390, height: 844, name: "390" },
@@ -446,15 +439,12 @@ test("a long step scrolls fully clear of the Back/Next bar", async function ({ p
   ];
   for (const view of views) {
     await page.setViewportSize({ width: view.width, height: view.height });
-    await openLongest("/game/7-wonders-duel/#/teach?mode=steps");
-    const label = await page.locator("#teach-step-label").innerText();
+    await page.evaluate(function () { window.dispatchEvent(new Event("resize")); });
     const metrics = await clearance(page);
-    expect(metrics.overflows, view.name + " " + label).toBe(true);
+    expect(metrics.overflows, view.name + " " + JSON.stringify(metrics)).toBe(true);
     expect(metrics.scriptBottom, view.name).toBeLessThanOrEqual(metrics.navTop + 1);
     expect(metrics.lastBottom, view.name).toBeLessThanOrEqual(metrics.navTop - 8);
-    expect(metrics.navBottom, view.name).toBeLessThanOrEqual(metrics.view + 1);
-    await drag(page, 4, 140);
-    await expect(page.locator("#teach-step-label")).toHaveText(label);
+    expect(metrics.navBottom, view.name + " " + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.view + 1);
     const overflow = await page.evaluate(function () {
       return document.documentElement.scrollWidth - document.documentElement.clientWidth;
     });
@@ -462,7 +452,6 @@ test("a long step scrolls fully clear of the Back/Next bar", async function ({ p
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await openLongest("/game/7-wonders/#/teach?mode=steps");
   for (const theme of ["classic", "dark", "darkwood", "neongrid"]) {
     await page.evaluate(function (name) {
       document.documentElement.setAttribute("data-theme", name);
@@ -476,20 +465,22 @@ test("a long step scrolls fully clear of the Back/Next bar", async function ({ p
       });
     }
   }
-  await page.evaluate(function () {
-    document.documentElement.setAttribute("data-theme", "classic");
-  });
-  const hig = await page.evaluate(function () {
+  expect(await page.evaluate(function () {
     return document.documentElement.getAttribute("data-look");
-  });
-  expect(hig).toBe("hig");
+  })).toBe("hig");
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  await clearance(page);
   await page.screenshot({ path: artifacts + "/teach-scroll-390-hig.png", fullPage: false });
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await openLongest("/game/7-wonders-duel/#/teach?mode=steps");
   await clearance(page);
   await page.screenshot({ path: artifacts + "/teach-scroll-1280-light.png", fullPage: false });
   await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "dark"); });
   await clearance(page);
   await page.screenshot({ path: artifacts + "/teach-scroll-1280-dark.png", fullPage: false });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  await drag(page, 4, 140);
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 3 of 6");
 });

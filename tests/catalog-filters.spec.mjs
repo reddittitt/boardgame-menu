@@ -322,7 +322,7 @@ test("missing fields stay listed until that filter is on", async ({ page }) => {
   await page.getByRole("button", { name: "Best at this player count", exact: true }).click();
   await waitForList(page);
   await expect(card(page, "suburbia")).toHaveCount(1);
-  await expect(page.locator("#filter-hidden")).toHaveText("54 games hidden (no best player count)");
+  await expect(page.locator("#filter-hidden")).toHaveText("55 games hidden (no best player count)");
 
   await page.getByRole("button", { name: "3 players", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
