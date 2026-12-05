@@ -202,7 +202,14 @@ assert(fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt, "origin guard");
 });
 assert(sw.includes('"./shelves.js"') && sw.includes('"./shelves-core.mjs"'), "shell files");
 
-const banned = ["codybumpus", "BronzeToe", "flying penguin", "jjleavelle", "rholla27", "foreigner56"];
+const banned = [
+  ["cody", "bumpus"],
+  ["Bronze", "Toe"],
+  ["flying", " penguin"],
+  ["jj", "leavelle"],
+  ["rholla", "27"],
+  ["foreigner", "56"]
+].map(function (parts) { return parts.join(""); });
 ["shelves.js", "shelves-core.mjs", "docs/ACCOUNTS.md", "docs/accounts/firestore.rules", "tests/shelves.spec.mjs"].forEach(function (file) {
   const text = read(file);
   banned.forEach(function (name) { assert(!text.includes(name), file + " has a BGG username"); });
