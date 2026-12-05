@@ -446,6 +446,7 @@ test("a failed preordered fetch hides nothing and says so", async function ({ pa
   await expect(page.locator("#search-count")).toHaveText("189 of my games");
   await expect(card(page, "jibber-jabble")).toHaveCount(1);
   await expect(page.locator("#preordered-status")).toHaveText("Preordered status couldn't load");
+  await installExec(page);
   await page.goto("/#/pick?who=cody");
   await expect(page.locator("#pick-preordered-status")).toHaveText("Preordered status couldn't load");
   await expect(page.locator('[data-pick-slug="jibber-jabble"]')).toHaveCount(1);
@@ -474,7 +475,7 @@ test("screenshots of my games, a preordered page, and the picker note", async fu
   });
   await shot("preordered-my-games-" + width + "-light.png", "");
   await shot("preordered-my-games-" + width + "-dark.png", "dark");
-  await page.goto("/game/jibber-jabble/");
+  await page.goto("/game/growing-grounds/");
   await expect(page.locator(".title-row .preordered-badge")).toHaveText("Preordered");
   await shot("preordered-game-" + width + "-light.png", "");
   await shot("preordered-game-" + width + "-dark.png", "dark");

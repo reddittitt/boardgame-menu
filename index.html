@@ -5036,6 +5036,281 @@
     border-color:#34c759;
   }
 
+  .teach-page [hidden] { display:none !important; }
+  .teach-progress-row { flex-wrap:wrap; }
+  .teach-progress-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:flex-end;
+    min-width:0;
+  }
+  #teach-steps,
+  #teach-reset,
+  #teach-show-all,
+  #teach-setup-toggle,
+  #teach-back,
+  #teach-next,
+  .teach-wake {
+    appearance:none;
+    min-height:44px;
+    min-width:44px;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--btn-border);
+    background:var(--btn);
+    color:var(--fg);
+    font:inherit;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  #teach-steps,
+  #teach-next {
+    background:var(--brand);
+    color:#111111;
+    border-color:transparent;
+  }
+  :root[data-theme="classic"] #teach-steps,
+  :root[data-theme="classic"] #teach-next,
+  :root[data-theme="dark"] #teach-steps,
+  :root[data-theme="dark"] #teach-next {
+    color:#ffffff;
+  }
+  .teach-setup-toggle {
+    display:block;
+    width:100%;
+    margin:0 0 8px;
+    border-radius:12px;
+    text-align:left;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .teach-page--steps {
+    min-width:0;
+    max-width:100%;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  .teach-step-meta {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+    margin:0 0 8px;
+  }
+  #teach-step-label {
+    margin:0;
+    font-weight:700;
+    font-size:16px;
+    min-width:0;
+  }
+  .teach-step-bar {
+    height:4px;
+    border-radius:999px;
+    background:var(--border);
+    overflow:hidden;
+    margin:0 0 8px;
+  }
+  .teach-step-bar > span {
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--brand);
+  }
+  .teach-wake {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:fit-content;
+    max-width:100%;
+    margin:0 0 8px;
+    border-radius:12px;
+    cursor:pointer;
+  }
+  .teach-wake input {
+    width:22px;
+    height:22px;
+    margin:0;
+    flex:0 0 auto;
+  }
+  .teach-page--steps #teach-script {
+    background:transparent;
+    border:0;
+    padding:4px 12px 12px;
+    min-width:0;
+    max-width:100%;
+    max-height:calc(100dvh - var(--header-h, 64px) - 280px - env(safe-area-inset-bottom, 0px));
+    overflow-x:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .teach-page--steps #teach-script [data-teach-hide="true"] {
+    display:none;
+  }
+  .teach-page--steps #teach-script .teach-step {
+    display:none;
+  }
+  .teach-page--steps #teach-script .rule-list,
+  .teach-page--steps #teach-script .teach-step,
+  .teach-page--steps #teach-script .teach-step-body {
+    box-sizing:border-box;
+    max-width:100%;
+    min-width:0;
+  }
+  .teach-page--steps #teach-script .rule-list {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .teach-page--steps #teach-script .teach-step {
+    align-self:stretch;
+    width:auto;
+    margin:0;
+    list-style:none;
+  }
+  .teach-page--steps #teach-script .teach-step[data-teach-current="true"] {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    min-width:0;
+    width:auto;
+    list-style:none;
+  }
+  :root[data-look="hig"] .teach-page--steps .teach-step-body,
+  .teach-page--steps .teach-step-body {
+    font-size:20px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  :root[data-look="hig"] .teach-page--steps .teach-step-body > .rule-lead,
+  :root[data-look="hig"] .teach-page--steps .teach-step-body > p > .rule-lead,
+  .teach-page--steps .teach-step-body > .rule-lead,
+  .teach-page--steps .teach-step-body > p > .rule-lead {
+    display:block;
+    font-size:28px;
+    line-height:1.2;
+    margin:0 0 12px;
+  }
+  :root[data-look="hig"] .teach-page--steps .teach-step-body > .rule-list,
+  :root[data-look="hig"] .teach-page--steps .rule-body > p,
+  .teach-page--steps .teach-step-body > .rule-list {
+    font-size:20px;
+    line-height:1.4;
+    margin-top:12px;
+  }
+  :root[data-look="hig"] .teach-page--steps .rule-details,
+  :root[data-look="hig"] .teach-page--steps .rule-details-body,
+  :root[data-look="hig"] .teach-page--steps .rule-details-body p,
+  :root[data-look="hig"] .teach-page--steps .rule-details-body .rule-list,
+  .teach-page--steps .rule-details,
+  .teach-page--steps .rule-details-body,
+  .teach-page--steps .rule-details-body p,
+  .teach-page--steps .rule-details-body .rule-list {
+    font-size:16px;
+    line-height:1.4;
+  }
+  .teach-page--steps .teach-step-body > .rulebook-ref {
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    margin:14px 0 0;
+    font-size:14px;
+  }
+  .teach-nav {
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:45;
+    display:flex;
+    gap:8px;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background:var(--bg);
+    border-top:1px solid var(--border);
+    box-sizing:border-box;
+  }
+  #teach-back,
+  #teach-next {
+    flex:1 1 0;
+    min-width:0;
+    border-radius:12px;
+    font-size:18px;
+  }
+  @media (min-width:720px) {
+    :root[data-look="hig"] .teach-page--steps .teach-step-body,
+    .teach-page--steps .teach-step-body { font-size:24px; }
+    :root[data-look="hig"] .teach-page--steps .teach-step-body > .rule-lead,
+    :root[data-look="hig"] .teach-page--steps .teach-step-body > p > .rule-lead,
+    .teach-page--steps .teach-step-body > .rule-lead,
+    .teach-page--steps .teach-step-body > p > .rule-lead { font-size:34px; }
+    :root[data-look="hig"] .teach-page--steps .teach-step-body > .rule-list,
+    .teach-page--steps .teach-step-body > .rule-list { font-size:24px; }
+  }
+  @media (min-width:1100px) {
+    :root[data-look="hig"] .teach-page--steps .teach-step-body,
+    .teach-page--steps .teach-step-body { font-size:26px; }
+    :root[data-look="hig"] .teach-page--steps .teach-step-body > .rule-lead,
+    :root[data-look="hig"] .teach-page--steps .teach-step-body > p > .rule-lead,
+    .teach-page--steps .teach-step-body > .rule-lead,
+    .teach-page--steps .teach-step-body > p > .rule-lead { font-size:40px; }
+  }
+  @media (max-height:500px) {
+    .teach-page--steps #teach-script {
+      max-height:calc(100dvh - var(--header-h, 48px) - 168px - env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .teach-page--steps #teach-script[data-teach-dir="next"] .teach-step[data-teach-current="true"] {
+      animation:teach-step-next 180ms ease-out;
+    }
+    .teach-page--steps #teach-script[data-teach-dir="prev"] .teach-step[data-teach-current="true"] {
+      animation:teach-step-prev 180ms ease-out;
+    }
+  }
+  @keyframes teach-step-next {
+    from { transform:translateX(8px); opacity:0.55; }
+    to { transform:none; opacity:1; }
+  }
+  @keyframes teach-step-prev {
+    from { transform:translateX(-8px); opacity:0.55; }
+    to { transform:none; opacity:1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .teach-page--steps #teach-script[data-teach-dir] .teach-step {
+      animation:none;
+    }
+  }
+  @media (forced-colors: active) {
+    #teach-steps,
+    #teach-next,
+    #teach-back,
+    #teach-show-all,
+    #teach-setup-toggle,
+    #teach-reset,
+    .teach-wake,
+    .teach-page--steps .teach-tick {
+      border:1px solid ButtonText;
+      forced-color-adjust:auto;
+    }
+    .teach-step-bar {
+      border:1px solid ButtonText;
+    }
+    .teach-step-bar > span {
+      background:Highlight;
+    }
+    .teach-step[data-taught="true"] .teach-tick {
+      background:Highlight;
+      color:HighlightText;
+      border-color:Highlight;
+    }
+  }
+
 </style>
 <link rel="stylesheet" href="./game-night.css">
 <style id="picker-css">
@@ -190629,6 +190904,7 @@
     add(new URL("index.html", rootUrl).href);
     add(new URL("offline.html", rootUrl).href);
     add(new URL("selection.mjs", rootUrl).href);
+    add(new URL("teach-mode-core.mjs", rootUrl).href);
     add(new URL("expansion-guides.json", rootUrl).href);
     add(absoluteGameUrl(slug));
     add(rootUrl.href);
@@ -191001,6 +191277,7 @@
     (state && state.chars || []).forEach(function (name) {
       if (name) params.append("chars", name);
     });
+    if (state && state.mode === "steps") params.set("mode", "steps");
     return params.toString();
   }
   function teachHref(slug, state) {
@@ -201917,7 +202194,8 @@
             count: params.get("count"),
             exps: params.getAll("exps"),
             chars: params.getAll("chars"),
-            setup: params.get("setup") || ""
+            setup: params.get("setup") || "",
+            mode: params.get("mode") || ""
           }
         };
       }
@@ -201954,7 +202232,8 @@
           count: hashParams.get("count"),
           exps: hashParams.getAll("exps"),
           chars: hashParams.getAll("chars"),
-          setup: hashParams.get("setup") || ""
+          setup: hashParams.get("setup") || "",
+          mode: hashParams.get("mode") || ""
         }
       };
     }
@@ -202070,6 +202349,160 @@
     if (progress) progress.textContent = done + "/" + total + " taught";
   }
 
+  var teachCore = null;
+  var teachCorePromise = null;
+  var teachWake = { wanted: false, sentinel: null, bound: false };
+
+  function fallbackTeachCore() {
+    function clampIndex(index, count) {
+      var total = Number(count);
+      if (!isFinite(total) || total < 1) return 0;
+      var n = Number(index);
+      if (!isFinite(n)) return 0;
+      n = Math.floor(n);
+      if (n < 0) return 0;
+      if (n >= total) return total - 1;
+      return n;
+    }
+    function stepBy(index, delta, count) {
+      var n = Number(index);
+      if (!isFinite(n)) n = 0;
+      var d = Number(delta);
+      if (!isFinite(d)) d = 0;
+      return clampIndex(n + d, count);
+    }
+    function resumeKey(slug) {
+      return "bgq_teach_step:" + String(slug || "");
+    }
+    function selectionNames(list) {
+      return (Array.isArray(list) ? list : [])
+        .map(function (name) { return String(name || "").trim(); })
+        .filter(Boolean)
+        .sort()
+        .join("\n");
+    }
+    function selectionToken(selection) {
+      selection = selection || {};
+      return [
+        selection.count == null ? "" : String(selection.count),
+        selectionNames(selection.exps),
+        selectionNames(selection.chars),
+        selection.setup == null ? "" : String(selection.setup)
+      ].join("\u0000");
+    }
+    function mapStepIndex(index, count) {
+      var total = Number(count);
+      if (!isFinite(total) || total < 1) return 0;
+      var n = Number(index);
+      if (!isFinite(n)) return 0;
+      n = Math.floor(n);
+      if (n >= 0 && n < total) return n;
+      return 0;
+    }
+    function resumeIndex(stored, selection, count) {
+      if (!stored || typeof stored !== "object") return 0;
+      if (stored.token !== selectionToken(selection)) return 0;
+      return clampIndex(stored.index, count);
+    }
+    function resumeRecord(selection, index) {
+      return { token: selectionToken(selection), index: index };
+    }
+    return {
+      clampIndex: clampIndex,
+      stepBy: stepBy,
+      resumeKey: resumeKey,
+      selectionToken: selectionToken,
+      mapStepIndex: mapStepIndex,
+      resumeIndex: resumeIndex,
+      resumeRecord: resumeRecord
+    };
+  }
+  function loadTeachCore() {
+    if (teachCore) return Promise.resolve(teachCore);
+    if (!teachCorePromise) {
+      var href = new URL("teach-mode-core.mjs", document.baseURI).href;
+      teachCorePromise = import(href).then(function (mod) {
+        teachCore = mod;
+        window.BGQuickTeachCore = mod;
+        return mod;
+      }).catch(function () {
+        teachCore = fallbackTeachCore();
+        window.BGQuickTeachCore = teachCore;
+        return teachCore;
+      });
+    }
+    return teachCorePromise;
+  }
+  function wakeLockSupported() {
+    return !!(navigator.wakeLock && typeof navigator.wakeLock.request === "function");
+  }
+  function dropTeachWakeSentinel() {
+    var lock = teachWake.sentinel;
+    teachWake.sentinel = null;
+    if (!lock || typeof lock.release !== "function") return;
+    try {
+      var pending = lock.release();
+      if (pending && typeof pending.then === "function") pending.catch(function () {});
+    } catch (err) {}
+  }
+  function releaseTeachWake() {
+    teachWake.wanted = false;
+    dropTeachWakeSentinel();
+  }
+  function requestTeachWake() {
+    if (!teachWake.wanted || !wakeLockSupported()) return;
+    if (document.visibilityState === "hidden") return;
+    var pending;
+    try { pending = navigator.wakeLock.request("screen"); }
+    catch (err) { return; }
+    Promise.resolve(pending).then(function (sentinel) {
+      if (!teachWake.wanted || document.visibilityState === "hidden") {
+        try {
+          var gone = sentinel && sentinel.release && sentinel.release();
+          if (gone && typeof gone.then === "function") gone.catch(function () {});
+        } catch (err) {}
+        return;
+      }
+      teachWake.sentinel = sentinel;
+      if (sentinel && sentinel.addEventListener) {
+        sentinel.addEventListener("release", function () {
+          if (teachWake.sentinel === sentinel) teachWake.sentinel = null;
+        });
+      }
+    }).catch(function () {});
+  }
+  function bindTeachWakeVisibility() {
+    if (teachWake.bound) return;
+    teachWake.bound = true;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        dropTeachWakeSentinel();
+        return;
+      }
+      if (teachWake.wanted) requestTeachWake();
+    });
+  }
+  function bindTeachKeys() {
+    if (window._bgqTeachKeys) return;
+    window._bgqTeachKeys = true;
+    document.addEventListener("keydown", function (event) {
+      var root = document.querySelector(".teach-page--steps");
+      if (!root) return;
+      var key = event.key;
+      if (key !== "Escape" && key !== "ArrowLeft" && key !== "ArrowRight") return;
+      var target = event.target;
+      if (key !== "Escape" && target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (key === "Escape") {
+        event.preventDefault();
+        if (typeof window._bgqTeachLeave === "function") window._bgqTeachLeave();
+        return;
+      }
+      event.preventDefault();
+      if (key === "ArrowLeft" && typeof window._bgqTeachBack === "function") window._bgqTeachBack();
+      if (key === "ArrowRight" && typeof window._bgqTeachNext === "function") window._bgqTeachNext();
+    });
+  }
+
   function renderTeachPage(slug, query) {
     detailSlug = slug;
     var g = DATA[slug];
@@ -202105,20 +202538,33 @@
       return exp && String(exp.name || "").trim() && expansionHasDelta(exp);
     });
     var chars = characterList(g);
+    var stepsMode = query.mode === "steps";
+    var resumeApplied = false;
+    var setupOpen = false;
+    var stepIndex = 0;
     function selectedExps() {
       return named.filter(function (exp) { return !!expOn[exp.name]; });
     }
     function selectedChars() {
       return chars.filter(function (ch) { return !!charOn[ch.name]; });
     }
-    function save() {
-      var state = {
+    function currentSelection() {
+      return {
         count: count,
         exps: selectedExps().map(function (exp) { return exp.name; }),
         chars: selectedChars().map(function (ch) { return ch.name; }),
         setup: setupId || ""
       };
-      playMemory[slug] = state;
+    }
+    function save() {
+      var state = currentSelection();
+      state.mode = stepsMode ? "steps" : "";
+      playMemory[slug] = {
+        count: state.count,
+        exps: state.exps,
+        chars: state.chars,
+        setup: state.setup
+      };
       var next = teachHistoryUrl(slug, state);
       if ((window.location.pathname + window.location.search + window.location.hash) !== next) {
         history.replaceState(null, "", next);
@@ -202129,7 +202575,209 @@
     });
     var initialScenario = scenarioVariants.length ? chooseSetupVariant(g, setupId, selectedChars()) : null;
     if (initialScenario) setupId = initialScenario.id;
-    function paint() {
+    function stepList() {
+      var body = document.getElementById("teach-script");
+      return body ? teachStepNodes(body) : [];
+    }
+    function clearStepHeading() {
+      var prev = document.getElementById("teach-step-heading");
+      if (!prev) return;
+      prev.removeAttribute("id");
+      prev.removeAttribute("tabindex");
+      if (prev.getAttribute("data-teach-heading") === "1") {
+        prev.removeAttribute("role");
+        prev.removeAttribute("aria-level");
+        prev.removeAttribute("data-teach-heading");
+      }
+    }
+    function stepLead(step) {
+      var body = step.querySelector(".teach-step-body") || step;
+      var nodes = body.querySelectorAll(".rule-lead");
+      for (var i = 0; i < nodes.length; i++) {
+        var li = nodes[i].closest("li");
+        if (li && li !== step) continue;
+        return String(nodes[i].textContent || "").replace(/\s+/g, " ").trim();
+      }
+      return "";
+    }
+    function stepHeading(step) {
+      var body = step.querySelector(".teach-step-body") || step;
+      var nodes = body.querySelectorAll(".rule-lead");
+      for (var i = 0; i < nodes.length; i++) {
+        var li = nodes[i].closest("li");
+        if (li && li !== step) continue;
+        return nodes[i];
+      }
+      return body;
+    }
+    function readResumeIndex(total) {
+      try {
+        var raw = JSON.parse(sessionStorage.getItem(teachCore.resumeKey(slug)) || "null");
+        return teachCore.resumeIndex(raw, currentSelection(), total);
+      } catch (err) {
+        return 0;
+      }
+    }
+    function writeResume(index) {
+      try {
+        sessionStorage.setItem(teachCore.resumeKey(slug), JSON.stringify(teachCore.resumeRecord(currentSelection(), index)));
+      } catch (err) {}
+    }
+    function clearResume() {
+      try { sessionStorage.removeItem(teachCore.resumeKey(slug)); } catch (err) {}
+    }
+    function showCurrentStep(dir) {
+      var steps = stepList();
+      var total = steps.length;
+      var labelEl = document.getElementById("teach-step-label");
+      var status = document.getElementById("teach-step-status");
+      var fill = document.getElementById("teach-step-bar-fill");
+      var nextBtn = document.getElementById("teach-next");
+      var stage = document.getElementById("teach-script");
+      if (!total) {
+        if (labelEl) labelEl.textContent = "Step 0 of 0";
+        if (status) status.textContent = "";
+        if (fill) fill.style.width = "0%";
+        if (nextBtn) nextBtn.textContent = "Done";
+        return;
+      }
+      stepIndex = teachCore.clampIndex(stepIndex, total);
+      clearStepHeading();
+      var current = steps[stepIndex];
+      steps.forEach(function (step, i) {
+        if (i === stepIndex) step.setAttribute("data-teach-current", "true");
+        else step.removeAttribute("data-teach-current");
+      });
+      if (stage) {
+        Array.prototype.forEach.call(stage.querySelectorAll("*"), function (el) {
+          if (el === current || current.contains(el) || el.contains(current)) el.removeAttribute("data-teach-hide");
+          else el.setAttribute("data-teach-hide", "true");
+        });
+      }
+      var lead = stepLead(steps[stepIndex]);
+      var label = "Step " + (stepIndex + 1) + " of " + total;
+      if (labelEl) labelEl.textContent = label;
+      if (status) status.textContent = lead ? (label + ": " + lead) : label;
+      if (fill) fill.style.width = ((stepIndex + 1) / total * 100) + "%";
+      if (nextBtn) nextBtn.textContent = stepIndex >= total - 1 ? "Done" : "Next";
+      if (stage) {
+        stage.removeAttribute("data-teach-dir");
+        if (dir && !motionReduced()) {
+          void stage.offsetWidth;
+          stage.setAttribute("data-teach-dir", dir);
+        }
+        stage.scrollTop = 0;
+      }
+      var heading = stepHeading(steps[stepIndex]);
+      if (heading) {
+        heading.id = "teach-step-heading";
+        heading.setAttribute("tabindex", "-1");
+        if (heading.classList && heading.classList.contains("rule-lead")) {
+          heading.setAttribute("role", "heading");
+          heading.setAttribute("aria-level", "3");
+          heading.setAttribute("data-teach-heading", "1");
+        }
+        try { heading.focus({ preventScroll: true }); }
+        catch (err) { try { heading.focus(); } catch (err2) {} }
+      }
+      writeResume(stepIndex);
+    }
+    function syncMode() {
+      var steps = stepList();
+      var on = !!(stepsMode && steps.length);
+      if (page) page.classList.toggle("teach-page--steps", on);
+      var checklist = document.getElementById("teach-checklist-bar");
+      var stepper = document.getElementById("teach-stepper");
+      var nav = document.getElementById("teach-nav");
+      if (checklist) checklist.hidden = on;
+      if (stepper) stepper.hidden = !on;
+      if (nav) nav.hidden = !on;
+      var stepsBtn = document.getElementById("teach-steps");
+      if (stepsBtn) stepsBtn.hidden = steps.length === 0;
+      var toggle = document.getElementById("teach-setup-toggle");
+      var panel = document.getElementById("teach-setup-panel");
+      var setup = document.getElementById("teach-setup");
+      if (setup) setup.hidden = !hasControls;
+      if (toggle) toggle.hidden = !on || !hasControls;
+      if (panel) panel.hidden = on ? !setupOpen : false;
+      if (toggle) toggle.setAttribute("aria-expanded", on && setupOpen ? "true" : "false");
+      var wakeLabel = document.getElementById("teach-wake-label");
+      if (wakeLabel) wakeLabel.hidden = !(on && wakeLockSupported());
+      if (!on) {
+        steps.forEach(function (step) { step.removeAttribute("data-teach-current"); });
+        clearStepHeading();
+        var stage = document.getElementById("teach-script");
+        if (stage) {
+          stage.removeAttribute("data-teach-dir");
+          Array.prototype.forEach.call(stage.querySelectorAll("[data-teach-hide]"), function (el) {
+            el.removeAttribute("data-teach-hide");
+          });
+        }
+        return;
+      }
+      if (!resumeApplied) {
+        stepIndex = readResumeIndex(steps.length);
+        resumeApplied = true;
+      } else {
+        stepIndex = teachCore.clampIndex(stepIndex, steps.length);
+      }
+      showCurrentStep("");
+    }
+    function setStepsMode(on) {
+      if (on && !stepList().length) return;
+      if (!on) {
+        releaseTeachWake();
+        var box = document.getElementById("teach-wake");
+        if (box) box.checked = false;
+        setupOpen = false;
+      } else {
+        resumeApplied = false;
+      }
+      stepsMode = !!on;
+      save();
+      syncMode();
+      if (!on) {
+        var btn = document.getElementById("teach-steps");
+        if (btn && !btn.hidden) {
+          try { btn.focus(); } catch (err) {}
+        }
+      }
+    }
+    function goBack() {
+      if (!page || !page.classList.contains("teach-page--steps")) return;
+      var total = stepList().length;
+      if (!total) return;
+      var next = teachCore.stepBy(stepIndex, -1, total);
+      if (next === stepIndex) return;
+      stepIndex = next;
+      showCurrentStep("prev");
+    }
+    function goNext() {
+      if (!page || !page.classList.contains("teach-page--steps")) return;
+      var total = stepList().length;
+      if (!total) return;
+      if (stepIndex >= total - 1) {
+        setStepsMode(false);
+        return;
+      }
+      stepIndex = teachCore.stepBy(stepIndex, 1, total);
+      showCurrentStep("next");
+    }
+    window._bgqTeachBack = goBack;
+    window._bgqTeachNext = goNext;
+    window._bgqTeachLeave = function () { setStepsMode(false); };
+    function setupSummary() {
+      var bits = [];
+      if (count != null && String(count) !== "") {
+        bits.push(/^\d+$/.test(String(count)) ? (String(count) + " players") : String(count));
+      }
+      selectedExps().forEach(function (exp) { if (exp.name) bits.push(exp.name); });
+      selectedChars().forEach(function (ch) { if (ch.name) bits.push(ch.name); });
+      var chosen = scenarioVariants.length ? chooseSetupVariant(g, setupId, selectedChars()) : null;
+      if (chosen && chosen.label) bits.push(chosen.label);
+      return bits.length ? ("Setup: " + bits.join(", ")) : "Setup";
+    }
+    function paint(remap) {
       var body = document.getElementById("teach-script");
       if (!body) return;
       var chosen = scenarioVariants.length ? chooseSetupVariant(g, setupId, selectedChars()) : null;
@@ -202148,6 +202796,13 @@
       body.innerHTML = html || '<p class="rule-empty">No teaching script for this selection yet.</p>';
       wrapWideTables(body);
       decorateTeach(slug);
+      var toggle = document.getElementById("teach-setup-toggle");
+      if (toggle) toggle.textContent = setupSummary();
+      if (remap && stepsMode) {
+        stepIndex = teachCore.mapStepIndex(stepIndex, teachStepNodes(body).length);
+        resumeApplied = true;
+      }
+      syncMode();
     }
     function chipButton(cls, attr, value, label, on) {
       return '<button type="button" class="' + cls + '" ' + attr + '="' + escapeHtml(value) + '"' +
@@ -202176,23 +202831,58 @@
           (charHtml ? '<div class="expansion-controls" role="group" aria-label="' + escapeHtml(String(g.charactersLabel || "Factions")) + '">' + charHtml + "</div>" : "") +
         "</div>";
     }
+    var hasControls = !!controls;
     var page = null;
     appEl.innerHTML =
       '<article class="detail teach-page">' +
         '<p class="page-back"><a class="back-link" href="' + gamePath(slug) + '">\u2190 ' + escapeHtml(g.name) + "</a></p>" +
         '<h2 class="title">Teach it</h2>' +
         '<p class="byline">' + escapeHtml(g.name) + "</p>" +
-        controls +
-        '<div class="teach-progress-row">' +
-          '<p id="teach-progress" aria-live="polite">0/0 taught</p>' +
-          '<button type="button" id="teach-reset">Reset</button>' +
+        '<div class="teach-setup" id="teach-setup"' + (hasControls ? "" : " hidden") + ">" +
+          '<button type="button" id="teach-setup-toggle" class="teach-setup-toggle" hidden aria-expanded="false" aria-controls="teach-setup-panel">' +
+            escapeHtml(setupSummary()) +
+          "</button>" +
+          '<div id="teach-setup-panel">' + controls + "</div>" +
         "</div>" +
+        '<div class="teach-progress-row" id="teach-checklist-bar">' +
+          '<p id="teach-progress" aria-live="polite">0/0 taught</p>' +
+          '<div class="teach-progress-actions">' +
+            '<button type="button" id="teach-steps" class="teach-steps-btn">Step by step</button>' +
+            '<button type="button" id="teach-reset">Reset</button>' +
+          "</div>" +
+        "</div>" +
+        '<div id="teach-stepper" hidden>' +
+          '<div class="teach-step-meta">' +
+            '<p id="teach-step-label">Step 1 of 1</p>' +
+            '<button type="button" id="teach-show-all">Show all steps</button>' +
+          "</div>" +
+          '<div class="teach-step-bar" aria-hidden="true"><span id="teach-step-bar-fill"></span></div>' +
+          '<label class="teach-wake" id="teach-wake-label" hidden>' +
+            '<input type="checkbox" id="teach-wake"> Keep screen on' +
+          "</label>" +
+        "</div>" +
+        '<p id="teach-step-status" class="u-hidden-text" aria-live="polite" aria-atomic="true"></p>' +
         '<div class="teach-script rule-body" id="teach-script"></div>' +
+        '<div class="teach-nav" id="teach-nav" hidden>' +
+          '<button type="button" id="teach-back">Back</button>' +
+          '<button type="button" id="teach-next">Next</button>' +
+        "</div>" +
       "</article>";
     page = appEl.querySelector(".teach-page");
-    paint();
+    paint(false);
     rememberGameOffline(slug);
+    bindTeachWakeVisibility();
+    bindTeachKeys();
     if (!page) return;
+    var wakeBox = document.getElementById("teach-wake");
+    if (wakeBox) {
+      wakeBox.addEventListener("change", function () {
+        teachWake.wanted = !!wakeBox.checked && page.classList.contains("teach-page--steps");
+        if (teachWake.wanted) requestTeachWake();
+        else dropTeachWakeSentinel();
+      });
+    }
+    bindTeachSwipe(page);
     page.addEventListener("click", function (e) {
       var tick = e.target.closest ? e.target.closest(".teach-tick") : null;
       if (tick && page.contains(tick)) {
@@ -202204,13 +202894,44 @@
       var reset = e.target.closest ? e.target.closest("#teach-reset") : null;
       if (reset && page.contains(reset)) {
         writeTeachChecks(slug, []);
-        paint();
+        clearResume();
+        stepIndex = 0;
+        resumeApplied = true;
+        paint(false);
+        return;
+      }
+      var setupToggle = e.target.closest ? e.target.closest("#teach-setup-toggle") : null;
+      if (setupToggle && page.contains(setupToggle)) {
+        setupOpen = !setupOpen;
+        var panel = document.getElementById("teach-setup-panel");
+        if (panel) panel.hidden = !setupOpen;
+        setupToggle.setAttribute("aria-expanded", setupOpen ? "true" : "false");
+        return;
+      }
+      var stepsBtn = e.target.closest ? e.target.closest("#teach-steps") : null;
+      if (stepsBtn && page.contains(stepsBtn)) {
+        setStepsMode(true);
+        return;
+      }
+      var showAll = e.target.closest ? e.target.closest("#teach-show-all") : null;
+      if (showAll && page.contains(showAll)) {
+        setStepsMode(false);
+        return;
+      }
+      var backBtn = e.target.closest ? e.target.closest("#teach-back") : null;
+      if (backBtn && page.contains(backBtn)) {
+        goBack();
+        return;
+      }
+      var nextBtn = e.target.closest ? e.target.closest("#teach-next") : null;
+      if (nextBtn && page.contains(nextBtn)) {
+        goNext();
         return;
       }
       var setupBtn = e.target.closest ? e.target.closest(".setup-variant-btn") : null;
       if (setupBtn && page.contains(setupBtn)) {
         setupId = setupBtn.getAttribute("data-setup") || "";
-        paint();
+        paint(true);
         return;
       }
       var pc = e.target.closest ? e.target.closest(".pc-btn") : null;
@@ -202222,7 +202943,7 @@
           else btn.removeAttribute("data-active");
           btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        paint();
+        paint(true);
         return;
       }
       var expBtn = e.target.closest ? e.target.closest(".exp-chip[data-exp]") : null;
@@ -202238,7 +202959,7 @@
           expBtn.setAttribute("data-active", "true");
           expBtn.setAttribute("aria-pressed", "true");
         }
-        paint();
+        paint(true);
         return;
       }
       var chBtn = e.target.closest ? e.target.closest(".char-chip") : null;
@@ -202253,10 +202974,122 @@
           chBtn.setAttribute("data-active", "true");
           chBtn.setAttribute("aria-pressed", "true");
         }
-        paint();
+        paint(true);
       }
     });
   }
+  function bindTeachSwipe(root) {
+    var deck = document.getElementById("teach-script");
+    if (!deck || deck.getAttribute("data-teach-swipe") === "1") return;
+    deck.setAttribute("data-teach-swipe", "1");
+    var tracking = false;
+    var decided = false;
+    var horizontal = false;
+    var startX = 0;
+    var startY = 0;
+    var pointerId = null;
+    var dx = 0;
+    deck.addEventListener("pointerdown", function (event) {
+      if (!root.classList.contains("teach-page--steps")) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (event.target && event.target.closest && event.target.closest("button, a, input, textarea, select, summary, #teach-setup, #teach-nav")) return;
+      tracking = true;
+      decided = false;
+      horizontal = false;
+      dx = 0;
+      startX = event.clientX;
+      startY = event.clientY;
+      pointerId = event.pointerId;
+    });
+    deck.addEventListener("pointermove", function (event) {
+      if (!tracking) return;
+      if (pointerId != null && event.pointerId !== pointerId) return;
+      dx = event.clientX - startX;
+      var dy = event.clientY - startY;
+      if (!decided) {
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+        decided = true;
+        horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (!horizontal) {
+          tracking = false;
+          return;
+        }
+        if (deck.setPointerCapture) {
+          try { deck.setPointerCapture(event.pointerId); } catch (err) {}
+        }
+      }
+      if (horizontal && event.cancelable) event.preventDefault();
+    }, { passive: false });
+    function endSwipe(event) {
+      if (!tracking) return;
+      if (event && pointerId != null && event.pointerId !== pointerId) return;
+      var go = horizontal && Math.abs(dx) >= 48;
+      var dir = dx < 0 ? 1 : -1;
+      tracking = false;
+      horizontal = false;
+      if (!go || !root.classList.contains("teach-page--steps")) return;
+      if (dir > 0) window._bgqTeachNext();
+      else window._bgqTeachBack();
+    }
+    deck.addEventListener("pointerup", endSwipe);
+    deck.addEventListener("pointercancel", function () {
+      tracking = false;
+      horizontal = false;
+    });
+  }
+  function teachAuditTally(game, count, exps, characters) {
+    var html = renderTeachBody(game, exps || [], count, characters || []);
+    var scenarios = setupVariantList(game).filter(function (variant) {
+      return !contentIsEmpty(variant.scenario);
+    });
+    var chosen = scenarios.length ? chooseSetupVariant(game, "", characters || []) : null;
+    if (chosen && !contentIsEmpty(chosen.scenario)) {
+      html += renderTeachBlock(chosen.scenario, null, chosen.label, false);
+    }
+    var holder = document.createElement("div");
+    holder.innerHTML = html || '<p class="rule-empty">No teaching script for this selection yet.</p>';
+    var n = teachStepNodes(holder).length;
+    return { checklist: n, teach: n };
+  }
+  window.BGQuickTeachAudit = function () {
+    var rows = [];
+    Object.keys(DATA).sort().forEach(function (slug) {
+      var game = DATA[slug];
+      if (!gameHasTeach(game)) return;
+      var counts = [];
+      if (game.setupByPlayerCount && typeof game.setupByPlayerCount === "object" && !Array.isArray(game.setupByPlayerCount)) {
+        counts = Object.keys(game.setupByPlayerCount).sort(function (a, b) {
+          return parseInt(a, 10) - parseInt(b, 10);
+        });
+      }
+      var count = countIsListed(counts, game.defaultPlayerCount) ? String(game.defaultPlayerCount) : (counts[0] || null);
+      var row = {
+        slug: slug,
+        hasBase: !contentIsEmpty(game.teachingScript),
+        count: count,
+        defaultSteps: teachAuditTally(game, count, [], []),
+        counts: {},
+        expansions: {},
+        characters: {}
+      };
+      if (isCountKeyed(game.teachingScript)) {
+        Object.keys(game.teachingScript).forEach(function (key) {
+          if (key === "*") return;
+          row.counts[key] = teachAuditTally(game, key, [], []);
+        });
+      }
+      (game.expansions || []).forEach(function (exp) {
+        if (!exp || contentIsEmpty(exp.teachingScript)) return;
+        row.expansions[exp.name || "Expansion"] = teachAuditTally(game, count, [exp], []);
+      });
+      characterList(game).forEach(function (ch) {
+        if (!ch || contentIsEmpty(ch.teachingScript)) return;
+        row.characters[ch.name || "Faction"] = teachAuditTally(game, count, [], [ch]);
+      });
+      rows.push(row);
+    });
+    return rows;
+  };
 
   function syncHeaderOffset() {
     var header = document.querySelector("header");
@@ -204341,6 +205174,7 @@
     if (el) el.setAttribute("aria-current", "page");
   }
   function render() {
+    releaseTeachWake();
     applyUrlFilters();
     if (!groupRatingsReady || !preorderedReady) {
       var jobs = [];
@@ -204406,8 +205240,14 @@
     }
     if (parsed.route === "teach") {
       scrollPageToTop();
-      renderTeachPage(parsed.slug, Object.assign({ routeExps: parsed.expansions || [] }, parsed.teachQuery || {}));
-      requestAnimationFrame(scrollPageToTop);
+      var teachSlug = parsed.slug;
+      var teachArgs = Object.assign({ routeExps: parsed.expansions || [] }, parsed.teachQuery || {});
+      loadTeachCore().then(function () {
+        var now = parseRequest();
+        if (now.route !== "teach" || now.slug !== teachSlug) return;
+        renderTeachPage(teachSlug, teachArgs);
+        requestAnimationFrame(scrollPageToTop);
+      });
     } else if (parsed.route === "detail") {
       scrollPageToTop();
       if (!gamePathnameSlug()) {

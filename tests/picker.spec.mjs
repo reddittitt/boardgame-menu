@@ -555,7 +555,7 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator('[data-pick-slug="jibber-jabble"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="jibber-jabble"]')).toHaveCount(1);
   for (const slug of ["just-one", "so-clover", "magical-athlete-second-wind", "mythic-mischief"]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(1);
   }
@@ -577,9 +577,9 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator(".pick-card")).toHaveCount(165);
+  await expect(page.locator(".pick-card")).toHaveCount(166);
   const tags = await page.locator(".pick-tags").allTextContents();
-  expect(tags).toHaveLength(165);
+  expect(tags).toHaveLength(166);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
     expect(parts).toHaveLength(4);
@@ -932,7 +932,7 @@ test("an old send-back link does not add a vote", async function ({ page }) {
 
 test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(165);
+  await expect(page.locator(".pick-card")).toHaveCount(166);
   const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
     return cards.map(function (card) {
       function text(sel) {
@@ -954,7 +954,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
       };
     });
   });
-  expect(rows).toHaveLength(165);
+  expect(rows).toHaveLength(166);
   const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
   const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
   const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
@@ -1027,7 +1027,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(165);
+  await expect(page.locator(".pick-card")).toHaveCount(166);
   const layout = await page.evaluate(function () {
     var problems = [];
     var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
@@ -1053,7 +1053,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
       cards: cards.length
     };
   });
-  expect(layout.cards).toBe(165);
+  expect(layout.cards).toBe(166);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
   expect(layout.problems).toEqual([]);
 
