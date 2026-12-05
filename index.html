@@ -5087,10 +5087,24 @@
     white-space:normal;
     overflow-wrap:anywhere;
   }
+  /* Steps mode is a column that fills the viewport under the header.
+     The script is the only scrolling child, and the nav is in that column,
+     so a long step cannot sit under Back/Next. --teach-fit is the measured
+     height from the page top to the bottom of the viewport. */
+  body:has(.teach-page--steps) {
+    overflow:hidden;
+  }
   .teach-page--steps {
+    display:flex;
+    flex-direction:column;
+    box-sizing:border-box;
     min-width:0;
     max-width:100%;
-    padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+    min-height:0;
+    height:var(--teach-fit, calc(100dvh - var(--header-h, 64px) - 16px));
+    max-height:var(--teach-fit, calc(100dvh - var(--header-h, 64px) - 16px));
+    padding-bottom:0;
+    overflow:hidden;
   }
   .teach-step-meta {
     display:flex;
@@ -5138,13 +5152,17 @@
   .teach-page--steps #teach-script {
     background:transparent;
     border:0;
-    padding:4px 12px 12px;
+    padding:4px 12px 16px;
     min-width:0;
     max-width:100%;
-    max-height:calc(100dvh - var(--header-h, 64px) - 280px - env(safe-area-inset-bottom, 0px));
+    flex:1 1 auto;
+    min-height:0;
+    max-height:none;
     overflow-x:hidden;
     overflow-y:auto;
+    overscroll-behavior:contain;
     -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
   }
   .teach-page--steps #teach-script [data-teach-hide="true"] {
     display:none;
@@ -5223,11 +5241,9 @@
     font-size:14px;
   }
   .teach-nav {
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
+    position:static;
     z-index:45;
+    flex:0 0 auto;
     display:flex;
     gap:8px;
     padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
@@ -5259,11 +5275,6 @@
     :root[data-look="hig"] .teach-page--steps .teach-step-body > p > .rule-lead,
     .teach-page--steps .teach-step-body > .rule-lead,
     .teach-page--steps .teach-step-body > p > .rule-lead { font-size:40px; }
-  }
-  @media (max-height:500px) {
-    .teach-page--steps #teach-script {
-      max-height:calc(100dvh - var(--header-h, 48px) - 168px - env(safe-area-inset-bottom, 0px));
-    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .teach-page--steps #teach-script[data-teach-dir="next"] .teach-step[data-teach-current="true"] {
@@ -5587,10 +5598,16 @@
 .pick-mechanic[open] > .pick-chips { margin-top: 6px; }
 .pick-field-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
   color: var(--accent, #007aff);
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
+  vertical-align: middle;
 }
 .pick-field-link:hover,
 .pick-field-link:active {
@@ -5601,8 +5618,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -6px;
-  bottom: -6px;
+  top: 0;
+  bottom: 0;
+  min-height: 44px;
 }
 #pick-summary:focus {
   outline: 3px solid var(--brand);
@@ -6045,6 +6063,7 @@
     "Everdell Journeys",
     "Gather: An Everdell Card Game",
     "An Infamous Traffic: Second Edition",
+    "Unmatched Adventures: Teenage Mutant Ninja Turtles",
     "Lairs",
     "Parks Europe",
     "Ra: The Dice Game",
@@ -108496,7 +108515,7 @@
       "cover": "covers/an-infamous-traffic-second-edition.webp",
       "players": "1–5",
       "time": "60–120",
-      "year": "0",
+      "year": "2027",
       "bggId": "475323",
       "youtube": "",
       "quickStart": "",
@@ -108507,10 +108526,35 @@
       "commonMistakes": "",
       "endGameScoring": "",
       "expansions": [],
-      "bggRating": 5.6,
-      "bggRank": 9617,
-      "weight": 3,
+      "bggRating": 7.94,
+      "bggRank": 8783,
+      "weight": 3.2,
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=475323",
+      "rulesStatus": "pending"
+    },
+    "unmatched-adventures-teenage-mutant-ninja-turtles": {
+      "bggTime": {
+        "min": 20,
+        "max": 40
+      },
+      "cover": "covers/unmatched-adventures-teenage-mutant-ninja-turtles.webp",
+      "players": "1–4",
+      "time": "20–40",
+      "year": "2025",
+      "bggId": "425276",
+      "youtube": "",
+      "quickStart": "",
+      "startingResources": "",
+      "remindersText": "",
+      "playerCountSetup": "",
+      "turnStructure": "",
+      "commonMistakes": "",
+      "endGameScoring": "",
+      "expansions": [],
+      "bggRating": 8.36,
+      "bggRank": 1476,
+      "weight": 2.33,
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=425276",
       "rulesStatus": "pending"
     },
     "lairs": {
@@ -202713,8 +202757,11 @@
             el.removeAttribute("data-teach-hide");
           });
         }
+        if (page) page.style.removeProperty("--teach-fit");
         return;
       }
+      if (window.scrollY) window.scrollTo(0, 0);
+      fitTeachColumn();
       if (!resumeApplied) {
         stepIndex = readResumeIndex(steps.length);
         resumeApplied = true;
@@ -202722,6 +202769,7 @@
         stepIndex = teachCore.clampIndex(stepIndex, steps.length);
       }
       showCurrentStep("");
+      fitTeachColumn();
     }
     function setStepsMode(on) {
       if (on && !stepList().length) return;
@@ -203091,11 +203139,27 @@
     return rows;
   };
 
+  function fitTeachColumn() {
+    var page = document.querySelector(".teach-page.teach-page--steps");
+    if (!page) return;
+    var header = document.querySelector("header");
+    var headerBottom = 0;
+    if (header) {
+      var bottom = header.getBoundingClientRect().bottom;
+      if (bottom > 0) headerBottom = bottom;
+    }
+    var top = page.getBoundingClientRect().top;
+    var origin = top > headerBottom ? top : headerBottom;
+    var height = Math.floor(window.innerHeight - origin);
+    if (height < 1) height = Math.max(1, Math.floor(window.innerHeight - headerBottom));
+    page.style.setProperty("--teach-fit", height + "px");
+  }
   function syncHeaderOffset() {
     var header = document.querySelector("header");
     if (header) {
       document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
     }
+    fitTeachColumn();
   }
 
   function scrollPageToTop() {
@@ -203460,7 +203524,8 @@
     "everdell-journeys": 1,
     "gather-an-everdell-card-game": 1,
     "honors-end": 1,
-    "tag-team-snk-arcade-legends": 1
+    "tag-team-snk-arcade-legends": 1,
+    "unmatched-adventures-teenage-mutant-ninja-turtles": 1
   };
   /* picker-drill-fn:start */
   function mechanicSlug(label) {

@@ -36,7 +36,8 @@ const UNSOURCED = [
   "gather-an-everdell-card-game",
   "an-infamous-traffic-second-edition",
   "parks-europe",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "unmatched-adventures-teenage-mutant-ninja-turtles"
 ];
 const map = json.ownersByBggId || {};
 
@@ -65,9 +66,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 783, "catalog size " + json.names.length);
+assert(json.names.length === 784, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 189, "Cody " + cody.length);
+assert(cody.length === 190, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -157,7 +158,8 @@ const VACATION_EXCLUDE = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "unmatched-adventures-teenage-mutant-ninja-turtles"
 ];
 const EXCLUDE_WITHOUT_PICKER = [
   "altera",
@@ -167,7 +169,8 @@ const EXCLUDE_WITHOUT_PICKER = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "unmatched-adventures-teenage-mutant-ninja-turtles"
 ];
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",

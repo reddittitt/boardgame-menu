@@ -573,7 +573,8 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
     "everdell-journeys",
     "gather-an-everdell-card-game",
     "an-infamous-traffic-second-edition",
-    "tag-team-snk-arcade-legends"
+    "tag-team-snk-arcade-legends",
+    "unmatched-adventures-teenage-mutant-ninja-turtles"
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
@@ -1432,4 +1433,51 @@ test("drill-down cards and the mechanic row at phone and desktop sizes", async f
     });
     expect(overflow, "width " + width).toBeLessThanOrEqual(1);
   }
+});
+
+test("drill-down field links are at least 44px and do not overlap", async function ({ page }, testInfo) {
+  test.skip(testInfo.project.name !== "desktop", "viewports are set in this test");
+  fs.mkdirSync(ARTIFACTS, { recursive: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const theme of ["classic", "dark"]) {
+    await page.goto("/#/pick?who=cody");
+    await page.evaluate(function (name) {
+      document.documentElement.setAttribute("data-theme", name);
+    }, theme);
+    await expect(page.locator("#pick-list a.pick-field-link").first()).toBeVisible();
+    const report = await page.evaluate(function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll("#pick-list a.pick-field-link"));
+      var boxes = links.map(function (el) {
+        var box = el.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, left: box.left, right: box.right, h: box.height };
+      });
+      var short = 0;
+      var overlap = 0;
+      boxes.forEach(function (box) {
+        if (box.h < 43.5) short += 1;
+      });
+      for (var i = 0; i < boxes.length; i++) {
+        for (var j = i + 1; j < boxes.length; j++) {
+          var a = boxes[i];
+          var b = boxes[j];
+          var x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          var y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (x > 1 && y > 1) overlap += 1;
+        }
+      }
+      return { count: boxes.length, short: short, overlap: overlap };
+    });
+    expect(report.count, theme).toBeGreaterThan(10);
+    expect(report.short, theme).toBe(0);
+    expect(report.overlap, theme).toBe(0);
+    const card = page.locator('[data-pick-slug="azul"]');
+    await card.evaluate(function (el) { el.scrollIntoView({ block: "center" }); });
+    await card.screenshot({
+      path: ARTIFACTS + "/picker-hit-390-" + (theme === "classic" ? "light" : "dark") + ".png"
+    });
+  }
+  const overflow = await page.evaluate(function () {
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  expect(overflow).toBeLessThanOrEqual(1);
 });
