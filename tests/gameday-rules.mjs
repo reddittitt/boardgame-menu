@@ -859,7 +859,7 @@ assert(!/type="email"|type="tel"|phone|email/i.test(page), "page has no contact 
 assert(!/street|avenue|boulevard/i.test(page + script), "no street address in the page");
 assert(script.includes(JSON.stringify("Location shared after you RSVP")), "location stays hidden until an RSVP");
 assert(script.includes(JSON.stringify("CRPC")), "after RSVP the page says CRPC");
-assert(sw.includes('var VERSION = "2026.11.21.94"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.95"'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -938,7 +938,7 @@ function checkBallot(GameDay) {
   const jsonStart = html.indexOf('<script id="games-json"');
   const json = JSON.parse(html.slice(html.indexOf(">", jsonStart) + 1, html.indexOf("</script>", jsonStart)));
   const catalog = GameDay.parseCatalog(json);
-  assert(catalog.length === 783, "ballot length " + catalog.length);
+  assert(catalog.length === 786, "ballot length " + catalog.length);
   const bySlug = {};
   const counts = {};
   GameDay.OWNER_NAMES.forEach(function (name) { counts[name] = 0; });
@@ -952,7 +952,7 @@ function checkBallot(GameDay) {
       previous = rank;
     });
   });
-  same(counts, { Cody: 189, Zeek: 72, Tim: 480, John: 134, Ryan: 39, Andrew: 13 }, "owner counts");
+  same(counts, { Cody: 192, Zeek: 72, Tim: 480, John: 134, Ryan: 39, Andrew: 13 }, "owner counts");
   assert(bySlug.catan.bggId === "13" && bySlug.catan.owners.indexOf("Cody") !== -1 && bySlug.catan.owners.indexOf("Zeek") !== -1, "real catan owners");
   assert(bySlug["7-wonders"].owners.indexOf("Zeek") !== -1 && bySlug["7-wonders"].owners.indexOf("Cody") === -1, "7 wonders owners");
   assert(bySlug["just-one"].cover && bySlug["just-one"].weight != null && bySlug["just-one"].owners.indexOf("Cody") !== -1, "just one catalog fields");

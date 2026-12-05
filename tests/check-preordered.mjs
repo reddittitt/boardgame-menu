@@ -63,7 +63,7 @@ data.ids.forEach(function (id) {
 });
 if (missing.length) console.log("no catalog page: " + missing.join(", "));
 else console.log("no catalog page: none");
-assert(missing.length === 1 && missing[0] === 425276, "unexpected missing pages " + missing.join(","));
+assert(missing.length === 0, "unexpected missing pages " + missing.join(","));
 
 const excludeBlock = html.match(/var PICK_CODY_VACATION_EXCLUDE = \{([\s\S]*?)\};/);
 assert(excludeBlock, "exclude list still present");
@@ -113,7 +113,7 @@ const zeek = seedFromOwners("Zeek", [
 ]);
 assert(zeek.length === 1 && zeek[0].bggId === 3, "another owner's shelf still seeds a shared preorder");
 
-assert(sw.includes('var VERSION = "2026.11.21.94";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.95";'), "service worker version");
 assert(sw.includes('"./preordered.js"'), "preordered.js is in the shell");
 assert(sw.includes('"./data/preordered.json"'), "preordered.json is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');

@@ -236,7 +236,7 @@ test("an empty preordered file keeps today's grid", async function ({ page }) {
   await waitForList(page);
   await expect(page.locator("#catalog-owned-heading")).toHaveCount(0);
   await expect(page.locator("#catalog-preordered-heading")).toHaveCount(0);
-  await expect(page.locator("#search-count")).toHaveText("783 games");
+  await expect(page.locator("#search-count")).toHaveText("786 games");
   await expect(page.locator("#game-grid.grid > a.card").first()).toBeVisible();
 });
 
@@ -443,7 +443,7 @@ test("a failed preordered fetch hides nothing and says so", async function ({ pa
   await page.goto("/#/?collection=mine");
   await waitForList(page);
   await expect(page.locator("#catalog-preordered-heading")).toHaveCount(0);
-  await expect(page.locator("#search-count")).toHaveText("189 of my games");
+  await expect(page.locator("#search-count")).toHaveText("192 of my games");
   await expect(card(page, "jibber-jabble")).toHaveCount(1);
   await expect(page.locator("#preordered-status")).toHaveText("Preordered status couldn't load");
   await installExec(page);
