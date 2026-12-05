@@ -75,7 +75,7 @@ test("An Infamous Traffic shows 2027, its time, and a cover", async function ({ 
   await card.screenshot({ path: artifacts + "/infamous-card-390-light.png" });
 });
 
-test("Unmatched Adventures TMNT has a sourced catalog page and no teach body", async function ({ page }, testInfo) {
+test("Unmatched Adventures TMNT keeps its catalog row and shows the IELLO rules", async function ({ page }, testInfo) {
   test.skip(testInfo.project.name !== "desktop", "viewports are set in this test");
   fs.mkdirSync(artifacts, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -87,10 +87,15 @@ test("Unmatched Adventures TMNT has a sourced catalog page and no teach body", a
   await expect(page.locator(".title-row .preordered-badge")).toHaveText("Preordered");
   await coverLoaded(page);
   await expect(page.locator("#teach-link")).toHaveCount(0);
-  await expect(page.locator("#quick-start, .qs")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Setup" })).toHaveCount(0);
+  await expect(page.locator("#setup-chapter")).toContainText("Shredder");
+  await expect(page.locator("#setup-chapter")).toContainText("Krang");
+  await expect(page.locator("#turn-chapter")).toContainText("Initiative");
+  await expect(page.locator("#end-chapter")).toContainText("heroes win");
+  await expect(page.locator('a[href*="UMA-TMNT-Adventures_Rules_EN_Light.pdf"]')).toHaveCount(1);
+  await expect(page.locator('a[href*="UMA-TMNT_Set-rules_EN_Light.pdf"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://www.youtube.com/watch?v=vjTPhHymmJg"]')).toHaveCount(1);
   const body = await page.locator(".detail").innerText();
-  expect(body).not.toMatch(/Quick start|teaching script|Common mistakes/i);
+  expect(body).not.toMatch(/teaching script/i);
   await page.screenshot({ path: artifacts + "/tmnt-page-390-light.png", fullPage: false });
   await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "dark"); });
   await page.screenshot({ path: artifacts + "/tmnt-page-390-dark.png", fullPage: false });

@@ -101,7 +101,7 @@ for (const game of games) {
 }
 
 const myGames = games.filter((game) => membership(game, "mine"));
-assert(myGames.length === 190, "My games " + myGames.length);
+assert(myGames.length === 192, "My games " + myGames.length);
 const mineOwned = myGames.filter((game) => !game.preordered);
 const groupOwned = games.filter((game) => membership(game, "group") && !game.preordered);
 const allOwned = games.filter((game) => !game.preordered);
@@ -362,7 +362,7 @@ assert(html.includes('route: "stats"') && html.includes('src="./stats.js"'), "st
 assert(!html.includes("data/stats-"), "no stats json url");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.95";'), "version");
+assert(sw.includes('var VERSION = "2026.11.21.96";'), "version");
 assert(sw.includes('"./stats.js"') && sw.includes('"./stats-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

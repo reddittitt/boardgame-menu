@@ -39,7 +39,7 @@ const OVERRIDES = {
 };
 const COLORS = ["#b2151f", "#d71925", "#5369a2", "#1978b3", "#1d804c", "#186b40"];
 
-assert(sw.includes('var VERSION = "2026.11.21.95";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.96";'), "service worker version");
 assert(sw.includes("./data/group-ratings.json"), "ratings file is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -100,9 +100,9 @@ for (const name of catalog.names) {
   byCount[rows.length] = (byCount[rows.length] || 0) + 1;
   rows.forEach(function (row) { perPerson[row.name] += 1; });
 }
-assert(shown === 341, "squares " + shown);
-assert(byCount[1] === 291 && byCount[2] === 37 && byCount[3] === 13, "square mix " + JSON.stringify(byCount));
-assert(perPerson.Cody === 122 && perPerson.Zeek === 2 && perPerson.Tim === 241 && perPerson.Ryan === 39, "per person " + JSON.stringify(perPerson));
+assert(shown === 342, "squares " + shown);
+assert(byCount[1] === 292 && byCount[2] === 37 && byCount[3] === 13, "square mix " + JSON.stringify(byCount));
+assert(perPerson.Cody === 123 && perPerson.Zeek === 2 && perPerson.Tim === 241 && perPerson.Ryan === 39, "per person " + JSON.stringify(perPerson));
 assert(perPerson.John === 0 && perPerson.Andrew === 0, "unrated members still absent");
 
 function summary(slug) {
