@@ -385,3 +385,102 @@ test("screenshots of the button, a middle step, and the last step", async functi
     await shot("teach-mode-last-" + view.name + "-dark.png", "dark");
   }
 });
+
+async function clearance(page) {
+  return page.evaluate(function () {
+    var script = document.getElementById("teach-script");
+    var nav = document.querySelector(".teach-nav");
+    var body = document.querySelector("#teach-script .teach-step[data-teach-current='true'] .teach-step-body");
+    var scroller = document.querySelector(".teach-page--steps .teach-scroll") || script;
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    if (script && script.scrollHeight > script.clientHeight) script.scrollTop = script.scrollHeight;
+    var rects = [];
+    if (body) {
+      var range = document.createRange();
+      range.selectNodeContents(body);
+      rects = Array.prototype.filter.call(range.getClientRects(), function (rect) {
+        return rect.width > 0 && rect.height > 0;
+      });
+    }
+    var last = rects.length ? rects[rects.length - 1] : null;
+    var navBox = nav ? nav.getBoundingClientRect() : { top: 0, bottom: 0 };
+    var scriptBox = script ? script.getBoundingClientRect() : { bottom: 0 };
+    return {
+      lastBottom: last ? last.bottom : 0,
+      navTop: navBox.top,
+      navBottom: navBox.bottom,
+      scriptBottom: scriptBox.bottom,
+      gap: navBox.top - (last ? last.bottom : 0),
+      overflows: !!((scroller && scroller.scrollHeight > scroller.clientHeight + 2) || (script && script.scrollHeight > script.clientHeight + 2)),
+      view: window.innerHeight
+    };
+  });
+}
+
+test("a long step scrolls fully clear of the Back/Next bar", async function ({ page }, testInfo) {
+  test.setTimeout(90000);
+  test.skip(testInfo.project.name !== "desktop", "viewports are set in this test");
+  fs.mkdirSync(artifacts, { recursive: true });
+  await page.addInitScript(function () {
+    sessionStorage.removeItem("bgq_teach_step:7-wonders-duel");
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/game/7-wonders-duel/#/teach?mode=steps");
+  await expect(page.locator("#teach-nav")).toBeVisible();
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 1 of 6");
+  await page.locator("#teach-next").click();
+  await page.locator("#teach-next").click();
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 3 of 6");
+
+  const views = [
+    { width: 390, height: 844, name: "390" },
+    { width: 844, height: 390, name: "landscape" },
+    { width: 1280, height: 500, name: "1280-short" }
+  ];
+  for (const view of views) {
+    await page.setViewportSize({ width: view.width, height: view.height });
+    await page.evaluate(function () { window.dispatchEvent(new Event("resize")); });
+    const metrics = await clearance(page);
+    expect(metrics.overflows, view.name + " " + JSON.stringify(metrics)).toBe(true);
+    expect(metrics.scriptBottom, view.name).toBeLessThanOrEqual(metrics.navTop + 1);
+    expect(metrics.lastBottom, view.name).toBeLessThanOrEqual(metrics.navTop - 8);
+    expect(metrics.navBottom, view.name + " " + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.view + 1);
+    const overflow = await page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    expect(overflow, view.name).toBeLessThanOrEqual(1);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const theme of ["classic", "dark", "darkwood", "neongrid"]) {
+    await page.evaluate(function (name) {
+      document.documentElement.setAttribute("data-theme", name);
+    }, theme);
+    const metrics = await clearance(page);
+    expect(metrics.lastBottom, theme).toBeLessThanOrEqual(metrics.navTop - 8);
+    if (theme === "classic" || theme === "dark") {
+      await page.screenshot({
+        path: artifacts + "/teach-scroll-390-" + (theme === "classic" ? "light" : "dark") + ".png",
+        fullPage: false
+      });
+    }
+  }
+  expect(await page.evaluate(function () {
+    return document.documentElement.getAttribute("data-look");
+  })).toBe("hig");
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  await clearance(page);
+  await page.screenshot({ path: artifacts + "/teach-scroll-390-hig.png", fullPage: false });
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await clearance(page);
+  await page.screenshot({ path: artifacts + "/teach-scroll-1280-light.png", fullPage: false });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "dark"); });
+  await clearance(page);
+  await page.screenshot({ path: artifacts + "/teach-scroll-1280-dark.png", fullPage: false });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  await drag(page, 4, 140);
+  await expect(page.locator("#teach-step-label")).toHaveText("Step 3 of 6");
+});

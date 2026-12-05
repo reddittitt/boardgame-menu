@@ -63,7 +63,17 @@ data.ids.forEach(function (id) {
 });
 if (missing.length) console.log("no catalog page: " + missing.join(", "));
 else console.log("no catalog page: none");
-assert(missing.length === 1 && missing[0] === 425276, "unexpected missing pages " + missing.join(","));
+assert(missing.length === 0, "unexpected missing pages " + missing.join(","));
+const traffic = byId["475323"];
+const turtles = byId["425276"];
+assert(traffic && traffic.year === "2027" && traffic.time === "60–120", "infamous year and time");
+assert(traffic.players === "1–5", "infamous players");
+assert(turtles && turtles.slug === "unmatched-adventures-teenage-mutant-ninja-turtles", "tmnt page");
+assert(turtles.year === "2025" && turtles.players === "1–4" && turtles.time === "20–40", "tmnt facts");
+assert(!turtles.teachingScript && !turtles.quickStart && !turtles.picker, "tmnt has no invented teach");
+assert(turtles.mine !== true && turtles.group !== true, "tmnt ownership flags");
+assert(!Object.prototype.hasOwnProperty.call(json.ownersByBggId || {}, "425276"), "tmnt is not in ownersByBggId");
+assert(!Object.prototype.hasOwnProperty.call(json.ownersByBggId || {}, "475323"), "infamous is not in ownersByBggId");
 
 const excludeBlock = html.match(/var PICK_CODY_VACATION_EXCLUDE = \{([\s\S]*?)\};/);
 assert(excludeBlock, "exclude list still present");
@@ -91,7 +101,8 @@ const expectedExclude = [
   "everdell-journeys",
   "gather-an-everdell-card-game",
   "honors-end",
-  "tag-team-snk-arcade-legends"
+  "tag-team-snk-arcade-legends",
+  "unmatched-adventures-teenage-mutant-ninja-turtles"
 ];
 assert(excludeSlugs.join(",") === expectedExclude.join(","), "vacation exclude list changed");
 assert(html.includes("if (!pickVacationEligible(game, state.who)) return false;"), "picker still applies the exclude list");
@@ -113,7 +124,7 @@ const zeek = seedFromOwners("Zeek", [
 ]);
 assert(zeek.length === 1 && zeek[0].bggId === 3, "another owner's shelf still seeds a shared preorder");
 
-assert(sw.includes('var VERSION = "2026.11.21.94";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.95";'), "service worker version");
 assert(sw.includes('"./preordered.js"'), "preordered.js is in the shell");
 assert(sw.includes('"./data/preordered.json"'), "preordered.json is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');

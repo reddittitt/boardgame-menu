@@ -197,8 +197,19 @@ for (const slug of slugs) {
   const entry = json.enrich[slug];
   const pickerAdds = slug === "just-one" || slug === "so-clover" || slug === "jibber-jabble";
   const ownedNow = slug === "magical-athlete-second-wind" || slug === "mythic-mischief";
+  const catalogAdds = slug === "unmatched-adventures-teenage-mutant-ninja-turtles";
+  const infamousStats = slug === "an-infamous-traffic-second-edition";
   if (!pickerAdds) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
+  }
+  if (catalogAdds) {
+    assert(!oldEntry && !!entry, slug + " enrich added");
+    assert(entry.bggId === "425276", slug + " id");
+    assert(entry.year === "2025" && entry.players === "1–4" && entry.time === "20–40", slug + " facts");
+    assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 40, slug + " bgg time");
+    assert(!entry.teachingScript && !entry.picker && !entry.quickStart, slug + " no invented teach");
+    assert(entry.mine !== true && entry.group !== true, slug + " ownership flags");
+    continue;
   }
   if (!oldEntry || !entry) {
     assert(false, slug + " enrich added or removed");
@@ -231,6 +242,18 @@ for (const slug of slugs) {
       return copy;
     };
     assert(JSON.stringify(withoutSymbolFields(stripPicker(current))) === JSON.stringify(withoutSymbolFields(stripPicker(previous))), slug + " changed more than the picker");
+  } else if (infamousStats) {
+    const stripStats = (row) => {
+      const copy = JSON.parse(JSON.stringify(row));
+      delete copy.year;
+      delete copy.bggRating;
+      delete copy.bggRank;
+      delete copy.weight;
+      return copy;
+    };
+    assert(entry.year === "2027", "infamous year");
+    assert(entry.time === "60–120", "infamous time");
+    assert(JSON.stringify(withoutSymbolFields(stripStats(current))) === JSON.stringify(withoutSymbolFields(stripStats(previous))), "infamous changed more than year and stats");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
@@ -247,9 +270,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "93"].join(".");
-const currentVersion = ["2026", "11", "21", "94"].join(".");
-const currentEscaped = ["2026", "11", "21", "94"].join("\\.");
+const previousVersion = ["2026", "11", "21", "94"].join(".");
+const currentVersion = ["2026", "11", "21", "95"].join(".");
+const currentEscaped = ["2026", "11", "21", "95"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -269,9 +292,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "93"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "94"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .94");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .95");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

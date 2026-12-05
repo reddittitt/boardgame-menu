@@ -43,10 +43,10 @@ async function expectNarrowedCatalog(page) {
   const cards = await page.locator("#game-grid a.card").count();
   if (split) {
     expect(Number(split[1]) + Number(split[2])).toBe(cards);
-    expect(cards).toBeLessThan(783);
+    expect(cards).toBeLessThan(784);
     return;
   }
-  expect(text).toContain("of 783");
+  expect(text).toContain("of 784");
 }
 
 test.beforeEach(async ({ page }) => {
@@ -55,7 +55,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("player, time, and weight chips filter the list and combine with search", async ({ page }) => {
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page.locator("#catalog-filter-panel")).toBeHidden();
   const searchSize = await page.locator("#search").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(searchSize).toBeGreaterThanOrEqual(16);
@@ -190,7 +190,7 @@ test("player, time, and weight chips filter the list and combine with search", a
   await waitForList(page);
   await expect(card(page, "azul")).toHaveCount(0);
   await expect(card(page, "patchwork")).toHaveCount(0);
-  await expect(page.locator("#search-count")).toHaveText("0 of 783 games");
+  await expect(page.locator("#search-count")).toHaveText("0 of 784 games");
 
   await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
@@ -213,7 +213,7 @@ test("player, time, and weight chips filter the list and combine with search", a
   await page.getByRole("button", { name: "2 players", exact: true }).click();
   await page.locator("#catalog-clear").click();
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page.locator("#catalog-clear")).toBeHidden();
   await expect(page).not.toHaveURL(/players=|time=|weight=|best=|who=|q=/);
   await expect(card(page, "suburbia")).toHaveCount(1);
@@ -271,7 +271,7 @@ test("Any keeps games that are missing a value, and a note counts the ones a fil
 
   await page.getByLabel("Search games").fill("sea salt");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("0 of 783 games");
+  await expect(page.locator("#search-count")).toHaveText("0 of 784 games");
   await expect(page.locator("#filter-hidden")).toHaveText("2 games hidden (no weight)");
   await expect(page.locator("#filter-hidden")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
 
@@ -322,7 +322,7 @@ test("missing fields stay listed until that filter is on", async ({ page }) => {
   await page.getByRole("button", { name: "Best at this player count", exact: true }).click();
   await waitForList(page);
   await expect(card(page, "suburbia")).toHaveCount(1);
-  await expect(page.locator("#filter-hidden")).toHaveText("54 games hidden (no best player count)");
+  await expect(page.locator("#filter-hidden")).toHaveText("55 games hidden (no best player count)");
 
   await page.getByRole("button", { name: "3 players", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
@@ -422,12 +422,12 @@ test("offline list still filters and the worker skips other origins", async ({ p
     return res.text();
   });
   expect(swText).toContain("url.origin !== self.location.origin");
-  expect(swText).toContain('VERSION = "2026.11.21.94"');
+  expect(swText).toContain('VERSION = "2026.11.21.95"');
 
   await page.waitForFunction(async () => {
     const ready = await navigator.serviceWorker.ready;
     if (!ready.active) return false;
-    const cache = await caches.open("bgquick-shell-2026.11.21.94");
+    const cache = await caches.open("bgquick-shell-2026.11.21.95");
     const keys = await cache.keys();
     return keys.some((req) => /index\.html/.test(req.url));
   });
@@ -446,7 +446,7 @@ test("offline list still filters and the worker skips other origins", async ({ p
 
   await page.reload();
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await openFilters(page);
   await page.getByRole("button", { name: "2 players", exact: true }).click();
   await waitForList(page);
@@ -571,7 +571,7 @@ test("rating source and minimum filter All Games", async ({ page }) => {
   const eight = page.getByRole("button", { name: "At least 8", exact: true });
   await eight.click({ force: true });
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page).not.toHaveURL(/min=/);
   await expect(eight).toHaveAttribute("aria-disabled", "true");
 
@@ -694,7 +694,7 @@ test("my rating and BGG rating thresholds, then Any clears them", async ({ page 
 
   await page.getByRole("button", { name: "Any rating source", exact: true }).click();
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page.locator("#filter-hidden")).toBeHidden();
   await expect(page).not.toHaveURL(/rate=|min=/);
   await expect(thresholds.first()).toHaveAttribute("aria-disabled", "true");
@@ -750,7 +750,7 @@ test("rating filter composes with weight, players, search, and the collection to
   await page.locator("#catalog-clear").click();
   await waitForList(page);
   await expect(page.locator("#filter-toggle")).toBeFocused();
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page.locator("#catalog-clear")).toBeHidden();
   await expect(page).not.toHaveURL(/rate=|min=|players=|weight=/);
   await expect(page.getByRole("button", { name: "Any rating source", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -783,12 +783,12 @@ test("rating filters round-trip through the hash, reload, and back", async ({ pa
 
   await page.goto("/#/?rate=nope&min=8");
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page).not.toHaveURL(/rate=|min=/);
 
   await page.goto("/#/?min=9");
   await waitForList(page);
-  await expectFullCatalog(page, 783);
+  await expectFullCatalog(page, 784);
   await expect(page).not.toHaveURL(/min=/);
 
   await page.goto("/#/?rate=group&min=3");
@@ -817,8 +817,8 @@ test("a failed group-ratings fetch does not empty the list", async ({ browser })
   await waitForList(page);
   const { games, shown } = await ratingCatalog(page);
   await expect(page.locator("#rating-load-status")).toHaveText("Group ratings couldn't load, so this filter is off.");
-  await expect(page.locator("#game-grid a.card")).toHaveCount(783);
-  await expectFullCatalog(page, 783);
+  await expect(page.locator("#game-grid a.card")).toHaveCount(784);
+  await expectFullCatalog(page, 784);
   await expect(card(page, "azul")).toHaveCount(1);
   await expect(page.locator("#rating-load-status")).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
 

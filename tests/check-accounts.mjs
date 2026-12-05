@@ -138,9 +138,11 @@ assert(profileSeed(null, { firstName: "Mina" }, "Someone Else") === "Mina", "pro
 assert(profileSeed({}, {}, "Mina Example") === "Mina", "display next");
 assert(profileSeed(null, null, "") === "", "no name");
 assert(shelfNameFrom({ firstName: "Ada" }, { firstName: "Mina" }) === "Ada", "shelf allowlist");
-assert(shelfNameFrom({}, { firstName: "Mina" }) === "Mina", "shelf profile");
-assert(shelfNameFrom({ firstName: "  " }, { firstName: "Mina" }) === "Mina", "shelf blank allowlist");
-assert(shelfNameFrom({ firstName: "Ada2" }, { firstName: "Mina" }) === "", "shelf invalid allowlist");
+assert(shelfNameFrom({}, { firstName: "Mina" }) === "Mina", "shelf missing field");
+assert(shelfNameFrom(null, { firstName: "Mina" }) === "Mina", "shelf missing allowlist");
+assert(shelfNameFrom({ firstName: "" }, { firstName: "Mina" }) === "Mina", "shelf empty allowlist");
+assert(shelfNameFrom({ firstName: "   " }, { firstName: "Mina" }) === "Mina", "shelf blank allowlist");
+assert(shelfNameFrom({ firstName: "Ada2" }, { firstName: "Mina" }) === "Mina", "shelf invalid allowlist");
 assert(shelfNameFrom(null, null) === "", "shelf no name");
 
 assert(accountStatus({}) === "signed-out", "signed out");
@@ -191,8 +193,14 @@ assert(isValidEmail("") === false, "empty email");
 
 const rulesPath = path.join(root, "docs/accounts/firestore.rules");
 const rules = fs.readFileSync(rulesPath, "utf8");
+const v95Candidates = [
+  "/cursor/stores/bot/briefs/firestore-v95.rules",
+  "/workspace/board-games/plans/firestore-v95.rules"
+];
+const v95Brief = v95Candidates.find(function (candidate) { return fs.existsSync(candidate); });
 const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
-const briefRules = fs.existsSync(statsBrief) ? statsBrief : "/cursor/stores/bot/briefs/accounts-firestore.rules";
+const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
+const briefRules = v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 if (fs.existsSync(briefRules)) {
   const normalize = function (text) {
     return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");

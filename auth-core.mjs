@@ -38,9 +38,8 @@ export function firstNameFromDisplayName(value) {
 }
 
 export function shelfNameFrom(allowlistDoc, profileDoc) {
-  if (allowlistDoc && allowlistDoc.firstName != null && String(allowlistDoc.firstName).trim() !== "") {
-    return cleanFirstName(allowlistDoc.firstName);
-  }
+  var fromAllow = allowlistDoc && cleanFirstName(allowlistDoc.firstName);
+  if (fromAllow) return fromAllow;
   var fromProfile = profileDoc && cleanFirstName(profileDoc.firstName);
   return fromProfile || "";
 }

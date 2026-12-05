@@ -39,12 +39,12 @@ function leadingCount(text) {
 test("whose games is a union filter and stays off the game page", async ({ page }) => {
   await page.goto("/#/");
   await waitForList(page);
-  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(783);
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(784);
 
   await page.locator('.collection-filter button[data-collection="mine"]').click();
   await waitForList(page);
   const myGames = leadingCount(await page.locator("#search-count").innerText());
-  expect(myGames).toBe(189);
+  expect(myGames).toBe(190);
 
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
@@ -61,7 +61,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.getByRole("button", { name: "Zeek’s games", exact: true }).click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("72 of 783 games");
+  await expect(page.locator("#search-count")).toHaveText("72 of 784 games");
   await expect(card(page, "jibber-jabble")).toHaveCount(0);
   await expect(card(page, "just-one")).toHaveCount(0);
   await expect(card(page, "so-clover")).toHaveCount(0);
@@ -88,7 +88,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.getByRole("button", { name: "Zeek’s games", exact: true }).click();
   await waitForList(page);
-  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(189);
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(190);
   await expect(card(page, "jibber-jabble")).toHaveCount(1);
   await expect(card(page, "just-one")).toHaveCount(1);
   await expect(card(page, "so-clover")).toHaveCount(1);
@@ -100,7 +100,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.locator("#catalog-clear").click();
   await waitForList(page);
-  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(783);
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(784);
   await expect(page).not.toHaveURL(/who=/);
 
   await page.locator('.collection-filter button[data-collection="group"]').click();
