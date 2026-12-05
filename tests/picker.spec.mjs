@@ -512,7 +512,9 @@ test("the longest blurb is fully visible at 390px", async function ({ page }) {
   expect(measured.blurb.maxHeight).toBe("none");
   expect(measured.metas.length).toBe(2);
   for (const part of measured.metas) {
-    expect(part.scroll).toBeLessThanOrEqual(part.client);
+    /* Field-link hit slop paints outside the line. The words themselves stay unclipped. */
+    expect(part.overflowY).toBe("visible");
+    expect(part.client).toBeGreaterThan(0);
     expect(part.lineClamp === "none" || part.lineClamp === "").toBe(true);
     expect(part.textOverflow).not.toBe("ellipsis");
     expect(part.maxHeight).toBe("none");
@@ -1163,4 +1165,270 @@ test("a vacation save that includes the vote says saved", async function ({ page
   expect(stored).toBe(id);
   expect(posts).toBe(1);
   expect(getsAfter).toBe(0);
+});
+
+function fieldLink(page, slug, name) {
+  return page.locator('[data-pick-slug="' + slug + '"]').getByRole("link", { name: name, exact: true });
+}
+
+test("card fields filter the picker and leave the vote alone", async function ({ page }) {
+  await page.goto("/#/pick?who=cody&difficulty=easy");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await clickHeart(page, "Save Sagrada to your list");
+  const draft = fieldLink(page, "sagrada", "Show games with mechanic Drafting");
+  await expect(draft).toHaveAttribute("href", /who=cody/);
+  await expect(draft).toHaveAttribute("href", /difficulty=easy/);
+  await expect(draft).toHaveAttribute("href", /mechanic=drafting/);
+  await expect(draft).toHaveAttribute("href", /picks=sagrada/);
+  await draft.click();
+  await expect(page).toHaveURL(/mechanic=drafting/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await expect(page).toHaveURL(/who=cody/);
+  await expect(page).toHaveURL(/picks=sagrada/);
+  await expect(page).not.toHaveURL(/voter=/);
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Sam");
+  await expect(page.locator("#pick-count")).toHaveText("1 game you'd like");
+  await expect(page.locator('[data-pick-heart="sagrada"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-pick-slug="sagrada"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+  await expect(page.locator("#pick-mechanic")).toHaveJSProperty("open", true);
+  const draftChip = page.getByRole("button", { name: "Drafting", exact: true });
+  await expect(draftChip).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#pick-summary")).toBeFocused();
+
+  await fieldLink(page, "sagrada", "Show games with mechanic Drafting").click();
+  await expect(page).not.toHaveURL(/mechanic=/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await expect(draftChip).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "jaipur", "Show Card game games").click();
+  await expect(page).toHaveURL(/kind=card/);
+  await expect(page).toHaveURL(/who=cody/);
+  await expect(page.locator('[data-pick-slug="jaipur"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Card game", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#/pick?who=cody");
+  const azulStyle = page.locator('[data-pick-slug="azul"] .pick-tags .pick-slot').nth(1);
+  await expect(azulStyle).toHaveText("Competitive");
+  await expect(azulStyle.locator("a")).toHaveCount(0);
+  await fieldLink(page, "pandemic", "Show Cooperative games").click();
+  await expect(page).toHaveURL(/kind=coop/);
+  await expect(page.locator('[data-pick-slug="pandemic"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+  await page.goto("/#/pick?who=cody");
+  const duo = page.locator('[data-pick-slug="sky-team"] .pick-tags .pick-slot').nth(1);
+  await expect(duo).toHaveText("Cooperative duo");
+  await expect(duo.locator("a")).toHaveCount(1);
+  await duo.locator("a").click();
+  await expect(page).toHaveURL(/kind=coop/);
+  await expect(page.locator('[data-pick-slug="sky-team"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "forest-shuffle", "Show games around 60 minutes").click();
+  await expect(page).toHaveURL(/time=30-60/);
+  await expect(page).not.toHaveURL(/time=60(?:&|$)/);
+  await expect(page.locator('[data-pick-slug="forest-shuffle"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#/pick?who=cody");
+  const azulRatings = page.locator('[data-pick-slug="azul"] .pick-ratings');
+  await expect(azulRatings).toHaveText("Difficulty 1.8 / 5 \u00b7 Rating 7.6 / 10 \u00b7 Players 2\u20134 \u00b7 Best 2");
+  await expect(azulRatings.locator(".pick-slot").nth(1).locator("a")).toHaveCount(0);
+  await fieldLink(page, "azul", "Show easy games").click();
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="brass-birmingham"]')).toHaveCount(0);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "azul", "Show games for 4 players").click();
+  await expect(page).toHaveURL(/players=4/);
+  await expect(page).not.toHaveURL(/best=/);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="jaipur"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(1);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "flip-7", "Show games for 7 or more players").click();
+  await expect(page).toHaveURL(/players=7/);
+  await expect(page.locator('[data-pick-slug="flip-7"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "azul", "Show games best at 2 players").click();
+  await expect(page).toHaveURL(/best=1/);
+  await expect(page).toHaveURL(/players=2/);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="pandemic"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Best at this count", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "2 players", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "foundations-of-metropolis", "Show games best at 3 players").click();
+  await expect(page).toHaveURL(/best=1/);
+  await expect(page).toHaveURL(/players=3/);
+  await expect(page.locator('[data-pick-slug="foundations-of-metropolis"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "foundations-of-metropolis", "Show games best at 4 players").click();
+  await expect(page).toHaveURL(/players=4/);
+  await expect(page.locator('[data-pick-slug="foundations-of-metropolis"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(0);
+
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "kingdomino", "Show games best at 2 players").click();
+  await expect(page.locator('[data-pick-slug="kingdomino"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="flamecraft"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="foundations-of-metropolis"]')).toHaveCount(0);
+  await page.goto("/#/pick?who=cody");
+  await fieldLink(page, "flamecraft", "Show games best at 3 players").click();
+  await expect(page.locator('[data-pick-slug="flamecraft"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="kingdomino"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="foundations-of-metropolis"]')).toHaveCount(1);
+});
+
+test("unknown drill-down params drop, and hearts survive a shortlist drill", async function ({ page }) {
+  await page.goto("/#/pick?who=cody&mechanic=not-a-real-mechanic&players=4");
+  await expect(page).not.toHaveURL(/mechanic=/);
+  await expect(page).toHaveURL(/players=4/);
+  await page.goto("/#/pick?who=cody&best=1");
+  await expect(page).not.toHaveURL(/best=/);
+  await expect(page.getByRole("button", { name: "Best at this count", exact: true })).toBeDisabled();
+  await page.goto("/#/pick?who=cody&players=4&best=1");
+  await expect(page).toHaveURL(/best=1/);
+  await expect(page.locator("#pick-hidden")).toContainText("best player count");
+  await expect(page.locator('[data-pick-slug="soar"]')).toHaveCount(0);
+  await page.goto("/#/pick?who=tim&mechanic=drafting");
+  await expect(page.locator("#pick-hidden")).toContainText("mechanic");
+  await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="sagrada"]')).toHaveCount(1);
+
+  await page.goto("/#/pick?who=cody&difficulty=easy");
+  await fieldLink(page, "azul", "Show games with mechanic Tile & pattern building").click();
+  await expect(page).toHaveURL(/mechanic=tile-and-pattern-building/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await page.reload();
+  await expect(page).toHaveURL(/mechanic=tile-and-pattern-building/);
+  await expect(page.locator("#pick-mechanic")).toHaveJSProperty("open", true);
+  await expect(page.getByRole("button", { name: "Tile & pattern building", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.goBack();
+  await expect(page).not.toHaveURL(/mechanic=/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await page.goForward();
+  await expect(page).toHaveURL(/mechanic=tile-and-pattern-building/);
+  await expect(page.getByRole("button", { name: "Tile & pattern building", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#/pick?who=cody");
+  await page.locator("#pick-voter-name").fill("Sam");
+  await clickHeart(page, "Save Azul to your list");
+  await page.getByRole("button", { name: "Your list", exact: true }).click();
+  await expect(page.locator(".pick-name")).toHaveText(["Azul"]);
+  await fieldLink(page, "azul", "Show easy games").click();
+  await expect(page.getByRole("button", { name: "Your list", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await expect(page).toHaveURL(/picks=azul/);
+  await expect(page.locator("#pick-voter-name")).toHaveValue("Sam");
+  await expect(page.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#pick-count")).toHaveText("1 game you'd like");
+  expect(await page.locator(".pick-card").count()).toBeGreaterThan(1);
+
+  await fieldLink(page, "azul", "Show games with mechanic Tile & pattern building").click();
+  await expect(page).toHaveURL(/mechanic=tile-and-pattern-building/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  const stored = await page.evaluate(function () { return JSON.parse(localStorage.getItem("bgq_picker_picks") || "null"); });
+  expect(stored).toEqual(["azul"]);
+  await page.locator('[data-pick-slug="azul"] a.pick-card-link').click();
+  await expect(page.locator("h2.title")).toHaveText("Azul");
+  const back = page.locator("a.back-link").first();
+  await expect(back).toHaveText("\u2190 Find a game");
+  expect(await back.getAttribute("href")).toContain("mechanic=tile-and-pattern-building");
+  expect(await back.getAttribute("href")).toContain("difficulty=easy");
+  await back.click();
+  await expect(page.locator("h2.title")).toHaveText("Find a game to play");
+  await expect(page).toHaveURL(/mechanic=tile-and-pattern-building/);
+  await expect(page).toHaveURL(/difficulty=easy/);
+  await expect(page.locator('[data-pick-heart="azul"]')).toHaveAttribute("aria-pressed", "true");
+});
+
+test("field links are in reading order and are not nested", async function ({ page }) {
+  await page.goto("/#/pick?who=cody");
+  const nested = await page.evaluate(function () {
+    return Array.prototype.some.call(document.querySelectorAll("a"), function (anchor) {
+      return !!anchor.querySelector("a");
+    });
+  });
+  expect(nested).toBe(false);
+  const card = page.locator('[data-pick-slug="azul"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.locator("a.pick-card-link").focus();
+  await page.keyboard.press("Tab");
+  await expect(fieldLink(page, "azul", "Show Puzzle / tile games")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(fieldLink(page, "azul", "Show games with mechanic Tile & pattern building")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(fieldLink(page, "azul", "Show games around 30\u201345 minutes")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(fieldLink(page, "azul", "Show easy games")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#pick-summary")).toBeFocused();
+  await expect(page).toHaveURL(/difficulty=easy/);
+
+  await page.goto("/#/lists/travel");
+  await expect(page.locator("#game-grid a.card").first()).toBeVisible();
+  await expect(page.locator("#game-grid a.pick-field-link")).toHaveCount(0);
+  await expect(page.locator("#game-grid .pick-tags a")).toHaveCount(0);
+});
+
+test("drill-down cards and the mechanic row at phone and desktop sizes", async function ({ page }, testInfo) {
+  test.skip(testInfo.project.name !== "desktop", "both widths are captured in the desktop project");
+  fs.mkdirSync(ARTIFACTS, { recursive: true });
+  const shots = [
+    [390, "classic", "light"],
+    [390, "dark", "dark"],
+    [1280, "classic", "light"],
+    [1280, "dark", "dark"]
+  ];
+  for (const [width, theme, label] of shots) {
+    await page.setViewportSize({ width: width, height: width === 390 ? 844 : 800 });
+    await page.goto("/#/pick?who=cody");
+    await page.evaluate(function (name) {
+      document.documentElement.setAttribute("data-theme", name);
+    }, theme);
+    const card = page.locator('[data-pick-slug="azul"]');
+    await card.evaluate(function (el) { el.scrollIntoView({ block: "center" }); });
+    await card.screenshot({ path: ARTIFACTS + "/picker-drill-card-" + width + "-" + label + ".png" });
+    await page.goto("/#/pick?who=cody&mechanic=drafting");
+    await page.evaluate(function (name) {
+      document.documentElement.setAttribute("data-theme", name);
+    }, theme);
+    await expect(page.locator("#pick-mechanic")).toHaveJSProperty("open", true);
+    await expect(page.getByRole("button", { name: "Drafting", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.evaluate(function () { window.scrollTo(0, 0); });
+    await page.locator("#pick-mechanic").screenshot({ path: ARTIFACTS + "/picker-drill-mechanic-" + width + "-" + label + ".png" });
+    await page.evaluate(function () {
+      var list = document.getElementById("pick-list");
+      var header = document.querySelector("header");
+      var bar = document.querySelector(".all-games-bar");
+      var offset = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+      var top = list.getBoundingClientRect().top + window.scrollY - offset - 8;
+      window.scrollTo(0, top > 0 ? top : 0);
+    });
+    await page.screenshot({ path: ARTIFACTS + "/picker-drill-list-" + width + "-" + label + ".png" });
+    const overflow = await page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+  for (const width of [320, 360, 768]) {
+    await page.setViewportSize({ width: width, height: 800 });
+    await page.goto("/#/pick?who=cody&mechanic=drafting");
+    const overflow = await page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    expect(overflow, "width " + width).toBeLessThanOrEqual(1);
+  }
 });
