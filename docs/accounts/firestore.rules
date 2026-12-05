@@ -1,6 +1,7 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
+// v.95: complete copy of firestore-v93.rules plus the shelfName() blank-firstName fix.
 // Deny by default. The website can only:
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
@@ -40,11 +41,18 @@ service cloud.firestore {
         && !name.matches('.*[@<>/0-9].*');
     }
 
-    // Name friends see on a shelf. Cody's allowlist firstName wins when present, so nobody can
-    // pose as someone else; otherwise it is the person's own profile first name.
+    // Name friends see on a shelf. Cody's allowlist firstName wins when it is a valid
+    // name, so nobody can pose as someone else. A missing, blank, whitespace-only, or
+    // otherwise invalid allowlist firstName is treated as absent, and the person's
+    // profile first name is used instead. (Rules have no trim(); validFirstName
+    // already rejects an empty string. Whitespace-only fails the leading-non-space
+    // check below.)
     function shelfName() {
       let entry = get(/databases/$(database)/documents/allowlist/$(myEmail())).data;
-      return entry.get('firstName', null) != null
+      return entry.keys().hasAll(['firstName'])
+        && validFirstName(entry.firstName)
+        && !entry.firstName.matches('^\\s.*')
+        && !entry.firstName.matches('.*\\s$')
         ? entry.firstName
         : get(/databases/$(database)/documents/users/$(request.auth.uid)).data.firstName;
     }

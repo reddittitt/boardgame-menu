@@ -24,7 +24,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const OWNERS_HASH = "5c7a30d5667990a15a646d60cb6d2637b484708f881511c9c78a7717928aceb2";
+const OWNERS_HASH = "506445ab246b54fe8f8bb87702d9dfea61ecc8a71590367d2c45e1d19ae88e63";
 const RAW_OWNERS_HASH = "2b5902dff2ea93ee05c3a547682fbfdae140014dcf55a68e8923030ae094c0e5";
 
 function assert(cond, message) {
@@ -191,9 +191,9 @@ for (const name of json.names) {
   ids.add(id);
   games.push(game);
 }
-assert(json.names.length === 783, "catalog size " + json.names.length);
-assert(ids.size === 783, "unique ids " + ids.size);
-assert(Object.keys(json.enrich).length === 784, "enrich size");
+assert(json.names.length === 784, "catalog size " + json.names.length);
+assert(ids.size === 784, "unique ids " + ids.size);
+assert(Object.keys(json.enrich).length === 785, "enrich size");
 
 const ownersMap = {};
 games.forEach(function (game) { ownersMap[game.slug] = game.owners; });
@@ -225,8 +225,14 @@ assert(foldShelfText("7 Wonders: Duel") === "7 wonders duel", "fold punctuation"
 
 const rules = read("docs/accounts/firestore.rules");
 const v87 = read("tests/fixtures/firestore-rules-v87.txt");
+const v95Candidates = [
+  "/cursor/stores/bot/briefs/firestore-v95.rules",
+  "/workspace/board-games/plans/firestore-v95.rules"
+];
+const v95Brief = v95Candidates.find(function (candidate) { return fs.existsSync(candidate); });
 const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
-const briefRules = fs.existsSync(statsBrief) ? statsBrief : "/cursor/stores/bot/briefs/accounts-firestore.rules";
+const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
+const briefRules = v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 function rulesCapNormalized(text) {
   return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
 }
@@ -251,6 +257,10 @@ assert((shelvesBlock.match(/request\.auth\.uid == uid/g) || []).length >= 2, "sh
 assert(shelvesBlock.includes("request.resource.data.createdAt == resource.data.createdAt"), "createdAt unchanged");
 assert(rules.includes("hasOnly(['firstName', 'owned', 'custom', 'createdAt', 'updatedAt'])"), "shelf fields");
 assert(rules.includes("d.firstName == shelfName()"), "shelf name");
+assert(!rules.includes("entry.get('firstName', null) != null"), "blank allowlist firstName is not treated as present");
+assert(rules.includes("validFirstName(entry.firstName)"), "invalid allowlist firstName is absent");
+assert(rules.includes("entry.keys().hasAll(['firstName'])"), "missing allowlist firstName is absent");
+assert(rules.includes("name.size() >= 1"), "validFirstName still rejects an empty name");
 const lastAt = rules.lastIndexOf("match /");
 assert(rules.slice(lastAt).startsWith("match /{document=**}"), "catch-all last");
 

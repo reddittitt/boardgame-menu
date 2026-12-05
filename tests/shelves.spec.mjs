@@ -419,3 +419,22 @@ test("shelves fit the phone widths and stay readable in every theme", async func
     });
   }
 });
+
+test("a blank allowlist name saves with the profile name", async function ({ page }) {
+  test.setTimeout(45000);
+  await prepare(page, stub({
+    user: approvedUser(),
+    allowlist: { approved: true, firstName: "" },
+    profile: { firstName: "Mina" }
+  }), { hint: true });
+  await page.goto("/#/shelves");
+  await openMine(page);
+  await page.locator("#shelves-mine-search").fill("azul");
+  await expect(page.locator(".shelves-result button", { hasText: "Add" }).first()).toBeVisible();
+  await page.locator(".shelves-result button", { hasText: "Add" }).first().click();
+  await expect(page.locator(".shelves-status")).toHaveText("Saved.");
+  const saved = await logOf(page, "setDoc");
+  expect(saved.length).toBe(1);
+  expect(saved[0].data.firstName).toBe("Mina");
+  expect(saved[0].data.owned.length).toBe(1);
+});
