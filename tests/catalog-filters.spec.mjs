@@ -475,7 +475,7 @@ function inCatalogView(game, view) {
 
 async function ratingCatalog(page) {
   const catalog = await page.evaluate(() => JSON.parse(document.getElementById("games-json").textContent));
-  const ratings = await (await page.request.get("/data/group-ratings.json")).json();
+  const ratings = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/group-ratings.json"), "utf8"));
   const games = catalog.names.map((name) => {
     const slug = slugifyName(name);
     const game = Object.assign({ name, slug }, catalog.enrich[slug] || {});
@@ -546,7 +546,7 @@ test("rating source and minimum filter All Games", async ({ page }) => {
   }
   await expect(page.locator("#rating-min-hint")).toHaveText("Choose a rating source first.");
   const eight = page.getByRole("button", { name: "At least 8", exact: true });
-  await eight.click();
+  await eight.click({ force: true });
   await waitForList(page);
   await expect(page.locator("#search-count")).toHaveText("783 games");
   await expect(page).not.toHaveURL(/min=/);
@@ -604,6 +604,18 @@ test("rating source and minimum filter All Games", async ({ page }) => {
     expect(row.text).toBe(shown(bySlug[row.slug], "group").toFixed(1));
   });
   for (const slug of groupBelow.slice(0, 3)) await expect(card(page, slug)).toHaveCount(0);
+});
+
+test("my rating and BGG rating thresholds, then Any clears them", async ({ page }) => {
+  const { games, shown } = await ratingCatalog(page);
+  const bySlug = {};
+  games.forEach((game) => { bySlug[game.slug] = game; });
+  await openFilters(page);
+  await page.getByRole("button", { name: "Rating from the group", exact: true }).click();
+  await page.getByRole("button", { name: "At least 8", exact: true }).click();
+  await waitForList(page);
+  const thresholds = page.locator('.filter-chip[data-facet="min"]');
+  const eight = page.getByRole("button", { name: "At least 8", exact: true });
 
   await page.getByRole("button", { name: "My rating", exact: true }).click();
   await waitForList(page);
@@ -636,19 +648,26 @@ test("rating source and minimum filter All Games", async ({ page }) => {
   await expect(page).toHaveURL(/min=9/);
   await expect(page.locator("#filter-summary")).toHaveText("BGG rating 9+");
   const bggNine = games.filter((game) => passesRating(shown(game, "bgg"), "9")).map((game) => game.slug);
-  const bggAbove = games.find((game) => passesRating(shown(game, "bgg"), "9"));
+  expectSameSlugs(await listedSlugs(page), bggNine);
+  const missingBgg = games.filter((game) => shown(game, "bgg") == null);
+  expect(missingBgg.length).toBeGreaterThan(0);
+  await expect(card(page, missingBgg[0].slug)).toHaveCount(0);
+  await expect(page.locator("#filter-hidden")).toHaveText(missingBgg.length + " games hidden (no BGG rating yet)");
+
+  await page.getByRole("button", { name: "At least 8", exact: true }).click();
+  await waitForList(page);
+  await expect(page.locator("#filter-summary")).toHaveText("BGG rating 8+");
+  const bggEight = games.filter((game) => passesRating(shown(game, "bgg"), "8")).map((game) => game.slug);
+  const bggAbove = games.find((game) => passesRating(shown(game, "bgg"), "8"));
   const bggBelow = games.find((game) => {
     const value = shown(game, "bgg");
-    return value != null && value < 9;
+    return value != null && value < 8;
   });
-  const bggMissing = games.find((game) => shown(game, "bgg") == null);
-  expect(bggAbove && bggBelow && bggMissing).toBeTruthy();
-  expectSameSlugs(await listedSlugs(page), bggNine);
+  expect(bggAbove && bggBelow).toBeTruthy();
+  expectSameSlugs(await listedSlugs(page), bggEight);
   await expect(card(page, bggAbove.slug)).toHaveCount(1);
   await expect(card(page, bggBelow.slug)).toHaveCount(0);
-  await expect(card(page, bggMissing.slug)).toHaveCount(0);
-  const missingBgg = games.filter((game) => shown(game, "bgg") == null).length;
-  await expect(page.locator("#filter-hidden")).toHaveText(missingBgg + " games hidden (no BGG rating yet)");
+  await expect(card(page, missingBgg[0].slug)).toHaveCount(0);
 
   await page.getByRole("button", { name: "Any rating source", exact: true }).click();
   await waitForList(page);
@@ -656,7 +675,13 @@ test("rating source and minimum filter All Games", async ({ page }) => {
   await expect(page.locator("#filter-hidden")).toBeHidden();
   await expect(page).not.toHaveURL(/rate=|min=/);
   await expect(thresholds.first()).toHaveAttribute("aria-disabled", "true");
+});
 
+test("rating filter composes with weight, players, search, and the collection toggle", async ({ page }) => {
+  const { games, shown } = await ratingCatalog(page);
+  const bySlug = {};
+  games.forEach((game) => { bySlug[game.slug] = game; });
+  await openFilters(page);
   await page.getByRole("button", { name: "Rating from the group", exact: true }).click();
   await page.getByRole("button", { name: "At least 8", exact: true }).click();
   await page.getByRole("button", { name: "Light weight", exact: true }).click();
@@ -666,13 +691,12 @@ test("rating source and minimum filter All Games", async ({ page }) => {
   }).map((game) => game.slug);
   expect(lightRated.length).toBeGreaterThan(0);
   expectSameSlugs(await listedSlugs(page), lightRated);
-  const query = (bySlug[lightRated[0]].name.split(/\s+/)[0] || "").slice(0, 4).toLowerCase();
+  const query = bySlug[lightRated[0]].name;
   await page.getByLabel("Search games").fill(query);
   await waitForList(page);
   const searched = await listedSlugs(page);
-  expect(searched.length).toBeGreaterThan(0);
-  expect(searched.length).toBeLessThanOrEqual(lightRated.length);
-  searched.forEach((slug) => expect(bySlug[slug].name.toLowerCase()).toContain(query));
+  expect(searched).toContain(lightRated[0]);
+  searched.forEach((slug) => expect(lightRated).toContain(slug));
   await page.locator("#search-clear").click();
   await waitForList(page);
 
@@ -719,7 +743,9 @@ test("rating filters round-trip through the hash, reload, and back", async ({ pa
   await page.reload();
   await waitForList(page);
   await expect(page.locator("#filter-summary")).toHaveText("Group rating 8+");
+  await openFilters(page);
   await expect(page.getByRole("button", { name: "Rating from the group", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "At least 8", exact: true })).toHaveAttribute("aria-pressed", "true");
   expectSameSlugs(await listedSlugs(page), expected);
 
   await openFilters(page);
@@ -756,17 +782,17 @@ test("rating filters round-trip through the hash, reload, and back", async ({ pa
   await expect(page).not.toHaveURL(/min=/);
 });
 
-test("a failed group-ratings fetch does not empty the list", async ({ page }) => {
-  const { games, shown } = await ratingCatalog(page);
-  await page.route("**/data/group-ratings.json", (route) => route.abort());
-  await page.evaluate(async () => {
-    const regs = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(regs.map((reg) => reg.unregister()));
-    const keys = await caches.keys();
-    await Promise.all(keys.map((key) => caches.delete(key)));
+test("a failed group-ratings fetch does not empty the list", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: "http://127.0.0.1:4173",
+    serviceWorkers: "block",
+    viewport: { width: 1280, height: 800 },
   });
+  const page = await context.newPage();
+  await page.route("**/data/group-ratings.json", (route) => route.abort());
   await page.goto("/#/?rate=group&min=8");
   await waitForList(page);
+  const { games, shown } = await ratingCatalog(page);
   await expect(page.locator("#rating-load-status")).toHaveText("Group ratings couldn't load, so this filter is off.");
   await expect(page.locator("#game-grid a.card")).toHaveCount(783);
   await expect(page.locator("#search-count")).toContainText("783");
@@ -784,11 +810,13 @@ test("a failed group-ratings fetch does not empty the list", async ({ page }) =>
   await expect(page.locator("#rating-load-status")).toHaveText("Group ratings couldn't load, so this filter is off.");
 
   await page.getByRole("button", { name: "BGG rating", exact: true }).click();
+  await page.getByRole("button", { name: "At least 8", exact: true }).click();
   await waitForList(page);
-  const bggNine = games.filter((game) => passesRating(shown(game, "bgg"), "9")).map((game) => game.slug);
-  expect(bggNine.length).toBeGreaterThan(0);
-  expectSameSlugs(await listedSlugs(page), bggNine);
-  await expect(page.locator("#filter-summary")).toHaveText("BGG rating 9+");
+  const bggEight = games.filter((game) => passesRating(shown(game, "bgg"), "8")).map((game) => game.slug);
+  expect(bggEight.length).toBeGreaterThan(0);
+  expectSameSlugs(await listedSlugs(page), bggEight);
+  await expect(page.locator("#filter-summary")).toHaveText("BGG rating 8+");
+  await context.close();
 });
 
 test("rating rows fit a narrow screen", async ({ page }) => {
