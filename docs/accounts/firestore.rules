@@ -5,6 +5,7 @@ rules_version = '2';
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
 //   - once approved: read every friend's shelf, write only its OWN shelf
+//   - once approved: read and write only ITS OWN stats doc (plays and spend); never list stats
 // Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
 // which is not subject to these rules.
 service cloud.firestore {
@@ -61,6 +62,31 @@ service cloud.firestore {
         && d.updatedAt == request.time;
     }
 
+    // Stats import document. Caps keep a single Spark document well under 1 MiB.
+    // The site validates each list item; rules cannot check every array element.
+    function statsShape(d) {
+      return d.keys().hasOnly(['asOf', 'plays', 'spend', 'createdAt', 'updatedAt'])
+        && d.asOf is string
+        && d.asOf.size() <= 32
+        && d.plays is map
+        && d.plays.keys().hasOnly(['playLogs', 'aliasesApplied', 'games'])
+        && d.plays.playLogs is number
+        && d.plays.aliasesApplied is list
+        && d.plays.aliasesApplied.size() <= 20
+        && d.plays.games is list
+        && d.plays.games.size() <= 2000
+        && d.spend is map
+        && d.spend.keys().hasOnly(['currency', 'games'])
+        && d.spend.currency is string
+        && d.spend.currency.size() <= 8
+        && d.spend.games is list
+        && d.spend.games.size() <= 500
+        && d.updatedAt == request.time
+        && (resource == null
+            ? d.createdAt == request.time
+            : d.createdAt == resource.data.createdAt);
+    }
+
     // Allowlist: document id = the friend's email, lowercase. Field approved = true.
     // Optional field firstName (string) pre-fills their profile.
     match /allowlist/{email} {
@@ -108,6 +134,21 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt;
 
       allow delete: if false;
+    }
+
+    // Personal play and spend stats. Only the signed-in owner may read or write
+    // their own document. There is no list, so one friend cannot discover another
+    // friend's uid or prices. Cody imports a JSON file from the Stats page; the
+    // website never ships this data as a static file.
+    match /stats/{uid} {
+      allow get: if approved() && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create, update: if approved()
+        && request.auth.uid == uid
+        && statsShape(request.resource.data);
+
+      allow delete: if approved() && request.auth.uid == uid;
     }
 
     // Everything else: closed.

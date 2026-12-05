@@ -225,7 +225,8 @@ assert(foldShelfText("7 Wonders: Duel") === "7 wonders duel", "fold punctuation"
 
 const rules = read("docs/accounts/firestore.rules");
 const v87 = read("tests/fixtures/firestore-rules-v87.txt");
-const briefRules = "/cursor/stores/bot/briefs/accounts-firestore.rules";
+const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
+const briefRules = fs.existsSync(statsBrief) ? statsBrief : "/cursor/stores/bot/briefs/accounts-firestore.rules";
 function rulesCapNormalized(text) {
   return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
 }
