@@ -128,6 +128,7 @@
   }
 
   function syncNav(isApproved) {
+    if (window.BGQ_HIDE_ACCOUNT_NAV) isApproved = false;
     var bar = document.querySelector(".all-games-bar");
     if (!bar) return;
     var link = bar.querySelector("a.gifts-entry");
