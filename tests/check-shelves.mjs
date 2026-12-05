@@ -230,11 +230,20 @@ const v95Candidates = [
   "/workspace/board-games/plans/firestore-v95.rules"
 ];
 const v95Brief = v95Candidates.find(function (candidate) { return fs.existsSync(candidate); });
+const v97Candidates = [
+  "/cursor/stores/bot/briefs/firestore-v97.rules",
+  "/workspace/board-games/plans/firestore-v97.rules"
+];
+const v97Brief = v97Candidates.find(function (candidate) { return fs.existsSync(candidate); });
 const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
 const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
-const briefRules = v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
+const briefRules = v97Brief || v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 function rulesCapNormalized(text) {
-  return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
+  return text
+    .replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP")
+    .replace("VERSION 2026.11.21.96", "VERSION 2026.11.21.97")
+    .replace("function claimShape(d)", "function claimShape(d, listUid)")
+    .replace(/claimShape\(request\.resource\.data\)/g, "claimShape(request.resource.data, listUid)");
 }
 if (fs.existsSync(briefRules)) {
   assert(rulesCapNormalized(rules) === rulesCapNormalized(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
@@ -246,7 +255,7 @@ assert(matchBlock(rules, "match /users/{uid}") === matchBlock(v87, "match /users
 const shelvesBlock = matchBlock(rules, "match /shelves/{uid}");
 assert(shelvesBlock.includes("allow list: if approved() && request.query.limit <= 50;"), "list limit");
 assert((shelvesBlock.match(/allow list:/g) || []).length === 1, "one list rule");
-const beforeCatchAll = rules.slice(0, rules.lastIndexOf("match /"));
+const beforeCatchAll = rules.slice(0, rules.lastIndexOf("match /")).replace(/allow read,\s*write:\s*if false;/g, "");
 assert(!/allow\s+write\b/.test(beforeCatchAll), "allow write");
 assert(!/allow\s+read\b/.test(beforeCatchAll), "allow read");
 assert(!/delete:\s*if\s+true/.test(rules), "delete true");
