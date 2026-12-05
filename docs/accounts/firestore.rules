@@ -2,7 +2,7 @@ rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
 // v.97: strict superset of docs/accounts/firestore.rules on main at
-// 65f19700cbf0d53c1780fc6b13971fe67df25512 (VERSION 2026.11.21.96).
+// 65f19700cbf0d53c1780fc6b13971fe67df25512 (VERSION 2026.11.21.97).
 // allowlist, users, and shelves are unchanged. stats/{uid} stays owner-only
 // with allow list: if false. This file only adds gift lists and hidden claims.
 // Deny by default. The website can only:
@@ -201,7 +201,7 @@ service cloud.firestore {
     // A claimer may create, update, or delete only their own claim. Friends
     // may read claims (the site shows "claimed" or "you claimed this", never
     // another friend's name).
-    function claimShape(d) {
+    function claimShape(d, listUid) {
       return d.keys().hasOnly(['claimerUid', 'createdAt', 'updatedAt'])
         && d.claimerUid is string
         && d.claimerUid == request.auth.uid
@@ -222,13 +222,13 @@ service cloud.firestore {
           && request.auth.uid != listUid
           && exists(/databases/$(database)/documents/giftLists/$(listUid))
           && get(/databases/$(database)/documents/giftLists/$(listUid)).data.items.keys().hasAll([itemId])
-          && claimShape(request.resource.data)
+          && claimShape(request.resource.data, listUid)
           && request.resource.data.createdAt == request.time;
 
         allow update: if approved()
           && request.auth.uid != listUid
           && resource.data.claimerUid == request.auth.uid
-          && claimShape(request.resource.data)
+          && claimShape(request.resource.data, listUid)
           && request.resource.data.createdAt == resource.data.createdAt;
 
         allow delete: if approved()

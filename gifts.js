@@ -606,6 +606,34 @@
         });
         return;
       }
+      if (code === "permission-denied" || code === "firestore/permission-denied") {
+        var deniedList = open;
+        window.BGQAuth.firestore().then(function (handle) {
+          var ref = claimRef(handle, deniedList, itemId);
+          if (!ref) return null;
+          return handle.fs.getDoc(ref);
+        }).then(function (snap) {
+          if (!isGifts() || !approved() || uidFromHash() !== deniedList) return;
+          var exists = snap && typeof snap.exists === "function" && snap.exists();
+          if (exists) {
+            var data = typeof snap.data === "function" ? snap.data() : null;
+            var who = data && typeof data.claimerUid === "string" ? data.claimerUid : "";
+            if (who) claims[itemId] = who;
+            claimsFor = deniedList;
+            claimsReady = true;
+            statusText = "Someone else already claimed that";
+            paint();
+            return;
+          }
+          statusText = core.giftErrorMessage(code);
+          paint();
+        }).catch(function () {
+          if (!isGifts() || !approved()) return;
+          statusText = core.giftErrorMessage(code);
+          paint();
+        });
+        return;
+      }
       statusText = core.giftErrorMessage(code);
       paint();
     });

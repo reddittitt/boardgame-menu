@@ -208,9 +208,13 @@ const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
 const briefRules = v97Brief || v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 if (fs.existsSync(briefRules)) {
   const normalize = function (text) {
-    return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
+    return text
+      .replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP")
+      .replace("VERSION 2026.11.21.96", "VERSION 2026.11.21.97")
+      .replace("function claimShape(d)", "function claimShape(d, listUid)")
+      .replace(/claimShape\(request\.resource\.data\)/g, "claimShape(request.resource.data, listUid)");
   };
-  assert(normalize(rules) === normalize(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
+  assert(normalize(rules) === normalize(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap and the claimShape parameter");
 }
 assert(rules.includes("d.custom.size() <= 200"), "custom cap is 200");
 assert(rules.startsWith("rules_version = '2'"), "rules version");

@@ -331,6 +331,34 @@ test("approved friends edit a list, claim it, and hide claims from the owner", a
   await expect(page.locator(".gifts-claim-label").first()).toHaveText("Claimed");
   await expect(page.locator("#gifts-page")).not.toContainText("Nia");
 
+  const customId = await page.evaluate(function () {
+    var list = window.__fbStub.giftLists["user-1"];
+    var items = list && list.items ? list.items : {};
+    return Object.keys(items).filter(function (id) { return items[id] && items[id].name === "Spare meeples box"; })[0] || "";
+  });
+  expect(customId).toBeTruthy();
+  await page.evaluate(function () { window.__fbStub.errors.setDocClaim = "permission-denied"; });
+  await page.getByRole("button", { name: "Claim", exact: true }).click();
+  await expect(page.locator(".gifts-status")).toHaveText("Gift lists aren't switched on yet. Please try again later.");
+  await page.evaluate(function (itemId) {
+    var bucket = window.__fbStub.giftClaims["user-1"] || (window.__fbStub.giftClaims["user-1"] = {});
+    bucket[itemId] = {
+      claimerUid: "user-2",
+      createdAt: { _serverTimestamp: true },
+      updatedAt: { _serverTimestamp: true }
+    };
+  }, customId);
+  await page.getByRole("button", { name: "Claim", exact: true }).click();
+  await expect(page.locator(".gifts-status")).toHaveText("Someone else already claimed that");
+  await expect(page.locator(".gifts-row", { hasText: "Spare meeples box" }).locator(".gifts-claim-label")).toHaveText("Claimed");
+  await expect(page.locator("#gifts-page")).not.toContainText("Nia");
+  await expect(page.locator("#gifts-page")).not.toContainText("user-2");
+  const deniedReads = await logOf(page, "getDoc");
+  expect(deniedReads.some(function (entry) {
+    return String(entry.path || "").indexOf("giftClaims/user-1/items/" + customId) !== -1;
+  })).toBe(true);
+  await page.evaluate(function () { delete window.__fbStub.errors.setDocClaim; });
+
   await page.evaluate(function () { window.__fbStub.log = []; });
   await become(page, { uid: "user-1", email: OWN_EMAIL, firstName: "Mina" });
   await expect(page.locator("#gifts-search")).toBeVisible();

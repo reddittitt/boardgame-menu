@@ -139,6 +139,10 @@ assert(!/claim/i.test(shape), "giftListShape has a claim field");
 assert(rules.includes("d.items.size() <= 200"), "item cap in rules");
 assert(rules.includes("request.query.limit <= 200"), "claim list cap");
 assert(/match \/giftClaims\/\{listUid\} \{\s*allow read, write: if false;/.test(rules), "claim parent is closed");
+assert(rules.includes("function claimShape(d, listUid)"), "claimShape takes the list id");
+assert(!/function claimShape\(d\)/.test(rules), "claimShape does not read listUid from outside the match");
+assert((rules.match(/claimShape\(request\.resource\.data, listUid\)/g) || []).length === 2, "both claim writes pass listUid");
+assert(rules.includes("VERSION 2026.11.21.97"), "rules header version");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
 
 const giftsJs = read("gifts.js");

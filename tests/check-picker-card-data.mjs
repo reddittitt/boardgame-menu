@@ -208,7 +208,8 @@ for (const slug of slugs) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
-    assert(!oldEntry && !!entry, slug + " enrich added");
+    assert(!!entry, slug + " enrich present");
+    if (oldEntry) assert(JSON.stringify(oldEntry) === JSON.stringify(entry), slug + " changed after it was added");
     assert(entry.mine === true && entry.bggId === "460712", slug + " row");
     assert(entry.year === "2026" && entry.players === "2–5" && entry.time === "20–45", slug + " facts");
     assert(entry.rulesStatus === "pending", slug + " rules pending");

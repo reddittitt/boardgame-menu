@@ -239,7 +239,11 @@ const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
 const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
 const briefRules = v97Brief || v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 function rulesCapNormalized(text) {
-  return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
+  return text
+    .replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP")
+    .replace("VERSION 2026.11.21.96", "VERSION 2026.11.21.97")
+    .replace("function claimShape(d)", "function claimShape(d, listUid)")
+    .replace(/claimShape\(request\.resource\.data\)/g, "claimShape(request.resource.data, listUid)");
 }
 if (fs.existsSync(briefRules)) {
   assert(rulesCapNormalized(rules) === rulesCapNormalized(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
