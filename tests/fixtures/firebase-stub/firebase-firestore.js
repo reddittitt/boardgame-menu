@@ -5,6 +5,8 @@ function root() {
   if (!stub.errors || typeof stub.errors !== "object") stub.errors = {};
   if (!stub.shelves || typeof stub.shelves !== "object") stub.shelves = {};
   if (!stub.stats || typeof stub.stats !== "object") stub.stats = {};
+  if (!stub.giftLists || typeof stub.giftLists !== "object") stub.giftLists = {};
+  if (!stub.giftClaims || typeof stub.giftClaims !== "object") stub.giftClaims = {};
   return stub;
 }
 
@@ -79,7 +81,12 @@ export function getFirestore() {
 }
 
 export function collection(db, name) {
-  return { type: "collection", name: name };
+  var ref = { type: "collection", name: name };
+  if (arguments.length >= 4) {
+    ref.parentId = arguments[2];
+    ref.sub = arguments[3];
+  }
+  return ref;
 }
 
 export function limit(count) {
@@ -92,11 +99,25 @@ export function query(col) {
   for (i = 1; i < arguments.length; i++) {
     if (arguments[i] && arguments[i].type === "limit") lim = arguments[i].limit;
   }
-  return { type: "query", name: col && col.name, limit: lim };
+  return {
+    type: "query",
+    name: col && col.name,
+    limit: lim,
+    parentId: col && col.parentId,
+    sub: col && col.sub
+  };
 }
 
 export function doc(db, col, id) {
-  return { col: col, id: id, path: col + "/" + id };
+  var parts = [];
+  var i;
+  for (i = 1; i < arguments.length; i++) parts.push(arguments[i]);
+  var ref = { col: col, id: id, path: parts.join("/") };
+  if (arguments.length >= 5) {
+    ref.sub = arguments[3];
+    ref.subId = arguments[4];
+  }
+  return ref;
 }
 
 export function serverTimestamp() {
@@ -111,13 +132,34 @@ export function arrayRemove() {
   return { _op: "arrayRemove", items: Array.prototype.slice.call(arguments) };
 }
 
+function mapDocs(table, copy) {
+  return Object.keys(table || {}).map(function (id) {
+    return {
+      id: id,
+      data: function () { return copy(table[id]); }
+    };
+  });
+}
+
 export function getDocs(ref) {
-  push("getDocs", { col: ref && ref.name, limit: ref && ref.limit });
+  push("getDocs", {
+    col: ref && ref.name,
+    limit: ref && ref.limit,
+    parentId: ref && ref.parentId,
+    sub: ref && ref.sub
+  });
   var fail = failure("getDocs");
   if (fail) return Promise.reject(fail);
   var stub = root();
   var hold = stub.hold && stub.hold.getDocs;
   return Promise.resolve(hold).then(function () {
+    if (ref && ref.name === "giftLists") {
+      return { docs: mapDocs(stub.giftLists, deepCopy) };
+    }
+    if (ref && ref.name === "giftClaims") {
+      var bucket = (stub.giftClaims && ref.parentId && stub.giftClaims[ref.parentId]) || {};
+      return { docs: mapDocs(bucket, deepCopy) };
+    }
     var shelves = stub.shelves || {};
     var docs = Object.keys(shelves).map(function (id) {
       return {
@@ -131,7 +173,7 @@ export function getDocs(ref) {
 
 export function getDoc(ref) {
   push("getDoc", { path: ref.path, col: ref.col, id: ref.id });
-  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : ref.col === "stats" ? failure("getDocStats") : null;
+  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : ref.col === "stats" ? failure("getDocStats") : ref.col === "giftLists" ? failure("getDocGiftList") : null;
   var fail = specific || failure("getDoc");
   if (fail) return Promise.reject(fail);
   var stub = root();
@@ -142,18 +184,29 @@ export function getDoc(ref) {
     else if (ref.col === "users") data = stub.profile || null;
     else if (ref.col === "shelves") data = stub.shelves && stub.shelves[ref.id] ? stub.shelves[ref.id] : null;
     else if (ref.col === "stats") data = stub.stats && stub.stats[ref.id] ? stub.stats[ref.id] : null;
+    else if (ref.col === "giftLists") data = stub.giftLists && stub.giftLists[ref.id] ? stub.giftLists[ref.id] : null;
+    else if (ref.col === "giftClaims" && ref.sub === "items") {
+      var claims = stub.giftClaims && stub.giftClaims[ref.id];
+      data = claims && claims[ref.subId] ? claims[ref.subId] : null;
+    }
     var exists = !!data;
-    var copy = exists ? (ref.col === "stats" ? deepCopy(data) : shelfCopy(data)) : undefined;
+    var nested = ref.col === "stats" || ref.col === "giftLists" || ref.col === "giftClaims";
+    var copy = exists ? (nested ? deepCopy(data) : shelfCopy(data)) : undefined;
     return {
       exists: function () { return exists; },
-      data: function () { return copy ? (ref.col === "stats" ? deepCopy(copy) : shelfCopy(copy)) : undefined; }
+      data: function () { return copy ? (nested ? deepCopy(copy) : shelfCopy(copy)) : undefined; }
     };
   });
 }
 
 export function setDoc(ref, data) {
-  push("setDoc", { path: ref.path, col: ref.col, id: ref.id, data: cloneData(data) });
+  var logged = ref && (ref.col === "giftLists" || ref.col === "giftClaims") ? deepCopy(data) : cloneData(data);
+  var entry = { path: ref.path, col: ref.col, id: ref.id, data: logged };
+  if (ref && ref.sub) entry.sub = ref.sub;
+  if (ref && ref.subId) entry.subId = ref.subId;
+  push("setDoc", entry);
   var fail = failure("setDoc");
+  if (!fail && ref && ref.col === "giftClaims") fail = failure("setDocClaim");
   if (fail) return Promise.reject(fail);
   var stub = root();
   var hold = stub.hold && stub.hold.setDoc;
@@ -175,27 +228,54 @@ export function setDoc(ref, data) {
       };
     }
     if (ref.col === "stats" && data) stub.stats[ref.id] = deepCopy(data);
+    if (ref.col === "giftLists" && data) {
+      stub.giftLists[ref.id] = deepCopy(data);
+    }
+    if (ref.col === "giftClaims" && ref.sub === "items" && data) {
+      var bucket = stub.giftClaims[ref.id] || (stub.giftClaims[ref.id] = {});
+      if (bucket[ref.subId]) {
+        var existsErr = new Error("stub");
+        existsErr.code = "already-exists";
+        throw existsErr;
+      }
+      bucket[ref.subId] = deepCopy(data);
+    }
   });
 }
 
 export function deleteDoc(ref) {
-  push("deleteDoc", { path: ref.path, col: ref.col, id: ref.id });
+  var entry = { path: ref.path, col: ref.col, id: ref.id };
+  if (ref && ref.sub) entry.sub = ref.sub;
+  if (ref && ref.subId) entry.subId = ref.subId;
+  push("deleteDoc", entry);
   var fail = failure("deleteDoc");
   if (fail) return Promise.reject(fail);
   var stub = root();
   var hold = stub.hold && stub.hold.deleteDoc;
   return Promise.resolve(hold).then(function () {
     if (ref.col === "stats" && stub.stats) delete stub.stats[ref.id];
+    if (ref.col === "giftClaims" && ref.sub === "items" && stub.giftClaims && stub.giftClaims[ref.id]) {
+      delete stub.giftClaims[ref.id][ref.subId];
+    }
   });
 }
 
 export function updateDoc(ref, data) {
-  push("updateDoc", { path: ref.path, col: ref.col, id: ref.id, data: cloneData(data) });
+  var logged = ref && ref.col === "giftLists" ? deepCopy(data) : cloneData(data);
+  push("updateDoc", { path: ref.path, col: ref.col, id: ref.id, data: logged });
   var fail = failure("updateDoc");
   if (fail) return Promise.reject(fail);
   var stub = root();
   var hold = stub.hold && stub.hold.updateDoc;
   return Promise.resolve(hold).then(function () {
+    if (ref.col === "giftLists") {
+      var list = stub.giftLists[ref.id] ? deepCopy(stub.giftLists[ref.id]) : {};
+      Object.keys(data || {}).forEach(function (key) {
+        list[key] = deepCopy(data[key]);
+      });
+      stub.giftLists[ref.id] = list;
+      return;
+    }
     if (ref.col !== "shelves") return;
     var current = stub.shelves[ref.id] ? shelfCopy(stub.shelves[ref.id]) : {};
     Object.keys(data || {}).forEach(function (key) {

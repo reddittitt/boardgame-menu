@@ -1,12 +1,17 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.95: complete copy of firestore-v93.rules plus the shelfName() blank-firstName fix.
+// v.97: strict superset of docs/accounts/firestore.rules on main at
+// 65f19700cbf0d53c1780fc6b13971fe67df25512 (VERSION 2026.11.21.96).
+// allowlist, users, and shelves are unchanged. stats/{uid} stays owner-only
+// with allow list: if false. This file only adds gift lists and hidden claims.
 // Deny by default. The website can only:
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
 //   - once approved: read every friend's shelf, write only its OWN shelf
 //   - once approved: read and write only ITS OWN stats doc (plays and spend); never list stats
+//   - once approved: read every friend's gift list, write only its OWN gift list
+//   - once approved: read and write claims on someone else's gift list, never the owner's
 // Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
 // which is not subject to these rules.
 service cloud.firestore {
@@ -157,6 +162,79 @@ service cloud.firestore {
         && statsShape(request.resource.data);
 
       allow delete: if approved() && request.auth.uid == uid;
+    }
+
+    // Gift lists: document id = the owner's uid. One list per person. Items are a
+    // map keyed by item id so claim rules can check that an item exists. The list
+    // document must never store claims or claimer ids. Any approved friend can
+    // read every list (one query of at most 50 documents); only the owner can
+    // write their own. Owner first names follow shelfName().
+    function giftListShape(d) {
+      return d.keys().hasOnly(['firstName', 'items', 'createdAt', 'updatedAt'])
+        && d.firstName == shelfName()
+        && d.items is map
+        && d.items.size() <= 200
+        && d.updatedAt == request.time;
+    }
+
+    match /giftLists/{uid} {
+      allow get: if approved();
+      allow list: if approved() && request.query.limit <= 50;
+
+      allow create: if approved()
+        && request.auth.uid == uid
+        && giftListShape(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if approved()
+        && request.auth.uid == uid
+        && giftListShape(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if false;
+    }
+
+    // Claims live in a separate tree so the list owner cannot read them.
+    // Document id of the parent is the list owner's uid. Each item id may have
+    // at most one claim (the document id is the item id). The owner of the
+    // list is never allowed to get, list, create, update, or delete here.
+    // A claimer may create, update, or delete only their own claim. Friends
+    // may read claims (the site shows "claimed" or "you claimed this", never
+    // another friend's name).
+    function claimShape(d) {
+      return d.keys().hasOnly(['claimerUid', 'createdAt', 'updatedAt'])
+        && d.claimerUid is string
+        && d.claimerUid == request.auth.uid
+        && d.claimerUid != listUid
+        && d.updatedAt == request.time;
+    }
+
+    match /giftClaims/{listUid} {
+      allow read, write: if false;
+
+      match /items/{itemId} {
+        allow get: if approved() && request.auth.uid != listUid;
+        allow list: if approved()
+          && request.auth.uid != listUid
+          && request.query.limit <= 200;
+
+        allow create: if approved()
+          && request.auth.uid != listUid
+          && exists(/databases/$(database)/documents/giftLists/$(listUid))
+          && get(/databases/$(database)/documents/giftLists/$(listUid)).data.items.keys().hasAll([itemId])
+          && claimShape(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+
+        allow update: if approved()
+          && request.auth.uid != listUid
+          && resource.data.claimerUid == request.auth.uid
+          && claimShape(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if approved()
+          && request.auth.uid != listUid
+          && resource.data.claimerUid == request.auth.uid;
+      }
     }
 
     // Everything else: closed.

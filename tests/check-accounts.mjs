@@ -198,9 +198,14 @@ const v95Candidates = [
   "/workspace/board-games/plans/firestore-v95.rules"
 ];
 const v95Brief = v95Candidates.find(function (candidate) { return fs.existsSync(candidate); });
+const v97Candidates = [
+  "/cursor/stores/bot/briefs/firestore-v97.rules",
+  "/workspace/board-games/plans/firestore-v97.rules"
+];
+const v97Brief = v97Candidates.find(function (candidate) { return fs.existsSync(candidate); });
 const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
 const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
-const briefRules = v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
+const briefRules = v97Brief || v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
 if (fs.existsSync(briefRules)) {
   const normalize = function (text) {
     return text.replace(/d\.custom\.size\(\) <= \d+/, "d.custom.size() <= CAP");
@@ -214,7 +219,7 @@ const last = rules.slice(lastAt);
 assert(last.startsWith("match /{document=**}"), "last match is the catch-all");
 assert(/allow read,\s*write:\s*if false;/.test(last), "catch-all is closed");
 assert(!/if\s+true\b/.test(rules), "rules contain if true");
-const head = rules.slice(0, lastAt);
+const head = rules.slice(0, lastAt).replace(/allow read,\s*write:\s*if false;/g, "");
 assert(!/allow\s+read\b/.test(head), "allow read outside the catch-all");
 assert(!/allow\s+write\b/.test(head), "allow write outside the catch-all");
 const allowlist = rules.slice(rules.indexOf("match /allowlist/"), rules.indexOf("match /users/"));

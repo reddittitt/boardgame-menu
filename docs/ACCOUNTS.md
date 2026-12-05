@@ -40,7 +40,7 @@ A shelf is one Firestore document, `shelves/{uid}`, written only by that person.
 - `custom` is games that are not in the catalog, as plain text. At most 200 names, each 1 to 60 characters.
 - `createdAt` and `updatedAt` are server timestamps.
 
-The document stores no email, no user id field, no BoardGameGeek username, no photo, and no notes. Approved friends see each other's first name and games. They do not see emails or BoardGameGeek usernames. Those first names appear on the Shelves page only.
+The document stores no email, no user id field, no BoardGameGeek username, no photo, and no notes. Approved friends see each other's first name and games. They do not see emails or BoardGameGeek usernames. Those first names appear on Shelves and Gift lists.
 
 My shelf can import owned base games from a BoardGameGeek collection. The username is used only for that request. It is not saved or shown. The preview counts games, and nothing is written until Save. Add keeps the current shelf. Replace asks before it removes games that were added by hand.
 
@@ -48,7 +48,23 @@ Whose games, Game Night, the picker, and Play Tonight keep using the static owne
 
 Opening Shelves reads the collection once, at most 50 documents, about one read per friend. The page keeps that result in memory for five minutes. Refresh reads again. There is no live listener, and shelf data is not stored in the browser.
 
-Each later feature gets its own top-level collection keyed the same way: play logs `playLogs/{autoId}` with `ownerUid`, gift lists `giftLists/{uid}`, trade board `trades/{autoId}` with `ownerUid`. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
+Each later feature gets its own top-level collection keyed the same way: play logs `playLogs/{autoId}` with `ownerUid`, and a trade board `trades/{autoId}` with `ownerUid`. Gift lists are their own documents, described below. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
+
+## Gift lists
+
+Approved friends can open Gift lists at `#/gifts` and keep one list of wishes. Anyone else sees a short note instead of the lists. `#/gifts/{uid}` opens one person's list.
+
+A list is one Firestore document, `giftLists/{uid}`, written only by that person.
+
+- `firstName` is the name friends see. It uses the same rule as a shelf.
+- `items` is a map of wishes, keyed by item id. A catalog wish stores a BoardGameGeek id and a slug. A custom wish stores a free-text name. An optional note is part of the wish. The site keeps at most 200 wishes. Notes stay short and cannot contain an email address.
+- `createdAt` and `updatedAt` are server timestamps.
+
+The list document stores no email, no claim, and no BoardGameGeek username. Claims live in `giftClaims/{listUid}/items/{itemId}`. A friend who is not the owner may read those claims and create one claim per item. The first claim wins. That friend can delete their own claim. Other friends see that the item was claimed, not who claimed it. The owner's page does not read the claims collection.
+
+Opening Gift lists reads at most 50 list documents. It also reads shelf documents to learn a friend's first name when that friend has not made a list. It reads claims only while a friend is looking at someone else's list. Nothing from another person's list is stored in the browser.
+
+Cody publishes `docs/accounts/firestore.rules` in the Firebase console (project `bgquick-5b632`) before claims will save. The website cannot publish rules.
 
 ## Stats
 
