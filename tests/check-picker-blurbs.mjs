@@ -66,9 +66,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 784, "catalog size " + json.names.length);
+assert(json.names.length === 786, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 190, "Cody " + cody.length);
+assert(cody.length === 192, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -106,7 +106,7 @@ for (const game of cody) {
 }
 
 assert(sourced >= 150, "sourced floor " + sourced);
-assert(sourced === 181, "picker objects " + sourced);
+assert(sourced === 183, "picker objects " + sourced);
 
 const TYPE_IDS = ["party", "kids", "word", "puzzle", "dice", "strategy", "card"];
 const TYPE_LABEL = {
@@ -230,7 +230,7 @@ assert(pageExclude.join() === VACATION_EXCLUDE.slice().sort().join(), "exclude l
 assert(!json.enrich["we-are-venom"] && !json.names.some((name) => slugify(name) === "we-are-venom"), "no We Are Venom picker entry");
 
 const pickerGames = Object.values(games).filter((game) => game.picker);
-assert(pickerGames.length === 181, "picker games " + pickerGames.length);
+assert(pickerGames.length === 183, "picker games " + pickerGames.length);
 for (const [slug, typeId] of Object.entries(TYPE_FILLS)) {
   const game = games[slug];
   assert(!!game && game.picker && game.picker.kinds.includes(typeId), slug + " missing type " + typeId);
@@ -256,9 +256,9 @@ for (const game of pickerGames) {
   assert(/^(?:Recommended |Best |Players )/.test(cats.count), game.slug + " " + cats.count);
 }
 assert(ineligible === 15, "ineligible picker games " + ineligible);
-assert(eligible === 166, "eligible picker games " + eligible);
+assert(eligible === 168, "eligible picker games " + eligible);
 const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
-assert(visibleCody.length === 166, "visible Cody cards " + visibleCody.length);
+assert(visibleCody.length === 168, "visible Cody cards " + visibleCody.length);
 for (const game of visibleCody) {
   const cats = pickCategories(game);
   assert(cats.type !== "\u2014", game.slug + " type dash");
