@@ -4,6 +4,7 @@ rules_version = '2';
 // Deny by default. The website can only:
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
+//   - once approved: read every friend's shelf, write only its OWN shelf
 // Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
 // which is not subject to these rules.
 service cloud.firestore {
@@ -38,6 +39,28 @@ service cloud.firestore {
         && !name.matches('.*[@<>/0-9].*');
     }
 
+    // Name friends see on a shelf. Cody's allowlist firstName wins when present, so nobody can
+    // pose as someone else; otherwise it is the person's own profile first name.
+    function shelfName() {
+      let entry = get(/databases/$(database)/documents/allowlist/$(myEmail())).data;
+      return entry.get('firstName', null) != null
+        ? entry.firstName
+        : get(/databases/$(database)/documents/users/$(request.auth.uid)).data.firstName;
+    }
+
+    // Shelf keys now: firstName, owned (BGG ids of catalog games), custom (free-text names),
+    // createdAt, updatedAt. Rules can't check each list item, so the site validates items and
+    // ignores anything it doesn't recognize. These size caps keep one doc small.
+    function shelfShape(d) {
+      return d.keys().hasOnly(['firstName', 'owned', 'custom', 'createdAt', 'updatedAt'])
+        && d.firstName == shelfName()
+        && d.owned is list
+        && d.owned.size() <= 1500
+        && d.custom is list
+        && d.custom.size() <= 40
+        && d.updatedAt == request.time;
+    }
+
     // Allowlist: document id = the friend's email, lowercase. Field approved = true.
     // Optional field firstName (string) pre-fills their profile.
     match /allowlist/{email} {
@@ -64,6 +87,25 @@ service cloud.firestore {
         && validFirstName(request.resource.data.firstName)
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // Shelves: document id = the owner's uid. Any approved friend can read them all (one
+    // list query of at most 50 documents); only the owner can write their own.
+    match /shelves/{uid} {
+      allow get: if approved();
+      allow list: if approved() && request.query.limit <= 50;
+
+      allow create: if approved()
+        && request.auth.uid == uid
+        && shelfShape(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if approved()
+        && request.auth.uid == uid
+        && shelfShape(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
 
       allow delete: if false;
     }

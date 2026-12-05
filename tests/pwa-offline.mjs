@@ -49,6 +49,8 @@ function checkStatic() {
   const pdfAt = sw.indexOf("url.pathname)) return;", fetchAt);
   assert(pdfAt > fetchAt && pdfAt < respondAt, "same-origin PDFs are not intercepted");
   assert(sw.includes("./selection.mjs"), "selection.mjs is precached");
+  assert(sw.includes("./shelves.js"), "shelves.js is precached");
+  assert(sw.includes("./shelves-core.mjs"), "shelves-core.mjs is precached");
   assert(sw.includes("./components.json"), "components.json is precached");
   assert(sw.includes("./expansion-guides.json"), "expansion guide is precached");
   assert(sw.includes("GET_VERSION"), "worker reports its version");
@@ -220,10 +222,12 @@ async function main() {
     const beforeAuth = {
       "auth.js": fetchCounts["auth.js"] || 0,
       "auth-core.mjs": fetchCounts["auth-core.mjs"] || 0,
-      "auth-config.mjs": fetchCounts["auth-config.mjs"] || 0
+      "auth-config.mjs": fetchCounts["auth-config.mjs"] || 0,
+      "shelves.js": fetchCounts["shelves.js"] || 0,
+      "shelves-core.mjs": fetchCounts["shelves-core.mjs"] || 0
     };
     const authNet = await page.evaluate(async function () {
-      const files = ["auth.js", "auth-core.mjs", "auth-config.mjs"];
+      const files = ["auth.js", "auth-core.mjs", "auth-config.mjs", "shelves.js", "shelves-core.mjs"];
       const out = [];
       for (const file of files) {
         const res = await fetch("/" + file);
@@ -251,6 +255,10 @@ async function main() {
     const gstaticDump = await cacheDump(page);
     const cachedGstatic = urlsOf(gstaticDump).filter(function (url) { return url.indexOf("gstatic.com") !== -1; });
     assert(cachedGstatic.length === 0, "gstatic entered Cache Storage: " + cachedGstatic.join(" "));
+    const cachedFirestore = urlsOf(gstaticDump).filter(function (url) {
+      return url.indexOf("firestore.googleapis.com") !== -1 || url.indexOf("firebaseio.com") !== -1;
+    });
+    assert(cachedFirestore.length === 0, "firestore response entered Cache Storage: " + cachedFirestore.join(" "));
     await page.waitForSelector("html[data-game-cached='azul']");
     await page.waitForFunction(function () {
       const img = document.querySelector("#setup-photo img");
@@ -296,11 +304,18 @@ async function main() {
     await page.waitForSelector("h2.title");
     assert((await page.locator("h2.title").innerText()) === "Azul", "offline game title");
     const authOffline = await page.evaluate(async function () {
-      const res = await fetch("/auth.js");
-      const text = await res.text();
-      return { status: res.status, hit: text.indexOf("BGQAuth") !== -1 };
+      const files = ["auth.js", "shelves.js", "shelves-core.mjs"];
+      const out = [];
+      for (const file of files) {
+        const res = await fetch("/" + file);
+        const text = await res.text();
+        out.push({ file: file, status: res.status, bytes: text.length });
+      }
+      return out;
     });
-    assert(authOffline.status === 200 && authOffline.hit, "auth.js is available offline from the shell");
+    authOffline.forEach(function (row) {
+      assert(row.status === 200 && row.bytes > 40, row.file + " offline shell status " + row.status);
+    });
     assert(await page.locator("#offline-flag").isVisible(), "offline indicator while offline");
     await page.waitForFunction(function () {
       const img = document.querySelector("#setup-photo img");

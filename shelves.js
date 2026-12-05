@@ -1,0 +1,810 @@
+/* Shelves for approved friends. Firestore is read only while this page is open. */
+(function () {
+  "use strict";
+
+  var CACHE_MS = 5 * 60 * 1000;
+  var WRITE_MS = 600;
+  var SEARCH_CAP = 30;
+  var core = null;
+  var games = [];
+  var gamesReady = false;
+  var byId = {};
+  var knownIds = {};
+  var coverFor = function () { return ""; };
+  var hrefFor = function (slug) { return "/game/" + slug + "/"; };
+  var cache = null;
+  var inflight = null;
+  var confirmed = null;
+  var optimistic = null;
+  var timer = null;
+  var writing = false;
+  var dirty = false;
+  var tab = "friends";
+  var openId = "";
+  var mineQuery = "";
+  var friendQuery = "";
+  var customDraft = "";
+  var catalogOffer = null;
+  var statusText = "";
+  var errorMessage = "";
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        if (key === "className") node.className = attrs[key];
+        else node.setAttribute(key, attrs[key]);
+      });
+    }
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function isShelves() {
+    var raw = (window.location.hash || "").replace(/^#\/?/, "").split("?")[0];
+    var first = (raw.split("/")[0] || "").toLowerCase();
+    return first === "shelves";
+  }
+
+  function ensureStyles() {
+    if (document.getElementById("shelves-styles")) return;
+    var style = document.createElement("style");
+    style.id = "shelves-styles";
+    style.textContent = [
+      ".shelves-page{min-width:0;max-width:100%;overflow-wrap:anywhere}",
+      ".shelves-page h1{margin:0 0 8px;font-size:1.6rem;color:var(--fg,#111)}",
+      ".shelves-page h2,.shelves-page h3{margin:0 0 8px;color:var(--fg,#111)}",
+      ".shelves-top,.shelves-tabs,.shelves-person,.shelves-row,.shelves-custom-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}",
+      ".shelves-top{justify-content:space-between;margin-bottom:8px}",
+      ".shelves-tabs{margin:0 0 12px}",
+      ".shelves-page button,.shelves-page input{box-sizing:border-box;min-height:44px;font:inherit;color:var(--fg,#111)}",
+      ".shelves-page button{padding:8px 12px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);cursor:pointer}",
+      ".shelves-page input{width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);font-size:16px}",
+      ".shelves-page button:focus-visible,.shelves-page input:focus-visible,.shelves-page a:focus-visible{outline:3px solid var(--brand,#0b63ff);outline-offset:2px}",
+      ".shelves-tab[aria-selected='true']{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".shelves-primary{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".shelves-status{margin:0 0 12px;font-weight:650;color:var(--fg,#111)}",
+      ".shelves-status:empty{display:none}",
+      ".shelves-copy,.shelves-empty,.shelves-note{margin:0 0 12px;color:var(--fg,#111);line-height:1.4}",
+      ".shelves-note{color:var(--muted,#3a3a3a)}",
+      ".shelves-people,.shelves-results,.shelves-owned,.shelves-custom-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;min-width:0}",
+      ".shelves-person{width:100%;text-align:left;justify-content:space-between}",
+      ".shelves-person-name{font-weight:750}",
+      ".shelves-person-count{color:var(--muted,#3a3a3a)}",
+      ".shelves-mine-tag{border:1px solid var(--border,#dcdce6);border-radius:999px;padding:2px 8px;font-size:.85rem}",
+      ".shelves-row .card{flex:1 1 auto;min-width:0}",
+      ".shelves-custom{margin:0;color:var(--fg,#111)}",
+      ".shelves-field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:650}",
+      "@media (max-width:400px){.shelves-row{flex-direction:column;align-items:stretch}.shelves-row button{width:100%}}",
+      "@media (prefers-reduced-motion:reduce){.shelves-page,.shelves-page *{transition:none !important;animation:none !important}}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  function rebuildIndex() {
+    byId = {};
+    knownIds = {};
+    games.forEach(function (game) {
+      if (!game) return;
+      var id = Number(game.bggId);
+      if (!Number.isFinite(id) || Math.floor(id) !== id) return;
+      knownIds[id] = true;
+      byId[id] = game;
+    });
+  }
+
+  function ensureCore() {
+    if (core) return Promise.resolve(core);
+    return import(new URL("shelves-core.mjs", document.baseURI).href).then(function (mod) {
+      core = mod;
+      return core;
+    });
+  }
+
+  function syncNav(approved) {
+    var bar = document.querySelector(".all-games-bar");
+    if (!bar) return;
+    var link = bar.querySelector("a.shelves-entry");
+    if (!approved) {
+      if (link) link.remove();
+      return;
+    }
+    if (!link) {
+      link = document.createElement("a");
+      link.className = "shelves-entry";
+      link.href = "#/shelves";
+      link.textContent = "Shelves";
+      var night = bar.querySelector("a.night-entry:not(.pick-entry)");
+      if (night) bar.insertBefore(link, night);
+      else bar.appendChild(link);
+    }
+    if (isShelves()) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+
+  function dropCache() {
+    cache = null;
+    inflight = null;
+    confirmed = null;
+    optimistic = null;
+    openId = "";
+    dirty = false;
+    writing = false;
+    catalogOffer = null;
+    statusText = "";
+    errorMessage = "";
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+
+  function sameList(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    var i;
+    for (i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
+  function copyState(state) {
+    return {
+      owned: state && Array.isArray(state.owned) ? state.owned.slice() : [],
+      custom: state && Array.isArray(state.custom) ? state.custom.slice() : []
+    };
+  }
+
+  function rowsFromSnap(snap) {
+    var rows = [];
+    var docs = snap && Array.isArray(snap.docs) ? snap.docs : [];
+    docs.forEach(function (docSnap) {
+      var data = docSnap && typeof docSnap.data === "function" ? docSnap.data() : null;
+      var norm = core.normalizeShelf(data, knownIds);
+      if (!norm.firstName) return;
+      rows.push({
+        id: String(docSnap.id || ""),
+        firstName: norm.firstName,
+        owned: norm.owned,
+        custom: norm.custom
+      });
+    });
+    rows.sort(function (a, b) {
+      return a.firstName.localeCompare(b.firstName, undefined, { sensitivity: "base" }) || a.id.localeCompare(b.id);
+    });
+    return rows;
+  }
+
+  function applyRows(rows) {
+    cache = { at: Date.now(), rows: rows };
+    errorMessage = "";
+    var uid = window.BGQAuth && window.BGQAuth.user ? window.BGQAuth.user.uid : "";
+    var mine = null;
+    rows.forEach(function (row) {
+      if (row.id === uid) mine = row;
+    });
+    if (!dirty && !writing) {
+      confirmed = mine
+        ? { owned: mine.owned.slice(), custom: mine.custom.slice(), exists: true }
+        : { owned: [], custom: [], exists: false };
+      optimistic = copyState(confirmed);
+    }
+    if (openId && !rows.some(function (row) { return row.id === openId; })) openId = "";
+  }
+
+  function upsertCache(uid, name, state) {
+    if (!cache) cache = { at: Date.now(), rows: [] };
+    var rows = cache.rows.filter(function (row) { return row.id !== uid; });
+    if (name) {
+      rows.push({
+        id: uid,
+        firstName: name,
+        owned: state.owned.slice(),
+        custom: state.custom.slice()
+      });
+    }
+    rows.sort(function (a, b) {
+      return a.firstName.localeCompare(b.firstName, undefined, { sensitivity: "base" }) || a.id.localeCompare(b.id);
+    });
+    cache.rows = rows;
+    cache.at = cache.at || Date.now();
+  }
+
+  function loadAndPaint(force) {
+    if (!force && cache && Date.now() - cache.at < CACHE_MS) {
+      paint();
+      return Promise.resolve();
+    }
+    if (!force && inflight) return inflight;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      var offline = new Error("unavailable");
+      offline.code = "unavailable";
+      if (!cache) errorMessage = core.shelfErrorMessage(offline.code);
+      else statusText = core.shelfErrorMessage(offline.code);
+      paint();
+      return Promise.reject(offline);
+    }
+    var request = window.BGQAuth.firestore().then(function (handle) {
+      return handle.fs.getDocs(handle.fs.query(handle.fs.collection(handle.db, "shelves"), handle.fs.limit(50)));
+    }).then(function (snap) {
+      if (inflight === request) inflight = null;
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+      applyRows(rowsFromSnap(snap));
+      paint();
+    }).catch(function (err) {
+      if (inflight === request) inflight = null;
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+      var message = core.shelfErrorMessage(err && err.code);
+      if (!cache) errorMessage = message;
+      else statusText = message;
+      paint();
+    });
+    if (!force) inflight = request;
+    return request;
+  }
+
+  function payloadFor(handle, target) {
+    var name = window.BGQAuth.user.shelfName || "";
+    var diff = core.diffShelf(confirmed || { owned: [], custom: [] }, target);
+    if (!confirmed || !confirmed.exists) {
+      return {
+        mode: "set",
+        data: {
+          firstName: name,
+          owned: target.owned.slice(),
+          custom: target.custom.slice(),
+          createdAt: handle.fs.serverTimestamp(),
+          updatedAt: handle.fs.serverTimestamp()
+        }
+      };
+    }
+    var data = { firstName: name, updatedAt: handle.fs.serverTimestamp() };
+    if (diff.ownedAdd.length && !diff.ownedRemove.length) data.owned = handle.fs.arrayUnion.apply(null, diff.ownedAdd);
+    else if (diff.ownedRemove.length && !diff.ownedAdd.length) data.owned = handle.fs.arrayRemove.apply(null, diff.ownedRemove);
+    else if (diff.ownedAdd.length || diff.ownedRemove.length) data.owned = target.owned.slice();
+    if (diff.customAdd.length && !diff.customRemove.length) data.custom = handle.fs.arrayUnion.apply(null, diff.customAdd);
+    else if (diff.customRemove.length && !diff.customAdd.length) data.custom = handle.fs.arrayRemove.apply(null, diff.customRemove);
+    else if (diff.customAdd.length || diff.customRemove.length) data.custom = target.custom.slice();
+    return { mode: "update", data: data };
+  }
+
+  function doWrite(target) {
+    var uid = window.BGQAuth.user.uid;
+    var name = window.BGQAuth.user.shelfName || "";
+    return window.BGQAuth.firestore().then(function (handle) {
+      var ref = handle.fs.doc(handle.db, "shelves", uid);
+      var payload = payloadFor(handle, target);
+      var write = payload.mode === "set" ? handle.fs.setDoc(ref, payload.data) : handle.fs.updateDoc(ref, payload.data);
+      return write.then(function () {
+        return handle.fs.getDoc(ref);
+      }).then(function (snap) {
+        var data = snap && typeof snap.exists === "function" && snap.exists() ? snap.data() : null;
+        var got = core.normalizeShelf(data || {}, knownIds);
+        if (!sameList(got.owned, target.owned) || !sameList(got.custom, target.custom)) {
+          var mismatch = new Error("mismatch");
+          mismatch.code = "unavailable";
+          throw mismatch;
+        }
+        confirmed = { owned: got.owned.slice(), custom: got.custom.slice(), exists: true };
+        if (!dirty) optimistic = copyState(confirmed);
+        upsertCache(uid, name || got.firstName, confirmed);
+      });
+    });
+  }
+
+  function failWrite(err) {
+    writing = false;
+    dirty = false;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    optimistic = copyState(confirmed || { owned: [], custom: [] });
+    statusText = core.shelfErrorMessage(err && err.code);
+    paint();
+  }
+
+  function flush() {
+    timer = null;
+    if (writing) return;
+    if (!dirty || !optimistic || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+    var target = copyState(optimistic);
+    var diff = core.diffShelf(confirmed || { owned: [], custom: [] }, target);
+    if (!diff.ownedAdd.length && !diff.ownedRemove.length && !diff.customAdd.length && !diff.customRemove.length) {
+      dirty = false;
+      return;
+    }
+    dirty = false;
+    writing = true;
+    doWrite(target).then(function () {
+      writing = false;
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+      if (dirty) {
+        schedule();
+        return;
+      }
+      statusText = "Saved.";
+      paint();
+    }).catch(function (err) {
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") {
+        writing = false;
+        return;
+      }
+      failWrite(err);
+    });
+  }
+
+  function schedule() {
+    dirty = true;
+    statusText = "";
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(flush, WRITE_MS);
+  }
+
+  function toggleOwned(id) {
+    if (!optimistic) return;
+    var owned = optimistic.owned.slice();
+    var at = owned.indexOf(id);
+    if (at === -1) {
+      if (owned.length >= 1000) {
+        statusText = "A shelf can hold 1,000 catalog games.";
+        paint();
+        return;
+      }
+      owned.push(id);
+    } else {
+      owned.splice(at, 1);
+    }
+    optimistic.owned = owned;
+    catalogOffer = null;
+    schedule();
+    paint();
+  }
+
+  function removeCustom(name) {
+    if (!optimistic) return;
+    optimistic.custom = optimistic.custom.filter(function (item) { return item !== name; });
+    schedule();
+    paint();
+  }
+
+  function addCustom(raw) {
+    if (!optimistic || !core) return;
+    var cleaned = core.cleanCustomGame(raw);
+    if (!cleaned) {
+      statusText = "Enter a game name.";
+      catalogOffer = null;
+      paint();
+      return;
+    }
+    var match = core.catalogMatch(games, cleaned);
+    if (match) {
+      statusText = match.name + " is already on BGQuick.";
+      catalogOffer = match;
+      paint();
+      return;
+    }
+    var key = cleaned.toLowerCase();
+    if (optimistic.custom.some(function (item) { return item.toLowerCase() === key; })) {
+      statusText = "That's already on your shelf.";
+      catalogOffer = null;
+      paint();
+      return;
+    }
+    if (optimistic.custom.length >= 40) {
+      statusText = "You can add up to 40 games that aren't on BGQuick.";
+      catalogOffer = null;
+      paint();
+      return;
+    }
+    optimistic.custom = optimistic.custom.concat([cleaned]);
+    customDraft = "";
+    catalogOffer = null;
+    schedule();
+    paint();
+  }
+
+  function canSeed() {
+    if (!core || !optimistic || !window.BGQAuth || !window.BGQAuth.user) return false;
+    var name = window.BGQAuth.user.shelfName || "";
+    if (core.OWNER_NAMES.indexOf(name) === -1) return false;
+    return optimistic.owned.length === 0 && optimistic.custom.length === 0;
+  }
+
+  function seed() {
+    if (!canSeed()) return;
+    var name = window.BGQAuth.user.shelfName;
+    var picked = core.seedFromOwners(name, games);
+    var ids = [];
+    var seen = {};
+    picked.forEach(function (game) {
+      var id = Number(game.bggId);
+      if (!Number.isFinite(id) || seen[id] || !knownIds[id]) return;
+      seen[id] = true;
+      ids.push(id);
+    });
+    if (ids.length > 1000) ids = ids.slice(0, 1000);
+    var message = "Add " + ids.length + " games you're already listed as owning? You can remove any of them.";
+    if (!window.confirm(message)) return;
+    optimistic.owned = ids;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    schedule();
+    paint();
+  }
+
+  function gameCard(game) {
+    var link = el("a", { className: "card", href: hrefFor(game.slug) });
+    var thumb = el("div", { className: "thumb" });
+    var img = document.createElement("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.src = coverFor(game.slug);
+    img.addEventListener("error", function () { thumb.style.display = "none"; });
+    thumb.appendChild(img);
+    var meta = el("div", { className: "metaWrap" });
+    meta.appendChild(el("h2", null, game.name || game.slug));
+    link.appendChild(thumb);
+    link.appendChild(meta);
+    return link;
+  }
+
+  function restoreFocus(focusId, focusPos) {
+    if (!focusId) return;
+    var next = document.getElementById(focusId);
+    if (!next) return;
+    try { next.focus(); } catch (err) {}
+    if (focusPos != null && next.setSelectionRange) {
+      try { next.setSelectionRange(focusPos, focusPos); } catch (err2) {}
+    }
+  }
+
+  function gatePanel(mode) {
+    var section = el("section", { className: "shelves-page" });
+    section.appendChild(el("h1", null, "Shelves"));
+    if (mode === "pending") {
+      section.appendChild(el("p", { className: "shelves-copy" }, "Waiting for Cody to approve you."));
+      return section;
+    }
+    section.appendChild(el("p", { className: "shelves-copy" }, "Shelves are for friends Cody has approved."));
+    var signIn = el("button", { type: "button", className: "shelves-primary" }, "Sign in");
+    signIn.addEventListener("click", function () {
+      var opener = document.getElementById("account-open");
+      if (opener) opener.click();
+    });
+    section.appendChild(signIn);
+    return section;
+  }
+
+  function errorPanel(message) {
+    var section = el("section", { className: "shelves-page" });
+    section.appendChild(el("h1", null, "Shelves"));
+    section.appendChild(el("p", { className: "shelves-status", "aria-live": "polite" }, message));
+    var refresh = el("button", { type: "button" }, "Refresh");
+    refresh.addEventListener("click", function () {
+      errorMessage = "";
+      loadAndPaint(true);
+    });
+    section.appendChild(refresh);
+    return section;
+  }
+
+  function countLabel(row) {
+    var count = row.owned.length + row.custom.length;
+    return count === 1 ? "1 game" : count + " games";
+  }
+
+  function paintFriends(panel) {
+    var rows = cache && cache.rows ? cache.rows : [];
+    if (openId) {
+      var row = null;
+      rows.forEach(function (item) { if (item.id === openId) row = item; });
+      if (!row) openId = "";
+      else {
+        paintDetail(panel, row);
+        return;
+      }
+    }
+    if (!rows.length) {
+      panel.appendChild(el("p", { className: "shelves-empty" }, "No games on this shelf yet."));
+      return;
+    }
+    var list = el("div", { className: "shelves-people" });
+    var uid = window.BGQAuth.user ? window.BGQAuth.user.uid : "";
+    rows.forEach(function (row) {
+      var button = el("button", { type: "button", className: "shelves-person" });
+      button.appendChild(el("span", { className: "shelves-person-name" }, row.firstName));
+      button.appendChild(el("span", { className: "shelves-person-count" }, countLabel(row)));
+      if (row.id === uid) button.appendChild(el("span", { className: "shelves-mine-tag" }, "Mine"));
+      button.addEventListener("click", function () {
+        openId = row.id;
+        friendQuery = "";
+        paint();
+      });
+      list.appendChild(button);
+    });
+    panel.appendChild(list);
+  }
+
+  function paintDetail(panel, row) {
+    var back = el("button", { type: "button" }, "All shelves");
+    back.addEventListener("click", function () {
+      openId = "";
+      friendQuery = "";
+      paint();
+    });
+    panel.appendChild(back);
+    panel.appendChild(el("h2", { className: "shelves-detail-name" }, row.firstName));
+    panel.appendChild(el("p", { className: "shelves-note" }, countLabel(row)));
+    var search = el("input", { id: "shelves-friend-search", type: "search", "aria-label": "Search this shelf" });
+    search.value = friendQuery;
+    search.addEventListener("input", function () {
+      friendQuery = search.value;
+      paint();
+    });
+    panel.appendChild(search);
+    var needle = core.foldShelfText(friendQuery);
+    var owned = row.owned.filter(function (id) {
+      var game = byId[id];
+      if (!game) return false;
+      if (!needle) return true;
+      return core.foldShelfText(game.name).indexOf(needle) !== -1;
+    });
+    var custom = row.custom.filter(function (name) {
+      if (!needle) return true;
+      return core.foldShelfText(name).indexOf(needle) !== -1;
+    });
+    if (!owned.length && !custom.length) {
+      panel.appendChild(el("p", { className: "shelves-empty" }, "No games on this shelf yet."));
+      return;
+    }
+    if (owned.length) {
+      var grid = el("div", { className: "grid" });
+      owned.forEach(function (id) {
+        var game = byId[id];
+        if (game) grid.appendChild(gameCard(game));
+      });
+      panel.appendChild(grid);
+    }
+    if (custom.length) {
+      panel.appendChild(el("h3", null, "Not in BGQuick's catalog yet"));
+      var list = el("ul", { className: "shelves-custom-list" });
+      custom.forEach(function (name) {
+        list.appendChild(el("li", { className: "shelves-custom" }, name));
+      });
+      panel.appendChild(list);
+    }
+  }
+
+  function paintMine(panel) {
+    var search = el("input", { id: "shelves-mine-search", type: "search", "aria-label": "Search the catalog" });
+    search.value = mineQuery;
+    search.addEventListener("input", function () {
+      mineQuery = search.value;
+      paint();
+    });
+    panel.appendChild(search);
+    var hits = mineQuery ? core.searchCatalog(games, mineQuery).slice(0, SEARCH_CAP) : [];
+    if (hits.length) {
+      var results = el("div", { className: "shelves-results" });
+      hits.forEach(function (game) {
+        var id = Number(game.bggId);
+        var on = optimistic.owned.indexOf(id) !== -1;
+        var row = el("div", { className: "shelves-row shelves-result" });
+        row.appendChild(gameCard(game));
+        var button = el("button", { type: "button", "aria-pressed": on ? "true" : "false" }, on ? "On my shelf" : "Add");
+        button.addEventListener("click", function () { toggleOwned(id); });
+        row.appendChild(button);
+        results.appendChild(row);
+      });
+      panel.appendChild(results);
+    }
+    if (canSeed()) {
+      var seedButton = el("button", { type: "button", className: "shelves-primary shelves-seed" }, "Start from my Whose games list");
+      seedButton.addEventListener("click", seed);
+      panel.appendChild(seedButton);
+    }
+    panel.appendChild(el("h2", null, "On my shelf"));
+    if (!optimistic.owned.length && !optimistic.custom.length) {
+      panel.appendChild(el("p", { className: "shelves-empty" }, "No games on this shelf yet."));
+    } else {
+      if (optimistic.owned.length) {
+        var owned = el("div", { className: "shelves-owned" });
+        optimistic.owned.forEach(function (id) {
+          var game = byId[id];
+          if (!game) return;
+          var row = el("div", { className: "shelves-row" });
+          row.appendChild(gameCard(game));
+          var remove = el("button", { type: "button", "aria-label": "Remove " + (game.name || "") }, "Remove");
+          remove.addEventListener("click", function () { toggleOwned(id); });
+          row.appendChild(remove);
+          owned.appendChild(row);
+        });
+        panel.appendChild(owned);
+      }
+      if (optimistic.custom.length) {
+        panel.appendChild(el("h3", null, "Not in BGQuick's catalog yet"));
+        var customs = el("ul", { className: "shelves-custom-list" });
+        optimistic.custom.forEach(function (name) {
+          var item = el("li", { className: "shelves-custom-row" });
+          item.appendChild(el("span", { className: "shelves-custom" }, name));
+          var removeCustomButton = el("button", { type: "button", "aria-label": "Remove " + name }, "Remove");
+          removeCustomButton.addEventListener("click", function () { removeCustom(name); });
+          item.appendChild(removeCustomButton);
+          customs.appendChild(item);
+        });
+        panel.appendChild(customs);
+      }
+    }
+    var field = el("label", { className: "shelves-field" }, "Add a game that isn't on BGQuick");
+    var input = el("input", { id: "shelves-custom-input", type: "text", maxlength: "60", autocomplete: "off" });
+    input.value = customDraft;
+    input.addEventListener("input", function () { customDraft = input.value; });
+    field.appendChild(input);
+    panel.appendChild(field);
+    var add = el("button", { type: "button" }, "Add custom game");
+    add.addEventListener("click", function () { addCustom(customDraft); });
+    panel.appendChild(add);
+    if (catalogOffer) {
+      var offer = el("button", { type: "button", className: "shelves-primary" }, "Add " + catalogOffer.name);
+      var offerId = Number(catalogOffer.bggId);
+      offer.addEventListener("click", function () {
+        customDraft = "";
+        catalogOffer = null;
+        if (optimistic.owned.indexOf(offerId) === -1) toggleOwned(offerId);
+        else paint();
+      });
+      panel.appendChild(offer);
+    }
+  }
+
+  function shelvesPanel() {
+    var section = el("section", { className: "shelves-page" });
+    var top = el("div", { className: "shelves-top" });
+    top.appendChild(el("h1", null, "Shelves"));
+    var refresh = el("button", { type: "button" }, "Refresh");
+    refresh.addEventListener("click", function () { loadAndPaint(true); });
+    top.appendChild(refresh);
+    section.appendChild(top);
+    var tabs = el("div", { className: "shelves-tabs", role: "tablist", "aria-label": "Shelves" });
+    var friendsTab = el("button", {
+      type: "button",
+      className: "shelves-tab",
+      role: "tab",
+      id: "shelves-tab-friends",
+      "aria-selected": tab === "friends" ? "true" : "false",
+      "aria-controls": "shelves-panel-friends"
+    }, "Friends' shelves");
+    var mineTab = el("button", {
+      type: "button",
+      className: "shelves-tab",
+      role: "tab",
+      id: "shelves-tab-mine",
+      "aria-selected": tab === "mine" ? "true" : "false",
+      "aria-controls": "shelves-panel-mine"
+    }, "My shelf");
+    friendsTab.addEventListener("click", function () { tab = "friends"; paint(); });
+    mineTab.addEventListener("click", function () { tab = "mine"; paint(); });
+    tabs.appendChild(friendsTab);
+    tabs.appendChild(mineTab);
+    section.appendChild(tabs);
+    section.appendChild(el("p", { className: "shelves-status", "aria-live": "polite" }, statusText));
+    var friendsPanel = el("div", { id: "shelves-panel-friends", role: "tabpanel" });
+    var minePanel = el("div", { id: "shelves-panel-mine", role: "tabpanel" });
+    if (tab !== "friends") friendsPanel.hidden = true;
+    if (tab !== "mine") minePanel.hidden = true;
+    if (tab === "friends") paintFriends(friendsPanel);
+    if (tab === "mine") paintMine(minePanel);
+    section.appendChild(friendsPanel);
+    section.appendChild(minePanel);
+    return section;
+  }
+
+  function paint() {
+    ensureStyles();
+    var app = document.getElementById("app");
+    if (!app || !isShelves()) return;
+    var focus = document.activeElement;
+    var focusId = focus && focus.id ? focus.id : "";
+    var focusPos = focus && typeof focus.selectionStart === "number" ? focus.selectionStart : null;
+    var status = window.BGQAuth ? window.BGQAuth.status : "signed-out";
+    app.replaceChildren();
+    if (status === "pending") {
+      app.appendChild(gatePanel("pending"));
+      return;
+    }
+    if (status !== "approved") {
+      app.appendChild(gatePanel("signed-out"));
+      return;
+    }
+    if (errorMessage && !cache) {
+      app.appendChild(errorPanel(errorMessage));
+      return;
+    }
+    if (!cache || !optimistic) {
+      var waiting = el("section", { className: "shelves-page" });
+      waiting.appendChild(el("h1", null, "Shelves"));
+      app.appendChild(waiting);
+      return;
+    }
+    app.appendChild(shelvesPanel());
+    restoreFocus(focusId, focusPos);
+  }
+
+  function showShelves() {
+    if (!window.BGQAuth) {
+      paint();
+      return;
+    }
+    window.BGQAuth.whenReady.then(function () {
+      if (!isShelves()) return;
+      var status = window.BGQAuth.status;
+      syncNav(status === "approved");
+      if (status === "pending") {
+        paint();
+        return;
+      }
+      if (status !== "approved") {
+        paint();
+        window.BGQAuth.firestore().catch(function (err) {
+          if (!isShelves() || !window.BGQAuth || window.BGQAuth.status === "approved" || window.BGQAuth.status === "pending") return;
+          if (err && err.code === "unavailable") {
+            errorMessage = core ? core.shelfErrorMessage("unavailable") : "Can't reach the shelf service. Check your connection.";
+            var app = document.getElementById("app");
+            if (!app) return;
+            ensureStyles();
+            app.replaceChildren(errorPanel(errorMessage));
+          }
+        });
+        return;
+      }
+      ensureCore().then(function () {
+        if (!isShelves() || window.BGQAuth.status !== "approved") return;
+        return loadAndPaint(false);
+      }).catch(function () {
+        errorMessage = "Can't reach the shelf service. Check your connection.";
+        paint();
+      });
+    });
+  }
+
+  function onAuth() {
+    var approved = window.BGQAuth && window.BGQAuth.status === "approved";
+    syncNav(approved);
+    if (!isShelves()) return;
+    if (!approved) {
+      dropCache();
+      paint();
+      return;
+    }
+    if (!gamesReady) return;
+    showShelves();
+  }
+
+  window.BGQShelves = {
+    render: function (ctx) {
+      if (ctx && Array.isArray(ctx.games)) {
+        games = ctx.games;
+        rebuildIndex();
+        gamesReady = true;
+      }
+      if (ctx && typeof ctx.coverUrl === "function") coverFor = ctx.coverUrl;
+      if (ctx && typeof ctx.gameHref === "function") hrefFor = ctx.gameHref;
+      syncNav(window.BGQAuth && window.BGQAuth.status === "approved");
+      if (!isShelves()) return;
+      document.title = "Shelves · Board Game Quick";
+      showShelves();
+    }
+  };
+
+  function boot() {
+    syncNav(window.BGQAuth && window.BGQAuth.status === "approved");
+    if (window.BGQAuth && typeof window.BGQAuth.subscribe === "function") window.BGQAuth.subscribe(onAuth);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

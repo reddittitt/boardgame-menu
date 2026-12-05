@@ -45,6 +45,8 @@ var SHELL_FILES = [
   "./auth.js",
   "./auth-core.mjs",
   "./auth-config.mjs",
+  "./shelves.js",
+  "./shelves-core.mjs",
   "./data/game-days.json",
   "./data/picker-vote.json",
   "./data/lists.json",

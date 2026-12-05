@@ -142,8 +142,14 @@
 
   function publish() {
     var signedIn = !!firebaseUser && (status === "approved" || status === "pending" || status === "needs-verify");
+    var shelfName = "";
+    if (status === "approved" && sdk && sdk.core) shelfName = sdk.core.shelfNameFrom(allowlistDoc, profileDoc);
     api.status = status;
-    api.user = signedIn ? { uid: firebaseUser.uid, firstName: status === "approved" ? (savedName || "") : "" } : null;
+    api.user = signedIn ? {
+      uid: firebaseUser.uid,
+      firstName: status === "approved" ? (savedName || "") : "",
+      shelfName: status === "approved" ? shelfName : ""
+    } : null;
     updateHeader();
     try {
       window.dispatchEvent(new CustomEvent("bgq-auth-change", { detail: { status: status } }));
@@ -553,6 +559,23 @@
     });
     return sdkPromise;
   }
+
+  api.firestore = function () {
+    return loadSdk().catch(function () {
+      var err = new Error("unavailable");
+      err.code = "unavailable";
+      throw err;
+    }).then(function () {
+      return whenReady;
+    }).then(function () {
+      if (status !== "approved" || !sdk) {
+        var err = new Error("not-approved");
+        err.code = status === "approved" ? "unavailable" : "not-approved";
+        throw err;
+      }
+      return { db: sdk.db, fs: sdk.fsMod };
+    });
+  };
 
   function openAccount() {
     ensureDialog();

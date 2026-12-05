@@ -12,7 +12,8 @@ import {
   friendlyAuthError,
   isValidEmail,
   passwordProblem,
-  profileSeed
+  profileSeed,
+  shelfNameFrom
 } from "../auth-core.mjs";
 import { FIREBASE_CONFIG, FIREBASE_SDK } from "../auth-config.mjs";
 
@@ -136,6 +137,11 @@ assert(profileSeed({ firstName: "Ada" }, { firstName: "Mina" }, "Someone Else") 
 assert(profileSeed(null, { firstName: "Mina" }, "Someone Else") === "Mina", "profile next");
 assert(profileSeed({}, {}, "Mina Example") === "Mina", "display next");
 assert(profileSeed(null, null, "") === "", "no name");
+assert(shelfNameFrom({ firstName: "Ada" }, { firstName: "Mina" }) === "Ada", "shelf allowlist");
+assert(shelfNameFrom({}, { firstName: "Mina" }) === "Mina", "shelf profile");
+assert(shelfNameFrom({ firstName: "  " }, { firstName: "Mina" }) === "Mina", "shelf blank allowlist");
+assert(shelfNameFrom({ firstName: "Ada2" }, { firstName: "Mina" }) === "", "shelf invalid allowlist");
+assert(shelfNameFrom(null, null) === "", "shelf no name");
 
 assert(accountStatus({}) === "signed-out", "signed out");
 assert(accountStatus({ user: null }) === "signed-out", "null user");
@@ -221,9 +227,14 @@ assert(fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt, "origin guard pr
 });
 assert(sw.includes("Firebase sign-in and Google accounts"), "worker comment names sign-in");
 const shell = sw.slice(sw.indexOf("var SHELL_FILES = ["), sw.indexOf("];", sw.indexOf("var SHELL_FILES = [")));
-["./auth.js", "./auth-core.mjs", "./auth-config.mjs"].forEach(function (file) {
+["./auth.js", "./auth-core.mjs", "./auth-config.mjs", "./shelves.js", "./shelves-core.mjs"].forEach(function (file) {
   assert(shell.includes('"' + file + '"'), "shell missing " + file);
 });
+const authJs = read("auth.js");
+const shelvesJs = read("shelves.js");
+assert(!/\bgetDocs\b/.test(authJs) && !/\bonSnapshot\b/.test(authJs), "auth.js stays on getDoc and setDoc");
+assert((shelvesJs.match(/\bgetDocs\b/g) || []).length === 1, "shelves.js getDocs " + (shelvesJs.match(/\bgetDocs\b/g) || []).length);
+assert(!/\bonSnapshot\b/.test(shelvesJs), "shelves.js onSnapshot");
 assert(!/https?:/.test(shell), "shell lists a cross-origin URL");
 
 const bannedNames = [
