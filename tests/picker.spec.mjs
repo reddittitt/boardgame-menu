@@ -1542,10 +1542,17 @@ test("sunday game night has its own pool, title, and eight-heart cap", async fun
   await expect(page.locator("#pick-kind-label")).toHaveText("Kind of game");
   await expect(page.locator("#pick-mechanic-label")).toHaveText("Mechanic");
   await expect(page.locator("#pick-q")).toHaveCount(1);
-  for (const slug of ["codenames", "just-one", "azul", "spot-it", "pandemic", "ticket-to-ride"]) {
+  for (const slug of ["codenames", "just-one", "azul", "ticket-to-ride"]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(1);
   }
-  for (const slug of ["catan", "jaipur", "brass-pittsburgh", "growing-grounds", "radlands", "gloomhaven"]) {
+  for (const slug of [
+    "catan", "jaipur", "brass-pittsburgh", "growing-grounds", "radlands", "gloomhaven",
+    "agent-avenue", "archduke", "blokus", "brick-like-this", "camel-up-the-card-game",
+    "century-golem-edition", "cozy-stickerville", "dutch-blitz", "five-crowns", "forest-shuffle",
+    "kingdomino-origins", "money", "monkey-palace", "my-lil-everdell", "mycelia", "pandemic",
+    "rage", "ravine", "sequence", "spot-it", "ticket-to-ride-first-journey-u-s",
+    "unicorn-glitterluck-cloud-stacking"
+  ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
   const count = await page.locator(".pick-card").count();

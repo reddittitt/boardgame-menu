@@ -14,7 +14,7 @@
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
 */
-var VERSION = "2026.11.21.99";
+var VERSION = "2026.11.21.100";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
