@@ -205546,9 +205546,12 @@
     var rawEvent = requestedVoteEvent(params);
     if (rawEvent && !vacCfg) {
       renderPickLoading();
+      var startedEvent = rawEvent;
       loadVoteSources().then(function () {
         if (epoch !== pickerEpoch) return;
-        renderPicker(params);
+        var now = parseRequest();
+        if (now.route !== "pick" || requestedVoteEvent(now.pickQuery) !== startedEvent) return;
+        renderPicker(now.pickQuery);
       });
       return;
     }
@@ -205841,6 +205844,7 @@
     });
   }
   function renderPickResults(params) {
+    var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
     var pickLink = document.querySelector(".all-games-bar a.pick-entry");
@@ -205848,13 +205852,13 @@
     params = params || new URLSearchParams();
     var rawEvent = requestedVoteEvent(params);
     if (rawEvent && !vacCfg) {
-      var epoch = pickerEpoch;
       renderPickLoading();
+      var startedEvent = rawEvent;
       loadVoteSources().then(function () {
         if (epoch !== pickerEpoch) return;
         var now = parseRequest();
-        if (now.route !== "pick-results") return;
-        renderPickResults(params);
+        if (now.route !== "pick-results" || requestedVoteEvent(now.pickQuery) !== startedEvent) return;
+        renderPickResults(now.pickQuery);
       });
       return;
     }

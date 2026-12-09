@@ -1712,3 +1712,62 @@ test("game night shows voting closed and does not allow Save", async function ({
   await expect(page.locator("#pick-save")).toBeHidden();
   expect(server.seen.votePosts).toBe(0);
 });
+
+async function delayPickerVote(page) {
+  await page.route("**/data/picker-vote.json", async function (route) {
+    await new Promise(function (resolve) { setTimeout(resolve, 3000); });
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "cache-control": "no-store" },
+      body: fs.readFileSync(path.join(root, "data/picker-vote.json"), "utf8")
+    });
+  });
+}
+
+function waitForPickerVote(page) {
+  return page.waitForResponse(function (response) {
+    return response.url().indexOf("/data/picker-vote.json") !== -1;
+  });
+}
+
+async function settlePickerVote() {
+  await new Promise(function (resolve) { setTimeout(resolve, 250); });
+}
+
+test("a late game night results load does not retitle vacation results", async function ({ page }) {
+  await delayPickerVote(page);
+  const configReady = waitForPickerVote(page);
+  await page.goto("/#/pick/results?who=cody&event=sunday-dec13");
+  await expect(page.locator("#pick-page .pick-lead")).toHaveText("Loading\u2026");
+  await page.evaluate(function () {
+    window.location.hash = "#/pick/results?who=cody";
+  });
+  await expect(page).toHaveURL(/#\/pick\/results\?who=cody$/);
+  await expect(page).toHaveTitle("Vote results \u00b7 Board Game Quick");
+  await expect(page.locator("h2.title")).toHaveText("Vote results");
+  await configReady;
+  await settlePickerVote();
+  await expect(page).toHaveURL(/#\/pick\/results\?who=cody$/);
+  await expect(page).not.toHaveURL(/event=/);
+  await expect(page).toHaveTitle("Vote results \u00b7 Board Game Quick");
+  await expect(page.locator("h2.title")).toHaveText("Vote results");
+});
+
+test("a late game night picker load does not pull the url off results", async function ({ page }) {
+  await delayPickerVote(page);
+  const configReady = waitForPickerVote(page);
+  await page.goto("/#/pick?who=cody&event=sunday-dec13");
+  await expect(page.locator("#pick-page .pick-lead")).toHaveText("Loading\u2026");
+  await page.evaluate(function () {
+    window.location.hash = "#/pick/results?who=cody&event=sunday-dec13";
+  });
+  await expect(page).toHaveURL(/#\/pick\/results\?who=cody&event=sunday-dec13$/);
+  await configReady;
+  await settlePickerVote();
+  await expect(page).toHaveURL(/#\/pick\/results\?who=cody&event=sunday-dec13$/);
+  await expect(page).not.toHaveURL(/#\/pick\?/);
+  await expect(page).toHaveTitle("Game night results \u00b7 Board Game Quick");
+  await expect(page.locator("h2.title")).toHaveText("Vote results");
+  await expect(page.locator("#pick-results")).toHaveCount(1);
+});
