@@ -203993,17 +203993,20 @@
     });
     return next;
   }
-  function readStoredPicks() {
+  function pickDraftStorageKey(eventKey) {
+    return eventKey ? PICK_KEY + ":" + eventKey : PICK_KEY;
+  }
+  function readStoredPicks(eventKey) {
     try {
-      var raw = JSON.parse(localStorage.getItem(PICK_KEY) || "null");
+      var raw = JSON.parse(localStorage.getItem(pickDraftStorageKey(eventKey)) || "null");
       if (!Array.isArray(raw)) return [];
       return parsePickSlugs(raw.map(function (item) { return String(item || ""); }).join(","));
     } catch (err) {
       return [];
     }
   }
-  function writeStoredPicks(slugs) {
-    try { localStorage.setItem(PICK_KEY, JSON.stringify(slugs)); } catch (err) {}
+  function writeStoredPicks(slugs, eventKey) {
+    try { localStorage.setItem(pickDraftStorageKey(eventKey), JSON.stringify(slugs)); } catch (err) {}
   }
   function copyPickText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -204022,7 +204025,7 @@
     if (!who.length) who = ["Cody"];
     var next = new URLSearchParams();
     next.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
-    ["players", "time", "difficulty", "kind", "mechanic", "best", "q", "picks", "voter"].forEach(function (key) {
+    ["event", "players", "time", "difficulty", "kind", "mechanic", "best", "q", "picks", "voter"].forEach(function (key) {
       var value = params.get(key);
       if (value) next.set(key, value);
     });
@@ -204217,6 +204220,7 @@
   function pickHref(state) {
     var params = new URLSearchParams();
     if (state.who && state.who.length) params.set("who", state.who.map(function (name) { return name.toLowerCase(); }).join(","));
+    if (state.event) params.set("event", state.event);
     if (state.players) params.set("players", state.players);
     if (state.best && state.players) params.set("best", "1");
     if (state.time) params.set("time", state.time);
@@ -204231,6 +204235,7 @@
   function copyPickDrillState(state) {
     return {
       who: (state.who || []).slice(),
+      event: state.event || "",
       players: state.players || "",
       best: !!state.best,
       time: state.time || "",
@@ -204412,6 +204417,11 @@
     }
     return "match";
   }
+  function pickListEligible(game, state) {
+    if (state && state.event) return pickEventPool(game, eventCfgFor(state.event));
+    if (!pickVacationEligible(game, state.who)) return false;
+    return true;
+  }
   function pickHiddenNote(games, state) {
     var facets = [];
     if (state.players) facets.push("players");
@@ -204423,7 +204433,7 @@
     if (!facets.length) return "";
     var counts = { games: 0, players: 0, best: 0, time: 0, difficulty: 0, kind: 0, mechanic: 0 };
     games.forEach(function (game) {
-      if (!pickVacationEligible(game, state.who)) return;
+      if (!pickListEligible(game, state)) return;
       if (!textHits(game, state.q)) return;
       if (!ownersHitPlay(game, state.who)) return;
       var missing = [];
@@ -204455,7 +204465,7 @@
     return noun + " (no " + why + ")";
   }
   function pickMatches(game, state) {
-    if (!pickVacationEligible(game, state.who)) return false;
+    if (!pickListEligible(game, state)) return false;
     if (!ownersHitPlay(game, state.who)) return false;
     if (!textHits(game, state.q)) return false;
     if (state.players && pickFacetFit(game, "players", state) !== "match") return false;
@@ -204681,9 +204691,11 @@
   }
   function readPickState(params) {
     params = params || new URLSearchParams();
+    var eventKey = knownVoteEvent(requestedVoteEvent(params));
     var whoSource = params.has("who") ? params.get("who") : (params.has("owner") ? params.get("owner") : null);
     var who = whoSource == null ? ["Cody"] : cleanWho(whoSource);
     if (!who.length) who = ["Cody"];
+    if (eventKey) who = ["Cody"];
     var players = String(params.get("players") || "");
     var time = String(params.get("time") || "");
     var difficulty = String(params.get("difficulty") || "");
@@ -204691,12 +204703,13 @@
     var mechanic = mechanicLabelForSlug(params.get("mechanic"));
     var pendingVote = parsePickerVote(params, pickerKnownSlug);
     var fromUrl = !pendingVote && params.has("picks");
-    var stored = picksWrittenForVisitor(params, readStoredPicks(), pickerKnownSlug);
+    var stored = picksWrittenForVisitor(params, readStoredPicks(eventKey), pickerKnownSlug);
     var remembered = readVoterNames(localStorage);
     players = PLAYER_PICKS[players] ? players : "";
     var best = String(params.get("best") || "") === "1" && !!players;
     return {
       who: who,
+      event: eventKey,
       players: players,
       best: best,
       time: TIME_PICKS[time] ? time : "",
@@ -204766,9 +204779,51 @@
     return window.GameDayVotes || null;
   }
 
+  function requestedVoteEvent(params) {
+    if (!params || typeof params.get !== "function") return "";
+    return String(params.get("event") || "").trim().toLowerCase();
+  }
+
+  function knownVoteEvent(raw) {
+    var key = String(raw || "").trim().toLowerCase();
+    if (!key || !vacCfg || !vacCfg.events || !Object.prototype.hasOwnProperty.call(vacCfg.events, key)) return "";
+    return key;
+  }
+
+  function eventCfgFor(key) {
+    if (!key || !vacCfg || !vacCfg.events) return null;
+    var cfg = vacCfg.events[key];
+    return cfg && typeof cfg === "object" ? cfg : null;
+  }
+
+  function pickEventPool(game, cfg) {
+    if (!game || !cfg || !cfg.pool) return false;
+    var pool = cfg.pool;
+    var owner = pool.owner ? String(pool.owner) : "";
+    if (!owner || !ownersHitPlay(game, [owner])) return false;
+    var exclude = Array.isArray(pool.exclude) ? pool.exclude : [];
+    if (exclude.indexOf(game.slug) !== -1) return false;
+    var include = Array.isArray(pool.include) ? pool.include : [];
+    if (include.indexOf(game.slug) !== -1) return true;
+    var difficulty = pool.difficulty ? String(pool.difficulty) : "";
+    if (difficulty && pickerDifficulty(game) !== difficulty) return false;
+    var minPlayers = pool.minPlayers == null || pool.minPlayers === "" ? "" : String(pool.minPlayers);
+    if (minPlayers) {
+      var span = playerSpan(pickPlayersBox(game) || (game.players ? String(game.players).trim() : ""));
+      if (!span || !countIncluded(span, minPlayers)) return false;
+    }
+    var maxMinutes = Number(pool.maxMinutes);
+    if (isFinite(maxMinutes) && maxMinutes > 0) {
+      var minutes = playMinutes(game, 0);
+      if (!minutes || !(minutes.max <= maxMinutes)) return false;
+    }
+    return true;
+  }
+
   function vacationAllowSlug(slug) {
     var game = DATA[slug];
     if (!game) return false;
+    if (vacActiveKey) return pickEventPool(game, eventCfgFor(vacActiveKey));
     if (!ownersHit(game, ["Cody"])) return false;
     return pickVacationEligible(game, ["Cody"]);
   }
@@ -204936,38 +204991,82 @@
     vacPoll.delay = api && api.pollDelay ? api.pollDelay(0) : VAC_POLL_BASE;
   }
 
+  var vacCfg = null;
+  var vacDays = null;
+  var vacActiveKey = null;
+  var vacWantKey = "";
   var vacConfigFlight = null;
-  function loadVacationConfig() {
-    if (vac.configReady) return Promise.resolve(vac);
+
+  function resetVoteFlight(why) {
+    vacGen += 1;
+    vacFlight = null;
+    vacPoll.inflight = false;
+    stopVacationPolling(why || "switch");
+    vac.votes = [];
+    vac.votesReady = false;
+    vac.open = false;
+    vac.closesAt = "";
+    vac.closesLabel = "";
+    vac.updatedAt = 0;
+    vac.status = "";
+    vac.pollNote = "";
+    vacTouched = false;
+    vacDraftSynced = false;
+    vac.saving = false;
+  }
+
+  function activateVoteEvent(key) {
+    key = key || "";
+    if (!vacCfg) return;
+    var src = key ? eventCfgFor(key) : vacCfg;
+    if (!src) return;
+    if (vacActiveKey !== null && vacActiveKey !== key) resetVoteFlight("switch");
+    else if (vacActiveKey === key && vac.configReady) return;
+    vac.eventId = src.eventId ? String(src.eventId).trim() : "";
+    var max = Number(src.picksMax);
+    if (isFinite(max) && max >= 1) vac.picksMax = Math.floor(max);
+    else vac.picksMax = key ? 8 : 100;
+    var dates = vacDays && Array.isArray(vacDays.dates) ? vacDays.dates : [];
+    var blocked = false;
+    var i;
+    for (i = 0; i < dates.length; i++) {
+      var row = dates[i] || {};
+      if (row.id === vac.eventId || row.date === vac.eventId) blocked = true;
+    }
+    vac.blocked = blocked;
+    vac.endpoint = blocked ? "" : (vacDays && vacDays.endpoint ? String(vacDays.endpoint).trim() : "");
+    vac.configReady = true;
+    vacActiveKey = key;
+  }
+
+  function loadVoteSources() {
+    if (vacCfg) return Promise.resolve(vacCfg);
     if (vacConfigFlight) return vacConfigFlight;
     vacConfigFlight = pickerFetch("./data/picker-vote.json", { cache: "no-store" }).then(function (res) {
       return res.json();
     }).then(function (cfg) {
-      vac.eventId = cfg && cfg.eventId ? String(cfg.eventId).trim() : "";
-      var max = cfg && Number(cfg.picksMax);
-      if (isFinite(max) && max >= 1) vac.picksMax = Math.floor(max);
+      vacCfg = cfg && typeof cfg === "object" ? cfg : {};
       return pickerFetch("./data/game-days.json", { cache: "no-store" });
     }).then(function (res) {
       return res.json();
     }).then(function (days) {
-      var dates = days && Array.isArray(days.dates) ? days.dates : [];
-      var i;
-      vac.blocked = false;
-      for (i = 0; i < dates.length; i++) {
-        var row = dates[i] || {};
-        if (row.id === vac.eventId || row.date === vac.eventId) vac.blocked = true;
-      }
-      vac.endpoint = vac.blocked ? "" : (days && days.endpoint ? String(days.endpoint).trim() : "");
-      vac.configReady = true;
+      vacDays = days && typeof days === "object" ? days : {};
       vacConfigFlight = null;
-      return vac;
+      return vacCfg;
     }).catch(function () {
-      vac.configReady = true;
-      vac.endpoint = "";
+      if (!vacCfg || typeof vacCfg !== "object") vacCfg = {};
+      if (!vacDays || typeof vacDays !== "object") vacDays = {};
       vacConfigFlight = null;
-      return vac;
+      return vacCfg;
     });
     return vacConfigFlight;
+  }
+
+  function loadVacationConfig() {
+    return loadVoteSources().then(function () {
+      if (vacActiveKey === null) activateVoteEvent(vacWantKey || "");
+      return vac;
+    });
   }
 
   function fetchVacationVotes() {
@@ -204978,8 +205077,10 @@
       vac.open = false;
       return Promise.resolve(vac);
     }
+    var gen = vacGen;
     vacPoll.inflight = true;
     vacFlight = api.loadVotes(pickerFetch, vac.endpoint, vac.eventId, vacationAllowSlug, vac.picksMax).then(function (result) {
+      if (gen !== vacGen) return vac;
       vacFlight = null;
       vacPoll.inflight = false;
       if (!result || result.ok === false) {
@@ -204991,6 +205092,7 @@
       noteVacationFresh();
       return vac;
     }).catch(function () {
+      if (gen !== vacGen) return vac;
       vacFlight = null;
       vacPoll.inflight = false;
       if (vac.votesReady) failVacationPoll();
@@ -205230,7 +205332,7 @@
     state.picks = row.picks.filter(vacationAllowSlug);
     state.voterName = row.name;
     state.urlPicks = false;
-    writeStoredPicks(state.picks);
+    writeStoredPicks(state.picks, state.event);
     var input = document.getElementById("pick-voter-name");
     if (input && document.activeElement !== input) input.value = row.name;
     rememberVoterName(localStorage, row.name);
@@ -205357,10 +205459,30 @@
   }
   /* vacation-votes:end */
 
+  function pickResultsHref(state) {
+    var href = "#/pick/results?who=" + pickWhoQuery(state && state.who);
+    if (state && state.event) href += "&event=" + encodeURIComponent(state.event);
+    return href;
+  }
+  function pickBackHref(who, eventKey) {
+    var href = "#/pick?who=" + pickWhoQuery(who);
+    if (eventKey) href += "&event=" + encodeURIComponent(eventKey);
+    return href;
+  }
+  function pickEventTitle(key) {
+    var cfg = eventCfgFor(key);
+    var title = cfg && cfg.title ? String(cfg.title).trim() : "";
+    return title || "Game night";
+  }
+  function pickEventLead(key) {
+    var cfg = eventCfgFor(key);
+    return cfg && cfg.lead ? String(cfg.lead).trim() : "";
+  }
   function pickShareUrl(state) {
     var params = new URLSearchParams();
     var who = state.who.length ? state.who : ["Cody"];
     params.set("who", who.map(function (name) { return name.toLowerCase(); }).join(","));
+    if (state.event) params.set("event", state.event);
     var path = window.location.pathname || "/";
     return window.location.origin + path + "#/pick?" + params.toString();
   }
@@ -205402,12 +205524,44 @@
     if (count === 1) return "1 game you'd like";
     return count + " games you'd like";
   }
+  function renderPickLoading() {
+    document.title = "Board Game Quick";
+    appEl.innerHTML = '<article class="pick-page" id="pick-page"><p class="pick-lead">Loading\u2026</p></article>';
+  }
+  function renderInactivePick() {
+    stopVacationPolling("inactive");
+    document.title = "Board Game Quick";
+    appEl.innerHTML =
+      '<article class="pick-page" id="pick-page">' +
+        '<p class="pick-lead">This game night link isn\'t active.</p>' +
+        '<p class="page-back"><a href="#/">All games</a></p>' +
+      "</article>";
+  }
   function renderPicker(params) {
     var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
     var pickLink = document.querySelector(".all-games-bar a.pick-entry");
     if (pickLink) pickLink.setAttribute("aria-current", "page");
+    var rawEvent = requestedVoteEvent(params);
+    if (rawEvent && !vacCfg) {
+      renderPickLoading();
+      var startedEvent = rawEvent;
+      loadVoteSources().then(function () {
+        if (epoch !== pickerEpoch) return;
+        var now = parseRequest();
+        if (now.route !== "pick" || requestedVoteEvent(now.pickQuery) !== startedEvent) return;
+        renderPicker(now.pickQuery);
+      });
+      return;
+    }
+    if (rawEvent && !knownVoteEvent(rawEvent)) {
+      renderInactivePick();
+      return;
+    }
+    var eventKey = knownVoteEvent(rawEvent);
+    vacWantKey = eventKey;
+    if (vacCfg) activateVoteEvent(eventKey);
     var state = readPickState(params);
     var catalog = Object.keys(DATA).map(function (slug) { return DATA[slug]; });
     function visibleGames() {
@@ -205456,7 +205610,7 @@
       vacDraft = state.picks.slice();
       syncVacationChrome();
       var resultsLink = document.getElementById("pick-results-link");
-      if (resultsLink) resultsLink.setAttribute("href", "#/pick/results?who=" + pickWhoQuery(state.who));
+      if (resultsLink) resultsLink.setAttribute("href", pickResultsHref(state));
     }
     var whoChips = OWNER_NAMES.map(function (name) {
       return pickChip("who", name, name, name + "\u2019s games", state.who.indexOf(name) !== -1);
@@ -205503,10 +205657,18 @@
     var recentHtml = recentNames.map(function (name) {
       return '<button type="button" class="pick-chip" data-recent-voter="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
     }).join("");
+    var pickTitle = state.event ? pickEventTitle(state.event) : "Find a game to play";
+    var pickLead = state.event ? pickEventLead(state.event) : "Heart the games you'd like to try. Save them with your first name so everyone can see the results.";
+    document.title = pickTitle + " \u00b7 Board Game Quick";
+    var whoFacet = state.event ? "" :
+      '<div class="pick-facet">' +
+        '<span class="pick-label" id="pick-who-label">Whose games</span>' +
+        '<div class="pick-chips" role="group" aria-labelledby="pick-who-label">' + whoChips + "</div>" +
+      "</div>";
     appEl.innerHTML =
       '<article class="pick-page" id="pick-page">' +
-        '<h2 class="title" id="pick-summary" tabindex="-1">Find a game to play</h2>' +
-        '<p class="pick-lead" id="pick-lead">Heart the games you\'d like to try. Save them with your first name so everyone can see the results.</p>' +
+        '<h2 class="title" id="pick-summary" tabindex="-1">' + escapeHtml(pickTitle) + "</h2>" +
+        '<p class="pick-lead" id="pick-lead">' + escapeHtml(pickLead) + "</p>" +
         '<p id="pick-live-summary" class="pick-live-summary"></p>' +
         '<p id="pick-vote-final" hidden>Final</p>' +
         '<p id="pick-vote-closed" hidden></p>' +
@@ -205514,10 +205676,7 @@
           '<input id="pick-voter-name" type="text" maxlength="24" autocomplete="name" enterkeyhint="done" placeholder="Sam" value="' + escapeHtml(voterValue) + '">' +
         "</label>" +
         (recentHtml ? '<div class="pick-chips" aria-label="Recent names">' + recentHtml + "</div>" : "") +
-        '<div class="pick-facet">' +
-          '<span class="pick-label" id="pick-who-label">Whose games</span>' +
-          '<div class="pick-chips" role="group" aria-labelledby="pick-who-label">' + whoChips + "</div>" +
-        "</div>" +
+        whoFacet +
         '<div class="pick-facet">' +
           '<span class="pick-label" id="pick-players-label">Players</span>' +
           '<div class="pick-chips" role="group" aria-labelledby="pick-players-label">' + rows("players", playerRows) + bestChip + "</div>" +
@@ -205547,10 +205706,10 @@
         '<div class="pick-footer" id="pick-footer">' +
           '<div class="pick-footer-meta">' +
             '<p id="pick-count" class="pick-count">No games on your list yet</p>' +
-            '<a id="pick-results-link" href="#/pick/results?who=' + escapeHtml(pickWhoQuery(state.who)) + '">Results</a>' +
+            '<a id="pick-results-link" href="' + escapeHtml(pickResultsHref(state)) + '">Results</a>' +
           "</div>" +
           '<div class="pick-footer-actions">' +
-            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-save" hidden>Save my hearts (0 of 100)</button>' +
+            '<button type="button" class="pick-footer-btn pick-footer-btn--primary" id="pick-save" hidden>Save my hearts (0 of ' + vac.picksMax + ")</button>" +
             '<button type="button" class="pick-footer-btn" id="pick-clear" hidden>Remove my vote</button>' +
             '<button type="button" class="pick-footer-btn" id="pick-your-list" aria-pressed="false">Your list</button>' +
             '<button type="button" class="pick-footer-btn" id="pick-copy">Copy link</button>' +
@@ -205595,7 +205754,7 @@
         }
         vacTouched = true;
         state.urlPicks = true;
-        writeStoredPicks(state.picks);
+        writeStoredPicks(state.picks, state.event);
         writePickHash(state);
         paint();
         return;
@@ -205685,14 +205844,35 @@
     });
   }
   function renderPickResults(params) {
+    var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
     var pickLink = document.querySelector(".all-games-bar a.pick-entry");
     if (pickLink) pickLink.setAttribute("aria-current", "page");
     params = params || new URLSearchParams();
-    var who = cleanWho(params.get("who") || "");
+    var rawEvent = requestedVoteEvent(params);
+    if (rawEvent && !vacCfg) {
+      renderPickLoading();
+      var startedEvent = rawEvent;
+      loadVoteSources().then(function () {
+        if (epoch !== pickerEpoch) return;
+        var now = parseRequest();
+        if (now.route !== "pick-results" || requestedVoteEvent(now.pickQuery) !== startedEvent) return;
+        renderPickResults(now.pickQuery);
+      });
+      return;
+    }
+    if (rawEvent && !knownVoteEvent(rawEvent)) {
+      renderInactivePick();
+      return;
+    }
+    var eventKey = knownVoteEvent(rawEvent);
+    vacWantKey = eventKey;
+    if (vacCfg) activateVoteEvent(eventKey);
+    document.title = (eventKey ? "Game night results" : "Vote results") + " \u00b7 Board Game Quick";
+    var who = eventKey ? ["Cody"] : cleanWho(params.get("who") || "");
     if (!who.length) who = ["Cody"];
-    var backHref = "#/pick?who=" + pickWhoQuery(who);
+    var backHref = pickBackHref(who, eventKey);
     appEl.innerHTML =
       '<article class="pick-results" id="pick-results">' +
         '<p class="page-back"><a class="back-link" href="' + escapeHtml(backHref) + '">\u2190 Find a game</a></p>' +
