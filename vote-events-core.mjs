@@ -10,6 +10,18 @@ export var DATE_RE = /^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
 export var NIGHT_RE = /^night-\d{4}-\d{2}-\d{2}$/;
 export var CLOSE_RE = /^20[2-9][0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$/;
 export var CRITERIA_KEYS = ["players", "time", "difficulty", "kind", "mechanic", "best"];
+/* First names from the Whose games filter. Not BoardGameGeek usernames.
+   "owners" is kept in memory only. The published rules do not allow that key,
+   so criteriaForSave leaves it out. */
+export var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+
+var CRITERIA_ORDER = {
+  players: ["1", "2", "3", "4", "5", "6", "7"],
+  time: ["under30", "30-60", "60-120", "120"],
+  difficulty: ["easy", "medium", "heavy"],
+  kind: ["party", "kids", "coop", "strategy", "card", "puzzle", "dice", "word", "duel"],
+  owners: OWNER_NAMES
+};
 
 var MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -252,18 +264,71 @@ export function closesAtProblem(eventId, timeValue, nowMs, wall) {
   return "";
 }
 
-export function cleanCriteria(raw) {
+function criteriaList(value) {
+  var list = [];
+  if (typeof value === "string") {
+    if (value) list.push(value);
+  } else if (Array.isArray(value)) {
+    value.forEach(function (item) {
+      if (typeof item === "string" && item) list.push(item);
+    });
+  }
+  var seen = {};
+  var out = [];
+  list.forEach(function (item) {
+    if (seen[item]) return;
+    seen[item] = true;
+    out.push(item);
+  });
+  return out;
+}
+
+function orderBy(values, order) {
+  if (!order || !order.length) return values.slice();
+  var rank = {};
+  order.forEach(function (id, index) {
+    if (rank[id] == null) rank[id] = index;
+  });
+  return values.slice().sort(function (a, b) {
+    var ia = Object.prototype.hasOwnProperty.call(rank, a) ? rank[a] : 1000000;
+    var ib = Object.prototype.hasOwnProperty.call(rank, b) ? rank[b] : 1000000;
+    if (ia !== ib) return ia - ib;
+    return 0;
+  });
+}
+
+export function cleanCriteria(raw, orders) {
   var source = raw && typeof raw === "object" ? raw : {};
+  var rank = orders || CRITERIA_ORDER;
+  var out = {};
+  CRITERIA_KEYS.forEach(function (key) {
+    if (key === "best") return;
+    var values = orderBy(criteriaList(source[key]), rank[key]);
+    if (values.length) out[key] = values;
+  });
+  if (source.best === true && out.players && out.players.length) out.best = true;
+  var owners = orderBy(criteriaList(source.owners).filter(function (name) {
+    return OWNER_NAMES.indexOf(name) !== -1;
+  }), rank.owners || OWNER_NAMES);
+  if (owners.length) out.owners = owners;
+  return out;
+}
+
+/* One checked option is a string, matching pages saved before multi-select.
+   Two or more are an array. owners is omitted: the rules' criteria keys do
+   not include it, and a write that added the key would be rejected. */
+export function criteriaForSave(raw) {
+  var clean = cleanCriteria(raw);
   var out = {};
   CRITERIA_KEYS.forEach(function (key) {
     if (key === "best") {
-      if (source.best === true && source.players) out.best = true;
+      if (clean.best === true) out.best = true;
       return;
     }
-    var value = source[key];
-    if (typeof value === "string" && value) out[key] = value;
+    var values = clean[key];
+    if (!values || !values.length) return;
+    out[key] = values.length === 1 ? values[0] : values.slice();
   });
-  if (out.best && !out.players) delete out.best;
   return out;
 }
 
@@ -298,7 +363,7 @@ export function composePool(games, criteria, removed, added, matches) {
   cleanSlugList(added).forEach(function (slug) {
     if (seen[slug] || drop[slug]) return;
     var game = bySlug[slug];
-    if (!game || !test(game, {})) return;
+    if (!game || !test(game, { owners: OWNER_NAMES.slice() })) return;
     seen[slug] = true;
     pool.push(slug);
   });

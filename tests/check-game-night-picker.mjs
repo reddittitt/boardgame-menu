@@ -101,7 +101,7 @@ Object.keys(pickerVote.events).forEach(function (key) {
   assert(!dayIds.has(row.eventId), key + " is a game day");
 });
 
-const names = ["blankFacet", "playerSpan", "countIncluded", "playMinutes", "timeHits", "weightBand", "pickerDifficulty", "pickPlayersBox", "pickVacationEligible", "pickEventPool", "eventCfgFor", "vacationAllowSlug", "knownVoteEvent", "requestedVoteEvent", "pickDraftStorageKey", "pickHref", "pickWhoQuery", "pickResultsHref", "pickBackHref", "mechanicSlug", "pickBestCounts", "pickBestText", "pickBestFit", "pickFacetFit", "textHits", "pickListEligible", "pickMatches", "pickCriteriaMatch"];
+const names = ["blankFacet", "playerSpan", "countIncluded", "playMinutes", "timeHits", "weightBand", "pickerDifficulty", "pickPlayersBox", "pickVacationEligible", "pickEventPool", "eventCfgFor", "voteSlugList", "vacationAllowSlug", "knownVoteEvent", "requestedVoteEvent", "pickDraftStorageKey", "pickHref", "pickWhoQuery", "pickResultsHref", "pickBackHref", "mechanicSlug", "pickBestCounts", "pickBestText", "pickBestFit", "pickFacetFit", "textHits", "pickListEligible", "pickMatches", "pickCriteriaMatch"];
 const extracted = names.map(function (name) { return extract(html, name); }).join("\n");
 const excludeBlock = html.match(/var PICK_CODY_VACATION_EXCLUDE = \{([\s\S]*?)\};/);
 assert(excludeBlock, "vacation exclude list");
@@ -299,7 +299,9 @@ console.log(nightNames.join("; "));
 
 assert(api.pickEventPool(games.azul, { pool: { slugs: ["azul"] } }) === true, "slug pool keeps a known owned game");
 assert(api.pickEventPool(games.catan, { pool: { slugs: ["azul"] } }) === false, "slug pool drops a game that is not listed");
-assert(api.pickEventPool(games.gloomhaven, { pool: { slugs: ["gloomhaven"] } }) === false, "slug pool still drops a game you do not own");
+assert(api.pickEventPool(games.gloomhaven, { pool: { slugs: ["gloomhaven"] } }) === true, "slug pool keeps a catalog game that is not Cody's");
+assert(api.pickEventPool(games["growing-grounds"], { pool: { slugs: ["growing-grounds"] } }) === false, "slug pool still drops a preorder");
+assert(api.pickEventPool(games.azul, { pool: { slugs: ["gloomhaven"] } }) === false, "slug pool still drops a game that is not listed");
 
 const facetValues = {
   players: ["", "2", "4", "7"],

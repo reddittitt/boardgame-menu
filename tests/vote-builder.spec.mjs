@@ -244,7 +244,8 @@ test("the owner can build, edit, close, and reopen a page", async function ({ pa
   await expect(page.locator("#vote-fixed")).toContainText("Sunday Game Night");
   await expect(page.locator("#vote-pages-empty")).toHaveText("You have no vote pages yet.");
   await expect(page.getByText("Up to 40 people can vote.")).toBeVisible();
-  await expect(page.getByText("Only games you own. Preorders are left out.")).toBeVisible();
+  await expect(page.getByText("Preorders are left out.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cody\u2019s games" })).toHaveAttribute("aria-pressed", "true");
   const listed = await logOf(page, "getDocs");
   expect(listed.some(function (entry) { return entry.col === "voteEvents" && entry.orderField === "eventId" && entry.orderDir === "desc" && entry.limit === 100; })).toBe(true);
 
@@ -559,6 +560,255 @@ test("a closed page and an earlier close block save and keep results readable", 
   await expect(page.locator("#pick-vote-closed")).toBeVisible();
   await page.goto("/#/pick/results?who=cody&event=night-2026-12-20");
   await expect(page.locator(".pick-result")).toContainText("Sam");
+});
+
+function poolLink(page, slug) {
+  return page.locator('#vote-pool a[href="/game/' + slug + '/"]');
+}
+
+async function ownerPage(page, extra) {
+  await page.clock.install({ time: new Date(etMillis("2026-12-09", "10:00")) });
+  await prepareAccount(page, stub(Object.assign({
+    user: approvedUser(),
+    allowlist: { approved: true, firstName: "Mina", owner: true },
+    profile: { firstName: "Mina" }
+  }, extra || {})));
+  await page.goto("/#/vote-builder");
+  await expect(page.getByRole("button", { name: "Cody\u2019s games" })).toHaveAttribute("aria-pressed", "true");
+}
+
+test("each filter can select more than one option", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page);
+  const under = page.getByRole("button", { name: "Under 30 minutes", exact: true });
+  const hour = page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true });
+  const duel = page.getByRole("button", { name: "Two-player duel", exact: true });
+  await under.click();
+  await expect(under).toHaveAttribute("aria-pressed", "true");
+  await expect(poolLink(page, "codenames")).toHaveCount(1);
+  await expect(poolLink(page, "ark-nova")).toHaveCount(0);
+  await hour.click();
+  await expect(hour).toHaveAttribute("aria-pressed", "true");
+  await expect(poolLink(page, "codenames")).toHaveCount(1);
+  await expect(poolLink(page, "jaipur")).toHaveCount(1);
+  await expect(poolLink(page, "ark-nova")).toHaveCount(0);
+  const chip = await under.boundingBox();
+  expect(chip.height).toBeGreaterThanOrEqual(44);
+  await under.click();
+  await hour.click();
+  await expect(under).toHaveAttribute("aria-pressed", "false");
+  await expect(hour).toHaveAttribute("aria-pressed", "false");
+  await expect(poolLink(page, "ark-nova")).toHaveCount(1);
+  await expect(page.locator("#vote-pool-note")).toHaveText("Filters changed. Games you removed stay out, and games you added stay in.");
+
+  await under.click();
+  await hour.click();
+  await duel.click();
+  await expect(poolLink(page, "jaipur")).toHaveCount(1);
+  await expect(poolLink(page, "codenames")).toHaveCount(0);
+  await duel.click();
+  await expect(poolLink(page, "codenames")).toHaveCount(1);
+
+  const best = page.getByRole("button", { name: "Best at this count", exact: true });
+  await expect(best).toBeDisabled();
+  await page.getByRole("button", { name: "2 players", exact: true }).click();
+  await expect(best).toBeEnabled();
+  await best.click();
+  await expect(best).toHaveAttribute("aria-pressed", "true");
+  await expect(poolLink(page, "jaipur")).toHaveCount(1);
+  await expect(poolLink(page, "catan")).toHaveCount(0);
+  await page.getByRole("button", { name: "4 players", exact: true }).click();
+  await expect(poolLink(page, "jaipur")).toHaveCount(1);
+  await expect(poolLink(page, "catan")).toHaveCount(1);
+  await page.getByRole("button", { name: "2 players", exact: true }).click();
+  await page.getByRole("button", { name: "4 players", exact: true }).click();
+  await expect(best).toBeDisabled();
+  await expect(best).toHaveAttribute("aria-pressed", "false");
+});
+
+test("whose games is the union of the checked owners", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page);
+  const cody = page.getByRole("button", { name: "Cody\u2019s games" });
+  const zeek = page.getByRole("button", { name: "Zeek\u2019s games" });
+  await expect(zeek).toHaveAttribute("aria-pressed", "false");
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(0);
+  await expect(poolLink(page, "azul")).toHaveCount(1);
+  await expect(poolLink(page, "growing-grounds")).toHaveCount(0);
+  await zeek.click();
+  await expect(zeek).toHaveAttribute("aria-pressed", "true");
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(1);
+  await expect(poolLink(page, "catan")).toHaveCount(1);
+  await expect(poolLink(page, "growing-grounds")).toHaveCount(0);
+  await page.getByRole("button", { name: "Heavy", exact: true }).click();
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(1);
+  await expect(poolLink(page, "azul")).toHaveCount(0);
+  await page.getByRole("button", { name: "Heavy", exact: true }).click();
+  await cody.click();
+  await expect(cody).toHaveAttribute("aria-pressed", "false");
+  await expect(poolLink(page, "jaipur")).toHaveCount(0);
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(1);
+  await zeek.click();
+  await expect(zeek).toHaveAttribute("aria-pressed", "false");
+  await expect(poolLink(page, "azul")).toHaveCount(1);
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(0);
+  await expect(page.locator("#vote-match-count")).not.toHaveText("0 games match");
+});
+
+test("removed and added games stay put when the filters change", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page, {
+    voteEvents: {
+      "night-2026-12-21": {
+        eventId: "2026-12-21",
+        title: "Game Night",
+        picksMax: 8,
+        slugs: ["jaipur", "ark-nova"],
+        removed: ["codenames"],
+        added: ["ark-nova"],
+        criteria: { time: "under30" },
+        closed: false,
+        createdAt: { _serverTimestamp: true },
+        updatedAt: { _serverTimestamp: true }
+      }
+    }
+  });
+  await page.locator(".vote-page", { hasText: "2026-12-21" }).getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Under 30 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#vote-removed-summary")).toHaveText("Removed (1)");
+  await expect(page.locator("#vote-removed-list")).toContainText("Codenames");
+  await expect(poolLink(page, "codenames")).toHaveCount(0);
+  await expect(poolLink(page, "ark-nova")).toHaveCount(1);
+  await page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true }).click();
+  await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
+  await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
+  await expect(page.locator("#vote-pool-note")).toHaveText("Filters changed. Games you removed stay out, and games you added stay in.");
+  await expect(page.locator("#vote-removed-summary")).toHaveText("Removed (1)");
+  await expect(page.locator("#vote-removed-list")).toContainText("Codenames");
+  await expect(poolLink(page, "codenames")).toHaveCount(0);
+  await expect(poolLink(page, "ark-nova")).toHaveCount(1);
+});
+
+test("saved filters keep a string for one option and an array for several", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page, {
+    voteEvents: {
+      "night-2026-12-23": {
+        eventId: "2026-12-23",
+        title: "Old Night",
+        picksMax: 8,
+        slugs: ["azul"],
+        criteria: { players: "4", time: "30-60", best: true },
+        closed: false,
+        createdAt: { _serverTimestamp: true },
+        updatedAt: { _serverTimestamp: true }
+      },
+      "night-2026-12-24": {
+        eventId: "2026-12-24",
+        title: "New Night",
+        picksMax: 8,
+        slugs: ["azul"],
+        criteria: { time: ["under30", "30-60"], difficulty: "easy" },
+        closed: false,
+        createdAt: { _serverTimestamp: true },
+        updatedAt: { _serverTimestamp: true }
+      }
+    }
+  });
+  await page.locator(".vote-page", { hasText: "2026-12-23" }).getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "4 players", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Best at this count", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".vote-page", { hasText: "2026-12-24" }).getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Under 30 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Easy", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "4 players", exact: true })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("saving writes one option as a string and several as an array", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page);
+  await setDate(page, "2026-12-22");
+  await page.getByRole("button", { name: "Under 30 minutes", exact: true }).click();
+  await page.getByRole("button", { name: "Zeek\u2019s games" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  const first = (await logOf(page, "setDoc")).filter(function (entry) { return entry.id === "night-2026-12-22"; });
+  expect(first[0].data.criteria.time).toBe("under30");
+  expect(first[0].data.criteria.owners).toBeUndefined();
+  await page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  const second = (await logOf(page, "setDoc")).filter(function (entry) { return entry.id === "night-2026-12-22"; });
+  expect(second[second.length - 1].data.criteria.time).toEqual(["under30", "30-60"]);
+  expect(second[second.length - 1].data.criteria.owners).toBeUndefined();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Under 30 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "About an hour, 30 to 60 minutes", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a saved page shows the share and results links", async function ({ page }) {
+  test.setTimeout(120000);
+  await page.addInitScript(function () {
+    window.__shared = [];
+    navigator.share = function (data) {
+      window.__shared.push(data);
+      return Promise.resolve();
+    };
+  });
+  await ownerPage(page);
+  await setDate(page, "2026-12-20");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  const origin = new URL(page.url()).origin;
+  const share = origin + "/#/pick?who=cody&event=night-2026-12-20";
+  const results = origin + "/#/pick/results?who=cody&event=night-2026-12-20";
+  await expect(page.locator("#vote-share")).toHaveValue(share);
+  await expect(page.locator("#vote-results")).toHaveValue(results);
+  await expect(page.locator(".vote-page .vote-link-share")).toHaveValue(share);
+  await expect(page.locator(".vote-page .vote-link-results")).toHaveValue(results);
+  await page.evaluate(function () {
+    window.__copied = [];
+    const clipboard = {
+      writeText: function (text) {
+        window.__copied.push(String(text));
+        return Promise.resolve();
+      }
+    };
+    try {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: clipboard });
+    } catch (err) {
+      navigator.clipboard.writeText = clipboard.writeText;
+    }
+  });
+  await page.locator("#vote-copy-share").click();
+  await expect(page.locator("#vote-share-copied")).toHaveText("Copied");
+  await page.locator("#vote-copy-results").click();
+  await expect(page.locator("#vote-results-copied")).toHaveText("Copied");
+  expect(await page.evaluate(function () { return window.__copied.slice(); })).toEqual([share, results]);
+  await page.locator("#vote-do-share").click();
+  expect(await page.evaluate(function () { return window.__shared.slice(); })).toEqual([{ title: "Game Night", url: share }]);
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.locator("#vote-share")).toHaveValue(share);
+  await expect(page.locator("#vote-results")).toHaveValue(results);
+});
+
+test("a guest vote page can show a game that is not Cody's", async function ({ page }) {
+  test.setTimeout(120000);
+  await openNight(page, "/#/pick?who=cody&event=night-2026-12-20", {
+    eventId: "2026-12-20",
+    title: "Game Night",
+    picksMax: 8,
+    slugs: ["azul", "gloomhaven", "growing-grounds"],
+    closed: false
+  });
+  await expect(page.locator("h2.title")).toHaveText("Game Night");
+  await expect(page.locator('[data-pick-slug="azul"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="gloomhaven"]')).toHaveCount(1);
+  await expect(page.locator('[data-pick-slug="growing-grounds"]')).toHaveCount(0);
+  await expect(page.locator('[data-pick-slug="catan"]')).toHaveCount(0);
+  await expect(page.locator("#pick-who-label")).toHaveCount(0);
 });
 
 test("the worker does not handle a cross-origin firestore request", async function ({ page }) {

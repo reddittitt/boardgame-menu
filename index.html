@@ -204462,7 +204462,7 @@
     games.forEach(function (game) {
       if (!pickListEligible(game, state)) return;
       if (!textHits(game, state.q)) return;
-      if (!ownersHitPlay(game, state.who)) return;
+      if (!voteSlugList(state) && !ownersHitPlay(game, state.who)) return;
       var missing = [];
       var blocked = false;
       facets.forEach(function (facet) {
@@ -204493,7 +204493,9 @@
   }
   function pickMatches(game, state) {
     if (!pickListEligible(game, state)) return false;
-    if (!ownersHitPlay(game, state.who)) return false;
+    if (!voteSlugList(state)) {
+      if (!ownersHitPlay(game, state.who)) return false;
+    }
     if (!textHits(game, state.q)) return false;
     if (state.players && pickFacetFit(game, "players", state) !== "match") return false;
     if (state.best && state.players && pickFacetFit(game, "best", state) !== "match") return false;
@@ -204512,6 +204514,89 @@
     if (criteria.difficulty && pickFacetFit(game, "difficulty", criteria) !== "match") return false;
     if (criteria.kind && pickFacetFit(game, "kind", criteria) !== "match") return false;
     if (criteria.mechanic && pickFacetFit(game, "mechanic", criteria) !== "match") return false;
+    return true;
+  }
+  function criteriaChoices(criteria, key) {
+    var value = criteria && criteria[key];
+    var list = [];
+    if (typeof value === "string") {
+      if (value) list.push(value);
+    } else if (Array.isArray(value)) {
+      value.forEach(function (item) {
+        if (typeof item === "string" && item) list.push(item);
+      });
+    }
+    var seen = {};
+    var out = [];
+    list.forEach(function (item) {
+      if (seen[item]) return;
+      seen[item] = true;
+      out.push(item);
+    });
+    return out;
+  }
+  function builderCriteriaMatch(game, criteria) {
+    criteria = criteria || {};
+    if (!game) return false;
+    var preorderApi = typeof window !== "undefined" ? window.BGQPreordered : null;
+    if (game.preordered) return false;
+    if (preorderApi && typeof preorderApi.has === "function" && game.bggId && preorderApi.has(game.bggId)) return false;
+    var owners = criteriaChoices(criteria, "owners");
+    if (!owners.length) owners = ["Cody"];
+    if (!ownersHitPlay(game, owners)) return false;
+    var players = criteriaChoices(criteria, "players");
+    if (players.length) {
+      var playerHit = false;
+      for (var i = 0; i < players.length; i++) {
+        if (pickFacetFit(game, "players", { players: players[i] }) === "match") {
+          playerHit = true;
+          break;
+        }
+      }
+      if (!playerHit) return false;
+    }
+    if (criteria.best === true && players.length) {
+      var bestText = pickBestText(game);
+      var bestHit = false;
+      for (var b = 0; b < players.length; b++) {
+        if (pickBestFit(bestText, players[b]) === "match") {
+          bestHit = true;
+          break;
+        }
+      }
+      if (!bestHit) return false;
+    }
+    var times = criteriaChoices(criteria, "time");
+    if (times.length) {
+      var p = players.length === 1 ? (parseInt(players[0], 10) || 0) : 0;
+      var span = playMinutes(game, p);
+      var timeHit = false;
+      if (span) {
+        for (var t = 0; t < times.length; t++) {
+          if (timeHits(span, times[t])) {
+            timeHit = true;
+            break;
+          }
+        }
+      }
+      if (!timeHit) return false;
+    }
+    var facets = ["difficulty", "kind", "mechanic"];
+    for (var f = 0; f < facets.length; f++) {
+      var key = facets[f];
+      var values = criteriaChoices(criteria, key);
+      if (!values.length) continue;
+      var ok = false;
+      for (var v = 0; v < values.length; v++) {
+        var state = {};
+        state[key] = values[v];
+        if (pickFacetFit(game, key, state) === "match") {
+          ok = true;
+          break;
+        }
+      }
+      if (!ok) return false;
+    }
     return true;
   }
   function pickByName(a, b) {
@@ -204853,11 +204938,19 @@
     return null;
   }
 
+  function voteSlugList(state) {
+    if (!state || !state.event) return null;
+    var cfg = eventCfgFor(state.event);
+    if (!cfg || !cfg.pool || !Array.isArray(cfg.pool.slugs)) return null;
+    return cfg.pool.slugs;
+  }
   function pickEventPool(game, cfg) {
     if (!game || !cfg || !cfg.pool) return false;
     var pool = cfg.pool;
     if (Array.isArray(pool.slugs)) {
-      return pool.slugs.indexOf(game.slug) !== -1 && ownersHitPlay(game, ["Cody"]);
+      if (pool.slugs.indexOf(game.slug) === -1) return false;
+      if (game.preordered) return false;
+      return true;
     }
     var owner = pool.owner ? String(pool.owner) : "";
     if (!owner || !ownersHitPlay(game, [owner])) return false;
@@ -206454,7 +206547,8 @@
           mechanicRows: pickerMechanicLabels().map(function (label) {
             return [mechanicSlug(label), label];
           }),
-          matches: pickCriteriaMatch,
+          ownerNames: OWNER_NAMES,
+          matches: builderCriteriaMatch,
           etWallMillis: function (wall) {
             return window.GameDayVotes && window.GameDayVotes.etWallMillis ? window.GameDayVotes.etWallMillis(wall) : NaN;
           }
