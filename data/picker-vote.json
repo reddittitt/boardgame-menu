@@ -1,4 +1,20 @@
 {
   "eventId": "2027-01-18",
-  "picksMax": 100
+  "picksMax": 100,
+  "events": {
+    "sunday-dec13": {
+      "eventId": "2026-12-13",
+      "picksMax": 8,
+      "title": "Sunday Game Night",
+      "lead": "Heart the games you'd like to play on Sunday. Pick up to 8, save them with your first name, and everyone can see the results.",
+      "pool": {
+        "owner": "Cody",
+        "difficulty": "easy",
+        "minPlayers": 4,
+        "maxMinutes": 60,
+        "include": [],
+        "exclude": []
+      }
+    }
+  }
 }
