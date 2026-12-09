@@ -1,10 +1,9 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.97: strict superset of docs/accounts/firestore.rules on main at
-// 65f19700cbf0d53c1780fc6b13971fe67df25512 (VERSION 2026.11.21.97).
-// allowlist, users, and shelves are unchanged. stats/{uid} stays owner-only
-// with allow list: if false. This file only adds gift lists and hidden claims.
+// v.101 (VERSION 2026.11.21.101): strict superset of docs/accounts/firestore.rules
+// on main after the v.100 PR. allowlist, users, shelves, stats, giftLists, and giftClaims are
+// unchanged. This file only adds voteEvents (game-night vote pages).
 // Deny by default. The website can only:
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
@@ -12,8 +11,10 @@ rules_version = '2';
 //   - once approved: read and write only ITS OWN stats doc (plays and spend); never list stats
 //   - once approved: read every friend's gift list, write only its OWN gift list
 //   - once approved: read and write claims on someone else's gift list, never the owner's
+//   - anyone, signed in or not: read ONE vote page by its exact id (voteEvents/{id}); never list them
+//   - the owner only (allowlist entry with owner == true): list, create, and update vote pages; never delete
 // Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
-// which is not subject to these rules.
+// which is not subject to these rules. The owner flag is set there too.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -98,6 +99,44 @@ service cloud.firestore {
         && (resource == null
             ? d.createdAt == request.time
             : d.createdAt == resource.data.createdAt);
+    }
+
+    // Owner: an approved account whose allowlist entry also has owner == true.
+    // Only the Firebase console can write the allowlist, so nobody can grant
+    // this to themselves. No email address appears in this file.
+    function owner() {
+      return approved()
+        && get(/databases/$(database)/documents/allowlist/$(myEmail())).data.get('owner', false) == true;
+    }
+
+    // Vote page shape. The document id must be "night-" plus the vote date, so
+    // there is exactly one vote page per date (the Apps Script keys votes by
+    // that date). Rules cannot check each slug, so the site ignores any slug
+    // it does not recognize. These caps keep one document small.
+    function voteEventShape(d, id) {
+      return d.keys().hasAll(['eventId', 'title', 'picksMax', 'slugs', 'closed', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['eventId', 'title', 'picksMax', 'criteria', 'added', 'removed', 'slugs', 'closed', 'closesAt', 'createdAt', 'updatedAt'])
+        && d.eventId is string
+        && d.eventId.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && id == 'night-' + d.eventId
+        && d.title is string
+        && d.title.matches("^[A-Za-z0-9 .,!&:()'-]{1,40}$")
+        && d.picksMax is int
+        && d.picksMax >= 1
+        && d.picksMax <= 8
+        && d.slugs is list
+        && d.slugs.size() >= 1
+        && d.slugs.size() <= 400
+        && d.get('added', []) is list
+        && d.get('added', []).size() <= 400
+        && d.get('removed', []) is list
+        && d.get('removed', []).size() <= 400
+        && d.get('criteria', {}) is map
+        && d.get('criteria', {}).keys().hasOnly(['players', 'time', 'difficulty', 'kind', 'mechanic', 'best'])
+        && d.closed is bool
+        && (!('closesAt' in d)
+            || (d.closesAt is string && d.closesAt.matches('^20[2-9][0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$')))
+        && d.updatedAt == request.time;
     }
 
     // Allowlist: document id = the friend's email, lowercase. Field approved = true.
@@ -235,6 +274,28 @@ service cloud.firestore {
           && request.auth.uid != listUid
           && resource.data.claimerUid == request.auth.uid;
       }
+    }
+
+    // Vote pages for game nights. Anyone can read one page by its exact id,
+    // which is how guests open a share link without signing in. Nobody but the
+    // owner can list them. Only the owner can create or edit; edits keep the
+    // date (the Apps Script keys votes by it) and the original createdAt.
+    // There is no delete: closing a page is an edit (closed == true), because
+    // deleting a page would not clear its votes in the Apps Script sheet.
+    match /voteEvents/{eventDocId} {
+      allow get: if true;
+      allow list: if owner() && request.query.limit <= 100;
+
+      allow create: if owner()
+        && voteEventShape(request.resource.data, eventDocId)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if owner()
+        && voteEventShape(request.resource.data, eventDocId)
+        && request.resource.data.eventId == resource.data.eventId
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if false;
     }
 
     // Everything else: closed.

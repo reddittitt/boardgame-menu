@@ -36,7 +36,7 @@ const renderBody = html.slice(renderAt, html.indexOf("closeRulebookViewer", rend
 assert(renderBody.includes("applyUrlFilters()"), "render applies URL filters");
 assert(renderBody.indexOf("applyUrlFilters()") < renderBody.indexOf("ensureGroupRatings"), "filters are stored before the ratings fetch");
 assert(!renderBody.includes("Similar") && !renderBody.includes("similar"), "render does not wait on similar games");
-assert(sw.includes('var VERSION = "2026.11.21.100";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.101";'), "service worker version");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 assert(originAt > fetchAt && originAt < sw.indexOf("respondWith", fetchAt), "cross-origin fetch returns before other work");

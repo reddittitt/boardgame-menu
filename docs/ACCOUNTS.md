@@ -96,6 +96,44 @@ Cody publishes the rules, then imports a file named `stats-import.json` from the
 4. Do not commit that file, email it to a public list, or paste a token into chat.
 5. Do not enable Cloud Functions, Cloud Storage, or the Blaze plan.
 
+## Vote pages
+
+The site owner can build a game-night vote page at `#/vote-builder`. That address is not in the menu. Friends open the share link without signing in. The page is one Firestore document, `voteEvents/night-YYYY-MM-DD`, in the default database. The date in the id is the vote date, so there is one page per date. There is no delete. Closing a page sets `closed` to true. Deleting the document would leave its votes in the Apps Script sheet.
+
+Guests read that one document by its exact id. They do not sign in and they do not load the Firebase client. Nobody else can list the pages. Only an approved allowlist entry with `owner` set to true can create or edit one.
+
+- `eventId` is the vote date, `YYYY-MM-DD`. It matches the document id and does not change after the page is created.
+- `title` is 1 to 40 characters. Letters, digits, spaces, and `. , ! & : ( ) ' -` are allowed. The form starts as "Game Night".
+- `picksMax` is how many games one person can heart, from 1 to 8.
+- `slugs` is the frozen list of games, from 1 to 400. Guests use this list. They do not rebuild it from the filters, so a later catalog change does not add games.
+- `criteria`, `added`, and `removed` remember how the list was built. They are optional.
+- `closed` is the manual close.
+- `closesAt` is optional. It is an earlier Eastern Time close, `YYYY-MM-DDTHH:mm`.
+- `createdAt` and `updatedAt` are server timestamps.
+
+A page the repo already ships (the vacation picker, and the Sunday game night saved in `data/picker-vote.json`) is not stored here. Those stay in the repo.
+
+What the builder can do without an Apps Script change:
+
+| Wanted | What the builder does |
+| --- | --- |
+| Many pages | One page per date. A date already used by a Firestore page, a Game Day, the vacation date, or the Sunday game night is refused. |
+| Two pages on one date | Refused. The form names the next free date. |
+| Date range | Today through today plus 45 days, Eastern Time. |
+| Hearts per person | 1 to 8. More than 8 would need a per-date line in `VOTE_PICK_CAPS` and a script deploy, so the form does not offer it. |
+| Close time | The server closes the page at 2:00 PM ET on the date. The form can close it earlier. A later close would also move Game Day, so the form does not offer it. |
+| Manual close | `closed: true` shows "Voting has closed." and blocks Save. Results stay readable. Reopen works only while the server window is still open. |
+| Voter cap | 40 people per page. The form says so. The cap is fixed. |
+
+An earlier close is enforced in the browser. Someone determined can still send a vote to the server until 2:00 PM ET.
+
+Cody publishes the rules, then marks his own allowlist document as the owner. The Apps Script does not change.
+
+1. Firebase console, Firestore Database, Rules. Paste the full text of `docs/accounts/firestore.rules` and press Publish. Do not use Test mode. This only adds `voteEvents`. Every existing rule is unchanged. It is safe to publish before or after the site update.
+2. Firebase console, Firestore Database, Data, `allowlist`, the document whose id is the sign-in email in lowercase. Add field `owner`, type boolean, value true. The account must already be approved.
+3. Nothing to paste or redeploy in Apps Script.
+4. Open `https://bgquick.com/#/vote-builder`, sign in from the account button, and build a page.
+
 ## Admin tasks
 
 `docs/accounts/firestore.rules` is a copy. The Firebase console is the source of truth. Paste that file into Firestore rules and publish it before sign-in can succeed. Until those rules are published, the dialog says sign-in isn't switched on yet. The rest of the site is unchanged.
@@ -104,6 +142,7 @@ Cody publishes the rules, then imports a file named `stats-import.json` from the
 2. Add a person by creating an allowlist document. The document id is their email in lowercase. Set `approved` to true. `firstName` is optional.
 3. Open Authentication, then Users, to see who has signed in and may be waiting.
 4. To revoke access, set `approved` to false, or disable the account in Authentication.
+5. To allow vote pages, set `owner` to true on the owner's own allowlist document. Only the console can write that flag. The website cannot grant it.
 
 Shelves uses the same rules file. Until it is published, Shelves says it isn't switched on yet.
 

@@ -206,6 +206,21 @@ const v97Brief = v97Candidates.find(function (candidate) { return fs.existsSync(
 const statsBrief = "/cursor/stores/bot/briefs/accounts-firestore-stats.rules";
 const legacyBrief = "/cursor/stores/bot/briefs/accounts-firestore.rules";
 const briefRules = v97Brief || v95Brief || (fs.existsSync(statsBrief) ? statsBrief : legacyBrief);
+function matchBlock(text, header) {
+  const start = text.indexOf(header);
+  if (start < 0) return "";
+  let i = start + header.length;
+  while (i < text.length && text[i] !== "{") i += 1;
+  let depth = 0;
+  for (; i < text.length; i++) {
+    if (text[i] === "{") depth += 1;
+    else if (text[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return text.slice(start, i + 1);
+    }
+  }
+  return "";
+}
 if (fs.existsSync(briefRules)) {
   const normalize = function (text) {
     return text
@@ -214,7 +229,15 @@ if (fs.existsSync(briefRules)) {
       .replace("function claimShape(d)", "function claimShape(d, listUid)")
       .replace(/claimShape\(request\.resource\.data\)/g, "claimShape(request.resource.data, listUid)");
   };
-  assert(normalize(rules) === normalize(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap and the claimShape parameter");
+  const briefText = fs.readFileSync(briefRules, "utf8");
+  if (rules.includes("match /voteEvents/")) {
+    ["match /allowlist/{email}", "match /users/{uid}", "match /shelves/{uid}", "match /stats/{uid}", "match /giftLists/{uid}", "match /giftClaims/{listUid}"].forEach(function (header) {
+      if (!briefText.includes(header)) return;
+      assert(matchBlock(normalize(rules), header) === matchBlock(normalize(briefText), header), header + " differs from the brief");
+    });
+  } else {
+    assert(normalize(rules) === normalize(briefText), "rules differ from the brief copy beyond the custom cap and the claimShape parameter");
+  }
 }
 assert(rules.includes("d.custom.size() <= 200"), "custom cap is 200");
 assert(rules.startsWith("rules_version = '2'"), "rules version");
@@ -222,7 +245,8 @@ const lastAt = rules.lastIndexOf("match /");
 const last = rules.slice(lastAt);
 assert(last.startsWith("match /{document=**}"), "last match is the catch-all");
 assert(/allow read,\s*write:\s*if false;/.test(last), "catch-all is closed");
-assert(!/if\s+true\b/.test(rules), "rules contain if true");
+assert((rules.match(/allow get: if true;/g) || []).length === 1, "one public vote-page read");
+assert(!/if\s+true\b/.test(rules.replace("allow get: if true;", "")), "rules contain if true");
 const head = rules.slice(0, lastAt).replace(/allow read,\s*write:\s*if false;/g, "");
 assert(!/allow\s+read\b/.test(head), "allow read outside the catch-all");
 assert(!/allow\s+write\b/.test(head), "allow write outside the catch-all");
