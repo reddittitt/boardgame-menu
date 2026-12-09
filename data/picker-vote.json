@@ -13,7 +13,30 @@
         "minPlayers": 4,
         "maxMinutes": 60,
         "include": [],
-        "exclude": []
+        "exclude": [
+          "agent-avenue",
+          "archduke",
+          "blokus",
+          "brick-like-this",
+          "camel-up-the-card-game",
+          "century-golem-edition",
+          "cozy-stickerville",
+          "dutch-blitz",
+          "five-crowns",
+          "forest-shuffle",
+          "kingdomino-origins",
+          "money",
+          "monkey-palace",
+          "my-lil-everdell",
+          "mycelia",
+          "pandemic",
+          "rage",
+          "ravine",
+          "sequence",
+          "spot-it",
+          "ticket-to-ride-first-journey-u-s",
+          "unicorn-glitterluck-cloud-stacking"
+        ]
       }
     }
   }

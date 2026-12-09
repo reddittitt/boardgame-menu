@@ -67,7 +67,31 @@ assert(night.pool.difficulty === "easy", "pool difficulty");
 assert(night.pool.minPlayers === 4, "pool min players");
 assert(night.pool.maxMinutes === 60, "pool max minutes");
 assert(Array.isArray(night.pool.include) && night.pool.include.length === 0, "include starts empty");
-assert(Array.isArray(night.pool.exclude) && night.pool.exclude.length === 0, "exclude starts empty");
+const nightExclude = [
+  "agent-avenue",
+  "archduke",
+  "blokus",
+  "brick-like-this",
+  "camel-up-the-card-game",
+  "century-golem-edition",
+  "cozy-stickerville",
+  "dutch-blitz",
+  "five-crowns",
+  "forest-shuffle",
+  "kingdomino-origins",
+  "money",
+  "monkey-palace",
+  "my-lil-everdell",
+  "mycelia",
+  "pandemic",
+  "rage",
+  "ravine",
+  "sequence",
+  "spot-it",
+  "ticket-to-ride-first-journey-u-s",
+  "unicorn-glitterluck-cloud-stacking"
+];
+assert(JSON.stringify(night.pool.exclude) === JSON.stringify(nightExclude), "game night exclude " + JSON.stringify(night.pool.exclude));
 assert(!JSON.stringify(pickerVote).includes("script.google.com"), "config does not copy the endpoint");
 
 Object.keys(pickerVote.events).forEach(function (key) {
@@ -185,6 +209,7 @@ const vacationOwned = Object.keys(games).filter(function (slug) {
 assert(vacationCount === vacationOwned.length, "vacationAllowSlug drifted " + vacationCount + " vs " + vacationOwned.length);
 assert(vacationCount === 168, "vacation pool " + vacationCount);
 assert(api.vacationAllowSlug("spot-it") === false, "Spot it stays off the vacation list");
+assert(api.vacationAllowSlug("pandemic") === true, "Pandemic stays on the vacation list");
 assert(api.vacationAllowSlug("catan") === true, "Catan stays on the vacation list");
 assert(api.vacationAllowSlug("gloomhaven") === false, "an unowned game stays off the vacation list");
 
@@ -230,9 +255,16 @@ pooled.forEach(function (game) {
   assert(minutes && minutes.max <= 60, game.slug + " time");
 });
 
-["codenames", "just-one", "azul", "spot-it", "pandemic", "ticket-to-ride"].forEach(function (slug) {
+["codenames", "just-one", "azul", "ticket-to-ride"].forEach(function (slug) {
   assert(api.pickEventPool(games[slug], cfg) === true, slug + " should be in the pool");
 });
+nightExclude.forEach(function (slug) {
+  const game = games[slug];
+  assert(game, "missing excluded game " + slug);
+  assert(api.pickEventPool(game, cfg) === false, slug + " is still in the game night pool");
+  assert(!pooled.some(function (row) { return row.slug === slug; }), slug + " was counted in the pool");
+});
+assert(pooled.length === 74, "game night pool " + pooled.length);
 ["catan", "jaipur", "brass-pittsburgh", "growing-grounds", "radlands", "gloomhaven"].forEach(function (slug) {
   assert(games[slug], "missing fixture " + slug);
   assert(api.pickEventPool(games[slug], cfg) === false, slug + " should be out of the pool");
