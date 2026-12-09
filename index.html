@@ -191162,6 +191162,7 @@
 <script defer src="./shelves.js"></script>
 <script defer src="./stats.js"></script>
 <script defer src="./gifts.js"></script>
+<script defer src="./vote-builder.js"></script>
 <script>
 (function() {
   /* --- Installed-app updates and offline saves --- */
@@ -202839,6 +202840,9 @@
     if ((pieces[0] || "").toLowerCase() === "gifts") {
       return { route: "gifts", giftUid: pieces[1] || "" };
     }
+    if ((pieces[0] || "").toLowerCase() === "vote-builder") {
+      return { route: "vote-builder" };
+    }
     if ((pieces[0] || "").toLowerCase() === "pick") {
       if ((pieces[1] || "").toLowerCase() === "results") {
         return { route: "pick-results", pickQuery: params };
@@ -203966,6 +203970,29 @@
   ];
   var PICK_KIND_LABEL = {};
   PICK_KIND_ROWS.forEach(function (row) { PICK_KIND_LABEL[row[0]] = row[1]; });
+  var PICK_PLAYER_ROWS = [
+    ["", "Any", "Any player count"],
+    ["1", "1", "1 player"],
+    ["2", "2", "2 players"],
+    ["3", "3", "3 players"],
+    ["4", "4", "4 players"],
+    ["5", "5", "5 players"],
+    ["6", "6", "6 players"],
+    ["7", "7+", "7 or more players"]
+  ];
+  var PICK_TIME_ROWS = [
+    ["", "Any", "Any play time"],
+    ["under30", "Under 30 min", "Under 30 minutes"],
+    ["30-60", "About an hour (30\u201360)", "About an hour, 30 to 60 minutes"],
+    ["60-120", "Longer (1\u20132 hours)", "Longer, 1 to 2 hours"],
+    ["120", "Long (2+ hours)", "Long, 2 or more hours"]
+  ];
+  var PICK_DIFFICULTY_ROWS = [
+    ["", "Any", "Any difficulty"],
+    ["easy", "Easy", "Easy"],
+    ["medium", "Medium", "Medium"],
+    ["heavy", "Heavy", "Heavy"]
+  ];
 
   function pickerDifficulty(game) {
     var band = weightBand(game && game.weight);
@@ -204476,6 +204503,17 @@
     if (state.mechanic && pickFacetFit(game, "mechanic", state) !== "match") return false;
     return true;
   }
+  function pickCriteriaMatch(game, criteria) {
+    criteria = criteria || {};
+    if (!ownersHitPlay(game, ["Cody"])) return false;
+    if (criteria.players && pickFacetFit(game, "players", criteria) !== "match") return false;
+    if (criteria.best && criteria.players && pickFacetFit(game, "best", criteria) !== "match") return false;
+    if (criteria.time && pickFacetFit(game, "time", criteria) !== "match") return false;
+    if (criteria.difficulty && pickFacetFit(game, "difficulty", criteria) !== "match") return false;
+    if (criteria.kind && pickFacetFit(game, "kind", criteria) !== "match") return false;
+    if (criteria.mechanic && pickFacetFit(game, "mechanic", criteria) !== "match") return false;
+    return true;
+  }
   function pickByName(a, b) {
     return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
   }
@@ -204691,7 +204729,7 @@
   }
   function readPickState(params) {
     params = params || new URLSearchParams();
-    var eventKey = knownVoteEvent(requestedVoteEvent(params));
+    var eventKey = voteEventKey(requestedVoteEvent(params));
     var whoSource = params.has("who") ? params.get("who") : (params.has("owner") ? params.get("owner") : null);
     var who = whoSource == null ? ["Cody"] : cleanWho(whoSource);
     if (!who.length) who = ["Cody"];
@@ -204746,6 +204784,10 @@
     open: false,
     closesAt: "",
     closesLabel: "",
+    forceClosed: false,
+    pageClosesAt: "",
+    serverClosesAt: "",
+    serverOpen: false,
     votes: [],
     saving: false,
     updatedAt: 0,
@@ -204790,15 +204832,33 @@
     return key;
   }
 
+  function nightVoteKey(raw) {
+    var key = String(raw || "").trim().toLowerCase();
+    if (!key || knownVoteEvent(key)) return "";
+    if (!/^night-\d{4}-\d{2}-\d{2}$/.test(key)) return "";
+    return key;
+  }
+
+  function voteEventKey(raw) {
+    return knownVoteEvent(raw) || nightVoteKey(raw);
+  }
+
   function eventCfgFor(key) {
-    if (!key || !vacCfg || !vacCfg.events) return null;
-    var cfg = vacCfg.events[key];
-    return cfg && typeof cfg === "object" ? cfg : null;
+    if (!key) return null;
+    if (vacCfg && vacCfg.events && Object.prototype.hasOwnProperty.call(vacCfg.events, key)) {
+      var cfg = vacCfg.events[key];
+      return cfg && typeof cfg === "object" ? cfg : null;
+    }
+    if (remotePages[key]) return remotePages[key];
+    return null;
   }
 
   function pickEventPool(game, cfg) {
     if (!game || !cfg || !cfg.pool) return false;
     var pool = cfg.pool;
+    if (Array.isArray(pool.slugs)) {
+      return pool.slugs.indexOf(game.slug) !== -1 && ownersHitPlay(game, ["Cody"]);
+    }
     var owner = pool.owner ? String(pool.owner) : "";
     if (!owner || !ownersHitPlay(game, [owner])) return false;
     var exclude = Array.isArray(pool.exclude) ? pool.exclude : [];
@@ -204856,7 +204916,8 @@
   }
 
   function vacationVotingOver() {
-    if (!vac.votesReady) return false;
+    if (vac.forceClosed) return true;
+    if (!vac.votesReady) return vacationClockClosed();
     if (!vac.open) return true;
     return vacationClockClosed();
   }
@@ -204951,7 +205012,7 @@
     var closedEl = document.getElementById("pick-vote-closed");
     if (closedEl) {
       closedEl.hidden = !over;
-      if (over) closedEl.textContent = vacationClosedLabel();
+      if (over) closedEl.textContent = vac.forceClosed ? "Voting has closed." : vacationClosedLabel();
     }
     var save = document.getElementById("pick-save");
     var n = vacationPicksFrom(vacDraft).length;
@@ -204975,10 +205036,15 @@
 
   function applyVacationPayload(result) {
     vac.votes = (result && result.votes ? result.votes : []).map(copyVacVote);
-    vac.open = !!(result && result.open);
-    vac.closesAt = result && result.closesAt ? String(result.closesAt) : "";
-    vac.closesLabel = result && result.closesLabel ? String(result.closesLabel) : "";
+    vac.serverClosesAt = result && result.closesAt ? String(result.closesAt) : "";
+    vac.serverOpen = !!(result && result.open);
+    vac.closesAt = earlierEt(vac.serverClosesAt, vac.pageClosesAt);
+    var pageEarlier = vac.pageClosesAt && vac.closesAt === vac.pageClosesAt && vac.pageClosesAt !== vac.serverClosesAt;
+    if (pageEarlier) vac.closesLabel = formatEtClock(vac.pageClosesAt);
+    else vac.closesLabel = result && result.closesLabel ? String(result.closesLabel) : "";
     vac.votesReady = true;
+    if (vac.forceClosed) vac.open = false;
+    else vac.open = vac.serverOpen;
     if (vacationClockClosed()) vac.open = false;
   }
 
@@ -204994,6 +205060,9 @@
   var vacCfg = null;
   var vacDays = null;
   var vacActiveKey = null;
+  var remotePages = {};
+  var remoteHiddenAt = 0;
+  var voteCorePromise = null;
   var vacWantKey = "";
   var vacConfigFlight = null;
 
@@ -205007,6 +205076,10 @@
     vac.open = false;
     vac.closesAt = "";
     vac.closesLabel = "";
+    vac.forceClosed = false;
+    vac.pageClosesAt = "";
+    vac.serverClosesAt = "";
+    vac.serverOpen = false;
     vac.updatedAt = 0;
     vac.status = "";
     vac.pollNote = "";
@@ -205015,13 +205088,69 @@
     vac.saving = false;
   }
 
-  function activateVoteEvent(key) {
+  function earlierEt(a, b) {
+    var api = vacationApi();
+    var wall = api && api.etWallMillis;
+    var left = String(a || "");
+    var right = String(b || "");
+    if (typeof wall !== "function") return left || right;
+    var lm = left ? wall(left) : NaN;
+    var rm = right ? wall(right) : NaN;
+    var lok = lm === lm;
+    var rok = rm === rm;
+    if (lok && rok) return lm <= rm ? left : right;
+    if (lok) return left;
+    if (rok) return right;
+    return left || right;
+  }
+
+  function formatEtClock(wall) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(wall || ""));
+    if (!match) return "";
+    var hour = Number(match[4]);
+    var minute = match[5];
+    var ap = hour >= 12 ? "PM" : "AM";
+    var h12 = hour % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + ":" + minute + " " + ap + " ET";
+  }
+
+  function applyPageClose(src) {
+    vac.forceClosed = !!(src && src.closed);
+    vac.pageClosesAt = src && src.closesAt ? String(src.closesAt) : "";
+    vac.closesAt = earlierEt(vac.serverClosesAt, vac.pageClosesAt);
+    var pageEarlier = vac.pageClosesAt && vac.closesAt === vac.pageClosesAt && vac.pageClosesAt !== String(vac.serverClosesAt || "");
+    if (pageEarlier) vac.closesLabel = formatEtClock(vac.pageClosesAt);
+    if (vac.forceClosed) vac.open = false;
+    else if (vacationClockClosed()) vac.open = false;
+    else if (vac.votesReady) vac.open = !!vac.serverOpen;
+  }
+
+  function syncRemoteHeading(key) {
+    if (!remotePages[key]) return;
+    var title = pickEventTitle(key);
+    var onResults = !!document.getElementById("pick-results");
+    document.title = (onResults ? title + " results" : title) + " \u00b7 Board Game Quick";
+    var heading = document.querySelector(onResults ? "#pick-results h2.title" : "#pick-page h2.title");
+    if (heading) heading.textContent = onResults ? title + " results" : title;
+    var lead = document.getElementById("pick-lead");
+    if (lead && !onResults) lead.textContent = pickEventLead(key);
+  }
+
+  function activateVoteEvent(key, refresh) {
     key = key || "";
     if (!vacCfg) return;
     var src = key ? eventCfgFor(key) : vacCfg;
     if (!src) return;
+    if (!refresh && vacActiveKey !== null && vacActiveKey === key && vac.configReady) {
+      if (remotePages[key]) {
+        applyPageClose(src);
+        syncRemoteHeading(key);
+        syncVacationChrome();
+      }
+      return;
+    }
     if (vacActiveKey !== null && vacActiveKey !== key) resetVoteFlight("switch");
-    else if (vacActiveKey === key && vac.configReady) return;
     vac.eventId = src.eventId ? String(src.eventId).trim() : "";
     var max = Number(src.picksMax);
     if (isFinite(max) && max >= 1) vac.picksMax = Math.floor(max);
@@ -205035,8 +205164,13 @@
     }
     vac.blocked = blocked;
     vac.endpoint = blocked ? "" : (vacDays && vacDays.endpoint ? String(vacDays.endpoint).trim() : "");
+    applyPageClose(src);
     vac.configReady = true;
     vacActiveKey = key;
+    if (refresh) {
+      syncRemoteHeading(key);
+      syncVacationChrome();
+    }
   }
 
   function loadVoteSources() {
@@ -205289,10 +205423,14 @@
   function onVacationVisibility() {
     if (!document.getElementById("pick-page") && !document.getElementById("pick-results")) return;
     if (!documentVisible()) {
+      if (!remoteHiddenAt) remoteHiddenAt = Date.now();
       clearVacTimer("timer");
       clearVacTimer("closeTimer");
       return;
     }
+    var hiddenFor = remoteHiddenAt ? Date.now() - remoteHiddenAt : 0;
+    remoteHiddenAt = 0;
+    if (hiddenFor > 60000 && nightVoteKey(vacActiveKey)) refreshRemoteVotePage(vacActiveKey);
     refreshBecauseShown();
   }
 
@@ -205524,6 +205662,84 @@
     if (count === 1) return "1 game you'd like";
     return count + " games you'd like";
   }
+  function loadVoteCore() {
+    if (voteCorePromise) return voteCorePromise;
+    voteCorePromise = Promise.all([
+      import("./vote-events-core.mjs"),
+      import("./auth-config.mjs")
+    ]).then(function (mods) {
+      return {
+        core: mods[0],
+        apiKey: mods[1].FIREBASE_CONFIG && mods[1].FIREBASE_CONFIG.apiKey,
+        projectId: mods[1].FIREBASE_CONFIG && mods[1].FIREBASE_CONFIG.projectId
+      };
+    });
+    return voteCorePromise;
+  }
+
+  function loadRemoteVotePage(key) {
+    if (!nightVoteKey(key)) return Promise.resolve({ status: "missing" });
+    return loadVoteCore().then(function (mods) {
+      var url = mods.core.firestoreRestUrl(mods.projectId, mods.apiKey, key);
+      if (!url) return { status: "missing" };
+      return pickerFetch(url, { cache: "no-store" }).then(function (res) {
+        if (res && res.status === 404) return { status: "missing" };
+        if (!res || !res.ok) return { status: "error" };
+        return res.json().then(function (body) {
+          var decoded = mods.core.decodeFirestoreRest(body);
+          var cfg = mods.core.guestConfig(decoded, key);
+          if (!cfg) return { status: "error" };
+          remotePages[key] = cfg;
+          return { status: "ok", cfg: cfg };
+        }, function () { return { status: "error" }; });
+      }, function () { return { status: "error" }; });
+    }, function () { return { status: "error" }; });
+  }
+
+  function refreshRemoteVotePage(key) {
+    var gen = vacGen;
+    loadRemoteVotePage(key).then(function (result) {
+      if (gen !== vacGen || vacActiveKey !== key) return;
+      if (result.status === "missing") {
+        delete remotePages[key];
+        forgetRemotePage();
+        renderInactivePick();
+        return;
+      }
+      if (result.status !== "ok") return;
+      activateVoteEvent(key, true);
+    });
+  }
+
+  function forgetRemotePage() {
+    resetVoteFlight("missing");
+    vacActiveKey = "";
+    vac.eventId = "";
+    vac.endpoint = "";
+    vac.configReady = false;
+  }
+
+  function renderVoteLoadError() {
+    resetVoteFlight("remote-error");
+    vacActiveKey = "";
+    vac.eventId = "";
+    vac.endpoint = "";
+    vac.configReady = false;
+    stopVacationPolling("remote-error");
+    document.title = "Board Game Quick";
+    appEl.innerHTML =
+      '<article class="pick-page" id="pick-page">' +
+        '<p class="pick-lead">Couldn\'t load this vote page. Check your connection and try again.</p>' +
+        '<p><a href="' + escapeHtml(window.location.hash || "#/pick") + '" id="pick-vote-retry">Try again</a></p>' +
+        '<p class="page-back"><a href="#/">All games</a></p>' +
+      "</article>";
+    var retry = document.getElementById("pick-vote-retry");
+    if (retry) retry.addEventListener("click", function (event) {
+      event.preventDefault();
+      render();
+    });
+  }
+
   function renderPickLoading() {
     document.title = "Board Game Quick";
     appEl.innerHTML = '<article class="pick-page" id="pick-page"><p class="pick-lead">Loading\u2026</p></article>';
@@ -205537,7 +205753,8 @@
         '<p class="page-back"><a href="#/">All games</a></p>' +
       "</article>";
   }
-  function renderPicker(params) {
+  function renderPicker(params, opts) {
+    opts = opts || {};
     var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
@@ -205555,11 +205772,34 @@
       });
       return;
     }
-    if (rawEvent && !knownVoteEvent(rawEvent)) {
+    var jsonKey = knownVoteEvent(rawEvent);
+    var remoteKey = jsonKey ? "" : nightVoteKey(rawEvent);
+    if (rawEvent && !jsonKey && !remoteKey) {
       renderInactivePick();
       return;
     }
-    var eventKey = knownVoteEvent(rawEvent);
+    if (remoteKey && !opts.pageReady) {
+      renderPickLoading();
+      var startedRemote = remoteKey;
+      loadRemoteVotePage(startedRemote).then(function (result) {
+        if (epoch !== pickerEpoch) return;
+        var now = parseRequest();
+        if (now.route !== "pick" || nightVoteKey(requestedVoteEvent(now.pickQuery)) !== startedRemote) return;
+        if (result.status === "missing") {
+          delete remotePages[startedRemote];
+          forgetRemotePage();
+          renderInactivePick();
+          return;
+        }
+        if (result.status !== "ok") {
+          renderVoteLoadError();
+          return;
+        }
+        renderPicker(now.pickQuery, { pageReady: true });
+      });
+      return;
+    }
+    var eventKey = jsonKey || remoteKey;
     vacWantKey = eventKey;
     if (vacCfg) activateVoteEvent(eventKey);
     var state = readPickState(params);
@@ -205615,29 +205855,9 @@
     var whoChips = OWNER_NAMES.map(function (name) {
       return pickChip("who", name, name, name + "\u2019s games", state.who.indexOf(name) !== -1);
     }).join("");
-    var playerRows = [
-      ["", "Any", "Any player count"],
-      ["1", "1", "1 player"],
-      ["2", "2", "2 players"],
-      ["3", "3", "3 players"],
-      ["4", "4", "4 players"],
-      ["5", "5", "5 players"],
-      ["6", "6", "6 players"],
-      ["7", "7+", "7 or more players"]
-    ];
-    var timeRows = [
-      ["", "Any", "Any play time"],
-      ["under30", "Under 30 min", "Under 30 minutes"],
-      ["30-60", "About an hour (30\u201360)", "About an hour, 30 to 60 minutes"],
-      ["60-120", "Longer (1\u20132 hours)", "Longer, 1 to 2 hours"],
-      ["120", "Long (2+ hours)", "Long, 2 or more hours"]
-    ];
-    var difficultyRows = [
-      ["", "Any", "Any difficulty"],
-      ["easy", "Easy", "Easy"],
-      ["medium", "Medium", "Medium"],
-      ["heavy", "Heavy", "Heavy"]
-    ];
+    var playerRows = PICK_PLAYER_ROWS;
+    var timeRows = PICK_TIME_ROWS;
+    var difficultyRows = PICK_DIFFICULTY_ROWS;
     function rows(facet, list) {
       return list.map(function (row) {
         return pickChip(facet, row[0], row[1], row[2], (state[facet] || "") === row[0]);
@@ -205843,7 +206063,8 @@
       armVacationPolling();
     });
   }
-  function renderPickResults(params) {
+  function renderPickResults(params, opts) {
+    opts = opts || {};
     var epoch = ++pickerEpoch;
     detailSlug = "";
     clearGameAccent();
@@ -205862,21 +206083,50 @@
       });
       return;
     }
-    if (rawEvent && !knownVoteEvent(rawEvent)) {
+    var jsonKey = knownVoteEvent(rawEvent);
+    var remoteKey = jsonKey ? "" : nightVoteKey(rawEvent);
+    if (rawEvent && !jsonKey && !remoteKey) {
       renderInactivePick();
       return;
     }
-    var eventKey = knownVoteEvent(rawEvent);
+    if (remoteKey && !opts.pageReady) {
+      renderPickLoading();
+      var startedRemote = remoteKey;
+      loadRemoteVotePage(startedRemote).then(function (result) {
+        if (epoch !== pickerEpoch) return;
+        var now = parseRequest();
+        if (now.route !== "pick-results" || nightVoteKey(requestedVoteEvent(now.pickQuery)) !== startedRemote) return;
+        if (result.status === "missing") {
+          delete remotePages[startedRemote];
+          forgetRemotePage();
+          renderInactivePick();
+          return;
+        }
+        if (result.status !== "ok") {
+          renderVoteLoadError();
+          return;
+        }
+        renderPickResults(now.pickQuery, { pageReady: true });
+      });
+      return;
+    }
+    var eventKey = jsonKey || remoteKey;
     vacWantKey = eventKey;
     if (vacCfg) activateVoteEvent(eventKey);
-    document.title = (eventKey ? "Game night results" : "Vote results") + " \u00b7 Board Game Quick";
+    var resultsTitle = "Vote results";
+    if (remotePages[eventKey]) {
+      resultsTitle = pickEventTitle(eventKey) + " results";
+      document.title = resultsTitle + " \u00b7 Board Game Quick";
+    } else {
+      document.title = (eventKey ? "Game night results" : "Vote results") + " \u00b7 Board Game Quick";
+    }
     var who = eventKey ? ["Cody"] : cleanWho(params.get("who") || "");
     if (!who.length) who = ["Cody"];
     var backHref = pickBackHref(who, eventKey);
     appEl.innerHTML =
       '<article class="pick-results" id="pick-results">' +
         '<p class="page-back"><a class="back-link" href="' + escapeHtml(backHref) + '">\u2190 Find a game</a></p>' +
-        '<h2 class="title">Vote results</h2>' +
+        '<h2 class="title">' + escapeHtml(resultsTitle) + "</h2>" +
         '<p id="pick-vote-final" hidden>Final</p>' +
         '<p id="pick-vote-closed" hidden></p>' +
         '<p class="pick-results-note" id="pick-results-note">Hearts from everyone who saved.</p>' +
@@ -206007,6 +206257,7 @@
     if (route === "shelves") return "shelves";
     if (route === "stats") return "stats";
     if (route === "gifts") return "gifts";
+    if (route === "vote-builder") return "vote-builder";
     if (route === "detail") return "game";
     if (route === "teach") return "teach";
     return "home";
@@ -206185,6 +206436,31 @@
         });
       } else if (appEl) {
         appEl.textContent = "Gift lists did not load. Refresh and try again.";
+      }
+      requestAnimationFrame(scrollPageToTop);
+    } else if (parsed.route === "vote-builder") {
+      scrollPageToTop();
+      document.title = "Vote builder \u00b7 Board Game Quick";
+      if (window.BGQVoteBuilder && typeof window.BGQVoteBuilder.render === "function") {
+        window.BGQVoteBuilder.render({
+          appEl: appEl,
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          coverUrl: coverUrl,
+          gameHref: function (slug) { return gamePath(slug); },
+          kindRows: PICK_KIND_ROWS,
+          playerRows: PICK_PLAYER_ROWS,
+          timeRows: PICK_TIME_ROWS,
+          difficultyRows: PICK_DIFFICULTY_ROWS,
+          mechanicRows: pickerMechanicLabels().map(function (label) {
+            return [mechanicSlug(label), label];
+          }),
+          matches: pickCriteriaMatch,
+          etWallMillis: function (wall) {
+            return window.GameDayVotes && window.GameDayVotes.etWallMillis ? window.GameDayVotes.etWallMillis(wall) : NaN;
+          }
+        });
+      } else if (appEl) {
+        appEl.textContent = "The vote builder did not load. Refresh and try again.";
       }
       requestAnimationFrame(scrollPageToTop);
     } else if (parsed.route === "bags") {

@@ -101,7 +101,7 @@ Object.keys(pickerVote.events).forEach(function (key) {
   assert(!dayIds.has(row.eventId), key + " is a game day");
 });
 
-const names = ["blankFacet", "playerSpan", "countIncluded", "playMinutes", "weightBand", "pickerDifficulty", "pickPlayersBox", "pickVacationEligible", "pickEventPool", "eventCfgFor", "vacationAllowSlug", "knownVoteEvent", "requestedVoteEvent", "pickDraftStorageKey", "pickHref", "pickWhoQuery", "pickResultsHref", "pickBackHref"];
+const names = ["blankFacet", "playerSpan", "countIncluded", "playMinutes", "timeHits", "weightBand", "pickerDifficulty", "pickPlayersBox", "pickVacationEligible", "pickEventPool", "eventCfgFor", "vacationAllowSlug", "knownVoteEvent", "requestedVoteEvent", "pickDraftStorageKey", "pickHref", "pickWhoQuery", "pickResultsHref", "pickBackHref", "mechanicSlug", "pickBestCounts", "pickBestText", "pickBestFit", "pickFacetFit", "textHits", "pickListEligible", "pickMatches", "pickCriteriaMatch"];
 const extracted = names.map(function (name) { return extract(html, name); }).join("\n");
 const excludeBlock = html.match(/var PICK_CODY_VACATION_EXCLUDE = \{([\s\S]*?)\};/);
 assert(excludeBlock, "vacation exclude list");
@@ -137,6 +137,7 @@ const api = new Function("DATA", "games", "excludeSlugs", "pickerVote", extracte
   excludeSlugs.forEach(function (slug) { PICK_CODY_VACATION_EXCLUDE[slug] = 1; });
   var vacCfg = pickerVote;
   var vacActiveKey = "";
+  var remotePages = {};
   function playOwners(game) {
     var owners = game && Array.isArray(game.owners) ? game.owners.slice() : [];
     if (game && game.preordered) return owners.filter(function (name) { return name !== "Cody"; });
@@ -173,13 +174,16 @@ const api = new Function("DATA", "games", "excludeSlugs", "pickerVote", extracte
     countIncluded: countIncluded,
     playMinutes: playMinutes,
     pickPlayersBox: pickPlayersBox,
-    ownersHitPlay: ownersHitPlay
+    ownersHitPlay: ownersHitPlay,
+    pickMatches: pickMatches,
+    pickCriteriaMatch: pickCriteriaMatch
   };
 `)(games, games, excludeSlugs, pickerVote);
 
 assert(api.knownVoteEvent("sunday-dec13") === "sunday-dec13", "known key");
 assert(api.knownVoteEvent("Sunday-Dec13") === "sunday-dec13", "known key ignores case");
 assert(api.knownVoteEvent("not-a-night") === "", "unknown key is not an event");
+assert(api.knownVoteEvent("night-2026-12-20") === "", "a firestore key is not a json event");
 assert(api.knownVoteEvent("2026-12-13") === "", "a raw date is not a key");
 assert(api.requestedVoteEvent(new URLSearchParams("event=Sunday-Dec13")) === "sunday-dec13", "event param");
 assert(api.requestedVoteEvent(new URLSearchParams("who=cody")) === "", "vacation has no event param");
@@ -292,6 +296,52 @@ const nightNames = pooled.map(function (game) { return game.name; }).sort(functi
 const notMine = pooled.filter(function (game) { return game.mine !== true; }).map(function (game) { return game.name; });
 console.log("game night pool " + pooled.length + (notMine.length ? "; Cody-played without mine=true: " + notMine.join(", ") : ""));
 console.log(nightNames.join("; "));
+
+assert(api.pickEventPool(games.azul, { pool: { slugs: ["azul"] } }) === true, "slug pool keeps a known owned game");
+assert(api.pickEventPool(games.catan, { pool: { slugs: ["azul"] } }) === false, "slug pool drops a game that is not listed");
+assert(api.pickEventPool(games.gloomhaven, { pool: { slugs: ["gloomhaven"] } }) === false, "slug pool still drops a game you do not own");
+
+const facetValues = {
+  players: ["", "2", "4", "7"],
+  time: ["", "under30", "30-60", "120"],
+  difficulty: ["", "easy", "medium", "heavy"],
+  kind: ["", "party", "strategy", "card"],
+  mechanic: ["", "deck-building", "worker-placement"]
+};
+const sample = Object.keys(games).filter(function (slug) {
+  return excludeSlugs.indexOf(slug) === -1;
+}).slice(0, 40);
+let rng = 1;
+function nextRand() {
+  rng = (rng * 1664525 + 1013904223) >>> 0;
+  return rng / 4294967296;
+}
+for (let n = 0; n < 12; n++) {
+  const state = {
+    who: ["Cody"],
+    event: "",
+    players: facetValues.players[Math.floor(nextRand() * facetValues.players.length)],
+    time: facetValues.time[Math.floor(nextRand() * facetValues.time.length)],
+    difficulty: facetValues.difficulty[Math.floor(nextRand() * facetValues.difficulty.length)],
+    kind: facetValues.kind[Math.floor(nextRand() * facetValues.kind.length)],
+    mechanic: facetValues.mechanic[Math.floor(nextRand() * facetValues.mechanic.length)],
+    q: "",
+    best: false
+  };
+  if (state.players && nextRand() > 0.5) state.best = true;
+  const criteria = {
+    players: state.players,
+    best: state.best,
+    time: state.time,
+    difficulty: state.difficulty,
+    kind: state.kind,
+    mechanic: state.mechanic
+  };
+  sample.forEach(function (slug) {
+    const game = games[slug];
+    assert(api.pickCriteriaMatch(game, criteria) === api.pickMatches(game, state), "criteria match drifted for " + slug);
+  });
+}
 
 if (failures.length) {
   console.error(failures.join("\n"));

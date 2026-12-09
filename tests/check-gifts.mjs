@@ -127,7 +127,12 @@ for (const header of ["match /allowlist/{email}", "match /users/{uid}", "match /
 }
 assert(between(rules, "function shelfName()", "function shelfShape(") === between(previous, "function shelfName()", "function shelfShape("), "shelfName changed");
 assert(between(rules, "function shelfShape(", "function statsShape(") === between(previous, "function shelfShape(", "function statsShape("), "shelfShape changed");
-assert(between(rules, "function statsShape(", "match /allowlist/") === between(previous, "function statsShape(", "match /allowlist/"), "statsShape changed");
+function shapeFn(text) {
+  const start = text.indexOf("function statsShape(");
+  const next = text.indexOf("\n    // ", start + 1);
+  return text.slice(start, next);
+}
+assert(shapeFn(rules) === shapeFn(previous), "statsShape changed");
 assert(rules.includes("validFirstName(entry.firstName)"), "blank allowlist firstName fallback");
 const stats = matchBlock(rules, "match /stats/{uid}");
 assert(stats.includes("allow get: if approved() && request.auth.uid == uid;"), "stats owner get");
@@ -142,7 +147,7 @@ assert(/match \/giftClaims\/\{listUid\} \{\s*allow read, write: if false;/.test(
 assert(rules.includes("function claimShape(d, listUid)"), "claimShape takes the list id");
 assert(!/function claimShape\(d\)/.test(rules), "claimShape does not read listUid from outside the match");
 assert((rules.match(/claimShape\(request\.resource\.data, listUid\)/g) || []).length === 2, "both claim writes pass listUid");
-assert(rules.includes("VERSION 2026.11.21.97"), "rules header version");
+assert(rules.includes("VERSION 2026.11.21.101"), "rules header version");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
 
 const giftsJs = read("gifts.js");

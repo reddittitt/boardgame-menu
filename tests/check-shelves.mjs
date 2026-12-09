@@ -246,7 +246,15 @@ function rulesCapNormalized(text) {
     .replace(/claimShape\(request\.resource\.data\)/g, "claimShape(request.resource.data, listUid)");
 }
 if (fs.existsSync(briefRules)) {
-  assert(rulesCapNormalized(rules) === rulesCapNormalized(fs.readFileSync(briefRules, "utf8")), "rules differ from the brief copy beyond the custom cap");
+  const briefText = fs.readFileSync(briefRules, "utf8");
+  if (rules.includes("match /voteEvents/")) {
+    ["match /allowlist/{email}", "match /users/{uid}", "match /shelves/{uid}", "match /stats/{uid}", "match /giftLists/{uid}", "match /giftClaims/{listUid}"].forEach(function (header) {
+      if (!briefText.includes(header)) return;
+      assert(matchBlock(rulesCapNormalized(rules), header) === matchBlock(rulesCapNormalized(briefText), header), header + " differs from the brief");
+    });
+  } else {
+    assert(rulesCapNormalized(rules) === rulesCapNormalized(briefText), "rules differ from the brief copy beyond the custom cap");
+  }
 }
 assert(rules.includes("d.custom.size() <= 200"), "custom cap is 200");
 assert(!rules.includes("d.custom.size() <= 40"), "old custom cap");
@@ -259,7 +267,8 @@ const beforeCatchAll = rules.slice(0, rules.lastIndexOf("match /")).replace(/all
 assert(!/allow\s+write\b/.test(beforeCatchAll), "allow write");
 assert(!/allow\s+read\b/.test(beforeCatchAll), "allow read");
 assert(!/delete:\s*if\s+true/.test(rules), "delete true");
-assert(!/\bif\s+true\b/.test(rules), "if true");
+assert((rules.match(/allow get: if true;/g) || []).length === 1, "one public vote-page read");
+assert(!/\bif\s+true\b/.test(rules.replace("allow get: if true;", "")), "if true");
 assert(shelvesBlock.includes("allow create: if approved()"), "create approved");
 assert(shelvesBlock.includes("allow update: if approved()"), "update approved");
 assert((shelvesBlock.match(/request\.auth\.uid == uid/g) || []).length >= 2, "shelf uid");

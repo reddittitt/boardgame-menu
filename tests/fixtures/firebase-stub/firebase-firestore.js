@@ -7,6 +7,7 @@ function root() {
   if (!stub.stats || typeof stub.stats !== "object") stub.stats = {};
   if (!stub.giftLists || typeof stub.giftLists !== "object") stub.giftLists = {};
   if (!stub.giftClaims || typeof stub.giftClaims !== "object") stub.giftClaims = {};
+  if (!stub.voteEvents || typeof stub.voteEvents !== "object") stub.voteEvents = {};
   return stub;
 }
 
@@ -93,19 +94,34 @@ export function limit(count) {
   return { type: "limit", limit: count };
 }
 
+export function orderBy(field, direction) {
+  return { type: "orderBy", field: field, direction: direction || "asc" };
+}
+
 export function query(col) {
   var lim = null;
+  var orderField = "";
+  var orderDir = "";
   var i;
   for (i = 1; i < arguments.length; i++) {
     if (arguments[i] && arguments[i].type === "limit") lim = arguments[i].limit;
+    if (arguments[i] && arguments[i].type === "orderBy") {
+      orderField = arguments[i].field || "";
+      orderDir = arguments[i].direction || "asc";
+    }
   }
-  return {
+  var ref = {
     type: "query",
     name: col && col.name,
     limit: lim,
     parentId: col && col.parentId,
     sub: col && col.sub
   };
+  if (orderField) {
+    ref.orderField = orderField;
+    ref.orderDir = orderDir;
+  }
+  return ref;
 }
 
 export function doc(db, col, id) {
@@ -142,12 +158,17 @@ function mapDocs(table, copy) {
 }
 
 export function getDocs(ref) {
-  push("getDocs", {
+  var logged = {
     col: ref && ref.name,
     limit: ref && ref.limit,
     parentId: ref && ref.parentId,
     sub: ref && ref.sub
-  });
+  };
+  if (ref && ref.orderField) {
+    logged.orderField = ref.orderField;
+    logged.orderDir = ref.orderDir;
+  }
+  push("getDocs", logged);
   var fail = failure("getDocs");
   if (fail) return Promise.reject(fail);
   var stub = root();
@@ -155,6 +176,19 @@ export function getDocs(ref) {
   return Promise.resolve(hold).then(function () {
     if (ref && ref.name === "giftLists") {
       return { docs: mapDocs(stub.giftLists, deepCopy) };
+    }
+    if (ref && ref.name === "voteEvents") {
+      var rows = mapDocs(stub.voteEvents, deepCopy);
+      if (ref.orderField) {
+        rows.sort(function (a, b) {
+          var av = String((a.data() || {})[ref.orderField] || "");
+          var bv = String((b.data() || {})[ref.orderField] || "");
+          var cmp = av < bv ? -1 : av > bv ? 1 : 0;
+          return ref.orderDir === "desc" ? -cmp : cmp;
+        });
+      }
+      if (ref.limit) rows = rows.slice(0, ref.limit);
+      return { docs: rows };
     }
     if (ref && ref.name === "giftClaims") {
       var bucket = (stub.giftClaims && ref.parentId && stub.giftClaims[ref.parentId]) || {};
@@ -185,12 +219,13 @@ export function getDoc(ref) {
     else if (ref.col === "shelves") data = stub.shelves && stub.shelves[ref.id] ? stub.shelves[ref.id] : null;
     else if (ref.col === "stats") data = stub.stats && stub.stats[ref.id] ? stub.stats[ref.id] : null;
     else if (ref.col === "giftLists") data = stub.giftLists && stub.giftLists[ref.id] ? stub.giftLists[ref.id] : null;
+    else if (ref.col === "voteEvents") data = stub.voteEvents && stub.voteEvents[ref.id] ? stub.voteEvents[ref.id] : null;
     else if (ref.col === "giftClaims" && ref.sub === "items") {
       var claims = stub.giftClaims && stub.giftClaims[ref.id];
       data = claims && claims[ref.subId] ? claims[ref.subId] : null;
     }
     var exists = !!data;
-    var nested = ref.col === "stats" || ref.col === "giftLists" || ref.col === "giftClaims";
+    var nested = ref.col === "stats" || ref.col === "giftLists" || ref.col === "giftClaims" || ref.col === "voteEvents";
     var copy = exists ? (nested ? deepCopy(data) : shelfCopy(data)) : undefined;
     return {
       exists: function () { return exists; },
@@ -230,6 +265,9 @@ export function setDoc(ref, data) {
     if (ref.col === "stats" && data) stub.stats[ref.id] = deepCopy(data);
     if (ref.col === "giftLists" && data) {
       stub.giftLists[ref.id] = deepCopy(data);
+    }
+    if (ref.col === "voteEvents" && data) {
+      stub.voteEvents[ref.id] = deepCopy(data);
     }
     if (ref.col === "giftClaims" && ref.sub === "items" && data) {
       var bucket = stub.giftClaims[ref.id] || (stub.giftClaims[ref.id] = {});

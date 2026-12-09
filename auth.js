@@ -31,6 +31,7 @@
   var api = {
     status: "signed-out",
     user: null,
+    isOwner: false,
     whenReady: whenReady,
     subscribe: function (fn) {
       if (typeof fn !== "function") return function () {};
@@ -145,6 +146,7 @@
     var shelfName = "";
     if (status === "approved" && sdk && sdk.core) shelfName = sdk.core.shelfNameFrom(allowlistDoc, profileDoc);
     api.status = status;
+    api.isOwner = status === "approved" && !!(allowlistDoc && allowlistDoc.owner === true);
     api.user = signedIn ? {
       uid: firebaseUser.uid,
       firstName: status === "approved" ? (savedName || "") : "",

@@ -125,7 +125,7 @@ const zeek = seedFromOwners("Zeek", [
 ]);
 assert(zeek.length === 1 && zeek[0].bggId === 3, "another owner's shelf still seeds a shared preorder");
 
-assert(sw.includes('var VERSION = "2026.11.21.100";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.101";'), "service worker version");
 assert(sw.includes('"./preordered.js"'), "preordered.js is in the shell");
 assert(sw.includes('"./data/preordered.json"'), "preordered.json is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
