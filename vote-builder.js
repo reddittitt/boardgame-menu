@@ -549,6 +549,14 @@
     }
   }
 
+  function findPage(id) {
+    var i;
+    for (i = 0; i < pages.length; i++) {
+      if (pageDocId(pages[i]) === id) return pages[i];
+    }
+    return null;
+  }
+
   function onSave() {
     if (saving || !core) return;
     var form = readForm();
@@ -558,37 +566,48 @@
     if (problems.title || problems.date || problems.hearts || problems.close || problems.pool) return;
     var eventId = editingId ? editingId.slice(6) : form.date;
     var docId = core.nightId(eventId);
-    var data = {
-      eventId: eventId,
-      title: form.title.trim(),
-      picksMax: Number(form.hearts),
-      slugs: pool.slice(0, core.POOL_CAP),
-      closed: false,
-      createdAt: editingId ? storedCreatedAt : null,
-      updatedAt: null
-    };
-    var chosen = core.cleanCriteria(criteria);
-    if (Object.keys(chosen).length) data.criteria = chosen;
-    if (added.length) data.added = added.slice();
-    if (removed.length) data.removed = removed.slice();
-    if (form.early && form.time) data.closesAt = eventId + "T" + form.time;
+    var editing = editingId;
     saving = true;
     var status = document.getElementById("vote-status");
     if (status) status.textContent = "Saving…";
     var save = document.getElementById("vote-save");
     if (save) save.disabled = true;
-    window.BGQAuth.firestore().then(function (handle) {
-      data.updatedAt = handle.fs.serverTimestamp();
-      if (!editingId) data.createdAt = handle.fs.serverTimestamp();
-      return handle.fs.setDoc(handle.fs.doc(handle.db, "voteEvents", docId), data).then(function () {
-        return { docId: docId, closesAt: data.closesAt || core.serverClose(eventId), createdAt: data.createdAt };
+    var ready = editing ? loadAll() : Promise.resolve();
+    ready.then(function () {
+      if (!onPage()) return null;
+      var savedRow = editing ? findPage(editing) : null;
+      if (editing && !savedRow) {
+        saving = false;
+        if (status) status.textContent = "Still loading this page. Try again in a moment.";
+        refreshChecks();
+        return null;
+      }
+      var data = {
+        eventId: eventId,
+        title: form.title.trim(),
+        picksMax: Number(form.hearts),
+        slugs: pool.slice(0, core.POOL_CAP),
+        closed: savedRow ? savedRow.closed === true : false,
+        createdAt: savedRow ? savedRow.createdAt : null,
+        updatedAt: null
+      };
+      var chosen = core.cleanCriteria(criteria);
+      if (Object.keys(chosen).length) data.criteria = chosen;
+      if (added.length) data.added = added.slice();
+      if (removed.length) data.removed = removed.slice();
+      if (form.early && form.time) data.closesAt = eventId + "T" + form.time;
+      return window.BGQAuth.firestore().then(function (handle) {
+        data.updatedAt = handle.fs.serverTimestamp();
+        if (!editing) data.createdAt = handle.fs.serverTimestamp();
+        return handle.fs.setDoc(handle.fs.doc(handle.db, "voteEvents", docId), data).then(function () {
+          return { docId: docId, closesAt: data.closesAt || core.serverClose(eventId) };
+        });
       });
     }).then(function (saved) {
-      saving = false;
-      if (!onPage()) return;
+      if (!saved || !onPage()) return;
       if (status) status.textContent = "Saved.";
       editingId = saved.docId;
-      storedCreatedAt = saved.createdAt;
+      storedCreatedAt = null;
       var date = document.getElementById("vote-date");
       if (date) {
         date.value = saved.docId.slice(6);
@@ -601,8 +620,10 @@
       var heading = document.getElementById("vote-form-heading");
       if (heading) heading.textContent = "Edit this vote page";
       showLinks(saved.docId, saved.closesAt);
-      refreshChecks();
       return loadAll();
+    }).then(function () {
+      saving = false;
+      refreshChecks();
     }).catch(function (err) {
       saving = false;
       if (status) status.textContent = core.saveErrorMessage(err && err.code);

@@ -272,13 +272,16 @@ test("the owner can build, edit, close, and reopen a page", async function ({ pa
   expect(created[0].data.slugs.length).toBeGreaterThan(0);
   expect(created[0].data.closed).toBe(false);
 
+  await expect(page.locator("#vote-save")).toBeEnabled();
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await expect(page.locator("#vote-date")).toBeDisabled();
   await expect(page.locator("#vote-date")).toHaveValue("2026-12-20");
   await expect(page.locator("#vote-hearts-note")).toHaveText("Votes already above this number stay counted.");
   await page.locator("#vote-title").fill("Winter Table");
+  await expect(page.locator("#vote-save")).toBeEnabled();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator("#vote-share")).toHaveValue(/event=night-2026-12-20$/);
+  await expect(page.locator("#vote-save")).toBeEnabled();
   const edited = (await logOf(page, "setDoc")).filter(function (entry) { return entry.col === "voteEvents" && entry.data && entry.data.title === "Winter Table"; });
   expect(edited.length).toBeGreaterThan(0);
   expect(edited[0].data.eventId).toBe("2026-12-20");
@@ -288,6 +291,66 @@ test("the owner can build, edit, close, and reopen a page", async function ({ pa
   await expect(page.locator(".vote-page-status")).toHaveText("Closed");
   await page.getByRole("button", { name: "Reopen", exact: true }).click();
   await expect(page.locator(".vote-page-status")).toHaveText("Open");
+});
+
+test("a second save keeps the stored createdAt", async function ({ page }) {
+  test.setTimeout(120000);
+  await page.clock.install({ time: new Date(etMillis("2026-12-09", "10:00")) });
+  await prepareAccount(page, stub({
+    user: approvedUser(),
+    allowlist: { approved: true, firstName: "Mina", owner: true },
+    profile: { firstName: "Mina" }
+  }));
+  await page.goto("/#/vote-builder");
+  await expect(page.locator("#vote-fixed")).toContainText("Sunday Game Night");
+  await setDate(page, "2026-12-20");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  await expect(page.locator("#vote-save")).toBeEnabled();
+  await expect(page.locator(".vote-page-status")).toHaveText("Open");
+  const stored = { seconds: 1733760000, nanoseconds: 25 };
+  await page.evaluate(function (stamp) {
+    window.__fbStub.voteEvents["night-2026-12-20"].createdAt = stamp;
+  }, stored);
+  await page.locator("#vote-title").fill("Second Save");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  await expect(page.locator("#vote-save")).toBeEnabled();
+  const writes = (await logOf(page, "setDoc")).filter(function (entry) { return entry.col === "voteEvents"; });
+  expect(writes.length).toBe(2);
+  expect(writes[0].data.createdAt._serverTimestamp).toBe(true);
+  expect(writes[1].data.createdAt).toEqual(stored);
+  expect(writes[1].data.createdAt._serverTimestamp).toBeUndefined();
+  expect(writes[1].data.title).toBe("Second Save");
+  expect(writes[1].data.eventId).toBe("2026-12-20");
+});
+
+test("editing a closed page stays closed", async function ({ page }) {
+  test.setTimeout(120000);
+  await page.clock.install({ time: new Date(etMillis("2026-12-09", "10:00")) });
+  await prepareAccount(page, stub({
+    user: approvedUser(),
+    allowlist: { approved: true, firstName: "Mina", owner: true },
+    profile: { firstName: "Mina" }
+  }));
+  await page.goto("/#/vote-builder");
+  await expect(page.locator("#vote-fixed")).toContainText("Sunday Game Night");
+  await setDate(page, "2026-12-20");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-save")).toBeEnabled();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.locator(".vote-page-status")).toHaveText("Closed");
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.locator("#vote-title").fill("Still Closed");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator("#vote-status")).toHaveText("Saved.");
+  await expect(page.locator("#vote-save")).toBeEnabled();
+  await expect(page.locator(".vote-page-status")).toHaveText("Closed");
+  const writes = (await logOf(page, "setDoc")).filter(function (entry) { return entry.col === "voteEvents"; });
+  const edited = writes[writes.length - 1];
+  expect(edited.data.title).toBe("Still Closed");
+  expect(edited.data.closed).toBe(true);
+  expect(edited.data.eventId).toBe("2026-12-20");
 });
 
 test("taken dates, a late date, nine hearts, and a late close are refused", async function ({ page }) {
