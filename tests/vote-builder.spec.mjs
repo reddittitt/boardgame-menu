@@ -655,6 +655,32 @@ test("whose games is the union of the checked owners", async function ({ page })
   await expect(page.locator("#vote-match-count")).not.toHaveText("0 games match");
 });
 
+test("editing a saved page keeps a game Cody does not own", async function ({ page }) {
+  test.setTimeout(120000);
+  await ownerPage(page, {
+    voteEvents: {
+      "night-2026-12-21": {
+        eventId: "2026-12-21",
+        title: "Game Night",
+        picksMax: 8,
+        slugs: ["azul", "gloomhaven"],
+        closed: false,
+        createdAt: { _serverTimestamp: true },
+        updatedAt: { _serverTimestamp: true }
+      }
+    }
+  });
+  await page.locator(".vote-page", { hasText: "2026-12-21" }).getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Cody\u2019s games" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Zeek\u2019s games" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Tim\u2019s games" })).toHaveAttribute("aria-pressed", "false");
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(1);
+  await page.getByRole("button", { name: "4 players", exact: true }).click();
+  await expect(page.locator("#vote-pool-note")).toHaveText("Filters changed. Games you removed stay out, and games you added stay in.");
+  await expect(page.getByRole("button", { name: "Zeek\u2019s games" })).toHaveAttribute("aria-pressed", "true");
+  await expect(poolLink(page, "gloomhaven")).toHaveCount(1);
+});
+
 test("removed and added games stay put when the filters change", async function ({ page }) {
   test.setTimeout(120000);
   await ownerPage(page, {

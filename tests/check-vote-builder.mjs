@@ -178,7 +178,7 @@ assert(/get\(\/databases\/\$\(database\)\/documents\/allowlist\/\$\(myEmail\(\)\
 });
 assert(between(rules, "function shelfName()", "function shelfShape(") === between(previous, "function shelfName()", "function shelfShape("), "shelfName changed");
 assert(between(rules, "function shelfShape(", "function statsShape(") === between(previous, "function shelfShape(", "function statsShape("), "shelfShape changed");
-assert(between(rules, "function statsShape(", "\n    // Owner:") === between(previous, "function statsShape(", "\n    // Allowlist:"), "statsShape changed");
+assert(between(rules, "function statsShape(", "\n    // Owner:") === between(previous, "function statsShape(", "\n    // Owner:"), "statsShape changed");
 assert(between(rules, "function giftListShape", "match /giftLists/") === between(previous, "function giftListShape", "match /giftLists/"), "giftListShape changed");
 assert(between(rules, "function claimShape(", "match /giftClaims/") === between(previous, "function claimShape(", "match /giftClaims/"), "claimShape changed");
 assert(rules.trim().endsWith("}"), "rules file ends closed");

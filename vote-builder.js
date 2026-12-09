@@ -59,6 +59,22 @@
     return matches(game, playableProbe());
   }
 
+  function ownersForSavedPool(slugs) {
+    var extra = {};
+    core.cleanSlugList(slugs).forEach(function (slug) {
+      var game = bySlug(slug);
+      if (!game || !isPlayable(game)) return;
+      var owners = Array.isArray(game.owners) ? game.owners : [];
+      if (owners.indexOf("Cody") !== -1) return;
+      owners.forEach(function (name) { extra[name] = true; });
+    });
+    var chosen = ["Cody"];
+    (core.OWNER_NAMES || []).forEach(function (name) {
+      if (name !== "Cody" && extra[name]) chosen.push(name);
+    });
+    return chosen;
+  }
+
   function rowsFor(facet) {
     if (!ctx) return [];
     if (facet === "players") return ctx.playerRows || [];
@@ -867,7 +883,8 @@
     editingId = pageDocId(doc);
     storedCreatedAt = doc.createdAt;
     criteria = core.cleanCriteria(doc.criteria || {}, criteriaOrders());
-    if (!selected("owners").length) criteria.owners = ["Cody"];
+    criteria.owners = ownersForSavedPool(doc.slugs);
+    criteria = core.cleanCriteria(criteria, criteriaOrders());
     removed = core.cleanSlugList(doc.removed);
     added = core.cleanSlugList(doc.added);
     frozen = core.cleanSlugList(doc.slugs).filter(function (slug) {
