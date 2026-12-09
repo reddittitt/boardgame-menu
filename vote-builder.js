@@ -13,7 +13,7 @@
   var pickerVote = null;
   var editingId = "";
   var storedCreatedAt = null;
-  var criteria = {};
+  var criteria = { owners: ["Cody"] };
   var removed = [];
   var added = [];
   var frozen = null;
@@ -49,6 +49,74 @@
   function matches(game, chosen) {
     if (!ctx || typeof ctx.matches !== "function") return false;
     return ctx.matches(game, chosen || {});
+  }
+
+  function playableProbe() {
+    return { owners: core && core.OWNER_NAMES ? core.OWNER_NAMES.slice() : ["Cody"] };
+  }
+
+  function isPlayable(game) {
+    return matches(game, playableProbe());
+  }
+
+  function ownersForSavedPool(slugs) {
+    var extra = {};
+    core.cleanSlugList(slugs).forEach(function (slug) {
+      var game = bySlug(slug);
+      if (!game || !isPlayable(game)) return;
+      var owners = Array.isArray(game.owners) ? game.owners : [];
+      if (owners.indexOf("Cody") !== -1) return;
+      owners.forEach(function (name) { extra[name] = true; });
+    });
+    var chosen = ["Cody"];
+    (core.OWNER_NAMES || []).forEach(function (name) {
+      if (name !== "Cody" && extra[name]) chosen.push(name);
+    });
+    return chosen;
+  }
+
+  function rowsFor(facet) {
+    if (!ctx) return [];
+    if (facet === "players") return ctx.playerRows || [];
+    if (facet === "time") return ctx.timeRows || [];
+    if (facet === "difficulty") return ctx.difficultyRows || [];
+    if (facet === "kind") return ctx.kindRows || [];
+    if (facet === "mechanic") return ctx.mechanicRows || [];
+    if (facet === "owners") {
+      return (ctx.ownerNames || []).map(function (name) {
+        return [name, name, name + "\u2019s games"];
+      });
+    }
+    return [];
+  }
+
+  function rowIds(facet) {
+    var ids = [];
+    rowsFor(facet).forEach(function (row) {
+      if (row && row[0]) ids.push(row[0]);
+    });
+    return ids;
+  }
+
+  function criteriaOrders() {
+    return {
+      players: rowIds("players"),
+      time: rowIds("time"),
+      difficulty: rowIds("difficulty"),
+      kind: rowIds("kind"),
+      mechanic: rowIds("mechanic"),
+      owners: rowIds("owners")
+    };
+  }
+
+  function selected(facet) {
+    var value = criteria[facet];
+    if (!Array.isArray(value)) return [];
+    return value;
+  }
+
+  function hasPlayers() {
+    return selected("players").length > 0;
   }
 
   function wall(value) {
@@ -96,8 +164,14 @@
       ".vote-page-copy,.vote-pool-copy{flex:1 1 180px;min-width:0}",
       ".vote-page-title,.vote-pool-name{font-weight:750}",
       ".vote-actions{display:flex;flex-wrap:wrap;gap:8px}",
+      ".vote-facet{position:relative}",
       ".vote-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}",
       ".vote-chip[aria-pressed='true']{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".vote-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
+      ".vote-link{display:flex;flex-direction:column;gap:4px;flex:1 1 100%;min-width:0}",
+      ".vote-link-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}",
+      ".vote-copied{font-weight:650}",
+      ".vote-copied:empty{display:none}",
       ".vote-cover{width:48px;height:48px;object-fit:cover;border-radius:8px;background:var(--border,#dcdce6)}",
       ".vote-choice{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px}",
       ".vote-choice input{width:auto;min-height:44px;min-width:44px}",
@@ -124,14 +198,14 @@
     return wrap;
   }
 
-  function chipButton(facet, value, label, pressed) {
+  function chipButton(facet, value, label, pressed, aria) {
     var button = el("button", {
       type: "button",
       className: "vote-chip",
       "data-facet": facet,
       "data-value": value,
       "aria-pressed": pressed ? "true" : "false",
-      "aria-label": label
+      "aria-label": aria || label
     }, label);
     button.addEventListener("click", function () { onChip(facet, value); });
     return button;
@@ -140,16 +214,24 @@
   function chipRow(title, id, facet, rows) {
     var group = el("div", { className: "vote-facet" });
     group.appendChild(el("span", { className: "pick-label", id: id }, title));
-    var box = el("div", { className: "vote-chips", role: "group", "aria-labelledby": id });
+    var hintId = id + "-hint";
+    group.appendChild(el("span", { className: "vote-sr", id: hintId }, "Choose any."));
+    var box = el("div", {
+      className: "vote-chips",
+      role: "group",
+      "aria-labelledby": id,
+      "aria-describedby": hintId
+    });
+    var chosen = selected(facet);
     (rows || []).forEach(function (row) {
       if (!row || !row[0]) return;
-      var label = row[2] || row[1];
-      var on = criteria[facet] === row[0];
-      box.appendChild(chipButton(facet, row[0], label, on));
+      var label = facet === "owners" ? row[1] : (row[2] || row[1]);
+      var aria = facet === "owners" ? row[1] + "\u2019s games" : (row[2] || row[1]);
+      box.appendChild(chipButton(facet, row[0], label, chosen.indexOf(row[0]) !== -1, aria));
     });
     if (facet === "players") {
-      var best = chipButton("best", "1", "Best at this count", criteria.best === true && !!criteria.players);
-      best.disabled = !criteria.players;
+      var best = chipButton("best", "1", "Best at this count", criteria.best === true && hasPlayers());
+      best.disabled = !hasPlayers();
       box.appendChild(best);
     }
     group.appendChild(box);
@@ -212,7 +294,8 @@
     page.appendChild(el("p", { id: "vote-close-error", className: "vote-error", role: "alert" }));
 
     page.appendChild(el("h2", {}, "Games"));
-    page.appendChild(el("p", {}, "Only games you own. Preorders are left out."));
+    page.appendChild(chipRow("Whose games", "vote-owners-label", "owners", rowsFor("owners")));
+    page.appendChild(el("p", { className: "vote-note" }, "Preorders are left out."));
     page.appendChild(chipRow("Players", "vote-players-label", "players", ctx.playerRows));
     page.appendChild(chipRow("Play time", "vote-time-label", "time", ctx.timeRows));
     page.appendChild(chipRow("Difficulty", "vote-difficulty-label", "difficulty", ctx.difficultyRows));
@@ -246,19 +329,29 @@
     shareField.id = "vote-share-field";
     shareField.hidden = true;
     page.appendChild(shareField);
-    var copyShare = el("button", { type: "button", id: "vote-copy-share" }, "Copy");
+    var copyShare = el("button", { type: "button", id: "vote-copy-share", "aria-label": "Copy share link" }, "Copy");
     copyShare.hidden = true;
-    copyShare.addEventListener("click", function () { copyField("vote-share", "vote-status"); });
+    copyShare.addEventListener("click", function () {
+      copyText(document.getElementById("vote-share"), document.getElementById("vote-share-copied"));
+    });
     page.appendChild(copyShare);
+    var doShare = el("button", { type: "button", id: "vote-do-share", "aria-label": "Share link" }, "Share");
+    doShare.hidden = true;
+    doShare.addEventListener("click", shareCurrent);
+    page.appendChild(doShare);
+    page.appendChild(el("span", { id: "vote-share-copied", className: "vote-copied", role: "status" }));
     var results = el("input", { type: "text", readonly: "readonly" });
     var resultsField = field("vote-results", "Results link", results);
     resultsField.id = "vote-results-field";
     resultsField.hidden = true;
     page.appendChild(resultsField);
-    var copyResults = el("button", { type: "button", id: "vote-copy-results" }, "Copy");
+    var copyResults = el("button", { type: "button", id: "vote-copy-results", "aria-label": "Copy results link" }, "Copy");
     copyResults.hidden = true;
-    copyResults.addEventListener("click", function () { copyField("vote-results", "vote-status"); });
+    copyResults.addEventListener("click", function () {
+      copyText(document.getElementById("vote-results"), document.getElementById("vote-results-copied"));
+    });
     page.appendChild(copyResults);
+    page.appendChild(el("span", { id: "vote-results-copied", className: "vote-copied", role: "status" }));
 
     title.addEventListener("input", refreshChecks);
     date.addEventListener("input", refreshChecks);
@@ -283,7 +376,7 @@
       added.forEach(function (slug) {
         if (drop[slug] || pool.indexOf(slug) !== -1) return;
         var game = bySlug(slug);
-        if (game && matches(game, {})) pool.push(slug);
+        if (game && isPlayable(game)) pool.push(slug);
       });
       return pool;
     }
@@ -382,7 +475,7 @@
     games().forEach(function (game) {
       if (shown >= 30) return;
       if (!game || pool.indexOf(game.slug) !== -1) return;
-      if (!matches(game, {})) return;
+      if (!isPlayable(game)) return;
       if (String(game.name || "").toLowerCase().indexOf(query) === -1) return;
       shown += 1;
       var row = el("div", { className: "vote-pool-row" });
@@ -402,16 +495,18 @@
     filtersTouched = true;
     frozen = null;
     if (facet === "best") {
-      if (!criteria.players) return;
-      criteria.best = !criteria.best;
-    } else if (criteria[facet] === value) {
-      delete criteria[facet];
-      if (facet === "players") delete criteria.best;
+      if (!hasPlayers()) return;
+      criteria.best = criteria.best !== true;
     } else {
-      criteria[facet] = value;
-      if (facet === "players" && !value) delete criteria.best;
+      var list = selected(facet).slice();
+      var at = list.indexOf(value);
+      if (at === -1) list.push(value);
+      else list.splice(at, 1);
+      if (list.length) criteria[facet] = list;
+      else delete criteria[facet];
+      if (facet === "players" && !hasPlayers()) delete criteria.best;
     }
-    criteria = core.cleanCriteria(criteria);
+    criteria = core.cleanCriteria(criteria, criteriaOrders());
     syncChips();
     refreshPool();
   }
@@ -420,12 +515,12 @@
     Array.prototype.forEach.call(document.querySelectorAll("#vote-builder .vote-chip"), function (button) {
       var facet = button.getAttribute("data-facet");
       var value = button.getAttribute("data-value") || "";
-      var on = facet === "best" ? criteria.best === true && !!criteria.players : criteria[facet] === value;
+      var on = facet === "best" ? criteria.best === true && hasPlayers() : selected(facet).indexOf(value) !== -1;
       button.setAttribute("aria-pressed", on ? "true" : "false");
-      if (facet === "best") button.disabled = !criteria.players;
+      if (facet === "best") button.disabled = !hasPlayers();
     });
     var mechanic = document.getElementById("vote-mechanic");
-    if (mechanic && criteria.mechanic) mechanic.open = true;
+    if (mechanic && selected("mechanic").length) mechanic.open = true;
   }
 
   function removeSlug(slug) {
@@ -510,14 +605,12 @@
     if (save) save.disabled = saving || problems.pool;
   }
 
-  function copyField(id, statusId) {
-    var fieldNode = document.getElementById(id);
-    var status = document.getElementById(statusId);
-    var text = fieldNode ? fieldNode.value : "";
+  function copyText(input, note) {
+    var text = input ? input.value || "" : "";
     var done = function (ok) {
-      if (status) status.textContent = ok ? "Link copied." : "Select the link below and copy it.";
-      if (!ok && fieldNode) {
-        try { fieldNode.focus(); fieldNode.select(); } catch (err) {}
+      if (note) note.textContent = ok ? "Copied" : "Select the link and copy it.";
+      if (!ok && input) {
+        try { input.focus(); input.select(); } catch (err) {}
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -525,6 +618,19 @@
       return;
     }
     done(false);
+  }
+
+  function shareCurrent() {
+    if (!navigator.share) return;
+    var input = document.getElementById("vote-share");
+    var title = document.getElementById("vote-title");
+    var url = input ? input.value : "";
+    if (!url) return;
+    var job = navigator.share({
+      title: title && title.value ? title.value.trim() : "Game Night",
+      url: url
+    });
+    if (job && typeof job.catch === "function") job.catch(function () {});
   }
 
   function showLinks(docId, closesAt) {
@@ -543,6 +649,8 @@
     if (resultsField) resultsField.hidden = false;
     if (copyShare) copyShare.hidden = false;
     if (copyResults) copyResults.hidden = false;
+    var doShare = document.getElementById("vote-do-share");
+    if (doShare) doShare.hidden = !navigator.share;
     if (until) {
       var phrase = core.closePhrase(closesAt);
       until.textContent = phrase ? "Friends can vote until " + phrase + "." : "";
@@ -591,7 +699,7 @@
         createdAt: savedRow ? savedRow.createdAt : null,
         updatedAt: null
       };
-      var chosen = core.cleanCriteria(criteria);
+      var chosen = core.criteriaForSave(criteria);
       if (Object.keys(chosen).length) data.criteria = chosen;
       if (added.length) data.added = added.slice();
       if (removed.length) data.removed = removed.slice();
@@ -635,6 +743,37 @@
     return doc.id || core.nightId(doc.eventId);
   }
 
+  function linkLine(label, url, opts) {
+    opts = opts || {};
+    var wrap = el("div", { className: "vote-link" });
+    wrap.appendChild(el("span", { className: "vote-link-label" }, label));
+    var input = el("input", {
+      type: "text",
+      readonly: "readonly",
+      "aria-label": label,
+      className: opts.inputClass || ""
+    });
+    input.value = url || "";
+    wrap.appendChild(input);
+    var actions = el("div", { className: "vote-link-actions" });
+    var note = el("span", { className: "vote-copied", role: "status" });
+    var copy = el("button", { type: "button", "aria-label": "Copy " + label.toLowerCase() }, "Copy");
+    copy.addEventListener("click", function () { copyText(input, note); });
+    actions.appendChild(copy);
+    if (opts.share && navigator.share) {
+      var share = el("button", { type: "button", "aria-label": "Share link" }, "Share");
+      share.addEventListener("click", function () {
+        if (!navigator.share || !input.value) return;
+        var job = navigator.share({ title: opts.title || "Game Night", url: input.value });
+        if (job && typeof job.catch === "function") job.catch(function () {});
+      });
+      actions.appendChild(share);
+    }
+    actions.appendChild(note);
+    wrap.appendChild(actions);
+    return wrap;
+  }
+
   function paintPages() {
     var box = document.getElementById("vote-pages");
     var empty = document.getElementById("vote-pages-empty");
@@ -650,10 +789,16 @@
       copy.appendChild(el("div", {}, detail));
       copy.appendChild(el("div", { className: "vote-page-status" }, status));
       row.appendChild(copy);
-      var actions = el("div", { className: "vote-actions" });
       var docId = pageDocId(doc);
-      actions.appendChild(linkButton("Copy share link", core.shareLink(originPath(), docId)));
-      actions.appendChild(linkButton("Copy results link", core.resultsLink(originPath(), docId)));
+      row.appendChild(linkLine("Share link", core.shareLink(originPath(), docId), {
+        share: true,
+        title: doc.title || "Game Night",
+        inputClass: "vote-link-share"
+      }));
+      row.appendChild(linkLine("Results link", core.resultsLink(originPath(), docId), {
+        inputClass: "vote-link-results"
+      }));
+      var actions = el("div", { className: "vote-actions" });
       var edit = el("button", { type: "button" }, "Edit");
       edit.addEventListener("click", function () { startEdit(doc); });
       actions.appendChild(edit);
@@ -675,7 +820,7 @@
     button.addEventListener("click", function () {
       var status = document.getElementById("vote-status");
       var done = function (ok) {
-        if (status) status.textContent = ok ? "Link copied." : "Select the link below and copy it.";
+        if (status) status.textContent = ok ? "Copied" : "Select the link and copy it.";
         if (!ok) {
           var share = document.getElementById("vote-share");
           var shareField = document.getElementById("vote-share-field");
@@ -713,7 +858,8 @@
       createdAt: doc.createdAt,
       updatedAt: null
     };
-    if (doc.criteria && typeof doc.criteria === "object" && Object.keys(doc.criteria).length) data.criteria = doc.criteria;
+    var chosen = core.criteriaForSave(doc.criteria);
+    if (Object.keys(chosen).length) data.criteria = chosen;
     if (Array.isArray(doc.added) && doc.added.length) data.added = doc.added.slice();
     if (Array.isArray(doc.removed) && doc.removed.length) data.removed = doc.removed.slice();
     if (doc.closesAt) data.closesAt = doc.closesAt;
@@ -736,12 +882,14 @@
   function startEdit(doc) {
     editingId = pageDocId(doc);
     storedCreatedAt = doc.createdAt;
-    criteria = core.cleanCriteria(doc.criteria || {});
+    criteria = core.cleanCriteria(doc.criteria || {}, criteriaOrders());
+    criteria.owners = ownersForSavedPool(doc.slugs);
+    criteria = core.cleanCriteria(criteria, criteriaOrders());
     removed = core.cleanSlugList(doc.removed);
     added = core.cleanSlugList(doc.added);
     frozen = core.cleanSlugList(doc.slugs).filter(function (slug) {
       var game = bySlug(slug);
-      return !!(game && matches(game, {}));
+      return !!(game && isPlayable(game));
     });
     filtersTouched = false;
     var title = document.getElementById("vote-title");

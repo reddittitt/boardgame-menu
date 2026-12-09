@@ -143,6 +143,26 @@ assert(core.saveErrorMessage("unavailable").includes("connection"), "unavailable
 assert(core.fixedPages({ eventId: "2027-01-18", picksMax: 100, events: { "sunday-dec13": { eventId: "2026-12-13", title: "Sunday Game Night", picksMax: 8 } } }).length === 2, "fixed pages");
 assert(core.cleanCriteria({ players: "4", best: true, extra: "no" }).extra == null, "criteria keys");
 assert(core.cleanCriteria({ best: true }).best == null, "best needs players");
+const one = core.cleanCriteria({ players: "4", best: true, extra: "no", time: "" });
+assert(JSON.stringify(one.players) === JSON.stringify(["4"]) && one.best === true && one.time == null, "string criteria " + JSON.stringify(one));
+const many = core.cleanCriteria({
+  time: ["30-60", "under30", "30-60", "", 4, "nope"],
+  players: ["7", "2", "2"],
+  difficulty: "easy",
+  owners: ["Zeek", "Cody", "Zeek", "not-a-person"]
+});
+assert(JSON.stringify(many.time) === JSON.stringify(["under30", "30-60", "nope"]), "time chip order " + JSON.stringify(many.time));
+assert(JSON.stringify(many.players) === JSON.stringify(["2", "7"]), "player chip order");
+assert(JSON.stringify(many.difficulty) === JSON.stringify(["easy"]), "string becomes one item");
+assert(JSON.stringify(many.owners) === JSON.stringify(["Cody", "Zeek"]), "owner names " + JSON.stringify(many.owners));
+assert(core.cleanCriteria({ players: [4, null, {}, ""] }).players == null, "non-strings dropped");
+assert(core.cleanCriteria({ best: true, players: [] }).best == null, "empty players drops best");
+assert(core.cleanCriteria(null).best == null, "missing criteria");
+const savedOne = core.criteriaForSave({ players: ["4"], time: "under30", best: true, owners: ["Cody", "Zeek"] });
+assert(savedOne.players === "4" && savedOne.time === "under30" && savedOne.best === true, "one option stays a string");
+assert(savedOne.owners == null, "owners are not written");
+assert(JSON.stringify(core.criteriaForSave({ time: ["120", "under30", "30-60"] }).time) === JSON.stringify(["under30", "30-60", "120"]), "two options stay an array");
+assert(Object.keys(core.criteriaForSave({ owners: ["Zeek"] })).length === 0, "owners alone write nothing");
 
 const rules = read("docs/accounts/firestore.rules");
 const previous = execFileSync("git", ["show", "origin/main:docs/accounts/firestore.rules"], { cwd: root, encoding: "utf8" });
@@ -158,14 +178,18 @@ assert(/get\(\/databases\/\$\(database\)\/documents\/allowlist\/\$\(myEmail\(\)\
 });
 assert(between(rules, "function shelfName()", "function shelfShape(") === between(previous, "function shelfName()", "function shelfShape("), "shelfName changed");
 assert(between(rules, "function shelfShape(", "function statsShape(") === between(previous, "function shelfShape(", "function statsShape("), "shelfShape changed");
-assert(between(rules, "function statsShape(", "\n    // Owner:") === between(previous, "function statsShape(", "\n    // Allowlist:"), "statsShape changed");
+assert(between(rules, "function statsShape(", "\n    // Owner:") === between(previous, "function statsShape(", "\n    // Owner:"), "statsShape changed");
 assert(between(rules, "function giftListShape", "match /giftLists/") === between(previous, "function giftListShape", "match /giftLists/"), "giftListShape changed");
 assert(between(rules, "function claimShape(", "match /giftClaims/") === between(previous, "function claimShape(", "match /giftClaims/"), "claimShape changed");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
-assert(rules.includes("VERSION 2026.11.21.101"), "rules header");
+assert(rules.includes("VERSION 2026.11.21.102"), "rules header");
+assert(rules.includes("v.102 (VERSION 2026.11.21.102)"), "rules header label");
+const criteriaKeys = "keys().hasOnly(['players', 'time', 'difficulty', 'kind', 'mechanic', 'best'])";
+assert(rules.includes(criteriaKeys) && previous.includes(criteriaKeys), "criteria keys unchanged");
+assert(matchBlock(rules, "function voteEventShape(") === matchBlock(previous, "function voteEventShape("), "vote shape unchanged");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.101";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.102";'), "service worker version");
 assert(sw.includes('"./vote-builder.js"') && sw.includes('"./vote-events-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -175,7 +199,12 @@ assert(!sw.includes("firestore.googleapis.com"), "worker does not name the fires
 
 const html = read("index.html");
 assert(html.includes('src="./vote-builder.js"') && html.includes('route: "vote-builder"'), "route");
-assert(html.includes("function pickCriteriaMatch("), "builder matcher");
+assert(html.includes("function pickCriteriaMatch("), "picker matcher stays");
+assert(html.includes("function builderCriteriaMatch("), "builder matcher");
+assert(html.includes("matches: builderCriteriaMatch"), "builder uses its matcher");
+assert(html.includes('state[facet] = state[facet] === value ? "" : value;'), "guest chips stay single-select");
+assert(read("vote-builder.js").includes("criteriaForSave"), "save uses the serializer");
+assert(read("vote-builder.js").includes("Choose any."), "multi-select hint");
 assert(!html.includes('class="vote-builder-entry"'), "no menu link class");
 ["vote-builder.js", "vote-events-core.mjs"].forEach(function (file) {
   const text = read(file);
@@ -207,6 +236,77 @@ assert(accounts.includes("voteEvents/night-") && accounts.includes("owner") && a
 assert(accounts.includes("Do not use Test mode") || accounts.includes("not use Test mode") || accounts.includes("Do not use Test mode."), "test mode warning");
 assert(read("apps-script/gameday.gs") === execFileSync("git", ["show", "origin/main:apps-script/gameday.gs"], { cwd: root, encoding: "utf8" }), "script unchanged");
 assert(read("data/game-days.json") === execFileSync("git", ["show", "origin/main:data/game-days.json"], { cwd: root, encoding: "utf8" }), "game days unchanged");
+
+function extract(source, name) {
+  const token = "function " + name;
+  const start = source.indexOf(token);
+  assert(start > 0, "missing " + name);
+  if (start < 0) return "";
+  let i = source.indexOf("{", start);
+  let depth = 0;
+  for (; i < source.length; i++) {
+    if (source[i] === "{") depth += 1;
+    else if (source[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  assert(false, "unclosed " + name);
+  return "";
+}
+
+const extracted = ["blankFacet", "playerSpan", "countIncluded", "playMinutes", "timeHits", "weightBand", "pickerDifficulty", "pickPlayersBox", "mechanicSlug", "pickBestCounts", "pickBestText", "pickBestFit", "pickFacetFit", "criteriaChoices", "builderCriteriaMatch", "playOwners", "ownersHitPlay"].map(function (name) {
+  return extract(html, name);
+}).join("\n");
+const matchApi = new Function("window", extracted + `
+  return { builderCriteriaMatch: builderCriteriaMatch };
+`)({ BGQPreordered: null });
+
+function sample(time, extra) {
+  return Object.assign({
+    slug: "sample",
+    name: "Sample",
+    time: time,
+    owners: ["Cody"],
+    players: "2-4",
+    weight: 2,
+    picker: { box: "2-4", kinds: ["strategy"], mechanic: "Deck Building", best: "4" }
+  }, extra || {});
+}
+
+const mid = sample("45\u201390");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["30-60"] }) === true, "45-90 hits 30-60");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["60-120"] }) === true, "45-90 hits longer");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["under30"] }) === false, "45-90 misses under 30");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["120"] }) === false, "45-90 misses long");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["under30", "30-60"] }) === true, "time is a union");
+const span = sample("30\u2013150");
+assert(matchApi.builderCriteriaMatch(span, { owners: ["Cody"], time: ["30-60"] }) === true, "30-150 hits 30-60");
+assert(matchApi.builderCriteriaMatch(span, { owners: ["Cody"], time: ["60-120"] }) === true, "30-150 hits longer");
+assert(matchApi.builderCriteriaMatch(span, { owners: ["Cody"], time: ["120"] }) === true, "30-150 hits long");
+assert(matchApi.builderCriteriaMatch(span, { owners: ["Cody"], time: ["under30"] }) === false, "30-150 misses under 30");
+const exact = sample("30");
+assert(matchApi.builderCriteriaMatch(exact, { owners: ["Cody"], time: ["30-60"] }) === true, "30 hits 30-60");
+assert(matchApi.builderCriteriaMatch(exact, { owners: ["Cody"], time: ["under30"] }) === false, "30 misses under 30");
+assert(matchApi.builderCriteriaMatch(sample(""), { owners: ["Cody"], time: ["30-60"] }) === false, "missing time matches nothing");
+const heavy = sample("45\u201390", { weight: 4.2 });
+assert(matchApi.builderCriteriaMatch(heavy, { owners: ["Cody"], time: ["under30", "30-60"], difficulty: ["easy"] }) === false, "filters combine with AND");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"], time: ["30-60"], difficulty: ["easy"] }) === true, "easy hour matches");
+assert(matchApi.builderCriteriaMatch(sample("30", { picker: { box: "2", best: "2" } }), { owners: ["Cody"], kind: ["duel"] }) === false, "missing kind does not match");
+const seatsTwo = sample("30", { players: "2", picker: { box: "2", kinds: ["duel"], best: "2" } });
+assert(matchApi.builderCriteriaMatch(seatsTwo, { owners: ["Cody"], players: ["2", "4"], best: true }) === true, "best at any checked count");
+assert(matchApi.builderCriteriaMatch(seatsTwo, { owners: ["Cody"], players: ["4"], best: true }) === false, "best narrows to the checked counts");
+assert(matchApi.builderCriteriaMatch(mid, { owners: ["Cody"] }) === true, "no other filters");
+const zee = sample("90", { slug: "zee", owners: ["Zeek"] });
+const shared = sample("30", { slug: "shared", owners: ["Cody", "Zeek"] });
+assert(matchApi.builderCriteriaMatch(zee, { owners: ["Cody"] }) === false, "another owner's game stays out");
+assert(matchApi.builderCriteriaMatch(zee, { owners: ["Zeek"] }) === true, "checked owner is included");
+assert(matchApi.builderCriteriaMatch(zee, { owners: ["Cody", "Zeek"] }) === true, "owner union");
+assert(matchApi.builderCriteriaMatch(zee, {}) === false, "no owner chip falls back to Cody");
+assert(matchApi.builderCriteriaMatch(shared, { owners: ["Cody"] }) === true, "a shared game matches Cody");
+assert(matchApi.builderCriteriaMatch(Object.assign({}, zee, { preordered: true }), { owners: ["Zeek"] }) === false, "preorders stay out");
+const ownerPool = core.composePool([shared, zee, shared], { owners: ["Cody", "Zeek"] }, [], ["zee"], matchApi.builderCriteriaMatch);
+assert(JSON.stringify(ownerPool) === JSON.stringify(["shared", "zee"]), "owner pool dedupes " + JSON.stringify(ownerPool));
 
 if (failures.length) {
   console.error(failures.join("\n"));

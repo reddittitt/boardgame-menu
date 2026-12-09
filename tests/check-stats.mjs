@@ -362,7 +362,7 @@ assert(html.includes('route: "stats"') && html.includes('src="./stats.js"'), "st
 assert(!html.includes("data/stats-"), "no stats json url");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.101";'), "version");
+assert(sw.includes('var VERSION = "2026.11.21.102";'), "version");
 assert(sw.includes('"./stats.js"') && sw.includes('"./stats-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
