@@ -19,10 +19,10 @@ const page = read("game-day.html");
 const script = read("game-day.js");
 const sw = read("sw.js");
 const index = read("index.html");
-const version = "2026.11.21.106";
+const version = "2026.11.21.107";
 
-assert(sw.includes('var VERSION = "' + version + '"'), "service worker version is 106");
-assert(!sw.includes("2026.11.21.105"), "service worker is not still on 105");
+assert(sw.includes('var VERSION = "' + version + '"'), "service worker version is 107");
+assert(!sw.includes("2026.11.21.106"), "service worker is not still on 106");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -77,7 +77,7 @@ assert(!index.includes(':root[data-theme="darkwood"] .card {'), "catalog cards a
 assert(!index.includes(':root[data-theme="darkwood"] a.card'), "catalog links are not wood");
 
 const rules = read("docs/accounts/firestore.rules");
-assert(rules.includes("v.106 (VERSION " + version + ")"), "rules header version");
+assert(rules.includes("v.107 (VERSION " + version + ")"), "rules header version");
 assert(rules.includes("allowlist") && rules.includes("match /voteEvents/"), "rules body still present");
 
 if (failures.length) {

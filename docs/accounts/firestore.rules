@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.106 (VERSION 2026.11.21.106): strict superset of docs/accounts/firestore.rules
+// v.107 (VERSION 2026.11.21.107): strict superset of docs/accounts/firestore.rules
 // on main at v.105. allowlist, users, shelves, stats, giftLists, giftClaims, and voteEvents are
 // unchanged. This file only adds groupPlays (the group play log).
 // Deny by default. The website can only:
