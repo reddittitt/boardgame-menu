@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-game="ankh-gods-of-egypt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ankh: Gods of Egypt · Board Game Quick</title>
+<link rel="canonical" href="https://bgquick.com/game/ankh-gods-of-egypt/">
+<meta name="theme-color" content="#0b63ff">
+<base href="../../">
+<!-- bgq-game-stub -->
+</head>
+<body>
+<p><a href="?game=ankh-gods-of-egypt">Ankh: Gods of Egypt</a></p>
+<script>
+(function () {
+  var shell = new URL("index.html", document.baseURI).href;
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", shell, false);
+    xhr.send(null);
+    if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && xhr.responseText.indexOf("games-json") !== -1) {
+      document.open();
+      document.write(xhr.responseText);
+      document.close();
+      return;
+    }
+  } catch (err) {}
+  location.replace(new URL("?game=ankh-gods-of-egypt", document.baseURI).href);
+})();
+</script>
+</body>
+</html>

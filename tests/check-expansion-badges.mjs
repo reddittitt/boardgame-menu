@@ -52,7 +52,7 @@ for (const name of json.names) {
   const game = Object.assign({ name, slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true))) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);

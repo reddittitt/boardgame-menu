@@ -36,15 +36,20 @@ for (const name of json.names) {
   const game = Object.assign({ name, slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* cited, not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
   games[slug] = game;
 }
 
-assert(json.names.length === 786, "catalog size " + json.names.length);
-assert(sw.includes('var VERSION = "2026.11.21.103"'), "service worker version");
+assert(json.names.length === 862, "catalog size " + json.names.length);
+const unownedRows = Object.values(games).filter((game) => game.unowned === true);
+assert(unownedRows.length === 76, "unowned rows " + unownedRows.length);
+assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
+assert(sw.includes('var VERSION = "2026.11.21.104"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -156,7 +161,7 @@ assert(counts.John === 134, "John " + counts.John);
 assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
-const myGames = Object.values(games).filter((game) => game.mine === true || (game.mine !== true && game.group !== true));
+const myGames = Object.values(games).filter((game) => game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true)));
 assert(myGames.length === 192, "My games " + myGames.length);
 assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");

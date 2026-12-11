@@ -86,6 +86,7 @@ function timeHits(span, bucket) {
   return false;
 }
 function inView(game, view) {
+  if (game && game.unowned === true) return view === "all";
   if (view === "group") return game.group === true;
   if (view === "mine") {
     if (game.mine === true) return true;
@@ -126,7 +127,9 @@ const games = {};
   const game = Object.assign({ name, slug }, (raw.enrich && raw.enrich[slug]) || {});
   let gathered = ownersFor(raw.ownersByBggId || {}, game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor(raw.ownersByBggId || {}, "152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (gathered.indexOf("Cody") === -1) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
@@ -298,7 +301,7 @@ test("homepage Lists link opens an index of the ten categories", async ({ page }
   await link.click();
   await expect(page).toHaveURL(/#\/lists$/);
   await expect(page.locator("#app h1")).toHaveText("Lists");
-  await expect(page.locator(".lists-lead")).toHaveText("Curated groups of games from our collection, with the creator lists behind them.");
+  await expect(page.locator(".lists-lead")).toHaveText("Curated groups of games from our collection, with the creator lists behind them. Some cards are games those lists recommend that are not in a collection.");
   await expect(page.locator("a.lists-card")).toHaveCount(10);
   for (const item of lists.categories) {
     const card = page.locator('a.lists-card[href="#/lists/' + item.id + '"]');
@@ -348,11 +351,11 @@ test("lists routes, unknown ids, reload, and browser history", async ({ page }) 
 test("category pages list the json games", async ({ page }) => {
   await page.goto("/#/lists/travel");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("30 games");
+  await expect(page.locator("#search-count")).toHaveText("91 games");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
   await page.goto("/#/lists/family");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("34 games");
+  await expect(page.locator("#search-count")).toHaveText("48 games");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("family", "my", {}, "all"));
   for (const item of lists.categories) {
     if (item.id === "travel" || item.id === "family") continue;
@@ -373,7 +376,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   }, marker);
   await page.goto("/#/lists/travel");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("30 games");
+  await expect(page.locator("#search-count")).toHaveText("91 games");
   expect(await page.evaluate(() => sessionStorage.getItem("bgq_filters"))).toBe(marker);
 
   async function expectFilter(id, picks, view) {
@@ -393,7 +396,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   await expectFilter("travel", { players: "2", best: true });
   await page.locator("#catalog-clear").click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("30 games");
+  await expect(page.locator("#search-count")).toHaveText("91 games");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
 
   await openFilters(page);
@@ -428,7 +431,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   expect(await cardSlugs(page)).toEqual(mine);
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("39 games");
+  await expect(page.locator("#search-count")).toHaveText("83 games");
 
   const url = page.url();
   await page.reload();
@@ -624,7 +627,7 @@ test("category rows show the picker description and keep list notes", async ({ p
   await expect(hive.locator(".pick-ratings")).toHaveText(listsRatingsText(hiveGame));
   await expect(hive.locator(".list-note").first()).toContainText("Hive Pocket");
 
-  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(30);
+  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(34);
   async function descriptionOverflow() {
     return page.evaluate(() => {
       const nodes = document.querySelectorAll("#game-grid .pick-blurb, #game-grid .pick-meta");
@@ -738,4 +741,47 @@ test("phone screenshots at 390px", async ({ page }, testInfo) => {
   await expect(page.locator(".all-games-bar")).toBeHidden();
   await noOverflow(page);
   await page.screenshot({ path: path.join(ARTIFACTS, "lists-game-back-phone.png") });
+});
+
+test("unowned list cards open a real game page without teach content", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const whereReady = page.waitForResponse((res) => res.url().includes("/data/where-to-buy.json"));
+  await page.goto("/#/lists/travel");
+  await waitForList(page);
+  await whereReady;
+  await page.locator("#search").fill("Palm Island");
+  const card = page.locator("#game-grid .list-game").filter({ hasText: "Palm Island" });
+  await expect(card).toHaveCount(1);
+  await expect(card.locator(".list-unowned")).toHaveText("Not in a collection");
+  await expect(card.locator(".list-note a")).toHaveCount(1);
+  await expect(card.locator("a.card")).toHaveAttribute("href", /\/game\/palm-island\/?$/);
+  await expect(page.locator("#search-count")).toHaveText("1 of 91 games");
+  if (testInfo.project.name === "phone") {
+    fs.mkdirSync(ARTIFACTS, { recursive: true });
+    for (const theme of ["classic", "dark", "darkwood", "neongrid"]) {
+      await page.evaluate((value) => {
+        document.documentElement.setAttribute("data-theme", value);
+        try { localStorage.setItem("theme", value); } catch (err) {}
+      }, theme);
+      const shot = page.locator("#game-grid .list-game").filter({ hasText: "Palm Island" });
+      await expect(shot.locator(".list-unowned")).toBeVisible();
+      await shot.locator(".list-unowned").evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const label = theme === "classic" ? "light" : theme;
+      await page.screenshot({ path: path.join(ARTIFACTS, "lists-unowned-390-" + label + ".png") });
+    }
+  }
+  await card.locator("a.card").click();
+  await expect(page).toHaveURL(/\/game\/palm-island\/?$/);
+  await expect(page.locator("h2.title")).toHaveText("Palm Island");
+  await expect(page.locator(".unowned-badge")).toHaveText("Not in a collection");
+  await expect(page.locator(".cover img")).toBeVisible();
+  const cover = page.locator(".cover img");
+  await expect(cover).toHaveJSProperty("complete", true);
+  expect(await cover.evaluate((img) => img.naturalWidth)).toBeGreaterThan(40);
+  await expect(page.locator("#teach-link")).toHaveCount(0);
+  await expect(page.locator("a.essential-link", { hasText: "Teach it" })).toHaveCount(0);
+  await page.goto("/#/");
+  await page.locator("#search").fill("Palm Island");
+  await expect(page.locator("#game-grid")).toContainText("No games match");
+  await expect(page.locator("#game-grid a.card")).toHaveCount(0);
 });

@@ -522,6 +522,24 @@
     -webkit-box-orient:vertical;
     overflow:hidden;
   }
+  .list-unowned, .unowned-badge {
+    display:inline-block;
+    max-width:100%;
+    margin:4px 0 0;
+    padding:2px 8px;
+    border:1px solid var(--fg);
+    border-radius:999px;
+    background:var(--card);
+    color:var(--fg);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.35;
+  }
+  .unowned-note {
+    margin:4px 0 0;
+    color:var(--fg);
+    font-weight:700;
+  }
   .list-more { margin:0 0 8px; font-size:13px; color:var(--muted); }
 
   .header-home-link {
@@ -5974,46 +5992,82 @@
 
 <script id="games-json" type="application/json">{
   "names": [
+    "20 Strong",
     "7 Wonders",
+    "7 Wonders: Architects",
     "7 Wonders Duel",
     "Acquire",
+    "Aeon Trespass: Odyssey",
     "Air, Land & Sea: Critters at War",
     "Altera",
+    "Ankh: Gods of Egypt",
     "Annulet",
     "Archduke",
+    "The Architects of Amytis",
     "Arcs",
     "Ark Nova",
     "Azul",
     "Azul Duel",
     "Backgammon",
+    "Bad Company",
+    "Barony",
     "Blokus",
     "Bomb Busters",
+    "Boreal",
     "Brass: Birmingham",
     "Brass: Pittsburgh",
     "Brink",
     "Camel Up",
     "Caper: Europe",
+    "Captain Flip",
     "Castle Combo",
+    "The Castles of Burgundy: The Dice Game",
     "Catan",
+    "Catch Sketch",
+    "Catch the Moon",
+    "Caylus 1303",
     "Century: Golem Edition",
     "Chess",
     "Chronicles of Crime",
+    "Civolution",
     "Codenames",
+    "Coin Age",
     "Cover Your Assets",
     "Critters at War: Flies, Lies & Supplies",
+    "Cubeo",
+    "Cult Following",
+    "Cyclades",
+    "Decrypto",
     "Deep Regrets",
+    "Dice of Pirates",
+    "Dice Throne",
+    "Don't Get Got!",
+    "Dorfromantik: The Board Game",
+    "Dragon Castle",
+    "Dune: Imperium",
     "Dune: Imperium - Uprising",
+    "Dungeon Fighter",
     "Dutch Blitz",
     "Earth",
+    "Endeavor: Deep Sea",
+    "Eternal Decks",
     "Everdell",
+    "Exploding Minions",
     "The Fellowship of the Ring Trick-Taking Game",
     "Fire Tower",
     "Five Crowns",
+    "Flamme Rouge",
     "Flip 7",
+    "Fog of Love",
+    "Food Chain Island",
     "For Sale",
     "Forest Shuffle",
     "Foundations of Metropolis",
+    "Frosthaven",
+    "The Gang",
+    "Gatsby",
     "A Gest of Robin Hood",
+    "Gloomhaven: Buttons & Bugs",
     "Graft",
     "Growing Grounds",
     "Harmonies",
@@ -6021,36 +6075,55 @@
     "Heat: Pedal to the Metal",
     "Hive Pocket",
     "Honors End",
+    "Hot Streak",
+    "IKI",
+    "Inheritors",
+    "Inhuman Conditions",
     "Jaipur",
     "John Company: Second Edition",
+    "Jungo",
     "Kingdomino",
+    "KLASK",
+    "Long Shot",
     "Marvel Villainous",
+    "Masques",
     "Men-Nefer",
+    "Mindbug: First Contact",
+    "Mini Rogue",
     "Money!",
     "Monkey Palace",
     "Monopoly Deal",
+    "Moon",
     "Moonrakers: Titan Edition",
     "Moonrollers",
+    "My Gold Mine",
     "My Lil Everdell",
     "Mycelia",
     "Mythic Mischief",
     "New York Zoo",
+    "Nimalia",
     "The Old King's Crown",
+    "One Deck Dungeon",
     "Onitama",
     "Paladins of the West Kingdom",
+    "Palm Island",
     "Pan Am",
     "Pandemic",
     "PARKS",
     "Parks Second Edition",
     "Patchwork",
+    "Patterns",
     "Pillars of Fate",
     "Play Nine",
+    "Prey Another Day",
+    "Project: ELITE",
     "Project L",
     "The Quacks of Quedlinburg",
     "Raccoon Tycoon",
     "Radlands",
     "Rage",
     "Ravine",
+    "Rival Cities",
     "Rook",
     "Root",
     "Rummikub",
@@ -6061,24 +6134,42 @@
     "Sequence",
     "SETI",
     "Shallow Regrets",
+    "SHOBU",
+    "Similo",
     "Skip-Bo",
     "Sky Team",
     "Sniper Elite: The Board Game",
     "Soar",
+    "Solstis",
+    "Space Base",
+    "Spicy",
     "Splendor",
+    "Spots",
     "Square One",
     "Star Wars: The Deckbuilding Game",
     "Star Wars Villainous",
+    "Startups",
+    "Stella: Dixit Universe",
+    "Stomp the Plank",
     "Survive The Island",
+    "Tak",
+    "Take Time",
     "Tend",
+    "That's Not a Hat",
+    "Thunder Road",
     "Ticket to Ride",
     "Time to Panic",
+    "Tiny Epic Galaxies",
     "Tiny Towns",
     "Toy Battle",
+    "Trek 12: Himalaya",
     "Trio",
     "Turing Machine",
+    "Typeset",
+    "The Vale of Eternity",
     "Vinhos Deluxe Edition",
     "Wandering Towers",
+    "War of the Ring: The Card Game",
     "Watergate",
     "Welcome to the Moon",
     "Wingspan",
@@ -6152,6 +6243,8 @@
     "Thunder Road: Vendetta – Maximum Chrome",
     "The Two Towers Trick-Taking Game",
     "Sea Salt & Paper",
+    "Wizard",
+    "Wondrous Creatures",
     "Wyrmspan",
     "Finspan",
     "Explorers of Navoria",
@@ -6719,6 +6812,7 @@
     "Xenon Profiteer",
     "Yahtzee",
     "YET",
+    "Zenith",
     "Zooloretto",
     "Águeda: City of Umbrellas",
     "60 Second City",
@@ -6762,6 +6856,27 @@
     "Zoo Vadis"
   ],
   "enrich": {
+    "20-strong": {
+      "bggTime": {
+        "min": 30,
+        "max": 40
+      },
+      "bggId": "373167",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=373167",
+      "cover": "covers/20-strong.webp",
+      "players": "1",
+      "time": "30–40",
+      "year": "2023",
+      "weight": 2.39,
+      "bggRating": 7.32,
+      "bggRank": 1322,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "7-wonders": {
       "bggTime": {
         "min": 30,
@@ -8419,6 +8534,27 @@
         "channel": "Watch It Played"
       },
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=68448"
+    },
+    "7-wonders-architects": {
+      "bggTime": {
+        "min": 25,
+        "max": 25
+      },
+      "bggId": "346703",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=346703",
+      "cover": "covers/7-wonders-architects.webp",
+      "players": "2–7",
+      "time": "25",
+      "year": "2021",
+      "weight": 1.38,
+      "bggRating": 7.03,
+      "bggRank": 818,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–7"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "7-wonders-duel": {
       "bggTime": {
@@ -10285,6 +10421,22 @@
         "kinds": ["strategy"]
       }
     },
+    "aeon-trespass-odyssey": {
+      "bggId": "242705",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=242705",
+      "cover": "covers/aeon-trespass-odyssey.webp",
+      "players": "1–4",
+      "year": "2022",
+      "weight": 4.75,
+      "bggRating": 8.98,
+      "bggRank": 579,
+      "playerPoll": {
+        "best": "1–2",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "air-land-and-sea-critters-at-war": {
       "rulebookSearchable": true,
       "bggTime": {
@@ -10538,6 +10690,27 @@
       },
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=469367",
       "rulesStatus": "pending"
+    },
+    "ankh-gods-of-egypt": {
+      "bggTime": {
+        "min": 90,
+        "max": 90
+      },
+      "bggId": "285967",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=285967",
+      "cover": "covers/ankh-gods-of-egypt.webp",
+      "players": "2–5",
+      "time": "90",
+      "year": "2021",
+      "weight": 3.13,
+      "bggRating": 7.71,
+      "bggRank": 258,
+      "playerPoll": {
+        "best": "2, 4",
+        "recommended": "2–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "annulet": {
       "bggTime": {
@@ -14264,6 +14437,48 @@
         "kinds": ["dice","duel"]
       }
     },
+    "barony": {
+      "bggTime": {
+        "min": 45,
+        "max": 45
+      },
+      "bggId": "167513",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=167513",
+      "cover": "covers/barony.webp",
+      "players": "2–4",
+      "time": "45",
+      "year": "2015",
+      "weight": 2.28,
+      "bggRating": 7.07,
+      "bggRank": 1755,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "bad-company": {
+      "bggTime": {
+        "min": 30,
+        "max": 30
+      },
+      "bggId": "340677",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=340677",
+      "cover": "covers/bad-company.webp",
+      "players": "1–6",
+      "time": "30",
+      "year": "2021",
+      "weight": 1.93,
+      "bggRating": 7.2,
+      "bggRank": 1342,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "1–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "blokus": {
       "teachingScript": {
         "bullets": [
@@ -15198,6 +15413,27 @@
         "best": "4",
         "kinds": ["puzzle","coop"]
       }
+    },
+    "boreal": {
+      "bggTime": {
+        "min": 15,
+        "max": 20
+      },
+      "bggId": "400266",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=400266",
+      "cover": "covers/boreal.webp",
+      "players": "2",
+      "time": "15–20",
+      "year": "2024",
+      "weight": 1.38,
+      "bggRating": 6.55,
+      "bggRank": 6141,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "brass-birmingham": {
       "bggTime": {
@@ -18957,6 +19193,27 @@
         "kinds": ["card","duel"]
       }
     },
+    "captain-flip": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "393325",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=393325",
+      "cover": "covers/captain-flip.webp",
+      "players": "2–5",
+      "time": "20",
+      "year": "2024",
+      "weight": 1.21,
+      "bggRating": 7.16,
+      "bggRank": 844,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "2–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "castle-combo": {
       "bggTime": {
         "min": 10,
@@ -20002,6 +20259,69 @@
         "best": "4",
         "kinds": ["strategy"]
       }
+    },
+    "caylus-1303": {
+      "bggTime": {
+        "min": 60,
+        "max": 90
+      },
+      "bggId": "284818",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=284818",
+      "cover": "covers/caylus-1303.webp",
+      "players": "2–5",
+      "time": "60–90",
+      "year": "2019",
+      "weight": 2.88,
+      "bggRating": 7.39,
+      "bggRank": 1039,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "catch-the-moon": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "218129",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=218129",
+      "cover": "covers/catch-the-moon.webp",
+      "players": "1–6",
+      "time": "20",
+      "year": "2017",
+      "weight": 1,
+      "bggRating": 6.74,
+      "bggRank": 2925,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "1–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "catch-sketch": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "347889",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=347889",
+      "cover": "covers/catch-sketch.webp",
+      "players": "3–6",
+      "time": "20",
+      "year": "2022",
+      "weight": 1,
+      "bggRating": 7.48,
+      "bggRank": 6280,
+      "playerPoll": {
+        "best": "5",
+        "recommended": "4–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "century-golem-edition": {
       "bggTime": {
@@ -21200,6 +21520,27 @@
         "kinds": ["puzzle","coop"]
       }
     },
+    "civolution": {
+      "bggTime": {
+        "min": 90,
+        "max": 180
+      },
+      "bggId": "400602",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=400602",
+      "cover": "covers/civolution.webp",
+      "players": "1–4",
+      "time": "90–180",
+      "year": "2024",
+      "weight": 4.27,
+      "bggRating": 8.16,
+      "bggRank": 153,
+      "playerPoll": {
+        "best": "2–3",
+        "recommended": "1–3"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "codenames": {
       "bggTime": {
         "min": 15,
@@ -21867,6 +22208,27 @@
         "best": "6",
         "kinds": ["party","word"]
       }
+    },
+    "coin-age": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "146130",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=146130",
+      "cover": "covers/coin-age.webp",
+      "players": "2",
+      "time": "15",
+      "year": "2013",
+      "weight": 1.35,
+      "bggRating": 5.97,
+      "bggRank": 6613,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "cover-your-assets": {
       "teachingScript": {
@@ -22686,6 +23048,90 @@
         "best": "2",
         "kinds": ["card","duel"]
       }
+    },
+    "decrypto": {
+      "bggTime": {
+        "min": 15,
+        "max": 45
+      },
+      "bggId": "225694",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=225694",
+      "cover": "covers/decrypto.webp",
+      "players": "3–8",
+      "time": "15–45",
+      "year": "2018",
+      "weight": 1.82,
+      "bggRating": 7.76,
+      "bggRank": 116,
+      "playerPoll": {
+        "best": "4, 6",
+        "recommended": "4–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "cyclades": {
+      "bggTime": {
+        "min": 60,
+        "max": 90
+      },
+      "bggId": "54998",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=54998",
+      "cover": "covers/cyclades.webp",
+      "players": "2–5",
+      "time": "60–90",
+      "year": "2009",
+      "weight": 2.82,
+      "bggRating": 7.48,
+      "bggRank": 277,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "3–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "cult-following": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "197321",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=197321",
+      "cover": "covers/cult-following.webp",
+      "players": "3–8",
+      "time": "15–30",
+      "year": "2016",
+      "weight": 1,
+      "bggRating": 6.46,
+      "bggRank": 17718,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "4–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "cubeo": {
+      "bggTime": {
+        "min": 5,
+        "max": 15
+      },
+      "bggId": "191916",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=191916",
+      "cover": "covers/cubeo.webp",
+      "players": "2",
+      "time": "5–15",
+      "year": "2016",
+      "weight": 1.67,
+      "bggRating": 6.71,
+      "bggRank": 15029,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "deep-regrets": {
       "teachingScript": {
@@ -23640,6 +24086,123 @@
         "best": "3",
         "kinds": ["strategy"]
       }
+    },
+    "dune-imperium": {
+      "bggTime": {
+        "min": 60,
+        "max": 120
+      },
+      "bggId": "316554",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=316554",
+      "cover": "covers/dune-imperium.webp",
+      "players": "1–4",
+      "time": "60–120",
+      "year": "2020",
+      "weight": 3.08,
+      "bggRating": 8.41,
+      "bggRank": 6,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "dragon-castle": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "232219",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=232219",
+      "cover": "covers/dragon-castle.webp",
+      "players": "1–4",
+      "time": "30–45",
+      "year": "2017",
+      "weight": 1.98,
+      "bggRating": 7.09,
+      "bggRank": 924,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "dorfromantik-the-board-game": {
+      "bggTime": {
+        "min": 30,
+        "max": 60
+      },
+      "bggId": "370591",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=370591",
+      "cover": "covers/dorfromantik-the-board-game.webp",
+      "players": "1–6",
+      "time": "30–60",
+      "year": "2022",
+      "weight": 1.64,
+      "bggRating": 7.57,
+      "bggRank": 332,
+      "playerPoll": {
+        "best": "1–2",
+        "recommended": "1–3"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "dont-get-got": {
+      "bggId": "262547",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=262547",
+      "cover": "covers/dont-get-got.webp",
+      "players": "2–10",
+      "year": "2018",
+      "weight": 1.07,
+      "bggRating": 6.9,
+      "bggRank": 2498,
+      "playerPoll": {
+        "best": "6–8",
+        "recommended": "4–10"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "dice-throne": {
+      "bggTime": {
+        "min": 20,
+        "max": 40
+      },
+      "bggId": "268201",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=268201",
+      "cover": "covers/dice-throne.webp",
+      "players": "2–6",
+      "time": "20–40",
+      "year": "2018",
+      "weight": 2.14,
+      "bggRating": 7.58,
+      "bggRank": 999,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "dice-of-pirates": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "230316",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=230316",
+      "cover": "covers/dice-of-pirates.webp",
+      "players": "2–6",
+      "time": "15–30",
+      "year": "2018",
+      "weight": 1,
+      "bggRating": 6.16,
+      "bggRank": 18371,
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "dune-imperium-uprising": {
       "bggTime": {
@@ -24662,6 +25225,27 @@
         "kinds": ["card","strategy"]
       }
     },
+    "dungeon-fighter": {
+      "bggTime": {
+        "min": 45,
+        "max": 60
+      },
+      "bggId": "102548",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=102548",
+      "cover": "covers/dungeon-fighter.webp",
+      "players": "1–6",
+      "time": "45–60",
+      "year": "2011",
+      "weight": 1.76,
+      "bggRating": 6.78,
+      "bggRank": 1576,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "2–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "dutch-blitz": {
       "bggTime": {
         "min": 1,
@@ -25484,6 +26068,48 @@
         "best": "2–3",
         "kinds": ["card","strategy"]
       }
+    },
+    "eternal-decks": {
+      "bggTime": {
+        "min": 30,
+        "max": 40
+      },
+      "bggId": "424981",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=424981",
+      "cover": "covers/eternal-decks.webp",
+      "players": "1–4",
+      "time": "30–40",
+      "year": "2025",
+      "weight": 2.87,
+      "bggRating": 8.17,
+      "bggRank": 370,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "endeavor-deep-sea": {
+      "bggTime": {
+        "min": 60,
+        "max": 120
+      },
+      "bggId": "367966",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=367966",
+      "cover": "covers/endeavor-deep-sea.webp",
+      "players": "1–4",
+      "time": "60–120",
+      "year": "2024",
+      "weight": 2.94,
+      "bggRating": 8.2,
+      "bggRank": 62,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "everdell": {
       "bggTime": {
@@ -26717,6 +27343,846 @@
         "channel": "Watch It Played"
       },
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=199792"
+    },
+    "the-castles-of-burgundy-the-dice-game": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "232988",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=232988",
+      "cover": "covers/the-castles-of-burgundy-the-dice-game.webp",
+      "players": "1–5",
+      "time": "15–30",
+      "year": "2017",
+      "weight": 1.91,
+      "bggRating": 6.85,
+      "bggRank": 1704,
+      "playerPoll": {
+        "best": "1–2",
+        "recommended": "1–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "the-architects-of-amytis": {
+      "bggTime": {
+        "min": 30,
+        "max": 30
+      },
+      "bggId": "415910",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=415910",
+      "cover": "covers/the-architects-of-amytis.webp",
+      "players": "2",
+      "time": "30",
+      "year": "2024",
+      "weight": 1.96,
+      "bggRating": 7.06,
+      "bggRank": 3671,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "thats-not-a-hat": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "375651",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=375651",
+      "cover": "covers/thats-not-a-hat.webp",
+      "players": "3–8",
+      "time": "15",
+      "year": "2023",
+      "weight": 1.08,
+      "bggRating": 6.95,
+      "bggRank": 1172,
+      "playerPoll": {
+        "best": "5",
+        "recommended": "4–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "take-time": {
+      "bggTime": {
+        "min": 30,
+        "max": 30
+      },
+      "bggId": "440540",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=440540",
+      "cover": "covers/take-time.webp",
+      "players": "2–4",
+      "time": "30",
+      "year": "2025",
+      "weight": 1.79,
+      "bggRating": 7.72,
+      "bggRank": 475,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "tak": {
+      "bggTime": {
+        "min": 20,
+        "max": 60
+      },
+      "bggId": "197405",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=197405",
+      "cover": "covers/tak.webp",
+      "players": "2",
+      "time": "20–60",
+      "year": "2017",
+      "weight": 2.42,
+      "bggRating": 7.56,
+      "bggRank": 1112,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "stomp-the-plank": {
+      "bggTime": {
+        "min": 15,
+        "max": 20
+      },
+      "bggId": "367771",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=367771",
+      "cover": "covers/stomp-the-plank.webp",
+      "players": "2–4",
+      "time": "15–20",
+      "year": "2022",
+      "weight": 1,
+      "bggRating": 6.91,
+      "bggRank": 3776,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "stella-dixit-universe": {
+      "bggTime": {
+        "min": 30,
+        "max": 30
+      },
+      "bggId": "329845",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=329845",
+      "cover": "covers/stella-dixit-universe.webp",
+      "players": "3–6",
+      "time": "30",
+      "year": "2021",
+      "weight": 1.17,
+      "bggRating": 7.27,
+      "bggRank": 992,
+      "playerPoll": {
+        "best": "5–6",
+        "recommended": "3–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "startups": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "223770",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=223770",
+      "cover": "covers/startups.webp",
+      "players": "3–7",
+      "time": "20",
+      "year": "2017",
+      "weight": 1.61,
+      "bggRating": 7.17,
+      "bggRank": 890,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "3–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "spots": {
+      "bggTime": {
+        "min": 25,
+        "max": 30
+      },
+      "bggId": "372559",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=372559",
+      "cover": "covers/spots.webp",
+      "players": "1–4",
+      "time": "25–30",
+      "year": "2022",
+      "weight": 1.28,
+      "bggRating": 7.12,
+      "bggRank": 888,
+      "playerPoll": {
+        "best": "2–3",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "spicy": {
+      "bggTime": {
+        "min": 15,
+        "max": 20
+      },
+      "bggId": "299169",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=299169",
+      "cover": "covers/spicy.webp",
+      "players": "2–6",
+      "time": "15–20",
+      "year": "2020",
+      "weight": 1.29,
+      "bggRating": 7.14,
+      "bggRank": 873,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "3–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "space-base": {
+      "bggTime": {
+        "min": 60,
+        "max": 60
+      },
+      "bggId": "242302",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=242302",
+      "cover": "covers/space-base.webp",
+      "players": "2–5",
+      "time": "60",
+      "year": "2018",
+      "weight": 2.14,
+      "bggRating": 7.54,
+      "bggRank": 232,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "2–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "solstis": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "411255",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=411255",
+      "cover": "covers/solstis.webp",
+      "players": "1–2",
+      "time": "15",
+      "year": "2024",
+      "weight": 1.25,
+      "bggRating": 6.9,
+      "bggRank": 2575,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "similo": {
+      "bggTime": {
+        "min": 10,
+        "max": 15
+      },
+      "bggId": "268620",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=268620",
+      "cover": "covers/similo.webp",
+      "players": "2–8",
+      "time": "10–15",
+      "year": "2019",
+      "weight": 1.05,
+      "bggRating": 6.79,
+      "bggRank": 1424,
+      "playerPoll": {
+        "best": "3–4",
+        "recommended": "2–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "shobu": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "272380",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=272380",
+      "cover": "covers/shobu.webp",
+      "players": "2",
+      "time": "15–30",
+      "year": "2019",
+      "weight": 1.86,
+      "bggRating": 7.46,
+      "bggRank": 1510,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "rival-cities": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "433384",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=433384",
+      "cover": "covers/rival-cities.webp",
+      "players": "2",
+      "time": "30–45",
+      "year": "2025",
+      "weight": 2.56,
+      "bggRating": 7.38,
+      "bggRank": 3329,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "project-elite": {
+      "bggTime": {
+        "min": 60,
+        "max": 60
+      },
+      "bggId": "256999",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=256999",
+      "cover": "covers/project-elite.webp",
+      "players": "1–6",
+      "time": "60",
+      "year": "2020",
+      "weight": 2.46,
+      "bggRating": 7.92,
+      "bggRank": 701,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "prey-another-day": {
+      "bggTime": {
+        "min": 15,
+        "max": 20
+      },
+      "bggId": "234260",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=234260",
+      "cover": "covers/prey-another-day.webp",
+      "players": "2–5",
+      "time": "15–20",
+      "year": "2023",
+      "weight": 1.1,
+      "bggRating": 6.82,
+      "bggRank": 2198,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "3–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "patterns": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "379583",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=379583",
+      "cover": "covers/patterns.webp",
+      "players": "2",
+      "time": "20",
+      "year": "2023",
+      "weight": 1.86,
+      "bggRating": 7.63,
+      "bggRank": 3907,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "palm-island": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "239464",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=239464",
+      "cover": "covers/palm-island.webp",
+      "players": "1–2",
+      "time": "15",
+      "year": "2018",
+      "weight": 1.75,
+      "bggRating": 7.05,
+      "bggRank": 1093,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1–2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "one-deck-dungeon": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "179275",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=179275",
+      "cover": "covers/one-deck-dungeon.webp",
+      "players": "1–2",
+      "time": "30–45",
+      "year": "2016",
+      "weight": 2.09,
+      "bggRating": 6.93,
+      "bggRank": 1027,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1–2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "nimalia": {
+      "bggTime": {
+        "min": 25,
+        "max": 30
+      },
+      "bggId": "361850",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=361850",
+      "cover": "covers/nimalia.webp",
+      "players": "2–4",
+      "time": "25–30",
+      "year": "2023",
+      "weight": 1.73,
+      "bggRating": 6.99,
+      "bggRank": 2260,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "my-gold-mine": {
+      "bggTime": {
+        "min": 25,
+        "max": 25
+      },
+      "bggId": "331571",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=331571",
+      "cover": "covers/my-gold-mine.webp",
+      "players": "2–6",
+      "time": "25",
+      "year": "2021",
+      "weight": 1.08,
+      "bggRating": 6.92,
+      "bggRank": 2723,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "3–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "moon": {
+      "bggTime": {
+        "min": 45,
+        "max": 90
+      },
+      "bggId": "358386",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=358386",
+      "cover": "covers/moon.webp",
+      "players": "1–5",
+      "time": "45–90",
+      "year": "2023",
+      "weight": 2.54,
+      "bggRating": 7.28,
+      "bggRank": 2414,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "mini-rogue": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "311715",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=311715",
+      "cover": "covers/mini-rogue.webp",
+      "players": "1–2",
+      "time": "30–45",
+      "year": "2020",
+      "weight": 2.02,
+      "bggRating": 7.26,
+      "bggRank": 1366,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1–2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "mindbug-first-contact": {
+      "bggTime": {
+        "min": 15,
+        "max": 25
+      },
+      "bggId": "345584",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=345584",
+      "cover": "covers/mindbug-first-contact.webp",
+      "players": "2",
+      "time": "15–25",
+      "year": "2022",
+      "weight": 1.93,
+      "bggRating": 7.53,
+      "bggRank": 441,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "masques": {
+      "bggTime": {
+        "min": 45,
+        "max": 45
+      },
+      "bggId": "65673",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=65673",
+      "cover": "covers/masques.webp",
+      "players": "2–4",
+      "time": "45",
+      "year": "2010",
+      "weight": 2.01,
+      "bggRating": 6.45,
+      "bggRank": 4401,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "3–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "long-shot": {
+      "bggTime": {
+        "min": 60,
+        "max": 60
+      },
+      "bggId": "40237",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=40237",
+      "cover": "covers/long-shot.webp",
+      "players": "3–8",
+      "time": "60",
+      "year": "2009",
+      "weight": 1.74,
+      "bggRating": 6.7,
+      "bggRank": 2807,
+      "playerPoll": {
+        "best": "5",
+        "recommended": "3–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "klask": {
+      "bggTime": {
+        "min": 10,
+        "max": 10
+      },
+      "bggId": "165722",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=165722",
+      "cover": "covers/klask.webp",
+      "players": "2",
+      "time": "10",
+      "year": "2014",
+      "weight": 1.05,
+      "bggRating": 7.62,
+      "bggRank": 262,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "jungo": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "424816",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=424816",
+      "cover": "covers/jungo.webp",
+      "players": "2–5",
+      "time": "15",
+      "year": "2025",
+      "weight": 1.14,
+      "bggRating": 7.05,
+      "bggRank": 2189,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "3–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "inhuman-conditions": {
+      "bggTime": {
+        "min": 5,
+        "max": 5
+      },
+      "bggId": "261403",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=261403",
+      "cover": "covers/inhuman-conditions.webp",
+      "players": "2",
+      "time": "5",
+      "year": "2020",
+      "weight": 1.96,
+      "bggRating": 7.19,
+      "bggRank": 3479,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "inheritors": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "367476",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=367476",
+      "cover": "covers/inheritors.webp",
+      "players": "2–4",
+      "time": "30–45",
+      "year": "2022",
+      "weight": 2.13,
+      "bggRating": 6.98,
+      "bggRank": 4968,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "iki": {
+      "bggTime": {
+        "min": 60,
+        "max": 90
+      },
+      "bggId": "177478",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=177478",
+      "cover": "covers/iki.webp",
+      "players": "2–4",
+      "time": "60–90",
+      "year": "2015",
+      "weight": 3.05,
+      "bggRating": 7.58,
+      "bggRank": 494,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "hot-streak": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "446497",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=446497",
+      "cover": "covers/hot-streak.webp",
+      "players": "2–99",
+      "time": "20",
+      "year": "2025",
+      "weight": 1.22,
+      "bggRating": 7.74,
+      "bggRank": 280,
+      "playerPoll": {
+        "best": "5–6",
+        "recommended": "3–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "gloomhaven-buttons-and-bugs": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "393672",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=393672",
+      "cover": "covers/gloomhaven-buttons-and-bugs.webp",
+      "players": "1",
+      "time": "20",
+      "year": "2024",
+      "weight": 3.33,
+      "bggRating": 7.45,
+      "bggRank": 874,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "gatsby": {
+      "bggTime": {
+        "min": 30,
+        "max": 30
+      },
+      "bggId": "433908",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=433908",
+      "cover": "covers/gatsby.webp",
+      "players": "2",
+      "time": "30",
+      "year": "2025",
+      "weight": 2,
+      "bggRating": 6.67,
+      "bggRank": 5533,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "frosthaven": {
+      "bggTime": {
+        "min": 90,
+        "max": 180
+      },
+      "bggId": "295770",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=295770",
+      "cover": "covers/frosthaven.webp",
+      "players": "1–4",
+      "time": "90–180",
+      "year": "2022",
+      "weight": 4.4,
+      "bggRating": 8.71,
+      "bggRank": 20,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "food-chain-island": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "309110",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=309110",
+      "cover": "covers/food-chain-island.webp",
+      "players": "1",
+      "time": "15",
+      "year": "2020",
+      "weight": 1.29,
+      "bggRating": 7.19,
+      "bggRank": 1409,
+      "playerPoll": {
+        "best": "1",
+        "recommended": "1"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "fog-of-love": {
+      "bggTime": {
+        "min": 60,
+        "max": 120
+      },
+      "bggId": "175324",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=175324",
+      "cover": "covers/fog-of-love.webp",
+      "players": "2",
+      "time": "60–120",
+      "year": "2017",
+      "weight": 2.25,
+      "bggRating": 6.58,
+      "bggRank": 1890,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "flamme-rouge": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "199478",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=199478",
+      "cover": "covers/flamme-rouge.webp",
+      "players": "2–4",
+      "time": "30–45",
+      "year": "2016",
+      "weight": 1.71,
+      "bggRating": 7.47,
+      "bggRank": 296,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "exploding-minions": {
+      "bggTime": {
+        "min": 15,
+        "max": 15
+      },
+      "bggId": "341164",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=341164",
+      "cover": "covers/exploding-minions.webp",
+      "players": "2–5",
+      "time": "15",
+      "year": "2021",
+      "weight": 1,
+      "bggRating": 6.42,
+      "bggRank": 6215,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "2–5"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "the-fellowship-of-the-ring-trick-taking-game": {
       "teachingScript": {
@@ -38424,6 +39890,27 @@
         "best": "2 or 4",
         "kinds": ["puzzle"]
       }
+    },
+    "the-gang": {
+      "bggTime": {
+        "min": 20,
+        "max": 20
+      },
+      "bggId": "411567",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=411567",
+      "cover": "covers/the-gang.webp",
+      "players": "3–6",
+      "time": "20",
+      "year": "2024",
+      "weight": 1.57,
+      "bggRating": 7.54,
+      "bggRank": 348,
+      "playerPoll": {
+        "best": "5",
+        "recommended": "4–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "the-two-towers-trick-taking-game": {
       "teachingScript": {
@@ -68536,6 +70023,48 @@
         "kinds": ["strategy"]
       }
     },
+    "thunder-road": {
+      "bggTime": {
+        "min": 45,
+        "max": 45
+      },
+      "bggId": "804",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=804",
+      "cover": "covers/thunder-road.webp",
+      "players": "2–4",
+      "time": "45",
+      "year": "1986",
+      "weight": 1.36,
+      "bggRating": 6.65,
+      "bggRank": 4884,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "the-vale-of-eternity": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "385529",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=385529",
+      "cover": "covers/the-vale-of-eternity.webp",
+      "players": "2–4",
+      "time": "30–45",
+      "year": "2023",
+      "weight": 2.15,
+      "bggRating": 7.59,
+      "bggRank": 336,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "2–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "ticket-to-ride": {
       "bggTime": {
         "min": 30,
@@ -69783,6 +71312,27 @@
         "best": "4",
         "kinds": ["party","coop"]
       }
+    },
+    "tiny-epic-galaxies": {
+      "bggTime": {
+        "min": 30,
+        "max": 45
+      },
+      "bggId": "163967",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=163967",
+      "cover": "covers/tiny-epic-galaxies.webp",
+      "players": "1–5",
+      "time": "30–45",
+      "year": "2015",
+      "weight": 2.15,
+      "bggRating": 7.32,
+      "bggRank": 408,
+      "playerPoll": {
+        "best": "3",
+        "recommended": "1–4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "tiny-towns": {
       "teachingScript": {
@@ -71259,6 +72809,27 @@
         "kinds": ["card","duel"]
       }
     },
+    "trek-12-himalaya": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "303672",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=303672",
+      "cover": "covers/trek-12-himalaya.webp",
+      "players": "1–50",
+      "time": "15–30",
+      "year": "2020",
+      "weight": 1.45,
+      "bggRating": 6.77,
+      "bggRank": 2275,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "1–8"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "trio": {
       "teachingScript": {
         "bullets": [
@@ -72189,6 +73760,27 @@
         "best": "1",
         "kinds": ["puzzle"]
       }
+    },
+    "typeset": {
+      "bggTime": {
+        "min": 10,
+        "max": 15
+      },
+      "bggId": "402372",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=402372",
+      "cover": "covers/typeset.webp",
+      "players": "1–6",
+      "time": "10–15",
+      "year": "2024",
+      "weight": 1.67,
+      "bggRating": 7.52,
+      "bggRank": 7482,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "1–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "vinhos-deluxe-edition": {
       "bggTime": {
@@ -73936,6 +75528,27 @@
         "best": "4",
         "kinds": ["card"]
       }
+    },
+    "war-of-the-ring-the-card-game": {
+      "bggTime": {
+        "min": 90,
+        "max": 120
+      },
+      "bggId": "362944",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=362944",
+      "cover": "covers/war-of-the-ring-the-card-game.webp",
+      "players": "2–4",
+      "time": "90–120",
+      "year": "2022",
+      "weight": 2.99,
+      "bggRating": 7.59,
+      "bggRank": 688,
+      "playerPoll": {
+        "best": "4",
+        "recommended": "2, 4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "watergate": {
       "teachingScript": {
@@ -110432,6 +112045,48 @@
         "blurb": "Collect sets from a shared deck, and either score the most points or win at once with four mermaids.",
         "kinds": ["card"]
       }
+    },
+    "wondrous-creatures": {
+      "bggTime": {
+        "min": 40,
+        "max": 80
+      },
+      "bggId": "400366",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=400366",
+      "cover": "covers/wondrous-creatures.webp",
+      "players": "1–4",
+      "time": "40–80",
+      "year": "2024",
+      "weight": 3.03,
+      "bggRating": 8.02,
+      "bggRank": 173,
+      "playerPoll": {
+        "best": "2–3",
+        "recommended": "1–3"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
+    "wizard": {
+      "bggTime": {
+        "min": 45,
+        "max": 45
+      },
+      "bggId": "1465",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=1465",
+      "cover": "covers/wizard.webp",
+      "players": "3–6",
+      "time": "45",
+      "year": "1984",
+      "weight": 1.7,
+      "bggRating": 7.01,
+      "bggRank": 860,
+      "playerPoll": {
+        "best": "4–5",
+        "recommended": "3–6"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
     },
     "wyrmspan": {
       "bggTime": {
@@ -186842,6 +188497,27 @@
       "group": true,
       "rulesStatus": "pending"
     },
+    "zenith": {
+      "bggTime": {
+        "min": 25,
+        "max": 35
+      },
+      "bggId": "424219",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=424219",
+      "cover": "covers/zenith.webp",
+      "players": "2–4",
+      "time": "25–35",
+      "year": "2025",
+      "weight": 2.31,
+      "bggRating": 7.97,
+      "bggRank": 419,
+      "playerPoll": {
+        "best": "2",
+        "recommended": "2, 4"
+      },
+      "rulesStatus": "pending",
+      "unowned": true
+    },
     "zooloretto": {
       "commonMistakes": [
         {
@@ -191880,7 +193556,9 @@
     if (ratingOverride) game.myRating = ratingOverride.rating;
     var gathered = ownersForId(game.bggId);
     if (String(game.bggId) === "13") gathered = gathered.concat(ownersForId("152959"));
-    if (game.mine === true || (game.mine !== true && game.group !== true)) {
+    if (game.unowned === true) {
+      /* Cited on a list, not in anyone's collection. */
+    } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
       if (gathered.indexOf("Cody") === -1) gathered.push("Cody");
     }
     game.owners = orderOwners(gathered);
@@ -192083,7 +193761,7 @@
       }
       items.push(renderEssentialLink(href, title, { rulebook: String(item.kind || "") === "rulebook" }));
     });
-    if (ownerUnlocked() && game && game.slug) {
+    if (ownerUnlocked() && game && game.slug && game.unowned !== true) {
       items.push('<button type="button" class="essential-link" id="bag-pack" aria-haspopup="dialog" aria-expanded="false" aria-controls="bag-picker">Pack in bag</button>');
     }
     var notes = renderEssentialNotes(game);
@@ -192944,7 +194622,9 @@
   }
   function inCollectionView(game, view) {
     /* Array.filter passes the index as the second argument. Only an explicit
-       collection name overrides the All Games toggle. */
+       collection name overrides the All Games toggle.
+       Unowned list games stay off All Games, My games, and Group games. */
+    if (game && game.unowned === true) return false;
     var mode = (view === "all" || view === "group" || view === "mine") ? view : collectionView;
     if (mode === "group") return game.group === true;
     if (mode === "mine") {
@@ -201510,8 +203190,10 @@
           '<div class="detail-head-text">' +
             '<div class="title-row">' +
               '<h2 class="title">' + escapeHtml(g.name) + "</h2>" +
+              (g.unowned ? '<span class="unowned-badge">Not in a collection</span>' : "") +
               (g.preordered ? '<span class="preordered-badge">Preordered</span>' : "") +
             "</div>" +
+            (g.unowned ? '<p class="unowned-note">Not in a collection.</p>' : "") +
             (g.preordered ? '<p class="preordered-note">Ordered, not here yet.</p>' : "") +
             bagLabelHtml(g.slug) +
             buildMetaBar(g, selectedCount) +
@@ -202500,6 +204182,7 @@
     if (g.year) bits.push(g.year);
     var sub = bits.join(" \u2022 ");
     var blurb = pickBlurbText(g);
+    var unowned = g.unowned === true;
     var card = (
       '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
@@ -202508,6 +204191,7 @@
         '<div class="metaWrap">' +
           "<h2>" + escapeHtml(g.name) + "</h2>" +
           (sub ? '<p class="sub">' + sub + "</p>" : "") +
+          (unowned ? '<p class="list-unowned">Not in a collection</p>' : "") +
           whereToBuyFromHtml(g) +
         "</div>" +
         '<div class="list-picker">' +
@@ -202517,7 +204201,7 @@
         "</div>" +
       "</a>"
     );
-    if (!ownerUnlocked()) return card;
+    if (!ownerUnlocked() || unowned) return card;
     var cue = bagSwipeGlyph("move") + '<span class="bag-swipe-label">Pack</span>';
     return '<div class="catalog-swipe bag-game">' +
       '<div class="bag-swipe-reveal bag-swipe-reveal--move" aria-hidden="true"><span class="bag-swipe-cue">' + cue + "</span></div>" +
@@ -202571,9 +204255,9 @@
     return (missing ? '<p class="lists-missing">That list does not exist.</p>' : "") +
       '<article class="lists-index">' +
         "<h1>Lists</h1>" +
-        '<p class="lists-lead">Curated groups of games from our collection, with the creator lists behind them.</p>' +
+        '<p class="lists-lead">Curated groups of games from our collection, with the creator lists behind them. Some cards are games those lists recommend that are not in a collection.</p>' +
         '<ul class="lists-cards">' + cards + "</ul>" +
-        '<p class="lists-foot">Lists use only games in our collection. "On \u2026" means a creator\'s list named the game.</p>' +
+        '<p class="lists-foot">"On \u2026" means a creator\'s list named the game. "Not in a collection" means that list named it and nobody here owns it. With the default sort, those cards sit after games that have a rating.</p>' +
       "</article>";
   }
   function paintListsError(listId) {
@@ -202627,7 +204311,10 @@
       writeListsHash(category.id, state, view, sort);
     }
     function updateGrid() {
-      var scopedRows = rows.filter(function (row) { return inCollectionView(row.game, view); });
+      var scopedRows = rows.filter(function (row) {
+        if (row.game && row.game.unowned === true) return view === "all";
+        return inCollectionView(row.game, view);
+      });
       refreshFacetVisibility(scopedRows.map(function (row) { return row.game; }));
       var shown = scopedRows.filter(function (row) {
         return matchesFacets(row.game, state) && textHits(row.game, state.q);
@@ -206288,7 +207975,7 @@
     }
     window.BGQuickNight.render({
       appEl: appEl,
-      games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+      games: Object.keys(DATA).map(function (key) { return DATA[key]; }).filter(function (game) { return game && game.unowned !== true; }),
       coverUrl: coverUrl,
       escapeHtml: escapeHtml,
       gameHref: function (slug) { return gamePath(slug); },
@@ -206537,7 +208224,7 @@
       if (window.BGQShelves && typeof window.BGQShelves.render === "function") {
         window.BGQShelves.render({
           appEl: appEl,
-          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }).filter(function (game) { return game && game.unowned !== true; }),
           coverUrl: coverUrl,
           gameHref: function (slug) { return gamePath(slug); }
         });
@@ -206552,7 +208239,7 @@
       var statsView = statsCollection || (collectionView === "mine" || collectionView === "group" ? collectionView : "group");
       if (window.BGQStats && typeof window.BGQStats.render === "function") {
         window.BGQStats.render({
-          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }).filter(function (game) { return game && game.unowned !== true; }),
           gameHref: function (slug) { return gamePath(slug); },
           collection: statsView,
           groupRatings: GROUP_RATINGS,
@@ -206568,7 +208255,7 @@
       if (window.BGQGifts && typeof window.BGQGifts.render === "function") {
         window.BGQGifts.render({
           appEl: appEl,
-          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }).filter(function (game) { return game && game.unowned !== true; }),
           coverUrl: coverUrl,
           gameHref: function (slug) { return gamePath(slug); }
         });
@@ -206582,7 +208269,7 @@
       if (window.BGQVoteBuilder && typeof window.BGQVoteBuilder.render === "function") {
         window.BGQVoteBuilder.render({
           appEl: appEl,
-          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }).filter(function (game) { return game && game.unowned !== true; }),
           coverUrl: coverUrl,
           gameHref: function (slug) { return gamePath(slug); },
           kindRows: PICK_KIND_ROWS,

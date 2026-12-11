@@ -1,0 +1,1842 @@
+{
+ "generated": "2026-12-11",
+ "note": "Cited titles from the 10 Lists sources. bggId values come from the source page, a BoardGameVideo /games/ id on that page, or a BoardGameGeek page whose title matched the citation. Names, years, ratings, and covers come from the public geekdo thing record.",
+ "added": [
+  {
+   "slug": "20-strong",
+   "name": "20 Strong",
+   "bggId": "373167",
+   "unowned": true
+  },
+  {
+   "slug": "7-wonders-architects",
+   "name": "7 Wonders: Architects",
+   "bggId": "346703",
+   "unowned": true
+  },
+  {
+   "slug": "aeon-trespass-odyssey",
+   "name": "Aeon Trespass: Odyssey",
+   "bggId": "242705",
+   "unowned": true
+  },
+  {
+   "slug": "ankh-gods-of-egypt",
+   "name": "Ankh: Gods of Egypt",
+   "bggId": "285967",
+   "unowned": true
+  },
+  {
+   "slug": "bad-company",
+   "name": "Bad Company",
+   "bggId": "340677",
+   "unowned": true
+  },
+  {
+   "slug": "barony",
+   "name": "Barony",
+   "bggId": "167513",
+   "unowned": true
+  },
+  {
+   "slug": "boreal",
+   "name": "Boreal",
+   "bggId": "400266",
+   "unowned": true
+  },
+  {
+   "slug": "captain-flip",
+   "name": "Captain Flip",
+   "bggId": "393325",
+   "unowned": true
+  },
+  {
+   "slug": "catch-sketch",
+   "name": "Catch Sketch",
+   "bggId": "347889",
+   "unowned": true
+  },
+  {
+   "slug": "catch-the-moon",
+   "name": "Catch the Moon",
+   "bggId": "218129",
+   "unowned": true
+  },
+  {
+   "slug": "caylus-1303",
+   "name": "Caylus 1303",
+   "bggId": "284818",
+   "unowned": true
+  },
+  {
+   "slug": "civolution",
+   "name": "Civolution",
+   "bggId": "400602",
+   "unowned": true
+  },
+  {
+   "slug": "coin-age",
+   "name": "Coin Age",
+   "bggId": "146130",
+   "unowned": true
+  },
+  {
+   "slug": "cubeo",
+   "name": "Cubeo",
+   "bggId": "191916",
+   "unowned": true
+  },
+  {
+   "slug": "cult-following",
+   "name": "Cult Following",
+   "bggId": "197321",
+   "unowned": true
+  },
+  {
+   "slug": "cyclades",
+   "name": "Cyclades",
+   "bggId": "54998",
+   "unowned": true
+  },
+  {
+   "slug": "decrypto",
+   "name": "Decrypto",
+   "bggId": "225694",
+   "unowned": true
+  },
+  {
+   "slug": "dice-of-pirates",
+   "name": "Dice of Pirates",
+   "bggId": "230316",
+   "unowned": true
+  },
+  {
+   "slug": "dice-throne",
+   "name": "Dice Throne",
+   "bggId": "268201",
+   "unowned": true
+  },
+  {
+   "slug": "dont-get-got",
+   "name": "Don't Get Got!",
+   "bggId": "262547",
+   "unowned": true
+  },
+  {
+   "slug": "dorfromantik-the-board-game",
+   "name": "Dorfromantik: The Board Game",
+   "bggId": "370591",
+   "unowned": true
+  },
+  {
+   "slug": "dragon-castle",
+   "name": "Dragon Castle",
+   "bggId": "232219",
+   "unowned": true
+  },
+  {
+   "slug": "dune-imperium",
+   "name": "Dune: Imperium",
+   "bggId": "316554",
+   "unowned": true
+  },
+  {
+   "slug": "dungeon-fighter",
+   "name": "Dungeon Fighter",
+   "bggId": "102548",
+   "unowned": true
+  },
+  {
+   "slug": "endeavor-deep-sea",
+   "name": "Endeavor: Deep Sea",
+   "bggId": "367966",
+   "unowned": true
+  },
+  {
+   "slug": "eternal-decks",
+   "name": "Eternal Decks",
+   "bggId": "424981",
+   "unowned": true
+  },
+  {
+   "slug": "exploding-minions",
+   "name": "Exploding Minions",
+   "bggId": "341164",
+   "unowned": true
+  },
+  {
+   "slug": "flamme-rouge",
+   "name": "Flamme Rouge",
+   "bggId": "199478",
+   "unowned": true
+  },
+  {
+   "slug": "fog-of-love",
+   "name": "Fog of Love",
+   "bggId": "175324",
+   "unowned": true
+  },
+  {
+   "slug": "food-chain-island",
+   "name": "Food Chain Island",
+   "bggId": "309110",
+   "unowned": true
+  },
+  {
+   "slug": "frosthaven",
+   "name": "Frosthaven",
+   "bggId": "295770",
+   "unowned": true
+  },
+  {
+   "slug": "gatsby",
+   "name": "Gatsby",
+   "bggId": "433908",
+   "unowned": true
+  },
+  {
+   "slug": "gloomhaven-buttons-and-bugs",
+   "name": "Gloomhaven: Buttons & Bugs",
+   "bggId": "393672",
+   "unowned": true
+  },
+  {
+   "slug": "hot-streak",
+   "name": "Hot Streak",
+   "bggId": "446497",
+   "unowned": true
+  },
+  {
+   "slug": "iki",
+   "name": "IKI",
+   "bggId": "177478",
+   "unowned": true
+  },
+  {
+   "slug": "inheritors",
+   "name": "Inheritors",
+   "bggId": "367476",
+   "unowned": true
+  },
+  {
+   "slug": "inhuman-conditions",
+   "name": "Inhuman Conditions",
+   "bggId": "261403",
+   "unowned": true
+  },
+  {
+   "slug": "jungo",
+   "name": "Jungo",
+   "bggId": "424816",
+   "unowned": true
+  },
+  {
+   "slug": "klask",
+   "name": "KLASK",
+   "bggId": "165722",
+   "unowned": true
+  },
+  {
+   "slug": "long-shot",
+   "name": "Long Shot",
+   "bggId": "40237",
+   "unowned": true
+  },
+  {
+   "slug": "masques",
+   "name": "Masques",
+   "bggId": "65673",
+   "unowned": true
+  },
+  {
+   "slug": "mindbug-first-contact",
+   "name": "Mindbug: First Contact",
+   "bggId": "345584",
+   "unowned": true
+  },
+  {
+   "slug": "mini-rogue",
+   "name": "Mini Rogue",
+   "bggId": "311715",
+   "unowned": true
+  },
+  {
+   "slug": "moon",
+   "name": "Moon",
+   "bggId": "358386",
+   "unowned": true
+  },
+  {
+   "slug": "my-gold-mine",
+   "name": "My Gold Mine",
+   "bggId": "331571",
+   "unowned": true
+  },
+  {
+   "slug": "nimalia",
+   "name": "Nimalia",
+   "bggId": "361850",
+   "unowned": true
+  },
+  {
+   "slug": "one-deck-dungeon",
+   "name": "One Deck Dungeon",
+   "bggId": "179275",
+   "unowned": true
+  },
+  {
+   "slug": "palm-island",
+   "name": "Palm Island",
+   "bggId": "239464",
+   "unowned": true
+  },
+  {
+   "slug": "patterns",
+   "name": "Patterns",
+   "bggId": "379583",
+   "unowned": true
+  },
+  {
+   "slug": "prey-another-day",
+   "name": "Prey Another Day",
+   "bggId": "234260",
+   "unowned": true
+  },
+  {
+   "slug": "project-elite",
+   "name": "Project: ELITE",
+   "bggId": "256999",
+   "unowned": true
+  },
+  {
+   "slug": "rival-cities",
+   "name": "Rival Cities",
+   "bggId": "433384",
+   "unowned": true
+  },
+  {
+   "slug": "shobu",
+   "name": "SHOBU",
+   "bggId": "272380",
+   "unowned": true
+  },
+  {
+   "slug": "similo",
+   "name": "Similo",
+   "bggId": "268620",
+   "unowned": true
+  },
+  {
+   "slug": "solstis",
+   "name": "Solstis",
+   "bggId": "411255",
+   "unowned": true
+  },
+  {
+   "slug": "space-base",
+   "name": "Space Base",
+   "bggId": "242302",
+   "unowned": true
+  },
+  {
+   "slug": "spicy",
+   "name": "Spicy",
+   "bggId": "299169",
+   "unowned": true
+  },
+  {
+   "slug": "spots",
+   "name": "Spots",
+   "bggId": "372559",
+   "unowned": true
+  },
+  {
+   "slug": "startups",
+   "name": "Startups",
+   "bggId": "223770",
+   "unowned": true
+  },
+  {
+   "slug": "stella-dixit-universe",
+   "name": "Stella: Dixit Universe",
+   "bggId": "329845",
+   "unowned": true
+  },
+  {
+   "slug": "stomp-the-plank",
+   "name": "Stomp the Plank",
+   "bggId": "367771",
+   "unowned": true
+  },
+  {
+   "slug": "tak",
+   "name": "Tak",
+   "bggId": "197405",
+   "unowned": true
+  },
+  {
+   "slug": "take-time",
+   "name": "Take Time",
+   "bggId": "440540",
+   "unowned": true
+  },
+  {
+   "slug": "thats-not-a-hat",
+   "name": "That's Not a Hat",
+   "bggId": "375651",
+   "unowned": true
+  },
+  {
+   "slug": "the-architects-of-amytis",
+   "name": "The Architects of Amytis",
+   "bggId": "415910",
+   "unowned": true
+  },
+  {
+   "slug": "the-castles-of-burgundy-the-dice-game",
+   "name": "The Castles of Burgundy: The Dice Game",
+   "bggId": "232988",
+   "unowned": true
+  },
+  {
+   "slug": "the-gang",
+   "name": "The Gang",
+   "bggId": "411567",
+   "unowned": true
+  },
+  {
+   "slug": "the-vale-of-eternity",
+   "name": "The Vale of Eternity",
+   "bggId": "385529",
+   "unowned": true
+  },
+  {
+   "slug": "thunder-road",
+   "name": "Thunder Road",
+   "bggId": "804",
+   "unowned": true
+  },
+  {
+   "slug": "tiny-epic-galaxies",
+   "name": "Tiny Epic Galaxies",
+   "bggId": "163967",
+   "unowned": true
+  },
+  {
+   "slug": "trek-12-himalaya",
+   "name": "Trek 12: Himalaya",
+   "bggId": "303672",
+   "unowned": true
+  },
+  {
+   "slug": "typeset",
+   "name": "Typeset",
+   "bggId": "402372",
+   "unowned": true
+  },
+  {
+   "slug": "war-of-the-ring-the-card-game",
+   "name": "War of the Ring: The Card Game",
+   "bggId": "362944",
+   "unowned": true
+  },
+  {
+   "slug": "wizard",
+   "name": "Wizard",
+   "bggId": "1465",
+   "unowned": true
+  },
+  {
+   "slug": "wondrous-creatures",
+   "name": "Wondrous Creatures",
+   "bggId": "400366",
+   "unowned": true
+  },
+  {
+   "slug": "zenith",
+   "name": "Zenith",
+   "bggId": "424219",
+   "unowned": true
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Sherlock Consulting Detective",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Fall of Rome",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Trekking Through History",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Fairy Tale Inn",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Qwinto",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Railroad Ink",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Second Chance",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Fantasy Realms",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Spring Meadow",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sobek: 2 Players",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Fungi",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Schotten Totten",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Paris: La Cité de la Lumière",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Caesar!",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Spies, Lies and Supplies",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Blue Lagoon",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Orion Duel",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Santorini",
+   "source": "ACT-COUPLESG",
+   "bggId": "",
+   "reason": "several Santorini editions are already in the catalog"
+  },
+  {
+   "title": "Sherlock Consulting Detective",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Detective Season 1",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Chronicles of Crime 1400",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Magic Maze On Mars",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Spring Meadow",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Dice Forge",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Dream Home",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Railroad Ink",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Copenhagen",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sushi Roll",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Luxor",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Trekking The World",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Diamant (aka Incan Gold)",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Quest for El Dorado",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Blue Lagoon",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Get On Board (formerly known as Let’s Make A Bus Route)",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Las Vegas Royale",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sheriff of Nottingham",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Colt Express",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "K2",
+   "source": "ACT-GATEWAY",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Trekking The World",
+   "source": "ACT-NORULES",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Las Vegas Royale",
+   "source": "ACT-NORULES",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sushi Roll",
+   "source": "ACT-NORULES",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Blue Lagoon",
+   "source": "ACT-NORULES",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Push",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Qwinto",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Order Overload",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "My Favourite Things",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Noggin",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "That’s Not a Hat: Incognito",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Phantom Ink",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Dice Pool Party",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Coloretto",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "No Mercy (Now known as Fruit Fight)",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Quickity Pickity",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Tempels Des Schreckens",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Codex Naturalis",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Knarr",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Vaalbara",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Azul Mini",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Cat in the Box",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Schotten Totten",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Spies, Lies and Supplies",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Pixies",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Flip Circus",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Duel for Cardia",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Death Valley",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Fungi",
+   "source": "ACT-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Pixies",
+   "source": "ACT-TRAVEL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Too Many Bones",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Wonders Duel",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Mindbug",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "War of the Ring",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "War for Arrakis",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Summoner Wars",
+   "source": "BGH-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Katootsie",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Catch Scetch",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Smart10",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Marvel Remix",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Flip7",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Courtisans",
+   "source": "BGH-30",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Rairoad INK",
+   "source": "BGH-CAR",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "That Escalated Quickly",
+   "source": "BGH-CAR",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Katootsie!",
+   "source": "BGH-CAR",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Black Stories",
+   "source": "BGH-CAR",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Smart10",
+   "source": "BGH-CAR",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Oathsworn",
+   "source": "BGH-COOPJG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Unmatched: Teenage Mutant Ninja Turtles",
+   "source": "BGH-COOPJG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "SubTerra",
+   "source": "BGH-COOPJG",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Pandemic Legacy",
+   "source": "BGH-COOPJT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Slay The Spire",
+   "source": "BGH-COOPJT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Elder Scrolls",
+   "source": "BGH-COOPJT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Gaia Project",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Arnak",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Viticulture",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Barrage",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Concordia",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Terra Mystica",
+   "source": "BGH-EURO11",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Hegemony",
+   "source": "BGH-EURO26",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Through the Ages",
+   "source": "BGH-RESMGMT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Eclipse",
+   "source": "BGH-RESMGMT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Brass",
+   "source": "BGH-RESMGMT",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Smart10",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Moon Colony",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Mindbug",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Remix",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Planet Uknown",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Summoner Wars",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Trick Shot",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Hadrians Wall",
+   "source": "BGH-SETUP",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Vessi",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Chu Han",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "DroPolter",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Confusing Lands",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Circle the Wagons",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Haggis",
+   "source": "BGH-SMALL",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "El Dorado",
+   "source": "BGH-START",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "DC Deckbuilding",
+   "source": "BGH-START",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Cat in the Box",
+   "source": "SUSD-GG23",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Cascadia Landmarks",
+   "source": "SUSD-GG23",
+   "bggId": "",
+   "reason": "expansion add-on, not a separate base game"
+  },
+  {
+   "title": "Don't Get Got! SU&SD Special Edition",
+   "source": "SUSD-GG23",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Happy Salmon",
+   "source": "POLYGON",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Egged On",
+   "source": "BGQ",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Flatiron",
+   "source": "MU-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Suna Valo",
+   "source": "MU-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Compile: Main 2",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Little Soldiers",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Naishi",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Lone Wolves",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "A Wild Venture",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Confusing Lands",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Bombastic",
+   "source": "SUSD-2P",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "The Quest for El Dorado",
+   "source": "SUSD-GG25",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sanctuary",
+   "source": "SUSD-GG25",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Strike",
+   "source": "SUSD-GG25",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "High Tide",
+   "source": "SUSD-GG25",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Long Shot: The Dice Game",
+   "source": "SUSD-XMAS23",
+   "bggId": "",
+   "reason": "no unique BoardGameGeek match confirmed"
+  },
+  {
+   "title": "Sea Salt and Paper",
+   "source": "ACT-COUPLESG",
+   "bggId": "367220",
+   "catalog": {
+    "name": "Sea Salt & Paper",
+    "slug": "sea-salt-and-paper",
+    "bggId": "367220",
+    "collection": true
+   },
+   "slug": "sea-salt-and-paper",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Star Wars Deckbuilding Game",
+   "source": "ACT-COUPLESG",
+   "bggId": "374173",
+   "catalog": {
+    "name": "Star Wars: The Deckbuilding Game",
+    "slug": "star-wars-the-deckbuilding-game",
+    "bggId": "374173",
+    "collection": true
+   },
+   "slug": "star-wars-the-deckbuilding-game",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Air, Land and Sea",
+   "source": "ACT-COUPLESG",
+   "bggId": "247367",
+   "catalog": {
+    "name": "Air, Land, & Sea",
+    "slug": "air-land-and-sea",
+    "bggId": "247367",
+    "collection": true
+   },
+   "slug": "air-land-and-sea",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Sea, Salt and Paper",
+   "source": "ACT-SMALL",
+   "bggId": "367220",
+   "catalog": {
+    "name": "Sea Salt & Paper",
+    "slug": "sea-salt-and-paper",
+    "bggId": "367220",
+    "collection": true
+   },
+   "slug": "sea-salt-and-paper",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Star Wars: The Deck Building Game",
+   "source": "ACT-SMALL",
+   "bggId": "374173",
+   "catalog": {
+    "name": "Star Wars: The Deckbuilding Game",
+    "slug": "star-wars-the-deckbuilding-game",
+    "bggId": "374173",
+    "collection": true
+   },
+   "slug": "star-wars-the-deckbuilding-game",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Sea, Salt and Paper",
+   "source": "ACT-TRAVEL",
+   "bggId": "367220",
+   "catalog": {
+    "name": "Sea Salt & Paper",
+    "slug": "sea-salt-and-paper",
+    "bggId": "367220",
+    "collection": true
+   },
+   "slug": "sea-salt-and-paper",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "SW Deckbuilding",
+   "source": "BGH-2P",
+   "bggId": "374173",
+   "catalog": {
+    "name": "Star Wars: The Deckbuilding Game",
+    "slug": "star-wars-the-deckbuilding-game",
+    "bggId": "374173",
+    "collection": true
+   },
+   "slug": "star-wars-the-deckbuilding-game",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Sea Salt & Paper",
+   "source": "BGH-SMALL",
+   "bggId": "367220",
+   "catalog": {
+    "name": "Sea Salt & Paper",
+    "slug": "sea-salt-and-paper",
+    "bggId": "367220",
+    "collection": true
+   },
+   "slug": "sea-salt-and-paper",
+   "reason": "catalog game is on the vacation exclude list"
+  },
+  {
+   "title": "Dobble",
+   "source": "TTOH",
+   "bggId": "63268",
+   "catalog": {
+    "name": "Spot it!",
+    "slug": "spot-it",
+    "bggId": "63268",
+    "collection": true
+   },
+   "slug": "spot-it",
+   "reason": "catalog game is on the vacation exclude list"
+  }
+ ],
+ "rejected": [],
+ "listAdds": {
+  "travel": {
+   "new": [
+    "20-strong",
+    "7-wonders",
+    "a-fake-artist-goes-to-new-york",
+    "ark-nova",
+    "bohnanza",
+    "cascadia",
+    "cat-in-the-box-deluxe-edition",
+    "cockroach-poker",
+    "coin-age",
+    "cubeo",
+    "cult-following",
+    "dice-of-pirates",
+    "dont-get-got",
+    "dorfromantik-the-board-game",
+    "el-grande",
+    "exploding-minions",
+    "food-chain-island",
+    "for-northwood-a-solo-trick-taking-game",
+    "fugitive",
+    "gloomhaven-buttons-and-bugs",
+    "heat-pedal-to-the-metal",
+    "herd-mentality",
+    "high-society",
+    "iki",
+    "inheritors",
+    "jungo",
+    "just-one",
+    "love-letter",
+    "marabunta",
+    "masques",
+    "mindbug-first-contact",
+    "mini-rogue",
+    "moon",
+    "my-gold-mine",
+    "nimalia",
+    "no-thanks",
+    "one-deck-dungeon",
+    "palm-island",
+    "prey-another-day",
+    "seaside",
+    "set",
+    "similo",
+    "skull",
+    "so-clover",
+    "solstis",
+    "spots",
+    "star-realms",
+    "startups",
+    "stomp-the-plank",
+    "sushi-go",
+    "taco-cat-goat-cheese-pizza",
+    "thats-not-a-hat",
+    "the-number",
+    "tinderblox",
+    "tiny-epic-galaxies",
+    "trek-12-himalaya",
+    "typeset",
+    "undaunted-stalingrad",
+    "unsurmountable",
+    "war-of-the-ring-the-card-game"
+   ],
+   "extraCitations": [
+    "cascadia",
+    "fugitive",
+    "herd-mentality",
+    "seaside"
+   ]
+  },
+  "outdoor": {
+   "new": [
+    "caylus-1303",
+    "coin-age",
+    "cubeo",
+    "cult-following",
+    "dice-of-pirates",
+    "dragon-castle",
+    "fugitive",
+    "shobu",
+    "similo",
+    "skull",
+    "tak",
+    "the-castles-of-burgundy-the-dice-game"
+   ],
+   "extraCitations": []
+  },
+  "two-player": {
+   "new": [
+    "arboretum",
+    "ark-nova",
+    "barony",
+    "boreal",
+    "carcassonne",
+    "cascadia",
+    "dice-throne",
+    "dorfromantik-the-board-game",
+    "el-grande",
+    "everdell-duo",
+    "flamme-rouge",
+    "fog-of-love",
+    "for-sale",
+    "forbidden-jungle",
+    "fugitive",
+    "gatsby",
+    "heat-pedal-to-the-metal",
+    "iki",
+    "inhuman-conditions",
+    "marabunta",
+    "match-of-the-century",
+    "micromacro-crime-city",
+    "mindbug-first-contact",
+    "mists-over-carcassonne",
+    "moon",
+    "my-farm-shop",
+    "my-gold-mine",
+    "nimalia",
+    "on-tour",
+    "patterns",
+    "rival-cities",
+    "scout",
+    "spots",
+    "startups",
+    "stomp-the-plank",
+    "the-architects-of-amytis",
+    "the-mind",
+    "things-in-rings",
+    "trek-12-himalaya",
+    "trio",
+    "undaunted-stalingrad",
+    "war-of-the-ring-the-card-game",
+    "wizard",
+    "zenith"
+   ],
+   "extraCitations": [
+    "agent-avenue",
+    "cascadia",
+    "the-fellowship-of-the-ring-trick-taking-game"
+   ]
+  },
+  "co-op": {
+   "new": [
+    "7-wonders-architects",
+    "aeon-trespass-odyssey",
+    "agent-avenue",
+    "arboretum",
+    "azul",
+    "bad-company",
+    "bohnanza",
+    "carcassonne",
+    "cartographers",
+    "cascadia",
+    "catan",
+    "catch-sketch",
+    "celestia",
+    "clank-a-deck-building-adventure",
+    "diamant",
+    "dune-imperium",
+    "dungeon-fighter",
+    "eternal-decks",
+    "forbidden-desert",
+    "forbidden-jungle",
+    "frosthaven",
+    "fugitive",
+    "hive-pocket",
+    "horrified",
+    "icecool",
+    "just-one",
+    "king-of-tokyo",
+    "klask",
+    "lost-cities",
+    "love-letter",
+    "magic-maze",
+    "match-of-the-century",
+    "memoir-44",
+    "menara",
+    "micromacro-crime-city",
+    "mists-over-carcassonne",
+    "moon-colony-bloodbath",
+    "my-farm-shop",
+    "mysterium",
+    "on-tour",
+    "onitama",
+    "parks",
+    "patchwork",
+    "project-elite",
+    "qe",
+    "sagrada",
+    "space-base",
+    "spicy",
+    "spirit-island",
+    "survive-escape-from-atlantis",
+    "survive-the-island",
+    "take-time",
+    "the-gang",
+    "the-mind",
+    "the-quacks-of-quedlinburg",
+    "the-resistance",
+    "the-vale-of-eternity",
+    "thunder-road",
+    "ticket-to-ride",
+    "watergate",
+    "wondrous-creatures"
+   ],
+   "extraCitations": [
+    "agent-avenue",
+    "carcassonne",
+    "cascadia",
+    "micromacro-crime-city",
+    "my-farm-shop",
+    "mysterium",
+    "on-tour",
+    "sagrada"
+   ]
+  },
+  "family": {
+   "new": [
+    "7-wonders-architects",
+    "bohnanza",
+    "captain-flip",
+    "catch-the-moon",
+    "cockroach-poker",
+    "decrypto",
+    "forbidden-island",
+    "hot-streak",
+    "just-one",
+    "micromacro-crime-city",
+    "mysterium",
+    "so-clover",
+    "stella-dixit-universe",
+    "wits-and-wagers"
+   ],
+   "extraCitations": []
+  },
+  "party": {
+   "new": [
+    "agent-avenue",
+    "ankh-gods-of-egypt",
+    "atlantis-rising-second-edition",
+    "bohnanza",
+    "cockroach-poker",
+    "cosmic-encounter",
+    "coup",
+    "cyclades",
+    "decrypto",
+    "flamme-rouge",
+    "just-one",
+    "long-shot",
+    "planet-unknown",
+    "so-clover",
+    "tag-team",
+    "the-fellowship-of-the-ring-trick-taking-game",
+    "the-quacks-of-quedlinburg",
+    "things-in-rings",
+    "wits-and-wagers",
+    "wizard",
+    "zoo-vadis"
+   ],
+   "extraCitations": []
+  },
+  "gateway": {
+   "new": [
+    "7-wonders-architects",
+    "bad-company",
+    "bohnanza",
+    "carcassonne",
+    "cascadia",
+    "catch-sketch",
+    "clank-a-deck-building-adventure",
+    "cockroach-poker",
+    "decrypto",
+    "diamant",
+    "dune-imperium",
+    "forbidden-desert",
+    "horrified",
+    "icecool",
+    "just-one",
+    "king-of-tokyo",
+    "klask",
+    "love-letter",
+    "magic-maze",
+    "memoir-44",
+    "micromacro-crime-city",
+    "my-farm-shop",
+    "mysterium",
+    "on-tour",
+    "qe",
+    "so-clover",
+    "space-base",
+    "spicy",
+    "survive-escape-from-atlantis",
+    "the-resistance",
+    "the-vale-of-eternity",
+    "thunder-road",
+    "wandering-towers",
+    "wits-and-wagers",
+    "wondrous-creatures"
+   ],
+   "extraCitations": [
+    "bohnanza",
+    "carcassonne",
+    "mysterium",
+    "on-tour"
+   ]
+  },
+  "quick": {
+   "new": [
+    "a-fake-artist-goes-to-new-york",
+    "ark-nova",
+    "bohnanza",
+    "burgle-bros",
+    "cascadia",
+    "cockroach-poker",
+    "dorfromantik-the-board-game",
+    "el-grande",
+    "fugitive",
+    "heat-pedal-to-the-metal",
+    "high-society",
+    "hive-pocket",
+    "iki",
+    "love-letter",
+    "marabunta",
+    "mindbug-first-contact",
+    "moon",
+    "my-gold-mine",
+    "no-thanks",
+    "seaside",
+    "similo",
+    "skull",
+    "spots",
+    "star-realms",
+    "startups",
+    "stomp-the-plank",
+    "the-number",
+    "tinderblox",
+    "trek-12-himalaya",
+    "undaunted-stalingrad",
+    "unsurmountable",
+    "war-of-the-ring-the-card-game"
+   ],
+   "extraCitations": [
+    "for-sale",
+    "trio"
+   ]
+  },
+  "strategy": {
+   "new": [
+    "a-feast-for-odin",
+    "agent-avenue",
+    "cascadia",
+    "civolution",
+    "dorfromantik-the-board-game",
+    "el-grande",
+    "endeavor-deep-sea",
+    "everdell",
+    "flamme-rouge",
+    "for-sale",
+    "great-western-trail",
+    "iki",
+    "mindbug-first-contact",
+    "moon",
+    "my-gold-mine",
+    "puerto-rico",
+    "sail",
+    "scout",
+    "scythe",
+    "splendor-duel",
+    "spots",
+    "startups",
+    "stomp-the-plank",
+    "tag-team",
+    "terraforming-mars",
+    "the-castles-of-burgundy",
+    "the-fellowship-of-the-ring-trick-taking-game",
+    "things-in-rings",
+    "trek-12-himalaya",
+    "trio",
+    "undaunted-stalingrad",
+    "war-of-the-ring-the-card-game",
+    "wizard",
+    "wondrous-creatures"
+   ],
+   "extraCitations": [
+    "terraforming-mars",
+    "the-castles-of-burgundy"
+   ]
+  },
+  "solo": {
+   "new": [],
+   "extraCitations": []
+  }
+ },
+ "aliasLinks": [
+  {
+   "title": "Don’t Get Got",
+   "slug": "dont-get-got",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Jungo",
+   "slug": "jungo",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Flip Toons",
+   "slug": "fliptoons",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Long Shot",
+   "slug": "long-shot",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Typeset",
+   "slug": "typeset",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Solstis",
+   "slug": "solstis",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Food Chain Island",
+   "slug": "food-chain-island",
+   "source": "ACT-SMALL"
+  },
+  {
+   "title": "Spicy",
+   "slug": "spicy",
+   "source": "BGH-30"
+  },
+  {
+   "title": "That's Not a Hat",
+   "slug": "thats-not-a-hat",
+   "source": "BGH-CAR"
+  },
+  {
+   "title": "Orleans",
+   "slug": "orl-ans",
+   "source": "BGH-EURO11"
+  },
+  {
+   "title": "Dune Imperium",
+   "slug": "dune-imperium",
+   "source": "BGH-RESMGMT"
+  }
+ ]
+}

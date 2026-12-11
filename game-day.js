@@ -290,6 +290,7 @@
   function resolveOwners(game, map) {
     var gathered = ownersForId(map, game && game.bggId);
     if (String(game && game.bggId) === "13") gathered = gathered.concat(ownersForId(map, "152959"));
+    if (game && game.unowned === true) return orderOwners(gathered);
     if (game && (game.mine === true || (game.mine !== true && game.group !== true))) {
       if (gathered.indexOf("Cody") === -1) gathered.push("Cody");
     }
@@ -307,6 +308,7 @@
       if (!title) return;
       var slug = title.toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       var game = Object.assign({ name: title, slug: slug }, enrich[slug] || {});
+      if (game.unowned === true) return;
       var row = {
         name: title,
         slug: slug,

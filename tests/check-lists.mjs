@@ -14,17 +14,17 @@ function assert(cond, message) {
 }
 
 const IDS = ["travel", "outdoor", "two-player", "co-op", "family", "party", "gateway", "quick", "strategy", "solo"];
-const TOTALS = [30, 14, 39, 21, 34, 28, 20, 30, 24, 21];
+const TOTALS = [91, 26, 83, 80, 48, 49, 55, 69, 60, 21];
 const BASIS = {
-  travel: [13, 1, 16],
-  outdoor: [5, 1, 8],
-  "two-player": [26, 1, 12],
-  "co-op": [8, 0, 13],
-  family: [5, 2, 27],
-  party: [6, 0, 22],
-  gateway: [18, 2, 0],
-  quick: [11, 0, 19],
-  strategy: [11, 0, 13],
+  travel: [74, 1, 16],
+  outdoor: [17, 1, 8],
+  "two-player": [70, 1, 12],
+  "co-op": [67, 0, 13],
+  family: [19, 2, 27],
+  party: [27, 0, 22],
+  gateway: [53, 2, 0],
+  quick: [50, 0, 19],
+  strategy: [47, 0, 13],
   solo: [3, 0, 18]
 };
 const SIMILAR_SLUGS = ["camel-up", "survive-the-island", "hive-pocket"];
@@ -79,8 +79,8 @@ lists.categories.forEach((category, index) => {
   assert(!String(category.definition || "").includes("\n"), category.id + " definition is one line");
   assert(!String(category.rule || "").includes("\n"), category.id + " rule is one line");
 });
-assert(memberships === 261, "memberships " + memberships);
-assert(distinct.size === 125, "distinct " + distinct.size);
+assert(memberships === 582, "memberships " + memberships);
+assert(distinct.size === 267, "distinct " + distinct.size);
 assert(namedForbidden.size === 0, "named entries for similar slugs " + [...namedForbidden].join(","));
 SIMILAR_SLUGS.forEach((slug) => assert(similarSeen.has(slug), "similar missing " + slug));
 [...similarSeen].forEach((slug) => assert(SIMILAR_SLUGS.indexOf(slug) !== -1, "unexpected similar " + slug));
@@ -183,7 +183,7 @@ assert(order("light") === "ADBC", "light sort " + order("light"));
 assert(order("time") === "DABC", "time sort " + order("time"));
 
 const travel = lists.categories[0];
-assert(api.listsIndexCountText(travel) === "30 games \u00b7 13 on creator lists", "travel count text " + api.listsIndexCountText(travel));
+assert(api.listsIndexCountText(travel) === "91 games \u00b7 74 on creator lists", "travel count text " + api.listsIndexCountText(travel));
 assert(api.listsIndexCountText({ counts: { total: 4, named: 0, similar: 0 } }) === "4 games", "no creator count");
 lists.categories.forEach((category) => {
   assert(api.listsIndexCountText(category) === category.counts.total + " games \u00b7 " + category.counts.named + " on creator lists", category.id + " index text");

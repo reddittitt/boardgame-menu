@@ -24,7 +24,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const OWNERS_HASH = "4b183393361572e27be435f8e4ee8fec68d263f6a931215c834672833d243ee8";
+const OWNERS_HASH = "abc5d855aafd9e1146dc04913a0f7aa82c62353831f3bd4f98c35e825d4d0801";
 const RAW_OWNERS_HASH = "2b5902dff2ea93ee05c3a547682fbfdae140014dcf55a68e8923030ae094c0e5";
 
 function assert(cond, message) {
@@ -181,7 +181,9 @@ for (const name of json.names) {
   const game = Object.assign({ name: name, slug: slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* cited, not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
@@ -191,9 +193,9 @@ for (const name of json.names) {
   ids.add(id);
   games.push(game);
 }
-assert(json.names.length === 786, "catalog size " + json.names.length);
-assert(ids.size === 786, "unique ids " + ids.size);
-assert(Object.keys(json.enrich).length === 786, "enrich size");
+assert(json.names.length === 862, "catalog size " + json.names.length);
+assert(ids.size === 862, "unique ids " + ids.size);
+assert(Object.keys(json.enrich).length === 862, "enrich size");
 
 const ownersMap = {};
 games.forEach(function (game) { ownersMap[game.slug] = game.owners; });

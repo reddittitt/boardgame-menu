@@ -59,6 +59,7 @@ function matchBlock(rules, header) {
 }
 
 function membership(game, view) {
+  if (game && game.unowned === true) return false;
   if (view === "group") return game.group === true;
   if (view === "mine") return game.mine === true || (game.mine !== true && game.group !== true);
   return true;
@@ -86,7 +87,9 @@ for (const name of json.names) {
   const game = Object.assign({ name, slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* cited, not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
@@ -104,7 +107,7 @@ const myGames = games.filter((game) => membership(game, "mine"));
 assert(myGames.length === 192, "My games " + myGames.length);
 const mineOwned = myGames.filter((game) => !game.preordered);
 const groupOwned = games.filter((game) => membership(game, "group") && !game.preordered);
-const allOwned = games.filter((game) => !game.preordered);
+const allOwned = games.filter((game) => membership(game, "all") && !game.preordered);
 
 function expectProfile(view, owned) {
   const profile = collectionProfile(games, view, {
@@ -362,7 +365,7 @@ assert(html.includes('route: "stats"') && html.includes('src="./stats.js"'), "st
 assert(!html.includes("data/stats-"), "no stats json url");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.103";'), "version");
+assert(sw.includes('var VERSION = "2026.11.21.104";'), "version");
 assert(sw.includes('"./stats.js"') && sw.includes('"./stats-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

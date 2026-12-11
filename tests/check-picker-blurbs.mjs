@@ -59,14 +59,16 @@ for (const name of json.names) {
   const game = Object.assign({ name, slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* cited, not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
   games[slug] = game;
 }
 
-assert(json.names.length === 786, "catalog size " + json.names.length);
+assert(json.names.length === 862, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
 assert(cody.length === 192, "Cody " + cody.length);
 

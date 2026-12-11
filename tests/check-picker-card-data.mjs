@@ -95,7 +95,9 @@ for (const name of json.names) {
   const game = Object.assign({ name, slug }, json.enrich[slug] || {});
   let gathered = ownersFor(game.bggId);
   if (String(game.bggId) === "13") gathered = gathered.concat(ownersFor("152959"));
-  if (game.mine === true || (game.mine !== true && game.group !== true)) {
+  if (game.unowned === true) {
+    /* cited, not owned */
+  } else if (game.mine === true || (game.mine !== true && game.group !== true)) {
     if (!gathered.includes("Cody")) gathered.push("Cody");
   }
   game.owners = orderOwners(gathered);
@@ -216,6 +218,11 @@ for (const slug of slugs) {
     assert(entry.picker && entry.picker.mechanic === "Racing", slug + " picker");
     continue;
   }
+  if (entry && entry.unowned === true && !oldEntry) {
+    assert(!entry.picker && !entry.teachingScript && entry.mine !== true && entry.group !== true, slug + " unowned shape");
+    assert(entry.bggId && entry.year && entry.cover && entry.rulesStatus === "pending", slug + " unowned facts");
+    continue;
+  }
   if (!oldEntry || !entry) {
     assert(false, slug + " enrich added or removed");
     continue;
@@ -302,9 +309,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "102"].join(".");
-const currentVersion = ["2026", "11", "21", "103"].join(".");
-const currentEscaped = ["2026", "11", "21", "103"].join("\\.");
+const previousVersion = ["2026", "11", "21", "103"].join(".");
+const currentVersion = ["2026", "11", "21", "104"].join(".");
+const currentEscaped = ["2026", "11", "21", "104"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -324,9 +331,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "102"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "103"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .103");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .104");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
