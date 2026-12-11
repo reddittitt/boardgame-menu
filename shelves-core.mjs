@@ -115,7 +115,7 @@ export function searchCatalog(games, query) {
   var i;
   for (i = 0; i < source.length; i++) {
     var game = source[i];
-    if (!game) continue;
+    if (!game || game.unowned === true) continue;
     var name = foldShelfText(game.name);
     var matched = name.indexOf(needle) !== -1;
     var aliases = game.aliases;
@@ -145,7 +145,7 @@ export function catalogMatch(games, query) {
   if (!needle) return null;
   var i;
   for (i = 0; i < source.length; i++) {
-    if (source[i] && foldShelfText(source[i].name) === needle) return source[i];
+    if (source[i] && source[i].unowned !== true && foldShelfText(source[i].name) === needle) return source[i];
   }
   return null;
 }
@@ -168,7 +168,7 @@ export function seedFromOwners(name, games) {
   var i;
   for (i = 0; i < source.length; i++) {
     var game = source[i];
-    if (!game || seedOwners(game).indexOf(name) === -1) continue;
+    if (!game || game.unowned === true || seedOwners(game).indexOf(name) === -1) continue;
     var id = Number(game.bggId);
     if (!Number.isFinite(id) || Math.floor(id) !== id || seen[id]) continue;
     seen[id] = true;

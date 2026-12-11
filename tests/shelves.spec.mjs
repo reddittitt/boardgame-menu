@@ -440,3 +440,160 @@ test("a blank allowlist name saves with the profile name", async function ({ pag
   expect(saved[0].data.firstName).toBe("Mina");
   expect(saved[0].data.owned.length).toBe(1);
 });
+
+test("shelf tiles wrap, keep 44px actions, and use wood only on darkwood", async function ({ page }, testInfo) {
+  test.skip(testInfo.project.name !== "desktop", "this test sets 320 and 390 itself");
+  test.setTimeout(90000);
+  const artifacts = "/opt/cursor/artifacts";
+  fs.mkdirSync(artifacts, { recursive: true });
+  await prepare(page, stub({
+    user: approvedUser(),
+    allowlist: { approved: true, firstName: "Mina" },
+    shelves: {
+      "user-1": {
+        firstName: "Mina",
+        owned: [230802, 13, 2655, 266192, 30549, 148228],
+        custom: ["Picnic game", "Camp set"]
+      },
+      "user-9": {
+        firstName: "Nia",
+        owned: [230802, 173346],
+        custom: ["Picnic game"]
+      }
+    }
+  }), { hint: true });
+  await page.goto("/#/shelves");
+  await openMine(page);
+  await expect(page.locator(".shelves-owned .shelves-tile")).toHaveCount(6);
+  await expect(page.locator(".shelves-owned img").first()).toBeVisible();
+  await expect(page.locator(".shelves-tile-type.shelves-custom")).toHaveCount(2);
+  await expect(page.locator(".shelves-custom img")).toHaveCount(0);
+  const remove = page.locator(".shelves-owned button", { hasText: "Remove" }).first();
+  const removeBox = await remove.boundingBox();
+  expect(removeBox.height).toBeGreaterThanOrEqual(44);
+  expect(removeBox.width).toBeGreaterThanOrEqual(44);
+
+  async function columns() {
+    return page.locator(".shelves-owned").evaluate(function (root) {
+      var tiles = root.querySelectorAll(".shelves-tile");
+      var top = tiles[0].getBoundingClientRect().top;
+      var count = 0;
+      Array.prototype.forEach.call(tiles, function (tile) {
+        if (Math.abs(tile.getBoundingClientRect().top - top) < 2) count += 1;
+      });
+      return count;
+    });
+  }
+  async function overflow() {
+    return page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+  }
+  async function woodOf(selector) {
+    return page.locator(selector).first().evaluate(function (el) {
+      var style = getComputedStyle(el);
+      return {
+        bg: style.backgroundColor,
+        wood: style.getPropertyValue("--sh-wood-card").trim(),
+        accent: style.getPropertyValue("--sh-wood-accent").trim()
+      };
+    });
+  }
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  expect(await columns(), "320 columns").toBe(2);
+  expect(await overflow(), "320 overflow").toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 390, height: 1100 });
+  expect(await columns(), "390 columns").toBe(3);
+  expect(await overflow(), "390 overflow").toBeLessThanOrEqual(1);
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width: width, height: 900 });
+    expect(await overflow(), "overflow " + width).toBeLessThanOrEqual(1);
+  }
+
+  await page.locator("#shelves-mine-search").fill("azul");
+  const accent = page.locator(".shelves-result button", { hasText: "On my shelf" });
+  await expect(accent).toHaveAttribute("aria-pressed", "true");
+  async function accentPaint() {
+    return accent.evaluate(function (el) {
+      var style = getComputedStyle(el);
+      return { color: style.color, background: style.backgroundColor };
+    });
+  }
+  function contrastRatio(foreground, background) {
+    function channel(value) {
+      var c = value / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    function lum(color) {
+      var parts = String(color).match(/[\d.]+/g);
+      if (!parts || parts.length < 3) return null;
+      return 0.2126 * channel(Number(parts[0])) + 0.7152 * channel(Number(parts[1])) + 0.0722 * channel(Number(parts[2]));
+    }
+    var a = lum(foreground);
+    var b = lum(background);
+    if (a == null || b == null) return 0;
+    var lighter = Math.max(a, b);
+    var darker = Math.min(a, b);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  await page.setViewportSize({ width: 390, height: 1100 });
+  for (const theme of ["classic", "dark", "darkwood", "neongrid"]) {
+    await page.evaluate(function (name) {
+      document.documentElement.setAttribute("data-theme", name);
+    }, theme);
+    const paint = await accentPaint();
+    expect(paint.color, theme).toBe("rgb(21, 16, 13)");
+    expect(contrastRatio(paint.color, paint.background), theme + " " + paint.color + " on " + paint.background).toBeGreaterThanOrEqual(4.5);
+    if (theme === "darkwood") {
+      const tile = await woodOf(".shelves-owned .shelves-tile");
+      expect(tile.wood).toBe("#241812");
+      expect(tile.accent).toBe("#e9b66a");
+      expect(tile.bg).toBe("rgb(36, 24, 18)");
+      const body = await page.evaluate(function () {
+        var style = getComputedStyle(document.body);
+        return { bg: style.backgroundColor, wood: style.getPropertyValue("--sh-wood-card").trim() };
+      });
+      expect(body.bg).toBe("rgb(0, 0, 0)");
+      expect(body.wood).toBe("");
+      expect((await woodOf(".shelves-result")).accent).toBe("#e9b66a");
+    } else {
+      expect((await woodOf(".shelves-owned .shelves-tile")).wood).toBe("");
+    }
+    await page.locator(".shelves-owned").scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: path.join(artifacts, "shelves-mine-390-" + theme + ".png"),
+      animations: "disabled"
+    });
+  }
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  expect(await overflow()).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(artifacts, "shelves-mine-320-classic.png"), animations: "disabled" });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "darkwood"); });
+  expect((await woodOf(".shelves-tile-custom")).wood).toBe("#241812");
+  expect(await overflow()).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(artifacts, "shelves-mine-320-darkwood.png"), animations: "disabled" });
+
+  await page.setViewportSize({ width: 390, height: 1100 });
+  await page.getByRole("tab", { name: "Friends' shelves" }).click();
+  await page.locator(".shelves-person", { hasText: "Nia" }).click();
+  await expect(page.locator(".shelves-detail-name")).toHaveText("Nia");
+  await expect(page.locator(".shelves-tiles .shelves-tile")).toHaveCount(3);
+  await expect(page.locator(".shelves-custom")).toHaveText("Picnic game");
+  await expect(page.getByRole("button", { name: "Remove" })).toHaveCount(0);
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
+  expect((await woodOf(".shelves-tile")).wood).toBe("");
+  await page.screenshot({ path: path.join(artifacts, "shelves-friend-390-classic.png"), animations: "disabled" });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "dark"); });
+  await page.screenshot({ path: path.join(artifacts, "shelves-friend-390-dark.png"), animations: "disabled" });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "darkwood"); });
+  expect((await woodOf(".shelves-tile")).bg).toBe("rgb(36, 24, 18)");
+  await page.screenshot({ path: path.join(artifacts, "shelves-friend-390-darkwood.png"), animations: "disabled" });
+  await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "neongrid"); });
+  expect((await woodOf(".shelves-tile")).wood).toBe("");
+  await page.screenshot({ path: path.join(artifacts, "shelves-friend-390-neongrid.png"), animations: "disabled" });
+  expect(await overflow()).toBeLessThanOrEqual(1);
+});

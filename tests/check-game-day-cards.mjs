@@ -19,7 +19,7 @@ const page = read("game-day.html");
 const script = read("game-day.js");
 const sw = read("sw.js");
 const index = read("index.html");
-const version = "2026.11.21.104";
+const version = "2026.11.21.105";
 
 assert(sw.includes('var VERSION = "' + version + '"'), "service worker version is 103");
 assert(!sw.includes("2026.11.21.102"), "service worker is not still on 102");
@@ -77,7 +77,7 @@ assert(!index.includes(':root[data-theme="darkwood"] .card {'), "catalog cards a
 assert(!index.includes(':root[data-theme="darkwood"] a.card'), "catalog links are not wood");
 
 const rules = read("docs/accounts/firestore.rules");
-assert(rules.includes("v.104 (VERSION " + version + ")"), "rules header version");
+assert(rules.includes("v.105 (VERSION " + version + ")"), "rules header version");
 assert(rules.includes("allowlist") && rules.includes("match /voteEvents/"), "rules body still present");
 
 if (failures.length) {
