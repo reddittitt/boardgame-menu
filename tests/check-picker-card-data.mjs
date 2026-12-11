@@ -196,6 +196,12 @@ function withoutSymbolFields(entry) {
   }
   return copy;
 }
+const CONTENT_KEYS = ["quickStart", "setupByPlayerCount", "playerCountSetup", "setupVariants", "startingResources", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "commonMistakes", "firstGameSetup", "remindersText", "teachingScript", "rulesGlossary", "playerAids", "rulebook", "rulesStatus"];
+function stripContent(row) {
+  const copy = JSON.parse(JSON.stringify(row));
+  for (const key of CONTENT_KEYS) delete copy[key];
+  return copy;
+}
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
@@ -251,7 +257,7 @@ for (const slug of slugs) {
     assert(entry.picker && entry.picker.kinds.includes("duel"), "radlands picker");
     assert((entry.expansions || []).some((exp) => String(exp.bggId) === "422233"), "radlands cult of chrome");
     const stripRow = (row) => {
-      const copy = JSON.parse(JSON.stringify(row));
+      const copy = stripContent(row);
       delete copy.picker;
       delete copy.mine;
       delete copy.expansions;
@@ -276,7 +282,7 @@ for (const slug of slugs) {
   } else if (pickerAdds) {
     assert(entry.picker && typeof entry.picker.desc === "string" && typeof entry.picker.blurb === "string", slug + " picker");
     const stripPicker = (row) => {
-      const copy = JSON.parse(JSON.stringify(row));
+      const copy = slug === "jibber-jabble" ? stripContent(row) : JSON.parse(JSON.stringify(row));
       delete copy.picker;
       return copy;
     };
@@ -293,6 +299,10 @@ for (const slug of slugs) {
     assert(entry.year === "2027", "infamous year");
     assert(entry.time === "60–120", "infamous time");
     assert(JSON.stringify(withoutSymbolFields(stripStats(current))) === JSON.stringify(withoutSymbolFields(stripStats(previous))), "infamous changed more than year and stats");
+  } else if (slug === "square-one") {
+    assert(entry.mine === true && entry.group === true && entry.bggId === "416232", "square one row");
+    assert(!entry.rulesStatus && entry.quickStart && entry.endGameScoring && entry.teachingScript, "square one sourced rules");
+    assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), "square one changed more than rules content");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
@@ -309,9 +319,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "105"].join(".");
-const currentVersion = ["2026", "11", "21", "106"].join(".");
-const currentEscaped = ["2026", "11", "21", "106"].join("\\.");
+const previousVersion = ["2026", "11", "21", "106"].join(".");
+const currentVersion = ["2026", "11", "21", "107"].join(".");
+const currentEscaped = ["2026", "11", "21", "107"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -331,9 +341,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "105"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "106"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .106");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .107");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

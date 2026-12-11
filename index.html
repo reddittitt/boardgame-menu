@@ -55083,31 +55083,207 @@
         "year": "2021",
         "bggId": "329082",
         "myRating": 4,
-        "quickStart": "- Each player gets 3 camps.\n- Shuffle your deck and draw 6 cards.\n- Choose 3 to keep; discard the other 3.\n- Set water tokens in the center.",
-        "startingResources": "- 3 camps.\n- 3 water each turn (not stored between turns).\n- 3 kept cards in hand.",
-        "remindersText": "- Play cards with water.\n- People go in the front row; events go in the back row.\n- Attacks target front row first.\n- Destroy all 3 enemy camps to win.",
-        "playerCountSetup": "- Always 2 players.\n- No variants needed.\n- Draft mode possible if both players know the system.",
-        "turnStructure": "- Gain water.\n- Play cards (people/events) using water.\n- Use camp abilities.\n- Attack with people.\n- Resolve event countdowns.",
-        "commonMistakes": "- Forgetting water doesn't carry over.\n- Attacking a camp when a front-row person is still alive (illegal).\n- Misplacing events.\n- Ignoring camp abilities too long.",
-        "endGameScoring": "",
-        "rulesGlossary": [
+        "quickStart": {
+          "text": "Two players, seated across from each other.",
+          "bullets": [
+            {
+              "lead": "Center",
+              "text": "Shuffle the camp deck. Put the black extra-water discs in the center. Shuffle the draw deck and leave space beside it for a discard pile."
+            },
+            {
+              "lead": "Camps",
+              "text": "Each player draws 6 camps, chooses 3, and places those 3 facedown in a row, with room for two people in front of each. When both have chosen, flip the camps face up. Put the rest of the camp deck away."
+            },
+            {
+              "lead": "Row",
+              "text": "Each player takes a Water Silo, a Raiders card, a player aid, and 3 white water discs."
+            },
+            {
+              "lead": "Hand",
+              "text": "Draw a number of cards equal to the sum of the draw numbers in the black rectangles on your camps."
+            },
+            {
+              "lead": "Start",
+              "text": "Flip a water disc. Water side up: you go first. Otherwise your opponent goes first."
+            }
+          ]
+        },
+        "startingResources": [
           {
-            "term": "",
-            "desc": ""
+            "lead": "Camps",
+            "text": "3 camps in a row."
           },
           {
-            "term": "",
-            "desc": ""
+            "lead": "Water",
+            "text": "3 white water discs. You collect water again each turn. Unspent water is not kept."
+          },
+          {
+            "lead": "First turn",
+            "text": "The start player collects 1 water on their first turn, not 3. Every later replenish, including the other player's first turn, is 3."
+          },
+          {
+            "lead": "Hand",
+            "text": "A hand equal to the draw numbers printed on your camps."
+          },
+          {
+            "lead": "Cards in the row",
+            "text": "A Water Silo and a Raiders card, both face up."
           }
         ],
-        "playerAids": [
+        "remindersText": {
+          "bullets": [
+            {
+              "lead": "Order",
+              "text": "Events, then a card and your water, then actions."
+            },
+            {
+              "lead": "Columns",
+              "text": "People stand in front of camps, at most two in a column. Events sit in the three-space queue, not in a column."
+            },
+            {
+              "lead": "Protected",
+              "text": "A person or camp with one of your cards in front of it is protected from a plain damage or destroy icon."
+            },
+            {
+              "lead": "Raiders",
+              "text": "When Raiders resolves, your opponent chooses one of their camps to damage. Raiders can damage a camp that still has people in front of it."
+            },
+            {
+              "lead": "Not ready",
+              "text": "A person played this turn, restored this turn, or damaged, cannot use an ability. A camp is ready unless you already used one of its abilities this turn."
+            }
+          ]
+        },
+        "playerCountSetup": [
           {
-            "label": "",
-            "file": ""
+            "lead": "Two players",
+            "text": "These rules are for two players sitting across the table."
+          }
+        ],
+        "turnStructure": {
+          "text": "On your turn, do these three phases in order.",
+          "bullets": [
+            {
+              "lead": "Events",
+              "text": "If an event is in the front space of your queue, resolve it and discard it. Then move every event in your queue one space forward, toward your opponent."
+            },
+            {
+              "lead": "Replenish",
+              "text": "Draw 1 card, then collect your water. Water from earlier turns is already gone, so you start the next phase with the water you just collected.",
+              "details": "That is 3 water, except the start player's first turn, which is 1."
+            },
+            {
+              "lead": "Actions",
+              "text": "Do any of these, any number of times, in any order. Stop when you want.",
+              "bullets": [
+                {
+                  "lead": "Play a person",
+                  "text": "Spend water equal to its cost onto the card. It goes in front of one of your camps, even a destroyed camp. It is not ready this turn. A column holds at most 2 people."
+                },
+                {
+                  "lead": "Play an event",
+                  "text": "Spend its cost and put it in the queue space matching its number. If that space is full, use the first open space behind it. If those are full, you cannot play it. An event that resolves immediately is discarded instead of entering the queue."
+                },
+                {
+                  "lead": "Draw",
+                  "text": "Spend 2 water and draw 1 card."
+                },
+                {
+                  "lead": "Junk",
+                  "text": "Discard a card from your hand and take the effect of the icon in its top-left corner."
+                },
+                {
+                  "lead": "Water Silo",
+                  "text": "Spend 1 water to take your Water Silo into your hand. You may keep it across turns. Junking it gains an extra water and returns the Silo to your row, not the discard."
+                },
+                {
+                  "lead": "Ability",
+                  "text": "On a ready camp or person, spend the ability's water cost, resolve it, and that card is no longer ready."
+                }
+              ]
+            },
+            {
+              "lead": "Cleanup",
+              "text": "Return every water disc and extra-water disc to its supply."
+            }
+          ]
+        },
+        "commonMistakes": [
+          {
+            "lead": "Water",
+            "text": "Water does not carry over. Unspent water goes back when you finish your actions. The start player's first replenish is 1 water, not 3."
           },
           {
-            "label": "",
-            "file": ""
+            "lead": "Protection",
+            "text": "A damage or destroy icon hits only an unprotected card, unless that card says any, all, or one."
+          },
+          {
+            "lead": "Ready",
+            "text": "A person you just played is not ready. A damaged person is not ready. A damaged camp can still be ready."
+          },
+          {
+            "lead": "Your own cards",
+            "text": "You cannot damage, injure, or destroy your own cards unless an effect says you must."
+          },
+          {
+            "lead": "The queue",
+            "text": "An event whose numbered space is full goes in the first open space behind it. You cannot play it if those spaces are full."
+          },
+          {
+            "lead": "Punks",
+            "text": "A punk is a facedown person with no abilities. Damage destroys it at once, and it goes back facedown on top of the deck."
+          }
+        ],
+        "endGameScoring": [
+          {
+            "lead": "Win",
+            "text": "Destroy all three enemy camps. There is no point total."
+          },
+          {
+            "lead": "Immediate",
+            "text": "The win happens the moment the third camp is destroyed."
+          },
+          {
+            "lead": "Draw",
+            "text": "If the draw deck has to be rebuilt and then runs out again, the game is a draw."
+          }
+        ],
+        "rulesGlossary": [
+          {
+            "term": "Camp",
+            "desc": "A black-border card in your row of three. It can have a draw number, abilities, and traits. Flip it when it is destroyed."
+          },
+          {
+            "term": "Person",
+            "desc": "A white-border card played in a column in front of a camp. A column holds at most two. The turn it is played, it is not ready."
+          },
+          {
+            "term": "Event",
+            "desc": "A striped card played into your three-space queue, or resolved immediately if it has no queue time. The front space resolves at the start of your turn, then the queue advances."
+          },
+          {
+            "term": "Punk",
+            "desc": "A facedown card from the top of the deck, played as a person with no abilities. Any damage destroys it."
+          },
+          {
+            "term": "Unprotected",
+            "desc": "A person or camp with none of your cards in front of it. Plain damage and destroy icons can hit only unprotected cards."
+          },
+          {
+            "term": "Water",
+            "desc": "The resource spent to play cards and use abilities. You collect 3 each turn after the start player's first turn, which is 1. Unspent water is lost."
+          },
+          {
+            "term": "Ready",
+            "desc": "A card that may use an ability. A person is not ready if it was played or restored this turn, already used an ability this turn, or is damaged."
+          },
+          {
+            "term": "Junk",
+            "desc": "Discard a card from your hand to use the effect of the icon in its corner. Junking the Water Silo returns it to your row."
+          },
+          {
+            "term": "Raiders",
+            "desc": "Your event that damages one camp the opponent chooses, even when that camp is protected. A raid icon plays it into the queue or advances it."
           }
         ],
         "expansions": [
@@ -55166,7 +55342,73 @@
               ]
             }
           }
-        ]
+        ],
+        "endOfGame": [
+          {
+            "lead": "Camps",
+            "text": "You win immediately when all three of your opponent's camps are destroyed."
+          },
+          {
+            "lead": "Deck",
+            "text": "If the draw deck runs out, shuffle the discard pile into a new deck. If that deck runs out too, the game ends in a draw."
+          }
+        ],
+        "scoringSummary": "Destroy all three of the other player's camps.\nYou win the moment the third camp is destroyed.\nIf the draw deck runs out a second time, the game is a draw.",
+        "firstGameSetup": {
+          "bullets": [
+            {
+              "lead": "Suggested camps",
+              "text": "Skip the camp draw. Give the more experienced player Arcade, Victory Totem, and Mercenary Camp. Give the other player Garage, Railgun, and Supply Depot."
+            },
+            {
+              "lead": "Base camps",
+              "text": "Play with the original 34 camps before shuffling in Cult of Chrome camps."
+            }
+          ]
+        },
+        "teachingScript": {
+          "bullets": [
+            {
+              "lead": "Goal",
+              "text": "Destroy all three of the other player's camps. You share one deck and spend water to play people and events."
+            },
+            {
+              "lead": "Setup",
+              "text": "Draw 6 camps and keep 3. Take a Water Silo, Raiders, 3 water, and a hand equal to the draw numbers on your camps. Flip a water disc for the start player."
+            },
+            {
+              "lead": "On your turn",
+              "text": "Resolve a front event if you have one, then advance the queue. Draw a card and take your water: 3, or 1 if you are the start player on your first turn. Then play cards, junk a card, draw for 2 water, take the Water Silo, or use a ready ability."
+            },
+            {
+              "lead": "People and events",
+              "text": "People go in front of a camp, at most two in that column. Events go in the queue on their numbered space, or the first open space behind it."
+            },
+            {
+              "lead": "How it ends",
+              "text": "You win the moment the third enemy camp is destroyed. If the deck is rebuilt once and runs out again, the game is a draw."
+            },
+            {
+              "lead": "New players miss",
+              "text": "Water left over is lost at the end of your actions.",
+              "bullets": [
+                {
+                  "lead": "Protection",
+                  "text": "A card with one of yours in front of it is safe from a plain damage or destroy icon."
+                },
+                {
+                  "lead": "Just played",
+                  "text": "A person you played this turn cannot use an ability yet."
+                },
+                {
+                  "lead": "Raiders",
+                  "text": "Raiders can damage a camp even when people are standing in front of it."
+                }
+              ]
+            }
+          ]
+        },
+        "rulebook": "https://cdn.shopify.com/s/files/1/0246/2190/8043/files/Radlands_Rulebook_Booklet_2.1.pdf"
       },
     "rage": {
       "bggTime": {
@@ -67576,31 +67818,324 @@
         "kinds": ["puzzle"]
       },
       "youtube": "",
-      "quickStart": "",
-      "startingResources": "",
-      "remindersText": "",
-      "playerCountSetup": "",
-      "turnStructure": "",
-      "commonMistakes": "",
-      "endGameScoring": "",
-      "rulesGlossary": [
+      "quickStart": {
+        "text": "Tile the sequences in front of you. Most points wins.",
+        "bullets": [
+          {
+            "lead": "White deck",
+            "text": "Shuffle every white sequence tile into a facedown deck in the center."
+          },
+          {
+            "lead": "Black deck",
+            "text": "Shuffle the black sequence tiles, then build a smaller facedown deck from the count for this player number. Put that deck above the white deck. Return the unused black tiles to the box."
+          },
+          {
+            "lead": "Market",
+            "text": "Reveal 4 tiles from each deck, in a row beside that deck."
+          },
+          {
+            "lead": "Combo tokens",
+            "text": "Make three stacks of 10: worth 1, 2, and 4."
+          },
+          {
+            "lead": "Reserve",
+            "text": "Put every piece where all players can reach it."
+          },
+          {
+            "lead": "Starting pieces",
+            "text": "Each player takes two yellow level-1 pieces and one green level-2 piece."
+          },
+          {
+            "lead": "First player",
+            "text": "Shuffle the player aids, including the aid with the first-player mark, and deal one to each player. That mark starts."
+          }
+        ]
+      },
+      "startingResources": [
         {
-          "term": "",
-          "desc": ""
+          "lead": "Pieces",
+          "text": "Two yellow level-1 pieces and one green level-2 piece."
         },
         {
-          "term": "",
-          "desc": ""
+          "lead": "Sequences",
+          "text": "None yet. You take them from the market."
+        }
+      ],
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Three actions",
+            "text": "Master only once per turn."
+          },
+          {
+            "lead": "Four sequences",
+            "text": "You cannot take a fifth unfinished sequence."
+          },
+          {
+            "lead": "Top row first",
+            "text": "Fill only the topmost empty row, and place every piece that row requires at the same time."
+          },
+          {
+            "lead": "Refill",
+            "text": "As soon as a tile leaves the market, draw a replacement from that color's deck if it has one."
+          },
+          {
+            "lead": "White and black",
+            "text": "A completed white sequence pays the pieces shown on it. A completed black sequence scores its printed points at the end."
+          },
+          {
+            "lead": "Early on",
+            "text": "The rules' tip: spend the early game taking and completing mostly white sequences."
+          }
+        ]
+      },
+      "playerCountSetup": "",
+      "turnStructure": {
+        "text": "Play proceeds clockwise. On your turn you take 3 actions, in any order. You may repeat an action. The Master action is only once.",
+        "bullets": [
+          {
+            "lead": "Gain",
+            "text": "Take one yellow level-1 piece from the reserve."
+          },
+          {
+            "lead": "Take",
+            "text": "Take one white or black sequence from the market. You can hold at most 4 unfinished sequences. Immediately refill that market row from its deck."
+          },
+          {
+            "lead": "Fill",
+            "text": "Place every piece a row requires into the topmost empty row of one of your sequences. That is one action, even when the row needs several pieces."
+          },
+          {
+            "lead": "Merge",
+            "text": "Return two or more of your pieces to the reserve and take one piece whose level equals their sum. You cannot merge to 5 or more. Level 4 is the highest."
+          },
+          {
+            "lead": "Split",
+            "text": "Return one piece to the reserve and take pieces whose levels add up to it."
+          },
+          {
+            "lead": "Master",
+            "text": "Fill the topmost empty row of any number of your sequences, using the same row rules as Fill. Once per turn.",
+            "details": "If that action completes the final row of more than one sequence, take a combo token: 1 point for two sequences, 2 points for three, and 4 points for four."
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "A fifth tile",
+          "text": "Four unfinished sequences is the maximum."
+        },
+        {
+          "lead": "Partial rows",
+          "text": "A row is filled in one action, with every required piece, and only if it is the topmost empty row."
+        },
+        {
+          "lead": "Locked pieces",
+          "text": "Pieces on a sequence stay there until it is completed. They then return to your supply, not the reserve."
+        },
+        {
+          "lead": "What scores a combo",
+          "text": "Only a Master action that finishes more than one sequence. Finishing a single sequence, even with Master, does not."
+        },
+        {
+          "lead": "The last black tile",
+          "text": "Placing the last black tile from the deck into the market does not end the game on the spot. Finish the round, then play one bonus round."
+        },
+        {
+          "lead": "The reserve",
+          "text": "If the reserve has none of a piece you are owed, you do not get that piece. You cannot take a merge or split the reserve cannot pay."
+        }
+      ],
+      "endGameScoring": [
+        {
+          "lead": "Black sequences",
+          "text": "Each completed black sequence scores the value printed on it."
+        },
+        {
+          "lead": "Combos",
+          "text": "A combo token is 1, 2, or 4 points, for completing 2, 3, or 4 sequences with one Master action."
+        },
+        {
+          "lead": "Win",
+          "text": "The highest total wins."
+        },
+        {
+          "lead": "Tie",
+          "text": "The tied players compare only their combo tokens. The higher combo total wins. If that is also tied, they share the win."
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Market",
+          "desc": "The face-up rows: 4 white sequences and 4 black sequences. Taking one refills that row from its deck when the deck has a tile."
+        },
+        {
+          "term": "Reserve",
+          "desc": "The shared pool of pieces. Gaining, merging, and splitting exchange pieces with the reserve."
+        },
+        {
+          "term": "Personal supply",
+          "desc": "The pieces in front of you. Completed sequences return their pieces here, and white-sequence rewards are added here."
+        },
+        {
+          "term": "Sequence",
+          "desc": "A tile with two to four rows. White sequences reward pieces. Black sequences are worth victory points once completed."
+        },
+        {
+          "term": "Row",
+          "desc": "One recessed requirement on a sequence. Fill rows from top to bottom. Every piece the row shows goes in at once."
+        },
+        {
+          "term": "Master action",
+          "desc": "Once a turn, fill the topmost empty row on as many of your sequences as you can pay for. Finishing two or more sequences with it scores a combo."
+        },
+        {
+          "term": "Combo",
+          "desc": "1 point for two sequences, 2 points for three, or 4 points for four, completed by the same Master action. Take the matching token into your score pile."
         }
       ],
       "expansions": [],
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=416232",
-      "rulesStatus": "pending",
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=2qHWjBlSA0s",
         "title": "SQUARE ONE || How to Play & What's to Love",
         "channel": "BoardGameBarrister"
-      }
+      },
+      "setupByPlayerCount": {
+        "1": {
+          "text": "Solo uses the two-player layout, with these changes. You take the first turn.",
+          "bullets": [
+            {
+              "lead": "Black deck",
+              "text": "12 black sequences, not 14."
+            },
+            {
+              "lead": "Opponent",
+              "text": "The automated player starts with the same pieces you do: two yellow level-1 pieces and one green level-2 piece."
+            },
+            {
+              "lead": "Difficulty",
+              "text": "Choose Easy, Normal, or Hard before the first turn.",
+              "details": [
+                {
+                  "lead": "Its turn",
+                  "text": "It spends action points on Take or Resolve. Take adds 1 sequence and pays with a number of its pieces equal to that tile's rows. Those pieces do not have to match the rows. It can pay for a black sequence only with level-4 pieces, and it pays for white sequences with other pieces first."
+                },
+                {
+                  "lead": "What it takes",
+                  "text": "If it can pay for a black sequence, it takes the highest-scoring black tile it can pay for. A tie goes to the tile closest to the black deck. Otherwise it takes the white tile whose reward pieces have the highest level total. A tie goes to the tile closest to the white deck."
+                },
+                {
+                  "lead": "Resolve",
+                  "text": "It completes every sequence it has, but only when it cannot Take. White rewards go to its supply, the pieces on those tiles return to its supply, and black tiles and combo tokens go to its score pile."
+                },
+                {
+                  "lead": "Easy",
+                  "text": "1 action point, spent on either Take or Resolve."
+                },
+                {
+                  "lead": "Normal",
+                  "text": "1 action point, spent on Take. Resolve is free, and it happens automatically when the automated player has fewer than 2 pieces or has 4 sequences."
+                },
+                {
+                  "lead": "Hard",
+                  "text": "2 action points. It takes a sequence whenever it can. Resolve ends its turn immediately, even with an action point left."
+                },
+                {
+                  "lead": "Scoring",
+                  "text": "Same ending as the multiplayer game, including the bonus round. Sequences still in its play area are not completed unless Resolve triggers."
+                }
+              ]
+            }
+          ]
+        },
+        "2": {
+          "bullets": [
+            {
+              "lead": "Black deck",
+              "text": "14 black sequences."
+            }
+          ]
+        },
+        "3": {
+          "bullets": [
+            {
+              "lead": "Black deck",
+              "text": "16 black sequences."
+            }
+          ]
+        },
+        "4": {
+          "bullets": [
+            {
+              "lead": "Black deck",
+              "text": "20 black sequences."
+            }
+          ]
+        }
+      },
+      "endOfGame": [
+        {
+          "lead": "Trigger",
+          "text": "When the last black sequence tile from the deck is placed into the market, the ending starts."
+        },
+        {
+          "lead": "Equal turns",
+          "text": "Finish the current round, then play one more full round."
+        },
+        {
+          "lead": "Then score",
+          "text": "After that bonus round, add up scores."
+        }
+      ],
+      "scoringSummary": "Most points from completed black sequences plus combo tokens.\nA combo is 1, 2, or 4 points for finishing 2, 3, or 4 sequences with one Master action.\nTie: higher combo total. If that is tied too, the tied players share the win.",
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Complete sequences, and time the finishes. The highest score from black sequences and combo tokens wins."
+          },
+          {
+            "lead": "Setup",
+            "text": "A white deck of every white tile, a black deck sized for the player count, and a market of 4 tiles from each. Each player starts with two yellow level-1 pieces and one green level-2 piece."
+          },
+          {
+            "lead": "On your turn",
+            "text": "Take 3 actions. Gain a yellow piece, take a sequence, fill the top empty row of one sequence, merge pieces, split a piece, or take the Master action. Master is only once."
+          },
+          {
+            "lead": "Sequences",
+            "text": "You may hold 4 unfinished sequences. White ones pay pieces when completed. Black ones are worth the points printed on them, scored at the end. Pieces you place stay on the tile until then, then return to your supply."
+          },
+          {
+            "lead": "Combos",
+            "text": "If one Master action finishes 2, 3, or 4 sequences, take a token worth 1, 2, or 4 points. Finishing a single sequence does not."
+          },
+          {
+            "lead": "How it ends",
+            "text": "When the last black tile from the deck enters the market, finish the round and play one more round. Most points wins. A tie goes to the higher combo total, and a remaining tie is shared."
+          },
+          {
+            "lead": "New players miss",
+            "text": "Refill the market as soon as you take a tile.",
+            "bullets": [
+              {
+                "lead": "Rows",
+                "text": "Only the topmost empty row, and every piece it requires, in that one action."
+              },
+              {
+                "lead": "Four is the cap",
+                "text": "You cannot take a fifth unfinished sequence."
+              },
+              {
+                "lead": "Early on",
+                "text": "The book suggests taking and completing mostly white sequences first."
+              }
+            ]
+          }
+        ]
+      },
+      "rulebook": "https://drive.google.com/uc?export=download&id=1DiIlx_Ovy4wTDDMOcUjAt8z1S28Uqqo9"
     },
     "star-wars-the-deckbuilding-game": {
       "bggTime": {
@@ -146625,7 +147160,217 @@
         "box": "3–10",
         "best": "4–6",
         "kinds": ["party", "word", "coop"]
-      }
+      },
+      "quickStart": {
+        "text": "A cooperative spelling game for 3 or more. One player is the Guesser. Everyone else spells clues.",
+        "bullets": [
+          {
+            "lead": "Cards",
+            "text": "Put the secret-word cards in a facedown pile where everyone can reach them."
+          },
+          {
+            "lead": "Guesser",
+            "text": "Choose who is the first Guesser."
+          },
+          {
+            "lead": "Hint cards",
+            "text": "Optional. If you use them, each player gets 1 random hint card, face up, for the whole game."
+          }
+        ]
+      },
+      "startingResources": [
+        {
+          "lead": "Hint card",
+          "text": "None, unless you are using hint cards. Then each player has 1, and it can be used once."
+        }
+      ],
+      "turnStructure": {
+        "text": "Six rounds. Each round is choose, spell three clues, then one guess.",
+        "bullets": [
+          {
+            "lead": "Choose",
+            "text": "The Guesser draws a card and shows it to the other players without looking. The player on the Guesser's left picks 1 of the 6 words and says its number out loud.",
+            "details": "Numbers 1–2 are easy, 3–4 are medium, and 5–6 are hard. The Guesser hears the number, so they know the difficulty."
+          },
+          {
+            "lead": "Spell",
+            "text": "The player on the Guesser's left says one letter. Play continues clockwise, one letter at a time, skipping the Guesser. Nobody discusses what word they are trying to spell.",
+            "details": [
+              {
+                "lead": "Stop",
+                "text": "On your turn you may say STOP instead of adding a letter. That ends the clue. If it is not the third clue, you then say the first letter of the next clue."
+              },
+              {
+                "lead": "Unfinished",
+                "text": "STOP is allowed even when the letters are not a finished word."
+              }
+            ]
+          },
+          {
+            "lead": "Guess",
+            "text": "After 3 clues, the Guesser has one guess. A correct guess scores 1 point: put that card facedown in the middle. A miss goes on the bottom of the deck."
+          },
+          {
+            "lead": "Next",
+            "text": "The player on the Guesser's left becomes the Guesser."
+          }
+        ]
+      },
+      "endOfGame": [
+        {
+          "lead": "Six rounds",
+          "text": "The game ends after the sixth guess."
+        }
+      ],
+      "endGameScoring": [
+        {
+          "lead": "Points",
+          "text": "1 point for each secret word the Guesser names. A miss scores nothing."
+        },
+        {
+          "lead": "0–1",
+          "text": "Dizzy Dabbler."
+        },
+        {
+          "lead": "2–3",
+          "text": "Satisfactory Speller."
+        },
+        {
+          "lead": "4–5",
+          "text": "Glorious Guesser."
+        },
+        {
+          "lead": "6",
+          "text": "Legendary Letterer."
+        }
+      ],
+      "scoringSummary": "1 point for each word the Guesser names, over 6 rounds.\n0–1 Dizzy Dabbler, 2–3 Satisfactory Speller.\n4–5 Glorious Guesser, 6 Legendary Letterer.",
+      "commonMistakes": [
+        {
+          "lead": "Talking",
+          "text": "Anything about the clue or the secret word, said or signaled, is not allowed. Jibber, Jabble, and a request to hear the letters again are the exceptions."
+        },
+        {
+          "lead": "Pronouncing",
+          "text": "Repeating the letters is allowed. Saying the clue as a word is not."
+        },
+        {
+          "lead": "The secret word",
+          "text": "Do not deliberately spell a clue that contains the secret word or mimics a form of it. Acronyms, names, several words, misspellings, and unfinished words are otherwise allowed."
+        },
+        {
+          "lead": "The card",
+          "text": "The Guesser does not look at the secret-word card."
+        },
+        {
+          "lead": "Stop",
+          "text": "STOP ends the clue even when it is not a real word. If fewer than 3 clues have been spelled, that same turn starts the next clue."
+        }
+      ],
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "Mix",
+            "text": "Over the 6 rounds, choose 2 easy words, 2 medium words, and 2 hard words."
+          },
+          {
+            "lead": "Hint cards",
+            "text": "Leave them in the box. The rules treat them as optional."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Letters only",
+            "text": "While a clue is being spelled, do not talk about the clue or the secret word, and do not signal it."
+          },
+          {
+            "lead": "Repeat",
+            "text": "Anyone may repeat the letters already said, in order. Do not pronounce the clue."
+          },
+          {
+            "lead": "Jibber",
+            "text": "Say Jibber when you follow what the table is spelling."
+          },
+          {
+            "lead": "Jabble",
+            "text": "Say Jabble when you are lost."
+          },
+          {
+            "lead": "Hints",
+            "text": "If hint cards are in play, the table may talk about when to use one. Flip a used card over."
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You are on one team. One player, the Guesser, tries to name a secret word. Everyone else spells three clues, one letter at a time, without discussing the clue."
+          },
+          {
+            "lead": "Setup",
+            "text": "Secret-word cards go in a facedown pile. Choose the first Guesser. Hint cards are optional; leave them out until the table wants them."
+          },
+          {
+            "lead": "Choose",
+            "text": "The Guesser draws a card and shows it to the others without looking. The player on their left picks 1 of the 6 words and says its number. 1–2 are easy, 3–4 medium, 5–6 hard."
+          },
+          {
+            "lead": "Spell",
+            "text": "Starting on the Guesser's left, each other player says one letter, going clockwise. Say STOP to end the clue. If it is not the third clue, that same turn starts the next clue with a letter."
+          },
+          {
+            "lead": "Guess",
+            "text": "The Guesser gets one try. A hit is 1 point and the card goes facedown in the middle. A miss goes on the bottom of the deck. The player on the left becomes the next Guesser."
+          },
+          {
+            "lead": "How it ends",
+            "text": "Stop after 6 rounds. 0–1 is Dizzy Dabbler, 2–3 Satisfactory Speller, 4–5 Glorious Guesser, and 6 Legendary Letterer."
+          },
+          {
+            "lead": "New players miss",
+            "text": "You may ask to hear the letters again, but nobody may pronounce the clue.",
+            "bullets": [
+              {
+                "lead": "Signals",
+                "text": "Jibber means you follow the clue. Jabble means you are lost. Anything else about the word is not allowed."
+              },
+              {
+                "lead": "The secret word",
+                "text": "Do not spell a form of the secret word on purpose."
+              },
+              {
+                "lead": "Stop",
+                "text": "STOP is legal even when the letters are not a finished word."
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Guesser",
+          "desc": "The player who does not see the secret word and gets one guess after three clues."
+        },
+        {
+          "term": "STOP",
+          "desc": "Said instead of a letter. It ends the current clue. If it is not the third clue, that player then says the first letter of the next one."
+        },
+        {
+          "term": "Jibber",
+          "desc": "Said to show you understand the clue the table is spelling."
+        },
+        {
+          "term": "Jabble",
+          "desc": "Said to show you are confused about the clue."
+        },
+        {
+          "term": "Hint card",
+          "desc": "An optional card. Each player may use theirs once in the game, as the card says, then flip it over."
+        }
+      ]
     },
     "joraku": {
       "bggTime": {
