@@ -431,6 +431,8 @@
     save.addEventListener("click", onSave);
     bodyEl.appendChild(label);
     bodyEl.appendChild(save);
+    var playsHref = /game-day\.html$/i.test(window.location.pathname || "") ? "./#/plays" : "#/plays";
+    bodyEl.appendChild(el("a", { className: "account-link", href: playsHref }, "Your plays"));
     bodyEl.appendChild(signOutButton());
     bodyEl.appendChild(closeButton());
   }

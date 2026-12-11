@@ -785,6 +785,21 @@
     return dates[0] || null;
   }
 
+  function mountPlays(event) {
+    var host = document.getElementById("gd-plays");
+    if (!host) return;
+    var eventId = event && event.id ? String(event.id) : "";
+    host.setAttribute("data-event-id", eventId);
+    host.__bgqGames = state.catalog || [];
+    if (window.BGQPlays && typeof window.BGQPlays.mountEvent === "function") {
+      window.BGQPlays.mountEvent({
+        eventId: eventId,
+        host: host,
+        games: host.__bgqGames
+      });
+    }
+  }
+
   function playLinks() {
     return (
       '<section class="gd-card gd-surface" id="gd-play">' +
@@ -2167,8 +2182,10 @@
         gapSummary(state.config.food.items, stats.people) +
         items +
       "</section>" +
+      '<section class="gd-plays gd-card gd-surface" id="gd-plays" hidden></section>' +
       playLinks();
     fillGameDatalist();
+    mountPlays(event);
     if (scrollY) window.scrollTo(0, scrollY);
     if (vote.focusError) {
       vote.focusError = false;

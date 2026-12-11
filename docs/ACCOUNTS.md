@@ -48,7 +48,7 @@ Whose games, Game Night, the picker, and Play Tonight keep using the static owne
 
 Opening Shelves reads the collection once, at most 50 documents, about one read per friend. The page keeps that result in memory for five minutes. Refresh reads again. There is no live listener, and shelf data is not stored in the browser.
 
-Each later feature gets its own top-level collection keyed the same way: play logs `playLogs/{autoId}` with `ownerUid`, and a trade board `trades/{autoId}` with `ownerUid`. Gift lists are their own documents, described below. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
+A trade board could later be its own collection, `trades/{autoId}` with `ownerUid`. The group play log is `groupPlays/{playId}`, described below. Gift lists are their own documents, described below. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.
 
 ## Gift lists
 
@@ -150,6 +150,25 @@ Shelves uses the same rules file. Until it is published, Shelves says it isn't s
 2. On each friend's allowlist document, set `firstName` to the name that should appear on their shelf.
 3. Open Shelves and use "Start from my Whose games list" to copy the static list onto your own shelf. Remove any game that should not stay.
 4. Ask friends to sign in and fill in their shelves.
+
+## Group play log
+
+Approved friends can open Your plays at `#/plays`. Anyone else sees a short note instead of the log. The menu bar does not gain a new item while `BGQ_HIDE_ACCOUNT_NAV` is set. Game Day shows the plays whose `eventId` matches that night, and the account dialog links to the log after approval.
+
+A play is one Firestore document, `groupPlays/{playId}`. Any approved friend can read the log. Only the author can create, update, or delete a play. The website reads at most 100 documents. There is no live listener, and play data is not stored in the browser or shipped as a file. `stats/{uid}` stays private to its owner and is not used for this log.
+
+- `name` is the game, from the catalog or a short custom name
+- `playedOn` is the date, `YYYY-MM-DD`
+- `players` is a list of at most 12 people. Each `name` is a first name, checked with the same rules as a shelf. An optional `score` is an integer. An optional `winner` flag marks who won
+- `slug` and `bggId` are set when the game is in the catalog. The cover is catalog art already on the site
+- `durationMinutes` is optional
+- `eventId` is optional. When it matches a date in `data/game-days.json`, Game Day shows the card under that night
+- `createdBy` is the author's own account id. The page does not show it
+- `createdAt` and `updatedAt` are server timestamps
+
+The document stores no email, no guest name, and no BoardGameGeek username.
+
+Cody pastes `docs/accounts/firestore.rules` into the Firebase console for project `bgquick-5b632` before plays will save. The website cannot publish rules.
 
 ## Spark plan
 

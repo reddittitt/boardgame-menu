@@ -1,9 +1,9 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.105 (VERSION 2026.11.21.105): strict superset of docs/accounts/firestore.rules
-// on main after the v.100 PR. allowlist, users, shelves, stats, giftLists, and giftClaims are
-// unchanged. This file only adds voteEvents (game-night vote pages).
+// v.106 (VERSION 2026.11.21.106): strict superset of docs/accounts/firestore.rules
+// on main at v.105. allowlist, users, shelves, stats, giftLists, giftClaims, and voteEvents are
+// unchanged. This file only adds groupPlays (the group play log).
 // Deny by default. The website can only:
 //   - read ITS OWN allowlist entry (to learn if Cody approved it), never list the allowlist
 //   - read and write ITS OWN profile (first name only), and only once approved
@@ -13,6 +13,7 @@ rules_version = '2';
 //   - once approved: read and write claims on someone else's gift list, never the owner's
 //   - anyone, signed in or not: read ONE vote page by its exact id (voteEvents/{id}); never list them
 //   - the owner only (allowlist entry with owner == true): list, create, and update vote pages; never delete
+//   - once approved: read the group play log, and create, update, or delete only a play it authored
 // Nobody can write the allowlist from the website. Cody edits it in the Firebase console,
 // which is not subject to these rules. The owner flag is set there too.
 service cloud.firestore {
@@ -296,6 +297,59 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt;
 
       allow delete: if false;
+    }
+
+    // Group play log. Any approved friend can read the log (one query of at most
+    // 100 documents). Only the author can create, update, or delete a play.
+    // Rules cannot check each player in the list. The site stores a first name
+    // (the same validFirstName rules as a shelf), an optional integer score, and
+    // an optional winner flag. The document has no address field and no username
+    // field. stats/{uid} stays owner-only and is not used here.
+    function groupPlayShape(d) {
+      return d.keys().hasOnly(['slug', 'bggId', 'name', 'playedOn', 'durationMinutes', 'eventId', 'players', 'createdBy', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'playedOn', 'players', 'createdBy', 'createdAt', 'updatedAt'])
+        && d.name is string
+        && d.name.size() >= 1
+        && d.name.size() <= 80
+        && !d.name.matches('.*[@<>].*')
+        && d.playedOn is string
+        && d.playedOn.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && d.players is list
+        && d.players.size() >= 1
+        && d.players.size() <= 12
+        && d.createdBy is string
+        && d.createdBy.size() >= 1
+        && d.createdBy.size() <= 128
+        && d.createdBy == request.auth.uid
+        && (!('slug' in d)
+            || (d.slug is string && d.slug.size() >= 1 && d.slug.size() <= 80 && d.slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$')))
+        && (!('bggId' in d) || (d.bggId is string && d.bggId.matches('^[1-9][0-9]{0,11}$')))
+        && (!('durationMinutes' in d)
+            || (d.durationMinutes is int && d.durationMinutes >= 1 && d.durationMinutes <= 1440))
+        && (!('eventId' in d)
+            || (d.eventId is string && d.eventId.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')))
+        && d.updatedAt == request.time
+        && (resource == null
+            ? d.createdAt == request.time
+            : d.createdAt == resource.data.createdAt
+              && d.createdBy == resource.data.createdBy);
+    }
+
+    match /groupPlays/{playId} {
+      allow get: if approved();
+      allow list: if approved() && request.query.limit <= 100;
+
+      allow create: if approved()
+        && playId.matches('^[A-Za-z0-9]{12,40}$')
+        && groupPlayShape(request.resource.data);
+
+      allow update: if approved()
+        && playId.matches('^[A-Za-z0-9]{12,40}$')
+        && resource.data.createdBy == request.auth.uid
+        && groupPlayShape(request.resource.data);
+
+      allow delete: if approved()
+        && resource.data.createdBy == request.auth.uid;
     }
 
     // Everything else: closed.
