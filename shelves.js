@@ -36,6 +36,16 @@
   var importGen = 0;
   var importSave = false;
   var importEndpoint = "";
+  var unownedIds = {};
+  var loansItems = [];
+  var loansReady = false;
+  var loansDocExists = false;
+  var loansCreatedAt = null;
+  var loansError = "";
+  var loanStatus = "";
+  var loanNameDraft = "";
+  var loanGameKey = "";
+  var loanWriting = false;
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -92,7 +102,23 @@
       ".shelves-tile-type{box-sizing:border-box;width:100%;aspect-ratio:3/4;margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:12px;background:color-mix(in srgb,var(--accent,#0b63ff) 22%,var(--card,#fff));color:var(--fg,#111);font-family:Merriweather,Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}",
       ".shelves-tile button{width:100%;min-width:44px;min-height:44px;padding:8px 6px;font-size:16px;line-height:1.15;white-space:normal}",
       ".shelves-tile button[aria-pressed='true']{background:var(--accent,#007aff);color:#15100d;border-color:transparent;font-weight:750}",
-      ".shelves-field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:650}",
+      ".shelves-loans{margin:16px 0 0;padding:12px;border-radius:16px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);min-width:0;max-width:100%;box-sizing:border-box}",
+      ".shelves-loans h2{font-size:1.15rem}",
+      ".shelves-loan-list{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:0;list-style:none;min-width:0;max-width:100%}",
+      ".shelves-loan{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0;padding:8px;box-sizing:border-box;border-radius:12px;border:1px solid var(--border,#dcdce6)}",
+      ".shelves-loan-name{flex:1 1 10rem;min-width:0;font-weight:750;overflow-wrap:anywhere}",
+      ".shelves-loan-actions{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;min-width:0}",
+      ".shelves-loan-actions button{flex:1 1 8rem}",
+      ".shelves-loan-form{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}",
+      ".shelves-page select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);color:var(--fg,#111);font:inherit;font-size:16px}",
+      ".shelves-loan-status{margin:0 0 12px;font-weight:650}",
+      ".shelves-loan-status:empty{display:none}",
+      ".shelves-loans-empty{margin:0 0 12px}",
+      ".shelves-lent-tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border-radius:999px;background:var(--fg,#111);color:var(--bg,#fff);font-weight:750;letter-spacing:.04em;font-size:.8rem}",
+      ".shelves-loan-tag{display:inline-flex;align-items:center;align-self:flex-start;min-height:24px;padding:2px 8px;border-radius:999px;border:1px solid var(--border,#dcdce6);font-size:.8rem;font-weight:700}",
+      ".shelves-loan-tag-out{background:var(--fg,#111);color:var(--bg,#fff);border-color:transparent}",
+      ".shelves-page button.shelves-loan-accent{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111);font-weight:750}",
+      ".shelves-field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:650;min-width:0;max-width:100%}",
       ".bgg-import{margin:16px 0 0;min-width:0;max-width:100%}",
       ".bgg-import h2{font-size:1.15rem}",
       ".bgg-import-actions,.bgg-import-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}",
@@ -101,8 +127,11 @@
       ".bgg-import-status:empty{display:none}",
       ":root[data-theme='darkwood'] .shelves-tile,:root[data-theme='darkwood'] .shelves-person{--sh-wood-bg:#15100d;--sh-wood-card:#241812;--sh-wood-fg:#f1e7d8;--sh-wood-muted:#e4d5be;--sh-wood-border:#3a2920;--sh-wood-btn:#2f2018;--sh-wood-brand:#d1a15b;--sh-wood-accent:#e9b66a;--bg:var(--sh-wood-bg);--fg:var(--sh-wood-fg);--muted:var(--sh-wood-muted);--card:var(--sh-wood-btn);--border:var(--sh-wood-border);--brand:var(--sh-wood-brand);--accent:var(--sh-wood-accent);background:var(--sh-wood-card);color:var(--sh-wood-fg);border-color:var(--sh-wood-border)}",
       ":root[data-theme='darkwood'] .shelves-tile button[aria-pressed='true']{background:var(--sh-wood-accent);color:var(--sh-wood-bg);border-color:transparent}",
+      ":root[data-theme='darkwood'] .shelves-loans,:root[data-theme='darkwood'] .shelves-loan{--sh-wood-bg:#15100d;--sh-wood-card:#241812;--sh-wood-fg:#f1e7d8;--sh-wood-muted:#e4d5be;--sh-wood-border:#3a2920;--sh-wood-btn:#2f2018;--sh-wood-brand:#d1a15b;--sh-wood-accent:#e9b66a;--bg:var(--sh-wood-bg);--fg:var(--sh-wood-fg);--muted:var(--sh-wood-muted);--card:var(--sh-wood-btn);--border:var(--sh-wood-border);--brand:var(--sh-wood-brand);--accent:var(--sh-wood-accent);background:var(--sh-wood-card);color:var(--sh-wood-fg);border-color:var(--sh-wood-border)}",
+      ":root[data-theme='darkwood'] .shelves-loan{background:var(--sh-wood-btn)}",
+      ":root[data-theme='darkwood'] .shelves-page button.shelves-loan-accent,:root[data-theme='darkwood'] .shelves-lent-tag,:root[data-theme='darkwood'] .shelves-loan-tag-out{background:#e9b66a;color:#15100d;border-color:transparent}",
       "@media (prefers-reduced-motion:reduce){.shelves-page,.shelves-page *{transition:none !important;animation:none !important}}",
-      "@media (forced-colors:active){.shelves-tile,.shelves-person,.shelves-tile button,.shelves-tile-cover,.shelves-tile-type{border:1px solid ButtonText;forced-color-adjust:auto}.shelves-tile button[aria-pressed='true']{background:Highlight;color:HighlightText}}"
+      "@media (forced-colors:active){.shelves-tile,.shelves-person,.shelves-loans,.shelves-loan,.shelves-tile button,.shelves-loan-actions button,.shelves-tile-cover,.shelves-tile-type,.shelves-lent-tag,.shelves-loan-tag{border:1px solid ButtonText;forced-color-adjust:auto}.shelves-tile button[aria-pressed='true'],.shelves-loan-accent,.shelves-lent-tag,.shelves-loan-tag-out{background:Highlight;color:HighlightText}}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -168,6 +197,15 @@
     importStatus = "";
     importPreview = null;
     importSave = false;
+    loansItems = [];
+    loansReady = false;
+    loansDocExists = false;
+    loansCreatedAt = null;
+    loansError = "";
+    loanStatus = "";
+    loanNameDraft = "";
+    loanGameKey = "";
+    loanWriting = false;
   }
 
   function sameList(a, b) {
@@ -242,7 +280,7 @@
   }
 
   function loadAndPaint(force) {
-    if (!force && cache && Date.now() - cache.at < CACHE_MS) {
+    if (!force && cache && loansReady && Date.now() - cache.at < CACHE_MS) {
       paint();
       return Promise.resolve();
     }
@@ -252,15 +290,20 @@
       offline.code = "unavailable";
       if (!cache) errorMessage = core.shelfErrorMessage(offline.code);
       else statusText = core.shelfErrorMessage(offline.code);
+      if (!loansReady) loansError = core.loanErrorMessage(offline.code);
       paint();
       return Promise.reject(offline);
     }
     var request = window.BGQAuth.firestore().then(function (handle) {
       return handle.fs.getDocs(handle.fs.query(handle.fs.collection(handle.db, "shelves"), handle.fs.limit(50)));
     }).then(function (snap) {
-      if (inflight === request) inflight = null;
       if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
       applyRows(rowsFromSnap(snap));
+      return loadLoans();
+    }).then(function () {
+      if (inflight === request) inflight = null;
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+      if (!cache) return;
       paint();
     }).catch(function (err) {
       if (inflight === request) inflight = null;
@@ -268,6 +311,7 @@
       var message = core.shelfErrorMessage(err && err.code);
       if (!cache) errorMessage = message;
       else statusText = message;
+      loansReady = true;
       paint();
     });
     if (!force) inflight = request;
@@ -505,11 +549,256 @@
     return link;
   }
 
-  function customTile(name, onRemove) {
+  function customTile(name, onRemove, tag) {
     var tile = el("li", { className: "shelves-tile shelves-tile-custom" });
     tile.appendChild(el("p", { className: "shelves-tile-type shelves-custom" }, name));
+    if (tag) tile.appendChild(tag);
     if (onRemove) tile.appendChild(onRemove);
     return tile;
+  }
+
+  function loadLoans() {
+    var uid = window.BGQAuth && window.BGQAuth.user ? window.BGQAuth.user.uid : "";
+    if (!uid || !core) {
+      loansReady = true;
+      return Promise.resolve();
+    }
+    return window.BGQAuth.firestore().then(function (handle) {
+      return handle.fs.getDoc(handle.fs.doc(handle.db, "loans", uid));
+    }).then(function (snap) {
+      var data = snap && typeof snap.exists === "function" && snap.exists() ? snap.data() : null;
+      loansDocExists = !!data;
+      loansCreatedAt = data && data.createdAt != null ? data.createdAt : null;
+      loansItems = core.normalizeLoans(data || {}, optimistic || { owned: [], custom: [] }, unownedIds);
+      loansError = "";
+      loansReady = true;
+    }).catch(function (err) {
+      loansItems = [];
+      loansDocExists = false;
+      loansCreatedAt = null;
+      loansError = core.loanErrorMessage(err && err.code);
+      loansReady = true;
+    });
+  }
+
+  function shownLoans() {
+    if (!core) return [];
+    return core.normalizeLoans({ items: core.loansToMap(loansItems) }, optimistic || { owned: [], custom: [] }, unownedIds);
+  }
+
+  function loanTag(key) {
+    var rows = shownLoans();
+    var out = false;
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].key === key) out = true;
+    }
+    return el("span", {
+      className: "shelves-loan-tag" + (out ? " shelves-loan-tag-out" : "")
+    }, out ? "On loan" : "Available");
+  }
+
+  function loanChoices() {
+    var choices = [];
+    if (!optimistic || !core) return choices;
+    optimistic.owned.forEach(function (id) {
+      var game = byId[id];
+      if (!core.gameCanBeLoaned(game, optimistic)) return;
+      if (unownedIds[String(id)]) return;
+      choices.push({ key: String(id), title: game.name || game.slug || String(id) });
+    });
+    optimistic.custom.forEach(function (name) {
+      if (!core.customCanBeLoaned(name, optimistic)) return;
+      choices.push({ key: name, title: name });
+    });
+    return choices;
+  }
+
+  function titleForLoan(key) {
+    if (/^(0|[1-9][0-9]{0,11})$/.test(key)) {
+      var game = byId[Number(key)];
+      if (game && game.name) return game.name;
+    }
+    return key;
+  }
+
+  function writeLoans(nextItems, message) {
+    if (loanWriting || !core || !window.BGQAuth || !window.BGQAuth.user) return;
+    var uid = window.BGQAuth.user.uid;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      loanStatus = core.loanErrorMessage("unavailable");
+      paint();
+      return;
+    }
+    loanWriting = true;
+    loanStatus = "";
+    window.BGQAuth.firestore().then(function (handle) {
+      var ref = handle.fs.doc(handle.db, "loans", uid);
+      if (!nextItems.length) {
+        if (!loansDocExists) {
+          loansItems = [];
+          loanStatus = message;
+          return;
+        }
+        return handle.fs.deleteDoc(ref).then(function () {
+          loansDocExists = false;
+          loansCreatedAt = null;
+          loansItems = [];
+          loanStatus = message;
+        });
+      }
+      var data = {
+        items: core.loansToMap(nextItems),
+        updatedAt: handle.fs.serverTimestamp()
+      };
+      data.createdAt = loansDocExists && loansCreatedAt != null ? loansCreatedAt : handle.fs.serverTimestamp();
+      return handle.fs.setDoc(ref, data).then(function () {
+        return handle.fs.getDoc(ref);
+      }).then(function (snap) {
+        var raw = snap && typeof snap.exists === "function" && snap.exists() ? snap.data() : null;
+        var got = core.normalizeLoans(raw || {}, optimistic || { owned: [], custom: [] }, unownedIds);
+        if (!raw || !core.sameLoans(got, nextItems)) {
+          var mismatch = new Error("mismatch");
+          mismatch.code = "unavailable";
+          throw mismatch;
+        }
+        loansDocExists = true;
+        loansCreatedAt = raw.createdAt != null ? raw.createdAt : loansCreatedAt;
+        loansItems = got;
+        loansError = "";
+        loanNameDraft = "";
+        loanStatus = message;
+      });
+    }).catch(function (err) {
+      loanStatus = core.loanErrorMessage(err && err.code);
+    }).then(function () {
+      loanWriting = false;
+      if (!isShelves() || !window.BGQAuth || window.BGQAuth.status !== "approved") return;
+      paint();
+    });
+  }
+
+  function clearLoan(key, message) {
+    var next = shownLoans().filter(function (item) { return item.key !== key; });
+    writeLoans(next, message);
+  }
+
+  function markLent() {
+    if (!core || !optimistic || loanWriting) return;
+    var key = loanGameKey;
+    var name = core.loanBorrowerName(loanNameDraft);
+    if (!key || core.loanKeyForShelf(key, optimistic) !== key || unownedIds[key]) {
+      loanStatus = "Choose a game on your shelf.";
+      paint();
+      return;
+    }
+    if (!name) {
+      loanStatus = loanNameDraft.trim() ? "Use a first name, up to 24 letters." : "Enter a first name.";
+      paint();
+      return;
+    }
+    var current = shownLoans();
+    var existing = null;
+    current.forEach(function (item) { if (item.key === key) existing = item; });
+    var lentAt = existing && existing.borrowerName === name ? existing.lentAt : core.todayStamp();
+    if (!lentAt) {
+      loanStatus = core.loanErrorMessage("unavailable");
+      paint();
+      return;
+    }
+    if (existing && existing.borrowerName === name && existing.lentAt === lentAt) {
+      loanStatus = "That's already saved.";
+      paint();
+      return;
+    }
+    var next = current.filter(function (item) { return item.key !== key; });
+    if (!existing && next.length >= core.LOAN_CAP) {
+      loanStatus = "You can track up to " + core.LOAN_CAP + " loans.";
+      paint();
+      return;
+    }
+    next.push({ key: key, borrowerName: name, lentAt: lentAt });
+    writeLoans(next, "Saved.");
+  }
+
+  function paintLoans(panel) {
+    var card = el("section", { className: "shelves-loans", "aria-label": "My loans" });
+    card.appendChild(el("h2", null, "My loans"));
+    card.appendChild(el("p", { className: "shelves-loan-status", "aria-live": "polite" }, loanStatus));
+    if (loansError) card.appendChild(el("p", { className: "shelves-note" }, loansError));
+    if (!loansReady && !loansError) {
+      card.appendChild(el("p", { className: "shelves-note" }, "Loading your loans."));
+      panel.appendChild(card);
+      return;
+    }
+    var rows = shownLoans();
+    if (!rows.length) {
+      card.appendChild(el("p", { className: "shelves-loans-empty" }, "Nothing is out right now."));
+    } else {
+      var list = el("ul", { className: "shelves-loan-list" });
+      rows.forEach(function (row) {
+        var item = el("li", { className: "shelves-loan" });
+        item.appendChild(el("span", { className: "shelves-lent-tag" }, "LENT"));
+        item.appendChild(el("span", { className: "shelves-loan-name" }, titleForLoan(row.key) + " · " + row.borrowerName));
+        var actions = el("div", { className: "shelves-loan-actions" });
+        var returned = el("button", { type: "button" }, "Returned");
+        var cancel = el("button", { type: "button" }, "Cancel");
+        if (loanWriting) {
+          returned.disabled = true;
+          cancel.disabled = true;
+        }
+        returned.addEventListener("click", function () { clearLoan(row.key, "Marked returned."); });
+        cancel.addEventListener("click", function () { clearLoan(row.key, "Cleared."); });
+        actions.appendChild(returned);
+        actions.appendChild(cancel);
+        item.appendChild(actions);
+        list.appendChild(item);
+      });
+      card.appendChild(list);
+    }
+    var choices = loanChoices();
+    if (!choices.length) {
+      card.appendChild(el("p", { className: "shelves-note" }, "Add a game to your shelf before you mark one lent."));
+    } else {
+      var form = el("div", { className: "shelves-loan-form" });
+      var gameLabel = el("label", { className: "shelves-field" }, "Game");
+      var select = el("select", { id: "shelves-loan-game" });
+      var selected = loanGameKey;
+      var selectedOk = choices.some(function (choice) { return choice.key === selected; });
+      if (!selectedOk) selected = choices[0].key;
+      loanGameKey = selected;
+      choices.forEach(function (choice) {
+        var option = el("option", { value: choice.key }, choice.title);
+        if (choice.key === selected) option.selected = true;
+        select.appendChild(option);
+      });
+      select.addEventListener("change", function () { loanGameKey = select.value; });
+      gameLabel.appendChild(select);
+      var nameLabel = el("label", { className: "shelves-field" }, "First name");
+      var input = el("input", { id: "shelves-loan-name", type: "text", maxlength: "24", autocomplete: "off" });
+      input.value = loanNameDraft;
+      input.addEventListener("input", function () { loanNameDraft = input.value; });
+      input.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        loanNameDraft = input.value;
+        loanGameKey = select.value;
+        markLent();
+      });
+      nameLabel.appendChild(input);
+      var save = el("button", { type: "button", id: "shelves-loan-save", className: "shelves-loan-accent" }, "Mark lent");
+      if (loanWriting) save.disabled = true;
+      save.addEventListener("click", function () {
+        loanNameDraft = input.value;
+        loanGameKey = select.value;
+        markLent();
+      });
+      form.appendChild(gameLabel);
+      form.appendChild(nameLabel);
+      form.appendChild(save);
+      card.appendChild(form);
+    }
+    panel.appendChild(card);
   }
 
   function restoreFocus(focusId, focusPos) {
@@ -849,6 +1138,7 @@
           if (!game) return;
           var row = el("div", { className: "shelves-tile" });
           row.appendChild(gameCard(game));
+          row.appendChild(loanTag(String(id)));
           var remove = el("button", { type: "button", "aria-label": "Remove " + (game.name || "") }, "Remove");
           remove.addEventListener("click", function () { toggleOwned(id); });
           row.appendChild(remove);
@@ -862,7 +1152,7 @@
         optimistic.custom.forEach(function (name) {
           var removeCustomButton = el("button", { type: "button", "aria-label": "Remove " + name }, "Remove");
           removeCustomButton.addEventListener("click", function () { removeCustom(name); });
-          customs.appendChild(customTile(name, removeCustomButton));
+          customs.appendChild(customTile(name, removeCustomButton, loanTag(name)));
         });
         panel.appendChild(customs);
       }
@@ -950,6 +1240,7 @@
       box.appendChild(saveRow);
     }
     panel.appendChild(box);
+    paintLoans(panel);
   }
 
   function shelvesPanel() {
@@ -1078,7 +1369,17 @@
   window.BGQShelves = {
     render: function (ctx) {
       if (ctx && Array.isArray(ctx.games)) {
-        games = ctx.games.filter(function (game) { return game && game.unowned !== true; });
+        unownedIds = {};
+        games = [];
+        ctx.games.forEach(function (game) {
+          if (!game) return;
+          var id = Number(game.bggId);
+          if (game.unowned === true) {
+            if (Number.isFinite(id)) unownedIds[String(id)] = true;
+            return;
+          }
+          games.push(game);
+        });
         rebuildIndex();
         gamesReady = true;
       }

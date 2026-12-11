@@ -9,6 +9,7 @@ function root() {
   if (!stub.giftClaims || typeof stub.giftClaims !== "object") stub.giftClaims = {};
   if (!stub.voteEvents || typeof stub.voteEvents !== "object") stub.voteEvents = {};
   if (!stub.groupPlays || typeof stub.groupPlays !== "object") stub.groupPlays = {};
+  if (!stub.loans || typeof stub.loans !== "object") stub.loans = {};
   return stub;
 }
 
@@ -200,6 +201,9 @@ export function getDocs(ref) {
       if (ref.limit) playRows = playRows.slice(0, ref.limit);
       return { docs: playRows };
     }
+    if (ref && ref.name === "loans") {
+      return { docs: [] };
+    }
     var shelves = stub.shelves || {};
     var docs = Object.keys(shelves).map(function (id) {
       return {
@@ -213,7 +217,7 @@ export function getDocs(ref) {
 
 export function getDoc(ref) {
   push("getDoc", { path: ref.path, col: ref.col, id: ref.id });
-  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : ref.col === "stats" ? failure("getDocStats") : ref.col === "giftLists" ? failure("getDocGiftList") : ref.col === "groupPlays" ? failure("getDocGroupPlays") : null;
+  var specific = ref.col === "allowlist" ? failure("getDocAllowlist") : ref.col === "users" ? failure("getDocProfile") : ref.col === "shelves" ? failure("getDocShelf") : ref.col === "stats" ? failure("getDocStats") : ref.col === "giftLists" ? failure("getDocGiftList") : ref.col === "groupPlays" ? failure("getDocGroupPlays") : ref.col === "loans" ? failure("getDocLoans") : null;
   var fail = specific || failure("getDoc");
   if (fail) return Promise.reject(fail);
   var stub = root();
@@ -227,12 +231,13 @@ export function getDoc(ref) {
     else if (ref.col === "giftLists") data = stub.giftLists && stub.giftLists[ref.id] ? stub.giftLists[ref.id] : null;
     else if (ref.col === "voteEvents") data = stub.voteEvents && stub.voteEvents[ref.id] ? stub.voteEvents[ref.id] : null;
     else if (ref.col === "groupPlays") data = stub.groupPlays && stub.groupPlays[ref.id] ? stub.groupPlays[ref.id] : null;
+    else if (ref.col === "loans") data = stub.loans && stub.loans[ref.id] ? stub.loans[ref.id] : null;
     else if (ref.col === "giftClaims" && ref.sub === "items") {
       var claims = stub.giftClaims && stub.giftClaims[ref.id];
       data = claims && claims[ref.subId] ? claims[ref.subId] : null;
     }
     var exists = !!data;
-    var nested = ref.col === "stats" || ref.col === "giftLists" || ref.col === "giftClaims" || ref.col === "voteEvents" || ref.col === "groupPlays";
+    var nested = ref.col === "stats" || ref.col === "giftLists" || ref.col === "giftClaims" || ref.col === "voteEvents" || ref.col === "groupPlays" || ref.col === "loans";
     var copy = exists ? (nested ? deepCopy(data) : shelfCopy(data)) : undefined;
     return {
       exists: function () { return exists; },
@@ -242,7 +247,7 @@ export function getDoc(ref) {
 }
 
 export function setDoc(ref, data) {
-  var logged = ref && (ref.col === "giftLists" || ref.col === "giftClaims" || ref.col === "groupPlays") ? deepCopy(data) : cloneData(data);
+  var logged = ref && (ref.col === "giftLists" || ref.col === "giftClaims" || ref.col === "groupPlays" || ref.col === "loans") ? deepCopy(data) : cloneData(data);
   var entry = { path: ref.path, col: ref.col, id: ref.id, data: logged };
   if (ref && ref.sub) entry.sub = ref.sub;
   if (ref && ref.subId) entry.subId = ref.subId;
@@ -279,6 +284,9 @@ export function setDoc(ref, data) {
     if (ref.col === "groupPlays" && data) {
       stub.groupPlays[ref.id] = deepCopy(data);
     }
+    if (ref.col === "loans" && data) {
+      stub.loans[ref.id] = deepCopy(data);
+    }
     if (ref.col === "giftClaims" && ref.sub === "items" && data) {
       var bucket = stub.giftClaims[ref.id] || (stub.giftClaims[ref.id] = {});
       if (bucket[ref.subId]) {
@@ -303,6 +311,7 @@ export function deleteDoc(ref) {
   return Promise.resolve(hold).then(function () {
     if (ref.col === "stats" && stub.stats) delete stub.stats[ref.id];
     if (ref.col === "groupPlays" && stub.groupPlays) delete stub.groupPlays[ref.id];
+    if (ref.col === "loans" && stub.loans) delete stub.loans[ref.id];
     if (ref.col === "giftClaims" && ref.sub === "items" && stub.giftClaims && stub.giftClaims[ref.id]) {
       delete stub.giftClaims[ref.id][ref.subId];
     }

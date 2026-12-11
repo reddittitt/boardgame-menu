@@ -584,6 +584,12 @@ test("shelf tiles wrap, keep 44px actions, and use wood only on darkwood", async
   await expect(page.locator(".shelves-tiles .shelves-tile")).toHaveCount(3);
   await expect(page.locator(".shelves-custom")).toHaveText("Picnic game");
   await expect(page.getByRole("button", { name: "Remove" })).toHaveCount(0);
+  await expect(page.locator(".shelves-loan-tag")).toHaveCount(0);
+  await expect(page.locator(".shelves-loans")).toHaveCount(0);
+  await expect(page.locator(".shelves-lent-tag")).toHaveCount(0);
+  await expect(page.locator("#app")).not.toContainText("LENT");
+  await expect(page.locator("#app")).not.toContainText("On loan");
+  await expect(page.locator("#app")).not.toContainText("Available");
   await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
   expect((await woodOf(".shelves-tile")).wood).toBe("");
   await page.screenshot({ path: path.join(artifacts, "shelves-friend-390-classic.png"), animations: "disabled" });
