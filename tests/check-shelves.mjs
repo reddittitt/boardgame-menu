@@ -223,6 +223,10 @@ assert(searchCatalog([{ name: "Café", slug: "cafe", bggId: 1 }], "cafe").length
 assert(searchCatalog(games, "").length === 0, "empty search");
 assert(catalogMatch(games, "azul").name === "Azul", "catalog match");
 assert(catalogMatch(games, "not a real game") == null, "catalog miss");
+assert(catalogMatch(games, "barony") == null, "unowned barony is not a shelf match");
+assert(!searchCatalog(games, "barony").some(function (game) { return game.slug === "barony" || game.unowned === true; }), "unowned games stay out of shelf search");
+assert(seedFromOwners("Cody", games).every(function (game) { return game.unowned !== true; }), "unowned games stay out of the shelf seed");
+assert(read("index.html").includes('game.unowned !== true'), "shelves page omits unowned games");
 assert(foldShelfText("7 Wonders: Duel") === "7 wonders duel", "fold punctuation");
 
 const rules = read("docs/accounts/firestore.rules");

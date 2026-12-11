@@ -1141,7 +1141,7 @@
     min-width:48px;
     min-height:48px;
     max-height:48px;
-    border-radius:8px;
+    border-radius:12px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -1171,8 +1171,14 @@
     align-items:center;
     gap:10px;
     min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+    padding:8px 12px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--card);
   }
-  .group-ratings-name { font-weight:650; min-width:0; }
+  .group-ratings-name { font-weight:700; min-width:0; overflow-wrap:anywhere; }
   /* Similar games sit under the lead, full width, before the chapters. */
   .also-enjoy { margin:0; min-width:0; max-width:100%; }
   .also-enjoy h3 { margin:0 0 8px; font-size:1rem; line-height:1.2; }
@@ -3695,6 +3701,59 @@
     content:"";
     background:var(--accent);
   }
+  /* Whose games chips match the shelf tiles: heavier type, same pill.
+     Wood colors apply only on darkwood, and only on this chip. */
+  :root[data-look="hig"] .catalog-facet[data-facet="whose"] .filter-chip {
+    font-weight:700;
+  }
+  :root[data-theme="darkwood"] .catalog-facet[data-facet="whose"] .filter-chip,
+  :root[data-theme="darkwood"] .group-ratings-list li,
+  :root[data-theme="darkwood"] .play-tonight-chip[data-facet="who"] {
+    --sh-wood-bg:#15100d;
+    --sh-wood-card:#241812;
+    --sh-wood-fg:#f1e7d8;
+    --sh-wood-muted:#e4d5be;
+    --sh-wood-border:#3a2920;
+    --sh-wood-btn:#2f2018;
+    --sh-wood-brand:#d1a15b;
+    --sh-wood-accent:#e9b66a;
+  }
+  :root[data-theme="darkwood"] .catalog-facet[data-facet="whose"] .filter-chip::before {
+    background:var(--sh-wood-card);
+    box-shadow:inset 0 0 0 1px var(--sh-wood-border);
+  }
+  :root[data-theme="darkwood"] .catalog-facet[data-facet="whose"] .filter-chip[aria-pressed="true"] {
+    color:var(--sh-wood-bg);
+  }
+  :root[data-theme="darkwood"] .catalog-facet[data-facet="whose"] .filter-chip[aria-pressed="true"]::before {
+    background:var(--sh-wood-accent);
+    box-shadow:none;
+  }
+  :root[data-theme="darkwood"] .group-ratings-list li {
+    background:var(--sh-wood-card);
+    color:var(--sh-wood-fg);
+    border-color:var(--sh-wood-border);
+  }
+  :root[data-theme="darkwood"] .play-tonight-chip[data-facet="who"] {
+    background:var(--sh-wood-card);
+    color:var(--sh-wood-fg);
+    border-color:var(--sh-wood-border);
+  }
+  :root[data-theme="darkwood"] .play-tonight-chip[data-facet="who"][aria-pressed="true"] {
+    background:var(--sh-wood-accent);
+    color:var(--sh-wood-bg);
+    border-color:transparent;
+  }
+  @media (forced-colors: active) {
+    :root[data-theme="darkwood"] .catalog-facet[data-facet="whose"] .filter-chip[aria-pressed="true"],
+    :root[data-theme="darkwood"] .play-tonight-chip[data-facet="who"][aria-pressed="true"] {
+      color:HighlightText;
+      forced-color-adjust:auto;
+    }
+    :root[data-theme="darkwood"] .group-ratings-list li {
+      border:1px solid ButtonText;
+    }
+  }
   :root[data-look="hig"] .detail .essential-link {
     background:color-mix(in srgb, var(--accent) 16%, var(--card));
     border-color:color-mix(in srgb, var(--accent) 52%, var(--hig-sep));
@@ -5512,6 +5571,27 @@
 .pick-heart[aria-pressed="true"] {
   background: var(--accent, #007aff);
   color: #fff;
+}
+:root[data-theme="darkwood"] .pick-chip[data-pick-facet="who"] {
+  --sh-wood-bg:#15100d;
+  --sh-wood-card:#241812;
+  --sh-wood-fg:#f1e7d8;
+  --sh-wood-border:#3a2920;
+  --sh-wood-accent:#e9b66a;
+  background:var(--sh-wood-card);
+  color:var(--sh-wood-fg);
+  box-shadow:inset 0 0 0 1px var(--sh-wood-border);
+}
+:root[data-theme="darkwood"] .pick-chip[data-pick-facet="who"][aria-pressed="true"] {
+  background:var(--sh-wood-accent);
+  color:var(--sh-wood-bg);
+  box-shadow:none;
+}
+@media (forced-colors: active) {
+  :root[data-theme="darkwood"] .pick-chip[data-pick-facet="who"][aria-pressed="true"] {
+    color:HighlightText;
+    forced-color-adjust:auto;
+  }
 }
 .pick-search {
   display: flex;

@@ -104,6 +104,31 @@
   content: "";
   background: var(--accent, #007aff);
 }
+:root[data-theme="darkwood"] .gn-chip[data-facet="who"] {
+  --sh-wood-bg:#15100d;
+  --sh-wood-card:#241812;
+  --sh-wood-fg:#f1e7d8;
+  --sh-wood-border:#3a2920;
+  --sh-wood-accent:#e9b66a;
+  font-weight:700;
+}
+:root[data-theme="darkwood"] .gn-chip[data-facet="who"]::before {
+  background:var(--sh-wood-card);
+  box-shadow:inset 0 0 0 1px var(--sh-wood-border);
+}
+:root[data-theme="darkwood"] .gn-chip[data-facet="who"][aria-pressed="true"] {
+  color:var(--sh-wood-bg);
+}
+:root[data-theme="darkwood"] .gn-chip[data-facet="who"][aria-pressed="true"]::before {
+  background:var(--sh-wood-accent);
+  box-shadow:none;
+}
+@media (forced-colors: active) {
+  :root[data-theme="darkwood"] .gn-chip[data-facet="who"][aria-pressed="true"] {
+    color: HighlightText;
+    forced-color-adjust: auto;
+  }
+}
 .gn-field {
   display: flex;
   flex-direction: column;

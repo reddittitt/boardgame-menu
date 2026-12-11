@@ -63,7 +63,7 @@
       ".shelves-page{min-width:0;max-width:100%;overflow-wrap:anywhere}",
       ".shelves-page h1{margin:0 0 8px;font-size:1.6rem;color:var(--fg,#111)}",
       ".shelves-page h2,.shelves-page h3{margin:0 0 8px;color:var(--fg,#111)}",
-      ".shelves-top,.shelves-tabs,.shelves-person,.shelves-row,.shelves-custom-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}",
+      ".shelves-top,.shelves-tabs,.shelves-person{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}",
       ".shelves-top{justify-content:space-between;margin-bottom:8px}",
       ".shelves-tabs{margin:0 0 12px}",
       ".shelves-page button,.shelves-page input{box-sizing:border-box;min-height:44px;font:inherit;color:var(--fg,#111)}",
@@ -76,13 +76,22 @@
       ".shelves-status:empty{display:none}",
       ".shelves-copy,.shelves-empty,.shelves-note{margin:0 0 12px;color:var(--fg,#111);line-height:1.4}",
       ".shelves-note{color:var(--muted,#3a3a3a)}",
-      ".shelves-people,.shelves-results,.shelves-owned,.shelves-custom-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;min-width:0}",
-      ".shelves-person{width:100%;text-align:left;justify-content:space-between}",
+      ".shelves-people{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;min-width:0}",
+      ".shelves-page .shelves-person{width:100%;text-align:left;justify-content:space-between;border-radius:16px;padding:10px 12px}",
       ".shelves-person-name{font-weight:750}",
       ".shelves-person-count{color:var(--muted,#3a3a3a)}",
       ".shelves-mine-tag{border:1px solid var(--border,#dcdce6);border-radius:999px;padding:2px 8px;font-size:.85rem}",
-      ".shelves-row .card{flex:1 1 auto;min-width:0}",
-      ".shelves-custom{margin:0;color:var(--fg,#111)}",
+      ".shelves-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:0 0 12px;padding:0;list-style:none;min-width:0;max-width:100%}",
+      ".shelves-tile{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%;margin:0;padding:8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);color:var(--fg,#111)}",
+      ".shelves-tile-link{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto;color:inherit;text-decoration:none}",
+      ".shelves-tile-cover{display:block;position:relative;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--fg,#111) 8%,transparent)}",
+      ".shelves-tile-cover img{width:100%;height:100%;object-fit:cover;display:block}",
+      ".shelves-tile-cover-empty{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent,#0b63ff) 18%,var(--card,#fff))}",
+      ".shelves-tile-mark{font-family:Merriweather,Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--fg,#111)}",
+      ".shelves-tile-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:calc(1.2em * 2);font-family:Merriweather,Georgia,serif;font-size:.95rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}",
+      ".shelves-tile-type{box-sizing:border-box;width:100%;aspect-ratio:3/4;margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:12px;background:color-mix(in srgb,var(--accent,#0b63ff) 22%,var(--card,#fff));color:var(--fg,#111);font-family:Merriweather,Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}",
+      ".shelves-tile button{width:100%;min-width:44px;min-height:44px;padding:8px 6px;font-size:16px;line-height:1.15;white-space:normal}",
+      ".shelves-tile button[aria-pressed='true']{background:var(--accent,#007aff);color:#15100d;border-color:transparent;font-weight:750}",
       ".shelves-field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:650}",
       ".bgg-import{margin:16px 0 0;min-width:0;max-width:100%}",
       ".bgg-import h2{font-size:1.15rem}",
@@ -90,8 +99,10 @@
       ".bgg-import-choice{display:flex;gap:8px;align-items:flex-start;max-width:100%;font-weight:500}",
       ".bgg-import-choice span{min-width:0}",
       ".bgg-import-status:empty{display:none}",
-      "@media (max-width:400px){.shelves-row{flex-direction:column;align-items:stretch}.shelves-row button{width:100%}}",
-      "@media (prefers-reduced-motion:reduce){.shelves-page,.shelves-page *{transition:none !important;animation:none !important}}"
+      ":root[data-theme='darkwood'] .shelves-tile,:root[data-theme='darkwood'] .shelves-person{--sh-wood-bg:#15100d;--sh-wood-card:#241812;--sh-wood-fg:#f1e7d8;--sh-wood-muted:#e4d5be;--sh-wood-border:#3a2920;--sh-wood-btn:#2f2018;--sh-wood-brand:#d1a15b;--sh-wood-accent:#e9b66a;--bg:var(--sh-wood-bg);--fg:var(--sh-wood-fg);--muted:var(--sh-wood-muted);--card:var(--sh-wood-btn);--border:var(--sh-wood-border);--brand:var(--sh-wood-brand);--accent:var(--sh-wood-accent);background:var(--sh-wood-card);color:var(--sh-wood-fg);border-color:var(--sh-wood-border)}",
+      ":root[data-theme='darkwood'] .shelves-tile button[aria-pressed='true']{background:var(--sh-wood-accent);color:var(--sh-wood-bg);border-color:transparent}",
+      "@media (prefers-reduced-motion:reduce){.shelves-page,.shelves-page *{transition:none !important;animation:none !important}}",
+      "@media (forced-colors:active){.shelves-tile,.shelves-person,.shelves-tile button,.shelves-tile-cover,.shelves-tile-type{border:1px solid ButtonText;forced-color-adjust:auto}.shelves-tile button[aria-pressed='true']{background:Highlight;color:HighlightText}}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -459,21 +470,46 @@
     paint();
   }
 
+  function initialFor(name) {
+    var text = String(name || "").trim();
+    return text ? text.charAt(0).toUpperCase() : "?";
+  }
+
   function gameCard(game) {
-    var link = el("a", { className: "card", href: hrefFor(game.slug) });
-    var thumb = el("div", { className: "thumb" });
-    var img = document.createElement("img");
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.src = coverFor(game.slug);
-    img.addEventListener("error", function () { thumb.style.display = "none"; });
-    thumb.appendChild(img);
-    var meta = el("div", { className: "metaWrap" });
-    meta.appendChild(el("h2", null, game.name || game.slug));
-    link.appendChild(thumb);
-    link.appendChild(meta);
+    var name = game.name || game.slug;
+    var link = el("a", { className: "shelves-tile-link", href: hrefFor(game.slug) });
+    var cover = el("span", { className: "shelves-tile-cover" });
+    var src = coverFor(game.slug);
+    function markEmpty() {
+      cover.classList.add("shelves-tile-cover-empty");
+      if (!cover.querySelector(".shelves-tile-mark")) {
+        cover.appendChild(el("span", { className: "shelves-tile-mark", "aria-hidden": "true" }, initialFor(name)));
+      }
+    }
+    if (src) {
+      var img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.src = src;
+      img.addEventListener("error", function () {
+        img.remove();
+        markEmpty();
+      });
+      cover.appendChild(img);
+    } else {
+      markEmpty();
+    }
+    link.appendChild(cover);
+    link.appendChild(el("span", { className: "shelves-tile-name" }, name));
     return link;
+  }
+
+  function customTile(name, onRemove) {
+    var tile = el("li", { className: "shelves-tile shelves-tile-custom" });
+    tile.appendChild(el("p", { className: "shelves-tile-type shelves-custom" }, name));
+    if (onRemove) tile.appendChild(onRemove);
+    return tile;
   }
 
   function restoreFocus(focusId, focusPos) {
@@ -586,18 +622,21 @@
       return;
     }
     if (owned.length) {
-      var grid = el("div", { className: "grid" });
+      var grid = el("div", { className: "shelves-tiles" });
       owned.forEach(function (id) {
         var game = byId[id];
-        if (game) grid.appendChild(gameCard(game));
+        if (!game) return;
+        var tile = el("div", { className: "shelves-tile" });
+        tile.appendChild(gameCard(game));
+        grid.appendChild(tile);
       });
       panel.appendChild(grid);
     }
     if (custom.length) {
       panel.appendChild(el("h3", null, "Not in BGQuick's catalog yet"));
-      var list = el("ul", { className: "shelves-custom-list" });
+      var list = el("ul", { className: "shelves-custom-list shelves-tiles" });
       custom.forEach(function (name) {
-        list.appendChild(el("li", { className: "shelves-custom" }, name));
+        list.appendChild(customTile(name));
       });
       panel.appendChild(list);
     }
@@ -781,11 +820,11 @@
     panel.appendChild(search);
     var hits = mineQuery ? core.searchCatalog(games, mineQuery).slice(0, SEARCH_CAP) : [];
     if (hits.length) {
-      var results = el("div", { className: "shelves-results" });
+      var results = el("div", { className: "shelves-results shelves-tiles" });
       hits.forEach(function (game) {
         var id = Number(game.bggId);
         var on = optimistic.owned.indexOf(id) !== -1;
-        var row = el("div", { className: "shelves-row shelves-result" });
+        var row = el("div", { className: "shelves-tile shelves-result" });
         row.appendChild(gameCard(game));
         var button = el("button", { type: "button", "aria-pressed": on ? "true" : "false" }, on ? "On my shelf" : "Add");
         button.addEventListener("click", function () { toggleOwned(id); });
@@ -804,11 +843,11 @@
       panel.appendChild(el("p", { className: "shelves-empty" }, "No games on this shelf yet."));
     } else {
       if (optimistic.owned.length) {
-        var owned = el("div", { className: "shelves-owned" });
+        var owned = el("div", { className: "shelves-owned shelves-tiles" });
         optimistic.owned.forEach(function (id) {
           var game = byId[id];
           if (!game) return;
-          var row = el("div", { className: "shelves-row" });
+          var row = el("div", { className: "shelves-tile" });
           row.appendChild(gameCard(game));
           var remove = el("button", { type: "button", "aria-label": "Remove " + (game.name || "") }, "Remove");
           remove.addEventListener("click", function () { toggleOwned(id); });
@@ -819,14 +858,11 @@
       }
       if (optimistic.custom.length) {
         panel.appendChild(el("h3", null, "Not in BGQuick's catalog yet"));
-        var customs = el("ul", { className: "shelves-custom-list" });
+        var customs = el("ul", { className: "shelves-custom-list shelves-tiles" });
         optimistic.custom.forEach(function (name) {
-          var item = el("li", { className: "shelves-custom-row" });
-          item.appendChild(el("span", { className: "shelves-custom" }, name));
           var removeCustomButton = el("button", { type: "button", "aria-label": "Remove " + name }, "Remove");
           removeCustomButton.addEventListener("click", function () { removeCustom(name); });
-          item.appendChild(removeCustomButton);
-          customs.appendChild(item);
+          customs.appendChild(customTile(name, removeCustomButton));
         });
         panel.appendChild(customs);
       }
@@ -1042,7 +1078,7 @@
   window.BGQShelves = {
     render: function (ctx) {
       if (ctx && Array.isArray(ctx.games)) {
-        games = ctx.games;
+        games = ctx.games.filter(function (game) { return game && game.unowned !== true; });
         rebuildIndex();
         gamesReady = true;
       }
