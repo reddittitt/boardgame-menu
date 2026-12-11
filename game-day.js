@@ -324,6 +324,7 @@
       if (Object.prototype.hasOwnProperty.call(game, "mine")) row.mine = game.mine;
       if (game.cover) row.cover = String(game.cover);
       if (game.weight != null && game.weight !== "") row.weight = game.weight;
+      if (game.time != null && String(game.time).trim() !== "") row.time = String(game.time).trim().slice(0, 40);
       out.push(row);
     });
     return out;
@@ -784,7 +785,7 @@
 
   function playLinks() {
     return (
-      '<section class="gd-card" id="gd-play">' +
+      '<section class="gd-card gd-surface" id="gd-play">' +
         "<h2>What we might play</h2>" +
         "<p>A picker for the night is a later project. These open the All Games filters.</p>" +
         '<nav class="gd-links" aria-label="All Games filters">' +
@@ -837,7 +838,7 @@
   function nominateForm() {
     var seatsDefault = ui.pickedMax != null ? String(ui.pickedMax) : "4";
     return (
-      '<form id="gd-nominate" class="gd-card">' +
+      '<form id="gd-nominate" class="gd-card gd-surface">' +
         "<h3>Nominate a table</h3>" +
         '<p class="gd-muted">Host a game at a set time. You take the first seat.</p>' +
         '<label class="gd-field">Your first name <input name="name" required maxlength="80" autocomplete="given-name" autocapitalize="words"></label>' +
@@ -854,12 +855,13 @@
     );
   }
 
-  function tableCard(table, ownSeats) {
+  function tableCard(table, ownSeats, index) {
     var taken = seatsTaken(table);
     var full = tableFull(table);
     var ownId = ownSeats[table.id] || "";
     var mine = ownId && table.players.some(function (p) { return p.id === ownId; });
     var teacher = needsTeacher(table.players);
+    var number = (Number(index) || 0) + 1;
     var seatsLabel = taken + " / " + table.seats + " seats";
     var status = full
       ? '<p class="gd-full">Full · ' + escapeHtml(seatsLabel) + "</p>"
@@ -868,7 +870,8 @@
     var people = table.players.map(function (player) {
       var yours = mine && player.id === ownId ? ' <span class="gd-yours">You</span>' : "";
       return (
-        "<li>" +
+        '<li class="gd-seat">' +
+          '<span class="gd-avatar" aria-hidden="true">' + escapeHtml(nameInitials(player.name)) + "</span>" +
           '<span class="gd-seat-name">' + escapeHtml(player.name) + yours + "</span>" +
           '<span class="gd-seat-exp">' + escapeHtml(experienceLabel(player.experience)) + "</span>" +
         "</li>"
@@ -887,13 +890,18 @@
         "</form>";
     }
     return (
-      '<section class="gd-card gd-table" id="table-' + escapeHtml(table.id) + '" data-full="' + (full ? "true" : "false") + '">' +
-        "<h3>" + escapeHtml(table.game) + "</h3>" +
-        '<p class="gd-table-time">' + escapeHtml(formatStartTime(table.startTime)) + "</p>" +
-        status +
-        badge +
-        (people ? '<ul class="gd-seats">' + people + "</ul>" : "") +
-        actions +
+      '<section class="gd-card gd-table gd-surface" id="table-' + escapeHtml(table.id) + '" data-full="' + (full ? "true" : "false") + '" data-table-number="' + number + '">' +
+        '<div class="gd-table-layout">' +
+          tableSeatsMarkup(taken, table.seats) +
+          '<div class="gd-table-copy">' +
+            "<h3>" + escapeHtml("Table " + number + " " + table.game) + "</h3>" +
+            '<p class="gd-table-time">' + escapeHtml(formatStartTime(table.startTime)) + "</p>" +
+            status +
+            badge +
+            (people ? '<ul class="gd-seats">' + people + "</ul>" : "") +
+            actions +
+          "</div>" +
+        "</div>" +
       "</section>"
     );
   }
@@ -901,7 +909,7 @@
   function tablesSection() {
     if (!state.open || (state.loaded && !state.tablesReady)) {
       return (
-        '<section class="gd-card" id="gd-tables">' +
+        '<section class="gd-card gd-surface" id="gd-tables">' +
           "<h2>Tables</h2>" +
           '<p id="gd-tables-soon" role="status">Table sign-ups open soon</p>' +
           "<p class=\"gd-muted\">Nominate a game, set a start time, and let people claim seats — including who can teach.</p>" +
@@ -909,10 +917,10 @@
       );
     }
     if (!state.loaded && !state.loadError) {
-      return '<section class="gd-card" id="gd-tables"><h2>Tables</h2><p>Loading tables…</p></section>';
+      return '<section class="gd-card gd-surface" id="gd-tables"><h2>Tables</h2><p>Loading tables…</p></section>';
     }
     var ownSeats = state.event ? storedTableSeats(state.event.id) : {};
-    var cards = state.tables.map(function (table) { return tableCard(table, ownSeats); }).join("");
+    var cards = state.tables.map(function (table, index) { return tableCard(table, ownSeats, index); }).join("");
     var empty = state.tables.length ? "" : '<p class="gd-muted" id="gd-tables-empty">No tables yet. Nominate one below.</p>';
     return (
       '<section id="gd-tables">' +
@@ -936,8 +944,106 @@
     return '<label class="gd-field">Date <select id="gd-date-select">' + options + "</select></label>";
   }
 
+  function statusMark(value) {
+    if (value === "going") {
+      return '<svg class="gd-status-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+    }
+    if (value === "no") {
+      return '<svg class="gd-status-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>';
+    }
+    return "";
+  }
+
   function choiceButton(value, label, pressed) {
-    return '<button type="button" class="gd-choice" data-status="' + value + '" aria-pressed="' + (pressed ? "true" : "false") + '">' + label + "</button>";
+    return '<button type="button" class="gd-choice" data-status="' + value + '" aria-pressed="' + (pressed ? "true" : "false") + '">' + statusMark(value) + label + "</button>";
+  }
+
+  function nameInitials(name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    var skippedThe = parts.length > 0 && parts[0].toLowerCase() === "the";
+    if (skippedThe) parts = parts.slice(1);
+    if (!parts.length) return "";
+    var letters = parts.length === 1
+      ? (skippedThe ? parts[0].charAt(0) : parts[0].slice(0, 2))
+      : parts[0].charAt(0) + parts[1].charAt(0);
+    return letters.toUpperCase();
+  }
+
+  function initialsMarkup(names, label) {
+    var list = [];
+    var i;
+    for (i = 0; i < (names || []).length; i++) {
+      var name = String(names[i] || "").trim();
+      if (name) list.push(name);
+    }
+    if (!list.length) return "";
+    var shown = list.slice(0, 5);
+    var extra = list.length - shown.length;
+    var bubbles = shown.map(function (name) {
+      return '<span class="gd-avatar">' + escapeHtml(nameInitials(name)) + "</span>";
+    }).join("");
+    if (extra > 0) bubbles += '<span class="gd-avatar gd-avatar-more">+' + extra + "</span>";
+    return '<div class="gd-initials" role="img" aria-label="' + escapeHtml(label || "Initials") + '">' + bubbles + "</div>";
+  }
+
+  function goingCountLine(rsvps) {
+    var match = /(\d+) (?:person|people)\b/.exec(totalsText(rsvps || []));
+    if (!match) return "";
+    return match[1] + " going";
+  }
+
+  function goingSummary() {
+    if (!state.loaded) return "";
+    var going = sortedRsvps().filter(function (row) {
+      return row.status === "going" && row.family;
+    }).map(function (row) { return row.family; });
+    var line = goingCountLine(state.rsvps);
+    var stack = initialsMarkup(going, "Going families");
+    if (!line && !stack) return "";
+    return (
+      '<div class="gd-going">' +
+        stack +
+        (line ? '<p class="gd-going-count">' + escapeHtml(line) + "</p>" : "") +
+      "</div>"
+    );
+  }
+
+  function metaChip(text) {
+    return '<span class="gd-meta-chip">' + escapeHtml(text) + "</span>";
+  }
+
+  function playerCountChip(game) {
+    var text = String(game && game.players || "").trim();
+    if (!text || /^(none|varies)$/i.test(text)) return "";
+    if (/player/i.test(text)) return metaChip(text);
+    return metaChip(text + " players");
+  }
+
+  function playTimeChip(game) {
+    var text = String(game && game.time || "").trim();
+    if (!text || /^(none|varies)$/i.test(text)) return "";
+    if (/min/i.test(text)) return metaChip(text);
+    return metaChip(text + " min");
+  }
+
+  function tableSeatsMarkup(taken, seats) {
+    var total = Math.max(0, Math.floor(Number(seats) || 0));
+    var filled = Math.max(0, Math.min(Math.floor(Number(taken) || 0), total));
+    var dot = total > 12 ? 4.5 : total > 8 ? 5.5 : 6.5;
+    var parts = [
+      '<svg class="gd-table-svg" viewBox="0 0 120 120" data-taken="' + filled + '" data-seats="' + total + '" aria-hidden="true" focusable="false">',
+      '<circle class="gd-table-top" cx="60" cy="60" r="28"></circle>'
+    ];
+    var i;
+    for (i = 0; i < total; i++) {
+      var angle = (-Math.PI / 2) + (i * 2 * Math.PI / total);
+      var x = (60 + Math.cos(angle) * 46).toFixed(2);
+      var y = (60 + Math.sin(angle) * 46).toFixed(2);
+      var cls = i < filled ? "gd-seat-dot gd-seat-dot-taken" : "gd-seat-dot gd-seat-dot-open";
+      parts.push('<circle class="' + cls + '" cx="' + x + '" cy="' + y + '" r="' + dot + '"></circle>');
+    }
+    parts.push("</svg>");
+    return '<div class="gd-table-visual">' + parts.join("") + "</div>";
   }
 
   function rsvpForm(mine) {
@@ -949,17 +1055,17 @@
     return (
       '<form id="gd-form" class="gd-card">' +
         "<h2>" + (mine ? "Your RSVP" : "RSVP") + "</h2>" +
+        '<div class="gd-choices gd-rsvp-choices" role="group" aria-label="Are you coming?">' +
+          choiceButton("going", "Going", status === "going") +
+          choiceButton("maybe", "Maybe", status === "maybe") +
+          choiceButton("no", "Can't make it", status === "no") +
+        "</div>" +
         '<label class="gd-field">Family name <input id="gd-family" name="family" required maxlength="80" autocomplete="off" autocapitalize="words" value="' + escapeHtml(family) + '"></label>' +
         '<div class="gd-counts">' +
           '<label class="gd-field">Adults <input id="gd-adults" name="adults" inputmode="numeric" type="number" min="0" max="40" step="1" value="' + escapeHtml(adults) + '"></label>' +
           '<label class="gd-field">Kids <input id="gd-kids" name="kids" inputmode="numeric" type="number" min="0" max="40" step="1" value="' + escapeHtml(kids) + '"></label>' +
         "</div>" +
         '<label class="gd-field">Note <textarea id="gd-note" name="note" maxlength="280" rows="2" placeholder="Optional">' + escapeHtml(note) + "</textarea></label>" +
-        '<div class="gd-choices" role="group" aria-label="Are you coming?">' +
-          choiceButton("going", "Going", status === "going") +
-          choiceButton("maybe", "Maybe", status === "maybe") +
-          choiceButton("no", "Can't make it", status === "no") +
-        "</div>" +
         '<button type="submit" id="gd-save">' + (mine ? "Update RSVP" : "Save RSVP") + "</button>" +
       "</form>"
     );
@@ -982,7 +1088,7 @@
         "</li>"
       );
     }).join("");
-    return '<section class="gd-card" id="gd-list"><h2>RSVPs</h2><ul>' + items + "</ul></section>";
+    return '<section class="gd-card gd-surface" id="gd-list"><h2>RSVPs</h2><ul>' + items + "</ul></section>";
   }
 
   function claimLine(claim, item, own) {
@@ -1026,7 +1132,7 @@
         '<button type="submit">' + (editing ? "Update this" : "I'll bring this") + "</button>" +
       "</form>";
     return (
-      '<section class="gd-card gd-item" id="food-' + escapeHtml(item.id) + '">' +
+      '<section class="gd-card gd-item gd-food-card gd-surface" id="food-' + escapeHtml(item.id) + '">' +
         "<h3>" + escapeHtml(item.label) + "</h3>" +
         '<p class="gd-suggest">' + escapeHtml(suggestionLine(item, people)) + "</p>" +
         '<p class="gd-cover">' + escapeHtml(cover) + "</p>" +
@@ -1050,7 +1156,7 @@
       ? "Still unclaimed: " + unclaimed.join(", ")
       : "Still unclaimed: nothing. Every item has someone signed up.";
     var shortHtml = short.length ? '<p id="gd-short">Still short: ' + escapeHtml(short.join(", ")) + "</p>" : '<p id="gd-short" hidden></p>';
-    return '<div id="gd-gaps"><p id="gd-unclaimed">' + escapeHtml(unclaimedText) + "</p>" + shortHtml + "</div>";
+    return '<div id="gd-gaps" class="gd-gaps"><p id="gd-unclaimed">' + escapeHtml(unclaimedText) + "</p>" + shortHtml + "</div>";
   }
 
   function votesApi() {
@@ -1254,14 +1360,16 @@
       var count = counts[game.slug] || 0;
       var src = game.cover ? coverSrc(game.cover) : "";
       var cover = src
-        ? '<img class="gd-vote-cover" alt="" width="44" height="44" src="' + escapeHtml(src) + '">'
-        : "";
-      var countLine = count > 0 ? '<p class="gd-vote-row-count">' + escapeHtml(heartWord(count)) + "</p>" : "";
+        ? '<img class="gd-vote-cover" alt="" width="72" height="96" src="' + escapeHtml(src) + '">'
+        : '<span class="gd-vote-cover gd-vote-cover-empty" aria-hidden="true"></span>';
+      var facts = playerCountChip(game) + playTimeChip(game);
+      var countLine = '<p class="gd-vote-row-count">' + escapeHtml(heartWord(count)) + "</p>";
       parts.push(
-        '<article class="gd-vote-row" data-slug="' + escapeHtml(game.slug) + '">' +
+        '<article class="gd-vote-row gd-vote-card gd-surface" data-slug="' + escapeHtml(game.slug) + '">' +
           cover +
           '<div class="gd-vote-row-body">' +
             '<p class="gd-vote-name">' + escapeHtml(game.name) + "</p>" +
+            (facts ? '<p class="gd-vote-facts">' + facts + "</p>" : "") +
             countLine +
           "</div>" +
           '<button type="button" class="gd-vote-heart" data-vote-heart="' + escapeHtml(game.slug) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '"' + (vote.saving ? " disabled" : "") + ">" +
@@ -1292,7 +1400,12 @@
       : "No hearts yet. Be the first to vote.";
     var items = visible.map(function (row) {
       var who = row.names && row.names.length ? " · " + row.names.join(", ") : "";
-      return "<li>" + escapeHtml(row.name + " — " + heartWord(row.count) + who) + "</li>";
+      var marks = row.names && row.names.length
+        ? '<span class="gd-tally-who">' + row.names.map(function (name) {
+            return '<span class="gd-avatar gd-avatar-inline" aria-hidden="true">' + escapeHtml(nameInitials(name)) + "</span>";
+          }).join("") + "</span>"
+        : "";
+      return "<li>" + escapeHtml(row.name + " — " + heartWord(row.count) + who) + marks + "</li>";
     }).join("");
     return (
       '<section id="gd-vote-counts">' +
@@ -1329,7 +1442,7 @@
     var heading = '<h2 id="gd-vote-heading" tabindex="-1">Vote on games</h2>';
     if (!state.open) {
       return (
-        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+        '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="false">' +
           heading +
           '<p id="gd-vote-closed-endpoint" class="gd-muted">Voting isn\'t open yet.</p>' +
         "</section>"
@@ -1337,7 +1450,7 @@
     }
     if (!votesApi()) {
       return (
-        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+        '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="false">' +
           heading +
           '<p id="gd-vote-error" role="alert" tabindex="-1">Votes couldn\'t be loaded.</p>' +
         "</section>"
@@ -1345,7 +1458,7 @@
     }
     if (vote.loadError) {
       return (
-        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+        '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="false">' +
           heading +
           '<p id="gd-vote-error" role="alert" tabindex="-1">' + escapeHtml(vote.loadError) + "</p>" +
           '<button type="button" id="gd-vote-retry">Try again</button>' +
@@ -1353,11 +1466,11 @@
       );
     }
     if (!vote.loaded) {
-      return '<section class="gd-card" id="gd-vote" aria-busy="true">' + heading + "<p>Loading votes…</p></section>";
+      return '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="true">' + heading + "<p>Loading votes…</p></section>";
     }
     if (!vote.ready) {
       return (
-        '<section class="gd-card" id="gd-vote" aria-busy="false">' +
+        '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="false">' +
           heading +
           '<p id="gd-vote-soon" role="status">Voting opens after the next update.</p>' +
         "</section>"
@@ -1365,7 +1478,7 @@
     }
     if (!vote.open) {
       return (
-        '<section class="gd-card" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
+        '<section class="gd-card gd-vote-board gd-surface" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
           heading +
           '<p id="gd-vote-final" class="gd-badge">Final</p>' +
           '<p id="gd-vote-closed" role="status">' + escapeHtml(voteClosedCopy(vote.closesLabel)) + "</p>" +
@@ -1396,7 +1509,7 @@
         }).join("") + "</div>"
       : "";
     return (
-      '<section class="gd-card gd-vote-open" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
+      '<section class="gd-card gd-vote-board gd-vote-open gd-surface" id="gd-vote" aria-busy="' + (vote.saving ? "true" : "false") + '">' +
         heading +
         '<p id="gd-vote-headcount" class="gd-muted">About ' + escapeHtml(people) + " people so far, at tables of whatever size you pick</p>" +
         '<label class="gd-field">Your first name. <input id="gd-vote-name" name="voter" maxlength="24" autocomplete="given-name" autocapitalize="words" value="' + escapeHtml(vote.name) + '"></label>' +
@@ -2001,8 +2114,10 @@
     var event = state.event;
     if (!event) {
       mainEl.innerHTML =
-        '<p class="gd-kicker">Monthly Game Day</p>' +
-        "<h2>The next date isn't posted yet.</h2>" +
+        '<section class="gd-card gd-event-card gd-surface" id="gd-event">' +
+          '<p class="gd-kicker">Monthly Game Day</p>' +
+          "<h2>The next date isn't posted yet.</h2>" +
+        "</section>" +
         playLinks();
       return;
     }
@@ -2011,12 +2126,13 @@
     var location = revealed() ? LOCATION_AFTER : LOCATION_BEFORE;
     var closed = state.open ? "" : '<p id="gd-closed" role="status">RSVPs aren\'t open yet.</p>';
     var live = "";
+    var listHtml = "";
     if (state.open && state.loaded) {
       live =
         '<p id="gd-totals" tabindex="-1">' + escapeHtml(totalsText(state.rsvps)) + "</p>" +
         '<p id="gd-error" role="alert">' + escapeHtml(ui.error) + "</p>" +
-        rsvpForm(mine) +
-        rsvpList(mine);
+        rsvpForm(mine);
+      listHtml = rsvpList(mine);
     } else if (state.open && state.loadError) {
       live =
         '<p id="gd-error" role="alert">' + escapeHtml(state.loadError) + "</p>" +
@@ -2029,17 +2145,21 @@
     }).join("");
     var note = event.note ? '<p class="gd-muted">' + escapeHtml(event.note) + "</p>" : "";
     mainEl.innerHTML =
-      '<p class="gd-kicker">Monthly Game Day</p>' +
-      '<h2 id="gd-date">' + escapeHtml(formatDate(event.date)) + "</h2>" +
-      note +
-      '<p id="gd-time">' + escapeHtml(state.config.timeLabel) + "</p>" +
-      '<p id="gd-location">' + escapeHtml(location) + "</p>" +
-      datePicker(upcoming(), event) +
-      closed +
-      live +
+      '<section class="gd-card gd-event-card gd-surface" id="gd-event">' +
+        '<p class="gd-kicker">Monthly Game Day</p>' +
+        '<h2 id="gd-date">' + escapeHtml(formatDate(event.date)) + "</h2>" +
+        note +
+        '<p id="gd-time">' + escapeHtml(state.config.timeLabel) + "</p>" +
+        '<p id="gd-location">' + escapeHtml(location) + "</p>" +
+        goingSummary() +
+        datePicker(upcoming(), event) +
+        closed +
+        live +
+      "</section>" +
+      listHtml +
       voteSection(stats) +
       tablesSection() +
-      '<section class="gd-food" id="gd-food">' +
+      '<section class="gd-food gd-card gd-surface" id="gd-food">' +
         "<h2>Food</h2>" +
         '<p id="gd-food-intro">' + escapeHtml(foodIntro(stats)) + "</p>" +
         gapSummary(state.config.food.items, stats.people) +

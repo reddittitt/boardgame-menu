@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.102 (VERSION 2026.11.21.102): strict superset of docs/accounts/firestore.rules
+// v.103 (VERSION 2026.11.21.103): strict superset of docs/accounts/firestore.rules
 // on main after the v.100 PR. allowlist, users, shelves, stats, giftLists, and giftClaims are
 // unchanged. This file only adds voteEvents (game-night vote pages).
 // Deny by default. The website can only:
