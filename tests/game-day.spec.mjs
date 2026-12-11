@@ -1372,6 +1372,61 @@ test("a save response that includes the vote says hearts saved", async function 
   expect(getsAfter).toBe(0);
 });
 
+function contrastRatio(foreground, background) {
+  function channel(value) {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  function lum(color) {
+    const parts = String(color).match(/[\d.]+/g);
+    if (!parts || parts.length < 3) return null;
+    return 0.2126 * channel(Number(parts[0])) + 0.7152 * channel(Number(parts[1])) + 0.0722 * channel(Number(parts[2]));
+  }
+  const a = lum(foreground);
+  const b = lum(background);
+  if (a == null || b == null) return 0;
+  const lighter = Math.max(a, b);
+  const darker = Math.min(a, b);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+async function expectDarkwoodContrast(page) {
+  const selectors = [
+    ".gd-choice[aria-pressed='true']",
+    "#gd-save",
+    ".gd-vote-chip[aria-pressed='true']",
+    ".gd-vote-heart[aria-pressed='true']",
+    "#gd-vote-save"
+  ];
+  for (const selector of selectors) {
+    const count = await page.locator(selector).count();
+    expect(count, selector).toBeGreaterThan(0);
+    const samples = await page.locator(selector).evaluateAll(function (els) {
+      return els.map(function (el) {
+        const style = getComputedStyle(el);
+        const before = getComputedStyle(el, "::before");
+        const image = style.backgroundImage || "";
+        const beforeImage = before.backgroundImage || "";
+        const beforeBg = before.backgroundColor || "";
+        const beforePaints = beforeBg !== "rgba(0, 0, 0, 0)" && beforeBg !== "transparent";
+        const gradient = image.indexOf("gradient") !== -1 || beforeImage.indexOf("gradient") !== -1;
+        return {
+          color: style.color,
+          background: style.backgroundColor,
+          pseudo: beforePaints || gradient
+        };
+      });
+    });
+    samples.forEach(function (sample) {
+      if (sample.pseudo) {
+        expect(sample.color, selector).toBe("rgb(21, 16, 13)");
+        return;
+      }
+      expect(contrastRatio(sample.color, sample.background), selector + " " + sample.color + " on " + sample.background).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+}
+
 test("game day cards show seats, initials, and the wood palette only on darkwood", async function ({ page }, testInfo) {
   test.skip(testInfo.project.name !== "desktop", "this test sets 320 and 390 itself");
   openVoteClock();
@@ -1398,9 +1453,9 @@ test("game day cards show seats, initials, and the wood palette only on darkwood
   await page.getByLabel("Kids").fill("1");
   await page.getByRole("button", { name: "Save RSVP" }).click();
   await expect(page.locator("#gd-totals")).toHaveText("1 family going · 2 adults · 1 kid · 3 people");
-  await expect(page.locator(".gd-going-count")).toHaveText("1 going");
+  await expect(page.locator(".gd-going-count")).toHaveText("3 going");
   await expect(page.locator("#gd-list .gd-family")).toContainText("The Garcias");
-  await expect(page.locator(".gd-going .gd-avatar")).toHaveText("TG");
+  await expect(page.locator(".gd-going .gd-avatar")).toHaveText("G");
 
   await page.locator("#gd-vote-name").fill("Alex");
   await heartGame(page, "Azul");
@@ -1489,6 +1544,7 @@ test("game day cards show seats, initials, and the wood palette only on darkwood
   await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-dark.png"), fullPage: true });
   await setTheme(page, "darkwood");
   await expectWood(true);
+  await expectDarkwoodContrast(page);
   await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-darkwood.png"), fullPage: true });
   await setTheme(page, "neongrid");
   await expectWood(false);

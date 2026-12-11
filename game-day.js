@@ -960,8 +960,12 @@
 
   function nameInitials(name) {
     var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    var skippedThe = parts.length > 0 && parts[0].toLowerCase() === "the";
+    if (skippedThe) parts = parts.slice(1);
     if (!parts.length) return "";
-    var letters = parts.length === 1 ? parts[0].slice(0, 2) : parts[0].charAt(0) + parts[1].charAt(0);
+    var letters = parts.length === 1
+      ? (skippedThe ? parts[0].charAt(0) : parts[0].slice(0, 2))
+      : parts[0].charAt(0) + parts[1].charAt(0);
     return letters.toUpperCase();
   }
 
@@ -983,7 +987,7 @@
   }
 
   function goingCountLine(rsvps) {
-    var match = /^(\d+) famil(?:y|ies) going/.exec(totalsText(rsvps || []));
+    var match = /(\d+) (?:person|people)\b/.exec(totalsText(rsvps || []));
     if (!match) return "";
     return match[1] + " going";
   }

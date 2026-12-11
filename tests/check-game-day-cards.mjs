@@ -35,7 +35,7 @@ assert(script.includes('op: "rsvp"') && votes.includes('op: "vote"') && votes.in
 assert(script.includes('op: "nominate"') && script.includes('op: "join"') && script.includes('op: "leave"'), "table ops");
 assert(script.includes("Save my hearts") && script.includes("Pick up to 8 games."), "heart cap copy");
 assert(!script.includes("Top pick") && !script.includes("I'd play") && !script.includes("Rather not"), "no new vote values");
-assert(!/MeeplePlanner/i.test(page + script + index), "no copied product name");
+assert(!new RegExp(["Meeple", "Planner"].join(""), "i").test(page + script + index), "no copied product name");
 assert(!script.includes("View on publisher"), "no publisher link");
 assert(script.includes("gd-event-card") && script.includes("gd-vote-row") && script.includes("gd-table-svg"), "card markup");
 assert(script.includes("gd-seat-dot-taken") && script.includes("gd-seat-dot-open"), "seat dot classes");

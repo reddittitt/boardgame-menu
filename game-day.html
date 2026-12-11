@@ -825,6 +825,19 @@ try {
   :root[data-theme="darkwood"] .gd-yours {
     color:var(--gd-wood-accent, var(--accent));
   }
+  :root[data-theme="darkwood"] .gd-event-card button[type="submit"],
+  :root[data-theme="darkwood"] .gd-vote-board button[type="submit"],
+  :root[data-theme="darkwood"] #gd-nominate button[type="submit"],
+  :root[data-theme="darkwood"] #gd-food button[type="submit"],
+  :root[data-theme="darkwood"] .gd-item button[type="submit"],
+  :root[data-theme="darkwood"] .gd-table button[type="submit"],
+  :root[data-theme="darkwood"] #gd-save,
+  :root[data-theme="darkwood"] #gd-vote-save,
+  :root[data-theme="darkwood"] .gd-event-card [aria-pressed="true"],
+  :root[data-theme="darkwood"] .gd-vote-board [aria-pressed="true"],
+  :root[data-theme="darkwood"] #gd-nominate [aria-pressed="true"] {
+    color:var(--gd-wood-bg);
+  }
   @media (prefers-reduced-motion: reduce) {
     .gd-event-card,
     .gd-vote-row,
