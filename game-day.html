@@ -638,8 +638,10 @@ try {
 
   /* Game Day cards. Wood tokens apply only under data-theme="darkwood"
      and only on these selectors: .gd-event-card, .gd-vote-board, .gd-vote-row,
-     .gd-table, #gd-nominate, #gd-food, .gd-item, #gd-list, #gd-play,
-     #gd-tables.gd-card. Shared hig theme blocks above are unchanged. */
+     .gd-table, #gd-nominate, #gd-food, .gd-item,      #gd-list, #gd-play, #gd-plays,
+     #gd-tables.gd-card. Shared hig theme blocks above are unchanged.
+     Play cards also set the same wood tokens in plays.js on
+     :root[data-theme="darkwood"] .plays-card and :root[data-theme="darkwood"] .gd-plays. */
   main, #gd, .gd-card, .gd-event-card, .gd-vote-row, .gd-table, .gd-item, .gd-field {
     min-width:0;
     max-width:100%;
@@ -794,6 +796,7 @@ try {
   :root[data-theme="darkwood"] .gd-item,
   :root[data-theme="darkwood"] #gd-list,
   :root[data-theme="darkwood"] #gd-play,
+  :root[data-theme="darkwood"] #gd-plays,
   :root[data-theme="darkwood"] #gd-tables.gd-card {
     --gd-wood-bg:#15100d;
     --gd-wood-card:#241812;
@@ -833,6 +836,7 @@ try {
   :root[data-theme="darkwood"] .gd-table button[type="submit"],
   :root[data-theme="darkwood"] #gd-save,
   :root[data-theme="darkwood"] #gd-vote-save,
+  :root[data-theme="darkwood"] #gd-plays .plays-accent,
   :root[data-theme="darkwood"] .gd-event-card [aria-pressed="true"],
   :root[data-theme="darkwood"] .gd-vote-board [aria-pressed="true"],
   :root[data-theme="darkwood"] #gd-nominate [aria-pressed="true"] {
@@ -922,5 +926,6 @@ try {
 <script src="./game-day-votes.js"></script>
 <script src="./game-day.js"></script>
 <script defer src="./auth.js"></script>
+<script defer src="./plays.js"></script>
 </body>
 </html>

@@ -192914,6 +192914,7 @@
 <script defer src="./shelves.js"></script>
 <script defer src="./stats.js"></script>
 <script defer src="./gifts.js"></script>
+<script defer src="./plays.js"></script>
 <script defer src="./vote-builder.js"></script>
 <script>
 (function() {
@@ -204614,6 +204615,9 @@
     if ((pieces[0] || "").toLowerCase() === "gifts") {
       return { route: "gifts", giftUid: pieces[1] || "" };
     }
+    if ((pieces[0] || "").toLowerCase() === "plays") {
+      return { route: "plays" };
+    }
     if ((pieces[0] || "").toLowerCase() === "vote-builder") {
       return { route: "vote-builder" };
     }
@@ -208124,6 +208128,7 @@
     if (route === "shelves") return "shelves";
     if (route === "stats") return "stats";
     if (route === "gifts") return "gifts";
+    if (route === "plays") return "plays";
     if (route === "vote-builder") return "vote-builder";
     if (route === "detail") return "game";
     if (route === "teach") return "teach";
@@ -208207,6 +208212,9 @@
       setCanonical("");
     } else if (parsed.route === "gifts") {
       document.title = "Gift lists · Board Game Quick";
+      setCanonical("");
+    } else if (parsed.route === "plays") {
+      document.title = "Your plays · Board Game Quick";
       setCanonical("");
     } else {
       document.title = "Board Game Quick";
@@ -208303,6 +208311,19 @@
         });
       } else if (appEl) {
         appEl.textContent = "Gift lists did not load. Refresh and try again.";
+      }
+      requestAnimationFrame(scrollPageToTop);
+    } else if (parsed.route === "plays") {
+      scrollPageToTop();
+      if (window.BGQPlays && typeof window.BGQPlays.render === "function") {
+        window.BGQPlays.render({
+          appEl: appEl,
+          games: Object.keys(DATA).map(function (key) { return DATA[key]; }),
+          coverUrl: coverUrl,
+          gameHref: function (slug) { return gamePath(slug); }
+        });
+      } else if (appEl) {
+        appEl.textContent = "Your plays did not load. Refresh and try again.";
       }
       requestAnimationFrame(scrollPageToTop);
     } else if (parsed.route === "vote-builder") {
