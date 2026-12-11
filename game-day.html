@@ -183,11 +183,10 @@ try {
   .gd-card, .gd-food {
     background:var(--card);
     border:1px solid var(--hig-sep);
-    border-radius:12px;
+    border-radius:16px;
     padding:12px;
     margin:12px 0;
   }
-  .gd-food { background:transparent; border:0; padding:0; }
   .gd-field, .gd-pick {
     display:flex;
     flex-direction:column;
@@ -197,7 +196,7 @@ try {
     font-size:13px;
     color:var(--muted);
   }
-  .gd-counts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gd-counts { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:8px; min-width:0; }
   input, select, textarea, button { font:inherit; }
   input, select, textarea {
     width:100%;
@@ -471,20 +470,25 @@ try {
   .gd-vote-row {
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:10px;
     min-width:0;
     max-width:100%;
-    padding:6px 0;
-    border-top:1px solid var(--hig-sep);
-  }
-  .gd-vote-cover {
-    width:44px;
-    height:44px;
-    flex:0 0 auto;
-    object-fit:cover;
-    border-radius:8px;
+    box-sizing:border-box;
+    margin:8px 0;
+    padding:10px;
+    border:1px solid var(--hig-sep);
+    border-radius:16px;
     background:var(--hig-fill);
   }
+  .gd-vote-cover {
+    width:72px;
+    height:96px;
+    flex:0 0 auto;
+    object-fit:cover;
+    border-radius:12px;
+    background:var(--card);
+  }
+  .gd-vote-cover-empty { display:block; }
   .gd-vote-row-body { flex:1 1 auto; min-width:0; }
   .gd-vote-name { margin:0; font-weight:650; overflow-wrap:anywhere; }
   .gd-vote-row-count { margin:2px 0 0; color:var(--muted); font-size:16px; }
@@ -631,6 +635,228 @@ try {
   :root[data-theme="dark"] .bgg-mark--for-dark,
   :root[data-theme="darkwood"] .bgg-mark--for-dark,
   :root[data-theme="neongrid"] .bgg-mark--for-dark { display:block; }
+
+  /* Game Day cards. Wood tokens apply only under data-theme="darkwood"
+     and only on these selectors: .gd-event-card, .gd-vote-board, .gd-vote-row,
+     .gd-table, #gd-nominate, #gd-food, .gd-item, #gd-list, #gd-play,
+     #gd-tables.gd-card. Shared hig theme blocks above are unchanged. */
+  main, #gd, .gd-card, .gd-event-card, .gd-vote-row, .gd-table, .gd-item, .gd-field {
+    min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .gd-event-card > #gd-form {
+    background:transparent;
+    border:0;
+    padding:0;
+    margin:0;
+    box-shadow:none;
+  }
+  .gd-going {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    min-width:0;
+    margin:8px 0 12px;
+  }
+  .gd-going-count {
+    margin:0;
+    font-size:1.2rem;
+    font-weight:700;
+  }
+  .gd-initials {
+    display:flex;
+    min-width:0;
+    max-width:100%;
+  }
+  .gd-avatar {
+    width:36px;
+    height:36px;
+    margin-left:-8px;
+    box-sizing:border-box;
+    border-radius:999px;
+    border:2px solid var(--card);
+    background:var(--hig-fill);
+    color:var(--fg);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .gd-initials .gd-avatar:first-child,
+  .gd-seat .gd-avatar,
+  .gd-avatar-inline { margin-left:0; }
+  .gd-avatar-inline {
+    width:28px;
+    height:28px;
+    font-size:11px;
+    margin-right:4px;
+    vertical-align:middle;
+  }
+  .gd-tally-who { white-space:normal; }
+  .gd-rsvp-choices {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:8px;
+    margin:0 0 12px;
+  }
+  .gd-rsvp-choices .gd-choice {
+    flex-direction:column;
+    gap:2px;
+    width:100%;
+    min-width:0;
+    min-height:64px;
+    padding:8px 6px;
+    box-sizing:border-box;
+    font-weight:700;
+    line-height:1.15;
+    text-align:center;
+    white-space:normal;
+  }
+  .gd-rsvp-choices .gd-choice::before {
+    top:0;
+    bottom:0;
+    height:auto;
+    transform:none;
+    border-radius:16px;
+  }
+  .gd-status-icon {
+    width:22px;
+    height:22px;
+    display:block;
+  }
+  .gd-vote-facts {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:4px 0 0;
+    min-width:0;
+  }
+  .gd-meta-chip {
+    display:inline-flex;
+    align-items:center;
+    max-width:100%;
+    min-height:28px;
+    padding:2px 8px;
+    border-radius:999px;
+    background:var(--card);
+    color:var(--muted);
+    font-size:13px;
+    font-weight:650;
+  }
+  .gd-table-layout {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    min-width:0;
+  }
+  .gd-table-visual { flex:0 0 auto; width:96px; }
+  .gd-table-svg {
+    width:96px;
+    height:96px;
+    max-width:100%;
+    display:block;
+  }
+  .gd-table-copy { flex:1 1 160px; min-width:0; }
+  .gd-table-top { fill:var(--card); stroke:var(--hig-sep); stroke-width:2; }
+  .gd-seat-dot-open { fill:transparent; stroke:var(--muted); stroke-width:2; }
+  .gd-seat-dot-taken { fill:var(--accent); stroke:var(--accent); }
+  .gd-seat { align-items:center; }
+  .gd-seat-exp {
+    margin-left:auto;
+    padding:2px 8px;
+    border-radius:999px;
+    background:var(--hig-fill);
+    font-size:13px;
+    font-weight:650;
+  }
+  .gd-food .gd-item { background:var(--hig-fill); }
+  #gd img, #gd svg { max-width:100%; }
+  .gd-table-svg { max-width:none; }
+  @media (max-width:390px) {
+    .gd-vote-cover { width:56px; height:74px; }
+    .gd-avatar { width:30px; height:30px; font-size:11px; }
+    .gd-table-visual, .gd-table-svg { width:72px; height:72px; }
+  }
+  @media (max-width:360px) {
+    .gd-table-layout { flex-direction:column; }
+  }
+  :root[data-theme="darkwood"] .gd-event-card,
+  :root[data-theme="darkwood"] .gd-vote-board,
+  :root[data-theme="darkwood"] .gd-vote-row,
+  :root[data-theme="darkwood"] .gd-table,
+  :root[data-theme="darkwood"] #gd-nominate,
+  :root[data-theme="darkwood"] #gd-food,
+  :root[data-theme="darkwood"] .gd-item,
+  :root[data-theme="darkwood"] #gd-list,
+  :root[data-theme="darkwood"] #gd-play,
+  :root[data-theme="darkwood"] #gd-tables.gd-card {
+    --gd-wood-bg:#15100d;
+    --gd-wood-card:#241812;
+    --gd-wood-fg:#f1e7d8;
+    --gd-wood-muted:#e4d5be;
+    --gd-wood-border:#3a2920;
+    --gd-wood-btn:#2f2018;
+    --gd-wood-brand:#d1a15b;
+    --gd-wood-accent:#e9b66a;
+    --bg:var(--gd-wood-bg);
+    --fg:var(--gd-wood-fg);
+    --muted:var(--gd-wood-muted);
+    --card:var(--gd-wood-btn);
+    --border:var(--gd-wood-border);
+    --brand:var(--gd-wood-brand);
+    --accent:var(--gd-wood-accent);
+    --hig-sep:var(--gd-wood-border);
+    --hig-fill:rgba(209, 161, 91, 0.18);
+    --hig-header:rgba(36, 24, 18, 0.94);
+    background:var(--gd-wood-card);
+    color:var(--gd-wood-fg);
+    border-color:var(--gd-wood-border);
+  }
+  :root[data-theme="darkwood"] .gd-vote-board .gd-vote-row,
+  :root[data-theme="darkwood"] #gd-food .gd-item {
+    background:var(--gd-wood-btn);
+  }
+  :root[data-theme="darkwood"] .gd-event-card .gd-kicker,
+  :root[data-theme="darkwood"] .gd-yours {
+    color:var(--gd-wood-accent, var(--accent));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-event-card,
+    .gd-vote-row,
+    .gd-table,
+    .gd-item,
+    .gd-choice,
+    .gd-avatar,
+    .gd-table-svg,
+    .gd-status-icon {
+      transition:none;
+      animation:none;
+    }
+  }
+  @media (forced-colors: active) {
+    .gd-event-card,
+    .gd-vote-row,
+    .gd-table,
+    .gd-item,
+    .gd-choice,
+    .gd-vote-heart,
+    .gd-meta-chip,
+    .gd-avatar,
+    .gd-seat-exp {
+      border:1px solid ButtonText;
+      forced-color-adjust:auto;
+    }
+    .gd-choice[aria-pressed="true"] { color:HighlightText; }
+    .gd-choice[aria-pressed="true"]::before { background:Highlight; }
+    .gd-seat-dot-taken { fill:Highlight; stroke:Highlight; }
+    .gd-seat-dot-open,
+    .gd-table-top { fill:Canvas; stroke:ButtonText; }
+  }
 </style>
 </head>
 <body>

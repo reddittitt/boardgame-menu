@@ -1371,3 +1371,154 @@ test("a save response that includes the vote says hearts saved", async function 
   expect(posts).toBe(1);
   expect(getsAfter).toBe(0);
 });
+
+test("game day cards show seats, initials, and the wood palette only on darkwood", async function ({ page }, testInfo) {
+  test.skip(testInfo.project.name !== "desktop", "this test sets 320 and 390 itself");
+  openVoteClock();
+  await installMock(page);
+  await page.goto(VOTE_ON);
+  await expect(page.locator(".gd-event-card")).toBeVisible();
+  await expect(page.locator(".gd-kicker")).toHaveText("Monthly Game Day");
+  await expect(page.locator("#gd-date")).toHaveText("Saturday, December 19, 2026");
+  await expect(page.locator("#gd-time")).toHaveText("3:00–9:00 PM");
+  await expect(page.locator("#gd-location")).toHaveText("Location shared after you RSVP");
+
+  const going = page.getByRole("button", { name: "Going", exact: true });
+  await expect(going).toHaveAttribute("aria-pressed", "true");
+  await expect(going.locator("svg")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Maybe", exact: true })).toBeVisible();
+  const decline = page.getByRole("button", { name: "Can't make it", exact: true });
+  await expect(decline.locator("svg")).toHaveCount(1);
+  const goingBox = await going.boundingBox();
+  expect(goingBox.height).toBeGreaterThanOrEqual(44);
+  expect(goingBox.width).toBeGreaterThanOrEqual(44);
+
+  await page.getByLabel("Family name").fill("The Garcias");
+  await page.getByLabel("Adults").fill("2");
+  await page.getByLabel("Kids").fill("1");
+  await page.getByRole("button", { name: "Save RSVP" }).click();
+  await expect(page.locator("#gd-totals")).toHaveText("1 family going · 2 adults · 1 kid · 3 people");
+  await expect(page.locator(".gd-going-count")).toHaveText("1 going");
+  await expect(page.locator("#gd-list .gd-family")).toContainText("The Garcias");
+  await expect(page.locator(".gd-going .gd-avatar")).toHaveText("TG");
+
+  await page.locator("#gd-vote-name").fill("Alex");
+  await heartGame(page, "Azul");
+  const azul = page.locator(".gd-vote-row").filter({ has: page.locator('[aria-label="Remove heart from Azul"]') });
+  await expect(azul.locator(".gd-vote-cover")).toBeVisible();
+  await expect(azul).toContainText("2\u20134 players");
+  await expect(azul).toContainText("30\u201345 min");
+  await expect(azul.locator(".gd-vote-heart")).toHaveText("\u2665");
+  await expect(azul.locator(".gd-vote-row-count")).toHaveText("0 hearts");
+  await expect(azul).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
+
+  const nominate = page.locator("#gd-nominate");
+  await nominate.getByLabel("Your first name").fill("Riley");
+  await nominate.locator("#gd-game").fill("Catan");
+  await nominate.getByLabel("Start time").selectOption("16:00");
+  await nominate.getByLabel("Seats").fill("4");
+  await nominate.getByRole("button", { name: "Can teach", exact: true }).click();
+  await nominate.getByRole("button", { name: "Nominate table" }).click();
+  const table = page.locator(".gd-table").filter({ hasText: "Catan" });
+  await expect(table.locator("h3")).toHaveText("Table 1 Catan");
+  await expect(table).toContainText("1 / 4 seats");
+  await expect(table).toContainText("Riley");
+  await expect(table).toContainText("Can teach");
+  await expect(table.locator(".gd-seat .gd-avatar")).toHaveText("RI");
+  await expect(table.locator(".gd-seat-dot")).toHaveCount(4);
+  await expect(table.locator(".gd-seat-dot-taken")).toHaveCount(1);
+  await expect(table.locator(".gd-seat-dot-open")).toHaveCount(3);
+  await expect(table.locator(".gd-table-svg")).toHaveAttribute("data-taken", "1");
+  await expect(table.locator(".gd-table-svg")).toHaveAttribute("data-seats", "4");
+  await expect(table).not.toContainText(/Cody|Zeek|Tim|John|Ryan|Andrew/);
+  await expect(page.locator("#food-drinks")).toContainText("about 2 per person");
+  await expect(page.locator("#food-drinks")).toHaveClass(/gd-food-card/);
+
+  async function overflow() {
+    return page.evaluate(function () {
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+  }
+  async function surface(selector) {
+    return page.locator(selector).first().evaluate(function (el) {
+      const style = getComputedStyle(el);
+      return {
+        bg: style.backgroundColor,
+        wood: style.getPropertyValue("--gd-wood-card").trim(),
+        brand: style.getPropertyValue("--gd-wood-brand").trim()
+      };
+    });
+  }
+  async function expectWood(on) {
+    const card = await surface(".gd-event-card");
+    const body = await page.evaluate(function () {
+      const style = getComputedStyle(document.body);
+      return { bg: style.backgroundColor, wood: style.getPropertyValue("--gd-wood-card").trim() };
+    });
+    const headerWood = await page.locator("header").evaluate(function (el) {
+      return getComputedStyle(el).getPropertyValue("--gd-wood-brand").trim();
+    });
+    if (on) {
+      expect(card.wood).toBe("#241812");
+      expect(card.brand).toBe("#d1a15b");
+      expect(card.bg).toBe("rgb(36, 24, 18)");
+      expect(body.wood).toBe("");
+      expect(body.bg).toBe("rgb(0, 0, 0)");
+      expect(headerWood).toBe("");
+      expect((await surface(".gd-vote-row")).wood).toBe("#241812");
+      expect((await surface(".gd-table")).bg).toBe("rgb(36, 24, 18)");
+      expect((await surface("#food-drinks")).wood).toBe("#241812");
+    } else {
+      expect(card.wood).toBe("");
+      expect(card.bg).not.toBe("rgb(36, 24, 18)");
+    }
+  }
+
+  for (const width of [320, 360, 390, 768, 1280]) {
+    await page.setViewportSize({ width: width, height: 800 });
+    expect(await overflow(), "overflow at " + width).toBeLessThanOrEqual(1);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setTheme(page, "classic");
+  await expectWood(false);
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-light.png"), fullPage: true });
+  await setTheme(page, "dark");
+  await expectWood(false);
+  expect((await surface(".gd-event-card")).bg).toBe("rgb(28, 28, 30)");
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-dark.png"), fullPage: true });
+  await setTheme(page, "darkwood");
+  await expectWood(true);
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-darkwood.png"), fullPage: true });
+  await setTheme(page, "neongrid");
+  await expectWood(false);
+  expect((await surface(".gd-event-card")).bg).toBe("rgb(28, 28, 30)");
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-neongrid.png"), fullPage: true });
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-390-contrast.png"), fullPage: true });
+  await page.emulateMedia({ forcedColors: "none" });
+
+  await setTheme(page, "classic");
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await overflow()).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-320-light.png"), fullPage: true });
+  await setTheme(page, "dark");
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-320-dark.png"), fullPage: true });
+  await setTheme(page, "darkwood");
+  await expectWood(true);
+  await page.screenshot({ path: path.join(artifacts, "game-day-cards-320-darkwood.png"), fullPage: true });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/");
+  await waitForList(page);
+  await setTheme(page, "darkwood");
+  expect((await surface(".game-day-entry")).wood).toBe("#241812");
+  expect((await surface(".game-day-entry")).bg).toBe("rgb(36, 24, 18)");
+  const catalogWood = await page.locator("a.card").first().evaluate(function (el) {
+    return getComputedStyle(el).getPropertyValue("--gd-wood-card").trim();
+  });
+  expect(catalogWood).toBe("");
+  const entry = await page.locator(".game-day-entry").boundingBox();
+  expect(entry.x).toBeGreaterThanOrEqual(0);
+  expect(entry.x + entry.width).toBeLessThanOrEqual(391);
+});
