@@ -14,17 +14,17 @@ function assert(cond, message) {
 }
 
 const IDS = ["travel", "outdoor", "two-player", "co-op", "family", "party", "gateway", "quick", "strategy", "solo"];
-const TOTALS = [30, 14, 39, 21, 34, 28, 20, 30, 24, 21];
+const TOTALS = [85, 26, 75, 39, 48, 41, 53, 60, 42, 21];
 const BASIS = {
-  travel: [13, 1, 16],
-  outdoor: [5, 1, 8],
-  "two-player": [26, 1, 12],
-  "co-op": [8, 0, 13],
-  family: [5, 2, 27],
-  party: [6, 0, 22],
-  gateway: [18, 2, 0],
-  quick: [11, 0, 19],
-  strategy: [11, 0, 13],
+  travel: [68, 1, 16],
+  outdoor: [17, 1, 8],
+  "two-player": [62, 1, 12],
+  "co-op": [26, 0, 13],
+  family: [19, 2, 27],
+  party: [19, 0, 22],
+  gateway: [51, 2, 0],
+  quick: [41, 0, 19],
+  strategy: [29, 0, 13],
   solo: [3, 0, 18]
 };
 const SIMILAR_SLUGS = ["camel-up", "survive-the-island", "hive-pocket"];
@@ -79,8 +79,8 @@ lists.categories.forEach((category, index) => {
   assert(!String(category.definition || "").includes("\n"), category.id + " definition is one line");
   assert(!String(category.rule || "").includes("\n"), category.id + " rule is one line");
 });
-assert(memberships === 261, "memberships " + memberships);
-assert(distinct.size === 125, "distinct " + distinct.size);
+assert(memberships === 490, "memberships " + memberships);
+assert(distinct.size === 264, "distinct " + distinct.size);
 assert(namedForbidden.size === 0, "named entries for similar slugs " + [...namedForbidden].join(","));
 SIMILAR_SLUGS.forEach((slug) => assert(similarSeen.has(slug), "similar missing " + slug));
 [...similarSeen].forEach((slug) => assert(SIMILAR_SLUGS.indexOf(slug) !== -1, "unexpected similar " + slug));
@@ -183,7 +183,7 @@ assert(order("light") === "ADBC", "light sort " + order("light"));
 assert(order("time") === "DABC", "time sort " + order("time"));
 
 const travel = lists.categories[0];
-assert(api.listsIndexCountText(travel) === "30 games \u00b7 13 on creator lists", "travel count text " + api.listsIndexCountText(travel));
+assert(api.listsIndexCountText(travel) === "85 games \u00b7 68 on creator lists", "travel count text " + api.listsIndexCountText(travel));
 assert(api.listsIndexCountText({ counts: { total: 4, named: 0, similar: 0 } }) === "4 games", "no creator count");
 lists.categories.forEach((category) => {
   assert(api.listsIndexCountText(category) === category.counts.total + " games \u00b7 " + category.counts.named + " on creator lists", category.id + " index text");
@@ -214,6 +214,104 @@ function walk(dir, found) {
     }
   });
 }
+const record = JSON.parse(fs.readFileSync(path.join(root, "data/lists-unowned-sources.json"), "utf8"));
+const catalog = {};
+(raw.names || []).forEach((name) => {
+  const slug = slugify(name);
+  catalog[slug] = Object.assign({ name, slug }, raw.enrich[slug] || {});
+});
+function pollHas(text, count) {
+  const value = String(text == null ? "" : text).trim();
+  if (!value || /none/i.test(value)) return false;
+  return value.split(/[,;/]| and /i).some((part) => {
+    const nums = part.match(/\d+/g);
+    if (!nums) return false;
+    const values = nums.map(Number);
+    return count >= Math.min(...values) && count <= Math.max(...values);
+  });
+}
+function maxPlayers(game) {
+  const nums = String(game.players || "").match(/\d+/g);
+  if (!nums) return null;
+  return Math.max(...nums.map(Number));
+}
+function maxMinutes(game) {
+  const nums = String(game.time || "").match(/\d+(?:\.\d+)?/g);
+  if (nums && nums.length) return Math.max(...nums.map(Number));
+  const max = game.bggTime && Number(game.bggTime.max);
+  return Number.isFinite(max) ? max : null;
+}
+function weightOf(game) {
+  const weight = Number(game.weight);
+  return Number.isFinite(weight) ? weight : null;
+}
+/* A dedicated list for that category can name a game that a gift guide could not. */
+const SINGLE_PURPOSE = {
+  travel: ["ACT-SMALL", "ACT-TRAVEL", "BGH-CAR", "BGH-SMALL", "BOARDALONE", "DT-PORT17", "POLYGON", "RAHDO-TRAVEL", "SUSD-HIVE", "TTOH"],
+  quick: ["ACT-SMALL", "BGH-30", "BGH-SMALL", "DT-FILLER", "DT-LUNCH"],
+  gateway: ["ACT-GATEWAY", "DT-GATE", "DT-INTRO"],
+  strategy: ["BGH-EURO11", "BGH-EURO26", "BGH-RESMGMT", "DT-ECON", "DT-EURO19", "DT-WP"],
+  "two-player": ["ACT-COUPLES", "ACT-COUPLESG", "BGH-2P", "DT-2PYEAR", "DT-ADV2", "DT-CAS2A", "DT-CAS2B", "DT-CAS2C", "MU-2P", "RAHDO-COUPLES", "SUSD-2P", "SUSD-GFT"],
+  party: ["DT-PARTY"]
+};
+const GATES = {
+  travel: (game) => {
+    const time = maxMinutes(game);
+    const weight = weightOf(game);
+    return time != null && weight != null && time <= 60 && weight <= 2.4;
+  },
+  quick: (game) => {
+    const time = maxMinutes(game);
+    const weight = weightOf(game);
+    return time != null && weight != null && time <= 30 && weight <= 2.3;
+  },
+  gateway: (game) => {
+    const weight = weightOf(game);
+    return weight != null && weight <= 2.5;
+  },
+  strategy: (game) => {
+    const weight = weightOf(game);
+    return weight != null && weight >= 2.2;
+  },
+  party: (game) => {
+    const players = maxPlayers(game);
+    const weight = weightOf(game);
+    return players != null && weight != null && players >= 5 && weight <= 2.5;
+  },
+  "two-player": (game) => {
+    const poll = game.playerPoll || {};
+    return pollHas(poll.best, 2) || pollHas(poll.recommended, 2);
+  }
+};
+lists.categories.forEach((category) => {
+  const bucket = (record.listAdds && record.listAdds[category.id]) || {};
+  const fresh = new Set([...(bucket.new || []), ...(bucket.extraCitations || [])]);
+  const onList = new Set((category.games || []).map((game) => game.slug));
+  fresh.forEach((slug) => assert(onList.has(slug), category.id + " new membership missing " + slug));
+  if (category.id === "co-op") {
+    const evidence = bucket.coop || {};
+    fresh.forEach((slug) => assert(evidence[slug] === true, "co-op mechanic evidence " + slug));
+    Object.keys(evidence).forEach((slug) => {
+      assert(fresh.has(slug), "co-op evidence is not a new co-op membership " + slug);
+      assert(evidence[slug] === true, "co-op evidence " + slug);
+    });
+  }
+  const gate = GATES[category.id];
+  if (!gate) return;
+  const single = new Set(SINGLE_PURPOSE[category.id] || []);
+  (category.games || []).forEach((game) => {
+    if (!fresh.has(game.slug)) return;
+    const sources = (game.lists || []).map((item) => item.source);
+    if (sources.some((id) => single.has(id))) return;
+    const row = catalog[game.slug];
+    assert(row && gate(row), category.id + " gate " + game.slug + " " + sources.join(","));
+  });
+});
+Object.entries(raw.enrich || {}).forEach(([slug, game]) => {
+  if (!game || game.unowned !== true) return;
+  assert(distinct.has(slug), "unowned game is on no list " + slug);
+});
+
 const stale = [];
 walk(root, stale);
 assert(stale.length === 0, "old version pin " + stale.join(", "));

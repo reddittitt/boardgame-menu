@@ -166,7 +166,7 @@ export function mechanicSlug(label) {
 
 export function inCollectionView(game, view) {
   var mode = view === "all" || view === "group" || view === "mine" ? view : "group";
-  if (!game) return false;
+  if (!game || game.unowned === true) return false;
   if (mode === "group") return game.group === true;
   if (mode === "mine") {
     if (game.mine === true) return true;

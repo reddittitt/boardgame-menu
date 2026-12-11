@@ -422,12 +422,12 @@ test("offline list still filters and the worker skips other origins", async ({ p
     return res.text();
   });
   expect(swText).toContain("url.origin !== self.location.origin");
-  expect(swText).toContain('VERSION = "2026.11.21.103"');
+  expect(swText).toContain('VERSION = "2026.11.21.104"');
 
   await page.waitForFunction(async () => {
     const ready = await navigator.serviceWorker.ready;
     if (!ready.active) return false;
-    const cache = await caches.open("bgquick-shell-2026.11.21.103");
+    const cache = await caches.open("bgquick-shell-2026.11.21.104");
     const keys = await cache.keys();
     return keys.some((req) => /index\.html/.test(req.url));
   });
@@ -506,7 +506,7 @@ async function ratingCatalog(page) {
     if (override) game.myRating = override.rating;
     game.lookupId = override && override.bggId ? override.bggId : (game.bggId ? String(game.bggId) : "");
     return game;
-  });
+  }).filter((game) => game.unowned !== true);
   function groupAverage(game) {
     const id = game.lookupId;
     if (!id) return null;
