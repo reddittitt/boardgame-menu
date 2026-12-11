@@ -18,13 +18,25 @@ const shelves = read("shelves.js");
 const index = read("index.html");
 const night = read("game-night.css");
 const sw = read("sw.js");
-const version = "2026.11.21.107";
+const version = "2026.11.21.108";
 
 assert(sw.includes('var VERSION = "' + version + '";'), "service worker version is 107");
 assert(shelves.includes("shelves-tiles"), "tile grid");
 assert(shelves.includes("shelves-tile-type"), "typographic custom tiles");
 assert(!shelves.includes("innerHTML"), "no innerHTML");
-assert(!/\bborrow\b/i.test(shelves) && !/\bloan\b/i.test(shelves), "no loan control");
+assert(!/\bBorrow\b/.test(shelves), "no Borrow control");
+assert(shelves.includes("My loans"), "owner loans card");
+assert(shelves.includes(">On loan<") || shelves.includes("\"On loan\""), "own tile on-loan tag");
+function fnBody(source, name) {
+  const start = source.indexOf("function " + name + "(");
+  const next = source.indexOf("\n  function ", start + 10);
+  return source.slice(start, next === -1 ? source.length : next);
+}
+["paintDetail", "paintFriends"].forEach(function (name) {
+  const body = fnBody(shelves, name);
+  assert(body.startsWith("function " + name), name + " found");
+  assert(!/loan|LENT|Returned|borrowerName|Mark lent|Available/.test(body), name + " shows loan state");
+});
 assert(index.includes("window.BGQ_HIDE_ACCOUNT_NAV = true;"), "account nav stays hidden");
 
 assert(shelves.includes("--sh-wood-bg:#15100d"), "shelf wood background");

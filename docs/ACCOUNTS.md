@@ -46,6 +46,24 @@ My shelf can import owned base games from a BoardGameGeek collection. The userna
 
 Whose games, Game Night, the picker, and Play Tonight keep using the static owner lists. Saving a shelf does not change that data.
 
+## Lent to
+
+On My shelf, that person can keep a lent-to list. It is a private note of where a game went. It is not a request, and a friend looking at the shelf does not see it.
+
+The list is one Firestore document, `loans/{uid}`. Only that signed-in person can read or write it. There is no list, so one friend cannot open another's document. The website never ships this data as a file, and it is not stored in the browser.
+
+- `items` is a map of at most 200 games. The key is the catalog id, or the custom name when that name can be stored as a map key
+- `borrowerName` is a first name, checked with the same rules as a shelf. It is not an email and not a BoardGameGeek username
+- `lentAt` is the date, `YYYY-MM-DD`
+- `createdAt` is the server time, set once
+- `updatedAt` is the server time
+
+A first name on a loan is not stored on `shelves/{uid}`, because approved friends can read every shelf. Games that are not owned stay off the shelf, and the site will not put them on this list.
+
+The My loans card shows a LENT tag, the game, and the first name. Returned and Cancel each clear that entry. On your own tiles, a game is marked Available or On loan. A friend's view of a shelf stays the tile grid, with no loan tag and no first name from this list.
+
+Cody pastes `docs/accounts/firestore.rules` into the Firebase console for project `bgquick-5b632` before the list will save. The website cannot publish rules.
+
 Opening Shelves reads the collection once, at most 50 documents, about one read per friend. The page keeps that result in memory for five minutes. Refresh reads again. There is no live listener, and shelf data is not stored in the browser.
 
 A trade board could later be its own collection, `trades/{autoId}` with `ownerUid`. The group play log is `groupPlays/{playId}`, described below. Gift lists are their own documents, described below. The `shelves` document could later gain `wishlist` and `forTrade` arrays by extending the `hasOnly` list in the rules.

@@ -1,6 +1,8 @@
 /* Pure shelf helpers. No DOM and no Firebase, so Node tests can import this file. */
+import { cleanFirstName } from "./auth-core.mjs";
 
 export var OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
+export var LOAN_CAP = 200;
 export var OWNED_CAP = 1000;
 export var CUSTOM_CAP = 200;
 export var CUSTOM_MAX = 60;
@@ -348,6 +350,147 @@ export function importRemovalCount(shelf, match) {
   for (i = 0; i < owned.length; i++) if (!keepOwned[owned[i]]) n += 1;
   for (i = 0; i < custom.length; i++) if (!keepCustom[String(custom[i]).toLowerCase()]) n += 1;
   return n;
+}
+
+var LOAN_DATE_RE = /^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
+var LOAN_ID_RE = /^(0|[1-9][0-9]{0,11})$/;
+var LOAN_KEY_BAD = /[.*[\]/]/;
+
+export function loanKeyOk(key) {
+  if (typeof key !== "string") return false;
+  if (!key || key.length > CUSTOM_MAX) return false;
+  if (LOAN_KEY_BAD.test(key)) return false;
+  if (key.indexOf("@") !== -1) return false;
+  var i;
+  for (i = 0; i < key.length; i++) {
+    var code = key.charCodeAt(i);
+    if (code < 32 || code === 127) return false;
+  }
+  return true;
+}
+
+export function validLoanDate(value) {
+  return typeof value === "string" && LOAN_DATE_RE.test(value);
+}
+
+export function todayStamp(now) {
+  var d = now instanceof Date ? now : new Date();
+  if (!d || Number.isNaN(d.getTime())) return "";
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  var text = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  return validLoanDate(text) ? text : "";
+}
+
+export function loanBorrowerName(value) {
+  return cleanFirstName(value);
+}
+
+function shelfIdSet(shelf) {
+  var owned = {};
+  var list = shelf && Array.isArray(shelf.owned) ? shelf.owned : [];
+  var i;
+  for (i = 0; i < list.length; i++) owned[String(list[i])] = true;
+  return owned;
+}
+
+function shelfCustomSet(shelf) {
+  var custom = {};
+  var list = shelf && Array.isArray(shelf.custom) ? shelf.custom : [];
+  var i;
+  for (i = 0; i < list.length; i++) custom[list[i]] = true;
+  return custom;
+}
+
+export function loanKeyForShelf(key, shelf) {
+  if (!loanKeyOk(key)) return "";
+  var owned = shelfIdSet(shelf);
+  var custom = shelfCustomSet(shelf);
+  if (LOAN_ID_RE.test(key)) return owned[key] ? key : "";
+  return custom[key] ? key : "";
+}
+
+export function gameCanBeLoaned(game, shelf) {
+  if (!game || game.unowned === true) return false;
+  var id = Number(game.bggId);
+  if (!Number.isFinite(id) || Math.floor(id) !== id || id < 0) return false;
+  return loanKeyForShelf(String(id), shelf) === String(id);
+}
+
+export function customCanBeLoaned(name, shelf) {
+  if (LOAN_ID_RE.test(String(name == null ? "" : name))) return false;
+  return loanKeyForShelf(name, shelf) === name;
+}
+
+function blockedLoanKey(key, blockedIds) {
+  if (!blockedIds) return false;
+  if (typeof blockedIds.has === "function" && !Array.isArray(blockedIds)) {
+    return blockedIds.has(key) || blockedIds.has(Number(key));
+  }
+  return !!blockedIds[key] || !!blockedIds[String(key)];
+}
+
+export function normalizeLoans(raw, shelf, blockedIds) {
+  var doc = raw && typeof raw === "object" ? raw : {};
+  var items = doc.items && typeof doc.items === "object" && !Array.isArray(doc.items) ? doc.items : {};
+  var out = [];
+  Object.keys(items).forEach(function (key) {
+    if (blockedLoanKey(key, blockedIds)) return;
+    if (loanKeyForShelf(key, shelf) !== key) return;
+    var item = items[key];
+    if (!item || typeof item !== "object" || Array.isArray(item)) return;
+    var name = loanBorrowerName(item.borrowerName);
+    var lentAt = validLoanDate(item.lentAt) ? item.lentAt : "";
+    if (!name || !lentAt) return;
+    out.push({ key: key, borrowerName: name, lentAt: lentAt });
+  });
+  out.sort(function (a, b) {
+    if (a.lentAt !== b.lentAt) return a.lentAt < b.lentAt ? 1 : -1;
+    if (a.borrowerName !== b.borrowerName) return a.borrowerName < b.borrowerName ? -1 : 1;
+    return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+  });
+  if (out.length > LOAN_CAP) out = out.slice(0, LOAN_CAP);
+  return out;
+}
+
+export function loansToMap(items) {
+  var map = {};
+  var list = Array.isArray(items) ? items : [];
+  var i;
+  for (i = 0; i < list.length && Object.keys(map).length < LOAN_CAP; i++) {
+    var item = list[i];
+    if (!item || loanKeyOk(item.key) !== true) continue;
+    var name = loanBorrowerName(item.borrowerName);
+    var lentAt = validLoanDate(item.lentAt) ? item.lentAt : "";
+    if (!name || !lentAt) continue;
+    map[item.key] = { borrowerName: name, lentAt: lentAt };
+  }
+  return map;
+}
+
+export function sameLoans(a, b) {
+  var left = Array.isArray(a) ? a : [];
+  var right = Array.isArray(b) ? b : [];
+  if (left.length !== right.length) return false;
+  var byKey = {};
+  var i;
+  for (i = 0; i < left.length; i++) byKey[left[i].key] = left[i];
+  for (i = 0; i < right.length; i++) {
+    var item = right[i];
+    var other = byKey[item.key];
+    if (!other || other.borrowerName !== item.borrowerName || other.lentAt !== item.lentAt) return false;
+  }
+  return true;
+}
+
+export function loanErrorMessage(code) {
+  var text = typeof code === "string" ? code : "";
+  if (text === "permission-denied" || text === "firestore/permission-denied") {
+    return "The lent-to list isn't switched on yet. Please try again later.";
+  }
+  if (text === "resource-exhausted" || text === "firestore/resource-exhausted") {
+    return "BGQuick has hit its free daily limit. Please try again tomorrow.";
+  }
+  return "Can't reach the shelf service. Check your connection.";
 }
 
 export function importPreviewText(match) {

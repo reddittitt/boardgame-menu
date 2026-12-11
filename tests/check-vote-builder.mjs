@@ -182,14 +182,14 @@ assert(between(rules, "function statsShape(", "\n    // Owner:") === between(pre
 assert(between(rules, "function giftListShape", "match /giftLists/") === between(previous, "function giftListShape", "match /giftLists/"), "giftListShape changed");
 assert(between(rules, "function claimShape(", "match /giftClaims/") === between(previous, "function claimShape(", "match /giftClaims/"), "claimShape changed");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
-assert(rules.includes("VERSION 2026.11.21.107"), "rules header");
-assert(rules.includes("v.107 (VERSION 2026.11.21.107)"), "rules header label");
+assert(rules.includes("VERSION 2026.11.21.108"), "rules header");
+assert(rules.includes("v.108 (VERSION 2026.11.21.108)"), "rules header label");
 const criteriaKeys = "keys().hasOnly(['players', 'time', 'difficulty', 'kind', 'mechanic', 'best'])";
 assert(rules.includes(criteriaKeys) && previous.includes(criteriaKeys), "criteria keys unchanged");
 assert(matchBlock(rules, "function voteEventShape(") === matchBlock(previous, "function voteEventShape("), "vote shape unchanged");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.107";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.108";'), "service worker version");
 assert(sw.includes('"./vote-builder.js"') && sw.includes('"./vote-events-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
