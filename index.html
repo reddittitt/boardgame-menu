@@ -6000,7 +6000,6 @@
     "Aeon Trespass: Odyssey",
     "Air, Land & Sea: Critters at War",
     "Altera",
-    "Ankh: Gods of Egypt",
     "Annulet",
     "Archduke",
     "The Architects of Amytis",
@@ -6036,7 +6035,6 @@
     "Critters at War: Flies, Lies & Supplies",
     "Cubeo",
     "Cult Following",
-    "Cyclades",
     "Decrypto",
     "Deep Regrets",
     "Dice of Pirates",
@@ -10690,29 +10688,7 @@
       },
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=469367",
       "rulesStatus": "pending"
-    },
-    "ankh-gods-of-egypt": {
-      "bggTime": {
-        "min": 90,
-        "max": 90
-      },
-      "bggId": "285967",
-      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=285967",
-      "cover": "covers/ankh-gods-of-egypt.webp",
-      "players": "2–5",
-      "time": "90",
-      "year": "2021",
-      "weight": 3.13,
-      "bggRating": 7.71,
-      "bggRank": 258,
-      "playerPoll": {
-        "best": "2, 4",
-        "recommended": "2–5"
-      },
-      "rulesStatus": "pending",
-      "unowned": true
-    },
-    "annulet": {
+    },    "annulet": {
       "bggTime": {
         "min": 30,
         "max": 60
@@ -23069,29 +23045,7 @@
       },
       "rulesStatus": "pending",
       "unowned": true
-    },
-    "cyclades": {
-      "bggTime": {
-        "min": 60,
-        "max": 90
-      },
-      "bggId": "54998",
-      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=54998",
-      "cover": "covers/cyclades.webp",
-      "players": "2–5",
-      "time": "60–90",
-      "year": "2009",
-      "weight": 2.82,
-      "bggRating": 7.48,
-      "bggRank": 277,
-      "playerPoll": {
-        "best": "4–5",
-        "recommended": "3–5"
-      },
-      "rulesStatus": "pending",
-      "unowned": true
-    },
-    "cult-following": {
+    },    "cult-following": {
       "bggTime": {
         "min": 15,
         "max": 30
@@ -195053,7 +195007,7 @@
     return lookup;
   }
   function tonightMatches(game, picks) {
-    if (!game) return false;
+    if (!game || game.unowned === true) return false;
     if (picks.players && !countIncluded(playerSpan(game.players), picks.players)) return false;
     if (picks.time && !timeHits(playMinutes(game, parseInt(picks.players, 10) || 0), picks.time)) return false;
     var weights = tonightWeights(picks.weight);
@@ -201987,7 +201941,7 @@
     var prefix = [];
     var rest = [];
     Object.keys(DATA).forEach(function (slug) {
-      if (!DATA[slug]) return;
+      if (!DATA[slug] || DATA[slug].unowned === true) return;
       var name = String(DATA[slug].name || slug);
       var at = bagNameFold(name).indexOf(key);
       if (at < 0) return;
@@ -202115,7 +202069,7 @@
     }
     function commitAdd(input, slug) {
       var id = input.getAttribute("data-bag-add-to") || "";
-      if (!isBagId(id) || !DATA[slug]) return;
+      if (!isBagId(id) || !DATA[slug] || DATA[slug].unowned === true) return;
       setGameBag(slug, id);
       renderBags(input.id);
     }
@@ -202370,8 +202324,8 @@
     return 6;
   }
   function bagGameFits(game, filter) {
+    if (!game || game.unowned === true) return false;
     if (!filter || (!filter.players && !filter.time)) return true;
-    if (!game) return false;
     if (filter.players) {
       var span = playerSpan(game.players);
       if (!span) return false;
@@ -204183,6 +204137,14 @@
     var sub = bits.join(" \u2022 ");
     var blurb = pickBlurbText(g);
     var unowned = g.unowned === true;
+    var mechanic = g && g.picker && g.picker.mechanic ? String(g.picker.mechanic).trim() : "";
+    var tagRow = "";
+    if (!unowned || mechanic) {
+      tagRow = '<span class="pick-meta pick-tags">' + pickMetaHtml([unowned ? mechanic : pickMechanicSlot(g)]) + "</span>";
+    }
+    var ratingParts = unowned
+      ? [listsBggRatingSlot(g), pickCountSlot(g)].filter(function (part) { return part.indexOf("\u2014") === -1; })
+      : [listsBggRatingSlot(g), listsMyRatingSlot(g), pickCountSlot(g)];
     var card = (
       '<a class="card fade-in" draggable="false" href="' + gamePath(g.slug) + '" title="' + escapeHtml(g.name) + '">' +
         '<div class="thumb">' +
@@ -204196,8 +204158,8 @@
         "</div>" +
         '<div class="list-picker">' +
           (blurb ? '<span class="pick-blurb">' + escapeHtml(blurb) + "</span>" : "") +
-          '<span class="pick-meta pick-tags">' + pickMetaHtml([pickMechanicSlot(g)]) + "</span>" +
-          '<span class="pick-meta pick-ratings">' + pickMetaHtml([listsBggRatingSlot(g), listsMyRatingSlot(g), pickCountSlot(g)]) + "</span>" +
+          tagRow +
+          (ratingParts.length ? '<span class="pick-meta pick-ratings">' + pickMetaHtml(ratingParts) + "</span>" : "") +
         "</div>" +
       "</a>"
     );

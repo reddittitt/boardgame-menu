@@ -506,7 +506,7 @@ async function ratingCatalog(page) {
     if (override) game.myRating = override.rating;
     game.lookupId = override && override.bggId ? override.bggId : (game.bggId ? String(game.bggId) : "");
     return game;
-  });
+  }).filter((game) => game.unowned !== true);
   function groupAverage(game) {
     const id = game.lookupId;
     if (!id) return null;

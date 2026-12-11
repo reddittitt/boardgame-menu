@@ -23,6 +23,9 @@ function slugify(value) {
     .replace(/(^-|-$)/g, "");
 }
 
+const twoPlayerTotal = JSON.parse(fs.readFileSync(path.join(root, "data", "lists.json"), "utf8"))
+  .categories.find((item) => item.id === "two-player").counts.total;
+
 function ratingOrder() {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const lists = JSON.parse(fs.readFileSync(path.join(root, "data", "lists.json"), "utf8"));
@@ -117,11 +120,11 @@ test("two-player list shows a from price without changing order", async ({ page 
   const banned = watchStores(page);
   const errors = watchConsole(page);
   const expected = ratingOrder();
-  expect(expected).toHaveLength(39);
+  expect(expected).toHaveLength(twoPlayerTotal);
   const pending = page.waitForResponse((res) => res.url().includes("/data/where-to-buy.json") && res.ok());
   await page.goto("/#/lists/two-player?sort=rating");
   await pending;
-  await expect(page.locator("#search-count")).toHaveText("39 games");
+  await expect(page.locator("#search-count")).toHaveText(twoPlayerTotal + " games");
   await expect(page).toHaveURL(/#\/lists\/two-player\?sort=rating/);
   expect(await cardSlugs(page)).toEqual(expected);
   await expect(page.locator("#game-grid a.card a")).toHaveCount(0);
@@ -165,7 +168,7 @@ test("two-player list shows a from price without changing order", async ({ page 
 
   await page.locator("#lists-sort").selectOption("name");
   await expect(page).toHaveURL(/sort=name/);
-  await expect(page.locator("#game-grid .list-game")).toHaveCount(39);
+  await expect(page.locator("#game-grid .list-game")).toHaveCount(twoPlayerTotal);
   await expect(page.locator('a.card[href="/game/azul/"] .wtb-from')).toHaveText("From $31.99 \u00b7 Where to buy");
   await expect(page.locator('a.card[href="/game/chess/"] .wtb-from')).toHaveCount(0);
   expect(banned).toEqual([]);
@@ -182,8 +185,8 @@ test("a failed price file leaves the list unchanged", async ({ page }) => {
     };
   });
   await page.goto("/#/lists/two-player?sort=rating");
-  await expect(page.locator("#search-count")).toHaveText("39 games");
-  await expect(page.locator("#game-grid .list-game")).toHaveCount(39);
+  await expect(page.locator("#search-count")).toHaveText(twoPlayerTotal + " games");
+  await expect(page.locator("#game-grid .list-game")).toHaveCount(twoPlayerTotal);
   await page.evaluate(() => new Promise((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   }));

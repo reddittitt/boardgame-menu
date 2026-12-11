@@ -150,7 +150,7 @@ async function catalogSample(page) {
       const slug = String(name).toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       const game = raw.enrich[slug] || {};
       const id = Number(game.bggId);
-      if (!id || id === 13) return;
+      if (!id || id === 13 || game.unowned === true) return;
       rows.push({ bggId: id, name: name });
     });
     const catanSlug = "catan";

@@ -671,6 +671,18 @@ test("free carry is a third location and old bag data still loads", async functi
   await expect(page.locator(".bag-card--small a.bag-game-link")).toHaveText("Azul");
 });
 
+test("add-game search skips games that are not in a collection", async function ({ page }) {
+  await unlock(page);
+  await page.goto("/#/bags");
+  const input = page.locator("#bag-add-big");
+  await input.fill("Barony");
+  await expect(page.locator("#bag-add-list-big .bag-add-option")).toHaveCount(0);
+  await input.fill("Captain Flip");
+  await expect(page.locator("#bag-add-list-big .bag-add-option")).toHaveCount(0);
+  await input.fill("Wingspan");
+  await expect(page.locator("#bag-add-list-big").getByRole("option", { name: "Wingspan", exact: true })).toBeVisible();
+});
+
 test("typing a game name adds it and moves it when it is already packed", async function ({ page }) {
   await unlock(page);
   await page.goto("/#/bags");

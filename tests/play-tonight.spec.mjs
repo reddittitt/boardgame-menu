@@ -100,6 +100,33 @@ test("home suggests about five games and each opens its page", async function ({
   await expect(page.locator("h2.title")).toHaveText(name);
 });
 
+test("play tonight does not suggest a game that is not in a collection", async function ({ page }) {
+  await page.goto("/#/");
+  const unowned = await page.evaluate(function () {
+    const raw = JSON.parse(document.getElementById("games-json").textContent);
+    function slugify(value) {
+      return String(value || "").toLowerCase().replace(/[:'"]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+    return raw.names.map(slugify).filter(function (slug) {
+      return raw.enrich[slug] && raw.enrich[slug].unowned === true;
+    });
+  });
+  expect(unowned.length).toBeGreaterThan(0);
+  const tonight = await openTonight(page);
+  await tonight.getByRole("button", { name: "Tonight, 2 players", exact: true }).click();
+  await tonight.getByRole("button", { name: "Tonight, under 30 minutes", exact: true }).click();
+  await expect(page.locator("#play-tonight-list a")).toHaveCount(5);
+  for (let i = 0; i < 20; i += 1) {
+    const slugs = await slugsOf(page, "#play-tonight-list a");
+    expect(slugs.filter(function (slug) { return unowned.indexOf(slug) !== -1; })).toEqual([]);
+    await page.locator("#play-tonight-shuffle").click();
+  }
+  const fitting = await page.evaluate(function (list) {
+    return list.filter(function (slug) { return window.BGQuickPlayTonight.fits(slug); });
+  }, unowned);
+  expect(fitting).toEqual([]);
+});
+
 test("game night uses the same five-game shuffle", async function ({ page }) {
   await page.goto("/#/night");
   await expect(page.locator("#gn-picks-note")).toHaveText("Pick a player count and a time.");

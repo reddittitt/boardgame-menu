@@ -39,7 +39,7 @@ function catalogGames() {
     }
     game.owners = PEOPLE.filter(function (person) { return gathered.includes(person); });
     return game;
-  });
+  }).filter(function (game) { return game.unowned !== true; });
 }
 
 const games = catalogGames();

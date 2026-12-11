@@ -351,7 +351,7 @@ test("lists routes, unknown ids, reload, and browser history", async ({ page }) 
 test("category pages list the json games", async ({ page }) => {
   await page.goto("/#/lists/travel");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("91 games");
+  await expect(page.locator("#search-count")).toHaveText("85 games");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
   await page.goto("/#/lists/family");
   await waitForList(page);
@@ -376,7 +376,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   }, marker);
   await page.goto("/#/lists/travel");
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("91 games");
+  await expect(page.locator("#search-count")).toHaveText("85 games");
   expect(await page.evaluate(() => sessionStorage.getItem("bgq_filters"))).toBe(marker);
 
   async function expectFilter(id, picks, view) {
@@ -396,7 +396,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   await expectFilter("travel", { players: "2", best: true });
   await page.locator("#catalog-clear").click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("91 games");
+  await expect(page.locator("#search-count")).toHaveText("85 games");
   expect(await cardSlugs(page)).toEqual(sortedSlugs("travel", "my", {}, "all"));
 
   await openFilters(page);
@@ -431,7 +431,7 @@ test("category filters stay in the url and off bgq_filters", async ({ page }) =>
   expect(await cardSlugs(page)).toEqual(mine);
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
-  await expect(page.locator("#search-count")).toHaveText("83 games");
+  await expect(page.locator("#search-count")).toHaveText("75 games");
 
   const url = page.url();
   await page.reload();
@@ -627,7 +627,8 @@ test("category rows show the picker description and keep list notes", async ({ p
   await expect(hive.locator(".pick-ratings")).toHaveText(listsRatingsText(hiveGame));
   await expect(hive.locator(".list-note").first()).toContainText("Hive Pocket");
 
-  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(34);
+  const travelBlurbs = category("travel").games.filter((entry) => pickBlurbText(games[entry.slug])).length;
+  await expect(page.locator("#game-grid .pick-blurb")).toHaveCount(travelBlurbs);
   async function descriptionOverflow() {
     return page.evaluate(() => {
       const nodes = document.querySelectorAll("#game-grid .pick-blurb, #game-grid .pick-meta");
@@ -753,9 +754,11 @@ test("unowned list cards open a real game page without teach content", async ({ 
   const card = page.locator("#game-grid .list-game").filter({ hasText: "Palm Island" });
   await expect(card).toHaveCount(1);
   await expect(card.locator(".list-unowned")).toHaveText("Not in a collection");
+  await expect(card.locator(".pick-tags")).toHaveCount(0);
+  await expect(card).not.toContainText("My rating");
   await expect(card.locator(".list-note a")).toHaveCount(1);
   await expect(card.locator("a.card")).toHaveAttribute("href", /\/game\/palm-island\/?$/);
-  await expect(page.locator("#search-count")).toHaveText("1 of 91 games");
+  await expect(page.locator("#search-count")).toHaveText("1 of 85 games");
   if (testInfo.project.name === "phone") {
     fs.mkdirSync(ARTIFACTS, { recursive: true });
     for (const theme of ["classic", "dark", "darkwood", "neongrid"]) {
@@ -784,4 +787,48 @@ test("unowned list cards open a real game page without teach content", async ({ 
   await page.locator("#search").fill("Palm Island");
   await expect(page.locator("#game-grid")).toContainText("No games match");
   await expect(page.locator("#game-grid a.card")).toHaveCount(0);
+});
+
+test("unowned co-op and party cards show the marker without empty picker fields", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const shots = [
+    ["co-op", "The Gang", "lists-unowned-coop-390"],
+    ["party", "Decrypto", "lists-unowned-party-390"]
+  ];
+  for (const [id, name, file] of shots) {
+    await page.goto("/#/lists/" + id);
+    await waitForList(page);
+    await page.locator("#search").fill(name);
+    const card = page.locator("#game-grid .list-game").filter({ hasText: name });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator(".list-unowned")).toHaveText("Not in a collection");
+    await expect(card.locator(".list-note a")).toHaveCount(1);
+    await expect(card.locator(".pick-tags")).toHaveCount(0);
+    await expect(card).not.toContainText("My rating");
+    await expect(card.locator(".pick-ratings")).toContainText("BGG rating");
+    await expect(card.locator(".pick-ratings")).toContainText("Players");
+    if (testInfo.project.name !== "phone") continue;
+    fs.mkdirSync(ARTIFACTS, { recursive: true });
+    for (const theme of ["classic", "darkwood"]) {
+      await page.evaluate((value) => {
+        document.documentElement.setAttribute("data-theme", value);
+        try { localStorage.setItem("theme", value); } catch (err) {}
+      }, theme);
+      const shot = page.locator("#game-grid .list-game").filter({ hasText: name });
+      await expect(shot.locator(".list-unowned")).toBeVisible();
+      await shot.locator("a.card").evaluate((el) => new Promise((resolve) => {
+        const finish = () => requestAnimationFrame(() => requestAnimationFrame(resolve));
+        if (parseFloat(getComputedStyle(el).opacity) > 0.9) finish();
+        else {
+          el.addEventListener("animationend", finish, { once: true });
+          setTimeout(finish, 500);
+        }
+      }));
+      await shot.locator(".list-unowned").evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const label = theme === "classic" ? "light" : theme;
+      const target = path.join(ARTIFACTS, file + "-" + label + ".png");
+      await page.screenshot({ path: target, animations: "disabled" });
+      expect(fs.statSync(target).size).toBeGreaterThan(40000);
+    }
+  }
 });

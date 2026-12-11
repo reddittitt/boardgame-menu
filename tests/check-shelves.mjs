@@ -24,7 +24,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const OWNERS_HASH = "abc5d855aafd9e1146dc04913a0f7aa82c62353831f3bd4f98c35e825d4d0801";
+const OWNERS_HASH = "fdd2f24d8a37965a2c19f783de5d94791085d88a8ae5ca83e72543c0b771cdf5";
 const RAW_OWNERS_HASH = "2b5902dff2ea93ee05c3a547682fbfdae140014dcf55a68e8923030ae094c0e5";
 
 function assert(cond, message) {
@@ -193,9 +193,9 @@ for (const name of json.names) {
   ids.add(id);
   games.push(game);
 }
-assert(json.names.length === 862, "catalog size " + json.names.length);
-assert(ids.size === 862, "unique ids " + ids.size);
-assert(Object.keys(json.enrich).length === 862, "enrich size");
+assert(json.names.length === 860, "catalog size " + json.names.length);
+assert(ids.size === 860, "unique ids " + ids.size);
+assert(Object.keys(json.enrich).length === 860, "enrich size");
 
 const ownersMap = {};
 games.forEach(function (game) { ownersMap[game.slug] = game.owners; });

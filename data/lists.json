@@ -354,8 +354,8 @@
     "TTOH"
    ],
    "counts": {
-    "total": 91,
-    "named": 74,
+    "total": 85,
+    "named": 68,
     "similar": 1,
     "criteria": 16
    },
@@ -402,15 +402,6 @@
      "lists": [
       {
        "source": "BGH-SMALL"
-      }
-     ]
-    },
-    {
-     "slug": "ark-nova",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     },
@@ -529,15 +520,6 @@
     },
     {
      "slug": "dorfromantik-the-board-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "el-grande",
      "basis": "named",
      "lists": [
       {
@@ -701,15 +683,6 @@
      ]
     },
     {
-     "slug": "iki",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "inheritors",
      "basis": "named",
      "lists": [
@@ -804,15 +777,6 @@
     {
      "slug": "monopoly-deal",
      "basis": "criteria"
-    },
-    {
-     "slug": "moon",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "my-gold-mine",
@@ -1149,29 +1113,11 @@
      ]
     },
     {
-     "slug": "undaunted-stalingrad",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "unsurmountable",
      "basis": "named",
      "lists": [
       {
        "source": "ACT-SMALL"
-      }
-     ]
-    },
-    {
-     "slug": "war-of-the-ring-the-card-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     }
@@ -1432,8 +1378,8 @@
     "SUSD-GG25"
    ],
    "counts": {
-    "total": 83,
-    "named": 70,
+    "total": 75,
+    "named": 62,
     "similar": 1,
     "criteria": 12
    },
@@ -1608,15 +1554,6 @@
      ]
     },
     {
-     "slug": "el-grande",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "everdell-duo",
      "basis": "named",
      "lists": [
@@ -1649,15 +1586,6 @@
      "lists": [
       {
        "source": "RAHDO-COUPLES"
-      }
-     ]
-    },
-    {
-     "slug": "for-sale",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     },
@@ -1857,15 +1785,6 @@
      ]
     },
     {
-     "slug": "my-gold-mine",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "nimalia",
      "basis": "named",
      "lists": [
@@ -1962,15 +1881,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "scout",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
      "basis": "named",
      "lists": [
@@ -2005,15 +1915,6 @@
     },
     {
      "slug": "spots",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "startups",
      "basis": "named",
      "lists": [
       {
@@ -2154,24 +2055,6 @@
      ]
     },
     {
-     "slug": "trio",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "undaunted-stalingrad",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "war-of-the-ring-the-card-game",
      "basis": "named",
      "lists": [
@@ -2195,15 +2078,6 @@
       },
       {
        "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
-     "slug": "wizard",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
       }
      ]
     },
@@ -2235,75 +2109,18 @@
     "SUSD-GFT"
    ],
    "counts": {
-    "total": 80,
-    "named": 67,
+    "total": 39,
+    "named": 26,
     "similar": 0,
     "criteria": 13
    },
    "games": [
-    {
-     "slug": "7-wonders-architects",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
     {
      "slug": "aeon-trespass-odyssey",
      "basis": "named",
      "lists": [
       {
        "source": "BGH-COOPJT"
-      }
-     ]
-    },
-    {
-     "slug": "agent-avenue",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-SETUP"
-      },
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "arboretum",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
-     "slug": "azul",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
-     "slug": "bad-company",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
-     "slug": "bohnanza",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
       }
      ]
     },
@@ -2337,69 +2154,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "carcassonne",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      },
-      {
-       "source": "ACT-GATEWAY"
-      },
-      {
-       "source": "ACT-NORULES"
-      }
-     ]
-    },
-    {
-     "slug": "cartographers",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
-     "slug": "cascadia",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      },
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
-     "slug": "catan",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "catch-sketch",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "celestia",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
      "slug": "chronicles-of-crime",
      "basis": "named",
      "lists": [
@@ -2415,35 +2169,8 @@
      ]
     },
     {
-     "slug": "clank-a-deck-building-adventure",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
      "slug": "cozy-stickerville",
      "basis": "criteria"
-    },
-    {
-     "slug": "diamant",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-NORULES"
-      }
-     ]
-    },
-    {
-     "slug": "dune-imperium",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
     },
     {
      "slug": "dungeon-fighter",
@@ -2491,29 +2218,11 @@
      ]
     },
     {
-     "slug": "fugitive",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
      "slug": "hanabi",
      "basis": "criteria"
     },
     {
      "slug": "horrified",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "icecool",
      "basis": "named",
      "lists": [
       {
@@ -2535,42 +2244,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "king-of-tokyo",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "klask",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "lost-cities",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
-     "slug": "love-letter",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
      "slug": "magic-maze",
      "basis": "named",
      "lists": [
@@ -2582,24 +2255,6 @@
     {
      "slug": "magic-maze-pocket",
      "basis": "criteria"
-    },
-    {
-     "slug": "match-of-the-century",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
-     "slug": "memoir-44",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
     },
     {
      "slug": "menara",
@@ -2632,27 +2287,6 @@
      ]
     },
     {
-     "slug": "moon-colony-bloodbath",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "my-farm-shop",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      },
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
      "slug": "mysterium",
      "basis": "named",
      "lists": [
@@ -2664,30 +2298,6 @@
       },
       {
        "source": "BGH-COOPJT"
-      }
-     ]
-    },
-    {
-     "slug": "on-tour",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      },
-      {
-       "source": "ACT-GATEWAY"
-      },
-      {
-       "source": "ACT-NORULES"
-      }
-     ]
-    },
-    {
-     "slug": "onitama",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
       }
      ]
     },
@@ -2704,24 +2314,6 @@
      ]
     },
     {
-     "slug": "parks",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
-     "slug": "patchwork",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
      "slug": "project-elite",
      "basis": "named",
      "lists": [
@@ -2731,32 +2323,8 @@
      ]
     },
     {
-     "slug": "qe",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
      "slug": "ravine",
      "basis": "criteria"
-    },
-    {
-     "slug": "sagrada",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      },
-      {
-       "source": "ACT-GATEWAY"
-      },
-      {
-       "source": "ACT-NORULES"
-      }
-     ]
     },
     {
      "slug": "sail",
@@ -2778,38 +2346,11 @@
      ]
     },
     {
-     "slug": "space-base",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "spicy",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
      "slug": "spirit-island",
      "basis": "named",
      "lists": [
       {
        "source": "BGH-COOPJT"
-      }
-     ]
-    },
-    {
-     "slug": "survive-escape-from-atlantis",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
       }
      ]
     },
@@ -2867,56 +2408,11 @@
      ]
     },
     {
-     "slug": "the-quacks-of-quedlinburg",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "the-resistance",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
-      }
-     ]
-    },
-    {
      "slug": "the-two-towers-trick-taking-game",
      "basis": "named",
      "lists": [
       {
        "source": "SUSD-GFT"
-      }
-     ]
-    },
-    {
-     "slug": "the-vale-of-eternity",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "thunder-road",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
-    },
-    {
-     "slug": "ticket-to-ride",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-GATEWAY"
       }
      ]
     },
@@ -2929,26 +2425,8 @@
      "basis": "criteria"
     },
     {
-     "slug": "watergate",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "ACT-COUPLESG"
-      }
-     ]
-    },
-    {
      "slug": "winnie-the-pooh-serious-detective",
      "basis": "criteria"
-    },
-    {
-     "slug": "wondrous-creatures",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
     }
    ]
   },
@@ -3293,8 +2771,8 @@
     "SUSD-XMAS23"
    ],
    "counts": {
-    "total": 49,
-    "named": 27,
+    "total": 41,
+    "named": 19,
     "similar": 0,
     "criteria": 22
    },
@@ -3305,24 +2783,6 @@
      "lists": [
       {
        "source": "DT-SIX"
-      }
-     ]
-    },
-    {
-     "slug": "agent-avenue",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
-     "slug": "ankh-gods-of-egypt",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-5P"
       }
      ]
     },
@@ -3382,15 +2842,6 @@
      ]
     },
     {
-     "slug": "cosmic-encounter",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-5P"
-      }
-     ]
-    },
-    {
      "slug": "coup",
      "basis": "named",
      "lists": [
@@ -3402,15 +2853,6 @@
     {
      "slug": "cover-your-assets",
      "basis": "criteria"
-    },
-    {
-     "slug": "cyclades",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-5P"
-      }
-     ]
     },
     {
      "slug": "decrypto",
@@ -3433,15 +2875,6 @@
     {
      "slug": "five-crowns",
      "basis": "criteria"
-    },
-    {
-     "slug": "flamme-rouge",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
     },
     {
      "slug": "for-sale",
@@ -3559,33 +2992,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "tag-team",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
-     "slug": "the-fellowship-of-the-ring-trick-taking-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
-     "slug": "the-quacks-of-quedlinburg",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-XMAS23"
-      }
-     ]
-    },
-    {
      "slug": "things-in-rings",
      "basis": "named",
      "lists": [
@@ -3649,8 +3055,8 @@
     "SUSD-XMAS23"
    ],
    "counts": {
-    "total": 55,
-    "named": 53,
+    "total": 53,
+    "named": 51,
     "similar": 2,
     "criteria": 0
    },
@@ -3854,15 +3260,6 @@
      "lists": [
       {
        "source": "ACT-NORULES"
-      }
-     ]
-    },
-    {
-     "slug": "dune-imperium",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
       }
      ]
     },
@@ -4186,15 +3583,6 @@
        "source": "SUSD-XMAS23"
       }
      ]
-    },
-    {
-     "slug": "wondrous-creatures",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "BGH-START"
-      }
-     ]
     }
    ]
   },
@@ -4212,8 +3600,8 @@
     "SUSD-GG23"
    ],
    "counts": {
-    "total": 69,
-    "named": 50,
+    "total": 60,
+    "named": 41,
     "similar": 0,
     "criteria": 19
    },
@@ -4253,15 +3641,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "ark-nova",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "bohnanza",
      "basis": "named",
      "lists": [
@@ -4280,15 +3659,6 @@
      "lists": [
       {
        "source": "ACT-SMALL"
-      }
-     ]
-    },
-    {
-     "slug": "cascadia",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     },
@@ -4319,26 +3689,8 @@
      ]
     },
     {
-     "slug": "dorfromantik-the-board-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "dutch-blitz",
      "basis": "criteria"
-    },
-    {
-     "slug": "el-grande",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "flip-7",
@@ -4403,29 +3755,11 @@
      "basis": "criteria"
     },
     {
-     "slug": "heat-pedal-to-the-metal",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "high-society",
      "basis": "named",
      "lists": [
       {
        "source": "ACT-SMALL"
-      }
-     ]
-    },
-    {
-     "slug": "iki",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     },
@@ -4498,15 +3832,6 @@
     {
      "slug": "monopoly-deal",
      "basis": "criteria"
-    },
-    {
-     "slug": "moon",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "my-gold-mine",
@@ -4732,15 +4057,6 @@
      ]
     },
     {
-     "slug": "undaunted-stalingrad",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "unicorn-glitterluck-cloud-stacking",
      "basis": "criteria"
     },
@@ -4750,15 +4066,6 @@
      "lists": [
       {
        "source": "ACT-SMALL"
-      }
-     ]
-    },
-    {
-     "slug": "war-of-the-ring-the-card-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
       }
      ]
     }
@@ -4780,8 +4087,8 @@
     "SUSD-GG25"
    ],
    "counts": {
-    "total": 60,
-    "named": 47,
+    "total": 42,
+    "named": 29,
     "similar": 0,
     "criteria": 13
    },
@@ -4805,15 +4112,6 @@
      "lists": [
       {
        "source": "DT-ECON"
-      }
-     ]
-    },
-    {
-     "slug": "agent-avenue",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
       }
      ]
     },
@@ -4850,15 +4148,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "cascadia",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "chess",
      "basis": "criteria"
     },
@@ -4874,15 +4163,6 @@
     {
      "slug": "container",
      "basis": "criteria"
-    },
-    {
-     "slug": "dorfromantik-the-board-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "dune-imperium",
@@ -4943,24 +4223,6 @@
      ]
     },
     {
-     "slug": "flamme-rouge",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
-     "slug": "for-sale",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "great-western-trail",
      "basis": "named",
      "lists": [
@@ -4995,15 +4257,6 @@
      "basis": "criteria"
     },
     {
-     "slug": "mindbug-first-contact",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "moon",
      "basis": "named",
      "lists": [
@@ -5015,15 +4268,6 @@
     {
      "slug": "moonrakers-titan-edition",
      "basis": "criteria"
-    },
-    {
-     "slug": "my-gold-mine",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "oath",
@@ -5074,15 +4318,6 @@
      ]
     },
     {
-     "slug": "scout",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
      "slug": "scythe",
      "basis": "named",
      "lists": [
@@ -5097,51 +4332,6 @@
      "lists": [
       {
        "source": "BGH-EURO26"
-      }
-     ]
-    },
-    {
-     "slug": "splendor-duel",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "spots",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "startups",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "stomp-the-plank",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "tag-team",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
       }
      ]
     },
@@ -5183,44 +4373,8 @@
      ]
     },
     {
-     "slug": "the-fellowship-of-the-ring-trick-taking-game",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
      "slug": "the-old-kings-crown",
      "basis": "criteria"
-    },
-    {
-     "slug": "things-in-rings",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
-      }
-     ]
-    },
-    {
-     "slug": "trek-12-himalaya",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
-    },
-    {
-     "slug": "trio",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG23"
-      }
-     ]
     },
     {
      "slug": "undaunted-stalingrad",
@@ -5255,15 +4409,6 @@
      "lists": [
       {
        "source": "BGH-RESMGMT"
-      }
-     ]
-    },
-    {
-     "slug": "wizard",
-     "basis": "named",
-     "lists": [
-      {
-       "source": "SUSD-GG25"
       }
      ]
     },
