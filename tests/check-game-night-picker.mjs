@@ -213,7 +213,7 @@ const vacationOwned = Object.keys(games).filter(function (slug) {
   return games[slug].owners.includes("Cody") && excludeSlugs.indexOf(slug) === -1;
 });
 assert(vacationCount === vacationOwned.length, "vacationAllowSlug drifted " + vacationCount + " vs " + vacationOwned.length);
-assert(vacationCount === 168, "vacation pool " + vacationCount);
+assert(vacationCount === 169, "vacation pool " + vacationCount);
 assert(api.vacationAllowSlug("spot-it") === false, "Spot it stays off the vacation list");
 assert(api.vacationAllowSlug("pandemic") === true, "Pandemic stays on the vacation list");
 assert(api.vacationAllowSlug("catan") === true, "Catan stays on the vacation list");
@@ -261,7 +261,7 @@ pooled.forEach(function (game) {
   assert(minutes && minutes.max <= 60, game.slug + " time");
 });
 
-["codenames", "just-one", "azul", "ticket-to-ride"].forEach(function (slug) {
+["codenames", "just-one", "so-clover", "blank-slate", "azul", "ticket-to-ride"].forEach(function (slug) {
   assert(api.pickEventPool(games[slug], cfg) === true, slug + " should be in the pool");
 });
 nightExclude.forEach(function (slug) {
@@ -270,7 +270,7 @@ nightExclude.forEach(function (slug) {
   assert(api.pickEventPool(game, cfg) === false, slug + " is still in the game night pool");
   assert(!pooled.some(function (row) { return row.slug === slug; }), slug + " was counted in the pool");
 });
-assert(pooled.length === 74, "game night pool " + pooled.length);
+assert(pooled.length === 75, "game night pool " + pooled.length);
 ["catan", "jaipur", "brass-pittsburgh", "growing-grounds", "radlands", "gloomhaven"].forEach(function (slug) {
   assert(games[slug], "missing fixture " + slug);
   assert(api.pickEventPool(games[slug], cfg) === false, slug + " should be out of the pool");
