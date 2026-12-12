@@ -170,11 +170,11 @@ assert(shape.includes("d.players.size() <= 12") && shape.includes("d.updatedAt =
 assert(shape.includes("d.createdBy == request.auth.uid"), "author field");
 assert(!/email|username|claim/i.test(shape), "shape has no address, username, or claim field");
 assert(rules.includes("match /{document=**}") && rules.trim().endsWith("}"), "deny by default remains");
-assert(rules.includes("v.108 (VERSION 2026.11.21.108)"), "rules header");
+assert(rules.includes("v.109 (VERSION 2026.11.21.109)"), "rules header");
 assert(!/firebase\.storage|\bFunctions\b|cloud\.storage/i.test(rules), "no extra Firebase products");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.108";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.109";'), "service worker version");
 assert(!sw.includes("2026.11.21.106"), "service worker is not still on 106");
 assert(sw.includes('"./plays.js"') && sw.includes('"./plays-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');

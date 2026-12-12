@@ -109,9 +109,9 @@ assert(!!excludeBlock, "vacation exclude constant");
 const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
 
 const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
-assert(eligible.length === 168, "eligible " + eligible.length);
+assert(eligible.length === 169, "eligible " + eligible.length);
 const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
-assert(withDesc.length === 168, "desc count " + withDesc.length);
+assert(withDesc.length === 169, "desc count " + withDesc.length);
 const eligibleSlugs = new Set(eligible.map((game) => game.slug));
 for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
 
@@ -212,7 +212,8 @@ for (const slug of slugs) {
   const radlandsMenu = slug === "radlands";
   const tmntSourced = slug === "unmatched-adventures-teenage-mutant-ninja-turtles";
   const infamousStats = slug === "an-infamous-traffic-second-edition";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu) {
+  const blankSlate = slug === "blank-slate";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -227,6 +228,20 @@ for (const slug of slugs) {
   if (entry && entry.unowned === true && !oldEntry) {
     assert(!entry.picker && !entry.teachingScript && entry.mine !== true && entry.group !== true, slug + " unowned shape");
     assert(entry.bggId && entry.year && entry.cover && entry.rulesStatus === "pending", slug + " unowned facts");
+    continue;
+  }
+  if (blankSlate) {
+    assert(!oldEntry && !!entry, "blank slate enrich");
+    assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "254188", "blank slate row");
+    assert(entry.year === "2018" && entry.players === "3–8" && entry.time === "20–35", "blank slate facts");
+    assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 35, "blank slate time");
+    assert(entry.weight === 1.03 && entry.bggRating === 6.62 && entry.bggRank === 3746, "blank slate stats");
+    assert(entry.playerPoll && entry.playerPoll.best === "6–8" && entry.playerPoll.recommended === "4–8", "blank slate poll");
+    assert(entry.picker && entry.picker.mechanic === "Deduction & guessing" && entry.picker.box === "3–8" && entry.picker.best === "6–8", "blank slate picker");
+    assert(entry.picker.kinds.join() === "party,word", "blank slate kinds");
+    assert(typeof entry.scoringSummary === "string" && entry.scoringSummary.includes("25") && entry.quickStart, "blank slate rules");
+    assert(String(entry.cover || "").includes("__itemrep/") && String(entry.cover).startsWith("https://cf.geekdo-images.com/"), "blank slate cover");
+    assert(!entry.rulebook, "blank slate has no rulebook file");
     continue;
   }
   if (!oldEntry || !entry) {
@@ -319,9 +334,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "107"].join(".");
-const currentVersion = ["2026", "11", "21", "108"].join(".");
-const currentEscaped = ["2026", "11", "21", "108"].join("\\.");
+const previousVersion = ["2026", "11", "21", "108"].join(".");
+const currentVersion = ["2026", "11", "21", "109"].join(".");
+const currentEscaped = ["2026", "11", "21", "109"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -341,9 +356,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "107"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "108"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .108");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .109");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

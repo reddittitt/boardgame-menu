@@ -85,7 +85,7 @@ const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("
 assert(baseScripts === 190, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
-assert(sw.includes('var VERSION = "2026.11.21.108";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.109";'), "service worker version");
 assert(sw.includes('"./teach-mode-core.mjs"'), "teach mode module is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

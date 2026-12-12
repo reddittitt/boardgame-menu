@@ -134,14 +134,14 @@ assert(shape.includes("hasOnly(['items', 'createdAt', 'updatedAt'])"), "loan fie
 assert(shape.includes("d.items is map") && shape.includes("d.items.size() <= 200"), "item cap");
 assert(shape.includes("d.updatedAt == request.time"), "updatedAt");
 assert(shape.includes("borrowerName") === false, "shape does not name each map value");
-assert(rules.includes("v.108 (VERSION 2026.11.21.108)"), "rules header");
+assert(rules.includes("v.109 (VERSION 2026.11.21.109)"), "rules header");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
 assert(!/firebase\.storage|\bFunctions\b|cloud\.storage/i.test(rules), "no extra Firebase products");
 const lastAt = rules.lastIndexOf("match /");
 assert(rules.slice(lastAt).startsWith("match /{document=**}"), "catch-all last");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.108";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.109";'), "service worker version");
 assert(!sw.includes("2026.11.21.107"), "service worker is not still on 107");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
