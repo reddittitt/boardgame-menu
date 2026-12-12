@@ -6102,6 +6102,7 @@
     "Castle Combo",
     "The Castles of Burgundy: The Dice Game",
     "Catan",
+    "Catan: On the Road",
     "Catch Sketch",
     "Catch the Moon",
     "Caylus 1303",
@@ -20316,6 +20317,309 @@
         "best": "4",
         "kinds": ["strategy"]
       }
+    },
+    "catan-on-the-road": {
+      "bggTime": {
+        "min": 15,
+        "max": 30
+      },
+      "bggId": "464675",
+      "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=464675",
+      "cover": "covers/catan-on-the-road.webp",
+      "players": "3–4",
+      "time": "15",
+      "year": "2026",
+      "mine": true,
+      "rulebook": "https://www.catan.com/sites/default/files/2026-02/CN3143%20CATAN%20%E2%80%93%20On%20the%20Road%20Rulebook_4Web.pdf",
+      "howToPlayVideo": {
+        "url": "https://www.youtube.com/watch?v=gZKm4ioun14",
+        "title": "CATAN: On The Road - How to Play",
+        "channel": "Cardboard Crash Course"
+      },
+      "picker": {
+        "blurb": "Draw resource cards, trade with the other players, and build from a shared row until someone reaches 7 victory points.",
+        "desc": "Players draw resources, trade with one other player, and build from a shared row of five cards. The first player with 7 visible victory points on their turn wins.",
+        "mechanic": "Racing",
+        "box": "3–4",
+        "best": null,
+        "kinds": ["card"]
+      },
+      "quickStart": {
+        "text": "A card game for 3 or 4. Be the first to 7 visible victory points on your turn.",
+        "bullets": [
+          {
+            "lead": "Building row",
+            "text": "Shuffle the building cards. Flip the top 5 into a face-up row in the center."
+          },
+          {
+            "lead": "Metropolis",
+            "text": "Put the 4 metropolis cards in a stack at the end of that row."
+          },
+          {
+            "lead": "Decks",
+            "text": "Shuffle the 61 resource cards and the 7 event cards into two facedown decks, within reach of everyone."
+          },
+          {
+            "lead": "Bonus cards",
+            "text": "Put Longest Route and Largest Army where everyone can reach them."
+          },
+          {
+            "lead": "Starting cards",
+            "text": "Deal each player 1 starting settlement, 1 starting road, and 1 player aid. Place the settlement and the road face up, then deal 2 resource cards as a starting hand."
+          },
+          {
+            "lead": "First player",
+            "text": "The player whose starting settlement says they are the starting player goes first."
+          }
+        ]
+      },
+      "setupByPlayerCount": {
+        "3": {
+          "bullets": [
+            {
+              "lead": "Starting settlements",
+              "text": "Shuffle 3 starting settlements. The card that says you are the starting player has to be one of them."
+            }
+          ]
+        },
+        "4": {
+          "bullets": [
+            {
+              "lead": "Starting settlements",
+              "text": "Shuffle all 4 starting settlements and deal 1 to each player."
+            }
+          ]
+        }
+      },
+      "startingResources": [
+        {
+          "lead": "Hand",
+          "text": "2 resource cards."
+        },
+        {
+          "lead": "In play",
+          "text": "1 starting road and 1 starting settlement, face up, plus a player aid."
+        }
+      ],
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "Building row",
+            "text": "For the first game, the five face-up cards should be a mix of the four building types: road, knight, settlement, and city."
+          },
+          {
+            "lead": "Metropolis",
+            "text": "Use the A side. All four A cards work the same way. The B side is for a later game, after you know those different effects."
+          }
+        ]
+      },
+      "turnStructure": {
+        "text": "Play clockwise from the starting player. A turn is a harvest, then an action. If you have not won, the player on your left begins their turn with the harvest.",
+        "bullets": [
+          {
+            "lead": "Harvest",
+            "text": "Each player draws 1 resource card, starting with the current player and going clockwise.",
+            "details": [
+              {
+                "lead": "Cities",
+                "text": "The current player draws 1 extra card for each visible city."
+              },
+              {
+                "lead": "Metropolis",
+                "text": "The current player draws 2 extra cards for each A metropolis, or 1 extra card for each B metropolis."
+              },
+              {
+                "lead": "Empty deck",
+                "text": "When the resource deck runs out, shuffle the discarded resource cards into a new deck."
+              }
+            ]
+          },
+          {
+            "lead": "Trade",
+            "text": "Once on your turn, you may trade with one other player. Say what you want and what you offer. That player then draws 1 resource card.",
+            "details": [
+              {
+                "text": "One trade with one player, no matter how many cards change hands. Other players may accept, counter, or propose."
+              },
+              {
+                "text": "You may not give cards away. That includes trading a resource for the same resource."
+              }
+            ]
+          },
+          {
+            "lead": "Build",
+            "text": "Spend resources to take any number of cards from the building row or the metropolis stack. The cost is printed on the card. Discard what you spend.",
+            "details": [
+              {
+                "lead": "Settlement cost",
+                "text": "The booklet's example pays 1 brick, 1 wood, 1 wool, and 1 wheat for a settlement."
+              },
+              {
+                "lead": "City",
+                "text": "A city covers a settlement. You need an uncovered settlement to build one."
+              },
+              {
+                "lead": "Metropolis",
+                "text": "A metropolis covers a city. You need an uncovered city, and you choose which unbuilt metropolis to take."
+              },
+              {
+                "lead": "Refill",
+                "text": "After you build a card and resolve any event, refill the row so it has 5 cards. If all 5 are the same card, shuffle them into the building deck and deal a new row of 5."
+              },
+              {
+                "lead": "Roads",
+                "text": "Once on your turn, while building, you may trade several cards of one resource for one other resource. 1 road is 4 for 1, 2 roads are 3 for 1, 3 roads are 2 for 1, and 4 or more roads are 1 for 1."
+              }
+            ]
+          },
+          {
+            "lead": "Event",
+            "text": "After you build a settlement, immediately draw and resolve one event card.",
+            "details": [
+              {
+                "lead": "Abundance",
+                "text": "Each player who does not have Longest Route or Largest Army draws 2 resource cards."
+              },
+              {
+                "lead": "Charity",
+                "text": "Each player with the most victory points gives 1 resource to a player with fewer. If everyone is tied, nothing happens."
+              },
+              {
+                "lead": "Robber",
+                "text": "A player holding more resource cards than 7, plus 1 for each of their knights, discards half of those cards, rounded down."
+              },
+              {
+                "lead": "Solstice",
+                "text": "Each player draws 1 resource card. Then shuffle all the event cards into a new event deck."
+              },
+              {
+                "lead": "Subsidy",
+                "text": "Each player draws 1 resource card for each uncovered settlement. A settlement under a city does not count."
+              }
+            ]
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Trade reward",
+            "text": "The player who trades with the current player draws 1 resource card."
+          },
+          {
+            "lead": "Harvest extras",
+            "text": "Only the current player draws extras, and only for visible cities and metropolises."
+          },
+          {
+            "lead": "B side",
+            "text": "Every B metropolis draws 1 extra card on your harvest and also does what is printed on that card."
+          }
+        ]
+      },
+      "endOfGame": [
+        {
+          "lead": "During your turn",
+          "text": "As soon as you have 7 or more visible victory points, the game ends and you win."
+        }
+      ],
+      "endGameScoring": [
+        {
+          "lead": "Settlement",
+          "text": "1 victory point. Place settlements next to each other."
+        },
+        {
+          "lead": "City",
+          "text": "2 victory points. It covers a settlement, and it draws 1 extra resource on your harvest while it is visible."
+        },
+        {
+          "lead": "Metropolis",
+          "text": "3 victory points. It covers a city. An A card draws 2 extra resources on your harvest. A B card draws 1, plus the effect printed on it."
+        },
+        {
+          "lead": "Longest Route",
+          "text": "2 victory points. The first player with 3 roads takes it. A player with more roads takes it at once."
+        },
+        {
+          "lead": "Largest Army",
+          "text": "2 victory points. The first player with 2 knights takes it. A player who builds more knights takes it at once."
+        },
+        {
+          "lead": "Knights",
+          "text": "Knights are not victory points. Each knight lets you hold 1 more resource card before a Robber makes you discard."
+        }
+      ],
+      "scoringSummary": "First to 7 or more visible victory points on your turn.\nSettlements 1, cities 2, metropolises 3.\nLongest Route and Largest Army are 2 each.",
+      "commonMistakes": [
+        {
+          "lead": "One trade",
+          "text": "You trade with only one player, and only once on your turn. You cannot give cards away or trade a resource for the same resource."
+        },
+        {
+          "lead": "Covered buildings",
+          "text": "A city needs an uncovered settlement. A metropolis needs an uncovered city."
+        },
+        {
+          "lead": "Road trade",
+          "text": "The resource substitution is once on your turn, and only while you are building. A fifth road does not beat 1 for 1."
+        },
+        {
+          "lead": "The row",
+          "text": "Five copies of the same building in the row go back into the deck, and you deal five new cards."
+        }
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You are racing to 7 visible victory points, and you earn them by building."
+          },
+          {
+            "lead": "Setup",
+            "text": "A row of 5 building cards, a metropolis stack, a resource deck, an event deck, and the two bonus cards. Each player starts with a settlement, a road, a player aid, and 2 resource cards. The starting-player settlement goes first."
+          },
+          {
+            "lead": "On your turn",
+            "text": "Everyone draws 1 resource, and you draw extras for your visible cities and metropolises. Then you may trade once with one other player, who draws a bonus resource, and you may build any cards you can pay for."
+          },
+          {
+            "lead": "How it ends",
+            "text": "The moment you have 7 or more visible victory points on your turn, you win. Settlements are 1, cities 2, metropolises 3, and Longest Route and Largest Army are 2 each."
+          },
+          {
+            "lead": "New players miss",
+            "text": "Building a settlement makes you draw an event.",
+            "bullets": [
+              {
+                "text": "A city covers a settlement, and a metropolis covers a city. You cannot build one without an uncovered card to cover."
+              },
+              {
+                "text": "Roads change a once-a-turn trade: 4 for 1, then 3 for 1, 2 for 1, and 1 for 1 at 4 roads."
+              },
+              {
+                "text": "Knights do not score. Each one raises the number of cards you may hold when the Robber is drawn."
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Harvest",
+          "desc": "The first part of a turn. Every player draws 1 resource card. The current player also draws for visible cities and metropolises."
+        },
+        {
+          "term": "Longest Route",
+          "desc": "A bonus card worth 2 victory points. The first player with 3 roads takes it. A player with more roads takes it immediately."
+        },
+        {
+          "term": "Largest Army",
+          "desc": "A bonus card worth 2 victory points. The first player with 2 knights takes it. A player with more knights takes it immediately."
+        },
+        {
+          "term": "Metropolis",
+          "desc": "A card that covers a city and is worth 3 victory points. The A side draws 2 extra resources on your harvest. Each B card draws 1 and has its own printed effect."
+        }
+      ]
     },
     "caylus-1303": {
       "bggTime": {

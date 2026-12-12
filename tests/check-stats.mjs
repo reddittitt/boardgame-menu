@@ -104,7 +104,7 @@ for (const game of games) {
 }
 
 const myGames = games.filter((game) => membership(game, "mine"));
-assert(myGames.length === 193, "My games " + myGames.length);
+assert(myGames.length === 194, "My games " + myGames.length);
 const mineOwned = myGames.filter((game) => !game.preordered);
 const groupOwned = games.filter((game) => membership(game, "group") && !game.preordered);
 const allOwned = games.filter((game) => membership(game, "all") && !game.preordered);
