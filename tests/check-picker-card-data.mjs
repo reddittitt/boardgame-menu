@@ -44,7 +44,7 @@ const MECHANICS = [
   "Worker placement"
 ];
 const OWNER_NAMES = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
-const NO_BEST = ["candy-land-bluey", "hypothetically", "soar"];
+const NO_BEST = ["candy-land-bluey", "catan-on-the-road", "hypothetically", "soar"];
 const BOX_RE = /^\d+(?:–\d+)?$/;
 
 function blankFacet(value) {
@@ -109,9 +109,9 @@ assert(!!excludeBlock, "vacation exclude constant");
 const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
 
 const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
-assert(eligible.length === 169, "eligible " + eligible.length);
+assert(eligible.length === 170, "eligible " + eligible.length);
 const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
-assert(withDesc.length === 169, "desc count " + withDesc.length);
+assert(withDesc.length === 170, "desc count " + withDesc.length);
 const eligibleSlugs = new Set(eligible.map((game) => game.slug));
 for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
 
@@ -213,7 +213,8 @@ for (const slug of slugs) {
   const tmntSourced = slug === "unmatched-adventures-teenage-mutant-ninja-turtles";
   const infamousStats = slug === "an-infamous-traffic-second-edition";
   const blankSlate = slug === "blank-slate";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate) {
+  const onTheRoad = slug === "catan-on-the-road";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -231,7 +232,7 @@ for (const slug of slugs) {
     continue;
   }
   if (blankSlate) {
-    assert(!oldEntry && !!entry, "blank slate enrich");
+    assert(!!entry, "blank slate enrich");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "254188", "blank slate row");
     assert(entry.year === "2018" && entry.players === "3–8" && entry.time === "20–35", "blank slate facts");
     assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 35, "blank slate time");
@@ -242,6 +243,18 @@ for (const slug of slugs) {
     assert(typeof entry.scoringSummary === "string" && entry.scoringSummary.includes("25") && entry.quickStart, "blank slate rules");
     assert(String(entry.cover || "").includes("__itemrep/") && String(entry.cover).startsWith("https://cf.geekdo-images.com/"), "blank slate cover");
     assert(!entry.rulebook, "blank slate has no rulebook file");
+    continue;
+  }
+  if (onTheRoad) {
+    assert(!oldEntry && !!entry, "on the road enrich");
+    assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "464675", "on the road row");
+    assert(entry.year === "2026" && entry.players === "3–4" && entry.time === "15", "on the road facts");
+    assert(entry.bggTime && entry.bggTime.min === 15 && entry.bggTime.max === 30, "on the road time");
+    assert(!entry.expansions, "on the road has no expansions");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.howToPlayVideo.url && entry.bgStatsUrl && entry.quickStart && entry.turnStructure && entry.endOfGame && entry.endGameScoring, "on the road essentials");
+    assert(entry.picker && entry.picker.mechanic === "Racing" && entry.picker.box === "3–4" && entry.picker.best == null, "on the road picker");
+    assert(entry.picker.kinds.join() === "card", "on the road kinds");
+    assert(entry.cover === "covers/catan-on-the-road.webp", "on the road cover");
     continue;
   }
   if (!oldEntry || !entry) {
@@ -334,9 +347,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "108"].join(".");
-const currentVersion = ["2026", "11", "21", "109"].join(".");
-const currentEscaped = ["2026", "11", "21", "109"].join("\\.");
+const previousVersion = ["2026", "11", "21", "109"].join(".");
+const currentVersion = ["2026", "11", "21", "110"].join(".");
+const currentEscaped = ["2026", "11", "21", "110"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -356,9 +369,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "108"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "109"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .109");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .110");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

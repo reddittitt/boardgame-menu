@@ -271,7 +271,7 @@ test("imported plays, spend, and the shelf of shame render from the owner's docu
   await expect(page.locator("#stats-shame")).toContainText("Owned games with no plays logged in BG Stats / BoardGameGeek.");
   await page.locator("#stats-shame summary").click();
   await expect(page.locator("#stats-shame")).toContainText("Azul");
-  await expect(page.locator("#stats-shame a", { hasText: "Catan" })).toHaveCount(0);
+  await expect(page.locator("#stats-shame").getByRole("link", { name: "Catan", exact: true })).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText("OTHERPRIVATE");
   await expect(page.locator("body")).not.toContainText("FAKE");
   const reads = await logOf(page, "getDoc");

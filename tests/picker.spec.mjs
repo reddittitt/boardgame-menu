@@ -33,6 +33,7 @@ const PICK_RATING_DASH = new Set([
   "critters-at-war-flies-lies-and-supplies",
   "explorers-of-navoria",
   "finspan",
+  "catan-on-the-road",
   "fractured-sky",
   "parks-europe",
   "radlands"
@@ -584,9 +585,9 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator(".pick-card")).toHaveCount(169);
+  await expect(page.locator(".pick-card")).toHaveCount(170);
   const tags = await page.locator(".pick-tags").allTextContents();
-  expect(tags).toHaveLength(169);
+  expect(tags).toHaveLength(170);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
     expect(parts).toHaveLength(4);
@@ -939,7 +940,7 @@ test("an old send-back link does not add a vote", async function ({ page }) {
 
 test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(169);
+  await expect(page.locator(".pick-card")).toHaveCount(170);
   const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
     return cards.map(function (card) {
       function text(sel) {
@@ -961,7 +962,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
       };
     });
   });
-  expect(rows).toHaveLength(169);
+  expect(rows).toHaveLength(170);
   const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
   const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
   const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
@@ -970,7 +971,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
   const tagOrder = new RegExp("^" + typeRe + " \\u00b7 " + styleRe + " \\u00b7 " + mechanicRe + " \\u00b7 \\S.+$");
   const ratingOrder = /^Difficulty (?:\d\.\d|\u2014) \/ 5 \u00b7 Rating (?:\d\.\d|\u2014) \/ 10 \u00b7 Players \d+(?:\u2013\d+)?(?: \u00b7 Best .+)?$/;
   const seen = new Set();
-  const noBest = new Set(["soar", "candy-land-bluey", "hypothetically"]);
+  const noBest = new Set(["soar", "candy-land-bluey", "hypothetically", "catan-on-the-road"]);
   for (const row of rows) {
     expect(sentenceParts(row.blurb), row.slug).toHaveLength(2);
     expect(row.tagSlots, row.slug).toHaveLength(4);
@@ -1034,7 +1035,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(169);
+  await expect(page.locator(".pick-card")).toHaveCount(170);
   const layout = await page.evaluate(function () {
     var problems = [];
     var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
@@ -1060,7 +1061,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
       cards: cards.length
     };
   });
-  expect(layout.cards).toBe(169);
+  expect(layout.cards).toBe(170);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
   expect(layout.problems).toEqual([]);
 
@@ -1500,7 +1501,7 @@ test("the vacation picker is unchanged when no event is set", async function ({ 
   await expect(page).not.toHaveURL(/event=/);
   await expect(page.locator("#pick-lead")).toHaveText("Heart the games you'd like to try. Save them with your first name so everyone can see the results.");
   await expect(page.locator("#pick-who-label")).toHaveText("Whose games");
-  await expect(page.locator(".pick-card")).toHaveCount(169);
+  await expect(page.locator(".pick-card")).toHaveCount(170);
   await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(0);
   await expect(page.locator('[data-pick-slug="catan"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-heart="catan"]')).toHaveAttribute("aria-pressed", "true");
