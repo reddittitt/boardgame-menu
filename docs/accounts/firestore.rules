@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // BGQuick (project bgquick-5b632). Spark plan, Firestore (default) database.
-// v.108 (VERSION 2026.11.21.108): strict superset of docs/accounts/firestore.rules
+// v.109 (VERSION 2026.11.21.109): strict superset of docs/accounts/firestore.rules
 // on main at v.107. allowlist, users, shelves, stats, giftLists, giftClaims, voteEvents, and
 // groupPlays are unchanged. This file only adds loans (an owner-only lent-to list).
 // A first name on a loan is stored here, never on shelves/{uid}.

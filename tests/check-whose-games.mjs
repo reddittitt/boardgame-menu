@@ -45,11 +45,11 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 860, "catalog size " + json.names.length);
+assert(json.names.length === 861, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 74, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.108"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.109"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -154,7 +154,7 @@ for (const name of OWNER_NAMES) counts[name] = 0;
 for (const game of Object.values(games)) {
   for (const name of game.owners) counts[name] += 1;
 }
-assert(counts.Cody === 192, "Cody " + counts.Cody);
+assert(counts.Cody === 193, "Cody " + counts.Cody);
 assert(counts.Zeek === 72, "Zeek " + counts.Zeek);
 assert(counts.Tim === 480, "Tim " + counts.Tim);
 assert(counts.John === 134, "John " + counts.John);
@@ -162,7 +162,7 @@ assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
 const myGames = Object.values(games).filter((game) => game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true)));
-assert(myGames.length === 192, "My games " + myGames.length);
+assert(myGames.length === 193, "My games " + myGames.length);
 assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");
 for (const slug of ["just-one", "so-clover"]) {
@@ -172,6 +172,11 @@ for (const slug of ["just-one", "so-clover"]) {
 }
 assert(games["just-one"].owners.includes("Tim") && games["just-one"].owners.includes("John") && games["just-one"].owners.includes("Ryan"), "just one other owners");
 assert(games["so-clover"].owners.includes("Tim"), "so clover Tim");
+const blank = games["blank-slate"];
+assert(!!blank && blank.bggId === "254188" && blank.mine === true && blank.group !== true, "blank slate row");
+assert(blank.players === "3–8" && blank.time === "20–35" && blank.year === "2018", "blank slate essentials");
+assert(myGames.includes(blank) && blank.owners.length === 1 && blank.owners[0] === "Cody", "blank slate owners");
+assert(map["254188"] && map["254188"].length === 1 && map["254188"][0] === "Cody", "blank slate owner map");
 const jabble = games["jibber-jabble"];
 assert(!!jabble && jabble.bggId === "466909" && jabble.mine === true, "jibber jabble " + (jabble && jabble.bggId));
 assert(jabble.players === "3–10" && jabble.time === "15" && jabble.year === "2026", "jibber jabble essentials");

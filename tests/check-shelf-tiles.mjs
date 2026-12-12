@@ -18,7 +18,7 @@ const shelves = read("shelves.js");
 const index = read("index.html");
 const night = read("game-night.css");
 const sw = read("sw.js");
-const version = "2026.11.21.108";
+const version = "2026.11.21.109";
 
 assert(sw.includes('var VERSION = "' + version + '";'), "service worker version is 107");
 assert(shelves.includes("shelves-tiles"), "tile grid");

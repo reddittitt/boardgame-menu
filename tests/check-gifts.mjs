@@ -147,7 +147,7 @@ assert(/match \/giftClaims\/\{listUid\} \{\s*allow read, write: if false;/.test(
 assert(rules.includes("function claimShape(d, listUid)"), "claimShape takes the list id");
 assert(!/function claimShape\(d\)/.test(rules), "claimShape does not read listUid from outside the match");
 assert((rules.match(/claimShape\(request\.resource\.data, listUid\)/g) || []).length === 2, "both claim writes pass listUid");
-assert(rules.includes("VERSION 2026.11.21.108"), "rules header version");
+assert(rules.includes("VERSION 2026.11.21.109"), "rules header version");
 assert(rules.trim().endsWith("}"), "rules file ends closed");
 
 const giftsJs = read("gifts.js");
