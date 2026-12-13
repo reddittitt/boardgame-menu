@@ -68,7 +68,7 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 886, "catalog size " + json.names.length);
+assert(json.names.length === 909, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
 assert(cody.length === 197, "Cody " + cody.length);
 
