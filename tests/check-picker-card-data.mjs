@@ -109,9 +109,9 @@ assert(!!excludeBlock, "vacation exclude constant");
 const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
 
 const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
-assert(eligible.length === 170, "eligible " + eligible.length);
+assert(eligible.length === 173, "eligible " + eligible.length);
 const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
-assert(withDesc.length === 170, "desc count " + withDesc.length);
+assert(withDesc.length === 173, "desc count " + withDesc.length);
 const eligibleSlugs = new Set(eligible.map((game) => game.slug));
 for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
 
@@ -214,7 +214,10 @@ for (const slug of slugs) {
   const infamousStats = slug === "an-infamous-traffic-second-edition";
   const blankSlate = slug === "blank-slate";
   const onTheRoad = slug === "catan-on-the-road";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad) {
+  const duckOwned = slug === "duck-and-cover";
+  const skulls = slug === "skulls-of-sedlec-essential-collection";
+  const vegetable = slug === "vegetable-stock";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -246,7 +249,8 @@ for (const slug of slugs) {
     continue;
   }
   if (onTheRoad) {
-    assert(!oldEntry && !!entry, "on the road enrich");
+    assert(!!oldEntry && !!entry, "on the road enrich");
+    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), "on the road changed");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "464675", "on the road row");
     assert(entry.year === "2026" && entry.players === "3–4" && entry.time === "15", "on the road facts");
     assert(entry.bggTime && entry.bggTime.min === 15 && entry.bggTime.max === 30, "on the road time");
@@ -255,6 +259,45 @@ for (const slug of slugs) {
     assert(entry.picker && entry.picker.mechanic === "Racing" && entry.picker.box === "3–4" && entry.picker.best == null, "on the road picker");
     assert(entry.picker.kinds.join() === "card", "on the road kinds");
     assert(entry.cover === "covers/catan-on-the-road.webp", "on the road cover");
+    continue;
+  }
+  if (duckOwned) {
+    assert(!!oldEntry && !!entry, "duck enrich");
+    assert(entry.mine === true && entry.group === true && entry.bggId === "422019", "duck row");
+    assert(entry.picker && entry.picker.mechanic === "Tile & pattern building" && entry.picker.box === "2–7" && entry.picker.best === "4–6", "duck picker");
+    assert(entry.picker.kinds.join() === "party,card", "duck kinds");
+    const stripDuck = (row) => {
+      const copy = JSON.parse(JSON.stringify(row));
+      delete copy.picker;
+      delete copy.mine;
+      return copy;
+    };
+    assert(JSON.stringify(stripDuck(entry)) === JSON.stringify(stripDuck(oldEntry)), "duck changed more than ownership and the picker");
+    continue;
+  }
+  if (skulls) {
+    assert(!oldEntry && !!entry, "skulls enrich");
+    assert(entry.mine === true && entry.group !== true && entry.bggId === "440875", "skulls row");
+    assert(entry.year === "2025" && entry.players === "1–4" && entry.time === "20", "skulls facts");
+    assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 20, "skulls time");
+    assert(entry.bggRating === 7.8 && !entry.bggRank && !entry.weight, "skulls stats");
+    assert(!entry.rulebook, "skulls has no publisher pdf link");
+    assert(entry.howToPlayVideo && entry.howToPlayVideo.channel === "Button Shy" && entry.quickStart && entry.setupByPlayerCount && entry.turnStructure && entry.endOfGame, "skulls essentials");
+    assert(entry.picker && entry.picker.mechanic === "Tile & pattern building" && entry.picker.box === "1–4" && entry.picker.best === "2", "skulls picker");
+    assert(entry.picker.kinds.join() === "card", "skulls kinds");
+    assert(entry.cover === "covers/skulls-of-sedlec-essential-collection.webp", "skulls cover");
+    continue;
+  }
+  if (vegetable) {
+    assert(!oldEntry && !!entry, "vegetable enrich");
+    assert(entry.mine === true && entry.group !== true && entry.bggId === "328211", "vegetable row");
+    assert(entry.year === "2019" && entry.players === "2–6" && entry.time === "10–15", "vegetable facts");
+    assert(entry.bggTime && entry.bggTime.min === 15 && entry.bggTime.max === 20, "vegetable time");
+    assert(entry.weight === 1.04 && entry.bggRating === 6.68 && entry.bggRank === 2884, "vegetable stats");
+    assert(entry.rulebook && entry.rulebook.indexOf("arcanewonders.com") !== -1 && entry.howToPlayVideo && entry.quickStart && entry.setupByPlayerCount && entry.turnStructure && entry.endOfGame, "vegetable essentials");
+    assert(entry.picker && entry.picker.mechanic === "Drafting" && entry.picker.box === "2–6" && entry.picker.best === "4", "vegetable picker");
+    assert(entry.picker.kinds.join() === "card", "vegetable kinds");
+    assert(entry.cover === "covers/vegetable-stock.webp", "vegetable cover");
     continue;
   }
   if (!oldEntry || !entry) {
@@ -347,9 +390,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "109"].join(".");
-const currentVersion = ["2026", "11", "21", "110"].join(".");
-const currentEscaped = ["2026", "11", "21", "110"].join("\\.");
+const previousVersion = ["2026", "11", "21", "110"].join(".");
+const currentVersion = ["2026", "11", "21", "111"].join(".");
+const currentEscaped = ["2026", "11", "21", "111"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -369,9 +412,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "109"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "110"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .110");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .111");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
