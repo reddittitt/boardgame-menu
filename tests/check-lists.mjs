@@ -307,8 +307,36 @@ lists.categories.forEach((category) => {
     assert(row && gate(row), category.id + " gate " + game.slug + " " + sources.join(","));
   });
 });
+const catalogOnlyUnowned = new Set([
+  "age-of-innovation",
+  "arkham-horror-the-card-game",
+  "barrage",
+  "brass-lancashire",
+  "clank-catacombs",
+  "clank-legacy-acquisitions-incorporated",
+  "concordia",
+  "cthulhu-death-may-die",
+  "eclipse-second-dawn-for-the-galaxy",
+  "food-chain-magnate",
+  "gaia-project",
+  "great-western-trail-second-edition",
+  "hegemony-lead-your-class-to-victory",
+  "marvel-champions-the-card-game",
+  "on-mars",
+  "pandemic-legacy-season-1",
+  "slay-the-spire-the-board-game",
+  "terra-mystica",
+  "through-the-ages-a-new-story-of-civilization",
+  "too-many-bones",
+  "underwater-cities",
+  "viticulture-essential-edition"
+]);
 Object.entries(raw.enrich || {}).forEach(([slug, game]) => {
   if (!game || game.unowned !== true) return;
+  if (catalogOnlyUnowned.has(slug)) {
+    assert(!distinct.has(slug), "popular unowned stub was added to a list " + slug);
+    return;
+  }
   assert(distinct.has(slug), "unowned game is on no list " + slug);
 });
 

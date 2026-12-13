@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-game="through-the-ages-a-new-story-of-civilization">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Through the Ages: A New Story of Civilization · Board Game Quick</title>
+<link rel="canonical" href="https://bgquick.com/game/through-the-ages-a-new-story-of-civilization/">
+<meta name="theme-color" content="#0b63ff">
+<base href="../../">
+<!-- bgq-game-stub -->
+</head>
+<body>
+<p><a href="?game=through-the-ages-a-new-story-of-civilization">Through the Ages: A New Story of Civilization</a></p>
+<script>
+(function () {
+  var shell = new URL("index.html", document.baseURI).href;
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", shell, false);
+    xhr.send(null);
+    if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && xhr.responseText.indexOf("games-json") !== -1) {
+      document.open();
+      document.write(xhr.responseText);
+      document.close();
+      return;
+    }
+  } catch (err) {}
+  location.replace(new URL("?game=through-the-ages-a-new-story-of-civilization", document.baseURI).href);
+})();
+</script>
+</body>
+</html>
