@@ -80,12 +80,12 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "c1bfee719b8e3695c59fc9ada65005432b57689f40b62b3de9130b27c4233064";
+const SCRIPT_HASH = "c57cae05375cae5d6d330af296c8a453b3de076b67120fc5be37f10e4c42bef4";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
-assert(baseScripts === 193, "base teaching scripts " + baseScripts);
+assert(baseScripts === 205, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
-assert(sw.includes('var VERSION = "2026.11.21.111";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.112";'), "service worker version");
 assert(sw.includes('"./teach-mode-core.mjs"'), "teach mode module is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -145,7 +145,7 @@ try {
   const rows = await page.evaluate(function () { return window.BGQuickTeachAudit(); });
   assert(Array.isArray(rows), "audit rows");
   const withBase = rows.filter(function (row) { return row.hasBase; });
-  assert(withBase.length === 193, "audit base games " + withBase.length);
+  assert(withBase.length === 205, "audit base games " + withBase.length);
   let compared = 0;
   rows.forEach(function (row) {
     function pair(label, value) {
@@ -168,7 +168,7 @@ try {
   assert(wonders && wonders.counts["2"] && wonders.counts["4"], "wonders count map");
   assert(wonders.counts["2"].checklist > 0 && wonders.counts["4"].checklist > 0, "wonders counts render");
   assert(wonders.expansions.Cities && wonders.expansions.Cities.checklist >= wonders.defaultSteps.checklist, "cities addendum");
-  assert(!rows.some(function (row) { return row.slug === "dutch-blitz"; }), "no script stays out");
+  assert(!rows.some(function (row) { return row.slug === "blank-slate"; }), "no script stays out");
   const allowed = {
     "fonts.googleapis.com": true,
     "fonts.gstatic.com": true,

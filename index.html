@@ -25632,8 +25632,42 @@
         ],
         "details": "Everyone plays at once. One card at a time, and only one hand. Do not throw cards onto a pile."
       },
-      "startingResources": "",
-      "remindersText": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Deck",
+            "text": "Each player keeps one 40-card deck for the whole game. The center piles are shared."
+          },
+          {
+            "lead": "Nothing else",
+            "text": "You do not start with a separate score pile or chips. Points are counted at the end of the hand."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "A 1 must go out",
+            "text": "If a 1 is showing, it must start a Dutch pile, whatever the color."
+          },
+          {
+            "lead": "Same number of Posts",
+            "text": "Keep the original number of Post piles. Fill an empty one from the top of the Blitz pile."
+          },
+          {
+            "lead": "One card, one hand",
+            "text": "Play one card at a time with one hand. Do not throw cards onto a pile."
+          },
+          {
+            "lead": "Wood",
+            "text": "Turn the hand three cards at a time, third card on top. Only the top card of the Wood pile plays."
+          },
+          {
+            "lead": "Blitz first",
+            "text": "Prefer the Blitz pile. A Post pile only helps if it gets Blitz cards out."
+          }
+        ]
+      },
       "playerCountSetup": {
         "text": "Two players use five Post piles. Three and four use three."
       },
@@ -25697,16 +25731,24 @@
             "text": "Lose 2 points for each card still in your Blitz pile."
           }
         ],
-        "details": "A score can go below zero. Dutch Blitz Game Company directions, ©2005, the PDF archived from dutchblitz.com."
+        "details": "Dutch Blitz Game Company directions, ©2005, the PDF archived from dutchblitz.com."
       },
       "rulesGlossary": [
         {
-          "term": "",
-          "desc": ""
+          "term": "Post piles",
+          "desc": "The face-up cards dealt at the start, three at 3 or 4 players and five at 2. Build them down, alternating boy and girl."
         },
         {
-          "term": "",
-          "desc": ""
+          "term": "Blitz pile",
+          "desc": "The 10 face-up cards that must be played to end the hand. Only the top card plays, and it is not replaced."
+        },
+        {
+          "term": "Wood pile",
+          "desc": "The face-up pile built from the cards in your hand, three at a time, with the third card on top."
+        },
+        {
+          "term": "Dutch piles",
+          "desc": "The center piles. A 1 starts one. Each pile builds from 1 to 10 in a single color."
         }
       ],
       "expansions": [],
@@ -25822,6 +25864,52 @@
         "box": "2–4",
         "best": "4",
         "kinds": ["card"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Everyone plays at once. Empty your 10-card Blitz pile. The first player to 75 points wins."
+          },
+          {
+            "lead": "Setup",
+            "text": "Keep one 40-card deck: pump, carriage, pail, or plow. Deal the Post piles face up, three at 3 or 4 players and five at 2. The next 10 cards, face up, are the Blitz pile. Hold the rest."
+          },
+          {
+            "lead": "Dutch piles",
+            "text": "A 1 of any color must start a pile in the center. Build that color up from 1 through 10."
+          },
+          {
+            "lead": "Your piles",
+            "text": "Post piles build down, alternating boy and girl. Red and blue are boys. Yellow and green are girls. An empty Post is filled from the Blitz pile. The Wood pile is three cards from your hand, and only its top card plays."
+          },
+          {
+            "lead": "Blitz",
+            "text": "The player who plays the last Blitz card shouts Blitz, and all play stops."
+          },
+          {
+            "lead": "Score",
+            "text": "1 point for each of your cards in the Dutch piles. Lose 2 points for each card left in your Blitz pile. If two players reach 75 on the same hand, the higher score wins."
+          },
+          {
+            "lead": "New players miss",
+            "text": "A 1 that is showing has to start a Dutch pile.",
+            "bullets": [
+              {
+                "lead": "One hand",
+                "text": "Do not throw cards, and do not play two cards at once."
+              },
+              {
+                "lead": "Dutch",
+                "text": "Call Dutch when a card is misplaced. Put it back, then go on."
+              },
+              {
+                "lead": "Gridlock",
+                "text": "If nobody can play, you may move the top Wood card to the bottom of that pile."
+              }
+            ]
+          }
+        ]
       }
     },
     "earth": {
@@ -55753,8 +55841,42 @@
           }
         ]
       },
-      "startingResources": "",
-      "remindersText": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Hand",
+            "text": "Round 1 deals 10 cards. Each later round deals one fewer, down to 1."
+          },
+          {
+            "lead": "Shared",
+            "text": "The undealt cards are the trump pile. Nobody starts with a personal score token."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Follow",
+            "text": "You must follow the led color. An action card is legal when you lead, or when you cannot follow suit."
+          },
+          {
+            "lead": "Trump",
+            "text": "If the turned card is an action, keep turning until a color shows. That color is trump."
+          },
+          {
+            "lead": "Wild",
+            "text": "Name a color for Wild Rage, including trump. It is the highest card of that color."
+          },
+          {
+            "lead": "Both Wilds",
+            "text": "If both Wild Rage cards are named the same color in one trick, the second is lower."
+          },
+          {
+            "lead": "Dealer",
+            "text": "The player left of the dealer leads the first trick. After each round, the deal passes left."
+          }
+        ]
+      },
       "playerCountSetup": "",
       "turnStructure": {
         "bullets": [
@@ -55778,15 +55900,38 @@
           },
           {
             "lead": "Change Rage",
-            "text": "The sheet's example lets that player put a new color on the trump pile."
+            "text": "Search the trump pile and put a different color on top. Later tricks use that color. The previous trump does not count on the trick where Change Rage was played."
           },
           {
             "lead": "Wild Rage",
             "text": "It is the highest card of a color the player names."
+          },
+          {
+            "lead": "Out Rage",
+            "text": "Turn the trump pile face down. This trick has no trump, so a trump card counts as its own color, and the highest card of the led color wins. Later tricks also have no trump until a Change Rage is played."
           }
         ]
       },
-      "commonMistakes": "",
+      "commonMistakes": {
+        "bullets": [
+          {
+            "lead": "Zero",
+            "text": "A correct bid of zero scores 5 points, not 10. The tricks still score 1 each."
+          },
+          {
+            "lead": "Miss",
+            "text": "A wrong bid scores nothing for the bid. You still score 1 for each trick you won."
+          },
+          {
+            "lead": "Actions",
+            "text": "In the main rules you may not play an action card when you still have the led color. Playing one anyway is a printed variant."
+          },
+          {
+            "lead": "Out Rage",
+            "text": "While Out Rage is in effect, a card of the trump color does not win as trump."
+          }
+        ]
+      },
       "endGameScoring": {
         "bullets": [
           {
@@ -55814,12 +55959,20 @@
       },
       "rulesGlossary": [
         {
-          "term": "",
-          "desc": ""
+          "term": "Trick",
+          "desc": "Each player plays one card. The number of tricks in a round equals the number of cards dealt that round."
         },
         {
-          "term": "",
-          "desc": ""
+          "term": "Trump",
+          "desc": "The color turned up from the undealt pile. The highest trump played on a trick wins it."
+        },
+        {
+          "term": "Bid",
+          "desc": "How many tricks you say you will take, from zero up to the cards in your hand."
+        },
+        {
+          "term": "Action card",
+          "desc": "Wild Rage, Change Rage, Out Rage, Bonus Rage, and Mad Rage. They belong to no color."
         }
       ],
       "playerAids": [
@@ -55836,7 +55989,8 @@
       "rulebook": "https://www.boardgamecapital.com/game_rules/rage.pdf",
       "scoringSummary": [
         "After 10 rounds, the highest score wins.",
-        "Hitting your bid is worth 10, or 5 if the bid was zero."
+        "Hitting your bid is worth 10, or 5 if the bid was zero.",
+        "A tie goes to the player who bid correctly in more rounds."
       ],
       "endOfGame": {
         "bullets": [
@@ -55847,6 +56001,10 @@
           {
             "lead": "Winner",
             "text": "The highest score after round 10 wins."
+          },
+          {
+            "lead": "Tie",
+            "text": "If the scores are tied, the player who bid correctly in more rounds wins."
           }
         ]
       },
@@ -55863,6 +56021,52 @@
         "box": "2–10",
         "best": "5–6",
         "kinds": ["card"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Be the high score after 10 rounds. A tie goes to the player who bid correctly in more rounds."
+          },
+          {
+            "lead": "Deal",
+            "text": "The deck is six colors, 0 through 15, plus 14 action cards. Round 1 is 10 cards each, then one fewer each round, down to 1. Turn the stock until a color shows. That color is trump."
+          },
+          {
+            "lead": "Bid",
+            "text": "Starting left of the dealer, say how many tricks you will take, from zero up to the cards in hand. The bids may add up to more tricks than there are."
+          },
+          {
+            "lead": "Play",
+            "text": "Follow the led color. If you cannot, any card is legal, including trump. The highest card of the led color wins unless a trump was played. Then the highest trump wins."
+          },
+          {
+            "lead": "Actions",
+            "text": "Play an action card only when you lead or cannot follow suit. Out Rage takes trump away. Change Rage puts a new color on the trump pile. Wild Rage is the highest card of a color you name."
+          },
+          {
+            "lead": "Score",
+            "text": "1 point for each trick. An exact bid is 10 more, or 5 if the bid was zero. A miss scores nothing for the bid, and the tricks still count. Bonus Rage is +5. Mad Rage is −5."
+          },
+          {
+            "lead": "New players miss",
+            "text": "A correct bid of zero is 5 points, not 10.",
+            "bullets": [
+              {
+                "lead": "Follow",
+                "text": "You may not play an action card while you can follow suit. That looser rule is a printed variant."
+              },
+              {
+                "lead": "Out Rage",
+                "text": "Until a Change Rage, trump cards count as their printed colors."
+              },
+              {
+                "lead": "Both Wilds",
+                "text": "The second Wild Rage of the same color in one trick is the lower one."
+              }
+            ]
+          }
+        ]
       }
     },
     "ravine": {
@@ -56939,6 +57143,52 @@
         "box": "2–6",
         "best": "4",
         "kinds": ["card"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "In the partnership game, be the first side to 300 points in counters. If both sides pass 300 on the same hand, the higher total wins. A tie plays another hand."
+          },
+          {
+            "lead": "Deal",
+            "text": "Use 41 cards: 5 through 14 in four colors, plus the Rook Bird. Deal every card, including a five-card nest. Highest card drawn deals first."
+          },
+          {
+            "lead": "Bid",
+            "text": "The opening bid is at least 70, and bids rise by 5. You are bidding the counter points your side will capture after you name trump."
+          },
+          {
+            "lead": "Nest",
+            "text": "The high bidder names trump, adds the five nest cards, and discards any five. The last trick of the hand captures that discard."
+          },
+          {
+            "lead": "Play",
+            "text": "Follow suit. The Rook Bird may be played at any time, and it takes the trick. If it is led, the other players must play a trump if they have one."
+          },
+          {
+            "lead": "Score",
+            "text": "A 5 is 5, a 10 is 10, a 14 is 10, and the Rook Bird is 20. Make the bid and you score the counters you captured. Miss it and your side is set back the whole bid, with no credit for those counters. The other side still scores what it captured."
+          },
+          {
+            "lead": "New players miss",
+            "text": "The nest discard is exactly five cards.",
+            "bullets": [
+              {
+                "lead": "Penalty",
+                "text": "The wrong number of nest cards, or table talk that steers a partner, costs that side 40 points."
+              },
+              {
+                "lead": "Rook",
+                "text": "If trump is led and the Rook Bird is your only trump, you must play it."
+              },
+              {
+                "lead": "Other tables",
+                "text": "Two, three, five, and six players use the variations on the sheet. These partnership steps are the four-player game."
+              }
+            ]
+          }
+        ]
       }
     },
     "root": {
@@ -64532,7 +64782,7 @@
         },
         {
           "lead": "Fish",
-          "text": "A fish is a card a player has caught, including an octopus or a boot."
+          "text": "A fish is a card a player has caught, including an octopus or a foot."
         },
         {
           "lead": "Strength",
@@ -64739,6 +64989,52 @@
         "box": "2–3",
         "best": "2–3",
         "kinds": ["card"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The highest score wins. A tie goes to the fewest foul fish. A remaining tie is shared."
+          },
+          {
+            "lead": "Setup",
+            "text": "Shuffle the 18 fish cards into six shoals of three. At least three shoals must show a small shadow on top. Strength starts at 0. The player who had the most remorseful day goes first."
+          },
+          {
+            "lead": "Abilities",
+            "text": "Before you fish, you may use any number of abilities on fish you have caught that are not exhausted. Rotate a fish 90 degrees to exhaust it."
+          },
+          {
+            "lead": "Draw",
+            "text": "Draw two cards, one at a time, from any shoal or shoals. You must catch one fish if your strength is high enough, and you throw the rest back."
+          },
+          {
+            "lead": "Strength",
+            "text": "Strength is the fishhooks on every fish you have caught, including exhausted fish. You catch a card when your strength meets or beats its difficulty."
+          },
+          {
+            "lead": "End",
+            "text": "Stop when every fish has been caught, or when nobody can catch what is left. Each player who caught the most foul fish loses 2."
+          },
+          {
+            "lead": "New players miss",
+            "text": "You catch at most one fish on a turn.",
+            "bullets": [
+              {
+                "lead": "Throwbacks",
+                "text": "An empty shoal must take a thrown-back card. Do not cover a small shadow unless every shoal already has one on top."
+              },
+              {
+                "lead": "Exhausted",
+                "text": "An exhausted fish stays exhausted, even if someone else takes it. Its hooks and points still count."
+              },
+              {
+                "lead": "Words",
+                "text": "A card is still in a shoal. A fish is a card someone has caught, including an octopus or a foot."
+              }
+            ]
+          }
+        ]
       }
     },
     "skip-bo": {
@@ -83604,6 +83900,52 @@
         "box": "1–4",
         "best": "3",
         "kinds": ["strategy","coop"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Open all three safes and get every thief onto the roof with every piece of loot. If a thief must spend a stealth marker and has none left, the team loses at once."
+          },
+          {
+            "lead": "Setup",
+            "text": "Build three hidden 4 by 4 floors, each with a guard. Each thief takes a character and three stealth markers."
+          },
+          {
+            "lead": "Turn",
+            "text": "Take up to four actions. Peek at an adjacent tile, move, hack a computer room, or work a safe. You may repeat actions and take them in any order."
+          },
+          {
+            "lead": "Guard",
+            "text": "After your actions, resolve the event, then move the guard. Standing with the guard, or being moved through by the guard, costs one stealth immediately."
+          },
+          {
+            "lead": "Safe",
+            "text": "Two actions add one die. One action rolls the dice already on that safe, and the dice stay. The safe opens when its six-number combination is covered. You take a tool and loot, and the guards on that floor and below speed up."
+          },
+          {
+            "lead": "Roof",
+            "text": "The roof is legal only after all three safes are open. The climb from the top stairs costs one action. A thief on the roof takes no further turns. Leaving any found loot behind loses the game."
+          },
+          {
+            "lead": "New players miss",
+            "text": "The dice stay on the safe after you roll them.",
+            "bullets": [
+              {
+                "lead": "Loot",
+                "text": "You cannot choose to drop loot. Two thieves on the same tile may hand loot across if both agree."
+              },
+              {
+                "lead": "Roof",
+                "text": "Reaching the roof ends that turn at once. Skip the event and the guard move."
+              },
+              {
+                "lead": "Caught",
+                "text": "The team loses as soon as a thief must pay a stealth and has none left."
+              }
+            ]
+          }
+        ]
       }
     },
     "burgle-bros-3-future-flip": {
@@ -84510,6 +84852,60 @@
         "box": "2–4",
         "best": "3",
         "kinds": ["dice"]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Claim three of the eleven columns, numbered 2 through 12. The game ends immediately when you do."
+          },
+          {
+            "lead": "Start",
+            "text": "Each player takes 11 markers of one color. Nobody starts on the board. The youngest player takes the four dice and the three shared white runners, then play passes clockwise."
+          },
+          {
+            "lead": "Roll",
+            "text": "Roll all four dice and split them into two pairs. The two sums are the columns you use."
+          },
+          {
+            "lead": "Runners",
+            "text": "A new runner starts on the bottom square. Only three runners may be active. If a pairing can place or move two, you must use both, but you may pair the dice so that only one is legal."
+          },
+          {
+            "lead": "Stop",
+            "text": "When you stop, replace each runner with one of your markers. You keep only one of your markers in each column."
+          },
+          {
+            "lead": "Bust",
+            "text": "If a roll cannot place or move a runner, take the runners off. Markers saved on earlier turns stay."
+          },
+          {
+            "lead": "Claim",
+            "text": "Get a runner onto the numbered top square and then stop. Other markers in that column go back, and nobody, including you, may enter it again."
+          },
+          {
+            "lead": "New players miss",
+            "text": "Reaching the top does not claim the column until you stop.",
+            "bullets": [
+              {
+                "lead": "Stack",
+                "text": "An opponent's marker does not block you. Stack on the same square."
+              },
+              {
+                "lead": "Already yours",
+                "text": "On a later turn, a runner starts one square above your marker."
+              },
+              {
+                "lead": "Again",
+                "text": "If you roll on after reaching the top, that runner cannot move, so the same number can bust the turn."
+              },
+              {
+                "lead": "Longer",
+                "text": "The sheet's longer game is 5 columns at two players, or 4 at three."
+              }
+            ]
+          }
+        ]
       }
     },
     "candy-land-bluey": {
@@ -103076,8 +103472,50 @@
         ],
         "details": "Smirk & Dagger English rulebook, the 12-page scan in the Buffalo library gaming collection. Stacks cannot rise above 6 books. You cannot hold more than 20 Social Battery."
       },
-      "startingResources": "",
-      "remindersText": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Battery",
+            "text": "The first player starts at 3 Social Battery. Clockwise, the others start at 4, 5, and 6. You cannot hold more than 20."
+          },
+          {
+            "lead": "Hand",
+            "text": "Deal 5 Little Projects. Keep 3 and discard 2 face up."
+          },
+          {
+            "lead": "Home",
+            "text": "Your apartment starts with the pictured books, one on each gold dot."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Different action",
+            "text": "Move to a different action every turn. The two bookstore spaces are the same action."
+          },
+          {
+            "lead": "Pay",
+            "text": "You must be able to pay the Social Battery. If you cannot, choose another action. Leaving the house costs 5."
+          },
+          {
+            "lead": "Height",
+            "text": "No stack may be taller than 6 books, including the backpack."
+          },
+          {
+            "lead": "Park",
+            "text": "You may land on an occupied Village space and nudge that player to the Park for 2 battery. You cannot choose the Park yourself."
+          },
+          {
+            "lead": "Home",
+            "text": "Welcome Home unloads each backpack stack without splitting it, then you take a home action immediately."
+          },
+          {
+            "lead": "Sun",
+            "text": "When the Sun reaches the last space, finish the round, then each player takes one more turn."
+          }
+        ]
+      },
       "playerCountSetup": "",
       "turnStructure": {
         "bullets": [
@@ -103232,6 +103670,70 @@
         "box": "1–4",
         "best": "1 or 3",
         "kinds": ["strategy"]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Social Battery",
+          "desc": "The energy track. Home actions usually gain it. Village actions spend it. You cannot hold more than 20."
+        },
+        {
+          "term": "Little Project",
+          "desc": "A card your stacks can complete. Scoring one is worth 2 victory points, and Admiring finished ones is the big battery gain."
+        },
+        {
+          "term": "Backpack",
+          "desc": "The two spaces that hold books bought in the Village until you come home. Each stack is at most 6 books."
+        },
+        {
+          "term": "Sun",
+          "desc": "The track that advances each time a player goes to the Village. The last space starts the end of the game."
+        }
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Most victory points when the Sun track ends. A tie goes to the most books. A further tie is shared."
+          },
+          {
+            "lead": "Setup",
+            "text": "Use the Village board for this player count and set the Sun. Stock the shelves with 3, 2, and 1 books and a Little Project over each. Take your apartment, meeple, and the pictured starting books. Keep 3 Little Projects from a deal of 5."
+          },
+          {
+            "lead": "Battery",
+            "text": "The player who most recently got a new book starts at 3 Social Battery. The others, clockwise, start at 4, 5, and 6."
+          },
+          {
+            "lead": "Turn",
+            "text": "Move to a different action. At home you mostly gain battery and rearrange books. Leave the House costs 5, advances the Sun, and you take a Village action on that same turn."
+          },
+          {
+            "lead": "Village",
+            "text": "Buy books onto the backpack, never taller than 6. You may share a space and send the other player to the Park. You cannot choose the Park yourself."
+          },
+          {
+            "lead": "Score",
+            "text": "1 point for each book at home, including the backpack. 2 for each completed Little Project. Other cards score what they print. 1 point for every 4 Social Battery you have left."
+          },
+          {
+            "lead": "New players miss",
+            "text": "You must change actions every turn.",
+            "bullets": [
+              {
+                "lead": "Pay",
+                "text": "If you cannot pay the battery, pick a different action. The Village costs 5 to enter."
+              },
+              {
+                "lead": "Height",
+                "text": "No stack, backpack included, may be taller than 6."
+              },
+              {
+                "lead": "Home",
+                "text": "Unload each backpack stack as it is, then take a home action immediately."
+              }
+            ]
+          }
+        ]
       }
     },
     "point-city": {
@@ -110635,8 +111137,42 @@
           }
         ]
       },
-      "startingResources": "",
-      "remindersText": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Supply",
+            "text": "Four unicorns, five large white clouds, five small blue clouds, ten crystals, and the die are one shared supply."
+          },
+          {
+            "lead": "Rosalie",
+            "text": "Rosalie starts on a cloud tile you choose. She is not in the supply."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Clockwise",
+            "text": "One, two, or three clouds move Rosalie that many tiles clockwise. A star moves her to any tile."
+          },
+          {
+            "lead": "Recess",
+            "text": "You may build to the left and right of the castle, only inside the recess."
+          },
+          {
+            "lead": "Gone",
+            "text": "If the supply is out of that piece, do nothing. Rosalie stays, and the next player rolls."
+          },
+          {
+            "lead": "Fall",
+            "text": "Fallen unicorns and clouds go back to the supply. Crystals stay. Flip one white or blue tile and close the circle."
+          },
+          {
+            "lead": "Storms",
+            "text": "Three thunderstorm tiles lose the game. A sun does not. The harder game loses at two, and the easier game allows four."
+          }
+        ]
+      },
       "playerCountSetup": "",
       "turnStructure": {
         "bullets": [
@@ -110672,7 +111208,26 @@
           }
         ]
       },
-      "commonMistakes": "",
+      "commonMistakes": {
+        "bullets": [
+          {
+            "lead": "Outside",
+            "text": "A piece stacked outside the recess does not count. Stay inside the cutout."
+          },
+          {
+            "lead": "Crystals",
+            "text": "Do not return crystals when the castle drops pieces."
+          },
+          {
+            "lead": "Flip",
+            "text": "After a fall, turn one white or blue tile. Leave it out of the circle and close the gap."
+          },
+          {
+            "lead": "Rosalie",
+            "text": "Stack Rosalie only after all ten crystals and all four unicorns are up. If she falls, the game continues."
+          }
+        ]
+      },
       "endGameScoring": {
         "bullets": [
           {
@@ -110719,6 +111274,74 @@
         "box": "1–4",
         "best": "3",
         "kinds": ["coop","puzzle"]
+      },
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "Easier",
+            "text": "Allow up to four thunderstorm tiles, and do not stack Rosalie at the end."
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Rosalie",
+          "desc": "The small unicorn who moves around the cloud circle. She is stacked last."
+        },
+        {
+          "term": "Crystal",
+          "desc": "A token placed in any round hole of the cloud board. Placed crystals stay if the castle falls."
+        },
+        {
+          "term": "Thunderstorm",
+          "desc": "The dark side of a cloud tile. The third one uncovered loses the game."
+        }
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Together, place all 10 crystals and stack all 4 unicorns, then stack Rosalie. If nothing falls, everyone wins."
+          },
+          {
+            "lead": "Setup",
+            "text": "Put the castle in the board's recess. Lay the cloud tiles light-side up in a circle, and stand Rosalie on any tile. The other pieces are a shared supply."
+          },
+          {
+            "lead": "Move",
+            "text": "The player who most recently flew above the clouds rolls. Clouds move Rosalie clockwise. A star lets you choose any tile."
+          },
+          {
+            "lead": "Stack",
+            "text": "A white tile takes a large white cloud, a blue tile a small blue cloud, a unicorn any unicorn, and a crystal any round hole. If that piece is gone, do nothing."
+          },
+          {
+            "lead": "Fall",
+            "text": "Return fallen unicorns and clouds to the supply. Leave the crystals. Flip one white or blue tile. A sun is safe. A thunderstorm counts toward the loss. Close the gap."
+          },
+          {
+            "lead": "End",
+            "text": "Three thunderstorms lose. If Rosalie falls on the last stack, keep playing."
+          },
+          {
+            "lead": "New players miss",
+            "text": "Cloud pips move clockwise. Only the star lets you pick the tile.",
+            "bullets": [
+              {
+                "lead": "Recess",
+                "text": "Build to the left or right of the castle only inside the cutout."
+              },
+              {
+                "lead": "Crystals",
+                "text": "Fallen crystals stay on the board."
+              },
+              {
+                "lead": "Easier",
+                "text": "The sheet's easier game allows four thunderstorms, and you do not stack Rosalie."
+              }
+            ]
+          }
+        ]
       }
     },
     "wingspan-pocket": {
@@ -117758,6 +118381,92 @@
       "picker": {
         "blurb": "Play one card face up into its theater, cover what is already there, and win the battle or withdraw.",
         "kinds": ["card","duel"]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Hand",
+            "text": "Each player has 6 battle cards and one Supreme Commander. Red is the first player."
+          },
+          {
+            "lead": "Shared",
+            "text": "The score markers start in a pile."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "No draw",
+            "text": "You do not draw during a battle unless an ability says so."
+          },
+          {
+            "lead": "Face down",
+            "text": "A facedown card is strength 2 and has no tactical ability."
+          },
+          {
+            "lead": "Covered",
+            "text": "A covered card can still move and use its tactical ability, but it can never be flipped."
+          },
+          {
+            "lead": "Ties",
+            "text": "A tied theater, and an empty one, is controlled by the first player."
+          },
+          {
+            "lead": "May",
+            "text": "Carry out an ability unless it says may. If it cannot be done, ignore it."
+          },
+          {
+            "lead": "Beginner",
+            "text": "The sheet's beginner scoring is 1 victory point a battle, first to 3, and it ignores the withdraw chart."
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win battles until you reach 12 victory points."
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay Air, Land, and Sea in a random row. Deal 6 battle cards to each player. The red commander is the first player."
+          },
+          {
+            "lead": "Turn",
+            "text": "Deploy one card face up into its matching theater, covering cards already on your side, and do its ability. Or play one card face down in any theater at strength 2. Or withdraw."
+          },
+          {
+            "lead": "Control",
+            "text": "The higher strength controls a theater. A tie, or an empty theater, goes to the first player."
+          },
+          {
+            "lead": "Score",
+            "text": "A battle fought to the last card scores 6 for the player with more theaters. A withdraw scores the chart on the withdrawing commander's card."
+          },
+          {
+            "lead": "Next",
+            "text": "Shuffle, deal 6, rotate the theaters, and trade commanders."
+          },
+          {
+            "lead": "New players miss",
+            "text": "A facedown card is strength 2 and has no ability.",
+            "bullets": [
+              {
+                "lead": "Draw",
+                "text": "You do not draw during a battle unless an ability says so."
+              },
+              {
+                "lead": "Covered",
+                "text": "A covered card can never be flipped."
+              },
+              {
+                "lead": "Beginner",
+                "text": "While you are learning the abilities, score 1 point a battle and race to 3. Ignore the withdraw chart."
+              }
+            ]
+          }
+        ]
       }
     },
     "air-land-and-sea-spies-lies-and-supplies": {
@@ -117866,7 +118575,7 @@
           },
           {
             "lead": "Covered",
-            "text": "A covered card cannot be flipped."
+            "text": "An ability that says uncovered does not hit a covered card. Envoy can still move while covered, and Relinquish can destroy one of your covered cards."
           },
           {
             "lead": "Tied theater",
@@ -118002,6 +118711,92 @@
       "picker": {
         "blurb": "Play one card into its theater so its ability happens now, and the battle ends when someone withdraws or both hands are empty.",
         "kinds": ["card","duel"]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Hand",
+            "text": "Each player has 6 cards and one Supreme Commander. Red is the first player."
+          },
+          {
+            "lead": "Shared",
+            "text": "Score markers and supply tokens start in a pile. You do not draw a personal supply."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "No draw",
+            "text": "You do not draw from the battle deck during a battle unless an ability says so."
+          },
+          {
+            "lead": "Face down",
+            "text": "A facedown card is strength 2 and has no tactical ability."
+          },
+          {
+            "lead": "Ties",
+            "text": "A tied theater, and an empty one, is controlled by the first player."
+          },
+          {
+            "lead": "May",
+            "text": "Carry out an ability unless it says may. If it cannot be done, ignore it."
+          },
+          {
+            "lead": "Supply",
+            "text": "A supply token is +1 strength, on your side of a theater or your opponent's."
+          },
+          {
+            "lead": "Next",
+            "text": "After a battle, deal 6 again, rotate the theaters, and trade commanders."
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win battles until you reach 12 victory points."
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay Intelligence, Diplomacy, and Economics in a random row. Deal the commanders. Red goes first. Shuffle the other 18 cards and deal 6 to each player."
+          },
+          {
+            "lead": "Turn",
+            "text": "Deploy one card face up into its matching theater, covering cards already on your side, and use its ability. Or play one card face down in any theater at strength 2. Or withdraw."
+          },
+          {
+            "lead": "Control",
+            "text": "The higher strength controls a theater. Supply tokens count as +1 on either side. A tie, or an empty theater, goes to the first player."
+          },
+          {
+            "lead": "Battle",
+            "text": "If nobody withdraws, more theaters wins and that player scores 6. If someone withdraws, the other player scores the chart on the withdrawing commander's card, from the cards left in hand."
+          },
+          {
+            "lead": "War",
+            "text": "Shuffle, deal 6, rotate the theaters, and trade commanders. The first player to 12 victory points wins."
+          },
+          {
+            "lead": "New players miss",
+            "text": "You do not draw cards during a battle unless an ability says so.",
+            "bullets": [
+              {
+                "lead": "Supply Lines",
+                "text": "You never have to use it. If you do play off-type with it, your opponent gains 1 supply token in that theater."
+              },
+              {
+                "lead": "Name",
+                "text": "Name a card by its theater and strength, such as Intelligence 6. The title alone is not a name."
+              },
+              {
+                "lead": "Covered",
+                "text": "An ability that says uncovered does not hit a covered card. Envoy can still move while covered, and Relinquish can destroy one of your covered cards."
+              }
+            ]
+          }
+        ]
       }
     },
     "alibis": {
@@ -135508,6 +136303,108 @@
         "url": "https://www.youtube.com/watch?v=5T3CPDxxf2g",
         "title": "Duck & Cover: Rules",
         "channel": "Captain Games"
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Family",
+            "text": "Each player has one duck family of 12 cards, face up in a 4 by 3 grid."
+          },
+          {
+            "lead": "Deck",
+            "text": "The 26-card deck is shared. One player is the captain and plays as well as drawing."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Whole stack",
+            "text": "When you move a card, move every card under it. The move is orthogonal, onto an adjacent card or an empty space beside a card."
+          },
+          {
+            "lead": "Piles",
+            "text": "The discard stays spread out. The captain pile shows only its top card."
+          },
+          {
+            "lead": "Deck",
+            "text": "If the draw deck runs out, shuffle the captain pile into a new deck. The discard stays."
+          },
+          {
+            "lead": "Sign",
+            "text": "More than one stack scores the visible splashes as positive. One stack scores them as negative."
+          },
+          {
+            "lead": "End count",
+            "text": "Players plus discards equals 11. The round also ends when any player has one stack."
+          }
+        ]
+      },
+      "commonMistakes": {
+        "bullets": [
+          {
+            "lead": "Quack",
+            "text": "If that number is already covered, you cannot move it. Say quack."
+          },
+          {
+            "lead": "Look",
+            "text": "Do not look through the captain pile, the draw deck, or any covered cards."
+          },
+          {
+            "lead": "Repeat",
+            "text": "If Repeat is first, or follows a discard, it is discarded. If it follows Max, Max is played again."
+          },
+          {
+            "lead": "Grid",
+            "text": "A move may leave the original 4 by 3 grid, as long as the card sits beside another card."
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The lowest total after three rounds wins. A tie goes to the fewest visible cards at the end of round three, then it is shared."
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player lays one duck family face up in a 4 by 3 grid. Shuffle the 26-card deck: two of each captain card from 1 to 12, plus Max and Repeat. Choose a captain."
+          },
+          {
+            "lead": "Call",
+            "text": "The captain reads the top card. Everyone moves that number at the same time, orthogonally, covering an adjacent card or stepping into an empty space beside a card. Move the whole stack."
+          },
+          {
+            "lead": "Quack",
+            "text": "If your card is already covered, say quack. If everyone quacks, the card goes face up in the discard. Otherwise it goes on the captain pile."
+          },
+          {
+            "lead": "Specials",
+            "text": "Max is everyone's highest visible card. Repeat plays the card just called. Repeat is discarded when it is first or follows a discard, and it plays Max again when it follows Max."
+          },
+          {
+            "lead": "Round",
+            "text": "Stop when any player has one stack, or when the discard reaches 9, 8, 7, 6, 5, or 4 cards at 2 through 7 players. Add the splashes still showing. One stack makes that round negative."
+          },
+          {
+            "lead": "New players miss",
+            "text": "One stack scores those splashes as negative, not positive.",
+            "bullets": [
+              {
+                "lead": "Look",
+                "text": "Do not look through the captain pile, the deck, or covered cards."
+              },
+              {
+                "lead": "Deck",
+                "text": "An empty draw deck is replaced by a shuffle of the captain pile. The discard stays."
+              },
+              {
+                "lead": "Beside",
+                "text": "An empty-space move has to sit directly beside a card, even outside the starting grid."
+              }
+            ]
+          }
+        ]
       }
     },
     "el-grande": {
@@ -172446,7 +173343,121 @@
       "scoringSummary": [
         "Beat your own high score.",
         "A perfect clover is 6. A second try scores at most 4."
-      ]
+      ],
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Board",
+            "text": "Each player has one clover board, one marker, and 4 keyword cards."
+          },
+          {
+            "lead": "Fifth",
+            "text": "The fifth card is drawn after the clues are written, and it is shuffled in without being looked at."
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "One word",
+            "text": "A clue is one word. A compound word, a number, or a sound is allowed."
+          },
+          {
+            "lead": "Not allowed",
+            "text": "Do not write a keyword, a translation of it, a word from the same family, or a made-up word."
+          },
+          {
+            "lead": "Spectator",
+            "text": "The spectator cannot communicate. A disagreement is settled by the player on the spectator's left."
+          },
+          {
+            "lead": "Check",
+            "text": "Wrong cards come off in silence. There is one more try."
+          },
+          {
+            "lead": "Challenge",
+            "text": "Extra keyword cards, once you use them, are the same number for every player."
+          }
+        ]
+      },
+      "commonMistakes": {
+        "bullets": [
+          {
+            "lead": "Family",
+            "text": "A word from the same family as a keyword is not a legal clue. Prince does not clue Princess."
+          },
+          {
+            "lead": "Talking",
+            "text": "The spectator does not speak, point, or correct the placement."
+          },
+          {
+            "lead": "Bonus",
+            "text": "The extra 2 points are only for a perfect first try. A second try scores 1 per correct card, from 0 to 4."
+          },
+          {
+            "lead": "Same number",
+            "text": "Do not add a different count of extra cards for different players."
+          }
+        ]
+      },
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "First word",
+            "text": "If a pair is hard, write the first word that comes to mind."
+          },
+          {
+            "lead": "No extras",
+            "text": "Leave the extra-keyword challenge out until the team knows the game."
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You are one team, trying to beat your own high score."
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes a clover board and a marker, draws 4 keyword cards, and sets them at random on the recessed spots, hidden."
+          },
+          {
+            "lead": "Clues",
+            "text": "Each board has 4 pairs. Write one word for each pair. A compound word, a number, or a sound is allowed. A keyword, a translation, the same word family, or a made-up word is not."
+          },
+          {
+            "lead": "Fifth card",
+            "text": "Take the cards off the board. Draw 1 new card without looking and shuffle it with your 4. Leave the board and a face-down pile of 5."
+          },
+          {
+            "lead": "Spectator",
+            "text": "One player shows the board and the 5 cards and may not talk. The others place the pairs. The player on the spectator's left settles a disagreement."
+          },
+          {
+            "lead": "Score",
+            "text": "All 4 pairs on the first try is 6. Otherwise the spectator removes the wrong cards in silence, you get one more try, and that try scores 1 per card now correct, from 0 to 4. Everyone is the spectator once."
+          },
+          {
+            "lead": "New players miss",
+            "text": "The spectator cannot communicate in any way.",
+            "bullets": [
+              {
+                "lead": "Bonus",
+                "text": "The extra 2 points are only when the first try is perfect."
+              },
+              {
+                "lead": "Family",
+                "text": "Do not clue a keyword with a word from the same family."
+              },
+              {
+                "lead": "Extras",
+                "text": "If you add keyword cards, add the same number for every player."
+              }
+            ]
+          }
+        ]
+      }
     },
     "sol-last-days-of-a-star": {
       "bggTime": {

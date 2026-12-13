@@ -195,11 +195,11 @@ test("a game with no script has no stepper", async function ({ page }) {
   await expect(teach).not.toHaveAttribute("href", /mode=steps/);
   await expect(page.getByRole("button", { name: "Step by step" })).toHaveCount(0);
 
-  await page.goto("/game/dutch-blitz/#/teach");
+  await page.goto("/game/blank-slate/#/teach");
   await expect(page.locator("h2.title")).toHaveText("Teach it");
   await expect(page.locator("#teach-steps")).toBeHidden();
   await expect(page.locator("#teach-script")).toContainText("No teaching script for this selection yet.");
-  await page.goto("/game/dutch-blitz/#/teach?mode=steps");
+  await page.goto("/game/blank-slate/#/teach?mode=steps");
   await expect(page.locator("#teach-script")).toContainText("No teaching script for this selection yet.");
   await expect(page.locator("#teach-nav")).toBeHidden();
   await expect(page.locator("#teach-steps")).toBeHidden();
