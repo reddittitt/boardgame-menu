@@ -45,11 +45,11 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 886, "catalog size " + json.names.length);
+assert(json.names.length === 909, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
-assert(unownedRows.length === 96, "unowned rows " + unownedRows.length);
+assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.113"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.114"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
