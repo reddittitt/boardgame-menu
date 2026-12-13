@@ -407,9 +407,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "113"].join(".");
-const currentVersion = ["2026", "11", "21", "114"].join(".");
-const currentEscaped = ["2026", "11", "21", "114"].join("\\.");
+const previousVersion = ["2026", "11", "21", "114"].join(".");
+const currentVersion = ["2026", "11", "21", "115"].join(".");
+const currentEscaped = ["2026", "11", "21", "115"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -429,9 +429,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "113"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "114"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .114");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .115");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

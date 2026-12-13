@@ -91,6 +91,10 @@ function listen() {
   });
 }
 
+async function freezePickerClock(page, date, hm) {
+  await page.clock.install({ time: new Date(etMillis(date, hm)) });
+}
+
 function etMillis(date, hm) {
   const parts = date.split("-").map(Number);
   const clock = hm.split(":").map(Number);
@@ -1532,6 +1536,7 @@ test("the vacation picker is unchanged when no event is set", async function ({ 
 });
 
 test("sunday game night has its own pool, title, and eight-heart cap", async function ({ page }) {
+  await freezePickerClock(page, "2026-12-04", "12:00");
   await page.goto("/#/pick?who=cody&event=sunday-dec13");
   await expect(page.locator("h2.title")).toHaveText("Sunday Game Night");
   await expect(page).toHaveTitle("Sunday Game Night \u00b7 Board Game Quick");
@@ -1580,6 +1585,7 @@ test("an unknown game night link does not open the vacation votes", async functi
 });
 
 test("game night keeps event in the url and stores a separate draft", async function ({ page }) {
+  await freezePickerClock(page, "2026-12-04", "12:00");
   await page.addInitScript(function () {
     localStorage.setItem("bgq_picker_picks", JSON.stringify(["azul", "catan"]));
   });
@@ -1632,6 +1638,7 @@ test("game night keeps event in the url and stores a separate draft", async func
 
 test("game night votes stay in their own event", async function ({ page }) {
   seedVacation(23, "Alex", ["azul"]);
+  await freezePickerClock(page, "2026-12-04", "12:00");
   await page.goto("/#/pick?who=cody&event=sunday-dec13");
   await expect(page.locator("h2.title")).toHaveText("Sunday Game Night");
   await expect(page.locator("#pick-live-summary")).not.toContainText("Alex");
@@ -1673,6 +1680,7 @@ test("game night votes stay in their own event", async function ({ page }) {
 });
 
 test("a ninth game night heart is refused", async function ({ page }) {
+  await freezePickerClock(page, "2026-12-04", "12:00");
   await page.goto("/#/pick?who=cody&event=sunday-dec13");
   await expect(page.locator("h2.title")).toHaveText("Sunday Game Night");
   const cards = await page.locator(".pick-card").evaluateAll(function (nodes) {
@@ -1707,6 +1715,7 @@ test("a ninth game night heart is refused", async function ({ page }) {
 
 test("game night shows voting closed and does not allow Save", async function ({ page }) {
   backend.setNow(etMillis("2026-12-13", "14:00"));
+  await freezePickerClock(page, "2026-12-13", "14:00");
   await page.addInitScript(function () {
     localStorage.setItem("bgq_picker_picks:sunday-dec13", JSON.stringify(["azul"]));
   });
