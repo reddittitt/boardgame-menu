@@ -24,13 +24,13 @@ function slugify(value) {
     .replace(/(^-|-$)/g, "");
 }
 
-const FILE_SHA = "349e2c38adf4a73927976fc3027c04cc9cbd52fc85618adb9f056c0370910c2c";
+const FILE_SHA = "2bdc6599471cda21e2a35a998c4ddebce8fc749befa1bfe86c1615e2d925dc8b";
 assert(crypto.createHash("sha256").update(dataBytes).digest("hex") === FILE_SHA, "where-to-buy.json bytes changed");
 assert(data.currency === "USD", "currency");
 assert(data.priceIncludesShipping === false, "shipping flag");
 assert(Array.isArray(data.storePreference), "store preference");
 assert(data.storePreference.join("|") === "GameNerdz|Noble Knight|Gamers Guild|Miniature Market|CoolStuffInc|Amazon|Target", "store preference order");
-assert(data.checkedAt === "2026-12-04T08:18:07-05:00", "file checkedAt");
+assert(data.checkedAt === "2026-12-13T19:25:46-05:00", "file checkedAt");
 assert(data.games && typeof data.games === "object" && !Array.isArray(data.games), "games object");
 
 const slugs = Object.keys(data.games);
@@ -47,11 +47,14 @@ const offset = /(?:Z|[+-]\d{2}:\d{2})$/;
 slugs.forEach((slug) => {
   const game = data.games[slug];
   assert(catalog.has(slug), slug + " is not a catalog slug");
-  assert(twoPlayer.has(slug), slug + " is not on the two-player list");
   assert(game.slug === slug, slug + " slug field");
   assert(typeof game.name === "string" && game.name.trim(), slug + " name");
   assert(typeof game.bggId === "number", slug + " bggId");
-  assert(!Object.prototype.hasOwnProperty.call(game, "compareUrl"), slug + " compareUrl");
+  if (Object.prototype.hasOwnProperty.call(game, "compareUrl")) {
+    assert(typeof game.compareUrl === "string" && game.compareUrl.startsWith("https://boardgameprices.com/"), slug + " compareUrl");
+    assert(!/[?&#](?:tag|ref|utm_)/i.test(game.compareUrl), slug + " compare affiliate");
+    assert(!/\/item\/go(?:[/?#]|$)/i.test(game.compareUrl), slug + " compare item go");
+  }
   assert(Array.isArray(game.offers) && game.offers.length > 0, slug + " offers");
   const seen = {};
   let cheapestNew = null;
@@ -86,6 +89,9 @@ slugs.forEach((slug) => {
   });
 });
 
+const offList = slugs.filter((slug) => !twoPlayer.has(slug)).sort();
+assert(offList.join("|") === "everdell|moonrakers-titan-edition", "priced games off the two-player list " + offList.join(","));
+
 assert(!html.includes("gamenerdz.com"), "page does not name GameNerdz hosts");
 assert(!html.includes("nobleknight.com"), "page does not name Noble Knight hosts");
 assert(!html.includes("miniaturemarket.com"), "page does not name Miniature Market hosts");
@@ -109,7 +115,7 @@ assert(listsCard.includes("data-pack-slug"), "pack swipe row remains");
 assert(!listsCard.includes("target="), "lists card does not nest a link");
 assert(!listsCard.includes("group-rating") && !listsCard.includes("groupRating"), "list cards do not grow a rating square");
 
-assert(sw.includes('var VERSION = "2026.11.21.117";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.118";'), "service worker version");
 assert(sw.includes("./data/where-to-buy.json"), "price file is in the shell with the other data files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
