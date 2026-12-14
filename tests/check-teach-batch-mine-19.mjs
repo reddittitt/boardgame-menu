@@ -134,8 +134,8 @@ check("survive volcano", JSON.stringify(survive.commonMistakes).includes("0"));
 check("survive glossary filled", survive.rulesGlossary.every((row) => row.term && row.desc));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 117", sw.includes('var VERSION = "2026.11.21.117";'));
-check("no stale 116 in the worker", !sw.includes("2026.11.21.116"));
+check("version 118", sw.includes('var VERSION = "2026.11.21.118";'));
+check("no stale 117 in the worker", !sw.includes("2026.11.21.117"));
 
 if (failures.length) {
   console.error(failures.join("\n"));
