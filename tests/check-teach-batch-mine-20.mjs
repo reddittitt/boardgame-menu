@@ -125,7 +125,13 @@ check("tenby ten rounds", JSON.stringify(tenby.remindersText).includes("10"));
 
 const pooh = games.enrich["winnie-the-pooh-serious-detective"];
 check("pooh case 1", JSON.stringify(pooh.firstGameSetup).includes("Case No. 1"));
-check("pooh do not shuffle", JSON.stringify(pooh.commonMistakes).includes("not shuffled"));
+check("pooh do not shuffle", JSON.stringify(pooh.commonMistakes).includes("Do not shuffle"));
+check("pooh location side", JSON.stringify(pooh.commonMistakes).includes("starting side"));
+check("camel three plus", JSON.stringify(camel.startingResources).includes("3 or more"));
+check("camel fennec", JSON.stringify(camel.commonMistakes).includes("fennec and the palm tree"));
+check("parks player board", JSON.stringify(parks.startingResources).includes("your player board"));
+check("rebel recommends hourglass", JSON.stringify(rebel.remindersText).includes("recommends") && !JSON.stringify(rebel.commonMistakes).includes("Final round only"));
+check("fire tower old wind", JSON.stringify(tower.commonMistakes).includes("opening roll"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 check("version 117", sw.includes('var VERSION = "2026.11.21.117";'));
