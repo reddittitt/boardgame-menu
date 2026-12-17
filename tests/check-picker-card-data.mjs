@@ -305,6 +305,56 @@ const groupFill = new Set([
   "the-mind",
   "yahtzee"
 ]);
+const videoFill = new Set([
+  "a-fake-artist-goes-to-new-york",
+  "agricola-all-creatures-big-and-small",
+  "archaeology-the-new-expedition",
+  "blackout-hong-kong",
+  "botswana",
+  "camel-up-second-edition",
+  "carcassonne-the-castle",
+  "clever-cubed",
+  "cockroach-poker-royal",
+  "disney-villainous-the-worst-takes-it-all",
+  "dixit-odyssey",
+  "el-grande",
+  "freedom-the-underground-railroad",
+  "fuse",
+  "hardback",
+  "hey-thats-my-fish",
+  "ito",
+  "kanagawa",
+  "medici",
+  "meeple-circus",
+  "mint-works",
+  "mombasa",
+  "mr-jack",
+  "notre-dame",
+  "oh-my-goods",
+  "outfoxed",
+  "paperback",
+  "pictomania-second-edition",
+  "pictures",
+  "red7",
+  "rivals-for-catan",
+  "sekigahara-the-unification-of-japan",
+  "shadows-over-camelot",
+  "smash-up",
+  "survive-escape-from-atlantis",
+  "tainted-grail-the-fall-of-avalon",
+  "tang-garden",
+  "the-7th-citadel",
+  "the-lord-of-the-rings-fate-of-the-fellowship",
+  "the-lord-of-the-rings-the-card-game",
+  "the-lord-of-the-rings-the-confrontation",
+  "tichu",
+  "tigris-and-euphrates",
+  "twice-as-clever",
+  "vinhos",
+  "western-legends",
+  "worlds-fair-1893",
+  "zooloretto"
+]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
@@ -487,6 +537,21 @@ for (const slug of slugs) {
   } else if (contentFill.has(slug)) {
     assert(entry.mine === true && entry.teachingScript, slug + " sourced rules");
     assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), slug + " changed more than rules content");
+  } else if (videoFill.has(slug)) {
+    assert(entry.group === true && entry.mine !== true, slug + " stays a group game");
+    assert(entry.howToPlayVideo && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(entry.howToPlayVideo.url) && entry.howToPlayVideo.title && entry.howToPlayVideo.channel, slug + " video");
+    const stripVideo = (row) => {
+      const copy = JSON.parse(JSON.stringify(row));
+      delete copy.howToPlayVideo;
+      delete copy.youtube;
+      if (groupFill.has(slug)) {
+        for (const key of CONTENT_KEYS) delete copy[key];
+        delete copy.rulebookPublisher;
+        delete copy.rulebookSearchable;
+      }
+      return copy;
+    };
+    assert(JSON.stringify(withoutSymbolFields(stripVideo(current))) === JSON.stringify(withoutSymbolFields(stripVideo(previous))), slug + " changed more than the video");
   } else if (groupFill.has(slug)) {
     assert(entry.group === true && entry.mine !== true, slug + " stays a group game");
     const stripGroup = (row) => {
@@ -512,9 +577,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "124"].join(".");
-const currentVersion = ["2026", "11", "21", "125"].join(".");
-const currentEscaped = ["2026", "11", "21", "125"].join("\\.");
+const previousVersion = ["2026", "11", "21", "125"].join(".");
+const currentVersion = ["2026", "11", "21", "126"].join(".");
+const currentEscaped = ["2026", "11", "21", "126"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -534,9 +599,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "124"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "125"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .125");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .126");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
