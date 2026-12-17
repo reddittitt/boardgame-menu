@@ -1,0 +1,68 @@
+/* Batch 11 group rulebooks. Run: node tests/check-teach-batch-group-8.mjs */
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const open = html.indexOf(">", html.indexOf('<script id="games-json"')) + 1;
+const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
+
+const filled = [
+  "clue-treachery-at-tudor-mansion",
+  "expedition-famous-explorers",
+  "itchy-feet-the-travel-game",
+  "modern-art-card-game"
+];
+const linkedOnly = ["santorini-pantheon-edition", "stop-thief", "tac-tac-jack"];
+
+check("four filled games", filled.length === 4);
+for (const slug of filled.concat(linkedOnly)) {
+  const game = games.enrich[slug];
+  check(slug + " exists", !!game);
+  if (!game) continue;
+  check(slug + " stays a group game", game.group === true && game.mine !== true);
+  check(slug + " has an https rulebook", /^https:\/\//.test(String(game.rulebook || "")));
+  check(slug + " publisher url matches", game.rulebookPublisher === game.rulebook);
+  const blob = JSON.stringify([game.quickStart, game.turnStructure, game.endGameScoring, game.remindersText, game.commonMistakes]);
+  check(slug + " names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blob));
+}
+
+const clue = games.enrich["clue-treachery-at-tudor-mansion"];
+check("clue board first", clue.quickStart.bullets[0].text.includes("Lay that board on the table"));
+check("clue no solutions copied", !JSON.stringify(clue).includes("SOLUTIONS"));
+
+const exp = games.enrich["expedition-famous-explorers"];
+check("expedition map first", exp.quickStart.bullets[0].lead === "Map");
+check("expedition 12 and 9", JSON.stringify(exp.quickStart).includes("12") && JSON.stringify(exp.quickStart).includes("9"));
+check("expedition points", JSON.stringify(exp.endGameScoring).includes("points"));
+
+const feet = games.enrich["itchy-feet-the-travel-game"];
+check("feet recommends", JSON.stringify(feet.remindersText).includes("recommends"));
+check("feet center", JSON.stringify(feet.endGameScoring).includes("center"));
+
+const art = games.enrich["modern-art-card-game"];
+check("art 13 cards", JSON.stringify(art.quickStart).includes("13"));
+check("art two players", JSON.stringify(art.turnStructure).includes("2 players"));
+check("art points", JSON.stringify(art.endGameScoring).includes("points"));
+
+check("santorini has no invented setup", !games.enrich["santorini-pantheon-edition"].quickStart);
+check("stop thief has no invented setup", !games.enrich["stop-thief"].quickStart);
+check("tac tac jack has no invented setup", !games.enrich["tac-tac-jack"].quickStart);
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+check("version 124", sw.includes('var VERSION = "2026.11.21.124";'));
+check("no stale 123", !sw.includes("2026.11.21.123"));
+check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log("teach batch group 8 ok");

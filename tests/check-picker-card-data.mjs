@@ -273,23 +273,30 @@ const groupFill = new Set([
   "alibis",
   "anomia-party-edition",
   "bugs-in-the-kitchen",
+  "clue-treachery-at-tudor-mansion",
   "diamant",
   "dixit-journey",
   "doomlings",
+  "expedition-famous-explorers",
   "forbidden-bridge",
   "fun-facts",
   "garden-guests",
   "hummingbirds",
   "illusion",
+  "itchy-feet-the-travel-game",
   "jenga-maker",
   "jungle-speed",
   "loopin-louie",
+  "modern-art-card-game",
   "monza",
   "pictures",
   "pit",
   "rack-o",
   "rhino-hero",
+  "santorini-pantheon-edition",
   "snailed-it",
+  "stop-thief",
+  "tac-tac-jack",
   "tapple",
   "the-mind",
   "yahtzee"
@@ -501,9 +508,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "122"].join(".");
-const currentVersion = ["2026", "11", "21", "123"].join(".");
-const currentEscaped = ["2026", "11", "21", "123"].join("\\.");
+const previousVersion = ["2026", "11", "21", "123"].join(".");
+const currentVersion = ["2026", "11", "21", "124"].join(".");
+const currentEscaped = ["2026", "11", "21", "124"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -523,9 +530,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "122"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "123"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .123");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .124");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
