@@ -252,12 +252,6 @@ const videos = [
     "channel": "seriouspoulp"
   },
   {
-    "slug": "vinhos",
-    "url": "https://www.youtube.com/watch?v=VoX0FLDtPBM",
-    "title": "Gaming Rules! - Vinhos How to Play",
-    "channel": "Gaming Rules!"
-  },
-  {
     "slug": "the-lord-of-the-rings-the-card-game",
     "url": "https://www.youtube.com/watch?v=80gFPirxZA0",
     "title": "Lord Of The Rings LCG - How to Play",
