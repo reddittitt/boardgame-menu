@@ -55,6 +55,7 @@ check("snailed points", JSON.stringify(snailed.endGameScoring).includes("points"
 check("snailed may agree", JSON.stringify(snailed.remindersText).includes("may agree"));
 
 const garden = games.enrich["garden-guests"];
+check("garden board first", garden.quickStart.bullets[0].lead === "Board" && garden.quickStart.bullets[0].text === "Place the board on the table in between all of the players." && garden.quickStart.bullets[0].source.page === 2 && garden.quickStart.bullets[0].source.query === "Place the board on the table in between all of the players");
 check("garden seven cards", JSON.stringify(garden.quickStart).includes("draws 7"));
 check("garden silence", JSON.stringify(garden.commonMistakes).includes("not allowed to consult"));
 
