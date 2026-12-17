@@ -331,53 +331,109 @@ const groupFill = new Set([
   "times-up-title-recall"
 ]);
 const videoFill = new Set([
+  "1754-conquest-the-french-and-indian-war",
+  "1812-the-invasion-of-canada",
+  "5-minute-mystery",
   "a-fake-artist-goes-to-new-york",
+  "a-gentle-rain",
+  "after-the-empire",
+  "age-of-war",
   "agricola-all-creatures-big-and-small",
+  "alibis",
+  "anomia",
+  "anomia-party-edition",
   "archaeology-the-new-expedition",
+  "bandu",
   "blackout-hong-kong",
   "botswana",
   "camel-up-second-edition",
   "carcassonne-the-castle",
+  "cellulose-a-plant-cell-biology-game",
   "clever-cubed",
+  "co-second-chance",
   "cockroach-poker-royal",
+  "coraquest",
+  "cytosis-a-cell-biology-board-game",
   "disney-villainous-the-worst-takes-it-all",
   "dixit-odyssey",
+  "dragons-breath",
   "el-grande",
+  "everdell-duo",
+  "forbidden-jungle",
+  "founding-fathers",
   "freedom-the-underground-railroad",
+  "fugitive",
   "fuse",
+  "ghost-blitz",
+  "ghosts-of-christmas",
+  "gobblet",
+  "grove-9-card-solitaire-game",
+  "hamster-roll",
   "hardback",
   "hey-thats-my-fish",
+  "icecool2",
   "ito",
   "kanagawa",
+  "kelp-shark-vs-octopus",
+  "kill-doctor-lucky",
+  "love-letter",
+  "marabunta",
   "medici",
   "meeple-circus",
+  "memoarrr",
   "mint-works",
+  "mission-red-planet-second-third-edition",
   "mombasa",
+  "monza",
+  "mountain-goats",
   "mr-jack",
+  "new-bedford",
+  "new-york-1901",
+  "nocturne",
   "notre-dame",
   "oh-my-goods",
+  "on-tour",
+  "onirim-second-edition",
+  "orchard-9-card-solitaire-game",
   "outfoxed",
   "paperback",
+  "pente",
   "pictomania-second-edition",
   "pictures",
+  "rat-a-tat-cat",
   "red7",
   "rivals-for-catan",
+  "roll-through-the-ages-the-bronze-age",
+  "sabika",
   "sekigahara-the-unification-of-japan",
   "shadows-over-camelot",
+  "sleeping-queens",
   "smash-up",
+  "snailed-it",
+  "sol-last-days-of-a-star",
+  "space-cadets-dice-duel",
+  "star-trek-catan",
   "survive-escape-from-atlantis",
   "tainted-grail-the-fall-of-avalon",
   "tang-garden",
+  "thats-not-a-hat-pop-culture",
   "the-7th-citadel",
+  "the-flow-of-history",
   "the-lord-of-the-rings-fate-of-the-fellowship",
   "the-lord-of-the-rings-the-card-game",
   "the-lord-of-the-rings-the-confrontation",
+  "the-search-for-lost-species",
   "tichu",
   "tigris-and-euphrates",
+  "trains",
   "twice-as-clever",
+  "unlock-mystery-adventures-the-house-on-the-hill",
+  "voyages",
   "western-legends",
+  "wild-space",
+  "wilmots-warehouse",
   "worlds-fair-1893",
-  "zooloretto"
+  "zooloretto",
 ]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
@@ -601,9 +657,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "126"].join(".");
-const currentVersion = ["2026", "11", "21", "127"].join(".");
-const currentEscaped = ["2026", "11", "21", "127"].join("\\.");
+const previousVersion = ["2026", "11", "21", "127"].join(".");
+const currentVersion = ["2026", "11", "21", "128"].join(".");
+const currentEscaped = ["2026", "11", "21", "128"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -623,9 +679,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "126"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "127"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .127");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .128");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
