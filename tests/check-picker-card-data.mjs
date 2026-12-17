@@ -270,11 +270,18 @@ const contentFill = new Set([
   "wingspan-asia"
 ]);
 const groupFill = new Set([
+  "alibis",
+  "anomia-party-edition",
   "bugs-in-the-kitchen",
   "diamant",
   "dixit-journey",
+  "doomlings",
+  "forbidden-bridge",
   "fun-facts",
+  "garden-guests",
+  "hummingbirds",
   "illusion",
+  "jenga-maker",
   "jungle-speed",
   "loopin-louie",
   "monza",
@@ -282,6 +289,7 @@ const groupFill = new Set([
   "pit",
   "rack-o",
   "rhino-hero",
+  "snailed-it",
   "tapple",
   "the-mind",
   "yahtzee"
@@ -470,7 +478,13 @@ for (const slug of slugs) {
     assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), slug + " changed more than rules content");
   } else if (groupFill.has(slug)) {
     assert(entry.group === true && entry.mine !== true, slug + " stays a group game");
-    assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), slug + " changed more than rules content");
+    const stripGroup = (row) => {
+      const copy = stripContent(row);
+      delete copy.rulebookPublisher;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(withoutSymbolFields(stripGroup(current))) === JSON.stringify(withoutSymbolFields(stripGroup(previous))), slug + " changed more than rules content");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
@@ -487,9 +501,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "121"].join(".");
-const currentVersion = ["2026", "11", "21", "122"].join(".");
-const currentEscaped = ["2026", "11", "21", "122"].join("\\.");
+const previousVersion = ["2026", "11", "21", "122"].join(".");
+const currentVersion = ["2026", "11", "21", "123"].join(".");
+const currentEscaped = ["2026", "11", "21", "123"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -509,9 +523,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "121"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "122"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .122");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .123");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
