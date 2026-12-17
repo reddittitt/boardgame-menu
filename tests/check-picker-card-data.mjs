@@ -252,7 +252,22 @@ const contentFill = new Set([
   "night-at-the-zoo",
   "ostia-mariner-edition",
   "paladins-of-the-west-kingdom",
-  "soar"
+  "soar",
+  "a-gest-of-robin-hood",
+  "chronicles-of-crime",
+  "gruntz",
+  "men-nefer",
+  "monkey-palace",
+  "moonrakers",
+  "my-lil-everdell",
+  "mythic-mischief",
+  "point-salad",
+  "root",
+  "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
+  "the-old-kings-crown",
+  "thunder-road-vendetta-maximum-chrome",
+  "vegetable-stock",
+  "wingspan-asia"
 ]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 for (const slug of slugs) {
@@ -342,7 +357,9 @@ for (const slug of slugs) {
     continue;
   }
   if (vegetable) {
-    assert(!!oldEntry && !!entry && JSON.stringify(entry) === JSON.stringify(oldEntry), "vegetable enrich");
+    assert(!!oldEntry && !!entry, "vegetable enrich");
+    assert(JSON.stringify(stripContent(entry)) === JSON.stringify(stripContent(oldEntry)), "vegetable changed more than rules content");
+    assert(entry.startingResources && entry.remindersText, "vegetable sourced rules");
     assert(entry.mine === true && entry.group !== true && entry.bggId === "328211", "vegetable row");
     assert(entry.year === "2019" && entry.players === "2–6" && entry.time === "10–15", "vegetable facts");
     assert(entry.bggTime && entry.bggTime.min === 15 && entry.bggTime.max === 20, "vegetable time");
@@ -363,7 +380,7 @@ for (const slug of slugs) {
     assert(entry.mine === true, slug + " mine");
     assert(entry.picker && typeof entry.picker.desc === "string" && entry.picker.mechanic, slug + " picker");
     const stripOwned = (row) => {
-      const copy = JSON.parse(JSON.stringify(row));
+      const copy = contentFill.has(slug) ? stripContent(row) : JSON.parse(JSON.stringify(row));
       delete copy.picker;
       delete copy.mine;
       delete copy.weight;
@@ -450,9 +467,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "118"].join(".");
-const currentVersion = ["2026", "11", "21", "119"].join(".");
-const currentEscaped = ["2026", "11", "21", "119"].join("\\.");
+const previousVersion = ["2026", "11", "21", "119"].join(".");
+const currentVersion = ["2026", "11", "21", "120"].join(".");
+const currentEscaped = ["2026", "11", "21", "120"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -472,9 +489,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "118"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "119"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .119");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .120");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
