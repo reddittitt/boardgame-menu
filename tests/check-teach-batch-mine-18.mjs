@@ -43,10 +43,7 @@ const noFirstGame = [
 const stillNoTeach = [
   "blank-slate",
   "burgle-bros-3-future-flip",
-  "chronicles-of-crime",
   "earth",
-  "my-lil-everdell",
-  "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
   "the-crew-journey-to-the-ends-of-the-earth"
 ];
 
