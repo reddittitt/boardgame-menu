@@ -16,13 +16,12 @@ const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
 
 const filled = [
   "clue-treachery-at-tudor-mansion",
-  "expedition-famous-explorers",
   "itchy-feet-the-travel-game",
   "modern-art-card-game"
 ];
 const linkedOnly = ["santorini-pantheon-edition", "stop-thief", "tac-tac-jack"];
 
-check("four filled games", filled.length === 4);
+check("three filled games", filled.length === 3);
 for (const slug of filled.concat(linkedOnly)) {
   const game = games.enrich[slug];
   check(slug + " exists", !!game);
@@ -39,9 +38,8 @@ check("clue board first", clue.quickStart.bullets[0].text.includes("Lay that boa
 check("clue no solutions copied", !JSON.stringify(clue).includes("SOLUTIONS"));
 
 const exp = games.enrich["expedition-famous-explorers"];
-check("expedition map first", exp.quickStart.bullets[0].lead === "Map");
-check("expedition 12 and 9", JSON.stringify(exp.quickStart).includes("12") && JSON.stringify(exp.quickStart).includes("9"));
-check("expedition points", JSON.stringify(exp.endGameScoring).includes("points"));
+check("expedition has no rulebook", !exp.rulebook && !exp.rulebookPublisher && !exp.rulebookSearchable);
+check("expedition has no invented rules", !exp.quickStart && !exp.turnStructure && !exp.endGameScoring && !exp.commonMistakes);
 
 const feet = games.enrich["itchy-feet-the-travel-game"];
 check("feet recommends", JSON.stringify(feet.remindersText).includes("recommends"));

@@ -277,7 +277,6 @@ const groupFill = new Set([
   "diamant",
   "dixit-journey",
   "doomlings",
-  "expedition-famous-explorers",
   "forbidden-bridge",
   "fun-facts",
   "garden-guests",
