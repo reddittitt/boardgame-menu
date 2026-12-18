@@ -62193,6 +62193,112 @@
       }
     },
     "rummikub": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Empty your rack before the other players by laying tiles into sets. Those sets are runs, groups, or both.",
+            "source": {
+              "page": 1,
+              "query": "to play all the tiles from your rack by forming them into sets (runs and/or groups)."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "With 2 to 4 players, the tiles are mixed facedown, the highest tile drawn starts, each player takes 14 tiles, and the rest is the pool.",
+            "source": {
+              "page": 1,
+              "query": "Each player takes 14 tiles and places them on his/her rack."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A group is three or four tiles of one number, each a different color. A run is three or more consecutive numbers in a single color, and 1 is always low so it cannot come after 13.",
+            "source": {
+              "page": 1,
+              "query": "A run is a set of three or more consecutive numbers all in the same color."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "To open, you must lay one or more sets from your rack that add to at least 30 points. You cannot use tiles already on the table for that opening, and a joker counts as the tile it stands for.",
+            "source": {
+              "page": 1,
+              "query": "In order to make an initial meld, each player must place tiles on the table in one or more sets that total at least 30 points."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "If you cannot play, or you choose not to, you must take one tile from the pool and the turn ends. You cannot play that newly drawn tile until your next turn.",
+            "source": {
+              "page": 1,
+              "query": "When players cannot play any tiles from their racks, or purposely choose not to, they must draw a tile from the pool."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "After you have opened, you may add tiles and rearrange what is out, but you must leave only legal sets and no spare tile. The game includes two jokers, and each one may be whatever tile a set is missing.",
+            "source": {
+              "page": 3,
+              "query": "There are two jokers in the game. Each joker can be used as any tile in a set"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "A game ends when a player empties the rack and calls Rummikub, or when the pool is empty and nobody can play. The most games won over the rounds you chose is the match win, and a tie goes to the highest score.",
+            "source": {
+              "page": 4,
+              "query": "When the last round ends, the player who has won the most games in all rounds combined is the winner."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "On a call, others score negative, held jokers cost 30, and the caller scores the positive total. If the pool is stuck, the lowest rack wins, others take the winner's tiles minus theirs as a negative, and the winner scores those negatives as a positive.",
+            "source": {
+              "page": 4,
+              "query": "the winner of the game receives a positive score equal to the total of all the other players"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Every turn is limited to 1 minute. If you only exceed the minute, draw one pool tile and the turn is over.",
+            "source": {
+              "page": 4,
+              "query": "There is a time limit of 1 minute per player, per turn."
+            },
+            "bullets": [
+              {
+                "text": "If the minute ends before the move is finished, restore the table, take back the tiles you played, and draw 3 tiles. That penalty ends the turn.",
+                "source": {
+                  "page": 4,
+                  "query": "take back the tiles they played, and draw 3 tiles from the pool as a penalty."
+                }
+              },
+              {
+                "text": "The number 1 is always the bottom of a run. It is illegal for 1 to follow 13.",
+                "source": {
+                  "page": 1,
+                  "query": "The number 1 is always played as the lowest number, it cannot follow the number 13."
+                }
+              },
+              {
+                "text": "Two players play a round of two games, three players a round of three games, and four players a round of four games. How many rounds you play is up to the table.",
+                "source": {
+                  "page": 1,
+                  "query": "with four players a round is made up of four games, with three players a round is made up of three games"
+                }
+              },
+              {
+                "text": "You cannot take a joker before your initial meld. A joker you do take must be played again that turn, with at least one tile from your rack.",
+                "source": {
+                  "page": 3,
+                  "query": "A player cannot retrieve a joker before s/he has played his/her initial meld."
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 60,
         "max": 60
@@ -122299,6 +122405,166 @@
       "rulesStatus": "pending"
     },
     "aquatica": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Aquatica is for one to four players, each an Ocean King seeking resources. The player with the most Prosperity points wins, from locations, recruited characters, and completed goals.",
+            "source": {
+              "page": 3,
+              "query": "Aquatica is a board game for 1 to 4 players. You will be playing as one of the Ocean Kings"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each player takes a board, six starting characters, and four trained mantas of one symbol, and whoever dove into the sea most recently plays first.",
+            "source": {
+              "page": 7,
+              "query": "The last player to dive in the sea is the first in turn order."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You must play one character and may add any number of extra actions, in any order. Perform every effect you can; otherwise do only what you can, then discard the card face up.",
+            "source": {
+              "page": 12,
+              "query": "During their turn players must do 1 Main action and may also perform an unlimited amount of additional actions."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Flip a ready manta, or slide one depth to use only the top row; effects there may come before or after your card, but its coins and power only during the card. Empty rows stay blocked until a raise effect.",
+            "source": {
+              "page": 13,
+              "query": "You can only gain resources from a Depth during your main action (when you are playing a card)."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "To recruit, pay the coins under an ocean character, put that card in your hand, close the gap, and refill from the deck. You may recruit another copy of a character you already have.",
+            "source": {
+              "page": 14,
+              "query": "Pay the amount of coins shown below the chosen card and put it in your hand."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Pay a location’s coin cost to buy it or its power cost to conquer it, and set it in an empty slot with the top depth in the circle. You need an empty slot, and a player board holds at most five locations.",
+            "source": {
+              "page": 16,
+              "query": "You need to have an empty space on your player board to buy or conquer a Location. You can have a maximum of 5 Location cards"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You may set one trained manta, not a wild one, on a printed goal, and you need not. Each goal is claimed once: eight cards in hand, counting a king, five locations on your board, three or more scored, or two or more wild mantas.",
+            "source": {
+              "page": 24,
+              "query": "You cannot accomplish the same Goal more than once."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Most Prosperity points wins after every player, including whoever ended it, takes another turn if four goals hold mantas or the location or character deck empties. Most reserve mantas, then lowest king number, else last in turn order on a kingless first game, breaks ties.",
+            "source": {
+              "page": 25,
+              "query": "every player (including the player that triggered one of the game end conditions) takes 1 more turn and then the game ends."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Coins and power can be spent only together with your main action of playing a character card.",
+            "source": {
+              "page": 31,
+              "query": "Resources can only be used together with your Main action (playing your Character card)."
+            },
+            "bullets": [
+              {
+                "text": "If your card can scout on the main action, you must. Clear the top row, shift the bottom row up, drop extras past four, deal six underneath, and conquer the top row for one less power at full coin cost.",
+                "source": {
+                  "page": 23,
+                  "query": "if you can scout during your main action, you must do so. Important: Locations in the top row require 1 less Power to conquer."
+                }
+              },
+              {
+                "text": "The Matrona card is never discarded. It stays in your hand, and you still perform its action.",
+                "source": {
+                  "page": 31,
+                  "query": "Matrona card is not discardable. Whenever you play it, you keep it in your hand"
+                }
+              },
+              {
+                "text": "Resources do not carry over from turn to turn.",
+                "source": {
+                  "page": 11,
+                  "query": "The resources do not carry-over. There are 2 types of resources in the game:"
+                }
+              },
+              {
+                "text": "A fully risen location gives no Prosperity points until you score it by moving it into your scoring pile.",
+                "source": {
+                  "page": 22,
+                  "query": "a fully risen Location doesn’t give you any Prosperity Points unless you score it!"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Manta",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Each player starts with four trained mantas, and wild mantas can be trained during the game. A ready manta shows an effect on its belly; flip it to use that effect, and it is tired until something readies it again.",
+              "source": {
+                "page": 10,
+                "query": "Each player begins the game with their own set of 4 Trained Mantas."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Location",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A card for a place you discover, then buy with coins or conquer with power, and keep in a slot on your player board.",
+              "source": {
+                "page": 9,
+                "query": "Location cards represent the lands that you will discover and exploit. Each Location can be bought (using Coins) or Conquered (using Power)."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Depth",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A row on a location that can hold resources, an effect, or nothing. Only the top depth showing can be used, and using it slides the card up one row.",
+              "source": {
+                "page": 13,
+                "query": "Each Location has a number of Depths which you can exploit, shown along the left side of the card."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Prosperity",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Prosperity points are the score. You earn them by exploring, buying, and conquering locations, recruiting characters, and completing goals, and the most points wins.",
+              "source": {
+                "page": 3,
+                "query": "Your goal is to have the most Prosperity points. To receive Prosperity points you need to explore, conquer and buy Locations"
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "No carry-over",
@@ -122951,6 +123217,169 @@
       }
     },
     "atlantis-rising-second-edition": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Players work together as Atlantis’s leading citizens and win or lose as one team. Build a Cosmic Gate that can carry the remaining people to safety before the sea claims the island.",
+            "source": {
+              "page": 2,
+              "query": "Atlantis rising is a cooperative game, where players must work together as a team in order to win."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "In the introductory setup for four to seven people, each player takes a Leader, two followers, and two mystic energy, the island and Blueprint are set out with the wrath token on zero, and nine Calm Seas plus three Controlled Floods are recommended for the misfortune deck. Fewer players use the different setup on pages 14 and 15.",
+            "source": {
+              "page": 4,
+              "query": "This setup is for playing with 4 to 7 people."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A round has four phases: place Atlanteans, suffer misfortunes, take actions, and endure the wrath of the gods. Place every Atlantean from your pool on empty spaces in any order, then each player draws one misfortune clockwise, and a special card follows its own text.",
+            "source": {
+              "page": 6,
+              "query": "The game is played over a series of rounds, with each round separated into 4 phases"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A basic card flips the farthest dry tile on its peninsula, and those Atlanteans go home without acting. Survivors act, you flood tiles equal to the wrath level, the counter rises one unless it is already at the end, and the start marker passes clockwise.",
+            "source": {
+              "page": 7,
+              "query": "When a basic misfortune is drawn, the current player must flood the next available tile in the peninsula depicted on the card"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Each Atlantean on a mountain, hill, or forest rolls a die and takes one ore, gold, or crystal if it meets the number on the space. Only the roller may add one per mystic energy spent, and a higher roll still yields one resource.",
+            "source": {
+              "page": 8,
+              "query": "Regardless of how much higher the die value is, you still collect only 1 resource of that type."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A cities space needs two Atlanteans, who may belong to different players, and you add their dice to the current wrath level. If the total meets the tile, one follower of a color that helped is recruited, when that color still has followers left.",
+            "source": {
+              "page": 9,
+              "query": "The Atlantean Cities tiles are marked by a double space, requiring two Atlanteans to activate"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Atlanteans on one gate space may combine resources for one component, and 5+ spaces need five or more players. Each mystic energy adds one to your own die or keeps one library card, and a barrier costs four while unflooding a tile costs five.",
+            "source": {
+              "page": 11,
+              "query": "these spaces are only available when playing with 5 or more players."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The team wins immediately when the Power Core, the tenth component, is built. The team loses immediately if every tile, including the Mystic Power Source, floods before all ten components are built.",
+            "source": {
+              "page": 8,
+              "query": "When you build the 10th and final component, the Power Core, you immediately win."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "The Power Core cannot be built until every other Blueprint component is finished, and every player’s Leader must stand on that space and contribute at least one resource or mystic energy.",
+            "source": {
+              "page": 12,
+              "query": "You cannot build the Power Core until you have built all other components in the Blueprint."
+            },
+            "bullets": [
+              {
+                "text": "If the Atlanteans on a gate space cannot afford any component, they spend nothing and their action is wasted.",
+                "source": {
+                  "page": 12,
+                  "query": "they spend no resources and must return their Atlanteans to their pools, with their actions wasted."
+                }
+              },
+              {
+                "text": "If the peninsula on a basic card is already fully flooded, that player floods two tiles instead, on one peninsula or two.",
+                "source": {
+                  "page": 7,
+                  "query": "If a peninsula would flood but all of its tiles are already flooded, the current player must flood two tiles instead."
+                }
+              },
+              {
+                "text": "A mystic barrier must be used to protect its peninsula, but a Controlled Flood removes the barrier and then still floods the tile.",
+                "source": {
+                  "page": 11,
+                  "query": "Using a mystic barrier is not optional. Remember, Controlled Flood misfortune cards overpower mystic barriers."
+                }
+              },
+              {
+                "text": "Cards that mention resources affect Atlantium, crystal, gold, and ore. Mystic energy is tracked separately, though the gate still needs it.",
+                "source": {
+                  "page": 13,
+                  "query": "If an effect refers to resources, it only affects Atlantium, crystal, gold, and ore."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Island tile",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "One piece of the island. Except for the center, it holds only as many Atlanteans as it has spaces, and each space is one chance to take that tile’s action, with cities as the exception.",
+              "source": {
+                "page": 6,
+                "query": "Each island tile, except the center tile, supports a limited number of Atlanteans as indicated by the number of spaces on the tile."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Misfortune",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A card drawn in the misfortune phase. A basic one floods the farthest dry tile on the peninsula it shows, and a Calm Seas card does nothing.",
+              "source": {
+                "page": 7,
+                "query": "Most misfortune cards are basic misfortunes. When a basic misfortune is drawn, the current player must flood the next available tile"
+              }
+            },
+            {
+              "lead": "Choice",
+              "text": "If the card asks for a decision, everyone may discuss it, but the player who drew it decides.",
+              "source": {
+                "page": 7,
+                "query": "If a misfortune card requires a choice, all players may discuss the decision, but the player who drew the misfortune has final authority."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Mystic Power Source",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The center island tile. It may hold any number of Atlanteans.",
+              "source": {
+                "page": 6,
+                "query": "The center tile is the Mystic Power Source of Atlantis and may hold any number of Atlanteans."
+              }
+            },
+            {
+              "lead": "Energy",
+              "text": "You gain one mystic energy for each of your Atlanteans placed on it.",
+              "source": {
+                "page": 11,
+                "query": "Players take 1 mystic energy for each of their Atlanteans placed here."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "One resource",
@@ -128053,6 +128482,211 @@
       }
     },
     "canopy": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Two players grow a rainforest across three Seasons and score points for plant sets, completed trees, and the tallest tree. The most points wins, and the most trees earn a bonus.",
+            "source": {
+              "page": 2,
+              "query": "At the end of each season you will score points for collecting sets of plants, completing trees, and growing the tallest tree."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Box 10 rainforest cards, split the rest into three season decks, deal 1, 2, and 3 cards into the New Growth piles, set seeds, point tokens, and tree awards nearby, and let whoever last watered a plant go first.",
+            "source": {
+              "page": 2,
+              "query": "Remove 10 cards to the game box. 5. Separate the remaining cards into 3 equal piles."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "From New Growth 1 onward, keep a pile and add all of its cards face up to your forest, or pass and put one face-down Current Season card on that pile. You may not come back to a pile you have passed.",
+            "source": {
+              "page": 3,
+              "query": "If they pass on a pile, they add a card to it face-down from the top of the Current Season deck, and they proceed to the next pile."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Passing pile 3 draws the top season card into your forest, and keeping a pile refills it with one face-down card. A Drought discards one other forest card at once, and a wildlife text ability may be used once that season.",
+            "source": {
+              "page": 3,
+              "query": "If a player passes on the New Growth 3 pile, they draw one card from the top of the deck and add it to their Forest."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When a Root or Trunk card enters, choose whether it starts a tree or lengthens an unfinished one. A Canopy must sit on an open Root or Trunk, or it is discarded, and an unfinished tree scores no points.",
+            "source": {
+              "page": 4,
+              "query": "You must decide when the card is added to your Forest whether it will be a Root or a Trunk."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Once the season deck is empty, each turn must take a New Growth pile until they are gone, and no card is added on. The tallest finished tree scores 3 points in Season 1, 4 in Season 2, and 5 in Season 3.",
+            "source": {
+              "page": 4,
+              "query": "Once the Current Season deck is exhausted, players must select a New Growth pile on each of their turns."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Three Philodendrons score 8 points and fewer score none, while three or more Bromelias are minus 3 points in total. Odd Ferns score 2 points each, even Ferns score 0, and each Rain and Sun pair scores 5 points.",
+            "source": {
+              "page": 5,
+              "query": "Each set of 3 Philodendron’s scores 8 points. If you have less than 3 Philodendron’s you do not score any points."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After Season 3, score wildlife, then give the Largest Forest bonus to the most completed trees, or to the most unfinished sections if those totals tie. Most points wins, and a points tie goes to the most wildlife.",
+            "source": {
+              "page": 4,
+              "query": "Then the Largest Forest bonus is awarded to the player with the most completed Trees."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "After a Drought takes effect, the Drought card itself is discarded.",
+            "source": {
+              "page": 5,
+              "query": "After taking effect the Drought card is discarded."
+            },
+            "bullets": [
+              {
+                "text": "One Fire does nothing to plants but still adds a seed draw; two Fire cost you 2 plants; three or more make both players lose 1 plant.",
+                "source": {
+                  "page": 5,
+                  "query": "If you have 2 Fire cards at the end of the round, lose 2 Plant cards."
+                }
+              },
+              {
+                "text": "One Disease does nothing; two Disease cost you two wildlife; three or more make both players lose one wildlife.",
+                "source": {
+                  "page": 5,
+                  "query": "If you have two Disease cards at the end of the round, lose two Wildlife."
+                }
+              },
+              {
+                "text": "Two Seeds still draw only 3 cards, plus 1 per Fire, and you may keep 1 card for each Seed.",
+                "source": {
+                  "page": 4,
+                  "query": "If you have 2 Seed cards, you will still only draw 3 cards from the Seed pile."
+                }
+              },
+              {
+                "text": "A tree that won the Tallest Tree award cannot win it again, a height tie gives both players the points, and the player who missed the award leads the next season.",
+                "source": {
+                  "page": 4,
+                  "query": "it cannot win the Tallest Tree award in future Seasons. In case of a tie both players gain points equal to the Tallest Tree Award."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Take the whole pile",
+          "text": "Selecting a New Growth pile means every card in it joins your forest, and those cards may be added in any order.",
+          "source": {
+            "page": 5,
+            "query": "When you select a pile you must take all of the cards. Cards from a pile may be added to your Forest in any order."
+          }
+        },
+        {
+          "lead": "Passed piles stay shut",
+          "text": "After you pass a pile, you cannot choose that same pile later in the turn.",
+          "source": {
+            "page": 3,
+            "query": "They may not choose a pile they have passed on."
+          }
+        },
+        {
+          "lead": "Empty deck must take",
+          "text": "When the Current Season deck is gone, you must take a New Growth pile on each turn, and you do not add cards onto the piles.",
+          "source": {
+            "page": 4,
+            "query": "Once the Current Season deck is exhausted, players must select a New Growth pile on each of their turns."
+          }
+        },
+        {
+          "lead": "Canopy needs a trunk",
+          "text": "If you have no open Root or Trunk, a Canopy you just gained is discarded.",
+          "source": {
+            "page": 4,
+            "query": "Canopies must be played on top of a Root/Trunk card. If you do not have any open Root/Trunk cards the Canopy is discarded."
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Canopy",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A card that has to be played on an open Root or Trunk, or it is discarded.",
+              "source": {
+                "page": 4,
+                "query": "Canopies must be played on top of a Root/Trunk card. If you do not have any open Root/Trunk cards the Canopy is discarded."
+              }
+            },
+            {
+              "lead": "Points",
+              "text": "It multiplies by 0, 1, or 2, giving that many points for each Trunk under it when the season ends.",
+              "source": {
+                "page": 4,
+                "query": "Canopies have a Point multiplier of 0, 1, or 2. They award that number of points for each Trunk below them at the end of the Season."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Weather",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Rain and Sun cards. The forest wants a balance of the two.",
+              "source": {
+                "page": 5,
+                "query": "Your rainforest is healthiest when you have a proper balance of rain and sun."
+              }
+            },
+            {
+              "lead": "Points",
+              "text": "Each matched pair of one Rain and one Sun is worth 5 points.",
+              "source": {
+                "page": 5,
+                "query": "Each matched pair of Rain and Sun is worth 5 points."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Root/Trunk",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A card worth 0, 1, or 2 points at the end of the season if that tree is complete.",
+              "source": {
+                "page": 4,
+                "query": "Each Root/Trunk card has a point value of 0, 1, or 2. These points are awarded at the end of the Season if the Tree is complete."
+              }
+            },
+            {
+              "lead": "When added",
+              "text": "You choose on entry whether it is a Root that starts a tree or a Trunk that adds height.",
+              "source": {
+                "page": 4,
+                "query": "The Root/Trunk card can be used to start a new tree or added to an existing incomplete Tree to make it taller."
+              }
+            }
+          ]
+        }
+      ],
       "bggTime": {
         "min": 30,
         "max": 30
@@ -130985,6 +131619,96 @@
       ]
     },
     "cartagena": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Lead all 6 of your pirates from the jail onto the waiting sloop. The player who gets the whole group aboard ends the game and wins.",
+            "source": {
+              "page": 2,
+              "query": "Each player controls a group of 6 pirates and tries to get all 6 of them to escape"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "For 2 to 5 players, six underground segments make a 36-space path between the jail and the good-shape sloop, and each player sets six same-color pirates on the jail and receives six cards.",
+            "source": {
+              "page": 2,
+              "query": "Each of 2-5 players takes a set of 6 pirates of the same color."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "On your turn you may take one, two, or three actions, in any mix and any order. One action plays a card to move a pirate forward, and another moves a pirate backward to draw.",
+            "source": {
+              "page": 2,
+              "query": "On their turns, the players may take from 1 to 3 actions."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Playing a card discards it and advances one of your pirates to the first vacant space of that symbol. If no vacant match remains ahead, you may send that pirate onto the sloop.",
+            "source": {
+              "page": 2,
+              "query": "you may advance the pirate until the end of the underground passage and let the pirate jump aboard the sloop."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Send one of your pirates backward to the nearest space that already holds one or two pirates, passing vacant spaces and spaces with three. Landing on one pirate draws 1 card, and landing on two draws 2.",
+            "source": {
+              "page": 2,
+              "query": "When moving backwards, you bypass vacant spaces and spaces occupied by three pirates."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "As soon as one player has put all 6 pirates on the sloop, it sails and the game is over. That player is the winner.",
+            "source": {
+              "page": 2,
+              "query": "The first player to land all his 6 pirates on the sloop wins the game"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "You may not jump past a space holding a single pirate just to reach a space holding two.",
+            "source": {
+              "page": 2,
+              "query": "You are NOT allowed to skip a space occupied by one pirate in order to reach one occupied by two of them."
+            },
+            "bullets": [
+              {
+                "text": "No space may hold more than three pirates. Backward movement skips vacant spaces and any space that already holds three.",
+                "source": {
+                  "page": 2,
+                  "query": "a space may be occupied by a maximum of three pirates."
+                }
+              },
+              {
+                "text": "A card drawn on this turn may be played as a later action of the same turn.",
+                "source": {
+                  "page": 2,
+                  "query": "A just drawn card can be used in a following actions of the same turn."
+                }
+              },
+              {
+                "text": "If your hand is empty, you may give up the turn and draw one card instead.",
+                "source": {
+                  "page": 2,
+                  "query": "In case a player has no cards left he may skip his whole turn and draw one card."
+                }
+              },
+              {
+                "text": "A forward move may use a pirate still in the passage or a pirate still on the jail.",
+                "source": {
+                  "page": 2,
+                  "query": "either one already in the underground passage, or one still in the jail"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "Basic Game",
@@ -146737,6 +147461,130 @@
       "rulesStatus": "pending"
     },
     "flick-em-up": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Choose one of the ten scenarios in the booklet and play it with lawmen against outlaws. A team wins by fulfilling that scenario’s victory condition.",
+            "source": {
+              "page": 4,
+              "query": "you will find a booklet of 10 scenarios, each of which provides an original adventure"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Choose a surface and a scenario, then split 2 to 10 players into lawmen and outlaws, teams that should be equal unless an odd count gives one team an extra player.",
+            "source": {
+              "page": 4,
+              "query": "may be played by 2 to 10 players. The players should be divided into two equal teams."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When no cowboys are still available, move the town hall clock forward one hour and begin another round. Acting flips that cowboy’s hat to the other color.",
+            "source": {
+              "page": 5,
+              "query": "no remaining available cowboys, the clock hand is moved to the following hour, and a new round begins."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Teams alternate from the initiative cowboy, and closing one round then opening the next can give one team two turns running. You may take up to two actions, move, shoot, or take, leave, or exchange while inside a building, repeats allowed, then flip the hat.",
+            "source": {
+              "page": 5,
+              "query": "A player takes two actions of his choice, in the order of his choice. The player may take the same action twice."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Swap the cowboy for the movement disc and flick that disc toward where you want to go. If it stays inside the play area and hits no piece or support, set the cowboy on that spot, facing any way you choose.",
+            "source": {
+              "page": 6,
+              "query": "Once a player has chosen to move a cowboy, he replaces the cowboy with the movement disc."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "To shoot, set a gray bullet one bullet-width to the cowboy’s left or right and flick it at an opposing cowboy. From inside a building, set the bullet behind the building and aim it through the door.",
+            "source": {
+              "page": 6,
+              "query": "places a bullet (gray disc) to the left or right of his cowboy, at the distance of one bullet (gray disc)."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The game ends when a scenario victory condition is met, which settles the winner, or when the town hall clock strikes 12:00, at midnight or high noon.",
+            "source": {
+              "page": 8,
+              "query": "The game ends when one of the following two conditions is met: One of the scenario’s victory conditions has been met."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "If the movement disc leaves the play area or bumps an object, a figure, or a support block, the action is lost and the cowboy returns to where it started. Anything that disc shoved goes back.",
+            "source": {
+              "page": 6,
+              "query": "The movement is failed and the action is lost. The moved cowboy is returned to where the movement attempt was initiated"
+            },
+            "bullets": [
+              {
+                "text": "A cowboy is hit only when a bullet knocks that figure over with no ricochet, and a graze that leaves them standing does nothing. If several fall, only the first is hit and the others are stood back up.",
+                "source": {
+                  "page": 7,
+                  "query": "A cowboy is hit when he is knocked over by a bullet (without ricochet)."
+                }
+              },
+              {
+                "text": "A cowboy who is already down cannot be hit by a bullet or by dynamite until that cowboy is standing again.",
+                "source": {
+                  "page": 7,
+                  "query": "A fallen cowboy cannot be hit by another bullet (or dynamite)."
+                }
+              },
+              {
+                "text": "Losing the last hit point removes the figure, but the hat stays in the team box and still marks a turn. Playing that dead cowboy spends no actions; you only flip the hat.",
+                "source": {
+                  "page": 7,
+                  "query": "A dead cowboy has no actions to spend. The only function of playing a dead cowboy is to pass a turn"
+                }
+              },
+              {
+                "text": "A cowboy inside a building can be hit only during a duel. The shoot rules point that duel to Scenario 2.",
+                "source": {
+                  "page": 7,
+                  "query": "A cowboy inside a building may only be hit during a duel (see Scenario 2)."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Controlled finger flick",
+          "text": "A flick uses a finger and leaves the thumb out of the motion. The book calls that weaker, and easier to control, than an ordinary flick.",
+          "source": {
+            "page": 5,
+            "query": "with a finger but without the resistance of your thumb (weaker, but more controlled than a standard ‘flick’)."
+          }
+        },
+        {
+          "lead": "Door line differs",
+          "text": "Entry succeeds when any part of the movement disc crosses the door line, and you may touch the inside of a support block. Leaving succeeds only when the entire disc has crossed that line.",
+          "source": {
+            "page": 6,
+            "query": "The cowboy succeeds in entering the building when any portion of the movement disc has passed the line which designates that building’s door"
+          }
+        },
+        {
+          "lead": "Missed shots stay",
+          "text": "When a bullet misses, the shot is lost, but barrels, buildings, and other pieces it knocks aside remain in their new spots.",
+          "source": {
+            "page": 7,
+            "query": "displaced by the bullet or by other game elements remain in these new places."
+          }
+        }
+      ],
       "bggTime": {
         "min": 30,
         "max": 45
@@ -156846,6 +157694,208 @@
       }
     },
     "kanagawa": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build your Studio, place Brushes on Landscapes, and grow a Print. Diplomas reward subjects and seasons, and the most Harmony symbols prove you worthy of Grand Master Hokusai.",
+            "source": {
+              "page": 3,
+              "query": "Focus on flora, fauna, portraits, architecture, or even seasons to gain your Diplomas."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Place the School mid-table, sort face-up Diploma tiles into Print and Studio rows by color and Harmony, shuffle a Lesson deck beside it, give the first player both pawns, and deal each player a Starting tile plus two Brushes.",
+            "source": {
+              "page": 7,
+              "query": "Top row: Diplomas associated with Prints Bottom row: Diplomas associated with Studios"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "The Grand Master lays out one Lesson card per player on the current School row, face up or face down as each space shows. Clockwise, either wait for more cards or leave with every card from one column.",
+            "source": {
+              "page": 8,
+              "query": "draws as many Lesson cards as there are players, and places them on the first row of the School board."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "On leaving, play every taken Lesson card at once into the Studio, the Print, or any mix, in any order. A Studio card always fits under the Starting tile, and you may use its icons immediately.",
+            "source": {
+              "page": 9,
+              "query": "You can split your cards however you like between your Studio and your Print."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A Print section needs a Brush already on each matching Landscape icon. Each icon holds one Brush, each Brush covers one Landscape that round, and each move symbol shifts one Brush a single time.",
+            "source": {
+              "page": 10,
+              "query": "Each Landscape icon can only have one Brush. Each Brush can only paint one Landscape per round"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When the Print meets a Diploma still in the center, take it or leave it right then. You keep only one Diploma per color, and a Diploma you leave can never be taken.",
+            "source": {
+              "page": 11,
+              "query": "You can only take one Diploma of each color. In other words, taking a Diploma means you cannot take the other Diplomas in the same category."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The game ends after a full round if the deck is empty or any Print has at least 11 cards. Most Harmony points wins, ties share, and you add Print cards, the longest same-Season run, Diplomas, and the Grand Master, minus crossed-out symbols.",
+            "source": {
+              "page": 14,
+              "query": "The player with the most Harmony points wins. If there is a tie, the tied players share the victory."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "A bonus icon is worth 1 Harmony point at the end, and a crossed-out icon loses 1 Harmony point. A Storm icon changes one Lesson card into any Season you choose.",
+            "source": {
+              "page": 16,
+              "query": "Gain 1 Harmony Point at the end of the game. Lose 1 Harmony Point at the end of the game."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Taking Lesson cards stops further takes until the next round.",
+            "source": {
+              "page": 9,
+              "query": "When you take Lesson cards, you cannot take any more cards until the next round."
+            },
+            "bullets": [
+              {
+                "text": "If you are the only player still in school when the choice starts, you must leave and use what you learned.",
+                "source": {
+                  "page": 8,
+                  "query": "If you are the last player still at school in the beginning of this step, you must put your knowledge into practice."
+                }
+              },
+              {
+                "text": "When all three School rows are full, anyone still there must take a whole column and leave.",
+                "source": {
+                  "page": 13,
+                  "query": "When all three rows of the board are full, players still at School have to take all the Lesson cards in a column"
+                }
+              },
+              {
+                "text": "Leaving a Diploma lets you chase a harder one of that color, but the tile you refused is gone.",
+                "source": {
+                  "page": 11,
+                  "query": "If you leave a Diploma, you will be able to try to take a more difficult Diploma in the same category,"
+                }
+              },
+              {
+                "text": "Before scoring, set every Storm token on a Print card and choose the Season it becomes.",
+                "source": {
+                  "page": 14,
+                  "query": "Before counting points, you must place each of your Storm tokens on cards in your Print"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Lesson card",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "One of Hokusai's lessons, divided into a Studio half and a Print half that do different jobs.",
+              "source": {
+                "page": 3,
+                "query": "These cards depict the lessons taught by Hokusai and are made up of two parts that each have a different use: the Studio and the Print."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Diploma",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "An objective tile about how the Print is composed or how far the Studio has been built.",
+              "source": {
+                "page": 5,
+                "query": "These tiles represent objectives to complete, including your Print’s composition level and your Studio’s construction level."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Print",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The right side of a Lesson card, the side you play to extend the Print.",
+              "source": {
+                "page": 4,
+                "query": "You can use the right side of the card to expand your Print."
+              }
+            },
+            {
+              "lead": "What it shows",
+              "text": "A Landscape, a Season, a main subject, and an end bonus worth 1 Harmony point.",
+              "source": {
+                "page": 4,
+                "query": "nd of game bonus: Worth 1 Harmony Point the end of the game."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Studio",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The left side of a Lesson card, played to improve what the Studio can do.",
+              "source": {
+                "page": 4,
+                "query": "You can use the left side of the card to improve the abilities of your Studio."
+              }
+            },
+            {
+              "lead": "Its icons",
+              "text": "Supplies resolve immediately, and know-how is an ability you may use every round from then on.",
+              "source": {
+                "page": 4,
+                "query": "Know-how: These icons give you a new ability that you may use every round for the rest of the game."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Storm token",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A wild Season from certain Diplomas. At the end, place it on a Print card and pick which Season it shows.",
+              "source": {
+                "page": 5,
+                "query": "These tokens represent a wild Season that you can get from certain Diploma tiles."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Brush pawn",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A Studio supply you place in order to make the Print.",
+              "source": {
+                "page": 5,
+                "query": "These pawns represent some of the supplies that you have in your Studio, which help you make your Print."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "take Lesson",
@@ -161740,6 +162790,146 @@
       }
     },
     "meeple-circus": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Direct three circus numbers, two rehearsals and a final show, and win with the most applause.",
+            "source": {
+              "page": 1,
+              "query": "Shine on the circus ring and receive the most applause in order to win the game!"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Center the board, give each player a colored ring, a score token, a blue acrobat, and a yellow acrobat, show six Component tiles and the public demands, and deal 1st Act tiles for the players plus one.",
+            "source": {
+              "page": 1,
+              "query": "Shuffle the Component tiles, draw the first 6"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "In the first rehearsal, each player clockwise takes one Component tile and one 1st Act tile, in either order, then collects those pieces from the reserve and sets them beside the ring.",
+            "source": {
+              "page": 2,
+              "query": "take any one Component tile and tahe one 1 st Act tile."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When the music starts everyone builds at once, and the first two finishers take the speed tokens while anyone building when music ends must stop. Scored pieces sit inside the ring, on their side except beams and barrels, and a ground piece must carry another.",
+            "source": {
+              "page": 2,
+              "query": "When the music begins, all players will construct their circus act at the same time."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Applause moves your score marker. A demand pays its printed amount, blue on the ground is 1, yellow off the ground is 1, an empty red acrobat scores its height, and a speed token adds its applause.",
+            "source": {
+              "page": 3,
+              "query": "Each blue acrobat touching the ground brings you 1 applause."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "After the act, keep your pieces beside the ring. The lowest score takes the first-player token, the youngest on a tie, discards one public demand, reveals the next, and deals six Component tiles plus the next act's tiles for the players plus one.",
+            "source": {
+              "page": 3,
+              "query": "The player with the smallest score (in the case of a tie: the youngest) becomes the first player and takes the token"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Act two copies act one with 2nd Act tiles, except a Guest Star gives only that figure and pictures show its conditions. Act three runs in turn from the lowest score, skips speed tokens, doubles Guest Star applause, and pays a challenge only if achieved.",
+            "source": {
+              "page": 4,
+              "query": "he only retrieves the corresponding Guest Star, the other components present on the tile"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The game ends when the third act has been evaluated. The most applause wins, and a tie is a shared victory.",
+            "source": {
+              "page": 4,
+              "query": "After the evaluation of the 3 Act is completed, the game ends."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Before the music, every piece must be outside the ring, and you may not handle the pieces yet.",
+            "source": {
+              "page": 2,
+              "query": "players must have all their components outside of their circus ring and have no right to manipulate them."
+            },
+            "bullets": [
+              {
+                "text": "A piece that breaks any placement rule is left out of the applause count.",
+                "source": {
+                  "page": 2,
+                  "query": "Components that do not follow ALL of these rules will not be counted in the evaluation of the circus act."
+                }
+              },
+              {
+                "text": "You may meet the same public demand more than once if at least one element is different.",
+                "source": {
+                  "page": 3,
+                  "query": "It is possible to make the same card several times if at least one of the elements is different."
+                }
+              },
+              {
+                "text": "A gray figure on a demand may be an acrobat of any color or a Guest Star of that same shape.",
+                "source": {
+                  "page": 3,
+                  "query": "The meeples illustrated in gray can be Acrobat meeples of any color"
+                }
+              },
+              {
+                "text": "In the great performance the building passes from the lowest applause clockwise, and some tiles name their own music.",
+                "source": {
+                  "page": 4,
+                  "query": "Starting with the player with the least applause score and then continuing in a clockwise direction."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Outside before music",
+          "text": "Presentation starts with every component outside the ring, and you have no right to touch them before the music.",
+          "source": {
+            "page": 2,
+            "query": "have all their components outside of their circus ring and have no right to manipulate them."
+          }
+        },
+        {
+          "lead": "Ground pieces carry",
+          "text": "Every component resting on the ground has to carry at least one other component, or it will not count.",
+          "source": {
+            "page": 2,
+            "query": "All components on the ground must carry at least one other component."
+          }
+        },
+        {
+          "lead": "Demands can repeat",
+          "text": "The same public demand can be fulfilled several times when at least one of its elements is different, and one piece may count for different demands.",
+          "source": {
+            "page": 3,
+            "query": "make the same card several times if at least one of the elements is different."
+          }
+        },
+        {
+          "lead": "No final speed tokens",
+          "text": "Speed tokens are not scored in the great performance.",
+          "source": {
+            "page": 4,
+            "query": "The final evaluation has the following changes: 1) Speed tokens are not used"
+          }
+        }
+      ],
       "bggTime": {
         "min": 45,
         "max": 45
@@ -162111,6 +163301,112 @@
       }
     },
     "memoir-44": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Be the first side to earn the victory medals the scenario asks for, usually four to six. A medal is taken for each enemy unit removed entirely, and some scenarios also award medals for objectives.",
+            "source": {
+              "page": 4,
+              "query": "The object of the game is to be the first to win a set number of victory medals (usually 4 to 6, depending on the selected sce-"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Set the chosen scenario’s board, terrain, and units, deal the command cards its briefing lists, and keep them secret; a first battle is strongly suggested to be Pegasus Bridge.",
+            "source": {
+              "page": 3,
+              "query": "we strongly suggest you start with the first battle - Pegasus Bridge, page 3."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Play a command card face up to order the section it shows, or follow a tactic card’s printed action. Only ordered units act, and a hex on a dotted line belongs to both sections.",
+            "source": {
+              "page": 4,
+              "query": "There are two types of command cards: section cards and tactic cards."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Move ordered units once each, in any order, or leave them still. Infantry moves one hex and may attack, or two and may not, elites may move two and still attack, and armor may move up to three and attack.",
+            "source": {
+              "page": 4,
+              "query": "An infantry unit may either move 1 hex and attack or move 2 hexes and not attack."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Infantry rolls three dice adjacent, two at two hexes, and one at three. Armor rolls three dice to three hexes before terrain; artillery, to six hexes, rolls three, three, two, two, one, and one, ignores terrain protection unless noted, and needs no line of sight.",
+            "source": {
+              "page": 5,
+              "query": "An ordered infantry unit may attack any enemy target unit 3 or fewer hexes away. It rolls 3 dice in close combat"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A matching symbol or a grenade removes one figure, and the defender never rolls. Stars are usually misses unless a tactic card counts them, and each flag retreats the target one hex toward its baseline.",
+            "source": {
+              "page": 5,
+              "query": "Grenades are wild, adding 1 hit no matter what unit is being attacked. In Memoir '44 there are no defensive rolls"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "If close combat eliminates the enemy or forces a retreat, that unit may enter the vacated hex, but artillery may not. Armor that enters may make one overrun attack, and after all attacks you discard the command card and draw a new one.",
+            "source": {
+              "page": 6,
+              "query": "it is considered a successful close combat attack and the attacking unit may take ground by advancing into the vacated hex."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The side named by the scenario plays first, and the sides then alternate. The first side to reach the victory-medal number in that scenario’s victory conditions wins.",
+            "source": {
+              "page": 4,
+              "query": "Players then alternate taking turns, until one of them reaches the number of victory medals indicated in the scenario’s victory conditions."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A unit next to an enemy has to attack that adjacent unit and cannot pick a more distant target.",
+            "source": {
+              "page": 4,
+              "query": "the attacking unit must always target the adjacent enemy unit(s) it is in close combat with"
+            },
+            "bullets": [
+              {
+                "text": "Every attack die a unit rolls must be aimed at one enemy.",
+                "source": {
+                  "page": 4,
+                  "query": "A unit may not split its attack dice between several enemy targets."
+                }
+              },
+              {
+                "text": "Losing figures does not change how many attack dice a unit rolls.",
+                "source": {
+                  "page": 4,
+                  "query": "A unit with a single figure retains the same firepower as a unit at full strength."
+                }
+              },
+              {
+                "text": "When a path can satisfy every flag, you are not allowed to remove a figure on purpose.",
+                "source": {
+                  "page": 6,
+                  "query": "You cannot choose to lose a figure if there is a clear path of retreat available to your unit"
+                }
+              },
+              {
+                "text": "Artillery may move one hex or attack, rather than doing both.",
+                "source": {
+                  "page": 3,
+                  "query": "Move 1 or attack Ignore line of sight and terrain protections Cannot take ground."
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "Orders only",
@@ -163421,6 +164717,104 @@
       ]
     },
     "mists-over-carcassonne": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "This cooperative Carcassonne has everyone playing together against the game, growing one map and scoring a pre-set number of points while ghosts keep appearing. The team reaches that shared goal, or the team loses.",
+            "source": {
+              "page": 3,
+              "query": "All players play together against the game."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Level 1 returns 5 castles, 5 cemeteries, and 2 hounds to the box, gives each player 5 meeple, places the starting tile in the middle, and puts the goal and scoring meeple on 0/50.",
+            "source": {
+              "page": 2,
+              "query": "For Level 1, return all 5 cemeteries and all 5 castles to the box."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Set 15 ghosts beside the scoreboard, with 3 on the starting tile, then the reader leads and play goes clockwise. Each turn draws exactly one land tile and joins it to a neighbor so roads meet roads, fields meet fields, and cities meet cities.",
+            "source": {
+              "page": 3,
+              "query": "You must draw exactly 1 new land tile from the face-down supply and place it next to at least 1 existing tile."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You may place one meeple on an empty road or city on the new tile. Roads finished at both ends score 1 point per tile, walled cities score 2 per tile plus 2 per shield, and the meeple returns to your supply.",
+            "source": {
+              "page": 4,
+              "query": "Each tile the finished road is on is worth 1 point."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "On unfinished mist, add one ghost per symbol, one fewer if you extended mist already there, and none when a single symbol only extends it. Finished mist returns every ghost and never scores, and a side touching a clear field or road stays unfinished.",
+            "source": {
+              "page": 5,
+              "query": "Mist always covers a field or a road, never a city."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When a placement finishes a road or city, either take the points or remove up to 3 ghosts from exactly one tile. Different colors on that feature add its points once per color, and another meeple of a color already counted adds nothing.",
+            "source": {
+              "page": 6,
+              "query": "You only get additional points if meeple of different colors are involved in one scoring."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "There is no final scoring. The team wins Level 1 by reaching or passing the goal at 50 points and can then advance, and the team loses if the tiles run out first or the ghost supply is too small for a placement.",
+            "source": {
+              "page": 6,
+              "query": "You have scored enough points (50 in Level 1)"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A field never takes a meeple, whether or not mist covers it. A road under mist still may.",
+            "source": {
+              "page": 5,
+              "query": "you cannot place a meeple on a field (with or without mist)."
+            },
+            "bullets": [
+              {
+                "text": "Show one another your tiles and agree as a team on where each tile goes.",
+                "source": {
+                  "page": 3,
+                  "query": "Show each other your tiles and decide as a team where to place them."
+                }
+              },
+              {
+                "text": "The starting tile counts as 4 ordinary tiles when a feature is scored.",
+                "source": {
+                  "page": 6,
+                  "query": "Remember: The starting tile counts as 4 tiles."
+                }
+              },
+              {
+                "text": "If one tile finishes more than one feature, the active player chooses points or ghosts separately for each of those scores.",
+                "source": {
+                  "page": 6,
+                  "query": "When a single tile triggers scoring more than once, the active player decides what happens for each scoring separately."
+                }
+              },
+              {
+                "text": "If the ghost supply holds fewer ghosts than the tile requires, the team loses immediately.",
+                "source": {
+                  "page": 5,
+                  "query": "there are fewer ghosts left in the supply than you need to place on a tile, you immediately lose the game"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "fellow player",
@@ -167649,6 +169043,198 @@
       "rulesStatus": "pending"
     },
     "notre-dame": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You lead an influential Parisian family competing in the shadow of the cathedral. The player with the most prestige points at the end wins.",
+            "source": {
+              "page": 1,
+              "query": "The player with the most prestige points is the winner."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each player takes a borough, a color, a trusted friend, a carriage on their marketplace, four messages, nine action cards, three gold coins, and a rat marker on space 0 of the plague track.",
+            "source": {
+              "page": 2,
+              "query": "placing it on space 0 of the plague track (0 to 9) in the harbor in the player’s borough."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Lay out two brown and one gray person card, keep one of three action cards, pass two left, keep one, pass one. From the start player, all play one card, then all play a second, and may hire a person for one gold or pass.",
+            "source": {
+              "page": 3,
+              "query": "each player draws the top three cards from their individual action card stack, looks at them, chooses one to keep"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Cloister school, the bank, and the residence each place one influence marker from your personal supply into that sector. You then take that same number of influence markers, gold coins, or prestige points from the general supply.",
+            "source": {
+              "page": 4,
+              "query": "take from the general supply the number of their influence markers equal to the number of markers currently in their cloister school sector"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Carriage may move one marketplace per marker and take a message, but not a second of a color before a full set. Trusted friend takes another sector, never the harbor; hotel gives one coin, marker, or rat step back, or two from three markers.",
+            "source": {
+              "page": 5,
+              "query": "not the harbor; this is never a \"sector\"!). The first time taking this action, players place the friend"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Park and hospital move the rat back one, unless it is on zero. Every two park markers add one prestige point when you score, and Notre Dame pays 1, 3, or 6 points for 1, 2, or 3 coins, with no marker unless you donate.",
+            "source": {
+              "page": 6,
+              "query": "For each 2 (rounded down) influence markers in the park, a player earns 1 additional prestige point"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "The plague value is the rats on the three person cards, known from the start. Every rat moves that many spaces, minus each hospital marker and a trusted friend there, even backward, but never below zero.",
+            "source": {
+              "page": 7,
+              "query": "The plague value equals the sum of the rats pictured on the 3 person cards for this round."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Notre Dame’s markers are scored after every third round, and after the ninth round that scoring ends the game. The most prestige points wins, and a tie goes to the highest total of gold coins plus influence markers in a personal supply.",
+            "source": {
+              "page": 4,
+              "query": "After the end of the ninth round, the influence markers in Notre Dame are scored and the game ends."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "The third action card is never carried out; it is hidden under your second card, and nobody may search the discard stack.",
+            "source": {
+              "page": 3,
+              "query": "each player’s third action card is not executed, but is instead simply discarded, hidden from other players"
+            },
+            "bullets": [
+              {
+                "text": "You must pass one of the two cards just received, not one already kept, and you may not look at cards from the right until you have passed.",
+                "source": {
+                  "page": 3,
+                  "query": "players may not pass a card that they had already added to their hand, i.e. they must pass one of the two cards received"
+                }
+              },
+              {
+                "text": "With no influence markers in your personal supply, move one from another sector or from Notre Dame, never the trusted friend and never from the general supply.",
+                "source": {
+                  "page": 7,
+                  "query": "If players execute an action but have no influence markers in their supply, they may choose to move an influence marker"
+                }
+              },
+              {
+                "text": "If your rat would move past space 9, it stops on 9, you return two prestige points, and you remove one influence marker from your fullest sector. The trusted friend counts toward that sector but cannot be removed.",
+                "source": {
+                  "page": 8,
+                  "query": "Whenever a player would have to move their rat marker beyond space 9"
+                }
+              },
+              {
+                "text": "Period scoring divides the prestige shown on Notre Dame by the markers there, rounds down, and pays that amount per marker before those markers return to the supply.",
+                "source": {
+                  "page": 7,
+                  "query": "divide the number of prestige points to be distributed by the number of influence markers on Notre Dame and round the result down"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Plague",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The plague value is the total of the rats pictured on the three person cards that round, and every player’s rat marker moves that many spaces.",
+              "source": {
+                "page": 7,
+                "query": "The sum of the rats pictured on the 3 person cards is the plague value for this round"
+              }
+            },
+            {
+              "lead": "Hospital",
+              "text": "Markers in your hospital, and a trusted friend there, reduce only your move, and the rat can go backward but never below zero.",
+              "source": {
+                "page": 7,
+                "query": "by the number of influence markers plus the trusted friend, if it is there."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Park",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A borough sector. Placing a marker there moves your rat one space back on the plague track, unless the rat is already on zero.",
+              "source": {
+                "page": 6,
+                "query": "Players then move their rat marker one space back on the plague track (regardless of the number of influence markers in the park)."
+              }
+            },
+            {
+              "lead": "Bonus",
+              "text": "For every two markers in the park, rounded down, you earn one extra prestige point each time you earn prestige.",
+              "source": {
+                "page": 6,
+                "query": "For each 2 (rounded down) influence markers in the park, a player earns 1 additional prestige point"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Notre Dame",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The central sector. You donate one, two, or three gold coins for one, three, or six prestige points, and you may play the card without placing a marker if you do not donate.",
+              "source": {
+                "page": 6,
+                "query": "1 coin = 1 prestige point; 2 coins = 3 prestige points, and 3 coins = 6 prestige points."
+              }
+            },
+            {
+              "lead": "Period scoring",
+              "text": "After every three rounds the 6, 8, 10, or 12 prestige points shown there are divided by the markers, rounded down, and paid per marker, then the markers return to the supply.",
+              "source": {
+                "page": 7,
+                "query": "The players distribute the number of prestige points shown on Notre Dame (6, 8, 10 or 12) equally among the influence markers there."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Trusted friend",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Your figure, first placed in any of the seven sectors and later moved to a different one, never the harbor. You then take that sector’s action.",
+              "source": {
+                "page": 5,
+                "query": "players place their trusted friend in any of the seven sectors in their borough (not the harbor; this is never a \"sector\"!)."
+              }
+            },
+            {
+              "lead": "Counting",
+              "text": "It counts as an influence marker when an effect depends on how many markers are in its sector.",
+              "source": {
+                "page": 6,
+                "query": "The trusted friend counts as an influence marker in the sector."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "Carriages stop at markets",
@@ -170913,6 +172499,161 @@
       }
     },
     "pictomania-second-edition": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Everyone draws at the same time, and everyone can guess the other drawings. Correct guesses score points, and drawings that go unread bring penalties.",
+            "source": {
+              "page": 3,
+              "query": "A clever scoring system awards points for correct guesses and deals penalties to players whose drawings were not guessed."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each player takes a different color of pencil, all 7 guessing cards, and that color's scoring tokens, folds paper into a four-page booklet, and keeps the tokens this player count uses on the paper's left.",
+            "source": {
+              "page": 4,
+              "query": "Use all 7 guessing cards, regardless of the number of players."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Round one shows 21 words on the green cards. A secret letter picks your card among the three, a secret number picks one of its seven words, and both cards then go face down in a stack.",
+            "source": {
+              "page": 6,
+              "query": "Your letter card tells you which of the three word cards is yours."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "There are no turns: everyone draws at once, and you may start guessing as soon as your pencil is down, even while others still draw. A larger picture is easier to recognize from across the table.",
+            "source": {
+              "page": 7,
+              "query": "You do not wait until everyone finishes drawing. You may even guess the pictures that are still being drawn, if you dare."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A guess is your matching number card, placed face down on that stack, never your own number, only one per player, and final. Taking a black scoring token ends your drawing and guessing, and the round ends when the last player takes one.",
+            "source": {
+              "page": 7,
+              "query": "once you have made a guess, you cannot take it back. And you cannot make more than one guess on each player"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Tokens on the right, including correct guesses and the black token, are your points, and leftover tokens on the left are negative, one per player who missed you. Add the right-side stars, subtract the left-side stars, and the total may be negative.",
+            "source": {
+              "page": 9,
+              "query": "These remaining tokens should be kept on the left of your drawing. They count negative."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "After round one, only a sole leader in wrong guesses is the black sheep and moves the black token left so its stars subtract. A tie for that lead means there is no black sheep.",
+            "source": {
+              "page": 10,
+              "query": "The player with the most wrong guesses is the black sheep."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After the fourth round is scored, add the four scores on the paper. The highest total wins, and there is no tiebreaker.",
+            "source": {
+              "page": 11,
+              "query": "Whoever has the highest total wins. There is no tiebreaker"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "You must draw the word you were assigned.",
+            "source": {
+              "page": 10,
+              "query": "You must attempt to draw the word you were assigned. (More drawing rules can be found on the last page.)"
+            },
+            "bullets": [
+              {
+                "text": "Drawing a different word on purpose is forbidden. If it was an accident, return the guesses, pay out no tokens, subtract your own, and your guesses can still score.",
+                "source": {
+                  "page": 10,
+                  "query": "you are not allowed to draw a different word on purpose."
+                }
+              },
+              {
+                "text": "The first guess freezes the drawing, and that guess cannot be changed.",
+                "source": {
+                  "page": 10,
+                  "query": "Once you have made your first guess, you cannot modify your drawing. Once you make a guess, you cannot change it."
+                }
+              },
+              {
+                "text": "Show the meaning only: no letters, numerals, word-length dashes, or spoken hints.",
+                "source": {
+                  "page": 12,
+                  "query": "Your drawing should represent the meaning of the word, not the form."
+                }
+              },
+              {
+                "text": "If nobody correctly guessed your word and you are not the black sheep, the black token scores nothing.",
+                "source": {
+                  "page": 10,
+                  "query": "If no one correctly guessed your word, and if you are not the black sheep, return your black scoring token to the center of the table."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Letter card",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The secret card that chooses which of the three visible word cards is yours.",
+              "source": {
+                "page": 6,
+                "query": "Your letter card tells you which of the three word cards is yours."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Number card",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The secret card that chooses which of the seven words on your card you will draw.",
+              "source": {
+                "page": 6,
+                "query": "Your number card tells you which of those seven words you should try to draw."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Black sheep",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The only player with the most wrong guesses. That player moves the black token left so its stars count against them.",
+              "source": {
+                "page": 10,
+                "query": "If you are the black sheep, move your black token to the left. Its stars will count against you."
+              }
+            },
+            {
+              "lead": "A tie",
+              "text": "If several players share the most wrong guesses, nobody is the black sheep.",
+              "source": {
+                "page": 10,
+                "query": "if some players are tied for most wrong guesses, then no one is the black sheep."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "use them",
@@ -171522,6 +173263,112 @@
       ]
     },
     "planet-unknown": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "One to six planeteers develop an unknown planet. Whoever scores the most victory points from the planet, the resource tracks, lifepods, meteorites, and beating neighboring planets wins.",
+            "source": {
+              "page": 3,
+              "query": "Win the game by scoring the most victory points via efficient planet development, resource track advancement, collecting lifepods"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Place the space station in the center, load every depot with one large tile stack and one small tile stack, and give each planeteer a planet board, a corporation board, two depot indicators, and five resource trackers.",
+            "source": {
+              "page": 3,
+              "query": "Place the Space Station in the center of the table. Load the POLYOMINO TILES based on the space station setup instructions."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "The station commander may turn the station until a depot faces them, or leave it unmoved. Everyone then takes one tile from the pair at their own depot indicator at the same time, and the commander token passes clockwise once tracks have moved.",
+            "source": {
+              "page": 4,
+              "query": "all players must draft one of the two tiles from the depot corresponding to their depot indicator."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Your opening tile has to touch the planet’s outer border, and every later tile must share a full side with a tile already there. Tiles stay in a single layer, lined up on the squares, and inside the grid.",
+            "source": {
+              "page": 4,
+              "query": "The first tile to be placed on a player’s planet must be touching the perimeter of the planet grid."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Once a tile is on your planet, move each of its resources up one space on the corporation board, no matter the piece’s size. Energy has no tracker there and does not work like civ, water, biomass, rover, or tech.",
+            "source": {
+              "page": 4,
+              "query": "advance the resource trackers on your corporation board once for each resource on the tile, no matter the tile’s size."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Trackers start at zero and climb one space whenever they advance, and you take the benefit underneath when you can. Medals are scored at the end from the best value reached or covered, and a synergy boost must step any one tracker once right away.",
+            "source": {
+              "page": 5,
+              "query": "Whenever a resource tracker advances, the player claims the benefit underneath the tracker if possible."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The game ends when the round finishes if someone cannot legally place either depot tile, or if both stacks in one depot are empty. The highest victory-point total wins.",
+            "source": {
+              "page": 4,
+              "query": "The game ends when a player cannot legally place any tile from their depot (A), or when one depot is completely emptied"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Score rows and columns with no meteorite or empty square, each tracker’s best medal, end-game civ cards, and neighbor objectives you win. Defaults are one medal per lifepod, and one per three meteorites rounded down; ties favor fewer empty squares, then fewer meteorites left.",
+            "source": {
+              "page": 6,
+              "query": "One medal per lifepod by default. One medal per three meteorites, rounding down, by default."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "If even one tile in front of you fits legally, you are required to place a tile, and the game keeps going.",
+            "source": {
+              "page": 4,
+              "query": "A player who can play one of the two tiles in front of them must play that tile, and the game continues."
+            },
+            "bullets": [
+              {
+                "text": "Someone who can fit neither tile still picks one, steps both of its resources, and leaves that tile off the planet.",
+                "source": {
+                  "page": 4,
+                  "query": "still chooses one tile and advances their tracks for BOTH resources on the tile but does not place it"
+                }
+              },
+              {
+                "text": "The water tracker moves only when at least one water square sits on planetary ice. Missing the ice can still be a legal placement.",
+                "source": {
+                  "page": 5,
+                  "query": "Any one square of water terrain on the tile must be placed directly onto planetary ice in order to advance the water tracker"
+                }
+              },
+              {
+                "text": "A meteor symbol is covered by a meteorite at once, and that square blocks its row and its column from planet scoring.",
+                "source": {
+                  "page": 4,
+                  "query": "Anytime a tile with a meteor symbol is placed on your planet, immediately place a METEORITE on top of the meteor symbol."
+                }
+              },
+              {
+                "text": "An energy resource steps either the tile’s other resource or one terrain that touches the energy area along a side.",
+                "source": {
+                  "page": 6,
+                  "query": "the energy resource advances another resource of your choice limited to the following options"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "Single layer",
@@ -178129,6 +179976,104 @@
       "rulesStatus": "pending"
     },
     "scotland-yard": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The detectives hunt Mister X across London while Mister X tries to stay hidden. Mister X moves without showing the destination.",
+            "source": {
+              "page": 4,
+              "query": "Mister X always conceals their moves. They can choose between normal and special moves as described below."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Mister X takes a travel log plus 5 black tickets and 2 double-move tickets, each detective takes 4 underground, 8 bus, and 11 taxi tickets, and a two-player detective plays two characters.",
+            "source": {
+              "page": 2,
+              "query": "Each detective also takes 4 underground tickets, 8 bus tickets, and 11 taxi tickets."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Mister X keeps the piece off the board and moves first every round, then detectives and bobbies move in any order. A move follows one line to the next unoccupied station that matches that transport.",
+            "source": {
+              "page": 3,
+              "query": "Important: Mister X does not place their playing piece on the game board!"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Mister X records the station in the travel log and hides it under a ticket from the supply, so others learn the transport but not the place. A black ticket allows any transport, hides which kind, and is also used for the ferry.",
+            "source": {
+              "page": 4,
+              "query": "the detectives know which means of transportation Mister X has taken, but not where to"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "One double-move ticket per round gives Mister X two moves in a row. A circled number shows the piece after that move and removes it before the next turn, while a double move shows after the first half and then hides.",
+            "source": {
+              "page": 4,
+              "query": "whenever they write an entry next to a circled number on the travel log"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A detective returns one ticket to the supply and moves a single station along that line, and tickets cannot be swapped. They must move when they still can, they sit out when they cannot, and bobbies follow the same movement without spending tickets.",
+            "source": {
+              "page": 5,
+              "query": "They cannot trade tickets with other players."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "A detective or bobby on Mister X's station wins for the detectives, and Mister X reveals and loses. Mister X wins uncaught at the end of round 22, only after the detectives have moved, or if no detective can move for lack of tickets.",
+            "source": {
+              "page": 5,
+              "query": "The detectives win if at any time a detective or bobby is at the same station as Mister X."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Mister X is not allowed to finish a move on a station with a detective or a bobby. The same ban covers each part of a double move.",
+            "source": {
+              "page": 5,
+              "query": "Mister X may never stop at the same station as a detective or bobby. This also applies when using a double-move ticket."
+            },
+            "bullets": [
+              {
+                "text": "Detectives and Mister X both have to move whenever a move is possible.",
+                "source": {
+                  "page": 5,
+                  "query": "Both the detectives and Mister X must move if possible."
+                }
+              },
+              {
+                "text": "Black tickets belong only to Mister X, and therefore only Mister X may take the ferry.",
+                "source": {
+                  "page": 5,
+                  "query": "Only Mister X can use black tickets, which means that only Mister X can use the ferry."
+                }
+              },
+              {
+                "text": "With two players, that detective plays two characters and receives two bobbies, and with three players the detectives receive two bobbies. Bobbies are for games of up to four players.",
+                "source": {
+                  "page": 2,
+                  "query": "the detective only gets two bobbies because they are already playing two characters"
+                }
+              },
+              {
+                "text": "Orange lines are taxi routes, turquoise lines are bus routes, and red lines are underground routes.",
+                "source": {
+                  "page": 3,
+                  "query": "The taxi moves along the orange lines, the bus along the turquoise lines and the underground along the red lines."
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "trade tickets",
@@ -179909,6 +181854,146 @@
       ]
     },
     "shakespeare": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You have six days to recruit a troupe, build a stage set, create costumes, and rehearse. The most prestigious play wins.",
+            "source": {
+              "page": 3,
+              "query": "At the end of 6 days, the player who has created the most prestigious play wins the game."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "For 2, 3, or 4 players, the Day token starts on day 1, and each player places discs on 5 Prestige, the icon-free Ambiance space, and the first circle of every Act.",
+            "source": {
+              "page": 3,
+              "query": "The Day token is placed on space 1 of the day tracker."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Each day, secretly wager one to five cylinders, at least one, and the smallest wager sits first and scores 1 Prestige point, with Initiative breaking ties. Then you either recruit once, paying no Pounds yet, or spend a cylinder to activate a character.",
+            "source": {
+              "page": 4,
+              "query": "Whoever has wagered the fewest cylinders takes the first position of the Order track and immediately scores 1 Prestige point"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Activation puts a cylinder on a character with no cylinder and no Rest token, then you resolve that card’s icons. A quill moves you on Act I, Act II, Act III, or any Act, and the first actor you activate that day takes the next Initiative space.",
+            "source": {
+              "page": 5,
+              "query": "for the first time each day, they place their disc on the first available space on the Initiative track."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Each purple set piece still on the main board moves every player’s Ambiance one space left. You then take the result of the space you reached, and Ambiance returns to the space with no icon.",
+            "source": {
+              "page": 8,
+              "query": "Each purple set dressing element still present on the main board makes the ambiance of all players move back 1 space."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Days 4 and 6 are the only dress rehearsals. Complete costumes move using their rehearsal quills, even with a Rest token on them, white quills may choose the track, and then Act I, Act II, and Act III are scored.",
+            "source": {
+              "page": 9,
+              "query": "Note: this phase is only played on days 4 and 6."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "On the other days, unused characters and elements are replaced and the Day token advances, then you rest every activated character except one. Day 6 has no maintenance phase, and the game ends at that day’s dress rehearsal.",
+            "source": {
+              "page": 10,
+              "query": "The game ends after the dress rehearsal (phase 4) of the sixth day."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After day 6’s dress rehearsal, add objective results of 0 to 3 Prestige points and 1 Prestige point for each yellow element, and each unpaid character costs 2 Prestige points. The most Prestige points wins, and leftover Pounds break a tie.",
+            "source": {
+              "page": 10,
+              "query": "The player with the most Prestige points wins the game."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A Rest token does not keep a fully costumed actor or extra out of the dress rehearsal.",
+            "source": {
+              "page": 9,
+              "query": "Important: an actor can take part in the dress rehearsal even if blocked by a Rest token."
+            },
+            "bullets": [
+              {
+                "text": "A costume is complete when the card holds 3 elements, and a total under 6 earns nothing on your board.",
+                "source": {
+                  "page": 6,
+                  "query": "As soon as an actor/extra card contains 3 elements, the costume is complete"
+                }
+              },
+              {
+                "text": "You cannot play two +3 tokens at once, or a +3 token you just gained in that same action. A +3 token works on craftsmen, not on actors.",
+                "source": {
+                  "page": 7,
+                  "query": "not possible to play two “+3” tokens simultaneously, or play a “+3” token you’ve just acquired in the same action."
+                }
+              },
+              {
+                "text": "Yellow quills move Act II and blue quills move Act III.",
+                "source": {
+                  "page": 5,
+                  "query": "Yellow quill: Act II Blue quill: Act III"
+                }
+              },
+              {
+                "text": "Recruiting is required each day, and you may always hire an extra if you do not want a character’s later cost.",
+                "source": {
+                  "page": 4,
+                  "query": "However, if a player thinks that they will not have the means to pay at the end of the game, they can always recruit an extra."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Unpaid cast penalty",
+          "text": "At the end you spread the Pounds you earned across your characters’ costs. Every character you leave unpaid costs 2 Prestige points.",
+          "source": {
+            "page": 10,
+            "query": "Each Character who is not paid costs the player 2 Prestige points."
+          }
+        },
+        {
+          "lead": "Yellow stays put",
+          "text": "The costume mistress cannot take yellow costumes. The set dresser cannot take yellow set pieces.",
+          "source": {
+            "page": 6,
+            "query": "Important: The yellow costumes cannot be acquired by the costume mistress."
+          }
+        },
+        {
+          "lead": "Sets must match",
+          "text": "Set colors have to stay symmetrical, so filling one side commits you to the same color opposite it. A piece on the second line needs both pieces under that space already placed.",
+          "source": {
+            "page": 6,
+            "query": "The set’s colors must be symmetrical. For example, if the player places a pink set element at the bottom right"
+          }
+        },
+        {
+          "lead": "Bottom disc is ahead",
+          "text": "When discs share an Act space, the disc underneath arrived first. That bottom disc is the one counted as farther ahead.",
+          "source": {
+            "page": 9,
+            "query": "if multiple players are on the same space, the first player to have reached that space (at the bottom of the pile), is ahead."
+          }
+        }
+      ],
       "bggTime": {
         "min": 20,
         "max": 90
@@ -181618,6 +183703,104 @@
       ]
     },
     "smash-up": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Crush bases with your minions and reach 15 victory points. It is a fight for 2–4 players.",
+            "source": {
+              "page": 2,
+              "query": "Use your minions to crush enemy bases. The first player to score 15 victory points (VP) wins!"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each of 2–4 players shuffles two different 20-card factions into a 40-card deck, draws five cards, and the table starts with one more face-up base than there are players.",
+            "source": {
+              "page": 3,
+              "query": "Each player shuffles together two different 20-card factions to make a 40-card deck."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "The earliest riser this morning leads, and play then passes clockwise. An opening hand with no minion is shown, discarded, and replaced by five cards, and that second hand must be kept.",
+            "source": {
+              "page": 3,
+              "query": "Whoever got up the earliest this morning goes first. Play continues clockwise."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You may play one minion beside a base, one action, or both, in either order, or you may play nothing. Resolve the action, then discard it unless it has an Ongoing ability.",
+            "source": {
+              "page": 4,
+              "query": "On your turn play one minion, play one action, or play one of each… for free!"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "After you play and score, draw two cards, and if the hand is now over 10, discard down to 10. If you must draw or reveal and the deck is empty, shuffle your discard pile face down into a new deck.",
+            "source": {
+              "page": 4,
+              "query": "The maximum number of cards you can have in your hand at this time is 10."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Score a base when its minions meet or pass the breakpoint, and if more than one qualifies the current player picks which scores first. Most power takes the left number, runner-up the middle, third the right, and you need a minion there.",
+            "source": {
+              "page": 6,
+              "query": "Score a base if the total power of all minions on that base equals or exceeds the base’s breakpoint"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After scoring, look for anyone at 15 or more victory points. That turn then gives the win to such a player, or to the higher total when two or more sit above 15, and a tie plays on.",
+            "source": {
+              "page": 12,
+              "query": "When a player has 15 or more victory points at the end of a turn, he or she wins."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Victory points from a base require at least one of your own minions on that base.",
+            "source": {
+              "page": 6,
+              "query": "You must have at least one minion on a base to get victory points."
+            },
+            "bullets": [
+              {
+                "text": "If scoring has already started and power later falls under the breakpoint, you still finish scoring that base.",
+                "source": {
+                  "page": 6,
+                  "query": "If the total power on a base drops below its breakpoint, you still finish scoring the base."
+                }
+              },
+              {
+                "text": "Players who tie for a place each receive the victory points for the best place they tied. Two players tied for runner-up means nobody gets third.",
+                "source": {
+                  "page": 7,
+                  "query": "If players are tied on a base, all involved players get points for the best position they tied for."
+                }
+              },
+              {
+                "text": "After a base scores, its cards go to their owners’ discard piles, the base itself is discarded, and you replace it from the base deck if any remain, then check for another base to score.",
+                "source": {
+                  "page": 6,
+                  "query": "Put the scored base into the base discard pile. Replace it with the top card of the base deck, if any."
+                }
+              },
+              {
+                "text": "When a card and the rules disagree, the card wins. Between two cards, the one that says you cannot do something beats the one that says you can.",
+                "source": {
+                  "page": 9,
+                  "query": "When there's a fight, card text always wins."
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "Minion abilities",
@@ -187586,6 +189769,146 @@
       }
     },
     "steam-park": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "You run one of the steam parks and try to come home with more money than the others. Dirt you fail to clean can bring a harsh fee.",
+            "source": {
+              "page": 2,
+              "query": "All your hard work will have a single purpose: to earn as much money as you can so you can show up your opponents!"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each player takes six dice, one Starting Ground, one Pig board, and three Bonus cards kept from six, while a 3-player game boxes the third Turn Order token, a 2-player game boxes the second and third, and every game keeps the first and last tokens.",
+            "source": {
+              "page": 4,
+              "query": "Each player draws 6 Bonus cards, chooses 3 of them, and discards the rest."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Everyone rolls six dice together, may set keepers on the Pig board, and must throw every unsaved die on a re-roll. As soon as all six sit on the Pig board, grab the lowest Turn Order token still available.",
+            "source": {
+              "page": 5,
+              "query": "When you re-roll, you must always re-roll all of your dice that are not on the Pig board."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Take one Dirt token for each dirt symbol kept on your dice, plus one Dirt token for each Visitor already in your Park. The last token adds two Dirt, the first may drop four, the second may drop two, and the third token changes nothing.",
+            "source": {
+              "page": 6,
+              "query": "if you have the last Turn Order token, you receive 2 Dirt tokens. If you have the 3 Turn Order token, nothing happens."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Spend saved dice in any order, using each action no more than once. A Ride spends one die of the build action per Visitor space, and only one Ride of each size may be built this turn.",
+            "source": {
+              "page": 7,
+              "query": "build more than one Ride of the same size during the same turn."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "For each die spent on attracting, put one chosen Visitor into the Bag, draw that many back, and leave 6 Visitors in the Bag. A drawn Visitor stays on an empty space of the same color, or returns to the Visitors pool.",
+            "source": {
+              "page": 8,
+              "query": "At the end of each Attract Visitors action there must always be 6 Visitors left into the Bag."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Take 3 Danari for each Visitor, refill to 3 Bonus cards by drawing two and keeping one, and advance the Turn Counter. Then return the Turn Order tokens to the order 1, 2, 3, and 4.",
+            "source": {
+              "page": 10,
+              "query": "For each Visitor you have in your Park, take 3 Danari."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After six turns, pay the Final Dirt Track, and 30 or more Dirt costs you all your money and the game. Whoever has the most money wins, then whoever has more Visitors, then whoever first touches the Cranio Creations logo.",
+            "source": {
+              "page": 10,
+              "query": "If you have 30 or more Dirt you lose all your money and lose the game"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Whoever is last to take a Turn Order token gets only three rolls after the others have locked in. Those rolls end the choices, and that player must keep the dice.",
+            "source": {
+              "page": 5,
+              "query": "the last player remaining has three final rolls. After that, he must accept the results of his dice"
+            },
+            "bullets": [
+              {
+                "text": "A Ride stays where you built it for the rest of the game.",
+                "source": {
+                  "page": 7,
+                  "query": "Once you place a Ride you can’t move it for the rest of the game"
+                }
+              },
+              {
+                "text": "Same-color Rides must connect along a side at exactly one space, and then they count as one Ride. A Ride cannot touch a Stand or a different color, not even at a corner.",
+                "source": {
+                  "page": 7,
+                  "query": "Two Rides connected in this way are considered 1 single Ride for the rest of the game"
+                }
+              },
+              {
+                "text": "You may build several Stands, but not two of the same type in that turn.",
+                "source": {
+                  "page": 8,
+                  "query": "buy more than one Stand of the same type during the same turn."
+                }
+              },
+              {
+                "text": "A blank die cannot buy ground, but any other result can. You may add only two Additional Ground tiles in a turn.",
+                "source": {
+                  "page": 9,
+                  "query": "You can use any of your dice to Expand the Park, except the dice with blank faces."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Re-roll all unsaved",
+          "text": "A re-roll throws every die still off the Pig board, all at once. You cannot choose a single loose die, and a die already saved is not rolled again.",
+          "source": {
+            "page": 5,
+            "query": "When you re-roll, you must always re-roll all of your dice that are not on the Pig board."
+          }
+        },
+        {
+          "lead": "Visitors also make Dirt",
+          "text": "Dirt symbols on your dice are only part of the Dirt phase. Each Visitor already in your Park adds one more Dirt token.",
+          "source": {
+            "page": 6,
+            "query": "Then for each Visitor you have in your Park take 1 Dirt token from the Dirt pool."
+          }
+        },
+        {
+          "lead": "Clean discards two",
+          "text": "Each clean result lets you put up to 2 Dirt from your Dump back in the Dirt pool. Your Dump cannot drop below zero.",
+          "source": {
+            "page": 9,
+            "query": "discard up to 2 Dirt from your Dump. Put them back in the Dirt Pool. You cannot have fewer than 0 Dirt."
+          }
+        },
+        {
+          "lead": "No identical bonuses",
+          "text": "Two Bonus cards that are the same cannot both be played during one turn.",
+          "source": {
+            "page": 9,
+            "query": "not possible to play two identical Bonus cards in the same turn."
+          }
+        }
+      ],
       "bggTime": {
         "min": 60,
         "max": 60
@@ -193716,6 +196039,138 @@
       }
     },
     "the-magnificent": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Over three rounds of four turns, you try to earn the most points, which the book also calls tickets. Those points come mainly from shows you stage and from master cards you score.",
+            "source": {
+              "page": 4,
+              "query": "The players try to gain the most tickets (points) for their shows"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Place the board, roll the Main Tent dice for the player count, and start the three wagons: a 2-player game uses 3 orange, 3 green, 3 purple, and 2 clear; a 3-player game uses 4 orange, 4 green, 4 purple, and 3 clear; a 4-player game uses all the dice.",
+            "source": {
+              "page": 2,
+              "query": "- 2-player game: 3 orange, 3 green, 3 purple, 2 clear - 3-player game: 4 orange, 4 green, 4 purple, 3 clear - 4-player game: All dice"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Take one die from the Main Tent onto an empty master card. Add that die to same-color dice from this round, add 2 per matching gem, treat a clear gem as any color, and count a clear die only when you take it.",
+            "source": {
+              "page": 4,
+              "query": "Clear dice lying on your master cards from previous turns are never added to your power."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You take only one action. Build uses a printed level you can afford and camp tiles of the die’s color, the first tile anywhere and later tiles sharing a border, and a placed tile cannot be moved or flipped.",
+            "source": {
+              "page": 4,
+              "query": "The first camp tile you build may be placed anywhere in your CAMP."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Travel moves the matching wagon clockwise up to your power, collecting gems and posters you pass or land on, and a tent only if you stop on it. Perform ignores die color, places a hat at your power or lower, and completes up to that many posters.",
+            "source": {
+              "page": 5,
+              "query": "If you execute the “Travel” action, advance the wagon that matches the color of the die along its track in a clockwise direction."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A poster needs a tent directly under it, every camp tile it shows, and any gems the poster or that tent requires. You receive the points and coins on the finished posters and the tents below them, then flip those posters facedown while the tents stay.",
+            "source": {
+              "page": 5,
+              "query": "Receive the points and coins shown on all completed posters and on the tents below completed posters."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After four turns you pay your highest dice color plus every clear die, take a master card, and score one card. After the third round the game ends, leftover cards score half rounded down, coins give 1 point per 5, full camp rectangles give 4, and the most points wins.",
+            "source": {
+              "page": 7,
+              "query": "Score half the value of each of your four remaining master cards (each card rounded down)."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Pay coins for the single highest total among orange, green, and purple, plus every clear die. Symbols printed on cards are not part of that payment.",
+            "source": {
+              "page": 7,
+              "query": "You must pay coins equal to the highest of these values. In addition, you must pay the total value of all clear dice."
+            },
+            "bullets": [
+              {
+                "text": "If you are short, each unpaid coin costs 1 point during the first round, 2 during the second, and 3 during the third. The score may drop below zero.",
+                "source": {
+                  "page": 7,
+                  "query": "for each missing coin, you lose points : -1 point in round 1, -2 points in round 2, -3 points in round 3"
+                }
+              },
+              {
+                "text": "Finishing several posters adds their camp-tile needs together. The same tile on two posters must be built twice in your camp.",
+                "source": {
+                  "page": 5,
+                  "query": "If you complete multiple posters, the camp tile requirements are added together."
+                }
+              },
+              {
+                "text": "Each bonus can be used only a single time.",
+                "source": {
+                  "page": 8,
+                  "query": "You can never use a bonus twice (for instance discard 2 trainer markers to build two small green camp tiles)."
+                }
+              },
+              {
+                "text": "At game end, a maximum printed on a master card is also halved and rounded down.",
+                "source": {
+                  "page": 8,
+                  "query": "When you score half the points at game end, the maximum score is also halved (rounded down)."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "One action only",
+          "text": "Each turn you choose Build, Travel, or Perform. You do not get a second action in that same turn.",
+          "source": {
+            "page": 4,
+            "query": "CHOOSE ONE (and only one) OF THE FOLLOWING 3 ACTIONS"
+          }
+        },
+        {
+          "lead": "Gem storage limit",
+          "text": "You can store only 3 gems of each type, and a gem that does not fit becomes 1 coin. You cannot discard gems just to collect coins.",
+          "source": {
+            "page": 5,
+            "query": "Maximum storage capacity is 3 of each type of gem. If you gain a gem that you cannot store, you gain 1 coin instead."
+          }
+        },
+        {
+          "lead": "Clear dice this turn",
+          "text": "A clear die may count as orange, green, or purple, but only on the turn you take it. Clear dice left on your cards from earlier turns add nothing.",
+          "source": {
+            "page": 4,
+            "query": "A clear die only adds to your power on the turn it is taken."
+          }
+        },
+        {
+          "lead": "Stop to collect tents",
+          "text": "You collect a tent only by ending the wagon’s move on it, and then you cannot move farther. After a fourth tent, you cannot collect another.",
+          "source": {
+            "page": 5,
+            "query": "To pick up a tent, you must end your movement on a tent (and you cannot move any further this turn)."
+          }
+        }
+      ],
       "bggTime": {
         "min": 60,
         "max": 90
@@ -194079,6 +196534,232 @@
       }
     },
     "the-networks-primetime": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Up to five players draft stars, ads, and shows and score viewers for their lineups. After four rounds, the highest viewer total wins.",
+            "source": {
+              "page": 1,
+              "query": "After 4 rounds, each player adds up their viewer scores for the entire game, and whoever has the highest score wins!"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Stack A shows over B shows, drop every B show marked 4 with three players, and with one or two players drop those plus every A show marked 3, then give each player three starter shows on the top season row and the lowest cash to the first seat.",
+            "source": {
+              "page": 2,
+              "query": "With 3 players, remove all B shows marked 4 from the game. With 1-2 players, remove all B shows marked 4 and all A shows marked 3 ."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "From the first player, take one clockwise action: pay to sign a star, sign an ad for its cash bonus, take a network card, produce a show, add or replace one attachment, or pass. Passing takes the next open column’s cash or viewers and ends your turns this round.",
+            "source": {
+              "page": 7,
+              "query": "On your turn, you must take 1 action from the list below. If you use your action to pass, you take no turns for the rest of the round."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Producing pays the show’s cost and fills every required attachment from your green room, and you may also fill gray optional slots. You may use any number of green-room network cards during the turn, in addition to that one action.",
+            "source": {
+              "page": 8,
+              "query": "You may use network cards in your green room at any time on your turn, in addition to your normal action."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Put the new show in a timeslot and cancel the show that was there. Its season marker starts on the timeslot icon if that slot is preferred, or on the X if it is not, and you advance the matching genre track.",
+            "source": {
+              "page": 9,
+              "query": "If the show is in its preferred timeslot, place the marker on the timeslot icon. If not, place the marker on the “X” icon."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When everyone has passed, settle lineup income minus lineup expenses, ignore the green room, and record viewers from your shows plus any pass bonus. Then move each season marker down one row, cancel a show whose marker falls off, and deal a new display.",
+            "source": {
+              "page": 10,
+              "query": "Each player moves the season track marker on each of their shows down 1 row."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The fourth round still does upkeep, lineup scoring, and aging, then you add end-game viewers. The highest final score wins, and a tie is shared.",
+            "source": {
+              "page": 11,
+              "query": "The highest final score wins. In a tie, victory is shared."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "End-game viewers come from each genre track with a marker on 1 or higher, the bottom row of every rerun, and Game End network cards in your green room. Leftover cash scores 1 viewer per $3M, rounded down.",
+            "source": {
+              "page": 11,
+              "query": "Score 1 viewer per $3M unspent cash you have, rounding down."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A star or ad you sign goes to your green room first. You cannot attach it to a show as part of that signing action.",
+            "source": {
+              "page": 16,
+              "query": "All stars and ads you sign must go to your green room first. If you want to attach one to an existing show, you have to use an action"
+            },
+            "bullets": [
+              {
+                "text": "When you cancel a show, its stars and ads are discarded. They do not come back to your green room.",
+                "source": {
+                  "page": 16,
+                  "query": "You must discard them to the public discard area."
+                }
+              },
+              {
+                "text": "If lineup expenses exceed what you can pay, cancel shows until you can pay or none remain. A show canceled during upkeep scores 0 viewers.",
+                "source": {
+                  "page": 11,
+                  "query": "you score 0 viewers for shows you cancel during upkeep."
+                }
+              },
+              {
+                "text": "The last player still taking turns may take as many actions as they want, including free ads and network cards, then takes only the cash bonus in the last pass column.",
+                "source": {
+                  "page": 10,
+                  "query": "the remaining player may take any number of actions in any order, including taking any or all ads and network cards left in the display"
+                }
+              },
+              {
+                "text": "Cards taken from the display are not replaced until the round ends.",
+                "source": {
+                  "page": 4,
+                  "query": "Cards drafted from the display are not replaced during the round."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Lineup",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Where the shows now airing on your network sit. It has three timeslots, and each holds one show.",
+              "source": {
+                "page": 5,
+                "query": "Your lineup is where you place the shows currently running on your network. Each of the 3 timeslots in your lineup can hold 1 show."
+              }
+            },
+            {
+              "lead": "New show",
+              "text": "A show you produce must enter the lineup, and the show already in that timeslot is canceled.",
+              "source": {
+                "page": 5,
+                "query": "When you produce a new show, you must place it in your lineup and cancel the show it replaces"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Green room",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The place you put stars, ads, and network cards you draft. It has no size limit, and cards may stay there indefinitely.",
+              "source": {
+                "page": 5,
+                "query": "When you draft a star, ad, or network card, you place it in your green room."
+              }
+            },
+            {
+              "lead": "Upkeep",
+              "text": "Cards waiting there do not pay you income and do not charge expenses.",
+              "source": {
+                "page": 5,
+                "query": "You don’t earn income or pay expenses on cards in your green room"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Reruns",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The pile where a show goes when you cancel it out of the lineup. Those shows are public, and they score bonus viewers at the end.",
+              "source": {
+                "page": 5,
+                "query": "When you cancel a show in your lineup, it goes to your reruns pile. At game end, you score bonus viewers for each show in your reruns"
+              }
+            },
+            {
+              "lead": "Scoring",
+              "text": "Each one scores the viewers printed on its bottom row.",
+              "source": {
+                "page": 11,
+                "query": "Score the viewers on the bottom row of each show in your reruns pile."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Season Track",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The strip on a show that sets how many viewers it scores at the end of a round while it stays in the lineup.",
+              "source": {
+                "page": 6,
+                "query": "Season Track How many viewers this show scores at the end of each round you keep it in your lineup"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Preferred Timeslot",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The time of day where this show scores its best viewer numbers, such as daytime, primetime, or late night.",
+              "source": {
+                "page": 6,
+                "query": "Preferred Timeslot The timeslot where this show will score the most viewers"
+              }
+            },
+            {
+              "lead": "Other slots",
+              "text": "In any other timeslot the season marker starts on the X, in the third row.",
+              "source": {
+                "page": 6,
+                "query": "if it’s in any other timeslot, it suffers a timeslot penalty: its season marker starts in the third row instead, on the “X” icon"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Ad",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A card with a cash bonus in the corner, which you receive when you sign it, rather than a signing cost.",
+              "source": {
+                "page": 7,
+                "query": "Ads have a cash bonus in the top left instead of a signing cost. When you sign an ad, you immediately get its cash bonus from the supply."
+              }
+            },
+            {
+              "lead": "Attached",
+              "text": "Once it is attached to a show, it can add viewers and income.",
+              "source": {
+                "page": 7,
+                "query": "You can attach stars and ads to your shows to score more viewers and generate ad income."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "return green",
@@ -197264,6 +199945,208 @@
       ]
     },
     "trains": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Two to four players build the strongest railway around Tokyo or Osaka. Victory Points are collected from the cards, the railways, and the stations.",
+            "source": {
+              "page": 2,
+              "query": "Trains is a deck-building game where you work to build the strongest system of rails throughout Tokyo or Osaka."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Choose Tokyo or Osaka and give each player a color, a zeroed score marker, and seven Normal Train cards, two Lay Rails, and one Station Expansion, with the fixed Supply and eight random stacks, though a first game is only suggested to use Landfill plus seven random stacks.",
+            "source": {
+              "page": 4,
+              "query": "For your first game we suggest you use Landfill along with 7 other cards chosen by randomizers"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You may play cards and buy cards in any order, as often as you like, finishing each action before the next. Value on a card is money for this turn only, and an Action effect you choose must be resolved completely, top to bottom.",
+            "source": {
+              "page": 6,
+              "query": "However, the player must fully complete each action one at a time"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Lay Rails puts your token beside your own, separated spaces are not adjacent, and only one of yours per space. A river costs 1 money, a city costs 1 plus its stations, another player’s token adds money and Waste, and Station Expansion places a station up to its buildings.",
+            "source": {
+              "page": 9,
+              "query": "You may only place tokens in spaces adjacent to spaces in which you already have tokens."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "A full pass, with no play and no buy, lets you return every Waste card in your hand, and it must be all of them. Then discard everything you played, gained, or still hold, draw five, and shuffle the discard only if that draw needs cards.",
+            "source": {
+              "page": 8,
+              "query": "If you completely pass your turn, (neither playing nor buying cards), you may, as a special action, return all Waste cards from your hand"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After the current player’s turn, the game ends if four Supply stacks other than Waste are empty, any player has placed every rail token, or all station tokens are on the board. Most Victory Points wins, then the most rail tokens on the board, and a remaining tie is shared.",
+            "source": {
+              "page": 10,
+              "query": "Any 4 of the card stacks in the Supply – excluding Waste – are depleted."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Gold cards score their printed Victory Points from hand, discard, and deck. A city rail scores 0, 2, 4, or 8 bonus points for 0, 1, 2, or 3 stations, and a remote location scores the number printed on it.",
+            "source": {
+              "page": 10,
+              "query": "Remote Location = number on the location in bonus points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Waste cards can never be bought from the Supply.",
+            "source": {
+              "page": 7,
+              "query": "well… they’re not there. Also, you can never buy Waste cards."
+            },
+            "bullets": [
+              {
+                "text": "Money starts at zero each turn and disappears if you do not spend it before the turn ends.",
+                "source": {
+                  "page": 6,
+                  "query": "Gained money is only valid for the current turn (any unspent money is lost at the end of the turn)."
+                }
+              },
+              {
+                "text": "If part of an Action effect cannot be done, none of that effect is done. A missing Waste card is the one exception, and the other parts may still happen.",
+                "source": {
+                  "page": 6,
+                  "query": "if a card requires that you gain Waste, and there are no Waste cards left in the Waste deck, you may still apply the other effects."
+                }
+              },
+              {
+                "text": "Each player draws five cards, then places one starting rail in clockwise order. Skip the sea, skip remote locations, and skip a space that already holds a token.",
+                "source": {
+                  "page": 5,
+                  "query": "Players may not place a starting point on a sea space, a remote location, or where another player has already placed his."
+                }
+              },
+              {
+                "text": "You are not required to play every card in hand or to spend all of the money you made.",
+                "source": {
+                  "page": 6,
+                  "query": "A player is not forced to either spend all the money generated or play all of his or her cards."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Lay Rails",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The effect that puts one rail token on the board, still following the placement limits.",
+              "source": {
+                "page": 9,
+                "query": "This means to place one rail token on the board. When placing the token, you must follow these rules:"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Station Expansion",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "It lets you add a station to a city. The buildings drawn on that city are the most stations it can hold.",
+              "source": {
+                "page": 9,
+                "query": "The maximum number of stations that can be on a city is the number of buildings shown on the space."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Waste",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "You take a Waste card from the Supply into the area for cards you gained this turn.",
+              "source": {
+                "page": 9,
+                "query": "This means you have to take a Waste card from the Supply and place it into your “gained cards” area."
+              }
+            },
+            {
+              "lead": "Burden",
+              "text": "Those cards do nothing and only fill your deck. If none remain in the Supply, you do not take one.",
+              "source": {
+                "page": 9,
+                "query": "If there are no more Waste cards in the Supply, you do not have to take a Waste card."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Draw",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "You pull the listed quantity of cards off your deck.",
+              "source": {
+                "page": 9,
+                "query": "Draw simply means to draw the stated number of cards from your deck."
+              }
+            },
+            {
+              "lead": "Empty deck",
+              "text": "If the deck runs out while you must keep drawing, shuffle the discard and continue. If both piles are empty, you stop.",
+              "source": {
+                "page": 9,
+                "query": "If both your deck and discard are empty and you still have to draw cards, you do not draw any more."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Trash",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "That card leaves the game and goes back into the box.",
+              "source": {
+                "page": 9,
+                "query": "When an effect trashes a card, the card is removed from the game and returned to the box."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Cost",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "When a card says cost, it means an amount of money.",
+              "source": {
+                "page": 9,
+                "query": "When a card refers to “cost” or “a cost” it is referring to the amount of money."
+              }
+            },
+            {
+              "lead": "Not included",
+              "text": "Waste you are told to gain can sit inside an effect, but it is separate from the money.",
+              "source": {
+                "page": 9,
+                "query": "Although Waste is often part of the effect of a card, it is not considered part of the cost."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "have several",
@@ -201699,6 +204582,258 @@
       }
     },
     "wild-space": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Players build a Crew and try to finish with more Credits than anyone else. Exploring Planets is how new Crew cards are collected and put into play.",
+            "source": {
+              "page": 2,
+              "query": "In Wild Space, players are building their Crew to earn the most Credits by the end of the game."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Each player gets a face-up Captain, five Spaceships, a Veteran token, and three hidden cards, with two starting Planets face up, a 3 then a 6 then a 9 Planet facedown, and a Pool of three cards.",
+            "source": {
+              "page": 4,
+              "query": "Each player draws 3 cards from the draw pile and keeps them in hand without revealing them"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "On your turn, land a Spaceship on the bottom of a Sector or slide one up to explore that Sector, then resolve it. Landing needs as many Crew cards as that Planet shows, none on the starters, then 3, 6, and 9.",
+            "source": {
+              "page": 5,
+              "query": "The next ones respectively require 3, 6 and 9 Crew cards for being allowed to land on them."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Exploring is sliding that Spaceship up on its Sector. You may take three cards or put one card into play, and no condition is required.",
+            "source": {
+              "page": 7,
+              "query": "No condition is ever to be fulfilled in order to be allowed to explore a Planet."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "For every card, choose the Pool or the top of the draw pile, and replace a Pool card before choosing again. Discarding one hand card lets you replace all three Pool cards, and you may do that whenever you can pay.",
+            "source": {
+              "page": 7,
+              "query": "As soon as a card is taken from the Pool, it is immediately replaced by a new card from the draw pile."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The game stops once every Spaceship has been used twice, which is 10 turns each. Most Credits wins, the fewest cards in front of a tied player breaks the tie, and a further tie shares Victory.",
+            "source": {
+              "page": 9,
+              "query": "The game ends as soon as all players have used each of their Spaceships twice. Each of them will have taken 10 turns."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The third Animal of a Species, and each further one, is worth 5 Credits, while the first two are worth nothing. A series of 6 different Animals is 15 Credits, plus Robots, fulfilled missions, the Captain, and a Veteran token on that square or farther.",
+            "source": {
+              "page": 9,
+              "query": "Within each given Species, the 3rd Animal and any further one each earn you 5 Credits. The two first animals are worth nothing."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A Spaceship stays on the Sector where it landed for the whole game. It cannot move to another Sector or another Planet.",
+            "source": {
+              "page": 6,
+              "query": "once laid on one of a Planet’s Sectors, a Spaceship can never be moved to another Sector or to another Planet."
+            },
+            "bullets": [
+              {
+                "text": "You cannot put a Spaceship on a Sector that already has one of yours, even if that one has explored. Another player's Spaceship does not block the Sector.",
+                "source": {
+                  "page": 6,
+                  "query": "never land a Spaceship on a Sector in which they already have a Spaceship, whether it has just landed or it has already explored."
+                }
+              },
+              {
+                "text": "When a Sector shows several actions, resolve only one of them. When it shows several conditions, you pick which condition to satisfy.",
+                "source": {
+                  "page": 6,
+                  "query": "If the player has the choice between several actions, they only resolve one of them."
+                }
+              },
+              {
+                "text": "An Ability happens only when its card is put into play, and you may skip it. If the Condition is unmet, the card can still be played, but the Ability does not happen.",
+                "source": {
+                  "page": 8,
+                  "query": "If the condition is not met, the player can still put the card into play, but they can not trigger its Ability."
+                }
+              },
+              {
+                "text": "Count the Captain among your Crew cards. Even after a Planet is face up, you still need that many cards in play before you may land there.",
+                "source": {
+                  "page": 9,
+                  "query": "Do not forget to count the Captain among the Crew cards."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Explored ship is done",
+          "text": "Once a Spaceship has slid up and explored, it is finished. You cannot spend that Spaceship on any later turn.",
+          "source": {
+            "page": 7,
+            "query": "this Spaceship can not be used anymore until the end of the game."
+          }
+        },
+        {
+          "lead": "Ability only on entry",
+          "text": "You may play a card whose Condition you do not meet, but its Ability will not fire. An Ability is optional and can occur only as the card enters play.",
+          "source": {
+            "page": 8,
+            "query": "Ability can only be triggered at the moment on which it is being put into play, but triggering it is never mandatory."
+          }
+        },
+        {
+          "lead": "First animals score zero",
+          "text": "Inside one Species, the earliest two Animals give zero Credits. Scoring 5 Credits each starts at the third Animal and includes every Animal after that.",
+          "source": {
+            "page": 9,
+            "query": "The two first animals are worth nothing. Each complete series of 6 different Animals in your Crew earns you 15 Credits"
+          }
+        },
+        {
+          "lead": "Hand has no limit",
+          "text": "Nothing caps how many cards you may hold. Keep every card the actions let you draw.",
+          "source": {
+            "page": 7,
+            "query": "There is no limit to the amount of cards that a player can have in hand."
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Crew",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "Your Captain starts in front of you as the first Crew member.",
+              "source": {
+                "page": 2,
+                "query": "Each player starts with one Captain as the first member of their crew."
+              }
+            },
+            {
+              "lead": "Later cards",
+              "text": "Specialists, Robots, and Emissaries join that Crew during play.",
+              "source": {
+                "page": 2,
+                "query": "The other types of Crew cards (Specialists, Robots and Emissaries) will be put into play during the game."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Spaceship",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A player holds five of these for the entire game.",
+              "source": {
+                "page": 3,
+                "query": "Each player has 5 Spaceships for the whole game."
+              }
+            },
+            {
+              "lead": "Use",
+              "text": "It is spent once to land on a Planet, and a second time to explore that Planet.",
+              "source": {
+                "page": 3,
+                "query": "Each Spaceship is to be used twice: one first time for landing on a Planet tile, then a second time for exploring this Planet."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Planet",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The tile is split into a left Sector and a right Sector.",
+              "source": {
+                "page": 3,
+                "query": "Planets are divided into two distinct Sectors, on the left and on the right of the tile."
+              }
+            },
+            {
+              "lead": "Ships",
+              "text": "You may keep one of your Spaceships on each Sector, and you may not put two of yours on the same one.",
+              "source": {
+                "page": 3,
+                "query": "but they are not allowed to have more than one Spaceship on a same Sector."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Specialist",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "These cards use a blue background and make up much of a Crew. Every Specialist is an Animal, sorted into six categories.",
+              "source": {
+                "page": 2,
+                "query": "Specialists (with a blue background) form a major part of your Crew. All Specialists are Animals, allocated in 6 categories."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Emissary",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "These cards use a red background, and they are Animals as well.",
+              "source": {
+                "page": 2,
+                "query": "All Emissaries (with a red background) are Animals too."
+              }
+            },
+            {
+              "lead": "Missions",
+              "text": "They offer missions that pay extra Credits at the end only when you complete them.",
+              "source": {
+                "page": 2,
+                "query": "They entrust players with missions that are worth extra Credits at the end of the game if they are fulfilled."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Robot",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "These cards use a green background and are strong allies.",
+              "source": {
+                "page": 2,
+                "query": "Robots (with a green background) are powerful allies."
+              }
+            },
+            {
+              "lead": "Scoring",
+              "text": "They are not Animals, so Credits they award at the end are totaled apart from Animal sets.",
+              "source": {
+                "page": 2,
+                "query": "They are not Animals, and the Credits that they grant at the end of the game are counted separately from your Animals collections."
+              }
+            }
+          ]
+        }
+      ],
       "bggTime": {
         "min": 15,
         "max": 40
@@ -201936,6 +205071,146 @@
       }
     },
     "windmill-valley": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Players keep taking turns, turning windmills and handling Guilder and tulips, until the Calendar reaches its end. Whoever has the most Victory Points wins.",
+            "source": {
+              "page": 6,
+              "query": "The player with the most Victory Points wins the game."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "In the 2-, 3-, or 4-player setup, each player gets a Farm board, a Windmill board, one Tool, nine Windmill tokens, and markers that start on 5 Victory Points, plus a starting bulb and one Starting Farm Enhancement.",
+            "source": {
+              "page": 5,
+              "query": "Each player should place their big player markers on the “5” space of the Victory Point track"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You may close the Floodgate at no cost, or open it, paying 1 Guilder to score 1 Victory Point up to the middle and 2 Guilder to score 3 Victory Points up to the top. Speeds 1, 2, and 3 then move the Water Level 0, 1, or 2 spaces.",
+            "source": {
+              "page": 7,
+              "query": "If the current speed is 2, increase the Water Level by 1. If the current speed is 3, increase the Water Level by 2."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "The connected wheels move as many steps as the water speed, and the large wheel always turns clockwise. You perform one action where those wheels interlock, or both actions if the icon allows it.",
+            "source": {
+              "page": 8,
+              "query": "Because they are connected, the Action Wheels move together the same number of steps."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "When the red spoke meets or passes the red arrow, advance one space on the Calendar, and you may take that space’s rewards. Skipping rewards is allowed, but the final Calendar space always starts the ending.",
+            "source": {
+              "page": 8,
+              "query": "Whenever the red spoke on the Large Wheel aligns with, or crosses the red arrow"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Building spends the printed Guilder, from 0 to 4, on an empty space that reaches the Market through Windmills with no gap. Other players’ Windmills on the shortest path each score their owner 1 Victory Point, and your own Windmills score you nothing.",
+            "source": {
+              "page": 10,
+              "query": "The space must be connected to the Market via an uninterrupted path of Windmills of any color."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "When a player reaches the Calendar’s end, finish the round so the turns match, then every player takes one extra turn. Most Victory Points wins, then bulbs in Patches, then Storage, then Windmills on the Main board, and a last tie is shared.",
+            "source": {
+              "page": 12,
+              "query": "Finish the current round, so each player gets the same number of turns, than each player gets one more turn."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Score Contracts, and score empty Windmill groups at 1, 1, 2, 2, and 3 Victory Points per white, yellow, red, violet, and black bulb. A one-color finished row scores its higher value, and a finished column scores only when every color differs.",
+            "source": {
+              "page": 12,
+              "query": "1 Victory Point per white Tulip Bulb in your Patches."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "If the Water Level is already at the top when your turn begins, you must bring the water speed down to 1.",
+            "source": {
+              "page": 8,
+              "query": "if at the start of your turn the Water Level marker is at its maximum, you must decrease the water speed to 1."
+            },
+            "bullets": [
+              {
+                "text": "Either far-right Storage space costs 1 or 2 Guilder when you place a bulb there. Swapping out a bulb you already hold does not charge that extra.",
+                "source": {
+                  "page": 6,
+                  "query": "The two rightmost Storage spaces have a printed reminder that you must pay 1 or 2 Guilder each time you place a Tulip Bulb in them."
+                }
+              },
+              {
+                "text": "The Floodgate may move up or it may move down on your turn, but it cannot move both ways.",
+                "source": {
+                  "page": 7,
+                  "query": "If you move the Floodgate marker at all, it moves either up or down—not both."
+                }
+              },
+              {
+                "text": "Each Tool changes the wheel turn by one step, yet the wheels must still move at least one step and no more than four.",
+                "source": {
+                  "page": 8,
+                  "query": "You must move at least one step, but no more than four steps, regardless of how many Tools you spend."
+                }
+              },
+              {
+                "text": "Gain 2 Guilder only when you can perform neither wheel action. If either action is possible, that fallback is closed.",
+                "source": {
+                  "page": 9,
+                  "query": "If you can perform the action from any Wheel, you are not allowed to take 2 Guilder reward instead."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Nine Guilder ceiling",
+          "text": "Guilder stops at 9, and anything above that is lost. You also cannot go below zero, so you cannot pay more than you hold.",
+          "source": {
+            "page": 6,
+            "query": "You cannot accumulate more than 9 Guilder at any time—any excess is always lost—and you cannot go below zero"
+          }
+        },
+        {
+          "lead": "Repeated column colors",
+          "text": "A column with a repeated bulb color loses its printed Victory Points, and that loss applies even when the column is unfinished. Only a finished column of all different colors scores the number above it.",
+          "source": {
+            "page": 12,
+            "query": "if there are any Bulbs of the same color in the column - either complete or incomplete - lose the indicated number of Victory Points."
+          }
+        },
+        {
+          "lead": "Active spaces blocked",
+          "text": "You may cover a wheel action with an Enhancement, but not a space that is active during this turn.",
+          "source": {
+            "page": 9,
+            "query": "You cannot, however, install a new Enhancement on the spaces that are in active area this turn."
+          }
+        },
+        {
+          "lead": "Helpers and Contracts",
+          "text": "A Helper ability may be used once on a turn, including the turn you hire it. A Contract scores only during final scoring.",
+          "source": {
+            "page": 10,
+            "query": "Helpers immediately offer you a special ability that you can resolve once per turn for the rest of the game."
+          }
+        }
+      ],
       "bggTime": {
         "min": 45,
         "max": 90
@@ -203064,6 +206339,104 @@
       "rulesStatus": "pending"
     },
     "worlds-fair-1893": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Send supporters out across three rounds, collect cards, and score points for the fair. The most points when the third round ends wins.",
+            "source": {
+              "page": 2,
+              "query": "The player who has earned the most points by the end of the third round is declared the winner!"
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "For 2, 3, or 4 players, match both board pieces to that count and set the Ferris wheel to 9, 11, or 13 spaces.",
+            "source": {
+              "page": 2,
+              "query": "The Ferris wheel should have the following number of spaces:"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Place one supporter on an area, and if your supply is empty you may lift one of yours off any area to use. Play or discard every influential figure from your previous turn, then take all the cards on that area.",
+            "source": {
+              "page": 4,
+              "query": "place one supporter on an area of your choice, play influential figures (if you have any)"
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Each midway ticket you take moves the Ferris wheel car one space forward. If the car reaches the start space it stops there, without jumping over it, and scoring waits until this turn ends.",
+            "source": {
+              "page": 4,
+              "query": "If it reaches the start space at the bottom of the Ferris wheel, the car immediately stops; it does not skip over the start space."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Add three cards, first beside the area you chose, then clockwise onto the next two areas that still have room. Skip an area already at its limit of 3 or 4, and reshuffle the discard pile if the deck runs out.",
+            "source": {
+              "page": 5,
+              "query": "Then, add one card by each of the next two available areas, in clockwise order."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Three scoring phases each follow the turn that parks the Ferris wheel on the start space. Ticket leaders, ties included, gain two points, every ticket scores one, and area leaders receive a medal of two or four points and may approve matching exhibits.",
+            "source": {
+              "page": 8,
+              "query": "The game has three scoring phases, each occurring immediately after the turn in which the Ferris wheel car stops at the start space"
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "After the third scoring phase, add the numbers printed on midway coins and leader medals to your exhibit-set points. Most points wins, then the most approval tokens, then the fewest unapproved main exhibits, and a last tie is shared.",
+            "source": {
+              "page": 10,
+              "query": "The player with the most points is the winner! In case of a tie, the tied player with the most exhibit approval tokens wins."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Cards are collected only from the area where you placed a supporter this turn. Extra supporters from an influential figure do not let you take the cards sitting on other areas.",
+            "source": {
+              "page": 4,
+              "query": "You only collect cards from the area where you placed your supporter in Step 1."
+            },
+            "bullets": [
+              {
+                "text": "A 2-player deck drops six cards: a single midway ticket plus one main exhibit from every category. A 4-player deck drops nine: five midway tickets, two Daniel Burnham cards, one George Davis card, and one Bertha Palmer card.",
+                "source": {
+                  "page": 2,
+                  "query": "For a 2-player game, remove six cards from the deck: one midway ticket and one main exhibit of each category."
+                }
+              },
+              {
+                "text": "Each player starts with 22 supporters of one color, and one of those supporters is already standing on every area.",
+                "source": {
+                  "page": 3,
+                  "query": "Give each player 22 supporters of one color. Each player places one supporter on each of the five areas."
+                }
+              },
+              {
+                "text": "After the five areas are scored, take one supporter away for every pair you have in an area. A single supporter in an area stays.",
+                "source": {
+                  "page": 9,
+                  "query": "For every pair of supporters you have in an area, you must remove one of them."
+                }
+              },
+              {
+                "text": "Group approval tokens so each set holds one category once: a set of five is 15 points, four is 10, three is 6, two is 3, and one token is 1. Unapproved exhibit cards score nothing.",
+                "source": {
+                  "page": 10,
+                  "query": "Full set of 5 15 points Set of 4 unique 10 points Set of 3 unique 6 points Set of 2 unique 3 points Individual 1 point"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "commonMistakes": [
         {
           "lead": "save influential",
@@ -203439,6 +206812,161 @@
       "unowned": true
     },
     "zooloretto": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Fill the zoo with varied animals and stalls, the attractions that bring points, and keep animals that will not fit from costing minus points in the barn. The most points at the end wins.",
+            "source": {
+              "page": 2,
+              "query": "these are the crowd-pullers that bring you points in the end."
+            }
+          },
+          {
+            "lead": "Setup at a glance",
+            "text": "Basic play for 3 to 5, with two players on the variant, boxes extra animal types, one stall type, and the variant pieces, hides 15 tiles under the Last Round marker, and gives each player a zoo, a facedown expansion, 2 coins, and one truck.",
+            "source": {
+              "page": 3,
+              "query": "The 2 player variant can be found at the end of these rules."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "You must load a revealed tile onto a truck with room, none holding more than 3, or take a truck that already has at least one tile and pass, or pay for one money action. The round ends once every player has a truck.",
+            "source": {
+              "page": 3,
+              "query": "Each delivery truck has room for no more than 3 tiles."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "An animal may enter an empty enclosure with no other type, or the barn if unwanted or impossible, and one type may use several enclosures. Stalls take an empty stall space or the barn, and a coin tile is one coin.",
+            "source": {
+              "page": 3,
+              "query": "No enclosure may contain more than 1 type of animal tile. However, you may have multiple enclosures containing the same animal type."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "One money action per turn: 1 coin moves a barn animal into an enclosure or moves a stall, or swaps all animals of two types if both areas fit, and 2 coins buy a barn animal that cannot be refused, or discard one barn animal.",
+            "source": {
+              "page": 4,
+              "query": "You may never carry out more than one money action per turn."
+            }
+          },
+          {
+            "lead": "On your turn",
+            "text": "Pay 3 coins to flip the expansion face up, adding an enclosure and a stall space. A blue heart and a red heart in one enclosure make one offspring at once, once each, and whoever took the last truck leads next.",
+            "source": {
+              "page": 5,
+              "query": "You pay 3 coins to the bank and turn your expansion board face up. This expands your zoo by one enclosure and one stall space."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "The Last Round stack stays closed until every other pile is empty, and the round that first reveals a tile from it is played out. Most points wins, most coins breaks a points tie, and if coins also match the result is a tie.",
+            "source": {
+              "page": 5,
+              "query": "As soon as someone reveals the first tile from this pile, the current round is still played to the end."
+            }
+          },
+          {
+            "lead": "How it ends",
+            "text": "Full takes the higher sign and one empty space the lower. Two or more empty spaces give 1 point per animal only with its stall filled, each used stall type gives 2 points, and each barn animal type or stall type gives 2 minus points.",
+            "source": {
+              "page": 5,
+              "query": "For a full enclosure, you receive the higher of the two values shown on the sign next to the enclosure."
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Once you take a delivery truck, you pass for the rest of that round.",
+            "source": {
+              "page": 3,
+              "query": "Once you have taken a truck, you pass for the rest of the round and will not get another turn until the next round."
+            },
+            "bullets": [
+              {
+                "text": "If everyone else has passed, you may keep taking turns until you choose the last truck.",
+                "source": {
+                  "page": 5,
+                  "query": "If all players but you have passed, you may continue to take as many turns as you can"
+                }
+              },
+              {
+                "text": "You may take a truck only when it already has at least one tile.",
+                "source": {
+                  "page": 3,
+                  "query": "You may only choose a delivery truck on which there is at least one tile"
+                }
+              },
+              {
+                "text": "Hearts produce an offspring only in an enclosure, never in the barn or on a truck, and a full enclosure sends that offspring to the barn.",
+                "source": {
+                  "page": 5,
+                  "query": "Pairs only produce offspring in enclosures, not in barns or on delivery trucks."
+                }
+              },
+              {
+                "text": "The 6-space enclosure pays no fill bonus, and neither does an enclosure filled by an exchange.",
+                "source": {
+                  "page": 5,
+                  "query": "No bonus is awarded when all enclosure spaces are filled as a result of an Exchange action."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Enclosure",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A zoo area for animal tiles, in sizes 4, 5, and 6, each with a stall space linked to it.",
+              "source": {
+                "page": 2,
+                "query": "Each zoo board has 3 different enclosures: 1 enclosure with 4 spaces for 4 animal tiles + 1 associated stall space,"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Barn",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "The space on the zoo board that holds every extra tile.",
+              "source": {
+                "page": 2,
+                "query": "1 stall space that does not belong to any enclosure and 1 barn for all extra tiles."
+              }
+            }
+          ]
+        },
+        {
+          "term": "Delivery truck",
+          "desc": [
+            {
+              "lead": "What it is",
+              "text": "A truck in the center that holds no more than 3 tiles drawn from the piles.",
+              "source": {
+                "page": 3,
+                "query": "Each delivery truck has room for no more than 3 tiles."
+              }
+            },
+            {
+              "lead": "Taking one",
+              "text": "You may choose it only if it already holds at least one tile, and that choice ends your turns for the round.",
+              "source": {
+                "page": 3,
+                "query": "Once you have taken a truck, you pass for the rest of the round and will not get another turn until the next round."
+              }
+            }
+          ]
+        }
+      ],
       "commonMistakes": [
         {
           "lead": "Animal tiles",
