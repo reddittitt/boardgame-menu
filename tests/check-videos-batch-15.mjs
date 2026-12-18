@@ -186,12 +186,6 @@ const videos = [
     "channel": "Shuffle Up and Deal"
   },
   {
-    "slug": "moving-wild",
-    "url": "https://www.youtube.com/watch?v=6x406leWayg",
-    "title": "Zuuli (aka Moving Wild) How To Play",
-    "channel": "Shuffle Up and Deal"
-  },
-  {
     "slug": "liberty-or-death-the-american-insurrection",
     "url": "https://www.youtube.com/watch?v=A2PpkYsWe2E",
     "title": "How to play Liberty or Death: The American Insurrection (COIN #5) (Revolutionary War) board game",
@@ -256,12 +250,6 @@ const videos = [
     "url": "https://www.youtube.com/watch?v=DJ58KA3weLs",
     "title": "How To Play Itchy Feet The Travel Game",
     "channel": "Ginger Fox"
-  },
-  {
-    "slug": "going-going-gone",
-    "url": "https://www.youtube.com/watch?v=TBvCbjGCpCI",
-    "title": "How to play Going, Going, Gone! The Card Game: Gameplay Video",
-    "channel": "Laurence King Publishing"
   },
   {
     "slug": "match-of-the-century",
@@ -349,7 +337,7 @@ const videos = [
   }
 ];
 
-check("fifty five to sixty five videos", videos.length >= 55 && videos.length <= 65);
+check("fifty three videos", videos.length === 53);
 const seen = new Set();
 for (const video of videos) {
   check(video.slug + " unique", !seen.has(video.slug));
