@@ -202,6 +202,13 @@ function stripContent(row) {
   for (const key of CONTENT_KEYS) delete copy[key];
   return copy;
 }
+const collectionTeach = new Set([
+  "air-land-and-sea-critters-at-war",
+  "critters-at-war-flies-lies-and-supplies",
+  "kingdomino-origins",
+  "marvel-villainous",
+  "star-wars-villainous"
+]);
 const contentFill = new Set([
   "a-place-for-all-my-books",
   "agent-avenue",
@@ -267,7 +274,13 @@ const contentFill = new Set([
   "the-old-kings-crown",
   "thunder-road-vendetta-maximum-chrome",
   "vegetable-stock",
-  "wingspan-asia"
+  "wingspan-asia",
+  "the-crew-journey-to-the-ends-of-the-earth",
+  "air-land-and-sea-critters-at-war",
+  "critters-at-war-flies-lies-and-supplies",
+  "kingdomino-origins",
+  "marvel-villainous",
+  "star-wars-villainous"
 ]);
 const groupFill = new Set([
   "alibis",
@@ -376,7 +389,9 @@ const groupFill = new Set([
   "steam-park",
   "cartagena",
   "rummikub",
-  "scotland-yard"
+  "scotland-yard",
+  "whale-riders",
+  "carcassonne-over-hill-and-dale"
 ]);
 const videoFill = new Set([
   "1754-conquest-the-french-and-indian-war",
@@ -661,7 +676,10 @@ for (const slug of slugs) {
   } else if (expansionEdits.has(slug)) {
     const left = contentFill.has(slug) ? stripContent(withoutExpansions(current)) : withoutExpansions(current);
     const right = contentFill.has(slug) ? stripContent(withoutExpansions(previous)) : withoutExpansions(previous);
-    if (contentFill.has(slug)) assert(entry.mine === true && entry.teachingScript, slug + " sourced rules");
+    if (contentFill.has(slug)) {
+      assert(entry.teachingScript, slug + " sourced rules");
+      if (!collectionTeach.has(slug)) assert(entry.mine === true, slug + " mine");
+    }
     assert(JSON.stringify(left) === JSON.stringify(right), slug + " changed more than expansions");
   } else if (radlandsMenu) {
     assert(entry.mine === true, "radlands mine");
@@ -716,7 +734,8 @@ for (const slug of slugs) {
     assert(!entry.rulesStatus && entry.quickStart && entry.endGameScoring && entry.teachingScript, "square one sourced rules");
     assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), "square one changed more than rules content");
   } else if (contentFill.has(slug)) {
-    assert(entry.mine === true && entry.teachingScript, slug + " sourced rules");
+    assert(entry.teachingScript, slug + " sourced rules");
+    if (!collectionTeach.has(slug)) assert(entry.mine === true, slug + " mine");
     assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), slug + " changed more than rules content");
   } else if (videoFill.has(slug)) {
     assert(entry.group === true && entry.mine !== true, slug + " stays a group game");
@@ -758,9 +777,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "130"].join(".");
-const currentVersion = ["2026", "11", "21", "131"].join(".");
-const currentEscaped = ["2026", "11", "21", "131"].join("\\.");
+const previousVersion = ["2026", "11", "21", "131"].join(".");
+const currentVersion = ["2026", "11", "21", "132"].join(".");
+const currentEscaped = ["2026", "11", "21", "132"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -780,9 +799,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "130"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "131"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .131");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .132");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

@@ -43,8 +43,7 @@ const noFirstGame = [
 const stillNoTeach = [
   "blank-slate",
   "burgle-bros-3-future-flip",
-  "earth",
-  "the-crew-journey-to-the-ends-of-the-earth"
+  "earth"
 ];
 
 function contentIsEmpty(value) {
