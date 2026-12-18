@@ -370,7 +370,6 @@ const groupFill = new Set([
   "canopy",
   "flick-em-up",
   "worlds-fair-1893",
-  "valley-of-the-kings",
   "smash-up",
   "mists-over-carcassonne",
   "wild-space",

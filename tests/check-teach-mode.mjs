@@ -80,9 +80,9 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "6eb2d955bc9c65fc3109310f9cd7795a6841bf0b8ff6262973b931c975eddb77";
+const SCRIPT_HASH = "d325d6a2ea97f317a079118e39d0962b7905a8c3fcbcb235688c8ff9439b9283";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
-assert(baseScripts === 283, "base teaching scripts " + baseScripts);
+assert(baseScripts === 282, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
 assert(sw.includes('var VERSION = "2026.11.21.130";'), "service worker version");
@@ -145,7 +145,7 @@ try {
   const rows = await page.evaluate(function () { return window.BGQuickTeachAudit(); });
   assert(Array.isArray(rows), "audit rows");
   const withBase = rows.filter(function (row) { return row.hasBase; });
-  assert(withBase.length === 283, "audit base games " + withBase.length);
+  assert(withBase.length === 282, "audit base games " + withBase.length);
   let compared = 0;
   rows.forEach(function (row) {
     function pair(label, value) {
