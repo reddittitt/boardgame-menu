@@ -736,11 +736,12 @@ for (const slug of slugs) {
     assert(entry.rulebook && entry.extraEssentials && entry.quickStart && entry.setupVariants && entry.turnStructure && entry.endOfGame && entry.howToPlayVideo, "tmnt sourced rules");
     const stripSourced = (row) => {
       const copy = JSON.parse(JSON.stringify(row));
-      ["rulebook", "extraEssentials", "quickStart", "setupVariants", "setupByPlayerCount", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "howToPlayVideo", "rulesStatus"].forEach((key) => {
+      ["rulebook", "extraEssentials", "quickStart", "setupVariants", "setupByPlayerCount", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "howToPlayVideo", "rulesStatus", "expansions"].forEach((key) => {
         delete copy[key];
       });
       return copy;
     };
+    assert((entry.expansions || []).some((exp) => exp && exp.name === "Shredder vs Krang" && String(exp.bggId) === "429397"), "tmnt shredder vs krang chip");
     assert(JSON.stringify(withoutSymbolFields(stripSourced(current))) === JSON.stringify(withoutSymbolFields(stripSourced(previous))), "tmnt catalog facts changed");
   } else if (pickerAdds) {
     assert(entry.picker && typeof entry.picker.desc === "string" && typeof entry.picker.blurb === "string", slug + " picker");
@@ -811,9 +812,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "132"].join(".");
-const currentVersion = ["2026", "11", "21", "133"].join(".");
-const currentEscaped = ["2026", "11", "21", "133"].join("\\.");
+const previousVersion = ["2026", "11", "21", "133"].join(".");
+const currentVersion = ["2026", "11", "21", "134"].join(".");
+const currentEscaped = ["2026", "11", "21", "134"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -833,9 +834,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "132"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "133"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .133");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .134");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
