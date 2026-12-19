@@ -45,11 +45,11 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 909, "catalog size " + json.names.length);
+assert(json.names.length === 910, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.132"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.133"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -154,7 +154,7 @@ for (const name of OWNER_NAMES) counts[name] = 0;
 for (const game of Object.values(games)) {
   for (const name of game.owners) counts[name] += 1;
 }
-assert(counts.Cody === 197, "Cody " + counts.Cody);
+assert(counts.Cody === 199, "Cody " + counts.Cody);
 assert(counts.Zeek === 72, "Zeek " + counts.Zeek);
 assert(counts.Tim === 480, "Tim " + counts.Tim);
 assert(counts.John === 134, "John " + counts.John);
@@ -162,7 +162,7 @@ assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
 const myGames = Object.values(games).filter((game) => game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true)));
-assert(myGames.length === 197, "My games " + myGames.length);
+assert(myGames.length === 199, "My games " + myGames.length);
 assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");
 for (const slug of ["just-one", "so-clover"]) {
@@ -202,6 +202,15 @@ const duck = games["duck-and-cover"];
 assert(duck.mine === true && duck.group === true && duck.bggId === "422019", "duck row");
 assert(myGames.includes(duck) && duck.owners.includes("Cody") && duck.owners.includes("Tim"), "duck owners " + duck.owners.join(","));
 assert(map["422019"] && map["422019"].length === 1 && map["422019"][0] === "Tim", "duck map stays Tim");
+const mind = games["mind-mgmt-the-psychic-espionage-game"];
+assert(!!mind && mind.bggId === "284653" && mind.mine === true && mind.group !== true, "mind mgmt row");
+assert(mind.players === "1–5" && mind.time === "60" && mind.year === "2021", "mind mgmt essentials");
+assert(myGames.includes(mind) && mind.owners.length === 1 && mind.owners[0] === "Cody", "mind mgmt owners");
+assert(!map["284653"], "mind mgmt is not named in the owner map");
+const chariot = games.charioteer;
+assert(chariot.mine === true && chariot.group === true && chariot.bggId === "339289", "charioteer row");
+assert(myGames.includes(chariot) && chariot.owners.includes("Cody") && chariot.owners.includes("John"), "charioteer owners " + chariot.owners.join(","));
+assert(map["339289"] && map["339289"].length === 1 && map["339289"][0] === "John", "charioteer map stays John");
 for (const slug of ["magical-athlete-second-wind", "mythic-mischief"]) {
   assert(games[slug].mine === true, slug + " mine");
   assert(games[slug].owners.includes("Cody"), slug + " Cody owns");

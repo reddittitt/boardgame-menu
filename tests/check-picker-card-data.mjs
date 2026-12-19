@@ -109,9 +109,9 @@ assert(!!excludeBlock, "vacation exclude constant");
 const exclude = new Set(excludeBlock ? [...excludeBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]) : []);
 
 const eligible = Object.values(games).filter((game) => game.picker && game.owners.includes("Cody") && !exclude.has(game.slug));
-assert(eligible.length === 173, "eligible " + eligible.length);
+assert(eligible.length === 175, "eligible " + eligible.length);
 const withDesc = Object.values(games).filter((game) => game.picker && typeof game.picker.desc === "string" && game.picker.desc);
-assert(withDesc.length === 173, "desc count " + withDesc.length);
+assert(withDesc.length === 175, "desc count " + withDesc.length);
 const eligibleSlugs = new Set(eligible.map((game) => game.slug));
 for (const game of withDesc) assert(eligibleSlugs.has(game.slug), game.slug + " has desc but is not eligible");
 
@@ -566,7 +566,9 @@ for (const slug of slugs) {
   const duckOwned = slug === "duck-and-cover";
   const skulls = slug === "skulls-of-sedlec-essential-collection";
   const vegetable = slug === "vegetable-stock";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable) {
+  const mindMgmt = slug === "mind-mgmt-the-psychic-espionage-game";
+  const chariotOwned = slug === "charioteer";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -636,6 +638,38 @@ for (const slug of slugs) {
     assert(entry.picker && entry.picker.mechanic === "Tile & pattern building" && entry.picker.box === "1–4" && entry.picker.best === "2", "skulls picker");
     assert(entry.picker.kinds.join() === "card", "skulls kinds");
     assert(entry.cover === "covers/skulls-of-sedlec-essential-collection.webp", "skulls cover");
+    continue;
+  }
+  if (mindMgmt) {
+    assert(!!entry && !oldEntry, "mind mgmt enrich added");
+    assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "284653", "mind mgmt row");
+    assert(entry.year === "2021" && entry.players === "1–5" && entry.time === "60", "mind mgmt facts");
+    assert(entry.bggTime && entry.bggTime.min === 60 && entry.bggTime.max === 60, "mind mgmt time");
+    assert(entry.weight === 2.9 && entry.bggRating === 7.76 && entry.bggRank === 327, "mind mgmt stats");
+    assert(entry.playerPoll && entry.playerPoll.best === "2–3" && entry.playerPoll.recommended === "1–5", "mind mgmt poll");
+    assert(entry.picker && entry.picker.mechanic === "Deduction & guessing" && entry.picker.box === "1–5" && entry.picker.best === "2–3", "mind mgmt picker");
+    assert(entry.picker.kinds.join() === "strategy", "mind mgmt kinds");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.teachingScript && entry.commonMistakes && entry.rulesGlossary, "mind mgmt sourced rules");
+    assert(String(entry.cover || "").includes("__itemrep/") && String(entry.cover).startsWith("https://cf.geekdo-images.com/"), "mind mgmt cover");
+    continue;
+  }
+  if (chariotOwned) {
+    assert(!!oldEntry && !!entry, "charioteer enrich");
+    assert(entry.mine === true && entry.group === true && entry.bggId === "339289", "charioteer row");
+    assert(entry.myRating === 7 && entry.weight === 2.24 && entry.bggRating === 7.3 && entry.bggRank === 3842, "charioteer kept stats");
+    assert(entry.year === "2022" && entry.players === "2–6" && entry.time === "60–120", "charioteer facts");
+    assert(entry.picker && entry.picker.mechanic === "Racing" && entry.picker.box === "2–6" && entry.picker.best === "4–5", "charioteer picker");
+    assert(entry.picker.kinds.join() === "strategy,card", "charioteer kinds");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.teachingScript && entry.commonMistakes && entry.rulesGlossary, "charioteer sourced rules");
+    const stripChariot = (row) => {
+      const copy = stripContent(row);
+      delete copy.picker;
+      delete copy.mine;
+      delete copy.howToPlayVideo;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(stripChariot(entry)) === JSON.stringify(stripChariot(oldEntry)), "charioteer changed more than ownership, the picker, the video, and rules content");
     continue;
   }
   if (vegetable) {
@@ -777,9 +811,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "131"].join(".");
-const currentVersion = ["2026", "11", "21", "132"].join(".");
-const currentEscaped = ["2026", "11", "21", "132"].join("\\.");
+const previousVersion = ["2026", "11", "21", "132"].join(".");
+const currentVersion = ["2026", "11", "21", "133"].join(".");
+const currentEscaped = ["2026", "11", "21", "133"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -799,9 +833,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "131"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "132"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .132");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .133");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

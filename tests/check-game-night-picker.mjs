@@ -213,7 +213,7 @@ const vacationOwned = Object.keys(games).filter(function (slug) {
   return games[slug].owners.includes("Cody") && excludeSlugs.indexOf(slug) === -1;
 });
 assert(vacationCount === vacationOwned.length, "vacationAllowSlug drifted " + vacationCount + " vs " + vacationOwned.length);
-assert(vacationCount === 173, "vacation pool " + vacationCount);
+assert(vacationCount === 175, "vacation pool " + vacationCount);
 assert(api.vacationAllowSlug("spot-it") === false, "Spot it stays off the vacation list");
 assert(api.vacationAllowSlug("pandemic") === true, "Pandemic stays on the vacation list");
 assert(api.vacationAllowSlug("catan") === true, "Catan stays on the vacation list");

@@ -68,9 +68,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 909, "catalog size " + json.names.length);
+assert(json.names.length === 910, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 197, "Cody " + cody.length);
+assert(cody.length === 199, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -108,7 +108,7 @@ for (const game of cody) {
 }
 
 assert(sourced >= 150, "sourced floor " + sourced);
-assert(sourced === 188, "picker objects " + sourced);
+assert(sourced === 190, "picker objects " + sourced);
 
 const TYPE_IDS = ["party", "kids", "word", "puzzle", "dice", "strategy", "card"];
 const TYPE_LABEL = {
@@ -232,7 +232,7 @@ assert(pageExclude.join() === VACATION_EXCLUDE.slice().sort().join(), "exclude l
 assert(!json.enrich["we-are-venom"] && !json.names.some((name) => slugify(name) === "we-are-venom"), "no We Are Venom picker entry");
 
 const pickerGames = Object.values(games).filter((game) => game.picker);
-assert(pickerGames.length === 188, "picker games " + pickerGames.length);
+assert(pickerGames.length === 190, "picker games " + pickerGames.length);
 for (const [slug, typeId] of Object.entries(TYPE_FILLS)) {
   const game = games[slug];
   assert(!!game && game.picker && game.picker.kinds.includes(typeId), slug + " missing type " + typeId);
@@ -258,9 +258,9 @@ for (const game of pickerGames) {
   assert(/^(?:Recommended |Best |Players )/.test(cats.count), game.slug + " " + cats.count);
 }
 assert(ineligible === 15, "ineligible picker games " + ineligible);
-assert(eligible === 173, "eligible picker games " + eligible);
+assert(eligible === 175, "eligible picker games " + eligible);
 const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
-assert(visibleCody.length === 173, "visible Cody cards " + visibleCody.length);
+assert(visibleCody.length === 175, "visible Cody cards " + visibleCody.length);
 for (const game of visibleCody) {
   const cats = pickCategories(game);
   assert(cats.type !== "\u2014", game.slug + " type dash");
@@ -280,6 +280,8 @@ assert(vacationEligible(games["jibber-jabble"], ["Cody"]), "Jibber Jabble is on 
 assert(vacationEligible(games["just-one"], ["Cody"]), "Just One is on Cody's picker");
 assert(vacationEligible(games["so-clover"], ["Cody"]), "So Clover is on Cody's picker");
 assert(vacationEligible(games["blank-slate"], ["Cody"]), "Blank Slate is on Cody's picker");
+assert(vacationEligible(games["mind-mgmt-the-psychic-espionage-game"], ["Cody"]), "Mind MGMT is on Cody's picker");
+assert(vacationEligible(games.charioteer, ["Cody"]), "Charioteer is on Cody's picker");
 assert(games["blank-slate"].picker.kinds.includes("party") && games["blank-slate"].picker.kinds.includes("word"), "Blank Slate kinds");
 assert(vacationEligible(games["just-one"], ["Tim"]), "Just One stays for Tim");
 assert(vacationEligible(games["so-clover"], ["Tim"]), "So Clover stays for Tim");
