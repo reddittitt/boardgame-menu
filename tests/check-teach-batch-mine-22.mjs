@@ -124,7 +124,7 @@ check("salad suggests", JSON.stringify(salad.remindersText).includes("suggests")
 check("salad old draft kept", JSON.stringify(salad.remindersText).includes("You draft one point card or two veggies"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 120", sw.includes('var VERSION = "2026.11.21.132";'));
+check("version 120", sw.includes('var VERSION = "2026.11.21.133";'));
 check("no stale 119", !sw.includes("2026.11.21.119"));
 
 if (failures.length) {

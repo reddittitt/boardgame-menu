@@ -658,5 +658,11 @@
     "page": 1,
     "query": "Choose the first player at random",
     "from": "index"
+  },
+  "charioteer": {
+    "text": "Choose a first player at random.",
+    "page": 11,
+    "query": "Choose a first player at random",
+    "from": "index"
   }
 }
