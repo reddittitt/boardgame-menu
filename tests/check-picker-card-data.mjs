@@ -641,7 +641,8 @@ for (const slug of slugs) {
     continue;
   }
   if (mindMgmt) {
-    assert(!!entry && !oldEntry, "mind mgmt enrich added");
+    assert(!!entry, "mind mgmt enrich");
+    if (oldEntry) assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), "mind mgmt unchanged");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "284653", "mind mgmt row");
     assert(entry.year === "2021" && entry.players === "1–5" && entry.time === "60", "mind mgmt facts");
     assert(entry.bggTime && entry.bggTime.min === 60 && entry.bggTime.max === 60, "mind mgmt time");
