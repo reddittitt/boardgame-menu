@@ -589,9 +589,9 @@ test("preordered and unowned games stay off Cody's list", async function ({ page
   ]) {
     await expect(page.locator('[data-pick-slug="' + slug + '"]')).toHaveCount(0);
   }
-  await expect(page.locator(".pick-card")).toHaveCount(173);
+  await expect(page.locator(".pick-card")).toHaveCount(175);
   const tags = await page.locator(".pick-tags").allTextContents();
-  expect(tags).toHaveLength(173);
+  expect(tags).toHaveLength(175);
   for (const line of tags) {
     const parts = line.split(" \u00b7 ");
     expect(parts).toHaveLength(4);
@@ -944,7 +944,7 @@ test("an old send-back link does not add a vote", async function ({ page }) {
 
 test("every Cody card shows a two-sentence blurb, mechanic, and players", async function ({ page }) {
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(173);
+  await expect(page.locator(".pick-card")).toHaveCount(175);
   const rows = await page.locator(".pick-card").evaluateAll(function (cards) {
     return cards.map(function (card) {
       function text(sel) {
@@ -966,7 +966,7 @@ test("every Cody card shows a two-sentence blurb, mechanic, and players", async 
       };
     });
   });
-  expect(rows).toHaveLength(173);
+  expect(rows).toHaveLength(175);
   const typeRe = "(?:Party|Kids|Trivia / word|Puzzle / tile|Dice|Strategy|Card game)";
   const styleRe = "(?:Cooperative duo|Cooperative|Two-player duel|Competitive)";
   const mechanicRe = "(?:" + PICK_MECHANICS.map(function (label) {
@@ -1039,7 +1039,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/pick?who=cody");
-  await expect(page.locator(".pick-card")).toHaveCount(173);
+  await expect(page.locator(".pick-card")).toHaveCount(175);
   const layout = await page.evaluate(function () {
     var problems = [];
     var cards = Array.prototype.slice.call(document.querySelectorAll(".pick-card"));
@@ -1065,7 +1065,7 @@ test("picker cards stay inside a 390px screen and lists still open", async funct
       cards: cards.length
     };
   });
-  expect(layout.cards).toBe(173);
+  expect(layout.cards).toBe(175);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth);
   expect(layout.problems).toEqual([]);
 
@@ -1505,7 +1505,7 @@ test("the vacation picker is unchanged when no event is set", async function ({ 
   await expect(page).not.toHaveURL(/event=/);
   await expect(page.locator("#pick-lead")).toHaveText("Heart the games you'd like to try. Save them with your first name so everyone can see the results.");
   await expect(page.locator("#pick-who-label")).toHaveText("Whose games");
-  await expect(page.locator(".pick-card")).toHaveCount(173);
+  await expect(page.locator(".pick-card")).toHaveCount(175);
   await expect(page.locator('[data-pick-slug="spot-it"]')).toHaveCount(0);
   await expect(page.locator('[data-pick-slug="catan"]')).toHaveCount(1);
   await expect(page.locator('[data-pick-heart="catan"]')).toHaveAttribute("aria-pressed", "true");
