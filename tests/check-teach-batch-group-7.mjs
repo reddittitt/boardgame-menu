@@ -71,7 +71,7 @@ check("doomlings has no invented setup", !games.enrich.doomlings.quickStart && !
 check("forbidden bridge has no invented setup", !games.enrich["forbidden-bridge"].quickStart);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 124", sw.includes('var VERSION = "2026.11.21.134";'));
+check("version 124", sw.includes('var VERSION = "2026.11.21.135";'));
 check("no stale 123", !sw.includes("2026.11.21.123"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 

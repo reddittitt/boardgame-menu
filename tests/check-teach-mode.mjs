@@ -80,12 +80,12 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "964d657b264dfc3f4a7288b56baee83c833e2d634982147a6a17727a96118ab9";
+const SCRIPT_HASH = "e82d0c33aad1d9c5953b9ab1736206d1cb024149214da7757249effa691a6c55";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
 assert(baseScripts === 292, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
-assert(sw.includes('var VERSION = "2026.11.21.134";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.135";'), "service worker version");
 assert(sw.includes('"./teach-mode-core.mjs"'), "teach mode module is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
