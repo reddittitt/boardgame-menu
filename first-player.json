@@ -664,5 +664,11 @@
     "page": 11,
     "query": "Choose a first player at random",
     "from": "index"
+  },
+  "wyrmspan": {
+    "text": "Randomly give a player the start player marker",
+    "page": 2,
+    "query": "Randomly give a player the start player marker",
+    "from": "index"
   }
 }

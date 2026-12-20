@@ -568,7 +568,8 @@ for (const slug of slugs) {
   const vegetable = slug === "vegetable-stock";
   const mindMgmt = slug === "mind-mgmt-the-psychic-espionage-game";
   const chariotOwned = slug === "charioteer";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned) {
+  const wyrmspanOwned = slug === "wyrmspan";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned && !wyrmspanOwned) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -652,6 +653,22 @@ for (const slug of slugs) {
     assert(entry.picker.kinds.join() === "strategy", "mind mgmt kinds");
     assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.teachingScript && entry.commonMistakes && entry.rulesGlossary, "mind mgmt sourced rules");
     assert(String(entry.cover || "").includes("__itemrep/") && String(entry.cover).startsWith("https://cf.geekdo-images.com/"), "mind mgmt cover");
+    continue;
+  }
+  if (wyrmspanOwned) {
+    assert(!!oldEntry && !!entry, "wyrmspan enrich");
+    assert(entry.mine === true && entry.group !== true && entry.bggId === "410201", "wyrmspan row");
+    assert(entry.year === "2024" && entry.players === "1–5" && entry.time === "90", "wyrmspan facts");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.teachingScript && entry.commonMistakes && entry.rulesGlossary, "wyrmspan sourced rules");
+    const stripWyrm = (row) => {
+      const copy = stripContent(row);
+      delete copy.picker;
+      delete copy.mine;
+      delete copy.howToPlayVideo;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(withoutSymbolFields(stripWyrm(entry))) === JSON.stringify(withoutSymbolFields(stripWyrm(oldEntry))), "wyrmspan changed more than ownership, the rulebook, and rules content");
     continue;
   }
   if (chariotOwned) {
@@ -813,9 +830,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "133"].join(".");
-const currentVersion = ["2026", "11", "21", "134"].join(".");
-const currentEscaped = ["2026", "11", "21", "134"].join("\\.");
+const previousVersion = ["2026", "11", "21", "134"].join(".");
+const currentVersion = ["2026", "11", "21", "135"].join(".");
+const currentEscaped = ["2026", "11", "21", "135"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -835,9 +852,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "133"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "134"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .134");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .135");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
