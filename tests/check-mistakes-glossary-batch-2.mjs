@@ -20,7 +20,7 @@ function check(name, ok) {
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const open = html.indexOf(">", html.indexOf('<script id="games-json"')) + 1;
 const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
-const oldHtml = execFileSync("git", ["show", "origin/main:index.html"], {
+const oldHtml = execFileSync("git", ["show", "96479e7e4479b24fb637856c0f3f28ba75a02d79:index.html"], {
   cwd: root,
   encoding: "utf8",
   maxBuffer: 32 * 1024 * 1024
@@ -186,11 +186,11 @@ check("scotland yard stays spoiler-free", !/station 165|hidden route/i.test(JSON
 check("camelot stays spoiler-free", !/who the traitor|traitor is sir/i.test(JSON.stringify(games.enrich["shadows-over-camelot"].rulesGlossary)));
 check("lairs was not given a teaching script", !games.enrich.lairs.teachingScript);
 check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
-check("shakespeare glossary still empty", !games.enrich.shakespeare.rulesGlossary);
+check("shakespeare kept its mistakes", Array.isArray(games.enrich.shakespeare.commonMistakes) && games.enrich.shakespeare.commonMistakes.length === 4);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 150", sw.includes('var VERSION = "2026.11.21.150";'));
-check("no stale 149", !sw.includes("2026.11.21.149"));
+check("version 151", sw.includes('var VERSION = "2026.11.21.151";'));
+check("no stale 150", !sw.includes("2026.11.21.150"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
