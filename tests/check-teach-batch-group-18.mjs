@@ -200,7 +200,7 @@ check("exit academy kept its mistakes", Array.isArray(games.enrich["exit-the-gam
 check("monza now has a teaching script", !!games.enrich.monza.teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 145", sw.includes('var VERSION = "2026.11.21.156";'));
+check("version 145", sw.includes('var VERSION = "2026.11.21.157";'));
 check("no stale 144", !sw.includes("2026.11.21.144"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
