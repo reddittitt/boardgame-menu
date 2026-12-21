@@ -16,13 +16,66 @@ function read(file) {
   return fs.readFileSync(path.join(root, file), "utf8");
 }
 
+const NUMBER_WORDS = {
+  "1": ["one"],
+  "2": ["two"],
+  "3": ["three"],
+  "4": ["four"],
+  "5": ["five"],
+  "6": ["six"],
+  "7": ["seven"],
+  "8": ["eight"],
+  "9": ["nine"],
+  "10": ["ten"],
+  "11": ["eleven"],
+  "12": ["twelve"]
+};
+const NUMBER_WORD_LIST = Object.keys(NUMBER_WORDS).reduce(function (list, key) {
+  return list.concat(NUMBER_WORDS[key]);
+}, []);
+
+function hasWord(text, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|[^A-Za-z])" + escaped + "([^A-Za-z]|$)", "i").test(text);
+}
+
+function coreName(name) {
+  return norm(String(name || "").replace(/\s*\([^)]*\)/g, " "));
+}
+
 function quoted(count, line) {
   const text = norm(line);
   const token = norm(count);
   if (!token) return false;
-  if (/\d/.test(token)) return text.includes(token);
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp("(^|[^A-Za-z])" + escaped + "([^A-Za-z]|$)").test(text);
+  if (/\d/.test(token)) {
+    if (text.includes(token)) return true;
+    if ((NUMBER_WORDS[token] || []).some(function (word) { return hasWord(text, word); })) return true;
+    if (token === "1" && /^an?\s+/i.test(text) && !/\d/.test(text) && !NUMBER_WORD_LIST.some(function (word) { return hasWord(text, word); })) {
+      return true;
+    }
+    return false;
+  }
+  return hasWord(text, token);
+}
+
+function quotedItem(item) {
+  const lines = Array.isArray(item && item.lines) ? item.lines : [];
+  const token = norm(item && item.count);
+  if (!token) {
+    const core = coreName(item && item.name);
+    if (!core || !lines.length) return false;
+    const blob = lines.map(norm).join(" ").toLowerCase();
+    if (blob.indexOf(core.toLowerCase()) === -1) return false;
+    return lines.every(function (line) { return !/\d/.test(norm(line)); });
+  }
+  return quoted(token, lines[0]);
+}
+
+function enoughItems(items) {
+  if (!Array.isArray(items) || items.length < 1) return false;
+  if (items.length >= 2) return true;
+  const count = Number(items[0] && items[0].count);
+  return Number.isFinite(count) && count > 1;
 }
 
 const data = JSON.parse(read("components.json"));
@@ -42,7 +95,7 @@ let others = 0;
 Object.keys(data).forEach(function (slug) {
   const entry = data[slug];
   assert(entry.source === "rulebook" || entry.source === "bgg", slug + " source");
-  assert(Array.isArray(entry.items) && entry.items.length >= 2, slug + " items");
+  assert(enoughItems(entry.items), slug + " items");
   if (entry.source === "bgg") {
     assert(/BoardGameGeek/.test(entry.label), slug + " bgg label");
     assert(/^\d+$/.test(entry.bggId), slug + " bgg id");
@@ -60,7 +113,7 @@ Object.keys(data).forEach(function (slug) {
     });
   }
   entry.items.forEach(function (item) {
-    assert(quoted(item.count, item.lines[0]), slug + " count " + item.count + " not quoted");
+    assert(quotedItem(item), slug + " count " + item.count + " not quoted");
     assert(!/\bCody\b/.test(item.name), slug + " names a person");
   });
   if (mine.has(slug)) {
@@ -87,9 +140,18 @@ assert(collection > 0 && others > 0, "both groups");
 const wiki = extractWiki("<p><strong>Components</strong></p><ul><li>85 Habitat Tiles</li><li>1 Cloth Bag</li><li>5 Starter tiles</li></ul><p>FAQ</p><ul><li>9 Ignore this</li></ul>");
 assert(wiki && wiki.items.length === 3, "wiki parser stops at the next section");
 assert(wiki.items[0].count === "85" && wiki.items[0].name === "Habitat Tiles", "wiki count");
+assert(quotedItem({ count: "", name: "Game board", lines: ["Game board"] }), "empty count quotes the name");
+assert(!quotedItem({ count: "", name: "Game board", lines: ["84 pieces"] }), "empty count rejects a missing name");
+assert(!quotedItem({ count: "", name: "Score Markers", lines: ["14 Score Markers"] }), "empty count rejects a digit line");
+assert(quoted("1", "A white king"), "count 1 accepts a leading article");
+assert(!quoted("1", "58 cards, 6 game aids, a rulebook."), "count 1 rejects a mid-line article");
+assert(quoted("2", "The game consists of two 58-card decks. Each"), "count 2 accepts two");
+assert(enoughItems([{ count: "2", name: "58-card decks" }]), "one item allowed when count is above 1");
+assert(!enoughItems([{ count: "1", name: "Rulebook" }]), "one item rejected when count is 1");
+assert(!enoughItems([{ count: "", name: "Game board" }]), "one uncounted item is rejected");
 
 const sw = read("sw.js");
-assert(/var VERSION = "2026\.11\.21\.151";/.test(sw), "service worker version");
+assert(/var VERSION = "2026\.11\.21\.152";/.test(sw), "service worker version");
 assert(sw.includes("./components.json"), "components.json is a shell file");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);
