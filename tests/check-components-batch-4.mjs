@@ -63,7 +63,7 @@ check("25 new checklists", added.length === 25);
 check("6 skipped games", skipped.length === 6);
 check("batch covers 31 target slugs", added.length + skipped.length === 31);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("486 pre-existing keys", Object.keys(previous).length === 486);
+check("511 pre-existing keys", Object.keys(previous).length === 511);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
@@ -74,7 +74,30 @@ for (const slug of previousKeys) {
   else preserved += 1;
 }
 check("zero modifications or deletions of pre-existing keys", preserved === previousKeys.length);
-check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug)));
+const laterAdded = [
+  "ghost-blitz",
+  "gobblet",
+  "goodcritters",
+  "hummingbirds",
+  "in-the-palm-of-your-hand",
+  "jenga-maker",
+  "john-company-second-edition",
+  "junk-art",
+  "kingdomino-origins",
+  "l-l-a-m-a",
+  "lacuna",
+  "liberty-or-death-the-american-insurrection",
+  "loopin-louie",
+  "memoarrr",
+  "menara",
+  "my-city",
+  "nevsky-teutons-and-rus-in-collision-1240-1242",
+  "on-the-dot",
+  "once-upon-a-castle",
+  "orchard-9-card-solitaire-game",
+  "otys"
+];
+check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
 for (const slug of added) {
   const entry = data[slug];
@@ -210,8 +233,8 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 158", sw.includes('var VERSION = "2026.11.21.158";'));
-check("no stale 157", !sw.includes("2026.11.21.157"));
+check("version 159", sw.includes('var VERSION = "2026.11.21.159";'));
+check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
