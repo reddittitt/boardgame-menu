@@ -84,7 +84,32 @@ const laterAdded = [
   "calavera",
   "carcassonne-the-city",
   "carpe-diem",
-  "cloud-city"
+  "cloud-city",
+  "clue-master-detective",
+  "clue-treachery-at-tudor-mansion",
+  "cockroach-poker",
+  "dimension",
+  "dinosaur-island",
+  "dinosaur-world",
+  "dixit",
+  "dixit-disney-edition",
+  "dont-l-l-a-m-a-dice",
+  "encyclopedia",
+  "exit-the-game-prison-break",
+  "exit-the-game-the-disappearance-of-sherlock-holmes",
+  "exit-the-game-the-house-of-riddles",
+  "exit-the-game-the-magical-academy",
+  "exit-the-game-the-secret-lab",
+  "exit-the-game-the-stormy-flight",
+  "exit-the-game-theft-on-the-mississippi",
+  "exploding-kittens",
+  "fireball-island-the-curse-of-vul-kar",
+  "flip-city",
+  "fractured-sky",
+  "freedom-the-underground-railroad",
+  "galaxy-trucker-second-edition",
+  "garden-guests",
+  "gem"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -142,7 +167,7 @@ check("unicorn-glitterluck lists 4 unicorns, 16 cloud tiles, and 10 crystals", !
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 153", sw.includes('var VERSION = "2026.11.21.157";'));
+check("version 153", sw.includes('var VERSION = "2026.11.21.158";'));
 check("no stale 152", !sw.includes("2026.11.21.152"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
