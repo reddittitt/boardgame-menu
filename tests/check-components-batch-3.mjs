@@ -63,7 +63,7 @@ check("20 new checklists", added.length === 20);
 check("11 skipped games", skipped.length === 11);
 check("batch covers 31 target slugs", added.length + skipped.length === 31);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("532 pre-existing keys", Object.keys(previous).length === 532);
+check("552 pre-existing keys", Object.keys(previous).length === 552);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
@@ -141,6 +141,22 @@ const laterAdded = [
   "smash-up-world-tour-culture-shock",
   "smash-up-world-tour-international-incident",
   "snailed-it",
+  "spyfall",
+  "stratego",
+  "taboo",
+  "tapple",
+  "thats-pretty-clever",
+  "the-mind",
+  "the-networks-primetime",
+  "the-number",
+  "things-in-rings",
+  "through-the-desert",
+  "times-up-title-recall",
+  "tinderblox",
+  "twice-as-clever",
+  "whale-riders",
+  "word-on-the-street",
+  "worlds-fair-1893",
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -254,7 +270,7 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.160";'));
+check("version 157", sw.includes('var VERSION = "2026.11.21.161";'));
 check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

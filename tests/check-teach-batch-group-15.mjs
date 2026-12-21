@@ -199,7 +199,7 @@ check("wilmot kept its mistakes", Array.isArray(games.enrich["wilmots-warehouse"
 check("cytosis kept its mistakes", Array.isArray(games.enrich["cytosis-a-cell-biology-board-game"].commonMistakes) && games.enrich["cytosis-a-cell-biology-board-game"].commonMistakes.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 142", sw.includes('var VERSION = "2026.11.21.160";'));
+check("version 142", sw.includes('var VERSION = "2026.11.21.161";'));
 check("no stale 141", !sw.includes("2026.11.21.141"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
