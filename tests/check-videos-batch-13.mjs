@@ -322,7 +322,7 @@ const lairs = games.enrich.lairs;
 check("lairs video unchanged", lairs && lairs.howToPlayVideo && lairs.howToPlayVideo.url === "https://www.youtube.com/watch?v=is5q61atCpo" && lairs.howToPlayVideo.title === "How To Setup and Play Lairs Board Game" && lairs.howToPlayVideo.channel === "How Board");
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 127", sw.includes('var VERSION = "2026.11.21.138";'));
+check("version 127", sw.includes('var VERSION = "2026.11.21.139";'));
 check("no stale 126", !sw.includes("2026.11.21.126"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 
