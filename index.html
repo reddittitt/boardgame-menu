@@ -46542,6 +46542,108 @@
           "card",
           "strategy"
         ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Take Contracts alone or with Allies to gain Prestige. Whoever first holds 10 Prestige after a turn ends is the winner.",
+            "source": {
+              "page": 28,
+              "query": "The first player to have 10 Prestige at the end"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes a Command Terminal, a starting Action Deck, 2 Credits, and 5 cards. Deal 3 Objectives; keep 2 and discard the third.",
+            "source": {
+              "page": 9,
+              "query": "Each player starts the game with"
+            }
+          },
+          {
+            "lead": "Table",
+            "text": "Flip 8 Contracts in two rows of 4, 6 Ship Parts, and 3 Crew. Place the Hazard dice near Dispatch.",
+            "source": {
+              "page": 10,
+              "query": "Draw 8 cards from the deck and"
+            }
+          },
+          {
+            "lead": "Leader",
+            "text": "Players take turns as Mission Leader. Roll all 4 Hazard dice; fewest Hazard icons goes first, with a reroll on a tie.",
+            "source": {
+              "page": 14,
+              "query": "The player that rolls the"
+            }
+          },
+          {
+            "lead": "Plan",
+            "text": "The Mission Leader chooses a face-up Contract or Stays at Base. Completing a Contract means playing Action Cards that meet or beat its icons.",
+            "source": {
+              "page": 16,
+              "query": "Stay at Base."
+            }
+          },
+          {
+            "lead": "Execute",
+            "text": "Roll the Contract's Hazard dice. Each Hazard icon costs 1 Prestige unless a Shield blocks it. Then play cards to meet the requirements.",
+            "source": {
+              "page": 19,
+              "query": "Each D Hazard a player rolls will cost that player"
+            }
+          },
+          {
+            "lead": "Buy",
+            "text": "Only the Mission Leader buys Crew or Ship Parts. Allies skip this phase. Then draw back up to 5.",
+            "source": {
+              "page": 24,
+              "query": "Allies do not receive a Buying Phase"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Objectives, locked deals, and Shields are easy to miss.",
+            "source": {
+              "page": 15,
+              "query": "An Objective card is a private contract that a player can claim any"
+            },
+            "bullets": [
+              {
+                "lead": "Claim now",
+                "text": "Reveal and score an Objective on the same turn you meet it, or you must meet the conditions again.",
+                "source": {
+                  "page": 15,
+                  "query": "Players must reveal and score Objectives"
+                }
+              },
+              {
+                "lead": "Deals lock",
+                "text": "After the Hazard dice are rolled, negotiations are locked and no new Allies may join.",
+                "source": {
+                  "page": 19,
+                  "query": "All negotiations are locked and no additional Allies"
+                }
+              },
+              {
+                "lead": "Own Shields",
+                "text": "A Shield blocks 1 Hazard for the player who played it. You cannot block Hazards for an Ally.",
+                "source": {
+                  "page": 19,
+                  "query": "Players may not block D Hazards"
+                }
+              },
+              {
+                "lead": "Stay at Base",
+                "text": "Staying at Base draws two Objectives, keeps one, skips Execution, and refreshes the hand.",
+                "source": {
+                  "page": 18,
+                  "query": "Draw two new Objective cards. Keep one"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     "moonrollers": {
@@ -118001,7 +118103,40 @@
           }
         ]
       },
-      "commonMistakes": "",
+      "commonMistakes": [
+        {
+          "lead": "Never shuffle",
+          "text": "Do not shuffle the Fight Deck. New cards are inserted without changing the order already there.",
+          "source": {
+            "page": 1,
+            "query": "In Tag Team, you’ll never shuffle your deck"
+          }
+        },
+        {
+          "lead": "Mandatory Actions",
+          "text": "Every Action on a revealed Fight card must be performed, even if it hurts you.",
+          "source": {
+            "page": 10,
+            "query": "All Actions on your Fight card are"
+          }
+        },
+        {
+          "lead": "No peeking",
+          "text": "Revealed cards stay face up. You may not look through the other player's already played cards.",
+          "source": {
+            "page": 7,
+            "query": "You are not allowed to look"
+          }
+        },
+        {
+          "lead": "KO stays",
+          "text": "Once a Health marker reaches KO, that Fighter can no longer be healed.",
+          "source": {
+            "page": 15,
+            "query": "Once a Fighter’s Health"
+          }
+        }
+      ],
       "endGameScoring": {
         "bullets": [
           {
@@ -118032,7 +118167,168 @@
           "card",
           "duel"
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win by Knocking Out one or more opposing Fighters, reducing Health Points until a Fighter reaches KO.",
+            "source": {
+              "page": 2,
+              "query": "To win the Fight by Knocking Out one or"
+            }
+          },
+          {
+            "lead": "First game",
+            "text": "The booklet suggests Joan and Ching Shih against Bödvar and Wong Fei-Hung for a first Fight. Show Bödvar, not the Berserker Bear.",
+            "source": {
+              "page": 4,
+              "query": "We suggest playing your first game with Joan and Ching Shih"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place Health markers on Start. Give each Fighter Power cubes equal to Base Power. Set Starting Cards aside, then order those two cards as the Fight Deck.",
+            "source": {
+              "page": 4,
+              "query": "Take 2 Health markers each"
+            }
+          },
+          {
+            "lead": "Build Deck",
+            "text": "Shuffle the remaining 18 cards into a face-down Build Deck beside the boards.",
+            "source": {
+              "page": 5,
+              "query": "create an 18-card deck, called the"
+            }
+          },
+          {
+            "lead": "Fight",
+            "text": "Each Turn both players flip the top Fight card and resolve Actions together. Continue until both Fight Decks are empty.",
+            "source": {
+              "page": 7,
+              "query": "Both players simultaneously flip over the top"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Draw 3 Build cards, secretly add 1 into the Fight Deck without reordering the rest, and put the other 2 under the Build Deck.",
+            "source": {
+              "page": 14,
+              "query": "You cannot rearrange the order of the other cards in your Fight Deck"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "If a Fighter's HP is on KO at the end of a Turn, that player loses. Two opposing KOs on the same Turn is a Draw.",
+            "source": {
+              "page": 15,
+              "query": "If one Fighter gets Knocked Out by having"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Power timing, mandatory Actions, and deck order catch new players.",
+            "source": {
+              "page": 9,
+              "query": "Power cubes are not"
+            },
+            "bullets": [
+              {
+                "lead": "Start Power",
+                "text": "Attack Power is the cube count at the beginning of the Turn, not after later gains.",
+                "source": {
+                  "page": 9,
+                  "query": "the number of cubes"
+                }
+              },
+              {
+                "lead": "Max HP",
+                "text": "A Fighter cannot go above Max HP or below the last Health space. Extra loss or healing is ignored.",
+                "source": {
+                  "page": 9,
+                  "query": "Your Fighter can never have"
+                }
+              },
+              {
+                "lead": "No reorder",
+                "text": "When you add a Build card, you may place it on top, on the bottom, or between cards, but you cannot rearrange the rest.",
+                "source": {
+                  "page": 14,
+                  "query": "You can add"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Active Fighter",
+          "desc": [
+            {
+              "lead": "This card",
+              "text": "The Fighter whose card was revealed is Active. That Fighter's Actions resolve, and that Fighter is the default target.",
+              "source": {
+                "page": 8,
+                "query": "The Active Fighter is the Fighter whose card"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Partner",
+          "desc": [
+            {
+              "lead": "Teammate",
+              "text": "Your Partner is the teammate who is not Active this Turn.",
+              "source": {
+                "page": 8,
+                "query": "The Partner is the other Fighter on the same"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Power",
+          "desc": [
+            {
+              "lead": "Attack size",
+              "text": "An Attack uses the Power cubes present at the start of the Turn. Cubes gained or lost later that Turn do not change it.",
+              "source": {
+                "page": 9,
+                "query": "Any cubes added or removed during that same"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Golden Rule",
+          "desc": [
+            {
+              "lead": "Card wins",
+              "text": "If a card or Fighter board conflicts with this rulebook, the card or board wins.",
+              "source": {
+                "page": 8,
+                "query": "Any effect on a card or a Fighter board"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Instant Bonus",
+          "desc": [
+            {
+              "lead": "On add",
+              "text": "A card with an Instant Bonus applies that bonus when it is added to the Fight Deck, after both players have added.",
+              "source": {
+                "page": 15,
+                "query": "This will"
+              }
+            }
+          ]
+        }
+      ]
     },
     "tag-team-snk-arcade-legends": {
       "cover": "covers/tag-team-snk-arcade-legends.webp",
@@ -120535,7 +120831,73 @@
         ],
         "details": "IV Studio Fractured Sky guidebook. Scout is 2 gold. Peek is 2 resources of any mix. Build costs are the numbers printed on that action."
       },
-      "rulesGlossary": [],
+      "rulesGlossary": [
+        {
+          "term": "Starfall",
+          "desc": [
+            {
+              "lead": "Score",
+              "text": "Starfalls are the score. Win them by winning a Region that holds one, or by winning the round Objective.",
+              "source": {
+                "page": 6,
+                "query": "Players can gain Starfalls in 2 different ways"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Fortress",
+          "desc": [
+            {
+              "lead": "Plus one",
+              "text": "A Fortress adds 1 Troop Power in adjacent Regions when a matching Airship is placed there.",
+              "source": {
+                "page": 8,
+                "query": "ortresses add 1 extra Troop Power to adjacent Regions when a matching color"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Market",
+          "desc": [
+            {
+              "lead": "Extra resource",
+              "text": "At rewards, a Market gives one extra matching resource from each adjacent Region that holds your Airship.",
+              "source": {
+                "page": 8,
+                "query": "markets give an extra resource from each"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Skimmer",
+          "desc": [
+            {
+              "lead": "Temp power",
+              "text": "A Skimmer gives +1 Troop Power in its Region for the round, then leaves the board.",
+              "source": {
+                "page": 8,
+                "query": "kimmers give a temporary +1 to Troop Power in a Region they are placed"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Peek",
+          "desc": [
+            {
+              "lead": "Objective",
+              "text": "Pay 2 resources to look at a Hidden Objective you have not Peeked, then put it back and mark the slot.",
+              "source": {
+                "page": 9,
+                "query": "layers may also pay 2 of any combination of resources to Peek at a"
+              }
+            }
+          ]
+        }
+      ],
       "time": "40–90",
       "bggId": "370581",
       "cover": "covers/fractured-sky.webp",
@@ -120688,7 +121050,127 @@
         "kinds": [
           "strategy"
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "After 5 rounds, the player with the most Starfalls wins. A tie goes to whoever is earlier in turn order.",
+            "source": {
+              "page": 6,
+              "query": "The player with the most Starfalls wins. Ties are broken by"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the board and Starfall tray. For 3 or fewer players use the 3-slot turn side. Each player takes a color's tray, cubes, and minis.",
+            "source": {
+              "page": 4,
+              "query": "For 3 or fewer players use the side of the board with"
+            }
+          },
+          {
+            "lead": "Resources",
+            "text": "Gold, Iron, and Wood are tracked with cubes. Each player chooses any 4 starting resources. The booklet recommends 2 Gold and 2 Wood for a first game.",
+            "source": {
+              "page": 5,
+              "query": "Each Player chooses any 4 starting resources to begin"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn take one action: place an Airship, build, or scout a Starfall or peek at an Objective. Two resources may be traded for one as a free action.",
+            "source": {
+              "page": 6,
+              "query": "Each turn a player can take 1 of 3 actions"
+            }
+          },
+          {
+            "lead": "Airships",
+            "text": "Each round you place 3 Airships, each with a hidden Troop Power chip. Your three chips together should not exceed 10.",
+            "source": {
+              "page": 7,
+              "query": "A player’s total Troop Power, once all 3 Airship tokens are placed"
+            }
+          },
+          {
+            "lead": "Rewards",
+            "text": "When the round ends, reveal Objectives, Hidden Starfalls, and Troop Power. Highest Troop Power in a Region takes the best reward tier.",
+            "source": {
+              "page": 10,
+              "query": "must take the highest reward"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Power overflow, 0-power Airships, and leftover Starfalls matter.",
+            "source": {
+              "page": 7,
+              "query": "If a player exceeds a Troop Power of 10 on their Airship tokens"
+            },
+            "bullets": [
+              {
+                "lead": "Explore",
+                "text": "The first Airship in a Region uses the Explore Slot and draws a private Hidden Starfall card.",
+                "source": {
+                  "page": 7,
+                  "query": "If this is the 1st Airship token placed in that Region"
+                }
+              },
+              {
+                "lead": "Unclaimed",
+                "text": "If nobody places in a Starfall Region, that Starfall stays for a later round.",
+                "source": {
+                  "page": 10,
+                  "query": "If no player places an Airship or Skimmer on a Starfall Region, that Starfall stays"
+                }
+              },
+              {
+                "lead": "Look again",
+                "text": "You may look again at cards you already Scouted or Peeked. This is not a memory test.",
+                "source": {
+                  "page": 9,
+                  "query": "Fractured Sky is not a memory game"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Power cap",
+          "text": "If your three Airships exceed 10 Troop Power, reduce every one of those tokens by the excess.",
+          "source": {
+            "page": 7,
+            "query": "should not exceed 10"
+          }
+        },
+        {
+          "lead": "Last Airship",
+          "text": "After placing your third Airship, move to an open Player Turns slot and take no more actions this round.",
+          "source": {
+            "page": 7,
+            "query": "they then move"
+          }
+        },
+        {
+          "lead": "Zero power",
+          "text": "Airships with 0 Troop Power are ignored for rewards unless a Fortress raises the final value.",
+          "source": {
+            "page": 10,
+            "query": "Airships with 0 Troop Power are not"
+          }
+        },
+        {
+          "lead": "Scout once",
+          "text": "You may Scout a Hidden Starfall you have not already Scouted, then return it face down to the same slot.",
+          "source": {
+            "page": 9,
+            "query": "not already Scouted"
+          }
+        }
+      ]
     },
     "10-days-in-europe": {
       "bggTime": {
@@ -141934,7 +142416,147 @@
             "text": "Count the victory-point boxes, including the special 2 for Longest Road or Largest Army if you still hold them."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Two games",
+            "text": "The box holds two games, each with its own sheet and rules. For a first play, the booklet suggests Island One.",
+            "source": {
+              "page": 1,
+              "query": "we suggest that you start with the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Give every player a sheet on the green Island One side and a pencil. The youngest player starts and takes the six dice.",
+            "source": {
+              "page": 1,
+              "query": "Use the green"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn roll up to three times, then spend the resources to build and write the points you earned. Play then moves clockwise.",
+            "source": {
+              "page": 1,
+              "query": "you roll the dice up"
+            }
+          },
+          {
+            "lead": "Rerolls",
+            "text": "After the first roll you may set dice aside and throw the rest. After the second roll you may also pick set-aside dice back up for the last throw.",
+            "source": {
+              "page": 1,
+              "query": "you may also pick up dice that"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Mark a symbol with a circle, an X, or by filling it in. You may build more than once if the dice show enough matching resources.",
+            "source": {
+              "page": 1,
+              "query": "You may build multiple times during your turn if you have"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Each built symbol pays the number printed on it. After 15 turns, add the track and subtract 2 points for every X. Highest score wins.",
+            "source": {
+              "page": 2,
+              "query": "The game ends after each player has finished 15 turns"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Gold, jokers, and a skipped build are easy to get wrong.",
+            "source": {
+              "page": 2,
+              "query": "If you have 2 gold results after you finish rolling the dice"
+            },
+            "bullets": [
+              {
+                "lead": "No build",
+                "text": "If you build nothing, you must write an X, which is worth minus 2 points.",
+                "source": {
+                  "page": 2,
+                  "query": "you must enter an"
+                }
+              },
+              {
+                "lead": "Joker timing",
+                "text": "After the third roll, only a Resource Joker or a gold trade can still change a die.",
+                "source": {
+                  "page": 1,
+                  "query": "your result can only be changed by playing a"
+                }
+              },
+              {
+                "lead": "Gold pair",
+                "text": "Gold cannot pay a building cost. You need two gold faces to trade for one other resource.",
+                "source": {
+                  "page": 2,
+                  "query": "Gold itself cannot be used to build anything"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Resource Joker",
+          "desc": [
+            {
+              "lead": "Once",
+              "text": "Each knight you build unlocks one joker use: turn a die to that knight's resource and mark the joker as spent.",
+              "source": {
+                "page": 2,
+                "query": "For each knight you build, you may use"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Gold Trade",
+          "desc": [
+            {
+              "lead": "Pair",
+              "text": "Two gold faces may be traded for one resource of your choice. A single gold cannot be used to build.",
+              "source": {
+                "page": 2,
+                "query": "Thus you can trade 2 gold for 1 ore"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Island Two",
+          "desc": [
+            {
+              "lead": "Race",
+              "text": "Island Two uses most Island One rules, but the first player to reach 10 victory points wins.",
+              "source": {
+                "page": 2,
+                "query": "the goal of the Island Two game is to be the first player to reach"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Scoring Track",
+          "desc": [
+            {
+              "lead": "Fifteen",
+              "text": "Island One fills 15 boxes. A turn with no build puts an X in the next box.",
+              "source": {
+                "page": 2,
+                "query": "filled in all 15 boxes of your Scoring Track"
+              }
+            }
+          ]
+        }
+      ]
     },
     "catan-junior": {
       "commonMistakes": [
@@ -144016,7 +144638,173 @@
             "text": "With children under 5, the booklet drops the race: one player rolls, then picks up every matching disc, and play passes left."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Everyone grabs matching discs at the same time. The tallest stack at the end wins.",
+            "source": {
+              "page": 1,
+              "query": "The player with the highest stack at the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Spread every disc so the colored shapes show. Take both dice out of the box.",
+            "source": {
+              "page": 1,
+              "query": "Spread all the discs on the table so that the colored shapes"
+            }
+          },
+          {
+            "lead": "Roll",
+            "text": "One player rolls both dice. Everyone then races to pick discs that match the rolled shape and color.",
+            "source": {
+              "page": 2,
+              "query": "One player rolls both dice. Pay close attention to what is rolled"
+            }
+          },
+          {
+            "lead": "One hand",
+            "text": "Collect with only one hand. Matching discs stack with a clack until none of that match remain.",
+            "source": {
+              "page": 2,
+              "query": "When picking up discs, make sure you"
+            }
+          },
+          {
+            "lead": "Next roll",
+            "text": "When the matching discs are gone, the next player rerolls both dice and the race starts again on what is left.",
+            "source": {
+              "page": 2,
+              "query": "the next player rerolls both dice"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends when every disc is taken, or early if one disc remains after each player has rolled once more. Tallest stack wins.",
+            "source": {
+              "page": 4,
+              "query": "When all of the discs have been picked up, the game is over"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "White faces, two whites, and a wrong disc all change the race.",
+            "source": {
+              "page": 3,
+              "query": "Both dice have one white face each"
+            },
+            "bullets": [
+              {
+                "lead": "White die",
+                "text": "A white face on the color die allows every color. A white face on the shape die allows every shape.",
+                "source": {
+                  "page": 3,
+                  "query": "all colors are allowed"
+                }
+              },
+              {
+                "lead": "Two whites",
+                "text": "If both dice are white, grab as many discs as you can, still with one hand.",
+                "source": {
+                  "page": 3,
+                  "query": "You don’t have to pay"
+                }
+              },
+              {
+                "lead": "Penalty",
+                "text": "A mistaken disc is returned, plus one disc you already took correctly, unless you had none.",
+                "source": {
+                  "page": 4,
+                  "query": "also one of the other discs that you"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "One hand only",
+          "text": "When you pick up discs, use only one hand.",
+          "source": {
+            "page": 2,
+            "query": "Just one hand"
+          }
+        },
+        {
+          "lead": "Wrong disc",
+          "text": "A wrong disc goes back to the middle, and you also return one correctly gathered disc if you have any.",
+          "source": {
+            "page": 4,
+            "query": "you’ll have to return the wrong disc to the"
+          }
+        },
+        {
+          "lead": "Both white",
+          "text": "If both dice show white, you may grab any discs, but you still use only one hand.",
+          "source": {
+            "page": 3,
+            "query": "you can still only use one hand"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "White face",
+          "desc": [
+            {
+              "lead": "Wild",
+              "text": "A white face on one die means you ignore that die and match only the other.",
+              "source": {
+                "page": 3,
+                "query": "all shapes are allowed"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Stack",
+          "desc": [
+            {
+              "lead": "Clack",
+              "text": "Matching discs stick together. The winner is the player whose stack is tallest.",
+              "source": {
+                "page": 4,
+                "query": "The player with the tallest stack of discs"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Penalty",
+          "desc": [
+            {
+              "lead": "Return",
+              "text": "A wrong pick costs that disc plus one good disc, unless you had none yet.",
+              "source": {
+                "page": 4,
+                "query": "If you don’t have"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Early end",
+          "desc": [
+            {
+              "lead": "Last disc",
+              "text": "If only one disc is left and everyone has rolled once more, stop and compare stacks.",
+              "source": {
+                "page": 4,
+                "query": "The game ends early if only one disc is left"
+              }
+            }
+          ]
+        }
+      ]
     },
     "clank-a-deck-building-adventure": {
       "commonMistakes": [
@@ -163405,7 +164193,147 @@
         "url": "https://www.youtube.com/watch?v=L7y1h7BQCZw",
         "title": "Fluxx - Sample Game",
         "channel": "Looney Labs"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win by matching the Goal in the middle. You need the listed Keepers in front of you. A win happens at once, even off turn.",
+            "source": {
+              "page": 1,
+              "query": "The game continues until someone meets the conditions of the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place Basic Rules in the center. Shuffle and deal 3 cards each. The rest is the draw pile. The dealer starts, or pick someone at random.",
+            "source": {
+              "page": 1,
+              "query": "Place the Basic Rules card"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn draw the current number of cards, play the current number, then discard down to any Limit in play.",
+            "source": {
+              "page": 1,
+              "query": "Draw the number of cards currently required"
+            }
+          },
+          {
+            "lead": "Keepers",
+            "text": "Play a Keeper face up in front of you. Goals tell you which Keepers you need right now.",
+            "source": {
+              "page": 1,
+              "query": "To play a Keeper, place"
+            }
+          },
+          {
+            "lead": "New Rules",
+            "text": "A New Rule takes effect as soon as it is played. If it contradicts a rule already out, discard the old one.",
+            "source": {
+              "page": 1,
+              "query": "When a New Rule is played, you"
+            }
+          },
+          {
+            "lead": "Actions",
+            "text": "Follow an Action card's text, then put it on the discard pile. All cards can be played, even if they do nothing.",
+            "source": {
+              "page": 1,
+              "query": "All cards are always playable, even if they have no effect"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Limits, empty decks, and Keepers in play catch new tables.",
+            "source": {
+              "page": 1,
+              "query": "When someone plays a new Limit rule, the other players must immediately comply with the"
+            },
+            "bullets": [
+              {
+                "lead": "No free discard",
+                "text": "You cannot toss unwanted cards. Discard only when a Hand Limit or similar rule forces it.",
+                "source": {
+                  "page": 2,
+                  "query": "You cannot simply discard unwanted"
+                }
+              },
+              {
+                "lead": "Reshuffle",
+                "text": "When drawing is no longer possible, mix the used cards into a new face-down stack and continue.",
+                "source": {
+                  "page": 2,
+                  "query": "If the Draw pile runs out, shuffle the Discard pile"
+                }
+              },
+              {
+                "lead": "Keeper power",
+                "text": "A Keeper's special power works only while that Keeper is in play in front of you.",
+                "source": {
+                  "page": 2,
+                  "query": "you must have it in play in order to make use of its bonus ability"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Basic Rules",
+          "desc": [
+            {
+              "lead": "Start",
+              "text": "The opening card: draw 1 and play 1. It stays in the middle for the whole game.",
+              "source": {
+                "page": 1,
+                "query": "On your turn,"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Keeper",
+          "desc": [
+            {
+              "lead": "Win piece",
+              "text": "Keepers sit face up in front of you. You need them in play to meet a Goal that names them.",
+              "source": {
+                "page": 2,
+                "query": "Keepers must be in play for you to meet a Goal"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Hand Limit",
+          "desc": [
+            {
+              "lead": "Off turn",
+              "text": "Limits apply when it is not your turn. After your turn ends, discard down to the limit.",
+              "source": {
+                "page": 1,
+                "query": "These rules only affect you when it"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Free Action",
+          "desc": [
+            {
+              "lead": "Bonus",
+              "text": "Some cards grant bonus actions that can happen any time on your turn and do not count as plays.",
+              "source": {
+                "page": 2,
+                "query": "they are called Free Actions"
+              }
+            }
+          ]
+        }
+      ]
     },
     "fly": {
       "bggTime": {
@@ -209464,6 +210392,193 @@
             }
           ]
         }
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Gods move workers and build. The first player to move up onto a level-3 tower wins.",
+            "source": {
+              "page": 1,
+              "query": "The first player to move up to a level-3 tower wins"
+            }
+          },
+          {
+            "lead": "First game",
+            "text": "The booklet says to play the first game with the rules on the reverse side before reading the god and mode pages.",
+            "source": {
+              "page": 2,
+              "query": "play your first game of Santorini using the rules on the reverse side"
+            }
+          },
+          {
+            "lead": "Turns",
+            "text": "The start player takes the first turn, then play continues clockwise. Players may agree on a start player or roll to choose one.",
+            "source": {
+              "page": 2,
+              "query": "The start player takes the first turn, continuing clockwise"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Stack blocks from largest to smallest. Blocks are unlimited. If a type runs out, remove a complete tower and put a ground-level dome there.",
+            "source": {
+              "page": 2,
+              "query": "As you build, stack blocks from largest to smallest"
+            }
+          },
+          {
+            "lead": "Domes",
+            "text": "A dome is the top of a tower. Nothing may be placed on a dome. Domes are not blocks.",
+            "source": {
+              "page": 2,
+              "query": "Domes cannot have anything"
+            }
+          },
+          {
+            "lead": "Gods",
+            "text": "After the first Artemis versus Demeter game, Mode Cards set up later games. A god power may bend the rules; otherwise the normal rules still apply.",
+            "source": {
+              "page": 2,
+              "query": "After you’ve played your first Artemis vs Demeter game"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Force, must-effects, and occupied spaces are easy to miss.",
+            "source": {
+              "page": 2,
+              "query": "A worker cannot win by being forced up to the third level"
+            },
+            "bullets": [
+              {
+                "lead": "Forced climb",
+                "text": "Being forced onto level 3 does not win. You must move up yourself.",
+                "source": {
+                  "page": 2,
+                  "query": "A worker cannot win by being forced up to the third level (they"
+                }
+              },
+              {
+                "lead": "After move",
+                "text": "An After Your Move effect resolves after the move and before the build.",
+                "source": {
+                  "page": 2,
+                  "query": "An effect resolved after you move"
+                }
+              },
+              {
+                "lead": "Start player",
+                "text": "Choose a first player by agreement or a roll. Turns then proceed around the table.",
+                "source": {
+                  "page": 2,
+                  "query": "Players can agree on a start player, or roll off to determine one"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Force is not a win",
+          "text": "Being pushed onto level 3 does not win. Victory requires a move onto that level.",
+          "source": {
+            "page": 2,
+            "query": "must move up to win"
+          }
+        },
+        {
+          "lead": "Must or cannot",
+          "text": "Text that says must or cannot is not optional. Breaking it loses the game.",
+          "source": {
+            "page": 2,
+            "query": "they must be obeyed, or you lose the game"
+          }
+        },
+        {
+          "lead": "Tokens",
+          "text": "You cannot place a token on a space that is occupied or already holds a token.",
+          "source": {
+            "page": 2,
+            "query": "You cannot place a token onto a space that is occupied or"
+          }
+        },
+        {
+          "lead": "Dome tops",
+          "text": "Nothing can be placed on a dome. A power that affects blocks does not affect domes.",
+          "source": {
+            "page": 2,
+            "query": "If a god power affects"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Neighboring",
+          "desc": [
+            {
+              "lead": "Eight",
+              "text": "Each space has up to eight surrounding spaces, called neighboring spaces.",
+              "source": {
+                "page": 2,
+                "query": "Each space has up to eight spaces surrounding it"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Occupied",
+          "desc": [
+            {
+              "lead": "Worker or dome",
+              "text": "An occupied space contains a worker or a dome.",
+              "source": {
+                "page": 2,
+                "query": "A space containing a worker or dome"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Complete Tower",
+          "desc": [
+            {
+              "lead": "Three plus dome",
+              "text": "A complete tower is three blocks plus a dome.",
+              "source": {
+                "page": 2,
+                "query": "Consists of three blocks and a dome"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Force",
+          "desc": [
+            {
+              "lead": "Not a move",
+              "text": "A force can go up or down any number of levels. Unlike a move, it cannot win the game.",
+              "source": {
+                "page": 2,
+                "query": "Unlike a move, a force can be up or down any number"
+              }
+            }
+          ]
+        },
+        {
+          "term": "May",
+          "desc": [
+            {
+              "lead": "Optional",
+              "text": "A power that says may can be declined.",
+              "source": {
+                "page": 2,
+                "query": "Effects that use the word “may” are optional"
+              }
+            }
+          ]
+        }
       ]
     },
     "santorini-new-york": {
@@ -210464,6 +211579,172 @@
       ],
       "scoringSummary": [
         "First to play every card."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Players race to alter the shared word. Emptying your hand wins the race.",
+            "source": {
+              "page": 1,
+              "query": "get rid of all their cards is the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Choose a dealer and shuffle. Agree on a 4-letter starter word, pull those letters into the play area, then deal the rest as evenly as you can.",
+            "source": {
+              "page": 1,
+              "query": "Everyone agree on a 4-letter word to start"
+            }
+          },
+          {
+            "lead": "Cards",
+            "text": "Each card shows two different letters, one per side. The small corner letters show both. Blanks may be any letter, and that choice stays.",
+            "source": {
+              "page": 1,
+              "query": "Each card has 2 letters on it, one on the front and a different one on the back"
+            }
+          },
+          {
+            "lead": "Play",
+            "text": "Change the starter one letter at a time. Cover a table card and shout the new word. Anyone may play at any time, so be quick.",
+            "source": {
+              "page": 1,
+              "query": "Change the starter word 1 letter at a time"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "Shout Ready, Set, Slam to begin.",
+            "source": {
+              "page": 1,
+              "query": "Shout"
+            }
+          },
+          {
+            "lead": "Stuck",
+            "text": "If nobody can change a word, the game ends. The player with the fewest cards left wins.",
+            "source": {
+              "page": 1,
+              "query": "The game ends if no player can change a word"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Illegal words, repeats, and the two-word variant need care.",
+            "source": {
+              "page": 1,
+              "query": "proper nouns and names"
+            },
+            "bullets": [
+              {
+                "lead": "Dictionary",
+                "text": "Use the dictionary only when someone challenges a word.",
+                "source": {
+                  "page": 1,
+                  "query": "remember, only use the"
+                }
+              },
+              {
+                "lead": "Repeat words",
+                "text": "A word may appear again later, but the letter you cover must actually change.",
+                "source": {
+                  "page": 1,
+                  "query": "Words can be repeated during the game, but players may not place the same letter"
+                }
+              },
+              {
+                "lead": "Intersect",
+                "text": "In the two-word start, changing the shared letter must leave both words acceptable.",
+                "source": {
+                  "page": 1,
+                  "query": "especially important when changing the letter where"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "One letter",
+          "text": "Change the word one letter at a time. You cannot swap two letters in one play.",
+          "source": {
+            "page": 1,
+            "query": "Change the starter word 1 letter at a time (e.g., GAME to GATE)"
+          }
+        },
+        {
+          "lead": "No same letter",
+          "text": "A word may return later, but a letter cannot cover an identical letter.",
+          "source": {
+            "page": 1,
+            "query": "players may not place the same letter"
+          }
+        },
+        {
+          "lead": "Challenge",
+          "text": "If a word is disputed, shout Time Out. After the table decides, the card stays or comes back, and play continues.",
+          "source": {
+            "page": 1,
+            "query": "they must shout"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Blank",
+          "desc": [
+            {
+              "lead": "Any letter",
+              "text": "A blank can be any letter. Once it is placed, that chosen letter cannot be changed.",
+              "source": {
+                "page": 1,
+                "query": "Blanks can represent any letter. Once placed, the letter you chose cannot"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Time Out",
+          "desc": [
+            {
+              "lead": "Challenge",
+              "text": "A challenge pauses play. Use a dictionary only for challenges.",
+              "source": {
+                "page": 1,
+                "query": "only use the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Two-word game",
+          "desc": [
+            {
+              "lead": "Variant",
+              "text": "The harder start uses two connecting 4-letter words. Any letter in either word may change if both stay legal.",
+              "source": {
+                "page": 1,
+                "query": "you start with two connecting"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Legal words",
+          "desc": [
+            {
+              "lead": "Dictionary",
+              "text": "Proper nouns, names, and acronyms are not allowed, same as in Scrabble.",
+              "source": {
+                "page": 1,
+                "query": "acronyms"
+              }
+            }
+          ]
+        }
       ]
     },
     "scythe": {
@@ -225665,7 +226946,202 @@
         "url": "https://www.youtube.com/watch?v=IyyB_VhKNDE",
         "title": "Suburbia - How To Play",
         "channel": "Watch It Played"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Grow a borough and finish with more population than anyone else.",
+            "source": {
+              "page": 3,
+              "query": "Your goal is to have your borough thrive and end up with a greater population than any of your opponents"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Put the population board and the 1-4 player market in the middle. Build A, B, and C stacks, seed the One More Round tile into C, and turn up 7 A tiles as the market.",
+            "source": {
+              "page": 2,
+              "query": "Place the Population Shuffle"
+            }
+          },
+          {
+            "lead": "Players",
+            "text": "Each player takes $15, two secret goals, a borough, three Investment markers, and one color. Keep one goal and box the other. Start income at 0, reputation at 1, population at 2.",
+            "source": {
+              "page": 3,
+              "query": "gather $15 in coins"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn place a tile or Investment marker, collect or pay income, adjust population from reputation, then refill the market.",
+            "source": {
+              "page": 4,
+              "query": "On your turn, perform the following four actions in order"
+            }
+          },
+          {
+            "lead": "Buy",
+            "text": "You may buy from the market, take a basic tile, take a lake, or invest. Pay the full cost before placing. You cannot spend money the tile itself just paid you.",
+            "source": {
+              "page": 4,
+              "query": "You must be able to pay the full cost for the tile before you place it you"
+            }
+          },
+          {
+            "lead": "Red lines",
+            "text": "Crossing a red line on the population track drops income and reputation by 1. Dropping back below a line raises them by 1.",
+            "source": {
+              "page": 5,
+              "query": "When your Population meeple crosses a red line, reduce your Income and Reputation each by 1"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When One More Round appears, discard it, finish the round, then play one more full round. Score goals first, then cash at 1 population per $5.",
+            "source": {
+              "page": 5,
+              "query": "When the One More Round tile is flipped over, discard it and finish the current round"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Lakes, investments, and tied goals have strict payouts.",
+            "source": {
+              "page": 4,
+              "query": "When taking a tile to use as a Lake, you must choose a tile from the Real Estate Market"
+            },
+            "bullets": [
+              {
+                "lead": "Track limits",
+                "text": "Income and reputation cannot fall below -5 or rise above 15.",
+                "source": {
+                  "page": 4,
+                  "query": "Income and Reputation can never fall below"
+                }
+              },
+              {
+                "lead": "Lake cash",
+                "text": "Placing a lake pays $2 for each adjacent industrial, civic, residential, or commercial tile. Lakes next to lakes pay nothing.",
+                "source": {
+                  "page": 4,
+                  "query": "When you place another Lake adjacent to an existing Lake, do not gain"
+                }
+              },
+              {
+                "lead": "Score order",
+                "text": "Score public goals, then private goals, then convert money. Red lines do not fire during that final scoring.",
+                "source": {
+                  "page": 5,
+                  "query": "Always score goals first"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Pay first",
+          "text": "Pay a tile's full cost before placing it. Money the tile itself grants cannot cover that cost.",
+          "source": {
+            "page": 4,
+            "query": "may not use money you receive from placing the tile to pay for the tile initially"
+          }
+        },
+        {
+          "lead": "Basic discard",
+          "text": "After placing a basic tile or an Investment marker, you must take a market tile, pay only the market cost, and discard it.",
+          "source": {
+            "page": 4,
+            "query": "After placing a basic tile, you must take any tile from the Real Estate Market"
+          }
+        },
+        {
+          "lead": "Invest once",
+          "text": "An Investment marker may go only on a tile that does not already have one, including a Lake.",
+          "source": {
+            "page": 4,
+            "query": "You may place an Investment marker on any of your tiles"
+          }
+        },
+        {
+          "lead": "Tied goal",
+          "text": "A shared lead on a goal pays nobody that goal's population bonus.",
+          "source": {
+            "page": 5,
+            "query": "If two or more players tie for a goal, no one scores that goal"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Income",
+          "desc": [
+            {
+              "lead": "Cash flow",
+              "text": "Positive income pays you that much. Negative income must be paid, or you lose population for each unpaid dollar.",
+              "source": {
+                "page": 5,
+                "query": "If your Income cylinder is on a positive number, take that amount of money from the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Reputation",
+          "desc": [
+            {
+              "lead": "Growth",
+              "text": "Positive reputation raises population. Negative reputation lowers it, or costs $1 per leftover point at 0.",
+              "source": {
+                "page": 5,
+                "query": "If your Reputation cube is on a positive number, increase your Population by that"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Lake",
+          "desc": [
+            {
+              "lead": "Facedown",
+              "text": "A lake is a market tile placed facedown. Pay only the market cost and gain $2 per adjacent scoring tile, not per lake.",
+              "source": {
+                "page": 4,
+                "query": "Place this tile facedown adjacent to one or more of your tiles"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Investment",
+          "desc": [
+            {
+              "lead": "Double",
+              "text": "Paying a tile's cost again places a marker that doubles that tile's effects for the rest of the game.",
+              "source": {
+                "page": 4,
+                "query": "An Investment marker doubles the effects of a tile it is placed on"
+              }
+            }
+          ]
+        },
+        {
+          "term": "One More Round",
+          "desc": [
+            {
+              "lead": "End trigger",
+              "text": "This tile is mixed into the C stack. When it appears, finish the round and play one more full round.",
+              "source": {
+                "page": 5,
+                "query": "which indicates that the game will end soon"
+              }
+            }
+          ]
+        }
+      ]
     },
     "suburbia-collectors-edition": {
       "bggTime": {
@@ -229739,6 +231215,167 @@
       ],
       "scoringSummary": [
         "Farthest up the mountain."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Squirrels climb by asking and guessing. After the last round, the squirrel farthest ahead wins.",
+            "source": {
+              "page": 10,
+              "query": "The winner is the player farthest ahead"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes one color and puts a squirrel on the start space. Place the board in the center, using the side that matches the player count.",
+            "source": {
+              "page": 2,
+              "query": "Place the game board in the center of the table"
+            }
+          },
+          {
+            "lead": "Cards",
+            "text": "Shuffle the answer cards and deal 5 to each player. Make a draw pile of the size shown for the player count, then box the rest.",
+            "source": {
+              "page": 3,
+              "query": "Shuffle the deck of answer cards and deal"
+            }
+          },
+          {
+            "lead": "Ask",
+            "text": "On your turn pick one of the three questions and two answer cards. Choose another player who still has an acorn, take that acorn, and read the question.",
+            "source": {
+              "page": 5,
+              "query": "Choose any other player with an acorn"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "The answerer plays A or B face down. Everyone else except the asker guesses A or B face down. Then everyone reveals.",
+            "source": {
+              "page": 6,
+              "query": "Anyone who is not the asker or the answerer is a guesser"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "The answerer and every correct guesser move ahead one space. The asker moves one space for each wrong guess.",
+            "source": {
+              "page": 6,
+              "query": "The answerer always moves ahead one space, and so do all the guessers who guessed correctly"
+            }
+          },
+          {
+            "lead": "End turn",
+            "text": "Discard the two answer cards. The asker draws back up to 5. The player to the left asks next.",
+            "source": {
+              "page": 9,
+              "query": "After scoring, discard the 2 answer cards"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Acorns, kickers, and the final round trip people up.",
+            "source": {
+              "page": 4,
+              "query": "Give 1 acorn to everyone except the starting player"
+            },
+            "bullets": [
+              {
+                "lead": "Must have acorn",
+                "text": "Ask only someone who still has an acorn. You cannot ask yourself.",
+                "source": {
+                  "page": 5,
+                  "query": "you can't ask yourself"
+                }
+              },
+              {
+                "lead": "One kicker",
+                "text": "A guesser may play one kicker with the guess, never both. Kickers are discarded after scoring.",
+                "source": {
+                  "page": 7,
+                  "query": "You cannot"
+                }
+              },
+              {
+                "lead": "Final refill",
+                "text": "At the start of the final round each player may take one kicker back. Askers skip the draw after scoring.",
+                "source": {
+                  "page": 10,
+                  "query": "each player may retrieve one of his or"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Acorn",
+          "desc": [
+            {
+              "lead": "Ask rights",
+              "text": "You may only ask a player who still holds at least one acorn. Asking takes that acorn.",
+              "source": {
+                "page": 5,
+                "query": "the player you ask must have at least one acorn"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Times-three kicker",
+          "desc": [
+            {
+              "lead": "Triple",
+              "text": "A correct guess with this kicker moves 3 spaces instead of 1. A wrong guess gets nothing from it.",
+              "source": {
+                "page": 7,
+                "query": "This makes you move 3 spaces instead of 1 if your guess is"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Tough-question kicker",
+          "desc": [
+            {
+              "lead": "Others",
+              "text": "This kicker moves you 1 space for each other player's wrong guess. Your own guess does not count.",
+              "source": {
+                "page": 7,
+                "query": "This makes you move 1 space for each other player"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Lake and meadow",
+          "desc": [
+            {
+              "lead": "Kicker back",
+              "text": "Reaching the lake or the meadow lets you take one of your used kickers back from the board.",
+              "source": {
+                "page": 9,
+                "query": "When your squirrel reaches the lake or the meadow, you may retrieve one of your kickers"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Final round",
+          "desc": [
+            {
+              "lead": "Last cards",
+              "text": "Drawing the last 2 cards starts the final round. Each player asks once more, and askers do not refill.",
+              "source": {
+                "page": 10,
+                "query": "When the last 2 cards are drawn from the stack on the game board"
+              }
+            }
+          ]
+        }
       ]
     },
     "thats-not-a-hat-pop-culture": {
@@ -248950,7 +250587,147 @@
             "lead": "No bonus after zero"
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Play 13 rounds. Highest grand total wins. Add the 35-point bonus if the upper section is over 63 points.",
+            "source": {
+              "page": 1,
+              "query": "The player with the highest GRAND total at the end of all 13 rounds is the winner"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "A single die roll picks the first player. Turns then move clockwise. Write names on the score card in that order.",
+            "source": {
+              "page": 1,
+              "query": "oll a die to see who starts. Play continues clockwise"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Roll up to 3 times. After the first or second roll you may keep dice and reroll the rest, or reroll everything.",
+            "source": {
+              "page": 1,
+              "query": "Roll up to 3 times each turn"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "After the turn, write a score in one empty box. You may fill boxes in any order, but you must fill one box each turn.",
+            "source": {
+              "page": 2,
+              "query": "you MUST fill in"
+            }
+          },
+          {
+            "lead": "Upper",
+            "text": "The upper section scores only matching faces. Count even a single die; that still beats a zero.",
+            "source": {
+              "page": 2,
+              "query": "The upper section scores only the same dice, from"
+            }
+          },
+          {
+            "lead": "Lower",
+            "text": "The lower section scores sets: Full House 25 points, Small Straight 30, Large Straight 40, and YAHTZEE 50.",
+            "source": {
+              "page": 2,
+              "query": "SET score 25 points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Forced zeros, filled boxes, and extra YAHTZEEs have strict scoring.",
+            "source": {
+              "page": 1,
+              "query": "You must enter a score at the end of this roll, whether or not you like your dice"
+            },
+            "bullets": [
+              {
+                "lead": "Must score",
+                "text": "After the third roll you must enter a score, even if you dislike the dice.",
+                "source": {
+                  "page": 1,
+                  "query": "You must enter a score at the end of this roll"
+                }
+              },
+              {
+                "lead": "One use",
+                "text": "Once a box is filled, it cannot be used again.",
+                "source": {
+                  "page": 2,
+                  "query": "Once a box has been filled in, it cannot"
+                }
+              },
+              {
+                "lead": "Joker YAHTZEE",
+                "text": "If the matching upper box is full, an extra YAHTZEE can fill a lower box or Chance instead.",
+                "source": {
+                  "page": 1,
+                  "query": "If that box is full, fill the 3 of a Kind or 4 of a Kind boxes"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Chance",
+          "desc": [
+            {
+              "lead": "Catch-all",
+              "text": "Chance scores the total of all 5 dice and can be used when nothing else fits.",
+              "source": {
+                "page": 2,
+                "query": "No combos necessary. CHANCE is a one-off, use anytime, catch-all"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Upper bonus",
+          "desc": [
+            {
+              "lead": "63",
+              "text": "Scoring over 63 points in the upper section awards a bonus of 35 points.",
+              "source": {
+                "page": 2,
+                "query": "BONUS: If you score over 63 points in the upper section"
+              }
+            }
+          ]
+        },
+        {
+          "term": "YAHTZEE bonus",
+          "desc": [
+            {
+              "lead": "100",
+              "text": "An extra YAHTZEE is worth 100 bonus points, unless the YAHTZEE box already holds a zero.",
+              "source": {
+                "page": 1,
+                "query": "One extra YAHTZEE = 100 bonus points"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Zero",
+          "desc": [
+            {
+              "lead": "Forced",
+              "text": "If the last roll fits no empty box, you must enter ZERO in one empty box.",
+              "source": {
+                "page": 2,
+                "query": "you must enter ZERO in one of"
+              }
+            }
+          ]
+        }
+      ]
     },
     "yet": {
       "bggTime": {
@@ -249706,7 +251483,202 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "After three rounds with three players, or four rounds with four or five, the player with the most points wins.",
+            "source": {
+              "page": 5,
+              "query": "After three rounds (in a three-player"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the board in the middle. Give each player one color of discs, three coins, and one renown. Start marriage at the first space and score at 10.",
+            "source": {
+              "page": 4,
+              "query": "Place the board in middle of the table"
+            }
+          },
+          {
+            "lead": "Towns",
+            "text": "In clockwise order each player places a disc on a town. You may not place in the same region as another player's disc.",
+            "source": {
+              "page": 4,
+              "query": "You"
+            }
+          },
+          {
+            "lead": "Round",
+            "text": "Each round has preparation, draft, action, and upkeep. Tricks happen in the action phase.",
+            "source": {
+              "page": 5,
+              "query": "Each round has four phases: preparation, draft, action, and upkeep"
+            }
+          },
+          {
+            "lead": "Draft",
+            "text": "Deal cards, keep two, and pass the rest left. Repeat until every dealt card is kept. Those cards are your hand.",
+            "source": {
+              "page": 5,
+              "query": "From the cards you have been dealt, select two and place them face down in front"
+            }
+          },
+          {
+            "lead": "Trick",
+            "text": "The active-town holder names an empty town and leads a matching color or a royal card. Highest matching value wins. Actions resolve from lowest card upward.",
+            "source": {
+              "page": 5,
+              "query": "The player who has played the card with the highest value in the same colour as"
+            }
+          },
+          {
+            "lead": "Upkeep",
+            "text": "Resolve marriage, battle, church, then claim regions. If no marriage cards remain after upkeep, the game ends.",
+            "source": {
+              "page": 8,
+              "query": "Resolve these four steps in order"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Follow rules, Viking ties, and monasteries change control.",
+            "source": {
+              "page": 5,
+              "query": "The card must match the colour of the"
+            },
+            "bullets": [
+              {
+                "lead": "Lowest acts first",
+                "text": "After the trick, the lowest card acts first, then the next lowest, until every card has acted.",
+                "source": {
+                  "page": 5,
+                  "query": "the player who played the card with the next lowest value takes an action"
+                }
+              },
+              {
+                "lead": "Viking loss",
+                "text": "If any raiders remain, the player with the fewest loses a town. A tie for fewest means each tied player loses a town.",
+                "source": {
+                  "page": 9,
+                  "query": "If two or more players are tied for the fewest Viking raider tokens, each tied player"
+                }
+              },
+              {
+                "lead": "Coin or points",
+                "text": "If you must pay a coin and have none, lose two points instead.",
+                "source": {
+                  "page": 6,
+                  "query": "If you have no coins, instead lose two points"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Lead color",
+          "text": "The leader's card must match the active town's color or be royal. Followers may play any card.",
+          "source": {
+            "page": 5,
+            "query": "You may play"
+          }
+        },
+        {
+          "lead": "Marriage space",
+          "text": "After moving on the marriage track, you cannot share a space. Move down to an empty space or the first space.",
+          "source": {
+            "page": 6,
+            "query": "if your coloured disc is on the same space as another coloured disc, move your disc back down"
+          }
+        },
+        {
+          "lead": "Expand roads",
+          "text": "Five coins can claim an empty neighboring town along a road from one you hold.",
+          "source": {
+            "page": 6,
+            "query": "You may spend five coins to expand into a new town"
+          }
+        },
+        {
+          "lead": "No discard peek",
+          "text": "The shared discard pile stays closed. Players cannot search it.",
+          "source": {
+            "page": 5,
+            "query": "You may not look through the shared discard pile"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Active town",
+          "desc": [
+            {
+              "lead": "Lead",
+              "text": "The marker holder places it on an empty town. That town's color sets the lead.",
+              "source": {
+                "page": 5,
+                "query": "This is the active town"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Royal card",
+          "desc": [
+            {
+              "lead": "Wild",
+              "text": "White royal cards count as the active town's color.",
+              "source": {
+                "page": 5,
+                "query": "Royal (white)"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Renown",
+          "desc": [
+            {
+              "lead": "Spoils",
+              "text": "The player with the most Viking raiders gains a renown, then scores 1 point per renown held.",
+              "source": {
+                "page": 9,
+                "query": "the player with the most Viking raider tokens gains a renown token from the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Monastery",
+          "desc": [
+            {
+              "lead": "Double",
+              "text": "A town with a monastery counts as two towns when flipping claim tokens and claiming regions.",
+              "source": {
+                "page": 9,
+                "query": "If a town has a monastery, it counts as two towns for the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Claim token",
+          "desc": [
+            {
+              "lead": "Majority",
+              "text": "A face-up claim goes to whoever holds the most towns there. A tie leaves the token unmoved.",
+              "source": {
+                "page": 9,
+                "query": "If two or more players are tied for the most towns in a region, the token stays where"
+              }
+            }
+          ]
+        }
+      ]
     },
     "chaos-in-the-old-world": {
       "bggTime": {
@@ -249903,7 +251875,202 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The game is three rounds. The goal is the most cosmic credits after Round 3.",
+            "source": {
+              "page": 1,
+              "query": "The goal of the game is to have the most cosmic"
+            }
+          },
+          {
+            "lead": "First ship",
+            "text": "For Round 1 each player takes a board labeled I and puts the starting cabin on the I square. Mix the other components face down as the Warehouse.",
+            "source": {
+              "page": 2,
+              "query": "Each player takes a space ship"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Everyone builds at once. Grab one face-down component at a time, look at it only above your board, then add it or return it face up.",
+            "source": {
+              "page": 2,
+              "query": "You can only take one at a time"
+            }
+          },
+          {
+            "lead": "Join",
+            "text": "Each new piece must sit on an empty square next to the ship. Matching connectors may join. A simple connector cannot join a double. Smooth sides join nothing.",
+            "source": {
+              "page": 2,
+              "query": "A simple connector cannot join with a double connector"
+            }
+          },
+          {
+            "lead": "Finish",
+            "text": "When you stop building, take the lowest remaining number tile. Those tiles set launch order.",
+            "source": {
+              "page": 4,
+              "query": "To finish your ship, simply take the number"
+            }
+          },
+          {
+            "lead": "Flight",
+            "text": "The first flight uses 8 adventure cards. Hits remove components. Lost pieces cost 1 cosmic credit each at the destination.",
+            "source": {
+              "page": 6,
+              "query": "The test flight shows who built the best ship. It consists of 8 adventure cards"
+            }
+          },
+          {
+            "lead": "Credits",
+            "text": "Keep earned credits face down. After Round 3, add them up. The player with the most credits is the bigger winner.",
+            "source": {
+              "page": 15,
+              "query": "The game ends after Round 3, once all the rewards have been collected and all the"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Engines, cannons, and red goods have placement and storage rules.",
+            "source": {
+              "page": 3,
+              "query": "Double Engine s and C annons"
+            },
+            "bullets": [
+              {
+                "lead": "Face down",
+                "text": "You cannot peek at a face-down component on the table. Turn it up only above your board.",
+                "source": {
+                  "page": 2,
+                  "query": "You can’t turn up a face-down component and look at it on"
+                }
+              },
+              {
+                "lead": "Batteries first",
+                "text": "Double engines and double cannons cannot be used without batteries.",
+                "source": {
+                  "page": 3,
+                  "query": "These components"
+                }
+              },
+              {
+                "lead": "Board III",
+                "text": "The third round uses the Class III board. The IIIa board is only for the optional extra round.",
+                "source": {
+                  "page": 11,
+                  "query": "In Round 3, use board III, not IIIa"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "One hand",
+          "text": "Grab with only one hand. The other hand stays above your ship board.",
+          "source": {
+            "page": 2,
+            "query": "You can only grab with one hand. The other hand has to"
+          }
+        },
+        {
+          "lead": "No moving",
+          "text": "Once a component is added, you cannot move it. You may still adjust only the newest piece before grabbing again.",
+          "source": {
+            "page": 2,
+            "query": "You can’t move a component once it has been added to your"
+          }
+        },
+        {
+          "lead": "Engine rear",
+          "text": "An engine's exhaust must point toward the rear, and nothing may sit on the square behind it.",
+          "source": {
+            "page": 3,
+            "query": "the exhaust pipe must point to the rear of the space ship"
+          }
+        },
+        {
+          "lead": "Cannon front",
+          "text": "Nothing may sit on the square in front of a cannon's barrel.",
+          "source": {
+            "page": 3,
+            "query": "No component can sit on the square in"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Exposed connector",
+          "desc": [
+            {
+              "lead": "Open pipe",
+              "text": "A connector that does not touch another component is exposed. Exposed connectors raise damage risk.",
+              "source": {
+                "page": 4,
+                "query": "Connectors that are not connected, i.e., those not adjacent"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Battery",
+          "desc": [
+            {
+              "lead": "E-cell",
+              "text": "Each E-cell can power one use of a double engine, double cannon, or shield.",
+              "source": {
+                "page": 3,
+                "query": "Each E-cell stores enough energy to power one"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Special hold",
+          "desc": [
+            {
+              "lead": "Red goods",
+              "text": "Hazardous red goods may travel only in special cargo holds.",
+              "source": {
+                "page": 4,
+                "query": "Hazardous materials can only be transported in"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Shield",
+          "desc": [
+            {
+              "lead": "Two sides",
+              "text": "One shield generator protects two sides of the ship, whichever way it faces.",
+              "source": {
+                "page": 4,
+                "query": "One shield generator can protect the ship"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Give up",
+          "desc": [
+            {
+              "lead": "No humans",
+              "text": "In the full game you must give up if no humans remain on the ship. Aliens cannot fly it alone.",
+              "source": {
+                "page": 14,
+                "query": "You have to give up if an adventure card leaves you"
+              }
+            }
+          ]
+        }
+      ]
     },
     "garden-guests": {
       "bggTime": {
@@ -250033,7 +252200,168 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Connect an unbroken path of stones and colonies between your two home sides. The first team to do that wins.",
+            "source": {
+              "page": 1,
+              "query": "The first"
+            }
+          },
+          {
+            "lead": "Silence",
+            "text": "With teammates you may not discuss strategy. The booklet treats a solo player as a one-person team.",
+            "source": {
+              "page": 1,
+              "query": "you are not allowed to communicate strategy and tactics with one another"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the board in the middle. Alternate teams around the table. Each player draws 5 flower cards, except the lone Team C player who draws 7.",
+            "source": {
+              "page": 2,
+              "query": "Place the board on the table in between all of the players"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn take one action: collect flowers, build a colony, lay a path, or pass flowers to a teammate.",
+            "source": {
+              "page": 4,
+              "query": "On your turn you must take one of the following four actions"
+            }
+          },
+          {
+            "lead": "Colony",
+            "text": "Play matching flower cards and place that many guests on the pedestal, then a matching marker. To knock off a rival colony you need at least one more guest.",
+            "source": {
+              "page": 4,
+              "query": "Play one or more Flower"
+            }
+          },
+          {
+            "lead": "Path",
+            "text": "A path may join only two of your colonies. Play a matching card for each space and place a stone. You cannot lay a partial path.",
+            "source": {
+              "page": 5,
+              "query": "Paths may only be laid between two of your own Colonies"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When a team links a home colony on one side to a home colony on the other, that team immediately wins.",
+            "source": {
+              "page": 5,
+              "query": "When one team has formed an unbroken line of Stones and Colonies"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Hand limit, safe colonies, and home tiles are easy to miss.",
+            "source": {
+              "page": 4,
+              "query": "A player cannot have more than 15 Flower cards"
+            },
+            "bullets": [
+              {
+                "lead": "No adding",
+                "text": "A colony's size is fixed when it is built. Later turns cannot grow it.",
+                "source": {
+                  "page": 4,
+                  "query": "Once your Colony is on the board you can never add"
+                }
+              },
+              {
+                "lead": "Hand of 15",
+                "text": "If a draw or pass would put you over 15 cards, discard down to 15 at once.",
+                "source": {
+                  "page": 4,
+                  "query": "they must immediately discard"
+                }
+              },
+              {
+                "lead": "Blocked team",
+                "text": "With three teams, a team that can no longer connect its homes is eliminated and takes no more turns.",
+                "source": {
+                  "page": 7,
+                  "query": "the blocked team is immediately eliminated"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Collection card",
+          "desc": [
+            {
+              "lead": "Draw or pass",
+              "text": "Choose one collection card, draw or pass that many flowers, then flip it to the other side.",
+              "source": {
+                "page": 4,
+                "query": "Choose one of the two Collection cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Wild card",
+          "desc": [
+            {
+              "lead": "Any flower",
+              "text": "Each team deck has 4 wild cards that can stand in for any flower.",
+              "source": {
+                "page": 5,
+                "query": "each Flower deck has 4 wild cards that"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Safe colony",
+          "desc": [
+            {
+              "lead": "Path",
+              "text": "Once a path connects to a colony, remove the marker and all but one guest. That colony cannot be knocked off.",
+              "source": {
+                "page": 4,
+                "query": "That Colony can no longer be cleared off of its Pedestal"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Home colony",
+          "desc": [
+            {
+              "lead": "Always safe",
+              "text": "A home colony needs only one flower card of any kind and one guest. It can never be knocked off.",
+              "source": {
+                "page": 4,
+                "query": "These Home Colonies can never"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Mushroom",
+          "desc": [
+            {
+              "lead": "Blocked",
+              "text": "Mushroom spaces are unplayable. You cannot place stones there.",
+              "source": {
+                "page": 5,
+                "query": "You cannot place Stones on any of the mushroom patches"
+              }
+            }
+          ]
+        }
+      ]
     },
     "gloomhaven": {
       "bggTime": {
@@ -250296,7 +252624,202 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "This is a cooperative game. You win together by defeating every Monster in play, each with its own challenge.",
+            "source": {
+              "page": 5,
+              "query": "Horrified: American Monsters is a cooperative game"
+            }
+          },
+          {
+            "lead": "First game",
+            "text": "The booklet recommends a first game with only 2 Monsters, naming Banshee of the Badlands and the Chupacabra.",
+            "source": {
+              "page": 5,
+              "query": "We recommend Banshee of the BAdlands"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Unfold the board. Set terror to 0. Give each player a random ID, standee, and reference card. Shuffle Monsters, choose which are active, and place their mats by frenzy order.",
+            "source": {
+              "page": 4,
+              "query": "Shuffle the INVESTIGATOR ID TILES face-down"
+            }
+          },
+          {
+            "lead": "Items",
+            "text": "Put the 60 item tokens in the bag. Draw 12 and place each at the location printed on it.",
+            "source": {
+              "page": 4,
+              "query": "Put the 60 ITEM TOKENS into the ITEM BAG and"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Whoever last watched a horror movie starts. On your turn take the Investigator Phase, then the Monster Phase.",
+            "source": {
+              "page": 5,
+              "query": "The player who most recently saw a"
+            }
+          },
+          {
+            "lead": "Actions",
+            "text": "Take up to the number of actions on your ID, in any order, repeating actions if you want. Move, guide, advance, defeat, pick up, and share are the core actions.",
+            "source": {
+              "page": 6,
+              "query": "Take up to the number of actions indicated on your"
+            }
+          },
+          {
+            "lead": "Lose",
+            "text": "You lose at once if terror reaches the skull, or if you must draw a Monster card and the deck is empty.",
+            "source": {
+              "page": 5,
+              "query": "The players lose immediately if any of the following occur"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Challenge order, citizen saves, and frenzy change the hunt.",
+            "source": {
+              "page": 6,
+              "query": "You must complete a Monster’s challenge"
+            },
+            "bullets": [
+              {
+                "lead": "Hospital",
+                "text": "A defeated Investigator leaves the board, raises terror, and returns at the Hospital on that player's next turn.",
+                "source": {
+                  "page": 9,
+                  "query": "they place"
+                }
+              },
+              {
+                "lead": "Prefer Investigators",
+                "text": "If a Monster shares a space with both, it attacks an Investigator rather than a Citizen.",
+                "source": {
+                  "page": 8,
+                  "query": "the Monster will always"
+                }
+              },
+              {
+                "lead": "Stay on Monsters",
+                "text": "You may move into or end a turn on a space with Monsters. Movement is not blocked.",
+                "source": {
+                  "page": 6,
+                  "query": "Monsters do not affect movement. You may"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Challenge first",
+          "text": "Finish a Monster's challenge first. Only then may you take the defeat action.",
+          "source": {
+            "page": 6,
+            "query": "BEFORE you can take the action required"
+          }
+        },
+        {
+          "lead": "Citizens hit",
+          "text": "Citizens have no items, so a hit defeats them at once. Investigators cannot discard items to save a citizen.",
+          "source": {
+            "page": 9,
+            "query": "Investigators cannot discard Items to save Citizens"
+          }
+        },
+        {
+          "lead": "One hit",
+          "text": "One hit is enough to defeat an Investigator unless they discard one item per hit rolled.",
+          "source": {
+            "page": 9,
+            "query": "One hit is sufficient to defeat an"
+          }
+        },
+        {
+          "lead": "Frenzy twice",
+          "text": "If a Monster card shows frenzy, the frenzied Monster moves and attacks, which can make it act twice in one turn.",
+          "source": {
+            "page": 8,
+            "query": "This may result in the same Monster moving"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Terror Level",
+          "desc": [
+            {
+              "lead": "Skull",
+              "text": "Each defeated Investigator or Citizen raises terror by 1. Reaching the skull loses the game.",
+              "source": {
+                "page": 5,
+                "query": "If the Terror Level"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Perk card",
+          "desc": [
+            {
+              "lead": "Citizen reward",
+              "text": "When a Citizen reaches its safe location, remove it and the active player draws a Perk card.",
+              "source": {
+                "page": 6,
+                "query": "The active player removes that Citizen from the board and draws"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Advance",
+          "desc": [
+            {
+              "lead": "Challenge",
+              "text": "At the listed location, spend the listed item to advance that Monster's challenge.",
+              "source": {
+                "page": 6,
+                "query": "At a specific location, use one of your Items to"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Monster Phase",
+          "desc": [
+            {
+              "lead": "Three parts",
+              "text": "Draw 1 Monster card and resolve items, then each Monster's move and attack, then the strike, from top to bottom.",
+              "source": {
+                "page": 8,
+                "query": "resolves the three parts of the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Frenzy marker",
+          "desc": [
+            {
+              "lead": "Lowest first",
+              "text": "Begin with frenzy on the mat whose Frenzy Order is lowest. Events can move it onward.",
+              "source": {
+                "page": 4,
+                "query": "Place the FRENZY MARKER on the Monster mat"
+              }
+            }
+          ]
+        }
+      ]
     },
     "hummingbirds": {
       "bggTime": {
@@ -250386,7 +252909,181 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Collect nectar tokens. When every token of one color is claimed, the game ends. Highest total nectar value wins.",
+            "source": {
+              "page": 1,
+              "query": "Once all nectar tokens of a single color are claimed, the game ends, and the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Assemble the garden base, insert tubes from the outside in, and put matching timers in the tubes. Stack nectar by color. Each player takes two hummingbirds of one color.",
+            "source": {
+              "page": 1,
+              "query": "Assemble the Garden Base by connecting the die-cut pieces"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "Whoever most recently spotted a hummingbird starts. Flip every sand timer at once before the first turn. The booklet suggests reading the rest of the rules before that flip.",
+            "source": {
+              "page": 2,
+              "query": "The player who has seen a hummingbird most recently goes first, and play"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn either claim a flower or check for nectar. Then play continues clockwise.",
+            "source": {
+              "page": 2,
+              "query": "On your turn, you may take one of the following actions"
+            }
+          },
+          {
+            "lead": "Claim",
+            "text": "Put or shift one of your birds onto a flower that nobody occupies.",
+            "source": {
+              "page": 2,
+              "query": "Place or move one of your hummingbirds onto an unoccupied"
+            }
+          },
+          {
+            "lead": "Check",
+            "text": "Choose a flower that holds your hummingbird and check its timer. An empty timer pays a matching nectar token. A running timer costs your lowest nectar token if you have one.",
+            "source": {
+              "page": 2,
+              "query": "Select a flower occupied by one of your hummingbirds and"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Early checks, clocks, and stalling all have table rules.",
+            "source": {
+              "page": 2,
+              "query": "HUMMINGBIRDS MOVE QUICKLY"
+            },
+            "bullets": [
+              {
+                "lead": "Flip first",
+                "text": "Flip all timers together before anyone takes a turn.",
+                "source": {
+                  "page": 2,
+                  "query": "simultaneously flip all sand timers to start the game"
+                }
+              },
+              {
+                "lead": "Running timer",
+                "text": "A still-running timer goes back without being flipped.",
+                "source": {
+                  "page": 2,
+                  "query": "return it without flipping it"
+                }
+              },
+              {
+                "lead": "End trigger",
+                "text": "The game ends as soon as one color of nectar is fully claimed.",
+                "source": {
+                  "page": 2,
+                  "query": "The game ends when all the nectar tokens of a single color have been claimed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "No clocks",
+          "text": "Timing stays with the sand. Outside clocks, phones, and watches are forbidden.",
+          "source": {
+            "page": 2,
+            "query": "players may not use"
+          }
+        },
+        {
+          "lead": "Empty flower",
+          "text": "You may claim only an unoccupied flower.",
+          "source": {
+            "page": 2,
+            "query": "onto an unoccupied"
+          }
+        },
+        {
+          "lead": "Own bird",
+          "text": "Check nectar only on a flower occupied by one of your hummingbirds.",
+          "source": {
+            "page": 2,
+            "query": "occupied by one of your hummingbirds"
+          }
+        },
+        {
+          "lead": "Early check",
+          "text": "If the timer is still running, remove your bird and return your lowest-value nectar token, or just remove the bird if you have none.",
+          "source": {
+            "page": 2,
+            "query": "return your"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Claim a Flower",
+          "desc": [
+            {
+              "lead": "Occupy",
+              "text": "Put one of your hummingbirds on an empty flower. That bird stays until you check.",
+              "source": {
+                "page": 2,
+                "query": "A Claim a Flower: Place or move one of your hummingbirds onto an unoccupied"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Nectar token",
+          "desc": [
+            {
+              "lead": "Color value",
+              "text": "A finished timer pays a token of the same color. Longer timers are worth more points.",
+              "source": {
+                "page": 2,
+                "query": "collect a nectar token of the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Sand timer",
+          "desc": [
+            {
+              "lead": "Flip",
+              "text": "If the timer has run out, remove the bird, flip the timer, return it to the tube, and take nectar.",
+              "source": {
+                "page": 2,
+                "query": "If timer"
+              }
+            }
+          ]
+        },
+        {
+          "term": "No stalling",
+          "desc": [
+            {
+              "lead": "Countdown",
+              "text": "A little hesitation is fine. If a player takes too long, start a 3-second countdown.",
+              "source": {
+                "page": 2,
+                "query": "If a player is taking too long, begin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "inis": {
       "bggTime": {
