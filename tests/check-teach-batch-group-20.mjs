@@ -204,11 +204,11 @@ check("race to the treasure stays cooperative", JSON.stringify(games.enrich["rac
 check("math fluxx kept its mistakes", Array.isArray(games.enrich["math-fluxx"].commonMistakes) && games.enrich["math-fluxx"].commonMistakes.length === 3);
 check("upwords kept its mistakes", Array.isArray(games.enrich.upwords.commonMistakes) && games.enrich.upwords.commonMistakes.length === 5);
 check("bugs kept its mistakes", !!(games.enrich["bugs-in-the-kitchen"].commonMistakes && games.enrich["bugs-in-the-kitchen"].commonMistakes.bullets));
-check("catan dice was not filled", !games.enrich["catan-dice-game"].teachingScript);
+check("catan dice now has a teaching script", !!games.enrich["catan-dice-game"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 147", sw.includes('var VERSION = "2026.11.21.147";'));
-check("no stale 146", !sw.includes("2026.11.21.146"));
+check("version 148", sw.includes('var VERSION = "2026.11.21.148";'));
+check("no stale 147", !sw.includes("2026.11.21.147"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
