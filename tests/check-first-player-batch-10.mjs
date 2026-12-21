@@ -18,6 +18,7 @@ function check(name, ok) {
 const added = [
   "tainted-grail-the-fall-of-avalon",
   "tapple",
+  "thats-not-a-hat-pop-culture",
   "the-7th-citadel",
   "the-7th-continent",
   "the-ancient-world-second-edition",
@@ -63,7 +64,6 @@ const skipped = [
   "taco-cat-goat-cheese-pizza",
   "tag-team-arthurs-legacy",
   "take-5",
-  "thats-not-a-hat-pop-culture",
   "the-chameleon",
   "the-mind",
   "the-number",

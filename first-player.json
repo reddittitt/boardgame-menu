@@ -2345,6 +2345,12 @@
     "query": "Choose a starting player",
     "from": "index"
   },
+  "thats-not-a-hat-pop-culture": {
+    "text": "Whoever most recently received a gift opens the game.",
+    "page": 3,
+    "query": "last received a gift",
+    "from": "index"
+  },
   "thats-pretty-clever": {
     "text": "Randomly choose a starting player, who picks up the 6 dice.",
     "page": 1,
