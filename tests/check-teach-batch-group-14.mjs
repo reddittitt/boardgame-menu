@@ -83,7 +83,7 @@ function occurrences(text, query) {
 }
 
 function words(value) {
-  return String(value || "").toLowerCase().replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+  return String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
 }
 
 function copiedSentence(text, query) {
