@@ -187,7 +187,7 @@ check("scythia teach skips the solo chieftain", !JSON.stringify(games.enrich["ra
 check("pillars says points", JSON.stringify(games.enrich["the-pillars-of-the-earth"].teachingScript).includes("point"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 129", sw.includes('var VERSION = "2026.11.21.153";'));
+check("version 129", sw.includes('var VERSION = "2026.11.21.154";'));
 check("no stale 128", !sw.includes("2026.11.21.128"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
