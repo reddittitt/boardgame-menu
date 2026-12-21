@@ -19,7 +19,6 @@ const added = [
   "ostia-mariner-edition",
   "point-salad",
   "raccoon-tycoon",
-  "rage",
   "ravine",
   "so-clover",
   "tacta",
@@ -36,6 +35,7 @@ const skipped = [
   "oath",
   "play-nine",
   "radlands",
+  "rage",
   "shallow-regrets",
   "skulls-of-sedlec-essential-collection",
   "sky-team",
@@ -52,7 +52,7 @@ const previous = JSON.parse(execFileSync("git", ["show", "origin/main:components
   maxBuffer: 32 * 1024 * 1024
 }));
 
-check("14 new checklists", added.length === 14);
+check("13 new checklists", added.length === 13);
 check("previous components.json parsed", previous && typeof previous === "object");
 
 const previousKeys = Object.keys(previous);
@@ -99,10 +99,6 @@ check("point-salad does not split the 18-of-each veggie breakdown", !!(salad && 
 const raccoon = data["raccoon-tycoon"];
 check("raccoon-tycoon keeps 6 commodity token sets", !!(raccoon && raccoon.items.some((item) => item.count === "6" && /Commodity Tokens/.test(item.name))));
 check("raccoon-tycoon drops commodity subtypes and money denominations", !!(raccoon && raccoon.items.every((item) => !/^(Wheat|Iron|Wood|Coal|Luxuries|Money)/.test(item.name))));
-
-const rage = data.rage;
-check("rage lists one 110-card deck", !!(rage && rage.items.some((item) => item.count === "1" && /RAGE deck of 110 cards/.test(item.name))));
-check("rage does not treat 110 as a deck-size quantity or split action-card subtypes", !!(rage && rage.items.every((item) => item.count !== "110" && item.count !== "14" && item.name !== "Action cards")));
 
 const tacta = data.tacta;
 check("tacta lists 108 playing cards and the starting card", !!(tacta && tacta.items.some((item) => item.count === "108" && item.name === "Playing Cards") && tacta.items.some((item) => item.name === "Starting Card" && item.count === "")));

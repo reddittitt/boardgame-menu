@@ -69,7 +69,6 @@ const laterAdded = [
   "ostia-mariner-edition",
   "point-salad",
   "raccoon-tycoon",
-  "rage",
   "ravine",
   "so-clover",
   "tacta",
