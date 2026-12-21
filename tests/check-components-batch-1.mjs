@@ -78,7 +78,27 @@ const laterAdded = [
   "trio",
   "unicorn-glitterluck-cloud-stacking",
   "vegetable-stock",
-  "welcome-to-the-moon"
+  "welcome-to-the-moon",
+  "1812-the-invasion-of-canada",
+  "a-fake-artist-goes-to-new-york",
+  "age-of-war",
+  "air-land-and-sea-critters-at-war",
+  "alibis",
+  "almoravid-reconquista-and-riposte-in-spain-1085-1086",
+  "archaeology-the-new-expedition",
+  "atlantis-rising-second-edition",
+  "bamboleo",
+  "bandu",
+  "banish-the-snakes-a-game-of-st-patrick-in-ireland",
+  "blink",
+  "blokus-trigon",
+  "boonlake",
+  "brian-boru-high-king-of-ireland",
+  "bus",
+  "calavera",
+  "carcassonne-the-city",
+  "carpe-diem",
+  "cloud-city"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -133,7 +153,7 @@ check("air-land-and-sea keeps named counted components", !!(als && als.items.som
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 153", sw.includes('var VERSION = "2026.11.21.156";'));
+check("version 153", sw.includes('var VERSION = "2026.11.21.157";'));
 check("no stale 152", !sw.includes("2026.11.21.152"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
