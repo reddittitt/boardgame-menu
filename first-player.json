@@ -2291,10 +2291,22 @@
     "query": "lowest value on either of their outermost cards starts",
     "from": "index"
   },
+  "tainted-grail-the-fall-of-avalon": {
+    "text": "Players act in whatever order they agree on; if they cannot settle it, the Character with the lowest number opens.",
+    "page": 8,
+    "query": "lowest Character Number goes",
+    "from": "index"
+  },
   "tang-garden": {
     "text": "Select the first player randomly.",
     "page": 2,
     "query": "select the first player randomly",
+    "from": "index"
+  },
+  "tapple": {
+    "text": "Whoever has a middle initial nearest A opens, and turns then move clockwise.",
+    "page": 3,
+    "query": "middle initial closest",
     "from": "index"
   },
   "targi": {
@@ -2333,11 +2345,41 @@
     "query": "Choose a starting player",
     "from": "index"
   },
+  "thats-not-a-hat-pop-culture": {
+    "text": "Whoever most recently received a gift opens the game.",
+    "page": 3,
+    "query": "last received a gift",
+    "from": "index"
+  },
   "thats-pretty-clever": {
     "text": "Randomly choose a starting player, who picks up the 6 dice.",
     "page": 1,
     "query": "Randomly choose a starting player, who picks up the 6 dice.",
     "from": "rules"
+  },
+  "the-7th-citadel": {
+    "text": "Each turn the group names an active player; if they cannot agree, the seat left of the last active player takes over.",
+    "page": 10,
+    "query": "collectively chosen to be the",
+    "from": "index"
+  },
+  "the-7th-continent": {
+    "text": "The table jointly names an active player each turn, falling back to the person left of the previous active player.",
+    "page": 10,
+    "query": "collectively chosen to be the",
+    "from": "index"
+  },
+  "the-ancient-world-second-edition": {
+    "text": "Give the first-player token to whoever most recently won, or pick at random if the table prefers.",
+    "page": 2,
+    "query": "most recently won a game",
+    "from": "index"
+  },
+  "the-castles-of-burgundy": {
+    "text": "Roll dice to pick a start player, who then receives the white die.",
+    "page": 3,
+    "query": "Determine a start player by rolling dice",
+    "from": "index"
   },
   "the-crew-journey-to-the-ends-of-the-earth": {
     "text": "Whoever holds the 4 helicopter is Guide and leads the first trick.",
@@ -2369,6 +2411,30 @@
     "query": "The non-dealer leads on the first trick",
     "from": "index"
   },
+  "the-fuzzies": {
+    "text": "The table chooses who opens; one suggested method is whoever has the most fuzz on their clothes.",
+    "page": 8,
+    "query": "Elegid al jugador inicial",
+    "from": "index"
+  },
+  "the-gallerist": {
+    "text": "Pick a start player at random and hand them the Starting Player marker.",
+    "page": 3,
+    "query": "Choose a start Player at random",
+    "from": "index"
+  },
+  "the-grizzled": {
+    "text": "The hairiest player receives the Mission Leader token and leads the opening mission.",
+    "page": 3,
+    "query": "given to the hairiest player",
+    "from": "index"
+  },
+  "the-loop": {
+    "text": "After setup, randomly decide which player takes the opening turn.",
+    "page": 4,
+    "query": "randomly determine which player will go first",
+    "from": "index"
+  },
   "the-lord-of-the-rings-duel-for-middle-earth": {
     "text": "The player representing Sauron takes the opening turn.",
     "page": 3,
@@ -2381,10 +2447,40 @@
     "query": "Determine First Player: Select a first player",
     "from": "index"
   },
+  "the-lord-of-the-rings-the-confrontation": {
+    "text": "Sauron opens, and the two players then alternate turns.",
+    "page": 5,
+    "query": "Sauron takes the first turn",
+    "from": "index"
+  },
+  "the-lost-expedition": {
+    "text": "The group chooses who goes first and gives that player the expedition leader token.",
+    "page": 8,
+    "query": "give them the expedition leader token",
+    "from": "index"
+  },
+  "the-magnificent": {
+    "text": "Roll dice to choose a random starting player.",
+    "page": 2,
+    "query": "Determine a random starting",
+    "from": "index"
+  },
+  "the-networks-primetime": {
+    "text": "Whoever most recently watched a show takes the first-player token.",
+    "page": 2,
+    "query": "most recently watched a",
+    "from": "index"
+  },
   "the-old-kings-crown": {
     "text": "Seat players from oldest to youngest on the Order Track, and the first seat takes the Active Player Marker.",
     "page": 7,
     "query": "oldest person first and then descending in age",
+    "from": "index"
+  },
+  "the-pillars-of-the-earth": {
+    "text": "Whoever last visited a cathedral opens and places the Nave.",
+    "page": 3,
+    "query": "last person to visit a cathedral",
     "from": "index"
   },
   "the-quacks-of-quedlinburg": {
@@ -2393,10 +2489,40 @@
     "query": "The last person to cook something goes first",
     "from": "index"
   },
+  "the-resistance": {
+    "text": "Randomly pick a Leader, who receives the Leader card and begins.",
+    "page": 1,
+    "query": "Randomly select a Leader",
+    "from": "index"
+  },
+  "the-resistance-avalon": {
+    "text": "Randomly pick a Leader, who receives the Leader token and begins.",
+    "page": 2,
+    "query": "Randomly select a Leader",
+    "from": "index"
+  },
+  "the-thing-the-boardgame": {
+    "text": "Whoever most recently watched The Thing becomes the first player and takes the Leader Sheet.",
+    "page": 5,
+    "query": "most recently watched The Thing",
+    "from": "index"
+  },
   "the-two-towers-trick-taking-game": {
     "text": "Whoever holds the White Tower plays as Aragorn and leads the opening trick.",
     "page": 6,
     "query": "Aragorn leads the first trick",
+    "from": "index"
+  },
+  "things-in-rings": {
+    "text": "The Finder seated left of the Knower takes the opening turn.",
+    "page": 2,
+    "query": "left of the Knower goes first",
+    "from": "index"
+  },
+  "through-the-desert": {
+    "text": "The youngest player is named starting player, and play proceeds clockwise.",
+    "page": 1,
+    "query": "youngest player is nominated",
     "from": "index"
   },
   "thunder-road-ignition": {
@@ -2423,6 +2549,12 @@
     "query": "Randomly determine the First player",
     "from": "index"
   },
+  "tichu": {
+    "text": "Whoever holds the Mah Jong opens the hand.",
+    "page": 2,
+    "query": "holder of the Mah Jong",
+    "from": "index"
+  },
   "ticket-to-ride": {
     "text": "The most experienced traveler takes the opening turn.",
     "page": 2,
@@ -2439,6 +2571,36 @@
     "text": "The youngest player takes the opening turn.",
     "page": 1,
     "query": "The youngest player goes first",
+    "from": "index"
+  },
+  "ticket-to-ride-london": {
+    "text": "The youngest player starts, then turns proceed clockwise.",
+    "page": 2,
+    "query": "Starting with the youngest player",
+    "from": "index"
+  },
+  "tigris-and-euphrates": {
+    "text": "Mix the unification tiles face down and draw one to pick a starting player at random.",
+    "page": 4,
+    "query": "Choose a starting player at random",
+    "from": "index"
+  },
+  "times-up-title-recall": {
+    "text": "Choose a starting team to hold the Deck, and the next team clockwise keeps the timer.",
+    "page": 2,
+    "query": "Choose a starting team to take the Deck",
+    "from": "index"
+  },
+  "tinderblox": {
+    "text": "Whoever most recently went camping opens, then play continues clockwise.",
+    "page": 1,
+    "query": "camping goes first",
+    "from": "index"
+  },
+  "tiny-epic-western": {
+    "text": "Give the Dealer Token to whoever most recently saw a horse, or choose at random.",
+    "page": 4,
+    "query": "most recently seen a horse",
     "from": "index"
   },
   "tiny-towns": {
@@ -2477,6 +2639,24 @@
     "query": "The player who ate avocado",
     "from": "index"
   },
+  "trismegistus-the-ultimate-formula": {
+    "text": "Pick the starting player at random, or by choosing the most experienced person at the table.",
+    "page": 4,
+    "query": "Determine the starting player randomly",
+    "from": "index"
+  },
+  "tsuro": {
+    "text": "The oldest player takes the opening turn.",
+    "page": 1,
+    "query": "oldest player takes the first turn",
+    "from": "index"
+  },
+  "twice-as-clever": {
+    "text": "Randomly choose who starts; that player picks up the six dice.",
+    "page": 1,
+    "query": "starting player, who picks up the 6",
+    "from": "index"
+  },
   "tybor-the-builder": {
     "text": "Randomly determine a player to get the First Player card.",
     "page": 2,
@@ -2501,6 +2681,12 @@
     "query": "The younger player places their hero in the 1 space",
     "from": "index"
   },
+  "upwords": {
+    "text": "Each player draws a tile; whoever is closest to A plays first, then turns go left.",
+    "page": 1,
+    "query": "tile nearest to the letter",
+    "from": "index"
+  },
   "valley-of-the-kings": {
     "text": "DETERMINE STARTING PLAYER Select a starting player at random.",
     "page": 3,
@@ -2517,6 +2703,18 @@
     "text": "Choose the First Player randomly.",
     "page": 4,
     "query": "Choose the First Player randomly",
+    "from": "index"
+  },
+  "vivid-memories": {
+    "text": "Give the start marker to whoever recalls the earliest positive memory, or pick at random.",
+    "page": 2,
+    "query": "earliest positive memory",
+    "from": "index"
+  },
+  "votes-for-women": {
+    "text": "In each Operations round the Suffragist player acts first, then the Opposition player.",
+    "page": 7,
+    "query": "first the Suffragist player",
     "from": "index"
   },
   "wandering-towers": {
@@ -2537,10 +2735,40 @@
     "query": "Randomly decide on a first player",
     "from": "index"
   },
+  "werewords": {
+    "text": "The Mayor opens by starting the app; on a first game, redeal until someone is dealt the Mayor card.",
+    "page": 4,
+    "query": "To start the game, the Mayor",
+    "from": "index"
+  },
+  "western-legends": {
+    "text": "Whoever currently holds the most Wanted points receives the opening token; ties or a Wanted-free table use another method.",
+    "page": 4,
+    "query": "most Wanted player takes the first player token",
+    "from": "index"
+  },
   "whale-riders": {
     "text": "Randomly select the starting player.",
     "page": 2,
     "query": "Randomly select the starting player",
+    "from": "index"
+  },
+  "wild-space": {
+    "text": "The person who last saw an animal takes the opening turn.",
+    "page": 4,
+    "query": "most recently saw an Animal",
+    "from": "index"
+  },
+  "wilmots-warehouse": {
+    "text": "The most enthusiastic worker serves as Monday's first Shift Supervisor.",
+    "page": 10,
+    "query": "most enthusiastic worker is",
+    "from": "index"
+  },
+  "windmill-valley": {
+    "text": "The last person who bought flowers becomes the starting player, and turns proceed clockwise.",
+    "page": 5,
+    "query": "last person that bought flowers",
     "from": "index"
   },
   "wingspan": {
@@ -2567,10 +2795,34 @@
     "query": "Determine the first player in any way",
     "from": "index"
   },
+  "word-on-the-street": {
+    "text": "Decide which team takes the opening turn, then the teams alternate.",
+    "page": 1,
+    "query": "Determine which team will take the first turn",
+    "from": "index"
+  },
+  "worlds-fair-1893": {
+    "text": "Randomly determine a start player and give start bonus cards in clockwise turn order.",
+    "page": 3,
+    "query": "Determine a start player randomly",
+    "from": "index"
+  },
   "wyrmspan": {
     "text": "Randomly give a player the start player marker",
     "page": 2,
     "query": "Randomly give a player the start player marker",
+    "from": "index"
+  },
+  "yahtzee": {
+    "text": "Roll a die to decide who starts, then play continues clockwise.",
+    "page": 1,
+    "query": "a die to see who starts",
+    "from": "index"
+  },
+  "zooloretto": {
+    "text": "The players agree on who will be the start player.",
+    "page": 3,
+    "query": "players agree on a start player",
     "from": "index"
   }
 }
