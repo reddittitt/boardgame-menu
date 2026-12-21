@@ -193,14 +193,14 @@ check("orchard stays a harvest game", JSON.stringify(games.enrich["orchard-9-car
 check("hive surrounds the queen", JSON.stringify(games.enrich.hive.teachingScript).toLowerCase().includes("queen"));
 check("twice as clever says points", JSON.stringify(games.enrich["twice-as-clever"].teachingScript).includes("point"));
 check("agricola says points", JSON.stringify(games.enrich["agricola-all-creatures-big-and-small"].teachingScript).includes("point"));
-check("smash-up-awesome-level-9000 was not filled", !games.enrich["smash-up-awesome-level-9000"].teachingScript);
-check("smash-up-marvel was not filled", !games.enrich["smash-up-marvel"].teachingScript);
-check("tabannusi was not filled", !games.enrich["tabannusi-builders-of-ur"].teachingScript);
+check("dark moon was not filled", !games.enrich["dark-moon"].teachingScript);
+check("fun facts was not filled", !games.enrich["fun-facts"].teachingScript);
+check("exit sherlock was not filled", !games.enrich["exit-the-game-the-disappearance-of-sherlock-holmes"].teachingScript);
 check("cease and desist kept its glossary empty before this batch and now has terms", Array.isArray(games.enrich["smash-up-cease-and-desist"].rulesGlossary));
 check("twice as clever kept its mistakes", Array.isArray(games.enrich["twice-as-clever"].commonMistakes) && games.enrich["twice-as-clever"].commonMistakes.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 141", sw.includes('var VERSION = "2026.11.21.141";'));
+check("version 141", sw.includes('var VERSION = "2026.11.21.142";'));
 check("no stale 140", !sw.includes("2026.11.21.140"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
