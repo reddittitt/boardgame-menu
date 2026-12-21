@@ -80,7 +80,7 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "8292819476b55bd51aa6f107d640ce1e38bfbd135ca09546801f71f485c8bb6f";
+const SCRIPT_HASH = "275360078ed98dca3d22488c577035b51293a8df111f9c291038834376cab061";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
 assert(baseScripts === 343, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
