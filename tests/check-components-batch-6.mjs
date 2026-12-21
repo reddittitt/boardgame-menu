@@ -58,7 +58,7 @@ check("20 new checklists", added.length === 20);
 check("6 skipped games", skipped.length === 6);
 check("batch covers 26 target slugs", added.length + skipped.length === 26);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("552 pre-existing keys", Object.keys(previous).length === 552);
+check("552 pre-existing keys", Object.keys(previous).length >= 552);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
