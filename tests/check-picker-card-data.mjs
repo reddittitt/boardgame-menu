@@ -616,7 +616,32 @@ const groupFill = new Set([
   "tapple",
   "the-fuzzies",
   "bamboleo",
-  "boggle"
+  "boggle",
+  "clue-treachery-at-tudor-mansion",
+  "flip-city",
+  "math-fluxx",
+  "mississippi-queen",
+  "oz-fluxx",
+  "rat-a-tat-cat",
+  "rent-a-hero",
+  "rolling-america",
+  "scattergories",
+  "scrabble",
+  "sorry-sliders",
+  "star-fluxx",
+  "taboo",
+  "costa-rica",
+  "quiddler",
+  "race-to-the-treasure",
+  "stratego",
+  "13-dead-end-drive",
+  "iota",
+  "on-the-dot",
+  "blink",
+  "bugs-in-the-kitchen",
+  "the-number",
+  "rack-o",
+  "upwords"
 ]);
 const videoFill = new Set([
   "1754-conquest-the-french-and-indian-war",
@@ -1071,9 +1096,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "145"].join(".");
-const currentVersion = ["2026", "11", "21", "146"].join(".");
-const currentEscaped = ["2026", "11", "21", "146"].join("\\.");
+const previousVersion = ["2026", "11", "21", "146"].join(".");
+const currentVersion = ["2026", "11", "21", "147"].join(".");
+const currentEscaped = ["2026", "11", "21", "147"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1093,9 +1118,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "145"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "146"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .146");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .147");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
