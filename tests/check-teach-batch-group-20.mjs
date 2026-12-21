@@ -207,7 +207,7 @@ check("bugs kept its mistakes", !!(games.enrich["bugs-in-the-kitchen"].commonMis
 check("catan dice now has a teaching script", !!games.enrich["catan-dice-game"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.155";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.156";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

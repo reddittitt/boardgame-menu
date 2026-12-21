@@ -893,10 +893,28 @@
     "query": "The sniper takes the first turn",
     "from": "index"
   },
+  "so-clover": {
+    "text": "Pick who will serve as the first Spectator during Resolution.",
+    "page": 4,
+    "query": "choose the first player to be the Spectator",
+    "from": "index"
+  },
+  "soar": {
+    "text": "Whoever last spotted a shooting star takes the opening turn.",
+    "page": 3,
+    "query": "most recently saw a shooting star goes first",
+    "from": "index"
+  },
   "sol-last-days-of-a-star": {
     "text": "Whoever has been closest to the Sun most recently is the first player!",
     "page": 5,
     "query": "been closest to the Sun most recently",
+    "from": "index"
+  },
+  "splendor": {
+    "text": "The youngest player receives the First Player marker.",
+    "page": 2,
+    "query": "The youngest player takes the First Player marker",
     "from": "index"
   },
   "splendor-duel": {
@@ -917,16 +935,34 @@
     "query": "Choose or randomly select the player who",
     "from": "index"
   },
+  "survive-the-island": {
+    "text": "Whoever last came home safely from an island is named first player.",
+    "page": 2,
+    "query": "returned safe and sound from an island",
+    "from": "index"
+  },
   "tabannusi-builders-of-ur": {
     "text": "Determine the starting player, who immediately takes the Starting Player token, keeping it until the end of the game.",
     "page": 8,
     "query": "determine the starting player, who immediately takes",
     "from": "index"
   },
+  "tacta": {
+    "text": "Whoever shows the lowest number on an outer card opens play, and a tie goes to the lowest combined outer values.",
+    "page": 3,
+    "query": "lowest value on either of their outermost cards starts",
+    "from": "index"
+  },
   "tang-garden": {
     "text": "Select the first player randomly.",
     "page": 2,
     "query": "select the first player randomly",
+    "from": "index"
+  },
+  "targi": {
+    "text": "Whoever last ate dates takes the starting token and opens; if nobody has, the blue player starts.",
+    "page": 2,
+    "query": "The player who was the last to eat dates",
     "from": "index"
   },
   "tekhenu-obelisk-of-the-sun": {
@@ -965,10 +1001,82 @@
     "query": "Randomly choose a starting player, who picks up the 6 dice.",
     "from": "rules"
   },
+  "the-crew-journey-to-the-ends-of-the-earth": {
+    "text": "Whoever holds the 4 helicopter is Guide and leads the first trick.",
+    "page": 8,
+    "query": "Wer den 4er-Heli hat",
+    "from": "index"
+  },
+  "the-crew-mission-deep-sea": {
+    "text": "Whoever holds the submarine 4 is captain for the mission and opens the first trick.",
+    "page": 9,
+    "query": "submarine card with a value of four",
+    "from": "index"
+  },
+  "the-crew-the-quest-for-planet-nine": {
+    "text": "Whoever holds the 4 rocket is commander and starts the first trick.",
+    "page": 10,
+    "query": "The commander always starts the first trick",
+    "from": "index"
+  },
+  "the-fellowship-of-the-ring-trick-taking-game": {
+    "text": "Whoever is dealt the One Ring plays as Frodo and leads the opening trick.",
+    "page": 6,
+    "query": "Frodo leads the first trick",
+    "from": "index"
+  },
+  "the-fox-in-the-forest": {
+    "text": "After a random first-round dealer is chosen, the other player leads the opening trick.",
+    "page": 4,
+    "query": "The non-dealer leads on the first trick",
+    "from": "index"
+  },
+  "the-lord-of-the-rings-duel-for-middle-earth": {
+    "text": "The player representing Sauron takes the opening turn.",
+    "page": 3,
+    "query": "The Sauron player begins the game",
+    "from": "index"
+  },
   "the-lord-of-the-rings-the-card-game": {
     "text": "Determine First Player: Select a first player.",
     "page": 6,
     "query": "Determine First Player: Select a first player",
+    "from": "index"
+  },
+  "the-old-kings-crown": {
+    "text": "Seat players from oldest to youngest on the Order Track, and the first seat takes the Active Player Marker.",
+    "page": 7,
+    "query": "oldest person first and then descending in age",
+    "from": "index"
+  },
+  "the-quacks-of-quedlinburg": {
+    "text": "Whoever last cooked a meal takes the opening turn.",
+    "page": 2,
+    "query": "The last person to cook something goes first",
+    "from": "index"
+  },
+  "the-two-towers-trick-taking-game": {
+    "text": "Whoever holds the White Tower plays as Aragorn and leads the opening trick.",
+    "page": 6,
+    "query": "Aragorn leads the first trick",
+    "from": "index"
+  },
+  "thunder-road-ignition": {
+    "text": "The youngest player takes the first turn and receives the first-player marker.",
+    "page": 3,
+    "query": "The youngest player goes first",
+    "from": "index"
+  },
+  "thunder-road-vendetta": {
+    "text": "Everyone rolls movement dice, and the lowest total starts the first round.",
+    "page": 4,
+    "query": "LOWEST total becomes the FIRST PLAYER",
+    "from": "index"
+  },
+  "thunder-road-vendetta-maximum-chrome": {
+    "text": "Everyone rolls movement dice, and the lowest total starts the first round.",
+    "page": 4,
+    "query": "LOWEST total becomes the FIRST PLAYER",
     "from": "index"
   },
   "tianxia": {
@@ -977,10 +1085,22 @@
     "query": "Randomly determine the First player",
     "from": "index"
   },
+  "ticket-to-ride": {
+    "text": "The most experienced traveler takes the opening turn.",
+    "page": 2,
+    "query": "most experienced traveler goes first",
+    "from": "index"
+  },
   "ticket-to-ride-europe": {
     "text": "Determine the first player by a method of your choosing.",
     "page": 3,
     "query": "Determine the first player by a method",
+    "from": "index"
+  },
+  "ticket-to-ride-first-journey-u-s": {
+    "text": "The youngest player takes the opening turn.",
+    "page": 1,
+    "query": "The youngest player goes first",
     "from": "index"
   },
   "tiny-towns": {
@@ -1013,6 +1133,12 @@
     "query": "took out the trash is the first",
     "from": "index"
   },
+  "trio": {
+    "text": "Whoever most recently ate avocado takes the opening turn.",
+    "page": 2,
+    "query": "The player who ate avocado",
+    "from": "index"
+  },
   "tybor-the-builder": {
     "text": "Randomly determine a player to get the First Player card.",
     "page": 2,
@@ -1025,16 +1151,46 @@
     "query": "Give the Starting Player Marker to the",
     "from": "index"
   },
+  "unicorn-glitterluck-cloud-stacking": {
+    "text": "Whoever last flew over the clouds is starting player and rolls first.",
+    "page": 3,
+    "query": "Wer zuletzt in einem Flugzeug über die Wolken gefl ogen ist",
+    "from": "index"
+  },
+  "unmatched": {
+    "text": "The younger player places their hero on space 1 and takes the opening turn.",
+    "page": 4,
+    "query": "The younger player places their hero in the 1 space",
+    "from": "index"
+  },
   "valley-of-the-kings": {
     "text": "DETERMINE STARTING PLAYER Select a starting player at random.",
     "page": 3,
     "query": "DETERMINE STARTING PLAYER Select a starting player",
     "from": "index"
   },
+  "vegetable-stock": {
+    "text": "Whoever most recently ate a vegetable is the First Player.",
+    "page": 1,
+    "query": "most recently ate a vegetable will be the First Player",
+    "from": "index"
+  },
   "viral": {
     "text": "Choose the First Player randomly.",
     "page": 4,
     "query": "Choose the First Player randomly",
+    "from": "index"
+  },
+  "wandering-towers": {
+    "text": "Pick a starting player, who places the raven-shield token in front of them.",
+    "page": 3,
+    "query": "Choose a starting player, who places the starting player token",
+    "from": "index"
+  },
+  "watergate": {
+    "text": "The player who currently holds the initiative plays the first card of the round.",
+    "page": 5,
+    "query": "Starting with the player who has the initiative",
     "from": "index"
   },
   "wayfarers-of-the-south-tigris": {
