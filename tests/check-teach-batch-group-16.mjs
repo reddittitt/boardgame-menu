@@ -195,11 +195,11 @@ check("exit sherlock stays spoiler free", !JSON.stringify(games.enrich["exit-the
 check("unlock stays spoiler free", !JSON.stringify(games.enrich["unlock-mystery-adventures-the-house-on-the-hill"].teachingScript).toLowerCase().includes("solution"));
 check("sherlock kept its mistakes", Array.isArray(games.enrich["exit-the-game-the-disappearance-of-sherlock-holmes"].commonMistakes) && games.enrich["exit-the-game-the-disappearance-of-sherlock-holmes"].commonMistakes.length === 3);
 check("take 5 kept its mistakes", Array.isArray(games.enrich["take-5"].commonMistakes) && games.enrich["take-5"].commonMistakes.length === 4);
-check("mountain goats was not filled", !games.enrich["mountain-goats"].teachingScript);
+check("mountain goats now has a teaching script", !!games.enrich["mountain-goats"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 143", sw.includes('var VERSION = "2026.11.21.143";'));
-check("no stale 142", !sw.includes("2026.11.21.142"));
+check("version 144", sw.includes('var VERSION = "2026.11.21.144";'));
+check("no stale 143", !sw.includes("2026.11.21.143"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
