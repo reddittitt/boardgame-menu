@@ -171,7 +171,7 @@ check("times up scores points", JSON.stringify(games.enrich["times-up-title-reca
 check("el grande did not teach the short game as standard", !JSON.stringify(games.enrich["el-grande"].commonMistakes).includes("Short game"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 127", sw.includes('var VERSION = "2026.11.21.165";'));
+check("version 127", sw.includes('var VERSION = "2026.11.21.166";'));
 check("no stale 126", !sw.includes("2026.11.21.126"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 

@@ -223,7 +223,7 @@ check("isle of skye kept its glossary", Array.isArray(games.enrich["isle-of-skye
 check("clever cubed says points", JSON.stringify(games.enrich["clever-cubed"].teachingScript).includes("point"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 140", sw.includes('var VERSION = "2026.11.21.165";'));
+check("version 140", sw.includes('var VERSION = "2026.11.21.166";'));
 check("no stale 139", !sw.includes("2026.11.21.139"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

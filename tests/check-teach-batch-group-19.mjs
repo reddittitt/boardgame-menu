@@ -213,7 +213,7 @@ check("mycelia kept its glossary", Array.isArray(games.enrich.mycelia.rulesGloss
 check("clue tudor now has a teaching script", !!games.enrich["clue-treachery-at-tudor-mansion"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 146", sw.includes('var VERSION = "2026.11.21.165";'));
+check("version 146", sw.includes('var VERSION = "2026.11.21.166";'));
 check("no stale 145", !sw.includes("2026.11.21.145"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
