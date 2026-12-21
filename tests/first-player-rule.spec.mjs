@@ -40,8 +40,8 @@ test("a sourced game shows its first player line and rulebook chip", async funct
 });
 
 test("a game with no sourced rule shows nothing", async function ({ page }) {
-  await page.goto("/game/patchwork/");
-  await expect(page.locator("h2.title")).toHaveText("Patchwork");
+  await page.goto("/game/hive-pocket/");
+  await expect(page.locator("h2.title")).toHaveText("Hive Pocket");
   await expect(page.locator("#first-player-rule")).toHaveCount(0);
   await expect(page.locator("#first-player-slot")).toBeEmpty();
 });

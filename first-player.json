@@ -491,6 +491,12 @@
     "query": "Sunrise order for the first",
     "from": "index"
   },
+  "heat-pedal-to-the-metal": {
+    "text": "Cars are placed at random on the starting grid, which sets who acts first in round one.",
+    "page": 3,
+    "query": "player order for the first round",
+    "from": "index"
+  },
   "hypothetically": {
     "text": "Choose a starting player by any method, or by the most recent person to have seen a chicken.",
     "page": 2,
@@ -503,16 +509,46 @@
     "query": "Pick a starting player",
     "from": "index"
   },
+  "just-one": {
+    "text": "Pick someone at random to be the opening active player.",
+    "page": 1,
+    "query": "Randomly choose a player to be the first active player",
+    "from": "index"
+  },
   "kanagawa": {
     "text": "Choose the first player however you like.",
     "page": 7,
     "query": "Choose the first player however you like",
     "from": "index"
   },
+  "kinfire-delve-vainglorys-grotto": {
+    "text": "Choose who opens; the rules suggest whoever last attended a play, then continue clockwise.",
+    "page": 6,
+    "query": "Choose a player to go first",
+    "from": "index"
+  },
+  "kingdomino": {
+    "text": "Draw the king meeples one by one; the first king pulled selects a domino first.",
+    "page": 2,
+    "query": "The first king meeple to be pulled indicates which player can select first",
+    "from": "index"
+  },
+  "lost-cities": {
+    "text": "The older of the two players takes the opening turn.",
+    "page": 2,
+    "query": "The oldest player begins",
+    "from": "index"
+  },
   "machi-koro-legacy": {
     "text": "Determine the first player by having each player roll two dice; the player who rolls the highest number is the first player.",
     "page": 6,
     "query": "determine the first player by having each",
+    "from": "index"
+  },
+  "magical-athlete": {
+    "text": "Everyone rolls a die, and the highest result drafts a racer first.",
+    "page": 12,
+    "query": "Whoever rolls highest drafts first",
     "from": "index"
   },
   "marabunta": {
@@ -533,6 +569,30 @@
     "query": "Water Lily on position 1",
     "from": "rules"
   },
+  "mind-mgmt-the-psychic-espionage-game": {
+    "text": "The Recruiter takes the opening turn of the game.",
+    "page": 3,
+    "query": "Start the game with the Recruiter",
+    "from": "index"
+  },
+  "money": {
+    "text": "After bids are revealed, the highest bid acts first, then turns continue downward.",
+    "page": 1,
+    "query": "Players take their turns in order from",
+    "from": "index"
+  },
+  "monkey-palace": {
+    "text": "Whoever last ate a banana takes Player Board 1 and the matching starting bricks.",
+    "page": 2,
+    "query": "The player who last ate a banana takes Player Board 1",
+    "from": "index"
+  },
+  "monopoly-deal": {
+    "text": "Agree on who takes the opening turn, then continue clockwise.",
+    "page": 1,
+    "query": "Decide who goes first",
+    "from": "index"
+  },
   "moonrakers": {
     "text": "The player that rolls the least D Hazard goes first.",
     "page": 14,
@@ -545,6 +605,12 @@
     "query": "last won a game of Moonrakers",
     "from": "index"
   },
+  "my-lil-everdell": {
+    "text": "Give the Sun Token to the shortest player, who then takes the opening turn.",
+    "page": 4,
+    "query": "Give the Sun Token to the shortest player",
+    "from": "index"
+  },
   "my-little-scythe": {
     "text": "Determine first player.",
     "page": 3,
@@ -555,6 +621,12 @@
     "text": "The first player is determined by whoever saw a mushroom in the wild last, or you can put a spore from each player into a hat and see whose is drawn first, or argue about it for 15 minutes.",
     "page": 3,
     "query": "mushroom in the wild",
+    "from": "index"
+  },
+  "mythic-mischief": {
+    "text": "Each team rolls an Action die, and the higher roll chooses which team opens.",
+    "page": 12,
+    "query": "The team with a higher",
     "from": "index"
   },
   "new-york-1901": {
@@ -581,6 +653,24 @@
     "query": "Select a starting player at random and",
     "from": "index"
   },
+  "oath": {
+    "text": "Choose the Chancellor by any method; each round begins with that player.",
+    "page": 2,
+    "query": "Choose a player to be the Chancellor in any way",
+    "from": "index"
+  },
+  "onitama": {
+    "text": "Flip an extra Move card; the pawn color matching its stamp takes the opening turn.",
+    "page": 5,
+    "query": "color as that stamp will go",
+    "from": "index"
+  },
+  "ostia-mariner-edition": {
+    "text": "Whoever was last aboard a boat starts, or else pick the first player at random.",
+    "page": 7,
+    "query": "most recently on a",
+    "from": "index"
+  },
   "paladins-of-the-west-kingdom": {
     "text": "Randomly determine a starting player and give them the Start Player Marker.",
     "page": 7,
@@ -591,6 +681,30 @@
     "text": "The first player is the person who most recently flew on an airplane.",
     "page": 4,
     "query": "The first player is the person who",
+    "from": "index"
+  },
+  "pandemic": {
+    "text": "Whoever holds the City card with the largest population takes the opening turn.",
+    "page": 3,
+    "query": "highest City population goes first",
+    "from": "index"
+  },
+  "parks": {
+    "text": "Give the First Hiker Marker to whoever most recently went hiking.",
+    "page": 3,
+    "query": "the player who most recently took a hike",
+    "from": "index"
+  },
+  "parks-second-edition": {
+    "text": "The last visitor to a National Park receives the First Hiker Token; otherwise assign it randomly.",
+    "page": 3,
+    "query": "Whoever most recently visited a",
+    "from": "index"
+  },
+  "patchwork": {
+    "text": "Whoever last used a sewing needle takes the opening turn.",
+    "page": 1,
+    "query": "The player who last used a",
     "from": "index"
   },
   "petrichor": {
@@ -611,16 +725,58 @@
     "query": "1st player marker",
     "from": "rules"
   },
+  "play-nine": {
+    "text": "The lowest drawn card deals, and the seat to that dealer's left opens play.",
+    "page": 1,
+    "query": "left starts and play continues to pass clockwise",
+    "from": "index"
+  },
+  "point-city": {
+    "text": "Deal the Ingenuity Starting Cards at random; whoever gets the start symbol opens.",
+    "page": 5,
+    "query": "starting player symbol",
+    "from": "index"
+  },
+  "point-galaxy": {
+    "text": "Deal the Player Aid Cards at random; whoever gets the start symbol opens.",
+    "page": 4,
+    "query": "becomes the first player",
+    "from": "index"
+  },
+  "point-salad": {
+    "text": "Pick a start player at random.",
+    "page": 4,
+    "query": "Randomly choose a start player",
+    "from": "index"
+  },
   "power-grid": {
     "text": "The first player is the player with the most cities in his network (first house on the scoring track).",
     "page": 3,
     "query": "The first player is the player with",
     "from": "index"
   },
+  "project-l": {
+    "text": "Shuffle the Player mats, including the one with the first-player marker, and deal them out; whoever gets that marked mat opens.",
+    "page": 5,
+    "query": "receives the first Player mat will start",
+    "from": "index"
+  },
   "puerto-rico": {
     "text": "Players choose a starting player using any method they choose.",
     "page": 2,
     "query": "players choose a starting player using any",
+    "from": "index"
+  },
+  "raccoon-tycoon": {
+    "text": "Pick the starting seat randomly and hand that player the Start Player Token.",
+    "page": 6,
+    "query": "Select a start player randomly",
+    "from": "index"
+  },
+  "rage": {
+    "text": "Choose the first dealer; bidding then opens with the seat to that dealer's left.",
+    "page": 2,
+    "query": "Bidding begins with the player to the dealer",
     "from": "index"
   },
   "raiders-of-scythia": {
@@ -635,6 +791,12 @@
     "query": "rolls both dice to determine a starting player",
     "from": "rules"
   },
+  "rebel-princess-deluxe-edition": {
+    "text": "The seat to the dealer's left opens the game.",
+    "page": 4,
+    "query": "The player to the left of the dealer will start the game",
+    "from": "index"
+  },
   "rent-a-hero": {
     "text": "Randomly choose the starting player.",
     "page": 3,
@@ -647,16 +809,34 @@
     "query": "The high roller is the starting player and draws the 3 top",
     "from": "rules"
   },
+  "rook": {
+    "text": "The highest drawn card deals, and bidding opens with the seat to the dealer's left.",
+    "page": 1,
+    "query": "Bidding starts with the player on the dealer",
+    "from": "index"
+  },
   "root": {
     "text": "Players Determine the seating order and the first player randomly.",
     "page": 22,
     "query": "Players Determine the seating order and the",
     "from": "index"
   },
+  "sagrada": {
+    "text": "The player in the most colorful clothes is Start Player, or else pick at random, and takes the Dice Bag.",
+    "page": 3,
+    "query": "Choose the player wearing the most colorful",
+    "from": "index"
+  },
   "scales-of-fate": {
     "text": "Choose a starting player randomly and give them the first player marker.",
     "page": 4,
     "query": "Choose a starting player randomly and give",
+    "from": "index"
+  },
+  "scout": {
+    "text": "Agree on a starting player, who then takes the Starting Player Marker.",
+    "page": 1,
+    "query": "Decide on a starting player",
     "from": "index"
   },
   "sea-salt-and-paper": {
@@ -671,6 +851,12 @@
     "query": "Choose the first player at random.",
     "from": "rules"
   },
+  "sequence": {
+    "text": "Each side draws a card, and the higher card opens; redraw on a tie.",
+    "page": 2,
+    "query": "The team with the highest card starts the game",
+    "from": "index"
+  },
   "seti": {
     "text": "Determine a starting player at random.",
     "page": 22,
@@ -683,10 +869,28 @@
     "query": "The player who had the most remorseful",
     "from": "index"
   },
+  "skip-bo": {
+    "text": "The seat to the dealer's left takes the opening turn.",
+    "page": 1,
+    "query": "The person to the left of the dealer starts",
+    "from": "index"
+  },
   "skull": {
     "text": "The player to have most recently given someone flowers (or a skull) is the first player.",
     "page": 3,
     "query": "The player to have most recently given",
+    "from": "index"
+  },
+  "sky-team": {
+    "text": "The altitude arrow shows who places a die first; the Pilot opens round one.",
+    "page": 4,
+    "query": "the Pilot (blue)",
+    "from": "index"
+  },
+  "sniper-elite-the-board-game": {
+    "text": "The sniper takes the opening turn, then the defenders act together.",
+    "page": 4,
+    "query": "The sniper takes the first turn",
     "from": "index"
   },
   "sol-last-days-of-a-star": {
