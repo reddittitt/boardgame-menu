@@ -151,6 +151,22 @@ const laterAdded = [
   "smash-up-world-tour-culture-shock",
   "smash-up-world-tour-international-incident",
   "snailed-it",
+  "spyfall",
+  "stratego",
+  "taboo",
+  "tapple",
+  "thats-pretty-clever",
+  "the-mind",
+  "the-networks-primetime",
+  "the-number",
+  "things-in-rings",
+  "through-the-desert",
+  "times-up-title-recall",
+  "tinderblox",
+  "twice-as-clever",
+  "whale-riders",
+  "word-on-the-street",
+  "worlds-fair-1893",
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -208,7 +224,7 @@ check("unicorn-glitterluck lists 4 unicorns, 16 cloud tiles, and 10 crystals", !
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 153", sw.includes('var VERSION = "2026.11.21.160";'));
+check("version 153", sw.includes('var VERSION = "2026.11.21.161";'));
 check("no stale 152", !sw.includes("2026.11.21.152"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
