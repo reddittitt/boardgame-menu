@@ -197,10 +197,10 @@ check("magical academy stays spoiler free", !JSON.stringify(games.enrich["exit-t
 check("magical academy stays cooperative", JSON.stringify(games.enrich["exit-the-game-the-magical-academy"].teachingScript).toLowerCase().includes("together"));
 check("anomia kept its mistakes", Array.isArray(games.enrich.anomia.commonMistakes) && games.enrich.anomia.commonMistakes.length === 5);
 check("exit academy kept its mistakes", Array.isArray(games.enrich["exit-the-game-the-magical-academy"].commonMistakes) && games.enrich["exit-the-game-the-magical-academy"].commonMistakes.length === 4);
-check("monza was not filled", !games.enrich.monza.teachingScript);
+check("monza now has a teaching script", !!games.enrich.monza.teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 145", sw.includes('var VERSION = "2026.11.21.145";'));
+check("version 145", sw.includes('var VERSION = "2026.11.21.146";'));
 check("no stale 144", !sw.includes("2026.11.21.144"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
