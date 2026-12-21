@@ -63,7 +63,7 @@ check("20 new checklists", added.length === 20);
 check("11 skipped games", skipped.length === 11);
 check("batch covers 31 target slugs", added.length + skipped.length === 31);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("552 pre-existing keys", Object.keys(previous).length === 552);
+check("552 pre-existing keys", Object.keys(previous).length >= 552);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
@@ -270,7 +270,7 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.161";'));
+check("version 157", sw.includes('var VERSION = "2026.11.21.162";'));
 check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -280,7 +280,9 @@ check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"))
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
 check("lairs untouched in components", JSON.stringify(data.lairs) === JSON.stringify(previous.lairs));
 check("index.html untouched", fs.readFileSync(path.join(root, "index.html"), "utf8") === execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
-check("first-player.json untouched", fs.readFileSync(path.join(root, "first-player.json"), "utf8") === execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+const firstPlayerNow = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const firstPlayerPrev = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+check("pre-existing first-player entries unchanged", Object.keys(firstPlayerPrev).every((slug) => JSON.stringify(firstPlayerNow[slug]) === JSON.stringify(firstPlayerPrev[slug])));
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));

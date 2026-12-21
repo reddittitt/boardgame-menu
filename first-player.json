@@ -1,8 +1,68 @@
 {
+  "10-days-in-europe": {
+    "text": "The table picks someone to open play, and turns then proceed clockwise.",
+    "page": 1,
+    "query": "Select a player to take the first turn",
+    "from": "index"
+  },
+  "10-days-in-the-usa": {
+    "text": "Players choose who takes the opening turn, after which play moves clockwise.",
+    "page": 1,
+    "query": "Select a player to take the first turn",
+    "from": "index"
+  },
+  "13-dead-end-drive": {
+    "text": "Everyone rolls, and the highest result takes the opening turn before play moves left.",
+    "page": 4,
+    "query": "highest roll goes first",
+    "from": "index"
+  },
+  "1754-conquest-the-french-and-indian-war": {
+    "text": "Each round opens by drawing a faction cube from the bag, and that faction acts first.",
+    "page": 4,
+    "query": "a Turn Cube is blindly drawn from the",
+    "from": "index"
+  },
+  "1775-rebellion": {
+    "text": "A cube pulled blindly from the bag decides which faction opens the round.",
+    "page": 5,
+    "query": "Faction whose Turn Cube is drawn takes the first turn",
+    "from": "index"
+  },
+  "1812-the-invasion-of-canada": {
+    "text": "In the full campaign, the American Regulars faction opens Round I.",
+    "page": 2,
+    "query": "American Regulars always take the first turn",
+    "from": "index"
+  },
+  "5-minute-mystery": {
+    "text": "The group names who will run the codex at the start of the case.",
+    "page": 2,
+    "query": "Choose a player to operate",
+    "from": "index"
+  },
   "7-wonders-duel": {
     "text": "Choose a first player.",
     "page": 7,
     "query": "Choose a first player",
+    "from": "index"
+  },
+  "9-lives": {
+    "text": "A randomly chosen player receives the start token and leads the first prediction.",
+    "page": 2,
+    "query": "Give the start player token to a",
+    "from": "index"
+  },
+  "a-fake-artist-goes-to-new-york": {
+    "text": "The question master picks which artist draws first, then marks continue clockwise.",
+    "page": 5,
+    "query": "decides who makes the first mark",
+    "from": "index"
+  },
+  "a-feast-for-odin": {
+    "text": "The grey moose is given out at random, and that player opens the first action phase.",
+    "page": 8,
+    "query": "Randomly determine who receives the grey start player moose",
     "from": "index"
   },
   "a-gest-of-robin-hood": {
@@ -17,10 +77,34 @@
     "query": "The player who most recently acquired a",
     "from": "index"
   },
+  "abandon-all-artichokes": {
+    "text": "The person who last ate a cooked green vegetable takes the opening turn, then play moves left.",
+    "page": 1,
+    "query": "Whoever most recently ate a cooked",
+    "from": "index"
+  },
   "acquire": {
     "text": "Each player places a drawn tile, and whoever lands closest to 1A takes the opening turn.",
     "page": 4,
     "query": "tile closest to 1A goes first",
+    "from": "index"
+  },
+  "adventure-land": {
+    "text": "Turns run clockwise, and the youngest adventurer takes the first turn.",
+    "page": 2,
+    "query": "starting with the youngest player",
+    "from": "index"
+  },
+  "after-the-empire": {
+    "text": "Whoever holds the starting refugee with the lowest Initiative occupies the first seat on the order track.",
+    "page": 4,
+    "query": "lowest Initiative takes the first space",
+    "from": "index"
+  },
+  "age-of-war": {
+    "text": "A player is chosen at random to open the game, and turns then move clockwise.",
+    "page": 1,
+    "query": "Randomly select a player to be the first player",
     "from": "index"
   },
   "agent-avenue": {
@@ -35,16 +119,70 @@
     "query": "Players choose a starting player who receives",
     "from": "index"
   },
+  "agricola-all-creatures-big-and-small": {
+    "text": "The two farmers settle who will be start player before the eight rounds begin.",
+    "page": 5,
+    "query": "Determine a start player",
+    "from": "index"
+  },
   "air-land-and-sea": {
     "text": "Whoever is dealt the red Supreme Commander card opens the battle.",
     "page": 3,
     "query": "red Supreme Commander card (1st Player)",
     "from": "index"
   },
+  "air-land-and-sea-critters-at-war": {
+    "text": "Whoever is dealt the white Supreme Commander card takes the opening turn of the battle.",
+    "page": 3,
+    "query": "white Supreme Commander card (1st Player)",
+    "from": "index"
+  },
   "air-land-and-sea-spies-lies-and-supplies": {
     "text": "The player holding the red Supreme Commander card takes the opening turn.",
     "page": 2,
     "query": "red Supreme Commander card (1st Player)",
+    "from": "index"
+  },
+  "alibis": {
+    "text": "A randomly selected player is named first player for the opening round.",
+    "page": 1,
+    "query": "Choose a random",
+    "from": "index"
+  },
+  "all-bridges-burning-red-revolt-and-white-guard-in-finland-1917-1918": {
+    "text": "The three faction cylinders are placed randomly into the Eligible slots, and the faction on 1st acts first.",
+    "page": 32,
+    "query": "Place in random order in the",
+    "from": "index"
+  },
+  "almoravid-reconquista-and-riposte-in-spain-1085-1086": {
+    "text": "Unless a rule says otherwise, the Christian side acts before the Muslim side in each Levy and Campaign step.",
+    "page": 11,
+    "query": "the Christians go first",
+    "from": "index"
+  },
+  "animal-upon-animal": {
+    "text": "Whoever can stand like a flamingo the longest opens play; if that cannot be settled, the youngest player rolls.",
+    "page": 8,
+    "query": "balance on one foot like a flamingo",
+    "from": "index"
+  },
+  "anomia": {
+    "text": "Whoever shuffled the deck takes the opening turn by flipping a card.",
+    "page": 1,
+    "query": "The shuffler takes the first turn",
+    "from": "index"
+  },
+  "aquatica": {
+    "text": "The player who most recently went diving in the sea takes the first turn.",
+    "page": 7,
+    "query": "The last player to dive in the sea",
+    "from": "index"
+  },
+  "arboretum": {
+    "text": "The player who most recently watered a plant becomes the start player.",
+    "page": 2,
+    "query": "last watered a plant is the start player",
     "from": "index"
   },
   "archaeology-the-new-expedition": {
@@ -71,6 +209,12 @@
     "query": "Randomly determine a start player",
     "from": "index"
   },
+  "asante": {
+    "text": "The merchant with the most loose change in their pockets opens the game.",
+    "page": 2,
+    "query": "most loose change in",
+    "from": "index"
+  },
   "atlantis-rising-second-edition": {
     "text": "The player who most recently went swimming becomes the starting player and takes the starting player marker.",
     "page": 4,
@@ -89,10 +233,52 @@
     "query": "Randomly determine a starting player",
     "from": "index"
   },
+  "babel": {
+    "text": "The two players pick a start player by any method they agree on, such as the youngest or the most languages spoken.",
+    "page": 2,
+    "query": "Determine a start player by whatever",
+    "from": "index"
+  },
   "backgammon": {
     "text": "Both players roll one die, and the higher roll starts and uses both dice for that opening move.",
     "page": 2,
     "query": "player throwing the higher number",
+    "from": "index"
+  },
+  "bamboleo": {
+    "text": "Play moves clockwise, beginning with whoever has the shakiest hands.",
+    "page": 4,
+    "query": "The player with the shakiest hand starts",
+    "from": "index"
+  },
+  "bandu": {
+    "text": "The group selects who opens the auction, and play then continues to the left.",
+    "page": 3,
+    "query": "Choose a player to go first",
+    "from": "index"
+  },
+  "bang-the-dice-game": {
+    "text": "The player revealed as Sheriff rolls first and opens the game.",
+    "page": 1,
+    "query": "The Sheriff takes the",
+    "from": "index"
+  },
+  "banish-the-snakes-a-game-of-st-patrick-in-ireland": {
+    "text": "Palladius opens play if that saint is in the game; otherwise Patrick starts, and if neither is present the saints roll to decide.",
+    "page": 6,
+    "query": "Palladius goes first",
+    "from": "index"
+  },
+  "battle-line": {
+    "text": "The player who did not deal takes the opening turn, and the two players then alternate.",
+    "page": 1,
+    "query": "The non-dealer plays first",
+    "from": "index"
+  },
+  "beyond-balderdash": {
+    "text": "Everyone rolls the die, and the highest result becomes the first Dasher who leads the round.",
+    "page": 1,
+    "query": "becomes the first DASHER",
     "from": "index"
   },
   "biblios": {
@@ -101,10 +287,28 @@
     "query": "Select the first player through a method",
     "from": "index"
   },
+  "blackout-hong-kong": {
+    "text": "The table uses any agreed house rule to name a starting player, who receives the marker and the resource dice.",
+    "page": 7,
+    "query": "determine a starting player by your favorite house rule",
+    "from": "index"
+  },
   "blokus": {
     "text": "Pick any player to take the opening turn, then continue clockwise.",
     "page": 1,
     "query": "Choose a player to go first",
+    "from": "index"
+  },
+  "blokus-duo": {
+    "text": "The two players agree who places first, and that player covers one of the starting points.",
+    "page": 1,
+    "query": "Decide who will start first",
+    "from": "index"
+  },
+  "blokus-trigon": {
+    "text": "Blue acts first, then yellow, then red, then green.",
+    "page": 1,
+    "query": "The order of play is as",
     "from": "index"
   },
   "bohnanza": {
@@ -119,6 +323,12 @@
     "query": "Designate a Captain (at random for the first mission",
     "from": "index"
   },
+  "boonlake": {
+    "text": "The player who most recently visited a settlement of fewer than 100 people receives the starting token and opens the game.",
+    "page": 3,
+    "query": "with less than 100",
+    "from": "index"
+  },
   "boop": {
     "text": "The player who most recently pet a cat will be the first player - or choose a first player at random.",
     "page": 2,
@@ -129,6 +339,18 @@
     "text": "Shuffle every Character tile and lay them on the Turn Order Track in a random sequence.",
     "page": 3,
     "query": "random order on the Turn Order Track",
+    "from": "index"
+  },
+  "brass-pittsburgh": {
+    "text": "Character tiles are placed randomly along the turn-order track, which sets who acts first in the opening round.",
+    "page": 2,
+    "query": "turn order track from left to right",
+    "from": "index"
+  },
+  "brian-boru-high-king-of-ireland": {
+    "text": "A starting player is chosen at random and receives the active town marker.",
+    "page": 4,
+    "query": "Randomly determine the starting player",
     "from": "index"
   },
   "brick-like-this": {
@@ -143,6 +365,12 @@
     "query": "bartered for goods",
     "from": "rules"
   },
+  "bugs-in-the-kitchen": {
+    "text": "The youngest player starts by switching on the bug and placing it in the kitchen.",
+    "page": 3,
+    "query": "The youngest person goes first",
+    "from": "index"
+  },
   "burgle-bros-2-the-casino-capers": {
     "text": "The first player is whoever gambled last—or choose randomly!",
     "page": 6,
@@ -153,6 +381,12 @@
     "text": "Randomly determine a starting player and give that player the start-bus.",
     "page": 1,
     "query": "Randomly determine a starting player and give",
+    "from": "index"
+  },
+  "calavera": {
+    "text": "The youngest player rolls first, and turns then continue clockwise.",
+    "page": 2,
+    "query": "The youngest player begins",
     "from": "index"
   },
   "calico": {
@@ -189,6 +423,12 @@
     "text": "The Round Tracker icon shows which Mastermind leads that round.",
     "page": 4,
     "query": "which Mastermind goes first that round",
+    "from": "index"
+  },
+  "capital-lux": {
+    "text": "Each player is dealt a modifier card, and the highest value becomes the starting player for round one.",
+    "page": 1,
+    "query": "gets the highest value",
     "from": "index"
   },
   "carcassonne-the-city": {
