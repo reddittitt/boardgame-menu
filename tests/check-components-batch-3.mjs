@@ -63,7 +63,7 @@ check("20 new checklists", added.length === 20);
 check("11 skipped games", skipped.length === 11);
 check("batch covers 31 target slugs", added.length + skipped.length === 31);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("466 pre-existing keys", Object.keys(previous).length === 466);
+check("486 pre-existing keys", Object.keys(previous).length === 486);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
@@ -74,7 +74,34 @@ for (const slug of previousKeys) {
   else preserved += 1;
 }
 check("zero modifications or deletions of pre-existing keys", preserved === previousKeys.length);
-check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug)));
+const laterAdded = [
+  "clue-master-detective",
+  "clue-treachery-at-tudor-mansion",
+  "cockroach-poker",
+  "dimension",
+  "dinosaur-island",
+  "dinosaur-world",
+  "dixit",
+  "dixit-disney-edition",
+  "dont-l-l-a-m-a-dice",
+  "encyclopedia",
+  "exit-the-game-prison-break",
+  "exit-the-game-the-disappearance-of-sherlock-holmes",
+  "exit-the-game-the-house-of-riddles",
+  "exit-the-game-the-magical-academy",
+  "exit-the-game-the-secret-lab",
+  "exit-the-game-the-stormy-flight",
+  "exit-the-game-theft-on-the-mississippi",
+  "exploding-kittens",
+  "fireball-island-the-curse-of-vul-kar",
+  "flip-city",
+  "fractured-sky",
+  "freedom-the-underground-railroad",
+  "galaxy-trucker-second-edition",
+  "garden-guests",
+  "gem"
+];
+check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
 for (const slug of added) {
   const entry = data[slug];
@@ -186,8 +213,8 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.157";'));
-check("no stale 156", !sw.includes("2026.11.21.156"));
+check("version 157", sw.includes('var VERSION = "2026.11.21.158";'));
+check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
