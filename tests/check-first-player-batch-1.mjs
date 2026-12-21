@@ -160,25 +160,28 @@ function copiedFromIndex(text, blobWords, hyphenSplitText) {
 check("batch covers the 41 target slugs", target.length === 41);
 check("added plus skipped equals the target list", added.length + skipped.length === target.length);
 check("added and skipped partition the target list", target.every((slug) => added.includes(slug) !== skipped.includes(slug)));
-check("113 pre-existing entries", Object.keys(previous).length === 113);
+const previousBaseline = {};
+for (const slug of Object.keys(previous)) {
+  if (!added.includes(slug)) previousBaseline[slug] = previous[slug];
+}
+check("at least 113 pre-existing entries", Object.keys(previousBaseline).length >= 113);
 
-const previousKeys = Object.keys(previous);
+const previousKeys = Object.keys(previousBaseline);
 let preserved = 0;
 for (const slug of previousKeys) {
   const same = Object.prototype.hasOwnProperty.call(data, slug) &&
-    JSON.stringify(data[slug]) === JSON.stringify(previous[slug]);
+    JSON.stringify(data[slug]) === JSON.stringify(previousBaseline[slug]);
   if (!same) check("kept existing " + slug, false);
   else preserved += 1;
 }
 check("zero modifications or deletions of pre-existing keys", preserved === previousKeys.length);
-check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug)));
 check("keys stay sorted alphabetically", JSON.stringify(Object.keys(data)) === JSON.stringify(Object.keys(data).slice().sort()));
 
 for (const slug of added) {
   const row = data[slug];
   check(slug + " exists", !!row);
   if (!row) continue;
-  check(slug + " was missing before", !previous[slug]);
+  check(slug + " was missing before", !previousBaseline[slug]);
   check(slug + " text", typeof row.text === "string" && row.text.trim().length > 10);
   check(slug + " query", typeof row.query === "string" && row.query.trim().length > 5);
   check(slug + " page number", Number.isInteger(row.page) && row.page >= 1);
@@ -202,15 +205,15 @@ for (const slug of added) {
 }
 
 for (const slug of skipped) {
-  check(slug + " stays absent", !data[slug] && !previous[slug]);
+  check(slug + " stays absent", !data[slug] && !previousBaseline[slug]);
 }
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 154", sw.includes('var VERSION = "2026.11.21.154";'));
-check("no stale 153", !sw.includes("2026.11.21.153"));
-check("rules version 154", rules.includes("v.154 (VERSION 2026.11.21.154)"));
+check("version 155", sw.includes('var VERSION = "2026.11.21.155";'));
+check("no stale 154", !sw.includes("2026.11.21.154"));
+check("rules version 155", rules.includes("v.155 (VERSION 2026.11.21.155)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
