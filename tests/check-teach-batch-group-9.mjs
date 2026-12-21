@@ -61,7 +61,7 @@ check("monsters recommends", JSON.stringify(monsters.remindersText).includes("re
 check("monsters 60 items", JSON.stringify(monsters.quickStart).includes("60"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 125", sw.includes('var VERSION = "2026.11.21.150";'));
+check("version 125", sw.includes('var VERSION = "2026.11.21.151";'));
 check("no stale 124", !sw.includes("2026.11.21.124"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 
