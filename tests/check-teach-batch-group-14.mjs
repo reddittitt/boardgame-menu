@@ -200,7 +200,7 @@ check("cease and desist kept its glossary empty before this batch and now has te
 check("twice as clever kept its mistakes", Array.isArray(games.enrich["twice-as-clever"].commonMistakes) && games.enrich["twice-as-clever"].commonMistakes.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 141", sw.includes('var VERSION = "2026.11.21.161";'));
+check("version 141", sw.includes('var VERSION = "2026.11.21.162";'));
 check("no stale 140", !sw.includes("2026.11.21.140"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

@@ -1,0 +1,456 @@
+/* First-player rules for 45 remaining non-Lairs indexed games
+   that were missing from first-player.json (Batch GFP1). Each added
+   line is paraphrased from that game's own rulebooks/index/<slug>.json.
+   The 206 pre-existing entries stay unchanged.
+   node tests/check-first-player-batch-4.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const added = [
+  "10-days-in-europe",
+  "10-days-in-the-usa",
+  "13-dead-end-drive",
+  "1754-conquest-the-french-and-indian-war",
+  "1775-rebellion",
+  "1812-the-invasion-of-canada",
+  "5-minute-mystery",
+  "9-lives",
+  "a-fake-artist-goes-to-new-york",
+  "a-feast-for-odin",
+  "abandon-all-artichokes",
+  "adventure-land",
+  "after-the-empire",
+  "age-of-war",
+  "agricola-all-creatures-big-and-small",
+  "air-land-and-sea-critters-at-war",
+  "alibis",
+  "all-bridges-burning-red-revolt-and-white-guard-in-finland-1917-1918",
+  "almoravid-reconquista-and-riposte-in-spain-1085-1086",
+  "animal-upon-animal",
+  "anomia",
+  "aquatica",
+  "arboretum",
+  "asante",
+  "babel",
+  "bamboleo",
+  "bandu",
+  "bang-the-dice-game",
+  "banish-the-snakes-a-game-of-st-patrick-in-ireland",
+  "battle-line",
+  "beyond-balderdash",
+  "blackout-hong-kong",
+  "blokus-duo",
+  "blokus-trigon",
+  "boonlake",
+  "brass-pittsburgh",
+  "brian-boru-high-king-of-ireland",
+  "bugs-in-the-kitchen",
+  "calavera",
+  "capital-lux"
+];
+
+const skipped = [
+  "7-wonders",
+  "anomia-party-edition",
+  "blink",
+  "blokus-3d",
+  "boggle"
+];
+
+const target = [
+  "10-days-in-europe",
+  "10-days-in-the-usa",
+  "13-dead-end-drive",
+  "1754-conquest-the-french-and-indian-war",
+  "1775-rebellion",
+  "1812-the-invasion-of-canada",
+  "5-minute-mystery",
+  "7-wonders",
+  "9-lives",
+  "a-fake-artist-goes-to-new-york",
+  "a-feast-for-odin",
+  "abandon-all-artichokes",
+  "adventure-land",
+  "after-the-empire",
+  "age-of-war",
+  "agricola-all-creatures-big-and-small",
+  "air-land-and-sea-critters-at-war",
+  "alibis",
+  "all-bridges-burning-red-revolt-and-white-guard-in-finland-1917-1918",
+  "almoravid-reconquista-and-riposte-in-spain-1085-1086",
+  "animal-upon-animal",
+  "anomia",
+  "anomia-party-edition",
+  "aquatica",
+  "arboretum",
+  "asante",
+  "babel",
+  "bamboleo",
+  "bandu",
+  "bang-the-dice-game",
+  "banish-the-snakes-a-game-of-st-patrick-in-ireland",
+  "battle-line",
+  "beyond-balderdash",
+  "blackout-hong-kong",
+  "blink",
+  "blokus-3d",
+  "blokus-duo",
+  "blokus-trigon",
+  "boggle",
+  "boonlake",
+  "brass-pittsburgh",
+  "brian-boru-high-king-of-ireland",
+  "bugs-in-the-kitchen",
+  "calavera",
+  "capital-lux"
+];
+
+const preexisting = [
+  "7-wonders-duel",
+  "a-gest-of-robin-hood",
+  "a-place-for-all-my-books",
+  "acquire",
+  "agent-avenue",
+  "agricola",
+  "air-land-and-sea",
+  "air-land-and-sea-spies-lies-and-supplies",
+  "archaeology-the-new-expedition",
+  "archduke",
+  "arcs",
+  "ark-nova",
+  "atlantis-rising-second-edition",
+  "azul",
+  "azul-duel",
+  "backgammon",
+  "biblios",
+  "blokus",
+  "bohnanza",
+  "bomb-busters",
+  "boop",
+  "brass-birmingham",
+  "brick-like-this",
+  "brink",
+  "burgle-bros-2-the-casino-capers",
+  "bus",
+  "calico",
+  "camel-up",
+  "camel-up-second-edition",
+  "camel-up-the-card-game",
+  "canopy",
+  "caper-europe",
+  "carcassonne-the-city",
+  "carcassonne-the-discovery",
+  "carpe-diem",
+  "cartagena",
+  "cascadia",
+  "castle-combo",
+  "catan",
+  "caverna-the-cave-farmers",
+  "celestia",
+  "cellulose-a-plant-cell-biology-game",
+  "century-golem-edition",
+  "charioteer",
+  "chess",
+  "cloud-city",
+  "codenames",
+  "coffee-rush-winter",
+  "container",
+  "cosmic-encounter",
+  "costa-rica",
+  "cover-your-assets",
+  "cozy-stickerville",
+  "cryptid",
+  "cytosis-a-cell-biology-board-game",
+  "dandelions",
+  "deep-regrets",
+  "dinosaur-island",
+  "distilled",
+  "dominion",
+  "dune-imperium-uprising",
+  "encyclopedia",
+  "everdell-the-complete-collection",
+  "ezra-and-nehemiah",
+  "factory-funner",
+  "fire-tower",
+  "five-crowns",
+  "flamecraft",
+  "flip-7",
+  "fliptoons",
+  "fliptoons-season-2",
+  "for-sale",
+  "forest-shuffle",
+  "foundations-of-metropolis",
+  "frogriders",
+  "gem",
+  "got-five",
+  "great-western-trail",
+  "gruntz",
+  "hanabi",
+  "harmonies",
+  "harvest",
+  "heat-pedal-to-the-metal",
+  "hypothetically",
+  "jaipur",
+  "just-one",
+  "kanagawa",
+  "kinfire-delve-vainglorys-grotto",
+  "kingdomino",
+  "lost-cities",
+  "machi-koro-legacy",
+  "magical-athlete",
+  "marabunta",
+  "medici",
+  "men-nefer",
+  "mind-mgmt-the-psychic-espionage-game",
+  "money",
+  "monkey-palace",
+  "monopoly-deal",
+  "moonrakers",
+  "moonrollers",
+  "my-lil-everdell",
+  "my-little-scythe",
+  "mycelia-2024",
+  "mythic-mischief",
+  "new-york-1901",
+  "new-york-zoo",
+  "night-at-the-zoo",
+  "nocturne",
+  "oath",
+  "onitama",
+  "ostia-mariner-edition",
+  "paladins-of-the-west-kingdom",
+  "pan-am",
+  "pandemic",
+  "parks",
+  "parks-second-edition",
+  "patchwork",
+  "petrichor",
+  "photosynthesis",
+  "pillars-of-fate",
+  "play-nine",
+  "point-city",
+  "point-galaxy",
+  "point-salad",
+  "power-grid",
+  "project-l",
+  "puerto-rico",
+  "raccoon-tycoon",
+  "rage",
+  "raiders-of-scythia",
+  "raiders-of-the-north-sea",
+  "rebel-princess-deluxe-edition",
+  "rent-a-hero",
+  "rivals-for-catan",
+  "rook",
+  "root",
+  "sagrada",
+  "scales-of-fate",
+  "scout",
+  "sea-salt-and-paper",
+  "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper",
+  "sequence",
+  "seti",
+  "shallow-regrets",
+  "skip-bo",
+  "skull",
+  "sky-team",
+  "sniper-elite-the-board-game",
+  "so-clover",
+  "soar",
+  "sol-last-days-of-a-star",
+  "splendor",
+  "splendor-duel",
+  "stroganov",
+  "survive-escape-from-atlantis",
+  "survive-the-island",
+  "tabannusi-builders-of-ur",
+  "tacta",
+  "tang-garden",
+  "targi",
+  "tekhenu-obelisk-of-the-sun",
+  "tenby",
+  "teotihuacan-city-of-gods",
+  "terraforming-mars",
+  "thats-a-question",
+  "thats-pretty-clever",
+  "the-crew-journey-to-the-ends-of-the-earth",
+  "the-crew-mission-deep-sea",
+  "the-crew-the-quest-for-planet-nine",
+  "the-fellowship-of-the-ring-trick-taking-game",
+  "the-fox-in-the-forest",
+  "the-lord-of-the-rings-duel-for-middle-earth",
+  "the-lord-of-the-rings-the-card-game",
+  "the-old-kings-crown",
+  "the-quacks-of-quedlinburg",
+  "the-two-towers-trick-taking-game",
+  "thunder-road-ignition",
+  "thunder-road-vendetta",
+  "thunder-road-vendetta-maximum-chrome",
+  "tianxia",
+  "ticket-to-ride",
+  "ticket-to-ride-europe",
+  "ticket-to-ride-first-journey-u-s",
+  "tiny-towns",
+  "toy-battle",
+  "trails",
+  "trains",
+  "trash-pandas",
+  "trio",
+  "tybor-the-builder",
+  "tzolkin-the-mayan-calendar",
+  "unicorn-glitterluck-cloud-stacking",
+  "unmatched",
+  "valley-of-the-kings",
+  "vegetable-stock",
+  "viral",
+  "wandering-towers",
+  "watergate",
+  "wayfarers-of-the-south-tigris",
+  "whale-riders",
+  "wingspan",
+  "wingspan-asia",
+  "wingspan-pocket",
+  "winnie-the-pooh-serious-detective",
+  "wyrmspan"
+];
+
+const data = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previous = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], {
+  cwd: root,
+  encoding: "utf8",
+  maxBuffer: 8 * 1024 * 1024
+}));
+
+function pageBlob(slug, pageNum) {
+  const file = path.join(root, "rulebooks/index", slug + ".json");
+  if (!fs.existsSync(file)) return "";
+  const index = JSON.parse(fs.readFileSync(file, "utf8"));
+  const page = (index.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  const raw = (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "").trim()).filter(Boolean).join(" ");
+  const parts = [];
+  (page.lines || []).forEach((line) => {
+    let text = String(line || "").replace(/\u0007/g, "").trim();
+    if (!text) return;
+    if (parts.length && /[A-Za-z]-$/.test(parts[parts.length - 1]) && /^[a-z]/.test(text)) {
+      parts[parts.length - 1] = parts[parts.length - 1].slice(0, -1) + text;
+      return;
+    }
+    parts.push(text);
+  });
+  return (raw + " " + parts.join(" ")).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+check("batch covers the 45 target slugs", target.length === 45);
+check("added plus skipped equals the target list", added.length + skipped.length === target.length);
+check("added and skipped partition the target list", target.every((slug) => added.includes(slug) !== skipped.includes(slug)));
+check("206 pre-existing slug list", preexisting.length === 206);
+
+const previousBaseline = {};
+for (const slug of Object.keys(previous)) {
+  if (!added.includes(slug)) previousBaseline[slug] = previous[slug];
+}
+if (Object.keys(previousBaseline).length === 206) {
+  check("origin/main still has the 206 pre-existing entries", preexisting.every((slug) => previousBaseline[slug]));
+}
+
+let preserved = 0;
+for (const slug of preexisting) {
+  const same = Object.prototype.hasOwnProperty.call(data, slug) &&
+    previous[slug] &&
+    JSON.stringify(data[slug]) === JSON.stringify(previous[slug]);
+  const kept = Object.prototype.hasOwnProperty.call(data, slug) &&
+    (!previous[slug] || JSON.stringify(data[slug]) === JSON.stringify(previous[slug]));
+  if (!kept) check("kept existing " + slug, false);
+  else preserved += 1;
+  if (previous[slug] && !same) check("unchanged existing " + slug, false);
+}
+check("zero modifications or deletions of pre-existing keys", preserved === preexisting.length);
+check("no unexpected deletions of batch keys", added.every((slug) => Object.prototype.hasOwnProperty.call(data, slug)));
+check("keys stay sorted alphabetically", JSON.stringify(Object.keys(data)) === JSON.stringify(Object.keys(data).slice().sort()));
+check("lairs stays absent from first-player.json", !Object.prototype.hasOwnProperty.call(data, "lairs"));
+
+for (const slug of added) {
+  const row = data[slug];
+  check(slug + " exists", !!row);
+  if (!row) continue;
+  check(slug + " was missing before", !previousBaseline[slug]);
+  check(slug + " text", typeof row.text === "string" && row.text.trim().length > 10);
+  check(slug + " query", typeof row.query === "string" && row.query.trim().length > 5);
+  check(slug + " page number", Number.isInteger(row.page) && row.page >= 1);
+  check(slug + " from index", row.from === "index");
+  check(slug + " not a win condition", !/\bfirst player to\b/i.test(row.text));
+  check(slug + " one sentence", (row.text.match(/[.!?]/g) || []).length === 1 && /[.!?]$/.test(row.text.trim()));
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  if (!fs.existsSync(indexPath)) continue;
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  const blob = pageBlob(slug, row.page);
+  check(slug + " query is on page " + row.page, blob.includes(String(row.query).toLowerCase()));
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  check(slug + " paraphrases the full index",
+    !copiedFromIndex(row.text, plain, false) &&
+    !copiedFromIndex(row.text, split, false) &&
+    !copiedFromIndex(row.text, plain, true) &&
+    !copiedFromIndex(row.text, split, true));
+}
+
+for (const slug of skipped) {
+  check(slug + " stays absent", !data[slug] && !previousBaseline[slug]);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 162", sw.includes('var VERSION = "2026.11.21.162";'));
+check("no stale 161", !sw.includes("2026.11.21.161"));
+check("rules version 162", rules.includes("v.162 (VERSION 2026.11.21.162)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+check("index.html untouched", html === execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+check("components.json untouched", fs.readFileSync(path.join(root, "components.json"), "utf8") === execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("first player batch 4 ok (" + added.length + " added, " + skipped.length + " skipped)");

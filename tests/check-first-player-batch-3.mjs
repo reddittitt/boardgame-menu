@@ -349,7 +349,7 @@ for (const slug of preexisting) {
   if (previous[slug] && !same) check("unchanged existing " + slug, false);
 }
 check("zero modifications or deletions of pre-existing keys", preserved === preexisting.length);
-check("no unexpected new keys", Object.keys(data).every((slug) => preexisting.includes(slug) || added.includes(slug)));
+check("no unexpected deletions of batch keys", added.every((slug) => Object.prototype.hasOwnProperty.call(data, slug)));
 check("keys stay sorted alphabetically", JSON.stringify(Object.keys(data)) === JSON.stringify(Object.keys(data).slice().sort()));
 
 for (const slug of added) {
@@ -386,9 +386,9 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 156", sw.includes('var VERSION = "2026.11.21.161";'));
+check("version 156", sw.includes('var VERSION = "2026.11.21.162";'));
 check("no stale 155", !sw.includes("2026.11.21.155"));
-check("rules version 156", rules.includes("v.161 (VERSION 2026.11.21.161)"));
+check("rules version 156", rules.includes("v.162 (VERSION 2026.11.21.162)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
