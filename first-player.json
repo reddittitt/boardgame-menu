@@ -1133,10 +1133,82 @@
     "query": "Choose a starting player by any method",
     "from": "rules"
   },
+  "iberia": {
+    "text": "Whoever holds the City card with the oldest founding date takes the opening turn.",
+    "page": 3,
+    "query": "earliest founding date goes first",
+    "from": "index"
+  },
+  "icecool": {
+    "text": "Whoever last spotted a penguin becomes the Catcher for the opening round.",
+    "page": 3,
+    "query": "saw a penguin most recently",
+    "from": "index"
+  },
+  "icecool2": {
+    "text": "The person who most recently spotted a penguin is Catcher in round one.",
+    "page": 3,
+    "query": "saw a penguin most recently",
+    "from": "index"
+  },
+  "illusion": {
+    "text": "Players draw lots to decide who opens the first round.",
+    "page": 2,
+    "query": "Lots are drawn to decide who should start",
+    "from": "index"
+  },
+  "imagine": {
+    "text": "The most imaginative player opens, or the youngest if the table cannot agree.",
+    "page": 4,
+    "query": "most creative player goes first",
+    "from": "index"
+  },
+  "in-the-palm-of-your-hand": {
+    "text": "The table decides which team takes the opening turn as the active side.",
+    "page": 2,
+    "query": "Choose which team will play first",
+    "from": "index"
+  },
+  "iota": {
+    "text": "The smallest person at the table opens, and play then moves left.",
+    "page": 1,
+    "query": "teeniest person starts the",
+    "from": "index"
+  },
+  "isle-of-skye-from-chieftain-to-king": {
+    "text": "The youngest player claims the starting-player marker and opens the game.",
+    "page": 1,
+    "query": "If you are the youngest player, take the starting player",
+    "from": "index"
+  },
+  "itchy-feet-the-travel-game": {
+    "text": "Whoever holds the country card nearest the center country in real life opens.",
+    "page": 1,
+    "query": "country card is closest",
+    "from": "index"
+  },
   "jaipur": {
     "text": "Pick a starting player.",
     "page": 2,
     "query": "Pick a starting player",
+    "from": "index"
+  },
+  "jamaica": {
+    "text": "One player is chosen at random to serve as Captain for the opening round.",
+    "page": 5,
+    "query": "Designate 1 player at random to be",
+    "from": "index"
+  },
+  "joraku": {
+    "text": "Whoever is dealt the highest-numbered Daimyo card takes the Kachidoki card and opens.",
+    "page": 3,
+    "query": "highest number takes the Kachidoki",
+    "from": "index"
+  },
+  "junk-art": {
+    "text": "The last person who went to an art exhibition is the start player for the first city.",
+    "page": 2,
+    "query": "visited an art exhibition is the start",
     "from": "index"
   },
   "just-one": {
@@ -1151,10 +1223,22 @@
     "query": "Choose the first player however you like",
     "from": "index"
   },
+  "kanban-ev": {
+    "text": "A start player is chosen at random, and that player opens the first round.",
+    "page": 7,
+    "query": "start player at random",
+    "from": "index"
+  },
   "kinfire-delve-vainglorys-grotto": {
     "text": "Choose who opens; the rules suggest whoever last attended a play, then continue clockwise.",
     "page": 6,
     "query": "Choose a player to go first",
+    "from": "index"
+  },
+  "king-of-tokyo": {
+    "text": "Everyone rolls the black dice, and whoever shows the most claw results opens.",
+    "page": 4,
+    "query": "results goes first",
     "from": "index"
   },
   "kingdomino": {
@@ -1163,10 +1247,76 @@
     "query": "The first king meeple to be pulled indicates which player can select first",
     "from": "index"
   },
+  "kingdomino-origins": {
+    "text": "The player whose tribe chief sits on the lowest-numbered domino nearest the box opens.",
+    "page": 2,
+    "query": "closest to the box starts",
+    "from": "index"
+  },
+  "kings-forge": {
+    "text": "A person is chosen at random to be First Player and receives the Anvil.",
+    "page": 5,
+    "query": "at random to be the First Player",
+    "from": "index"
+  },
+  "kites": {
+    "text": "Whoever most recently flew a kite is Start Player, or the table may choose at random.",
+    "page": 2,
+    "query": "a kite is the Start Player",
+    "from": "index"
+  },
+  "l-l-a-m-a": {
+    "text": "The youngest player opens the first round.",
+    "page": 1,
+    "query": "youngest player goes first",
+    "from": "index"
+  },
+  "labyrinth": {
+    "text": "Whoever last went treasure hunting opens; if unsure, the youngest player starts.",
+    "page": 2,
+    "query": "youngest player goes first",
+    "from": "index"
+  },
+  "lacuna": {
+    "text": "The two players pick a first player at random, and that player places the opening flower.",
+    "page": 4,
+    "query": "Désignez le premier joueur au",
+    "from": "index"
+  },
+  "land-vs-sea": {
+    "text": "The Land side opens, and in a team game the youngest Land teammate takes that first turn.",
+    "page": 6,
+    "query": "Land goes first",
+    "from": "index"
+  },
+  "lewis-and-clark-the-expedition": {
+    "text": "A starting player is chosen at random, and the game opens with that player's turn.",
+    "page": 3,
+    "query": "player is chosen randomly",
+    "from": "index"
+  },
+  "liberty-or-death-the-american-insurrection": {
+    "text": "After the first Event card is revealed, the Eligible Faction whose symbol is furthest left acts first.",
+    "page": 7,
+    "query": "Eligible Faction with the leftmost",
+    "from": "index"
+  },
+  "lie": {
+    "text": "The oldest player opens, and turns then proceed clockwise until a challenge.",
+    "page": 1,
+    "query": "starting with the oldest player",
+    "from": "index"
+  },
   "lost-cities": {
     "text": "The older of the two players takes the opening turn.",
     "page": 2,
     "query": "The oldest player begins",
+    "from": "index"
+  },
+  "lost-ruins-of-arnak": {
+    "text": "Whoever most recently visited a place they had never been gets the starting-player marker.",
+    "page": 6,
+    "query": "starting player is the one who most",
     "from": "index"
   },
   "machi-koro-legacy": {
@@ -1187,10 +1337,52 @@
     "query": "randomly determine the first player and give",
     "from": "index"
   },
+  "maracaibo": {
+    "text": "Whoever was last aboard a ship becomes start player and receives eight doubloons.",
+    "page": 3,
+    "query": "most recently on board a",
+    "from": "index"
+  },
+  "marvel-villainous": {
+    "text": "Whoever last read a Marvel comic opens; if unsure, the oldest player starts.",
+    "page": 3,
+    "query": "last player to read a Marvel comic goes first",
+    "from": "index"
+  },
+  "match-of-the-century": {
+    "text": "Players choose sides, and Spassky, holding the white queen, opens the first game of the match.",
+    "page": 3,
+    "query": "Spassky plays with the white pieces",
+    "from": "index"
+  },
+  "math-fluxx": {
+    "text": "Whoever first reaches out and draws a card is the one who opens.",
+    "page": 1,
+    "query": "whoever takes the initiative to get",
+    "from": "index"
+  },
   "medici": {
     "text": "Randomly choose a starting player for the first day.",
     "page": 4,
     "query": "randomly choose a starting player for the",
+    "from": "index"
+  },
+  "meeple-circus": {
+    "text": "Whoever last watched a circus performance takes the first-player token for act one.",
+    "page": 1,
+    "query": "last player to have seen a circus act becomes the first",
+    "from": "index"
+  },
+  "memoarrr": {
+    "text": "Whoever last had a volcanic or emotional outburst is the first start player.",
+    "page": 2,
+    "query": "volcanic or emotional outburst",
+    "from": "index"
+  },
+  "memoir-44": {
+    "text": "The scenario briefing names the starting side, which opens by playing a command card.",
+    "page": 3,
+    "query": "starting player, as indicated in the scenario",
     "from": "index"
   },
   "men-nefer": {
@@ -1199,10 +1391,46 @@
     "query": "Water Lily on position 1",
     "from": "rules"
   },
+  "menara": {
+    "text": "Whoever last entered a building's top floor opens, and play then continues in turn.",
+    "page": 11,
+    "query": "last entered the top",
+    "from": "index"
+  },
   "mind-mgmt-the-psychic-espionage-game": {
     "text": "The Recruiter takes the opening turn of the game.",
     "page": 3,
     "query": "Start the game with the Recruiter",
+    "from": "index"
+  },
+  "mint-works": {
+    "text": "The starting-player token goes to whoever has the freshest breath.",
+    "page": 4,
+    "query": "Starting Player Token goes to the player with the",
+    "from": "index"
+  },
+  "mission-red-planet-second-third-edition": {
+    "text": "Astronauts are placed randomly on the docks, and whoever occupies the leftmost dock opens.",
+    "page": 3,
+    "query": "most dock is the first player",
+    "from": "index"
+  },
+  "mississippi-queen": {
+    "text": "Boat tokens are shuffled onto the turn-order board to set the opening player order.",
+    "page": 2,
+    "query": "random order on the turn order board",
+    "from": "index"
+  },
+  "mists-over-carcassonne": {
+    "text": "The person reading the rules aloud is the start player, and turns then move clockwise.",
+    "page": 3,
+    "query": "Whoever is reading these rules is the start player",
+    "from": "index"
+  },
+  "modern-art-card-game": {
+    "text": "Whoever last went to a museum takes the First Player token.",
+    "page": 2,
+    "query": "most recently visited a museum takes the",
     "from": "index"
   },
   "money": {
@@ -1223,6 +1451,12 @@
     "query": "Decide who goes first",
     "from": "index"
   },
+  "monza": {
+    "text": "Play moves clockwise, and the youngest player opens.",
+    "page": 6,
+    "query": "The youngest player starts",
+    "from": "index"
+  },
   "moonrakers": {
     "text": "The player that rolls the least D Hazard goes first.",
     "page": 14,
@@ -1233,6 +1467,12 @@
     "text": "The first player is the player who last won a game of Moonrakers (or is chosen randomly).",
     "page": 4,
     "query": "last won a game of Moonrakers",
+    "from": "index"
+  },
+  "mr-jack": {
+    "text": "Players pick roles, and the Detective opens round one by playing one of four drawn characters.",
+    "page": 2,
+    "query": "detective chooses a character among the four and plays it",
     "from": "index"
   },
   "my-lil-everdell": {

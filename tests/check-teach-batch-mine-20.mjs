@@ -134,7 +134,7 @@ check("rebel recommends hourglass", JSON.stringify(rebel.remindersText).includes
 check("fire tower old wind", JSON.stringify(tower.commonMistakes).includes("opening roll"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 119", sw.includes('var VERSION = "2026.11.21.164";'));
+check("version 119", sw.includes('var VERSION = "2026.11.21.165";'));
 check("no stale 118 in the worker", !sw.includes("2026.11.21.118"));
 
 if (failures.length) {
