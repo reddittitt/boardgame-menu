@@ -173,6 +173,12 @@
     "query": "whose head is the most in the clouds",
     "from": "rules"
   },
+  "coffee-rush-winter": {
+    "text": "Choose a starting player. They take the starting player token and place it open side up.",
+    "page": 3,
+    "query": "Choose a starting player",
+    "from": "index"
+  },
   "cosmic-encounter": {
     "text": "Choose First Player: If this is the players’ first game, the youngest player is the first player and takes the first turn when the game begins.",
     "page": 5,

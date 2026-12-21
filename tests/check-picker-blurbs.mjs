@@ -68,9 +68,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 910, "catalog size " + json.names.length);
+assert(json.names.length === 911, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 199, "Cody " + cody.length);
+assert(cody.length === 200, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -161,7 +161,8 @@ const VACATION_EXCLUDE = [
   "gather-an-everdell-card-game",
   "honors-end",
   "tag-team-snk-arcade-legends",
-  "unmatched-adventures-teenage-mutant-ninja-turtles"
+  "unmatched-adventures-teenage-mutant-ninja-turtles",
+  "coffee-rush-winter"
 ];
 const EXCLUDE_WITHOUT_PICKER = [
   "altera",
@@ -172,7 +173,8 @@ const EXCLUDE_WITHOUT_PICKER = [
   "gather-an-everdell-card-game",
   "honors-end",
   "tag-team-snk-arcade-legends",
-  "unmatched-adventures-teenage-mutant-ninja-turtles"
+  "unmatched-adventures-teenage-mutant-ninja-turtles",
+  "coffee-rush-winter"
 ];
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",

@@ -594,7 +594,8 @@ for (const slug of slugs) {
   const mindMgmt = slug === "mind-mgmt-the-psychic-espionage-game";
   const chariotOwned = slug === "charioteer";
   const wyrmspanOwned = slug === "wyrmspan";
-  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned && !wyrmspanOwned) {
+  const coffeeRushWinter = slug === "coffee-rush-winter";
+  if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned && !wyrmspanOwned && !coffeeRushWinter) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
   if (legacyAdd) {
@@ -729,6 +730,17 @@ for (const slug of slugs) {
     assert(entry.cover === "covers/vegetable-stock.webp", "vegetable cover");
     continue;
   }
+  if (coffeeRushWinter) {
+    assert(!!entry, "coffee rush winter enrich");
+    assert(!oldEntry, "coffee rush winter is new");
+    assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "462564", "coffee rush winter row");
+    assert(entry.year === "2026" && entry.players === "2–4" && entry.time === "30–40", "coffee rush winter facts");
+    assert(entry.bggTime && entry.bggTime.min === 30 && entry.bggTime.max === 40, "coffee rush winter time");
+    assert(entry.weight === 1.83 && entry.bggRating === 7.52, "coffee rush winter stats");
+    assert(entry.cover === "covers/coffee-rush-winter.webp", "coffee rush winter cover");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.teachingScript && entry.commonMistakes && entry.rulesGlossary, "coffee rush winter sourced rules");
+    continue;
+  }
   if (!oldEntry || !entry) {
     assert(false, slug + " enrich added or removed");
     continue;
@@ -855,9 +867,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "136"].join(".");
-const currentVersion = ["2026", "11", "21", "137"].join(".");
-const currentEscaped = ["2026", "11", "21", "137"].join("\\.");
+const previousVersion = ["2026", "11", "21", "137"].join(".");
+const currentVersion = ["2026", "11", "21", "138"].join(".");
+const currentEscaped = ["2026", "11", "21", "138"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -877,9 +889,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "136"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "137"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .137");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .138");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
