@@ -416,7 +416,32 @@ const groupFill = new Set([
   "cosmic-encounter",
   "sekigahara-the-unification-of-japan",
   "tichu",
-  "distilled"
+  "distilled",
+  "mr-president-the-american-presidency-2001-2020",
+  "deliverance",
+  "the-7th-citadel",
+  "calico",
+  "ezra-and-nehemiah",
+  "almoravid-reconquista-and-riposte-in-spain-1085-1086",
+  "comancher-a-the-rise-and-fall-of-the-comanche-empire",
+  "nevsky-teutons-and-rus-in-collision-1240-1242",
+  "pericles-the-peloponnesian-wars",
+  "smash-up-excellent-movies-dudes",
+  "wayfarers-of-the-south-tigris",
+  "1754-conquest-the-french-and-indian-war",
+  "coraquest",
+  "for-northwood-a-solo-trick-taking-game",
+  "liberty-or-death-the-american-insurrection",
+  "sabika",
+  "tekhenu-obelisk-of-the-sun",
+  "1775-rebellion",
+  "boonlake",
+  "freedom-the-underground-railroad",
+  "near-and-far",
+  "smash-up-world-tour-culture-shock",
+  "the-thing-the-boardgame",
+  "western-legends",
+  "all-bridges-burning-red-revolt-and-white-guard-in-finland-1917-1918"
 ]);
 const videoFill = new Set([
   "1754-conquest-the-french-and-indian-war",
@@ -732,7 +757,8 @@ for (const slug of slugs) {
   }
   if (coffeeRushWinter) {
     assert(!!entry, "coffee rush winter enrich");
-    assert(!oldEntry, "coffee rush winter is new");
+    if (oldEntry) assert(JSON.stringify(entry) === JSON.stringify(oldEntry), "coffee rush winter unchanged");
+    else assert(!oldEntry, "coffee rush winter is new");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "462564", "coffee rush winter row");
     assert(entry.year === "2026" && entry.players === "2–4" && entry.time === "30–40", "coffee rush winter facts");
     assert(entry.bggTime && entry.bggTime.min === 30 && entry.bggTime.max === 40, "coffee rush winter time");
@@ -867,9 +893,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "137"].join(".");
-const currentVersion = ["2026", "11", "21", "138"].join(".");
-const currentEscaped = ["2026", "11", "21", "138"].join("\\.");
+const previousVersion = ["2026", "11", "21", "138"].join(".");
+const currentVersion = ["2026", "11", "21", "139"].join(".");
+const currentEscaped = ["2026", "11", "21", "139"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -889,9 +915,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "137"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "138"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .138");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .139");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
