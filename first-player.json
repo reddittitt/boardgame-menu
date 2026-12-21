@@ -1907,16 +1907,46 @@
     "query": "Choose the player wearing the most colorful",
     "from": "index"
   },
+  "salem-1692": {
+    "text": "Whoever receives the black cat takes the opening turn, and play then proceeds clockwise.",
+    "page": 5,
+    "query": "The player who was given the black cat goes first",
+    "from": "index"
+  },
+  "santorini-second-edition": {
+    "text": "The table may agree on who starts, or roll to decide, and that player takes the opening turn before play continues clockwise.",
+    "page": 2,
+    "query": "The start player takes the first turn",
+    "from": "index"
+  },
   "scales-of-fate": {
     "text": "Choose a starting player randomly and give them the first player marker.",
     "page": 4,
     "query": "Choose a starting player randomly and give",
     "from": "index"
   },
+  "scotland-yard": {
+    "text": "Mister X acts first in every round, after which the detectives and bobbies move in any order they choose.",
+    "page": 3,
+    "query": "Mister X makes their move first in each round",
+    "from": "index"
+  },
   "scout": {
     "text": "Agree on a starting player, who then takes the Starting Player Marker.",
     "page": 1,
     "query": "Decide on a starting player",
+    "from": "index"
+  },
+  "scrabble": {
+    "text": "Each person draws one tile, and whoever holds the letter nearest A opens, with a blank beating every letter.",
+    "page": 1,
+    "query": "The player with the letter closest to A goes first",
+    "from": "index"
+  },
+  "scythe": {
+    "text": "Whoever holds the Player Mat whose label shows the lowest number takes the opening turn, then play continues clockwise.",
+    "page": 8,
+    "query": "lowest number in the label on their Player Mat will go first",
     "from": "index"
   },
   "sea-salt-and-paper": {
@@ -1931,6 +1961,12 @@
     "query": "Choose the first player at random.",
     "from": "rules"
   },
+  "sekigahara-the-unification-of-japan": {
+    "text": "Each week the players bid a card, and the higher bid chooses who acts first for both turns of that week.",
+    "page": 5,
+    "query": "The winning player chooses who will move first",
+    "from": "index"
+  },
   "sequence": {
     "text": "Each side draws a card, and the higher card opens; redraw on a tie.",
     "page": 2,
@@ -1943,10 +1979,40 @@
     "query": "Determine a starting player at random",
     "from": "index"
   },
+  "shadows-over-camelot": {
+    "text": "King Arthur opens the game; if Arthur is not in play, the youngest player's knight starts.",
+    "page": 9,
+    "query": "King Arthur begins the game",
+    "from": "index"
+  },
+  "shake-that-city": {
+    "text": "The table randomly picks who will be the first active player.",
+    "page": 4,
+    "query": "Randomly choose someone to be the first active",
+    "from": "index"
+  },
+  "shakespeare": {
+    "text": "Discs are shuffled onto the Order track, and whoever lands in the first seat of that track sets the opening initiative.",
+    "page": 3,
+    "query": "placed first on the Order track",
+    "from": "index"
+  },
   "shallow-regrets": {
     "text": "The player who had the most remorseful day is the first player.",
     "page": 1,
     "query": "The player who had the most remorseful",
+    "from": "index"
+  },
+  "sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases": {
+    "text": "The group chooses a lead investigator, who reads the case introduction and takes the opening turn.",
+    "page": 8,
+    "query": "A player is chosen as the “lead investigator”",
+    "from": "index"
+  },
+  "silver-and-gold": {
+    "text": "The table names any player to open, and that start player later rotates clockwise after the third action.",
+    "page": 2,
+    "query": "any player is chosen as the player to start the game",
     "from": "index"
   },
   "skip-bo": {
@@ -1965,6 +2031,126 @@
     "text": "The altitude arrow shows who places a die first; the Pilot opens round one.",
     "page": 4,
     "query": "the Pilot (blue)",
+    "from": "index"
+  },
+  "sleeping-queens": {
+    "text": "The person seated left of the dealer takes the opening turn, and play continues clockwise.",
+    "page": 1,
+    "query": "The player to the left of the dealer goes first",
+    "from": "index"
+  },
+  "small-world": {
+    "text": "Whoever has the pointiest ears opens the game and takes the first turn, after which play proceeds clockwise.",
+    "page": 2,
+    "query": "whose ears are the most pointed starts the game",
+    "from": "index"
+  },
+  "smash-up": {
+    "text": "Whoever woke earliest that morning takes the opening turn, then play continues clockwise.",
+    "page": 3,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-awesome-level-9000": {
+    "text": "The player who rose earliest that morning opens, and turns then proceed clockwise.",
+    "page": 4,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-big-in-japan": {
+    "text": "Whoever watched anime most recently opens the game, then play continues clockwise.",
+    "page": 3,
+    "query": "Whoever watched anime most recently goes first",
+    "from": "index"
+  },
+  "smash-up-cease-and-desist": {
+    "text": "The person who most recently borrowed something takes the opening turn, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever borrowed something most recently goes first",
+    "from": "index"
+  },
+  "smash-up-excellent-movies-dudes": {
+    "text": "Whoever last watched an 80s film opens; if that is tied, the table may pick freely.",
+    "page": 4,
+    "query": "Whoever most recently watched a film from the 80s goes first",
+    "from": "index"
+  },
+  "smash-up-its-your-fault": {
+    "text": "The player most recently blamed for something takes the opening turn, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever got blamed for something most recently goes first",
+    "from": "index"
+  },
+  "smash-up-marvel": {
+    "text": "Whoever last read a Marvel comic book opens, and turns then proceed clockwise.",
+    "page": 4,
+    "query": "Whoever most recently read a Marvel comic book goes first",
+    "from": "index"
+  },
+  "smash-up-monster-smash": {
+    "text": "The person who got out of bed earliest that morning starts, and play continues clockwise.",
+    "page": 4,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-munchkin": {
+    "text": "Whoever rose earliest that morning takes the first turn, after which play continues clockwise.",
+    "page": 3,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-oops-you-did-it-again": {
+    "text": "The player who most recently repeated a common mistake opens, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever most recently repeated a common mistake goes first",
+    "from": "index"
+  },
+  "smash-up-pretty-pretty-smash-up": {
+    "text": "Whoever was up earliest that morning starts the game, and turns then proceed clockwise.",
+    "page": 4,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-science-fiction-double-feature": {
+    "text": "The player who last traveled to another country opens, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever most recently visited another country",
+    "from": "index"
+  },
+  "smash-up-that-70s-expansion": {
+    "text": "Whoever most recently watched a show made in the seventies opens, then play continues clockwise.",
+    "page": 3,
+    "query": "Whoever watched a show made in the",
+    "from": "index"
+  },
+  "smash-up-the-obligatory-cthulhu-set": {
+    "text": "The person who woke earliest that morning takes the opening turn, and play continues clockwise.",
+    "page": 4,
+    "query": "Whoever got up the earliest this morning goes first",
+    "from": "index"
+  },
+  "smash-up-what-were-we-thinking": {
+    "text": "Whoever celebrated a birthday most recently opens the game, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever had a birthday most recently goes first",
+    "from": "index"
+  },
+  "smash-up-world-tour-culture-shock": {
+    "text": "The player who last visited another country takes the opening turn, then play continues clockwise.",
+    "page": 4,
+    "query": "Whoever most recently visited another country goes first",
+    "from": "index"
+  },
+  "smash-up-world-tour-international-incident": {
+    "text": "Whoever most recently traveled abroad opens the game, and turns then proceed clockwise.",
+    "page": 4,
+    "query": "Whoever most recently visited another country goes first",
+    "from": "index"
+  },
+  "snailed-it": {
+    "text": "The youngest person at the table opens the first round, then play moves left.",
+    "page": 2,
+    "query": "The youngest player goes first",
     "from": "index"
   },
   "sniper-elite-the-board-game": {
@@ -1991,6 +2177,12 @@
     "query": "been closest to the Sun most recently",
     "from": "index"
   },
+  "sorry-sliders": {
+    "text": "The youngest player, or whoever says Sorry most often, takes the opening turn, and play moves left.",
+    "page": 1,
+    "query": "The youngest player (or the one who says",
+    "from": "index"
+  },
   "splendor": {
     "text": "The youngest player receives the First Player marker.",
     "page": 2,
@@ -2003,10 +2195,82 @@
     "query": "Choose the first player randomly",
     "from": "index"
   },
+  "spyfall": {
+    "text": "The most suspicious-looking player deals the first round, starts the timer, and asks the opening question.",
+    "page": 3,
+    "query": "most suspicious-looking player is the dealer in the first round",
+    "from": "index"
+  },
+  "star-fluxx": {
+    "text": "The dealer opens, or the table may instead pick someone at random.",
+    "page": 1,
+    "query": "The dealer goes first",
+    "from": "index"
+  },
+  "star-realms": {
+    "text": "A random player takes the opening turn and draws a three-card starting hand.",
+    "page": 3,
+    "query": "Randomly determine which player will play first",
+    "from": "index"
+  },
+  "star-realms-colony-wars": {
+    "text": "The table randomly chooses who plays first, and that player draws three cards while the other draws five.",
+    "page": 1,
+    "query": "Randomly determine which player will play first",
+    "from": "index"
+  },
+  "star-trek-catan": {
+    "text": "The oldest player at the table takes the opening turn.",
+    "page": 2,
+    "query": "The oldest player goes first",
+    "from": "index"
+  },
+  "star-wars-the-deckbuilding-game": {
+    "text": "The Empire acts first, then the Rebels, and the two sides alternate until someone wins.",
+    "page": 13,
+    "query": "The Empire takes the first turn",
+    "from": "index"
+  },
+  "star-wars-villainous": {
+    "text": "Whoever last used the Force starts; if that is unclear, the oldest player opens.",
+    "page": 3,
+    "query": "The last player to use the Force, or the oldest player, goes first",
+    "from": "index"
+  },
+  "steam-park": {
+    "text": "After everyone finishes rolling, the first person to claim the lowest remaining turn-order token acts first in the Actions phase.",
+    "page": 5,
+    "query": "grab the first player",
+    "from": "index"
+  },
+  "stockpile": {
+    "text": "Whoever spent the most on their last meal receives the First Player Token and opens the game.",
+    "page": 2,
+    "query": "The game begins with the player who paid the",
+    "from": "index"
+  },
+  "stratego": {
+    "text": "The player commanding the red army takes the opening move.",
+    "page": 2,
+    "query": "red player moves first",
+    "from": "index"
+  },
   "stroganov": {
     "text": "Randomly determine the starting player, and place their Cossack on the right side of the starting tile.",
     "page": 4,
     "query": "Randomly determine the starting player, and place",
+    "from": "index"
+  },
+  "suburbia": {
+    "text": "A start player is chosen at random and given the Start Player marker.",
+    "page": 3,
+    "query": "Randomly choose a start player",
+    "from": "index"
+  },
+  "super-kawaii-pets": {
+    "text": "Whoever most recently petted an animal opens the game and receives the First Player Card.",
+    "page": 2,
+    "query": "The player who last petted an animal starts the game",
     "from": "index"
   },
   "survive-escape-from-atlantis": {
