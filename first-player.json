@@ -5,10 +5,22 @@
     "query": "Choose a first player",
     "from": "index"
   },
+  "a-gest-of-robin-hood": {
+    "text": "Robin Hood always acts first when a new Ballad begins.",
+    "page": 5,
+    "query": "Robin Hood will always be First Eligible",
+    "from": "index"
+  },
   "a-place-for-all-my-books": {
     "text": "The player who most recently acquired a new book will be the first player.",
     "page": 3,
     "query": "The player who most recently acquired a",
+    "from": "index"
+  },
+  "acquire": {
+    "text": "Each player places a drawn tile, and whoever lands closest to 1A takes the opening turn.",
+    "page": 4,
+    "query": "tile closest to 1A goes first",
     "from": "index"
   },
   "agent-avenue": {
@@ -23,10 +35,40 @@
     "query": "Players choose a starting player who receives",
     "from": "index"
   },
+  "air-land-and-sea": {
+    "text": "Whoever is dealt the red Supreme Commander card opens the battle.",
+    "page": 3,
+    "query": "red Supreme Commander card (1st Player)",
+    "from": "index"
+  },
+  "air-land-and-sea-spies-lies-and-supplies": {
+    "text": "The player holding the red Supreme Commander card takes the opening turn.",
+    "page": 2,
+    "query": "red Supreme Commander card (1st Player)",
+    "from": "index"
+  },
   "archaeology-the-new-expedition": {
     "text": "The first player is the last person to have put their feet in the sand.",
     "page": 5,
     "query": "The first player is the last person",
+    "from": "index"
+  },
+  "archduke": {
+    "text": "The seat immediately left of the dealer takes the opening action.",
+    "page": 2,
+    "query": "Play begins by the player left-of-dealer",
+    "from": "index"
+  },
+  "arcs": {
+    "text": "Hand the initiative marker to a randomly chosen player.",
+    "page": 4,
+    "query": "Give the initiative marker to a random player",
+    "from": "index"
+  },
+  "ark-nova": {
+    "text": "Pick the starting player at random; turns then proceed clockwise.",
+    "page": 5,
+    "query": "Randomly determine a start player",
     "from": "index"
   },
   "atlantis-rising-second-edition": {
@@ -47,10 +89,22 @@
     "query": "Randomly determine a starting player",
     "from": "index"
   },
+  "backgammon": {
+    "text": "Both players roll one die, and the higher roll starts and uses both dice for that opening move.",
+    "page": 2,
+    "query": "player throwing the higher number",
+    "from": "index"
+  },
   "biblios": {
     "text": "Select the first player through a method of your choice (oldest player, for example).",
     "page": 3,
     "query": "Select the first player through a method",
+    "from": "index"
+  },
+  "blokus": {
+    "text": "Pick any player to take the opening turn, then continue clockwise.",
+    "page": 1,
+    "query": "Choose a player to go first",
     "from": "index"
   },
   "bohnanza": {
@@ -59,10 +113,28 @@
     "query": "Pick a starting player and give them",
     "from": "rules"
   },
+  "bomb-busters": {
+    "text": "Name a Captain at random for the first mission; that Captain acts first, then play continues clockwise.",
+    "page": 2,
+    "query": "Designate a Captain (at random for the first mission",
+    "from": "index"
+  },
   "boop": {
     "text": "The player who most recently pet a cat will be the first player - or choose a first player at random.",
     "page": 2,
     "query": "The player who most recently pet a",
+    "from": "index"
+  },
+  "brass-birmingham": {
+    "text": "Shuffle every Character tile and lay them on the Turn Order Track in a random sequence.",
+    "page": 3,
+    "query": "random order on the Turn Order Track",
+    "from": "index"
+  },
+  "brick-like-this": {
+    "text": "In round one, the team with the oldest player chooses a Shape Card before the others.",
+    "page": 2,
+    "query": "team that contains the oldest player",
     "from": "index"
   },
   "brink": {
@@ -101,10 +173,22 @@
     "query": "Give the starting player marker to the youngest player and let the race begin!",
     "from": "rules"
   },
+  "camel-up-the-card-game": {
+    "text": "The opening leg begins with the youngest player.",
+    "page": 3,
+    "query": "youngest player is naturally the starting",
+    "from": "index"
+  },
   "canopy": {
     "text": "The last player to water a plant is the first player.",
     "page": 2,
     "query": "The last player to water a plant",
+    "from": "index"
+  },
+  "caper-europe": {
+    "text": "The Round Tracker icon shows which Mastermind leads that round.",
+    "page": 4,
+    "query": "which Mastermind goes first that round",
     "from": "index"
   },
   "carcassonne-the-city": {
@@ -155,6 +239,12 @@
     "query": "Randomly determine the player who gets the",
     "from": "index"
   },
+  "celestia": {
+    "text": "Use any agreed method to pick who captains the aircraft first.",
+    "page": 2,
+    "query": "determine the first captain of the aircraft",
+    "from": "index"
+  },
   "cellulose-a-plant-cell-biology-game": {
     "text": "Give the First Player Marker to the last one to water a plant (or decide randomly).",
     "page": 4,
@@ -167,16 +257,40 @@
     "query": "The player with the symbol on his",
     "from": "index"
   },
+  "charioteer": {
+    "text": "Choose a first player at random.",
+    "page": 11,
+    "query": "Choose a first player at random",
+    "from": "index"
+  },
+  "chess": {
+    "text": "White opens the game and the two sides then move in turn.",
+    "page": 2,
+    "query": "player with the white pieces commences the game",
+    "from": "index"
+  },
   "cloud-city": {
     "text": "The first player is the person whose head is the most in the clouds.",
     "page": 1,
     "query": "whose head is the most in the clouds",
     "from": "rules"
   },
+  "codenames": {
+    "text": "The key card lights show which team gives the opening clue.",
+    "page": 3,
+    "query": "starting team will give the first clue",
+    "from": "index"
+  },
   "coffee-rush-winter": {
     "text": "Choose a starting player. They take the starting player token and place it open side up.",
     "page": 3,
     "query": "Choose a starting player",
+    "from": "index"
+  },
+  "container": {
+    "text": "Whoever last captained a seagoing vessel starts, or else pick someone at random.",
+    "page": 3,
+    "query": "captained a seagoing vessel goes first",
     "from": "index"
   },
   "cosmic-encounter": {
@@ -190,6 +304,24 @@
     "page": 1,
     "query": "Choose a starting player (the player who has most recently visited a",
     "from": "rules"
+  },
+  "cover-your-assets": {
+    "text": "After a dealer is chosen, the player seated to that dealer's left opens play.",
+    "page": 4,
+    "query": "player to the left of the dealer goes first",
+    "from": "index"
+  },
+  "cozy-stickerville": {
+    "text": "After shuffling the year 1 event deck, pick someone to take the opening turn.",
+    "page": 1,
+    "query": "choose a player to take the first turn",
+    "from": "index"
+  },
+  "cryptid": {
+    "text": "Choose a starting player; the rules suggest the person who set up the map.",
+    "page": 4,
+    "query": "whoever sets up the map",
+    "from": "index"
   },
   "cytosis-a-cell-biology-board-game": {
     "text": "The player who most recently looked into a microscope receives the First Player Marker.",
@@ -227,10 +359,22 @@
     "query": "Randomly choose a starting player",
     "from": "index"
   },
+  "dune-imperium-uprising": {
+    "text": "The Objective card that shows the First Player marker decides who receives it.",
+    "page": 5,
+    "query": "Objective shows the First Player marker",
+    "from": "index"
+  },
   "encyclopedia": {
     "text": "The first player is determined randomly.",
     "page": 21,
     "query": "the first player is determined randomly",
+    "from": "index"
+  },
+  "everdell-the-complete-collection": {
+    "text": "Whoever is judged the most humble player opens the game.",
+    "page": 6,
+    "query": "most humble player goes first",
     "from": "index"
   },
   "ezra-and-nehemiah": {
@@ -245,10 +389,28 @@
     "query": "Choose a starting player, that player chooses",
     "from": "index"
   },
+  "fire-tower": {
+    "text": "Roll the die for wind; the tower nearest that starting wind direction takes the first turn.",
+    "page": 3,
+    "query": "wind direction and starting player",
+    "from": "index"
+  },
+  "five-crowns": {
+    "text": "The seat to the dealer's left opens the round, then play continues clockwise.",
+    "page": 1,
+    "query": "dealer’s left goes first",
+    "from": "index"
+  },
   "flamecraft": {
     "text": "Choose the first player.",
     "page": 5,
     "query": "choose the first player",
+    "from": "index"
+  },
+  "flip-7": {
+    "text": "Pick one player to deal for the round.",
+    "page": 1,
+    "query": "choose a player to be the Dealer for the round",
     "from": "index"
   },
   "fliptoons": {
@@ -263,6 +425,24 @@
     "query": "Give the player who most recently watched a cartoon the first player card.",
     "from": "rules"
   },
+  "for-sale": {
+    "text": "The bidder who lives in the largest house opens the first auction.",
+    "page": 3,
+    "query": "lives in the largest house begins",
+    "from": "index"
+  },
+  "forest-shuffle": {
+    "text": "Whoever most recently walked in the forest opens the game.",
+    "page": 2,
+    "query": "last took a walk in the forest starts",
+    "from": "index"
+  },
+  "foundations-of-metropolis": {
+    "text": "Decide the first player; by default the game owner picks, and may pick themselves.",
+    "page": 4,
+    "query": "Decide who will be the first player",
+    "from": "index"
+  },
   "frogriders": {
     "text": "Choose a starting player, who begins the game with her turn.",
     "page": 2,
@@ -275,16 +455,40 @@
     "query": "The player to the left of the",
     "from": "index"
   },
+  "got-five": {
+    "text": "The youngest player takes the opening turn.",
+    "page": 3,
+    "query": "Youngest player starts",
+    "from": "index"
+  },
   "great-western-trail": {
     "text": "Determine a starting player.",
     "page": 5,
     "query": "determine a starting player",
     "from": "index"
   },
+  "gruntz": {
+    "text": "Choose one player as Attacker, at random or by declaring war; the Attacker acts first.",
+    "page": 1,
+    "query": "Attacker player goes first",
+    "from": "index"
+  },
+  "hanabi": {
+    "text": "Whoever is wearing the most colorful clothes opens the game.",
+    "page": 2,
+    "query": "most colorful clothing begins the game",
+    "from": "index"
+  },
   "harmonies": {
     "text": "The player to have last seen a magnificent landscape is the first player. Point the Central Board's arrow toward them.",
     "page": 2,
     "query": "magnificent landscape is the first player",
+    "from": "index"
+  },
+  "harvest": {
+    "text": "The numbers on the opening Sunrise tiles set the order for the first sunrise phase.",
+    "page": 5,
+    "query": "Sunrise order for the first",
     "from": "index"
   },
   "hypothetically": {
@@ -453,6 +657,12 @@
     "text": "Choose a starting player randomly and give them the first player marker.",
     "page": 4,
     "query": "Choose a starting player randomly and give",
+    "from": "index"
+  },
+  "sea-salt-and-paper": {
+    "text": "Choose the first player at random.",
+    "page": 1,
+    "query": "Choose the first player at random",
     "from": "index"
   },
   "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper": {
@@ -657,18 +867,6 @@
     "text": "Determine the first player in any way you like.",
     "page": 3,
     "query": "Determine the first player in any way",
-    "from": "index"
-  },
-  "sea-salt-and-paper": {
-    "text": "Choose the first player at random.",
-    "page": 1,
-    "query": "Choose the first player at random",
-    "from": "index"
-  },
-  "charioteer": {
-    "text": "Choose a first player at random.",
-    "page": 11,
-    "query": "Choose a first player at random",
     "from": "index"
   },
   "wyrmspan": {
