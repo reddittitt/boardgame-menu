@@ -198,7 +198,7 @@ check("take 5 kept its mistakes", Array.isArray(games.enrich["take-5"].commonMis
 check("mountain goats now has a teaching script", !!games.enrich["mountain-goats"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 145", sw.includes('var VERSION = "2026.11.21.163";'));
+check("version 145", sw.includes('var VERSION = "2026.11.21.164";'));
 check("no stale 144", !sw.includes("2026.11.21.144"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
