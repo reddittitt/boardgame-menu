@@ -193,13 +193,13 @@ check("no thanks says points", JSON.stringify(games.enrich["no-thanks"].teaching
 check("9 lives says points", JSON.stringify(games.enrich["9-lives"].teachingScript).includes("point"));
 check("castle says points", JSON.stringify(games.enrich["carcassonne-the-castle"].teachingScript).includes("point"));
 check("cytosis says health points", JSON.stringify(games.enrich["cytosis-a-cell-biology-board-game"].teachingScript).includes("Health Points"));
-check("dark moon was not filled", !games.enrich["dark-moon"].teachingScript);
-check("fun facts was not filled", !games.enrich["fun-facts"].teachingScript);
+check("dark moon now has a teaching script", !!games.enrich["dark-moon"].teachingScript);
+check("fun facts now has a teaching script", !!games.enrich["fun-facts"].teachingScript);
 check("wilmot kept its mistakes", Array.isArray(games.enrich["wilmots-warehouse"].commonMistakes) && games.enrich["wilmots-warehouse"].commonMistakes.length === 4);
 check("cytosis kept its mistakes", Array.isArray(games.enrich["cytosis-a-cell-biology-board-game"].commonMistakes) && games.enrich["cytosis-a-cell-biology-board-game"].commonMistakes.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 142", sw.includes('var VERSION = "2026.11.21.142";'));
+check("version 142", sw.includes('var VERSION = "2026.11.21.143";'));
 check("no stale 141", !sw.includes("2026.11.21.141"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
