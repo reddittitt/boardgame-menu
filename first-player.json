@@ -1775,6 +1775,12 @@
     "query": "The first King to be pulled indicates which player can",
     "from": "index"
   },
+  "quiddler": {
+    "text": "Whoever sits immediately clockwise of the dealer opens the round.",
+    "page": 1,
+    "query": "The player to the dealer’s left goes first",
+    "from": "index"
+  },
   "qwirkle": {
     "text": "Each player announces their best matching set, and the largest announced set is played first.",
     "page": 2,
