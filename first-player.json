@@ -797,10 +797,28 @@
     "query": "The youngest player goes first",
     "from": "index"
   },
+  "dragonrealm": {
+    "text": "The adventurer who has journeyed farthest from home opens, and turns then pass left.",
+    "page": 3,
+    "query": "Whoever traveled furthest from home goes first",
+    "from": "index"
+  },
+  "dragons-breath": {
+    "text": "The boldest player opens the round and takes the dragon dad, then play proceeds clockwise.",
+    "page": 9,
+    "query": "The bravest player begins",
+    "from": "index"
+  },
   "dune-imperium-uprising": {
     "text": "The Objective card that shows the First Player marker decides who receives it.",
     "page": 5,
     "query": "Objective shows the First Player marker",
+    "from": "index"
+  },
+  "el-grande": {
+    "text": "The person who most recently traveled to Spain receives the First Player marker and opens the round.",
+    "page": 3,
+    "query": "Whoever visited Spain most recently",
     "from": "index"
   },
   "encyclopedia": {
@@ -809,10 +827,22 @@
     "query": "the first player is determined randomly",
     "from": "index"
   },
+  "everdell": {
+    "text": "Whoever is the most modest among the group takes the opening turn.",
+    "page": 6,
+    "query": "The most humble player goes first",
+    "from": "index"
+  },
   "everdell-the-complete-collection": {
     "text": "Whoever is judged the most humble player opens the game.",
     "page": 6,
     "query": "most humble player goes first",
+    "from": "index"
+  },
+  "exploding-kittens": {
+    "text": "The group names who opens, using any lighthearted criterion they like, and play then moves clockwise.",
+    "page": 1,
+    "query": "player to go first",
     "from": "index"
   },
   "ezra-and-nehemiah": {
@@ -833,10 +863,22 @@
     "query": "wind direction and starting player",
     "from": "index"
   },
+  "fireball-island-the-curse-of-vul-kar": {
+    "text": "The youngest person at the table takes the opening move from the Hello-copter.",
+    "page": 2,
+    "query": "The youngest player goes",
+    "from": "index"
+  },
   "five-crowns": {
     "text": "The seat to the dealer's left opens the round, then play continues clockwise.",
     "page": 1,
     "query": "dealer’s left goes first",
+    "from": "index"
+  },
+  "five-tribes-the-djinns-of-naqala": {
+    "text": "Whoever holds the first Bid Order slot opens the bidding, and the purchased Turn Order then decides who acts first that round.",
+    "page": 3,
+    "query": "Bid Order track goes first",
     "from": "index"
   },
   "flamecraft": {
@@ -845,10 +887,22 @@
     "query": "choose the first player",
     "from": "index"
   },
+  "flick-em-up": {
+    "text": "Each team sets its own order of play, and the cowboy holding the initiative token opens the scenario.",
+    "page": 5,
+    "query": "Who will play first",
+    "from": "index"
+  },
   "flip-7": {
     "text": "Pick one player to deal for the round.",
     "page": 1,
     "query": "choose a player to be the Dealer for the round",
+    "from": "index"
+  },
+  "flip-city": {
+    "text": "Whoever most recently flipped a table opens, then turns continue clockwise.",
+    "page": 1,
+    "query": "The last player to have flipped a table is the start player",
     "from": "index"
   },
   "fliptoons": {
@@ -863,10 +917,34 @@
     "query": "Give the player who most recently watched a cartoon the first player card.",
     "from": "rules"
   },
+  "fluxx": {
+    "text": "The dealer opens the game, or the table may pick someone at random instead.",
+    "page": 1,
+    "query": "The dealer goes first",
+    "from": "index"
+  },
   "for-sale": {
     "text": "The bidder who lives in the largest house opens the first auction.",
     "page": 3,
     "query": "lives in the largest house begins",
+    "from": "index"
+  },
+  "forbidden-desert": {
+    "text": "Whoever is thirstiest opens, and play then continues to the left.",
+    "page": 3,
+    "query": "The thirstiest player goes first",
+    "from": "index"
+  },
+  "forbidden-jungle": {
+    "text": "The person who most recently touched a tree opens, and play then continues to the left.",
+    "page": 3,
+    "query": "last touched a tree goes first",
+    "from": "index"
+  },
+  "forbidden-sky": {
+    "text": "Whoever most recently flew opens, and play then continues to the left.",
+    "page": 3,
+    "query": "last traveled by air goes first",
     "from": "index"
   },
   "forest-shuffle": {
@@ -881,10 +959,52 @@
     "query": "Decide who will be the first player",
     "from": "index"
   },
+  "fractured-sky": {
+    "text": "Whoever most recently spotted a shooting star is first and places a turn-order cube in the opening slot.",
+    "page": 6,
+    "query": "most recently saw a shooting star",
+    "from": "index"
+  },
+  "freedom-the-underground-railroad": {
+    "text": "A Lead Player is chosen at random and receives the lantern that marks who acts first.",
+    "page": 4,
+    "query": "Randomly determine a Lead Player",
+    "from": "index"
+  },
   "frogriders": {
     "text": "Choose a starting player, who begins the game with her turn.",
     "page": 2,
     "query": "Choose a starting player, who begins the",
+    "from": "index"
+  },
+  "fugitive": {
+    "text": "The Fugitive opens every game, then the Marshal answers, and the two keep alternating.",
+    "page": 4,
+    "query": "The Fugitive always takes the first turn",
+    "from": "index"
+  },
+  "fun-facts": {
+    "text": "The group selects someone to hold the Star, and that person opens the round.",
+    "page": 1,
+    "query": "they are the first player",
+    "from": "index"
+  },
+  "galaxy-trucker": {
+    "text": "The boldest player calls the start of shipbuilding, after which everyone grabs components at once.",
+    "page": 2,
+    "query": "the boldest player says",
+    "from": "index"
+  },
+  "galaxy-trucker-second-edition": {
+    "text": "The boldest player calls the start, and every player then builds a ship at the same time.",
+    "page": 4,
+    "query": "the boldest player says",
+    "from": "index"
+  },
+  "garden-guests": {
+    "text": "The team that includes someone who most recently worked in a garden opens, or the table may pick a starting team another way.",
+    "page": 2,
+    "query": "last worked in a garden goes first",
     "from": "index"
   },
   "gem": {
@@ -893,10 +1013,34 @@
     "query": "The player to the left of the",
     "from": "index"
   },
+  "ghosts-of-christmas": {
+    "text": "The Start Player Marker is handed out at random, and bidding plus card play begin with that player.",
+    "page": 2,
+    "query": "Randomly give the Start Player Marker",
+    "from": "index"
+  },
+  "gingerbread-house": {
+    "text": "The table names a starting witch, for example whoever last visited a forest, and that witch opens play.",
+    "page": 3,
+    "query": "Determine a starting witch",
+    "from": "index"
+  },
+  "goodcritters": {
+    "text": "Whoever owns the game begins as Boss and holds the Boss Marker for the opening round.",
+    "page": 5,
+    "query": "always the first Boss",
+    "from": "index"
+  },
   "got-five": {
     "text": "The youngest player takes the opening turn.",
     "page": 3,
     "query": "Youngest player starts",
+    "from": "index"
+  },
+  "grand-austria-hotel": {
+    "text": "A start player is chosen at random and receives the turn-order tile marked 1.",
+    "page": 4,
+    "query": "Randomly select a start player",
     "from": "index"
   },
   "great-western-trail": {
@@ -911,6 +1055,12 @@
     "query": "Attacker player goes first",
     "from": "index"
   },
+  "guildhall": {
+    "text": "The table names who opens, and that player begins the opening discard-and-draw setup.",
+    "page": 2,
+    "query": "Choose a player to go first",
+    "from": "index"
+  },
   "hanabi": {
     "text": "Whoever is wearing the most colorful clothes opens the game.",
     "page": 2,
@@ -923,6 +1073,12 @@
     "query": "magnificent landscape is the first player",
     "from": "index"
   },
+  "harry-potter-hogwarts-battle": {
+    "text": "The group picks which Hero opens, and later turns continue clockwise.",
+    "page": 5,
+    "query": "Choose a Hero to go first",
+    "from": "index"
+  },
   "harvest": {
     "text": "The numbers on the opening Sunrise tiles set the order for the first sunrise phase.",
     "page": 5,
@@ -933,6 +1089,42 @@
     "text": "Cars are placed at random on the starting grid, which sets who acts first in round one.",
     "page": 3,
     "query": "player order for the first round",
+    "from": "index"
+  },
+  "hey-thats-my-fish": {
+    "text": "The youngest player opens both penguin placement and the first turn, then play proceeds clockwise.",
+    "page": 1,
+    "query": "beginning with the youngest player",
+    "from": "index"
+  },
+  "high-society": {
+    "text": "Whoever shuffled the status deck opens the first auction.",
+    "page": 3,
+    "query": "player who shuffled the deck starts the game",
+    "from": "index"
+  },
+  "horrified": {
+    "text": "Whoever most recently ate garlic opens, and later turns proceed clockwise.",
+    "page": 5,
+    "query": "most recently ate garlic takes the first turn",
+    "from": "index"
+  },
+  "horrified-american-monsters": {
+    "text": "Whoever most recently watched a horror movie opens, and later turns proceed clockwise.",
+    "page": 5,
+    "query": "most recently saw a",
+    "from": "index"
+  },
+  "hue": {
+    "text": "The oldest player is named Start Player and takes the opening turn.",
+    "page": 1,
+    "query": "The oldest player is the Start Player",
+    "from": "index"
+  },
+  "hummingbirds": {
+    "text": "Whoever most recently spotted a hummingbird opens, and play then continues clockwise.",
+    "page": 2,
+    "query": "seen a hummingbird most recently goes first",
     "from": "index"
   },
   "hypothetically": {

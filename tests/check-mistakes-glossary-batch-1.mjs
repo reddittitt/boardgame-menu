@@ -228,7 +228,7 @@ check("lairs was not given a teaching script", !games.enrich.lairs.teachingScrip
 check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 152", sw.includes('var VERSION = "2026.11.21.163";'));
+check("version 152", sw.includes('var VERSION = "2026.11.21.164";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
