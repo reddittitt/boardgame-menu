@@ -2213,12 +2213,6 @@
     "query": "Randomly determine which player will play first",
     "from": "index"
   },
-  "star-realms-colony-wars": {
-    "text": "The table randomly chooses who plays first, and that player draws three cards while the other draws five.",
-    "page": 1,
-    "query": "Randomly determine which player will play first",
-    "from": "index"
-  },
   "star-trek-catan": {
     "text": "The oldest player at the table takes the opening turn.",
     "page": 2,

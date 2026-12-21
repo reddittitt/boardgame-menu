@@ -51,7 +51,6 @@ const added = [
   "spyfall",
   "star-fluxx",
   "star-realms",
-  "star-realms-colony-wars",
   "star-trek-catan",
   "star-wars-the-deckbuilding-game",
   "star-wars-villainous",
@@ -69,6 +68,7 @@ const skipped = [
   "slingz",
   "space-cadets-dice-duel",
   "spirit-island",
+  "star-realms-colony-wars",
   "sushi-go",
   "taboo"
 ];
