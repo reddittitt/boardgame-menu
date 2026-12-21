@@ -205,11 +205,11 @@ check("house of riddles stays cooperative", JSON.stringify(games.enrich["exit-th
 check("stormy flight stays cooperative", JSON.stringify(games.enrich["exit-the-game-the-stormy-flight"].teachingScript).toLowerCase().includes("together"));
 check("photosynthesis kept its mistakes", Array.isArray(games.enrich.photosynthesis.commonMistakes) && games.enrich.photosynthesis.commonMistakes.length === 5);
 check("stormy flight kept its mistakes", Array.isArray(games.enrich["exit-the-game-the-stormy-flight"].commonMistakes) && games.enrich["exit-the-game-the-stormy-flight"].commonMistakes.length === 3);
-check("on tour was not filled", !games.enrich["on-tour"].teachingScript);
+check("on tour now has a teaching script", !!games.enrich["on-tour"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 144", sw.includes('var VERSION = "2026.11.21.144";'));
-check("no stale 143", !sw.includes("2026.11.21.143"));
+check("version 145", sw.includes('var VERSION = "2026.11.21.145";'));
+check("no stale 144", !sw.includes("2026.11.21.144"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

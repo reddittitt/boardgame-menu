@@ -120669,7 +120669,194 @@
             "text": "The booklet's harder game drops the swap. You may only draw."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Chart a ten-day trip across Europe. The first player whose ten days connect in order wins.",
+            "source": {
+              "page": 1,
+              "query": "first player"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the board in the center. Give each player tile holders showing days 1 through 10. Mix all country and transportation tiles face down.",
+            "source": {
+              "page": 1,
+              "query": "displayed in order, facing that player"
+            }
+          },
+          {
+            "lead": "Fill",
+            "text": "Without taking turns, each player draws one tile at a time and places it in any open day until everyone holds ten tiles. Once placed, a tile cannot be slid to another day, though later turns may replace or swap tiles.",
+            "source": {
+              "page": 1,
+              "query": "may not be moved within the tile holder"
+            }
+          },
+          {
+            "lead": "Market",
+            "text": "Stack the leftover tiles as a draw pile and turn the top three face up as discard piles. Choose a first player; turns then go clockwise.",
+            "source": {
+              "page": 1,
+              "query": "three discard piles"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Either draw a tile or swap two tiles in your trip. A drawn tile comes from the draw pile or the top of one discard pile.",
+            "source": {
+              "page": 2,
+              "query": "draw a new tile or swap two tiles"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "After drawing, replace one of your ten tiles, or discard the new tile onto a discard pile. A replaced tile also goes to a discard pile. If you take the last tile from a discard pile, refill it with the tile you just discarded.",
+            "source": {
+              "page": 2,
+              "query": "Replace any one of the ten tiles"
+            }
+          },
+          {
+            "lead": "Win",
+            "text": "At the end of a turn, a completed journey starts on day 1 and connects each day to the next. The trip must start and end with a country tile.",
+            "source": {
+              "page": 2,
+              "query": "start with a country tile and end with a country tile"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Connection rules decide whether neighboring days actually link.",
+            "source": {
+              "page": 2,
+              "query": "Connecting by Foot"
+            },
+            "bullets": [
+              {
+                "lead": "Foot",
+                "text": "Country tiles connect by foot when the countries border, or when a bridge or ferry line joins them, and the tiles sit side by side.",
+                "source": {
+                  "page": 2,
+                  "query": "travel by foot from one country"
+                }
+              },
+              {
+                "lead": "Ship",
+                "text": "A ship tile connects two countries only if both countries touch the sea or ocean named on that ship.",
+                "source": {
+                  "page": 2,
+                  "query": "sea or ocean which borders both"
+                }
+              },
+              {
+                "lead": "Plane",
+                "text": "An airplane tile connects two countries only when the plane and both countries share the same color.",
+                "source": {
+                  "page": 2,
+                  "query": "same color as"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Locked days",
+          "text": "Once a tile is placed during setup, it may not be moved to another day except by a later replace or swap.",
+          "source": {
+            "page": 1,
+            "query": "Once placed, a tile may not be moved"
+          }
+        },
+        {
+          "lead": "Transport pair",
+          "text": "Two travel tiles sitting side by side do not link the days on either side.",
+          "source": {
+            "page": 2,
+            "query": "Transportation tiles placed next to each other"
+          }
+        },
+        {
+          "lead": "Ends are countries",
+          "text": "A finished trip has to begin on a country tile and finish on a country tile.",
+          "source": {
+            "page": 2,
+            "query": "Completed journeys must start"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Country tile",
+          "desc": [
+            {
+              "lead": "Day stop",
+              "text": "A country tile is one stop on the trip. Some countries have two tiles.",
+              "source": {
+                "page": 1,
+                "query": "48 Country Tiles"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Ship tile",
+          "desc": [
+            {
+              "lead": "Sea link",
+              "text": "A ship tile joins two countries that both touch the named water.",
+              "source": {
+                "page": 1,
+                "query": "nine Ship Tiles"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Airplane tile",
+          "desc": [
+            {
+              "lead": "Color flight",
+              "text": "An airplane tile flies between two countries of the same color as the plane.",
+              "source": {
+                "page": 1,
+                "query": "ten Airplane Tiles"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Tile holder",
+          "desc": [
+            {
+              "lead": "Ten days",
+              "text": "Each player uses holders that show days 1 through 10 and keep the trip hidden.",
+              "source": {
+                "page": 1,
+                "query": "Wooden Tile Holders"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Swap",
+          "desc": [
+            {
+              "lead": "Reorder",
+              "text": "A swap turn switches any two tiles in the holder and draws nothing.",
+              "source": {
+                "page": 2,
+                "query": "Switch the position of any two tiles"
+              }
+            }
+          ]
+        }
+      ]
     },
     "10-days-in-the-usa": {
       "teachingScript": {
@@ -123303,6 +123490,167 @@
       },
       "scoringSummary": [
         "Draw a hand with no Artichoke at the end of your turn."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Harvest vegetables, compost artichokes, and win by drawing a hand with no artichokes at the end of your turn.",
+            "source": {
+              "page": 1,
+              "query": "draw a hand free of Artichokes"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Separate the 40 artichokes. Deal 10 artichokes face down as each personal deck. Shuffle the other cards into the garden stack, reveal 5 as the garden row, and leave space for the compost pile. Each player draws 5 artichokes.",
+            "source": {
+              "page": 1,
+              "query": "Deal 10 Artichoke cards"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Whoever last ate a cooked green vegetable starts, then play continues left. Each turn has five phases in order: refill the garden row to 5, harvest one face-up card, play cards, discard leftovers, then draw 5.",
+            "source": {
+              "page": 1,
+              "query": "5 phases in order"
+            }
+          },
+          {
+            "lead": "Play",
+            "text": "Play any number of cards, one at a time, resolving each fully before the next. A card may be played only if every requirement is met. After resolving, put it on your discard pile.",
+            "source": {
+              "page": 1,
+              "query": "Play any number of cards from your hand"
+            }
+          },
+          {
+            "lead": "Compost",
+            "text": "Composted cards go face up to the community compost pile and stay out of play. Artichokes cannot be played unless another card tells you to.",
+            "source": {
+              "page": 1,
+              "query": "All composted cards are out of play"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Draw 5 cards from your personal deck. If the deck runs out, draw what you can, shuffle the discard pile into a new deck, and finish drawing.",
+            "source": {
+              "page": 1,
+              "query": "If your Deck runs out before"
+            }
+          },
+          {
+            "lead": "Win",
+            "text": "When you refill at the end of your turn and none of the cards are artichokes, you win at once. Reveal the hand.",
+            "source": {
+              "page": 1,
+              "query": "immediately win the game"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Garden and reshuffle limits decide close finishes.",
+            "source": {
+              "page": 1,
+              "query": "4 or more of"
+            },
+            "bullets": [
+              {
+                "lead": "Four alike",
+                "text": "If the market ever shows four or more copies of one card, mix the whole row back into the stack and turn up five new cards.",
+                "source": {
+                  "page": 1,
+                  "query": "shuffle the entire row"
+                }
+              },
+              {
+                "lead": "Empty stack",
+                "text": "If the garden stack is empty, players may harvest only the cards still face up in the row.",
+                "source": {
+                  "page": 1,
+                  "query": "only the remaining"
+                }
+              },
+              {
+                "lead": "Mid-turn",
+                "text": "A hand with no artichokes in the middle of a turn does not win.",
+                "source": {
+                  "page": 1,
+                  "query": "middle of your"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Artichoke",
+          "desc": [
+            {
+              "lead": "Junk card",
+              "text": "Artichokes clog the deck. You cannot play one unless another card instructs you to.",
+              "source": {
+                "page": 1,
+                "query": "ARTICHOKE You cannot play an Artichoke card"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Garden row",
+          "desc": [
+            {
+              "lead": "Market",
+              "text": "Five face-up cards form the garden row. Harvest one of them into your hand each turn.",
+              "source": {
+                "page": 1,
+                "query": "side-by-side to form the Garden Row"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Compost",
+          "desc": [
+            {
+              "lead": "Out of play",
+              "text": "A composted card goes to the community pile and is out of the game.",
+              "source": {
+                "page": 1,
+                "query": "out of play for the rest of the game"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Personal deck",
+          "desc": [
+            {
+              "lead": "Draw pile",
+              "text": "Each player draws from a personal deck and discards to a personal discard pile.",
+              "source": {
+                "page": 1,
+                "query": "Personal Deck into"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Harvest",
+          "desc": [
+            {
+              "lead": "Take a card",
+              "text": "Harvesting takes one face-up garden-row card into your hand. That card may be played later this turn.",
+              "source": {
+                "page": 1,
+                "query": "Harvest one of the face-up cards"
+              }
+            }
+          ]
+        }
       ]
     },
     "adventure-land": {
@@ -126881,7 +127229,160 @@
         "url": "https://www.youtube.com/watch?v=MbdGIYy8dus",
         "title": "How to Play Anomia",
         "channel": "Anomia Press"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win cards by facing off. When the draw piles run out, the player with the most cards in the winning pile wins the round.",
+            "source": {
+              "page": 1,
+              "query": "most cards in their Winning Pile"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Sit in a circle. Shuffle one deck, split it into two draw piles, and put them within reach. The shuffler draws first.",
+            "source": {
+              "page": 1,
+              "query": "split into"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Players take turns drawing from either pile and flipping the card face-up in front of them. Only one face-up card should show. A new card covers the old one, forming a play pile.",
+            "source": {
+              "page": 1,
+              "query": "either pile and quickly flips"
+            }
+          },
+          {
+            "lead": "Face-off",
+            "text": "When two top symbols match, those players face off. Each tries to give a correct example of the category on the other player's card. The first correct answer wins and takes the loser's top card into a face-down winning pile.",
+            "source": {
+              "page": 1,
+              "query": "correct example of the person"
+            }
+          },
+          {
+            "lead": "Cascade",
+            "text": "After a face-off, the loser's pile may show a new top card and start another face-off. Drawing waits until every possible face-off is done. Only one face-off happens at a time.",
+            "source": {
+              "page": 1,
+              "query": "new Face-Off may now occur"
+            }
+          },
+          {
+            "lead": "Wild card",
+            "text": "A wild card goes face-up between the draw piles and shows two symbols. If both symbols are on top of play piles, those players face off. Only one wild card stays in play until a new one covers it.",
+            "source": {
+              "page": 1,
+              "query": "two different symbols"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few table rules keep face-offs fair and moving.",
+            "source": {
+              "page": 2,
+              "query": "Flip your card quickly"
+            },
+            "bullets": [
+              {
+                "lead": "No peeking",
+                "text": "Flip quickly so everyone sees the face together. Peeking or blocking the view loses the turn.",
+                "source": {
+                  "page": 2,
+                  "query": "losing your turn"
+                }
+              },
+              {
+                "lead": "Unnoticed match",
+                "text": "If a match is sitting on the table, another player may point it out. Drawing still waits until that face-off is played.",
+                "source": {
+                  "page": 2,
+                  "query": "prompt them to look more closely"
+                }
+              },
+              {
+                "lead": "Wild redraw",
+                "text": "Drawing a wild card lets you draw again, but only after every possible face-off has been played.",
+                "source": {
+                  "page": 1,
+                  "query": "draw again, but only after"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Face-off",
+          "desc": [
+            {
+              "lead": "Symbol match",
+              "text": "A face-off starts when two top cards share a symbol. Each player names an example of the other card's category.",
+              "source": {
+                "page": 1,
+                "query": "players’ cards match, they must Face-Off"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Play pile",
+          "desc": [
+            {
+              "lead": "Face-up stack",
+              "text": "Each player keeps one face-up pile. A newly drawn card is flipped on top of the current card.",
+              "source": {
+                "page": 1,
+                "query": "This pile of cards is your Play Pile"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Winning pile",
+          "desc": [
+            {
+              "lead": "Taken cards",
+              "text": "The face-off winner puts the loser's top card face-down in a separate winning pile.",
+              "source": {
+                "page": 1,
+                "query": "separate Winning"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Wild card",
+          "desc": [
+            {
+              "lead": "Two symbols",
+              "text": "A wild card shows two symbols and can force a face-off between the players whose top cards match those symbols.",
+              "source": {
+                "page": 1,
+                "query": "caused by a Wild"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Cascade",
+          "desc": [
+            {
+              "lead": "Chain of face-offs",
+              "text": "A cascade is a run of face-offs that follow one after another before drawing continues.",
+              "source": {
+                "page": 1,
+                "query": "This is called a Cascade"
+              }
+            }
+          ]
+        }
+      ]
     },
     "anomia-party-edition": {
       "bggTime": {
@@ -128802,7 +129303,202 @@
             "text": "A tie goes to the most Nation cards in hand."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build temples with nation cards. The winner is whoever finishes with the highest total temple value.",
+            "source": {
+              "page": 10,
+              "query": "greatest combined value"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes a level 1 temple and must build it on the first turn. Shuffle the other temples into the quarry. The start player draws 3 nation cards; the other player draws 5.",
+            "source": {
+              "page": 2,
+              "query": "level 1 Temple card"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Draw 3 nation cards, perform actions in any order, then draw 2 temple cards onto the stack nearest you, lower value on top.",
+            "source": {
+              "page": 4,
+              "query": "At the start of your turn"
+            }
+          },
+          {
+            "lead": "Pawn",
+            "text": "Move the building pawn by discarding a nation card whose color matches the site you want. Both pawns may share a site.",
+            "source": {
+              "page": 4,
+              "query": "color matches the color of the construction site"
+            }
+          },
+          {
+            "lead": "Deploy",
+            "text": "Place nation cards from hand at the site your pawn occupies, keeping earlier names visible. Several cards may be deployed in one turn.",
+            "source": {
+              "page": 5,
+              "query": "visible to both players"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Take the top temple from either stack and place it only at your pawn's site. Temples rise from level 1 to 6, and you need at least as many of your nation cards there as the level you build.",
+            "source": {
+              "page": 6,
+              "query": "numerical sequence of level 1 to level 6"
+            }
+          },
+          {
+            "lead": "Migrate",
+            "text": "Once per turn, move exactly 3 of your nation cards from one site to another. Only the top 3 cards at the source may move. Built temple levels stay even if cards leave.",
+            "source": {
+              "page": 6,
+              "query": "exactly 3 cards"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends when one player's temples total 15 or more and the other totals 9 or less. If both are at least 10 when someone reaches 15, play continues until someone reaches 20 or falls to 9 or less. An empty temple deck also ends the game.",
+            "source": {
+              "page": 10,
+              "query": "equal to 15 or more AND"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Special abilities and first-turn duty are easy to miss.",
+            "source": {
+              "page": 8,
+              "query": "3 or more identical Nation"
+            },
+            "bullets": [
+              {
+                "lead": "Ability",
+                "text": "A nation's ability needs 3 or more identical nation cards in a row at the pawn's site. Discard one of those cards to use it.",
+                "source": {
+                  "page": 8,
+                  "query": "discarding one Nation card"
+                }
+              },
+              {
+                "lead": "First temple",
+                "text": "The starting level 1 temple can be built only by its owner, and only on that player's first turn.",
+                "source": {
+                  "page": 2,
+                  "query": "first turn"
+                }
+              },
+              {
+                "lead": "Hand count",
+                "text": "If you end a turn with 4 or more nation cards, tell your opponent how many you hold.",
+                "source": {
+                  "page": 10,
+                  "query": "4 or more Nation cards"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Build at pawn",
+          "text": "Temple cards may be placed only at the construction site where your building pawn stands.",
+          "source": {
+            "page": 6,
+            "query": "may not lay Temple cards at other"
+          }
+        },
+        {
+          "lead": "Need cards",
+          "text": "You need at least as many of your nation cards at the site as the temple level you want to build.",
+          "source": {
+            "page": 6,
+            "query": "greater than or equal to the"
+          }
+        },
+        {
+          "lead": "One migration",
+          "text": "A player may perform only one migration action each turn.",
+          "source": {
+            "page": 4,
+            "query": "single"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Temple card",
+          "desc": [
+            {
+              "lead": "Level tile",
+              "text": "Temple cards show levels 1 through 6. A temple must rise in that order unless a special ability says otherwise.",
+              "source": {
+                "page": 3,
+                "query": "level 6"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Nation card",
+          "desc": [
+            {
+              "lead": "Worker card",
+              "text": "Nation cards pay for pawn moves, occupy sites, and unlock special abilities.",
+              "source": {
+                "page": 3,
+                "query": "Nation cards permit"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Construction site",
+          "desc": [
+            {
+              "lead": "Build space",
+              "text": "Each player has five temple sites. The pawn marks the site where you may deploy and build.",
+              "source": {
+                "page": 2,
+                "query": "5 temple construction sites"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Quarry",
+          "desc": [
+            {
+              "lead": "Temple supply",
+              "text": "Unused temple cards start face down in the quarry.",
+              "source": {
+                "page": 2,
+                "query": "face down in the Quarry"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Migration",
+          "desc": [
+            {
+              "lead": "Move cards",
+              "text": "Migration moves exactly 3 of your top nation cards from one site to another, once per turn.",
+              "source": {
+                "page": 6,
+                "query": "more than once per turn"
+              }
+            }
+          ]
+        }
+      ]
     },
     "backyard-builders-treehouse": {
       "bggTime": {
@@ -136759,7 +137455,168 @@
             "text": "Most points wins."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Place tiles to grow trading routes, asteroid fields, and planets, then use meeples as merchants, explorers, or conquerors. Points come during play and at the end. Most points wins.",
+            "source": {
+              "page": 2,
+              "query": "final score alone"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Put the orange-backed starting tile in the middle. Mix the other tiles into face-down stacks. Each player takes 5 meeples, 4 small and 1 large, plus a matching character card. Place the sixth small meeple on field 0 of the scoring board.",
+            "source": {
+              "page": 2,
+              "query": "5 Meeples"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Play goes clockwise, starting with the youngest player. On a turn: place a tile, optionally place a meeple, fight any battle, then score completed realms.",
+            "source": {
+              "page": 2,
+              "query": "youngest player gets to make the first move"
+            }
+          },
+          {
+            "lead": "Tile",
+            "text": "Draw one tile and place it so at least one side matches a tile already on the table. If no placement is possible, return it and draw another.",
+            "source": {
+              "page": 2,
+              "query": "fits"
+            }
+          },
+          {
+            "lead": "Meeple",
+            "text": "You may put one meeple on the tile you just placed, but not on a trading route or asteroid field that is already occupied. A planet may already hold a meeple; placing beside a planet can start a fight there.",
+            "source": {
+              "page": 3,
+              "query": "already occupied by other Meeples is not allowed"
+            }
+          },
+          {
+            "lead": "Scoring",
+            "text": "A finished trading route scores 1 point per tile. A finished asteroid field scores 2 points per tile. A surrounded planet scores 11 points. Each faction symbol in the realm adds 2 points. Then take the scoring meeple back.",
+            "source": {
+              "page": 5,
+              "query": "11 points"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends when a player cannot draw or place another tile. Unfinished realms still score, with asteroid fields worth only 1 point per tile. Most points wins.",
+            "source": {
+              "page": 5,
+              "query": "cannot draw or play any more tiles"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Battles and planet placement have extra limits.",
+            "source": {
+              "page": 3,
+              "query": "fought out with dice"
+            },
+            "bullets": [
+              {
+                "lead": "Dice cap",
+                "text": "A small meeple gives 1 die, a large meeple gives 2, and your own faction symbol in the realm gives 1 more. No battle uses more than 3 dice.",
+                "source": {
+                  "page": 3,
+                  "query": "maximum of 3 dice"
+                }
+              },
+              {
+                "lead": "Highest die",
+                "text": "Only each player's highest die counts. The highest roll wins. A tie scores 1 point for each tied player, then those players roll again.",
+                "source": {
+                  "page": 3,
+                  "query": "highest value for each player"
+                }
+              },
+              {
+                "lead": "Same color",
+                "text": "Only meeples of one color may occupy the same realm. Different colors in one realm start a battle before scoring.",
+                "source": {
+                  "page": 3,
+                  "query": "only Meeples of the same colour"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Merchant",
+          "desc": [
+            {
+              "lead": "Trading route",
+              "text": "A meeple placed on a trading route is a merchant. The route scores when both ends are closed.",
+              "source": {
+                "page": 2,
+                "query": "Merchant on a trading route"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Explorer",
+          "desc": [
+            {
+              "lead": "Asteroid field",
+              "text": "A meeple placed in an asteroid field is an explorer. The field scores when it has no remaining openings.",
+              "source": {
+                "page": 3,
+                "query": "Using a Meeple as an Explorer"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Conqueror",
+          "desc": [
+            {
+              "lead": "Planet",
+              "text": "A meeple placed on a planet is a conqueror. A planet scores when all eight surrounding spaces are filled.",
+              "source": {
+                "page": 3,
+                "query": "Conquerors"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Faction symbol",
+          "desc": [
+            {
+              "lead": "Bonus points",
+              "text": "Each faction symbol in a scored realm adds 2 points, whichever faction it shows.",
+              "source": {
+                "page": 2,
+                "query": "2 additional points for"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Battle",
+          "desc": [
+            {
+              "lead": "Dice fight",
+              "text": "When different colors share a realm, they roll dice. The loser takes the meeple back and scores 1 point per die used.",
+              "source": {
+                "page": 3,
+                "query": "withdraw his"
+              }
+            }
+          ]
+        }
+      ]
     },
     "carcassonne-the-castle": {
       "commonMistakes": [
@@ -143216,7 +144073,194 @@
             "text": "There is no score. The first correct accusation wins."
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Find who murdered Mr. Boddy, where it happened, and which weapon was used. The first player to name all three cards in the case file wins.",
+            "source": {
+              "page": 8,
+              "query": "Whodunit? Where? With what weapon?"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Everyone starts in the Cloakroom. Place all 8 weapons off the board. Shuffle suspects, locations, and weapons separately, hide one card from each pile in the case-file envelope, then deal the rest. Highest roll starts.",
+            "source": {
+              "page": 8,
+              "query": "Cloakroom to start"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "On a turn, move by rolling, using a secret passage, or both. Movement is horizontal or vertical, never diagonal. You may not enter the same square twice on one turn.",
+            "source": {
+              "page": 9,
+              "query": "not diagonally"
+            }
+          },
+          {
+            "lead": "Rooms",
+            "text": "You do not need an exact count to enter a location, and a door is not a space. You may pass through a location as one space, but you may not leave after making a suggestion that turn, and you cannot go back into that room again on the same turn.",
+            "source": {
+              "page": 9,
+              "query": "Do not count a door as a space"
+            }
+          },
+          {
+            "lead": "Suggestion",
+            "text": "After entering a location, you may suggest that the crime happened there, naming a suspect and a weapon. Move those pieces into the room if needed. Only one suggestion is allowed per location visit.",
+            "source": {
+              "page": 10,
+              "query": "MAKING A SUGGESTION"
+            }
+          },
+          {
+            "lead": "Disprove",
+            "text": "Starting on your left, each player who holds any named card must show you one of them in private. If a player holds more than one, that player chooses which card to show.",
+            "source": {
+              "page": 10,
+              "query": "he selects which one to show you"
+            }
+          },
+          {
+            "lead": "Accusation",
+            "text": "On your turn you may accuse, naming any location even if you are not there. Look at the case file. If any card is wrong, you take no more turns, but you still answer suggestions.",
+            "source": {
+              "page": 11,
+              "query": "you take"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Snoop spaces and blocked movement change how a turn works.",
+            "source": {
+              "page": 9,
+              "query": "Snoop Spaces"
+            },
+            "bullets": [
+              {
+                "lead": "Snoop",
+                "text": "Nine spaces show a spyglass. Landing there lets you look at one card from a named opponent, then continue any leftover movement.",
+                "source": {
+                  "page": 10,
+                  "query": "sight unseen"
+                }
+              },
+              {
+                "lead": "Occupied square",
+                "text": "You may not land on a square that another token occupies. Stop one space short, or jump over if the roll is high enough, counting the occupied space.",
+                "source": {
+                  "page": 9,
+                  "query": "stop one space behind"
+                }
+              },
+              {
+                "lead": "Secret passages",
+                "text": "Drawing Room links to Conservatory, Library to Kitchen, and Basement Stairs to Garden Walk. Using a passage at the start of a turn moves you to the far end.",
+                "source": {
+                  "page": 9,
+                  "query": "Drawing Room and"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "One suggestion",
+          "text": "After entering a location you may make only one suggestion on that visit.",
+          "source": {
+            "page": 10,
+            "query": "only one Suggestion"
+          }
+        },
+        {
+          "lead": "Stay after suggesting",
+          "text": "You may not leave a location on a turn when you made a suggestion there.",
+          "source": {
+            "page": 9,
+            "query": "may not leave a Location if you have made a suggestion"
+          }
+        },
+        {
+          "lead": "Wrong accusation",
+          "text": "A wrong accusation ends your turns. You still answer other players' suggestions.",
+          "source": {
+            "page": 11,
+            "query": "You've lost your chance to win"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Case file",
+          "desc": [
+            {
+              "lead": "Hidden answer",
+              "text": "The envelope holds one suspect, one location, and one weapon. Those three cards are the solution.",
+              "source": {
+                "page": 8,
+                "query": "slip these three cards into the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Suggestion",
+          "desc": [
+            {
+              "lead": "Room question",
+              "text": "A suggestion names a suspect, the location you are in, and a weapon, so other players can show matching cards.",
+              "source": {
+                "page": 10,
+                "query": "committed in that Location"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Accusation",
+          "desc": [
+            {
+              "lead": "Final guess",
+              "text": "An accusation names all three solution cards. A correct accusation wins at once.",
+              "source": {
+                "page": 11,
+                "query": "YOU WIN"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Snoop space",
+          "desc": [
+            {
+              "lead": "Spyglass square",
+              "text": "A snoop space lets you look at one hidden card from a chosen opponent as part of your move.",
+              "source": {
+                "page": 10,
+                "query": "Nine spaces on the board are marked"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Secret passage",
+          "desc": [
+            {
+              "lead": "Linked rooms",
+              "text": "Three pairs of locations are joined by secret passages that can replace or extend a roll.",
+              "source": {
+                "page": 9,
+                "query": "Secret Passages"
+              }
+            }
+          ]
+        }
+      ]
     },
     "clue-treachery-at-tudor-mansion": {
       "bggTime": {
@@ -152170,7 +153214,168 @@
         "url": "https://www.youtube.com/watch?v=F-l-7QLvjro",
         "title": "Don't L.L.A.M.A. Dice: How to Play & Play Through",
         "channel": "David Niecikowski, PhD"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Shed cards and avoid negative points. After someone reaches 40 or more negative points, the fewest points wins.",
+            "source": {
+              "page": 2,
+              "query": "fewest points wins"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the seven black-backed cards face up as the llama row. Deal six grey-backed cards face up in front of each player. The youngest player starts.",
+            "source": {
+              "page": 1,
+              "query": "This row is called the"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On a turn, either roll all three dice or quit the round. Then the next player clockwise goes.",
+            "source": {
+              "page": 1,
+              "query": "following actions"
+            }
+          },
+          {
+            "lead": "Match",
+            "text": "If at least one die shows a value in your row, discard at least one matching card. Extra copies of the same value need extra dice of that value.",
+            "source": {
+              "page": 1,
+              "query": "Discard at"
+            }
+          },
+          {
+            "lead": "Miss",
+            "text": "If none of the rolled values are in your row, take one matching card from the llama row. If none of those values are in your row or the llama row, take the whole llama row and the round ends.",
+            "source": {
+              "page": 1,
+              "query": "must take the 2 or the llama"
+            }
+          },
+          {
+            "lead": "Quit",
+            "text": "To quit, turn your row face down. The others continue without you.",
+            "source": {
+              "page": 2,
+              "query": "you can quit the round"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Each leftover value counts once as negative points. Llamas are worth 10. Take tokens for those points. Emptying your hand, or rolling three llamas, can return one token.",
+            "source": {
+              "page": 2,
+              "query": "Llamas are worth 10 negative points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Round endings and solo play change the risk.",
+            "source": {
+              "page": 2,
+              "query": "The round ends immediately when"
+            },
+            "bullets": [
+              {
+                "lead": "Round end",
+                "text": "A round ends at once if someone discards every card, someone takes the llama row, someone takes the last llama-row card, or everyone has quit.",
+                "source": {
+                  "page": 2,
+                  "query": "last card of the llama row"
+                }
+              },
+              {
+                "lead": "Solo",
+                "text": "If you are the last player still rolling, you blow it when the dice miss your row, even if the llama row still has those values.",
+                "source": {
+                  "page": 2,
+                  "query": "continue playing by yourself"
+                }
+              },
+              {
+                "lead": "Three llamas",
+                "text": "Three llamas let you return one token if you have any. Otherwise nothing happens and the next player goes.",
+                "source": {
+                  "page": 1,
+                  "query": "All three dice show llamas"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Llama row",
+          "desc": [
+            {
+              "lead": "Center cards",
+              "text": "Seven face-up cards form the llama row. Missed rolls take cards from this row.",
+              "source": {
+                "page": 1,
+                "query": "seven cards with the black llama back"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Quit",
+          "desc": [
+            {
+              "lead": "Leave the round",
+              "text": "Quitting turns your cards face down. You score them later, but you take no more turns that round.",
+              "source": {
+                "page": 2,
+                "query": "Turn all the cards in your row"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Blow it",
+          "desc": [
+            {
+              "lead": "Take the row",
+              "text": "Blowing it means taking every card from the llama row and ending the round for everyone.",
+              "source": {
+                "page": 2,
+                "query": "you’ve blown it"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Negative points",
+          "desc": [
+            {
+              "lead": "Leftover cards",
+              "text": "Cards left in your row score negative points equal to their values, counting each value once.",
+              "source": {
+                "page": 2,
+                "query": "worth its value in"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Token",
+          "desc": [
+            {
+              "lead": "Point marker",
+              "text": "White tokens are 1 point and black tokens are 10 points. Ten white tokens may be swapped for one black token.",
+              "source": {
+                "page": 2,
+                "query": "white 1-point tokens and black"
+              }
+            }
+          ]
+        }
+      ]
     },
     "doomtown-reloaded": {
       "bggTime": {
@@ -152361,7 +153566,194 @@
         "url": "https://www.youtube.com/watch?v=g5RcxY4ZCYc",
         "title": "HABA Dragon’s Breath (Instructions)",
         "channel": "HABA International"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Collect sparkling stones as the ice column melts. The dragon child with the most stones at the end wins.",
+            "source": {
+              "page": 7,
+              "query": "most sparkling stones"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Set the board on the grid in the box, put the ice floe in the center, and seat each dragon child in a corner. Stack 8 ice rings for two or four players, or all 9 rings for three players. Fill the column with sparkling stones.",
+            "source": {
+              "page": 8,
+              "query": "8 ice rings"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "Play clockwise. The bravest player begins and places dragon dad in front of them.",
+            "source": {
+              "page": 9,
+              "query": "bravest player begins"
+            }
+          },
+          {
+            "lead": "Tiles",
+            "text": "With three or four players, the player left of dragon dad picks a stone tile first, then the others follow clockwise. With two players, each player takes two tiles, alternating.",
+            "source": {
+              "page": 9,
+              "query": "first the player to the left of start player"
+            }
+          },
+          {
+            "lead": "Melt",
+            "text": "Carefully lift the top ice ring so stones fall. Fingers may touch only that top ring. Stones that land in board holes go to dragon dad's cave. Then remove the ring from the game.",
+            "source": {
+              "page": 9,
+              "query": "Now carefully lift the top ice ring"
+            }
+          },
+          {
+            "lead": "Collect",
+            "text": "The dragon-dad player first takes every fallen stone matching their tile color, then the others collect clockwise. Leftover stones are pushed into the holes for dragon dad.",
+            "source": {
+              "page": 10,
+              "query": "Dividing up sparkling stones"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When the last ice ring is removed, finish the round and divide the stones that are not on the ice floe. Count the stones in each cave. Most stones wins.",
+            "source": {
+              "page": 10,
+              "query": "last ice ring"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "The dragon rules and accident rules keep the melt fair.",
+            "source": {
+              "page": 9,
+              "query": "dragon rules apply"
+            },
+            "bullets": [
+              {
+                "lead": "Hands",
+                "text": "You may lift with one or both hands, but fingers may touch only the top ice ring.",
+                "source": {
+                  "page": 9,
+                  "query": "one or both hands"
+                }
+              },
+              {
+                "lead": "Top stones",
+                "text": "Stones sitting on the top ring may be pushed back onto the column or allowed to fall.",
+                "source": {
+                  "page": 9,
+                  "query": "pushed"
+                }
+              },
+              {
+                "lead": "Accidents",
+                "text": "Stones that fall between turns go back on the column. If you knock another player's stone into a hole, give that player one of your stones.",
+                "source": {
+                  "page": 10,
+                  "query": "give them one of your sparkling stones"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Only the top ring",
+          "text": "Fingers may touch only the top ice ring while lifting.",
+          "source": {
+            "page": 9,
+            "query": "only touch the top ice ring"
+          }
+        },
+        {
+          "lead": "Empty color",
+          "text": "If no fallen stones match your tile color, you collect nothing that round.",
+          "source": {
+            "page": 10,
+            "query": "empty handed"
+          }
+        },
+        {
+          "lead": "Leave the floe",
+          "text": "On the last round, stones still on the ice floe tile are not divided.",
+          "source": {
+            "page": 10,
+            "query": "not on the ice floe tile"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Ice ring",
+          "desc": [
+            {
+              "lead": "Column layer",
+              "text": "Ice rings stack into the column. Lifting the top ring lets stones fall.",
+              "source": {
+                "page": 8,
+                "query": "stack 8 ice rings"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Sparkling stone",
+          "desc": [
+            {
+              "lead": "Treasure",
+              "text": "Ninety sparkling stones, 18 of each of 5 colors, fill the column and are collected by color.",
+              "source": {
+                "page": 7,
+                "query": "90 sparkling stones"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Stone tile",
+          "desc": [
+            {
+              "lead": "Color claim",
+              "text": "A sparkling stone tile shows the color you will collect after the ring is lifted.",
+              "source": {
+                "page": 9,
+                "query": "matching colored sparkling"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Dragon dad",
+          "desc": [
+            {
+              "lead": "Start marker",
+              "text": "The player holding dragon dad melts the top ring and collects first.",
+              "source": {
+                "page": 9,
+                "query": "Place the dragon dad in front of you"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Ice floe",
+          "desc": [
+            {
+              "lead": "Center tile",
+              "text": "The ice floe tile sits in the center of the board under the column.",
+              "source": {
+                "page": 8,
+                "query": "Place the ice floe tile"
+              }
+            }
+          ]
+        }
+      ]
     },
     "dragonrealm": {
       "teachingScript": {
@@ -156303,6 +157695,167 @@
       "scoringSummary": [
         "You win by finishing the scenario.",
         "The booklet rates that finish by time and help cards."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Work together to solve the riddles in order and save the Academy. The game ends when a card says the last riddle is solved.",
+            "source": {
+              "page": 4,
+              "query": "work together as quickly as possible"
+            }
+          },
+          {
+            "lead": "Keep covered",
+            "text": "Do not look closely at the materials before the game starts. Read the rulebook aloud together and follow it.",
+            "source": {
+              "page": 2,
+              "query": "Do not look clos"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Sort cards by the text on their backs into riddle, answer, and help stacks. Do not look at the fronts yet. Arrange riddle and answer cards in order. Stack each help symbol with the first clue on top.",
+            "source": {
+              "page": 3,
+              "query": "Sort the cards into three stacks"
+            }
+          },
+          {
+            "lead": "No board",
+            "text": "There is no game board. At the start you have only the book and the decoder disk. Take a riddle card only when the book shows or names it.",
+            "source": {
+              "page": 3,
+              "query": "no game board"
+            }
+          },
+          {
+            "lead": "Solve",
+            "text": "Work through riddles in order. Study the book and the matching riddle card, agree on a three-digit code, and enter it under that riddle's symbol on the decoder disk. The window shows which answer card you may look at.",
+            "source": {
+              "page": 4,
+              "query": "figure out the three-digit"
+            }
+          },
+          {
+            "lead": "Answers",
+            "text": "Look at an answer card only after the disk sends you there. Put answer cards back when told. Strange items stay at the edge of the table until the game says you found them.",
+            "source": {
+              "page": 3,
+              "query": "answer card when you have entered a code"
+            }
+          },
+          {
+            "lead": "Help",
+            "text": "If you are stuck, each code has three help cards. Use them if needed, then place used help cards face up in a discard pile.",
+            "source": {
+              "page": 6,
+              "query": "three help cards"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few table rules keep the puzzle fair and unspoiled.",
+            "source": {
+              "page": 6,
+              "query": "You must solv"
+            },
+            "bullets": [
+              {
+                "lead": "In order",
+                "text": "You may continue to the next riddle or page only after cracking the previous code and being told to proceed.",
+                "source": {
+                  "page": 6,
+                  "query": "you have crac"
+                }
+              },
+              {
+                "lead": "Wrong code",
+                "text": "If the answer card says the code is wrong, check the symbol and the number order, then try another code. Do not keep the answer card.",
+                "source": {
+                  "page": 5,
+                  "query": "Is the code incorrect? If so"
+                }
+              },
+              {
+                "lead": "Logic",
+                "text": "Codes can be solved by reasoning. Do not try every combination on the disk.",
+                "source": {
+                  "page": 6,
+                  "query": "solved logically"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Decoder disk",
+          "desc": [
+            {
+              "lead": "Code checker",
+              "text": "Enter a three-digit code under the riddle's symbol. The window names the answer card you may read.",
+              "source": {
+                "page": 4,
+                "query": "enter this code on the decoder disk"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Riddle card",
+          "desc": [
+            {
+              "lead": "Puzzle piece",
+              "text": "Riddle cards are taken only when the book shows or refers to them. They start sorted and unread.",
+              "source": {
+                "page": 3,
+                "query": "Riddle cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Answer card",
+          "desc": [
+            {
+              "lead": "Code result",
+              "text": "An answer card may be viewed only after the disk directs you to it.",
+              "source": {
+                "page": 3,
+                "query": "Answer cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Help card",
+          "desc": [
+            {
+              "lead": "Hint stack",
+              "text": "Each riddle has help cards. The first clue also says what you need in order to solve that riddle.",
+              "source": {
+                "page": 6,
+                "query": "1 st Clue"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Strange items",
+          "desc": [
+            {
+              "lead": "Later tools",
+              "text": "Strange items stay unused until the game explicitly says you have found them.",
+              "source": {
+                "page": 3,
+                "query": "strange items"
+              }
+            }
+          ]
+        }
       ]
     },
     "exit-the-game-the-secret-lab": {
@@ -158627,7 +160180,168 @@
             }
           ]
         }
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Collect treasures and snapshots, then score when the Hello-copter returns. Most points wins.",
+            "source": {
+              "page": 3,
+              "query": "most points when the Hello-copter returns"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Assemble the island, place Vul-Kar, bridges, ladder, and trees, then set the ember marbles and one fireball. Shuffle treasures onto the slabs. Each player takes a figure, a souvenir, and two action cards, and starts on the Hello-copter. The youngest player goes first.",
+            "source": {
+              "page": 2,
+              "query": "youngest player goes"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Play an action card, move the full amount shown, optionally take the card's action, then draw a new action card. Reset marbles, bridges, and the ladder, but leave knocked-over figures down until their next turn.",
+            "source": {
+              "page": 3,
+              "query": "Play an action card from your hand"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "Move the exact number of spaces, unless an unstable space stops you. You may choose a direction but cannot reverse it. You cannot share a space; hop over another player into the next open space.",
+            "source": {
+              "page": 3,
+              "query": "exact number of spaces"
+            }
+          },
+          {
+            "lead": "Treasures",
+            "text": "Entering a treasure space lets you take one token from the connected slab. Treasures stay face down. The Heart of Vul-Kar is taken the same way, then a fireball is added to the Scar.",
+            "source": {
+              "page": 3,
+              "query": "grab one of the treasure tokens"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The Hello-copter returns if someone enters the helipad with three different snapshot colors, or if the Scar holds four marbles at the end of a turn. The game ends when everyone is aboard or everyone has taken two more turns.",
+            "source": {
+              "page": 4,
+              "query": "four marbles in it"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Each treasure color scores 1, 3, 6, 10, or 15 points for 1 through 5 or more tokens, max 15 per color. The Heart is 7 points. Snapshots score 5 points each only if you boarded. The lucky penny is 6 points.",
+            "source": {
+              "page": 4,
+              "query": "1/3/6/10/15 points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Knockovers, caves, and boarding have strict limits.",
+            "source": {
+              "page": 3,
+              "query": "Getting Knocked Over"
+            },
+            "bullets": [
+              {
+                "lead": "Knocked over",
+                "text": "If any part of the figure other than the base touches the island, or the figure leaves the island, it is knocked over and you lose a treasure of your choice.",
+                "source": {
+                  "page": 3,
+                  "query": "lose a"
+                }
+              },
+              {
+                "lead": "Caves",
+                "text": "Starting or landing on a cave means rolling the die and moving to a matching cave without spending a move. If every matching cave is occupied, stay put and stop.",
+                "source": {
+                  "page": 3,
+                  "query": "whose number matches the"
+                }
+              },
+              {
+                "lead": "Aboard",
+                "text": "Once aboard the Hello-copter, a player stays there. That player still plays a card, but follows only the action.",
+                "source": {
+                  "page": 4,
+                  "query": "do not leave it for the rest of the game"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Action card",
+          "desc": [
+            {
+              "lead": "Move and act",
+              "text": "An action card shows how far you must move and may also show an action you may take after moving.",
+              "source": {
+                "page": 3,
+                "query": "You may do its action"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Snapshot",
+          "desc": [
+            {
+              "lead": "Color photo",
+              "text": "A snapshot space lets you take the matching card unless you already hold that color, another player is there, or every card of that space is gone.",
+              "source": {
+                "page": 3,
+                "query": "If you start on or enter a snapshot"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Scar",
+          "desc": [
+            {
+              "lead": "Fireball pit",
+              "text": "Fireballs sit in the Scar. A cataclysm drops every fireball from the Scar into Vul-Kar one at a time.",
+              "source": {
+                "page": 3,
+                "query": "Cataclysm! Take all the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Maw",
+          "desc": [
+            {
+              "lead": "Lost treasures",
+              "text": "Knocked-over treasures and marbles that leave the island can send tokens into the Maw. Boarding lets you take one token from the Maw.",
+              "source": {
+                "page": 4,
+                "query": "choose a token in the Maw"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Unstable space",
+          "desc": [
+            {
+              "lead": "Bridge or ladder",
+              "text": "Bridges and the ladder stop movement when you enter them, unless another player is already there and you must pass.",
+              "source": {
+                "page": 3,
+                "query": "must stop moving when you enter one"
+              }
+            }
+          ]
+        }
+      ]
     },
     "five-tribes-the-djinns-of-naqala": {
       "teachingScript": {
@@ -163718,7 +165432,147 @@
         "url": "https://www.youtube.com/watch?v=aSaAjQY8_b0",
         "title": "How To Play Gobblet",
         "channel": "Gather Together Games"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Be the first player to line up 4 gobblets in a row.",
+            "source": {
+              "page": 1,
+              "query": "Gobble up, line up and win"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player builds 3 stacks of 4 gobblets. Only the 3 biggest gobblets show at the start. Those stacks sit off the board.",
+            "source": {
+              "page": 1,
+              "query": "3 stacks of"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On a turn, either put a new gobblet on an empty square, or move one of your gobblets already on the board.",
+            "source": {
+              "page": 1,
+              "query": "Put a new gobblet"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "A gobblet already in play may move to an empty space, or gobble any smaller gobblet, including your own.",
+            "source": {
+              "page": 1,
+              "query": "gobble up any"
+            }
+          },
+          {
+            "lead": "Block",
+            "text": "A new gobblet usually needs an empty square. If the opponent already has 3 in a row, you may gobble one of those three with a piece taken straight from an outside stack.",
+            "source": {
+              "page": 1,
+              "query": "3 gobblets in a row"
+            }
+          },
+          {
+            "lead": "Line",
+            "text": "The 4 gobblets in a winning line need not be the same size, and the line may run vertically, horizontally, or diagonally.",
+            "source": {
+              "page": 2,
+              "query": "same size"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Touch, uncovering, and stack order decide many games.",
+            "source": {
+              "page": 2,
+              "query": "NOTES ON PLAY"
+            },
+            "bullets": [
+              {
+                "lead": "Stack order",
+                "text": "Pieces from a stack must be played from the top down.",
+                "source": {
+                  "page": 2,
+                  "query": "order they appear"
+                }
+              },
+              {
+                "lead": "Touch",
+                "text": "Touching a gobblet on the board means you must play it. Touching a gobblet that cannot be played loses the game.",
+                "source": {
+                  "page": 2,
+                  "query": "Once you touch a gobblet that is on the board you must"
+                }
+              },
+              {
+                "lead": "Uncover",
+                "text": "If a move uncovers an opponent's line of 4, you lose unless you cover a different piece in that same line.",
+                "source": {
+                  "page": 2,
+                  "query": "reveals a line of 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Gobblet",
+          "desc": [
+            {
+              "lead": "Nesting piece",
+              "text": "Gobblets are the playing pieces. A larger gobblet can cover a smaller one.",
+              "source": {
+                "page": 1,
+                "query": "playing pieces called Gobblets"
+              }
+            }
+          ]
+        },
+        {
+          "term": "External stack",
+          "desc": [
+            {
+              "lead": "Reserve pile",
+              "text": "Each player's three starting stacks sit off the board and are called external stacks.",
+              "source": {
+                "page": 1,
+                "query": "These stacks are called external stacks"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Gobble",
+          "desc": [
+            {
+              "lead": "Cover",
+              "text": "To gobble is to place a larger gobblet over a smaller one. The smaller piece stays hidden underneath.",
+              "source": {
+                "page": 2,
+                "query": "Gobbling"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Draw",
+          "desc": [
+            {
+              "lead": "No winner",
+              "text": "A draw happens after 3 repetitions of identical moves, or if both players agree.",
+              "source": {
+                "page": 2,
+                "query": "declared a draw"
+              }
+            }
+          ]
+        }
+      ]
     },
     "going-going-gone": {
       "bggTime": {
@@ -165973,7 +167827,155 @@
         "url": "https://www.youtube.com/watch?v=w80iJHZmMNc",
         "title": "Hey That's My Fish! - How To Play",
         "channel": "Cat House Gaming"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Move penguins across ice floes and collect fish. The player with the most fish at the end wins.",
+            "source": {
+              "page": 1,
+              "query": "collected the most fish"
+            }
+          },
+          {
+            "lead": "Board",
+            "text": "Shuffle the 60 ice floe tiles face down, then arrange them face up in eight rows that alternate seven and eight tiles, starting with seven.",
+            "source": {
+              "page": 1,
+              "query": "eight rows roughly in the shape of a square"
+            }
+          },
+          {
+            "lead": "Penguins",
+            "text": "Two players use 4 penguins each, three players use 3, and four players use 2. Starting with the youngest player, place one penguin at a time on an empty one-fish floe.",
+            "source": {
+              "page": 1,
+              "query": "Each player uses 4 Penguins"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Each turn has two steps: move one penguin, then collect the floe that penguin left. Play starts with the youngest player and continues clockwise.",
+            "source": {
+              "page": 1,
+              "query": "Move One Penguin"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "Move one penguin as far as you want in a straight line along one of the six hex directions. The penguin cannot change direction during that move.",
+            "source": {
+              "page": 2,
+              "query": "as far as he wants in a straight line"
+            }
+          },
+          {
+            "lead": "Collect",
+            "text": "After moving, take the floe the penguin started on and add it face up to your pile. Then the next player goes.",
+            "source": {
+              "page": 2,
+              "query": "takes the ice floe tile the"
+            }
+          },
+          {
+            "lead": "Stuck",
+            "text": "You must move a penguin each turn. If none can move, remove your penguins and take the floes they occupy. Play ends when every penguin is gone. Leftover floes go back in the box.",
+            "source": {
+              "page": 2,
+              "query": "does not take any more turns"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Blocking and the tie-break are easy to overlook.",
+            "source": {
+              "page": 2,
+              "query": "cannot move onto or through"
+            },
+            "bullets": [
+              {
+                "lead": "Blocked path",
+                "text": "A penguin may land only on an empty ice floe. It cannot enter or cross a floe that holds any penguin, or a space with no floe.",
+                "source": {
+                  "page": 2,
+                  "query": "unoccupied ice floes"
+                }
+              },
+              {
+                "lead": "Tie",
+                "text": "If fish totals tie, the tied player with the most collected floes wins. If that also ties, the tied players share the win.",
+                "source": {
+                  "page": 2,
+                  "query": "most collected ice floes wins"
+                }
+              },
+              {
+                "lead": "Count fish",
+                "text": "Score the fish printed on collected floes, not the number of tiles alone, unless the fish totals are tied.",
+                "source": {
+                  "page": 2,
+                  "query": "total the fish on their collected ice floes"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Ice floe",
+          "desc": [
+            {
+              "lead": "Hex tile",
+              "text": "Each hexagonal tile is an ice floe showing 1 to 3 fish on the front and water on the back.",
+              "source": {
+                "page": 1,
+                "query": "1–3"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Penguin",
+          "desc": [
+            {
+              "lead": "Mover",
+              "text": "Each player controls penguins and uses them to move and collect floes.",
+              "source": {
+                "page": 1,
+                "query": "penguin figures"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Straight move",
+          "desc": [
+            {
+              "lead": "One direction",
+              "text": "A penguin moves in one of the six hex directions and cannot turn during that move.",
+              "source": {
+                "page": 2,
+                "query": "cannot change direction during the move"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Collection",
+          "desc": [
+            {
+              "lead": "Taken floes",
+              "text": "Collected floes sit face up in a pile. Their fish are counted at the end.",
+              "source": {
+                "page": 2,
+                "query": "pile in front of"
+              }
+            }
+          ]
+        }
+      ]
     },
     "high-society": {
       "teachingScript": {
@@ -168812,6 +170814,193 @@
         "Most points after everyone has been Grandfather.",
         "Guess the two memories in order.",
         "A misleading card that is chosen scores for the team that played it."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Teams mime memories into a partner's palm. The team with the most points at the end wins.",
+            "source": {
+              "page": 5,
+              "query": "most points wins"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Play in teams of 2 or 3, seated together. With 4, 6, or 8 players, make 2-player teams. With 5 or 7, one team has 3. Deal 6 memory cards to each team as a shared hand.",
+            "source": {
+              "page": 2,
+              "query": "teams of 2 or 3 players"
+            }
+          },
+          {
+            "lead": "Roles",
+            "text": "The active team sets its hand aside. One player is Grandfather and another is Child. Child mimes 2 memories for Grandfather, whose eyes stay shut.",
+            "source": {
+              "page": 2,
+              "query": "mime 2 memories"
+            }
+          },
+          {
+            "lead": "Mime",
+            "text": "Grandfather holds a flat palm up, eyes closed. Child uses objects to recreate the feeling of the drawn memory. Child may never touch Grandfather's hand with fingers, and neither may speak except to set the hand or switch cards.",
+            "source": {
+              "page": 3,
+              "query": "NEVER directly touch"
+            }
+          },
+          {
+            "lead": "Interfere",
+            "text": "After each mime, every opposing team secretly adds one hand card that resembles what they saw. Then those teams draw back to 6.",
+            "source": {
+              "page": 4,
+              "query": "secretly chooses 1 card"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "After both mimes, fill the table to 8 face-down cards. Grandfather looks and must pick the 2 mimed cards in order. The active team scores 1 point per correct card. An opposing team scores 1 point if Grandfather picks its decoy.",
+            "source": {
+              "page": 4,
+              "query": "1 point per Memory card"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends once every player has been Grandfather at least once, usually two turns per team. Most points wins. A tie means play again.",
+            "source": {
+              "page": 5,
+              "query": "Grandfather at least once"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Mime limits and scoring misses are easy to skip.",
+            "source": {
+              "page": 3,
+              "query": "forbidden to speak"
+            },
+            "bullets": [
+              {
+                "lead": "Visible mime",
+                "text": "Child must mime so the other players can see the action. Child cannot restart a mime, and Grandfather cannot ask for a restart.",
+                "source": {
+                  "page": 3,
+                  "query": "other players"
+                }
+              },
+              {
+                "lead": "Wrong pick",
+                "text": "If Grandfather picks a deck card, or names Child's cards in the wrong order, nobody scores that point.",
+                "source": {
+                  "page": 4,
+                  "query": "no one scores that point"
+                }
+              },
+              {
+                "lead": "Poker face",
+                "text": "While Grandfather talks through guesses, Child must not comment or react until both cards are confirmed.",
+                "source": {
+                  "page": 4,
+                  "query": "poker face"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "No finger touch",
+          "text": "Child can never touch Grandfather's hand directly with fingers during the mime.",
+          "source": {
+            "page": 3,
+            "query": "NEVER directly touch Grandfather"
+          }
+        },
+        {
+          "lead": "No talking",
+          "text": "Child and Grandfather may not speak during the mime, except to set the hand or announce the switch to the second card.",
+          "source": {
+            "page": 3,
+            "query": "forbidden to speak during"
+          }
+        },
+        {
+          "lead": "No restart",
+          "text": "Child cannot restart a mime, and Grandfather cannot ask to restart it.",
+          "source": {
+            "page": 3,
+            "query": "cannot restart a mime"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Child",
+          "desc": [
+            {
+              "lead": "Mime role",
+              "text": "Child draws a memory and recreates it in Grandfather's palm using the objects.",
+              "source": {
+                "page": 2,
+                "query": "Child will consecutively mime"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Grandfather",
+          "desc": [
+            {
+              "lead": "Guessing role",
+              "text": "Grandfather keeps eyes closed during the mime, then later tries to find the two mimed cards in order.",
+              "source": {
+                "page": 4,
+                "query": "opens his eyes, shuffles the 8 cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Memory card",
+          "desc": [
+            {
+              "lead": "Scene to mime",
+              "text": "A memory card shows the scene Child must recreate. Teams start with 6 of these cards.",
+              "source": {
+                "page": 2,
+                "query": "Deal 6 Memory cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Rocket token",
+          "desc": [
+            {
+              "lead": "Point marker",
+              "text": "Points are tracked with rocket tokens taken from the supply. Each token is worth 1 point.",
+              "source": {
+                "page": 4,
+                "query": "each is worth 1"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Interfere",
+          "desc": [
+            {
+              "lead": "Decoy cards",
+              "text": "Opposing teams add look-alike cards so Grandfather has more than the two true memories to choose from.",
+              "source": {
+                "page": 4,
+                "query": "misleading cards"
+              }
+            }
+          ]
+        }
       ]
     },
     "ingenious-travel-edition": {
@@ -169578,7 +171767,194 @@
         "url": "https://www.youtube.com/watch?v=DJ58KA3weLs",
         "title": "How To Play Itchy Feet The Travel Game",
         "channel": "Ginger Fox"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Travel through your own country, then be first to reach the center country.",
+            "source": {
+              "page": 1,
+              "query": "travel” to the center country wins"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes a passport. Place one random country in front of each player and one in the center. Shuffle item cards, then deal 3 to each player. The player whose country is closest in the real world to the center country starts.",
+            "source": {
+              "page": 1,
+              "query": "Every player takes a passport"
+            }
+          },
+          {
+            "lead": "Need",
+            "text": "Each country needs 3 items plus a passport. Your hand is the backpack that holds those cards.",
+            "source": {
+              "page": 1,
+              "query": "3 items"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On a turn you must draw, recycle, trade, steal, or travel. Then the turn ends.",
+            "source": {
+              "page": 1,
+              "query": "must perform one of the"
+            }
+          },
+          {
+            "lead": "Actions",
+            "text": "Draw takes 1 card. Recycle discards 2 cards to take 1 chosen card from the discard pile. Trade swaps 1 or more cards face up with one player. Steal discards 1 card to take 1 random card from another hand.",
+            "source": {
+              "page": 1,
+              "query": "DRAW"
+            }
+          },
+          {
+            "lead": "Travel",
+            "text": "Travel when you hold every required item and a passport. Show your hand, discard the items used, keep the passport, remove that country, and draw 1 free card.",
+            "source": {
+              "page": 1,
+              "query": "Show your full hand"
+            }
+          },
+          {
+            "lead": "Win",
+            "text": "Whoever first reaches the middle country wins the game.",
+            "source": {
+              "page": 1,
+              "query": "first to travel to the center country"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Hand limits and empty-hand draws change a turn.",
+            "source": {
+              "page": 1,
+              "query": "Hand Size Limit"
+            },
+            "bullets": [
+              {
+                "lead": "Seven cards",
+                "text": "You may hold at most 7 cards, including passports. Discard down if you go over.",
+                "source": {
+                  "page": 1,
+                  "query": "maximum of 7 cards"
+                }
+              },
+              {
+                "lead": "Empty hand",
+                "text": "If your hand is empty at the start of your turn, draw 3 cards. That draw is not your action.",
+                "source": {
+                  "page": 1,
+                  "query": "hand is empty"
+                }
+              },
+              {
+                "lead": "Trade bonus",
+                "text": "A successful trade you started on your turn lets you draw 1 extra card.",
+                "source": {
+                  "page": 1,
+                  "query": "Draw 1 card if you complete"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Need passport",
+          "text": "Traveling to a country requires both the listed items and a passport.",
+          "source": {
+            "page": 1,
+            "query": "A passport"
+          }
+        },
+        {
+          "lead": "Hand limit",
+          "text": "A hand may not stay above 7 cards. Discard down to 7.",
+          "source": {
+            "page": 1,
+            "query": "discard down to 7"
+          }
+        },
+        {
+          "lead": "One action",
+          "text": "After one action is completed, the turn is over.",
+          "source": {
+            "page": 1,
+            "query": "your turn is over"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Passport",
+          "desc": [
+            {
+              "lead": "Travel pass",
+              "text": "A passport is required to travel. Each player starts with one in hand.",
+              "source": {
+                "page": 1,
+                "query": "PASSPORTS"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Country",
+          "desc": [
+            {
+              "lead": "Destination",
+              "text": "A country card lists the 3 items needed to travel there.",
+              "source": {
+                "page": 1,
+                "query": "COUNTRIES"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Item",
+          "desc": [
+            {
+              "lead": "Travel card",
+              "text": "Item cards are drawn, traded, recycled, or stolen to meet a country's requirements.",
+              "source": {
+                "page": 1,
+                "query": "ITEMS"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Steal",
+          "desc": [
+            {
+              "lead": "Take a card",
+              "text": "Stealing discards 1 card and takes 1 random card from another player's hand. Stealing is not traveling.",
+              "source": {
+                "page": 1,
+                "query": "STEAL"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Recycle",
+          "desc": [
+            {
+              "lead": "Take a discard",
+              "text": "Recycling discards 2 cards and takes 1 chosen card from the discard pile.",
+              "source": {
+                "page": 1,
+                "query": "RECYCLE"
+              }
+            }
+          ]
+        }
+      ]
     },
     "ito": {
       "teachingScript": {
@@ -170457,7 +172833,173 @@
         "url": "https://www.youtube.com/watch?v=uF3doFFC3Ro",
         "title": "How to play Jenga Maker",
         "channel": "Triple S Games"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Teams race to copy a hidden build. The first team to finish and crown three builds wins.",
+            "source": {
+              "page": 1,
+              "query": "crown three builds"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Pile the blocks in the center and set the crown between the teams. Split into two even teams. Each team picks one Director; extra players are Makers. Choose beginner or expert cards, shuffle, and have each Director draw without looking.",
+            "source": {
+              "page": 1,
+              "query": "two even teams"
+            }
+          },
+          {
+            "lead": "Director",
+            "text": "On the countdown, flip the card so nobody else sees it. Describe the build with words only. Gestures are not allowed, and the object's name stays secret until the round ends.",
+            "source": {
+              "page": 2,
+              "query": "no gesturing allowed"
+            }
+          },
+          {
+            "lead": "Maker",
+            "text": "Follow the Director, ask questions if needed, and build quickly. When the build looks done, shout and place the crown on the creation without knocking it over.",
+            "source": {
+              "page": 2,
+              "query": "place it anywhere on your creation"
+            }
+          },
+          {
+            "lead": "Crown trouble",
+            "text": "If pieces fall while crowning, put the crown back between the teams before fixing the build.",
+            "source": {
+              "page": 2,
+              "query": "place the crown"
+            }
+          },
+          {
+            "lead": "Check",
+            "text": "Play pauses so the other team can inspect the card and the build. A wrong build gives the other team the point. A correct build scores for the builders. Then switch Directors and Makers.",
+            "source": {
+              "page": 2,
+              "query": "other team is"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Role limits and the name rule decide many rounds.",
+            "source": {
+              "page": 2,
+              "query": "assembled object"
+            },
+            "bullets": [
+              {
+                "lead": "One Director",
+                "text": "A team may have several Makers, but only one Director.",
+                "source": {
+                  "page": 1,
+                  "query": "only one Director"
+                }
+              },
+              {
+                "lead": "No pointing",
+                "text": "The Director may describe shapes, colors, and counts, but cannot point.",
+                "source": {
+                  "page": 2,
+                  "query": "no pointing"
+                }
+              },
+              {
+                "lead": "Hidden name",
+                "text": "The Director cannot tell teammates the object's name until the round is over.",
+                "source": {
+                  "page": 2,
+                  "query": "until the round"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "No gestures",
+          "text": "The Director may say anything useful, but gesturing is not allowed.",
+          "source": {
+            "page": 2,
+            "query": "no gesturing allowed"
+          }
+        },
+        {
+          "lead": "Crown reset",
+          "text": "If any pieces fall while placing the crown, the crown goes back between the teams before the build is fixed.",
+          "source": {
+            "page": 2,
+            "query": "before you fix your creation"
+          }
+        },
+        {
+          "lead": "Wrong build",
+          "text": "If the crowned build does not match the card, the other team is awarded the point.",
+          "source": {
+            "page": 2,
+            "query": "found to be incorrect"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Director",
+          "desc": [
+            {
+              "lead": "Describer",
+              "text": "The Director sees the card and describes how to assemble the object without showing it.",
+              "source": {
+                "page": 2,
+                "query": "Describe how to build"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Maker",
+          "desc": [
+            {
+              "lead": "Builder",
+              "text": "Makers follow the Director's instructions and try to finish the build first.",
+              "source": {
+                "page": 2,
+                "query": "follow your Director"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Crown",
+          "desc": [
+            {
+              "lead": "Finish marker",
+              "text": "Placing the crown on a finished build signals that the round should pause for inspection.",
+              "source": {
+                "page": 2,
+                "query": "shout"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Beginner cards",
+          "desc": [
+            {
+              "lead": "Green deck",
+              "text": "The green cards are the beginner set. The red cards are the expert set.",
+              "source": {
+                "page": 1,
+                "query": "beginner (green)"
+              }
+            }
+          ]
+        }
+      ]
     },
     "jibber-jabble": {
       "bggTime": {
@@ -176160,7 +178702,181 @@
             "lead": "Who wins"
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Be the only player who still has one or more tokens when play stops.",
+            "source": {
+              "page": 1,
+              "query": "only player left"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Attach the four base arms, give each player 3 tokens in the slot above the barn, and fit the cone with Louie's plane onto the center peg. Extra tokens stay out of play.",
+            "source": {
+              "page": 3,
+              "query": "3 tokens"
+            }
+          },
+          {
+            "lead": "Paddle",
+            "text": "Before play, each player sets the paddle to the normal or advanced position. All players use the same choice.",
+            "source": {
+              "page": 4,
+              "query": "normal"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "Lift Louie's plane upright above the cone. The player nearest the switch turns it on. The plane drops and circles counterclockwise.",
+            "source": {
+              "page": 4,
+              "query": "counterclockwise"
+            }
+          },
+          {
+            "lead": "Paddle away",
+            "text": "As the plane passes, press your paddle to hit it. Hold the tab with the other hand so your tokens stay steady.",
+            "source": {
+              "page": 4,
+              "query": "press your paddle down"
+            }
+          },
+          {
+            "lead": "Lose tokens",
+            "text": "If the plane hits a token, or you paddle too hard, that token rolls out of play. Keep paddling to protect whatever remains.",
+            "source": {
+              "page": 4,
+              "query": "roll"
+            }
+          },
+          {
+            "lead": "Last token",
+            "text": "Losing the last token means you cannot win, but you stay in and keep paddling.",
+            "source": {
+              "page": 4,
+              "query": "can't win"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few play limits decide who is still alive.",
+            "source": {
+              "page": 4,
+              "query": "All players keep paddling"
+            },
+            "bullets": [
+              {
+                "lead": "Keep going",
+                "text": "Everyone keeps paddling until only one player still has a token in play. That player wins.",
+                "source": {
+                  "page": 4,
+                  "query": "one or more"
+                }
+              },
+              {
+                "lead": "Protect",
+                "text": "After a token is lost, keep pressing the paddle to guard the remaining tokens.",
+                "source": {
+                  "page": 4,
+                  "query": "protect your remaining"
+                }
+              },
+              {
+                "lead": "Same setting",
+                "text": "All players adjust their paddles to the same chosen position before takeoff.",
+                "source": {
+                  "page": 4,
+                  "query": "All players do the same"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Three tokens",
+          "text": "Each player places 3 tokens in the slot above the barn. Extra tokens stay out of play.",
+          "source": {
+            "page": 3,
+            "query": "Place any extra"
+          }
+        },
+        {
+          "lead": "Last token out",
+          "text": "If Louie knocks down your last token, you cannot win, but you remain in the game and keep paddling.",
+          "source": {
+            "page": 4,
+            "query": "Losing Your Last Token"
+          }
+        },
+        {
+          "lead": "Win condition",
+          "text": "Play continues until only one player still has one or more tokens in play.",
+          "source": {
+            "page": 4,
+            "query": "only one player has one or more"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Token",
+          "desc": [
+            {
+              "lead": "Life marker",
+              "text": "Tokens sit in the slot above each barn. A hit knocks a token out of play.",
+              "source": {
+                "page": 3,
+                "query": "slot"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Paddle",
+          "desc": [
+            {
+              "lead": "Deflector",
+              "text": "Each paddle can hit the plane as it passes. The paddle position changes how easily the plane can be hit.",
+              "source": {
+                "page": 4,
+                "query": "adjustable"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Plane",
+          "desc": [
+            {
+              "lead": "Louie",
+              "text": "Louie's plane circles the board after takeoff. Players try to keep it away from their own tokens.",
+              "source": {
+                "page": 4,
+                "query": "PADDLING THE PLANE AWAY"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Barn slot",
+          "desc": [
+            {
+              "lead": "Token track",
+              "text": "Each player loads tokens into the slot above the barn before the plane starts.",
+              "source": {
+                "page": 3,
+                "query": "above the barn"
+              }
+            }
+          ]
+        }
+      ]
     },
     "lost-ruins-of-arnak": {
       "commonMistakes": [
@@ -181477,7 +184193,194 @@
             }
           }
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Display artwork and steer which artists become valuable. After four rounds, the most victory points wins.",
+            "source": {
+              "page": 2,
+              "query": "highest number of Victory Points"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Line up the 5 artist cards from 17 to 21. Sort value and award tokens. Deal 13 artwork cards to each player. Reveal one influence card beside the deck. Whoever last went to a museum takes the first-player token.",
+            "source": {
+              "page": 2,
+              "query": "13 cards to each"
+            }
+          },
+          {
+            "lead": "Round",
+            "text": "The game lasts 4 rounds. Each round has artwork selection, scoring, then new-round preparation.",
+            "source": {
+              "page": 2,
+              "query": "4 rounds"
+            }
+          },
+          {
+            "lead": "Select",
+            "text": "Starting with the first player, each player plays 1 artwork face up into their display, grouped by artist, until the round-end limit is reached.",
+            "source": {
+              "page": 3,
+              "query": "selects 1 Artwork card"
+            }
+          },
+          {
+            "lead": "End round",
+            "text": "The round ends at once when one artist, counting the influence card, reaches 6 artworks with 3 to 5 players, or 5 artworks with 2 players. The effect on that last card is ignored.",
+            "source": {
+              "page": 3,
+              "query": "6 Artwork cards"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Reveal face-down cards. Give 3, 2, and 1 value tokens to the three leading artists. Ties go to the lower artist number. Only leading artists score. Each matching displayed artwork is worth the value and award tokens on that artist.",
+            "source": {
+              "page": 5,
+              "query": "considered the Leading Artists for the round"
+            }
+          },
+          {
+            "lead": "Finish",
+            "text": "After scoring, remove displayed cards, reveal a new influence card, deal new cards, and pass the first-player token left. After round 4, add all victory points. Highest score wins.",
+            "source": {
+              "page": 7,
+              "query": "The game ends once the 4 th round is over"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Effects and the extra scoring play are easy to mishandle.",
+            "source": {
+              "page": 3,
+              "query": "Artwork Effects"
+            },
+            "bullets": [
+              {
+                "lead": "Once",
+                "text": "An artwork effect may be used only once per game, and only if you choose to resolve it immediately.",
+                "source": {
+                  "page": 3,
+                  "query": "once per game"
+                }
+              },
+              {
+                "lead": "Forced play",
+                "text": "The effect that makes every player play 1 artwork is mandatory. Effects on those extra cards are ignored.",
+                "source": {
+                  "page": 3,
+                  "query": "mandatory"
+                }
+              },
+              {
+                "lead": "Bonus cards",
+                "text": "After leaders are chosen, each player may add one hand card for each leading artist they already displayed. Those extra cards ignore effects.",
+                "source": {
+                  "page": 5,
+                  "query": "0 and 3 Artwork cards"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Ignore last effect",
+          "text": "When the card that hits the round limit is played, any effect on that card is ignored.",
+          "source": {
+            "page": 3,
+            "query": "Artwork Effect on the"
+          }
+        },
+        {
+          "lead": "Only leaders score",
+          "text": "The two artists with the fewest artworks never score that round, even if they hold tokens from earlier rounds.",
+          "source": {
+            "page": 5,
+            "query": "never be considered when scoring"
+          }
+        },
+        {
+          "lead": "Empty hand",
+          "text": "A player who runs out of artwork cards stops playing cards, but that display is still scored.",
+          "source": {
+            "page": 3,
+            "query": "no longer participate in playing cards"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Artist card",
+          "desc": [
+            {
+              "lead": "Painter marker",
+              "text": "Five artist cards sit in a line. Tokens placed on them set how many victory points that artist's cards are worth.",
+              "source": {
+                "page": 2,
+                "query": "5 Artist cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Artwork card",
+          "desc": [
+            {
+              "lead": "Played painting",
+              "text": "Artwork cards are played from hand into a display. Some show effects that may be used once.",
+              "source": {
+                "page": 3,
+                "query": "Artwork cards may contain"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Influence card",
+          "desc": [
+            {
+              "lead": "Open artwork",
+              "text": "The face-up influence card counts as a displayed artwork for ending the round and for scoring.",
+              "source": {
+                "page": 2,
+                "query": "Influence card"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Display",
+          "desc": [
+            {
+              "lead": "Tableau",
+              "text": "Each player's face-up artwork cards form a display, grouped by artist.",
+              "source": {
+                "page": 3,
+                "query": "play into their Display, faceup"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Leading artist",
+          "desc": [
+            {
+              "lead": "Top three",
+              "text": "The three artists with the most displayed cards receive value tokens and are the only artists that score that round.",
+              "source": {
+                "page": 5,
+                "query": "only"
+              }
+            }
+          ]
+        }
+      ]
     },
     "mombasa": {
       "bggTime": {
@@ -189115,7 +192018,173 @@
         "url": "https://www.youtube.com/watch?v=gZDBT96nhbY",
         "title": "On Tour: How To Play",
         "channel": "Girls' Game Shelf"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Fill a 100-day tour map, then trace one rising path. Each visited state is worth a point, and a circled mark on that path adds another point. Highest score wins.",
+            "source": {
+              "page": 1,
+              "query": "schedule the"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Give everyone a board and a marker. Shuffle the cards. Roll for two opening numbers, rerolling doubles only during setup. Write the lower number on the first drawn state and the higher number on the next, circle both, then repeat and remove those four cards.",
+            "source": {
+              "page": 2,
+              "query": "re-roll doubles"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "The roller flips three cards and rolls both dice. The dice make two different two-digit numbers. Everyone writes both numbers at the same time into empty states.",
+            "source": {
+              "page": 2,
+              "query": "draws 3 cards and reveals"
+            }
+          },
+          {
+            "lead": "Where to write",
+            "text": "Each number uses a different one of the three cards and must sit in a region shown on that card. If the state matches the card exactly, circle the number.",
+            "source": {
+              "page": 3,
+              "query": "a different card must"
+            }
+          },
+          {
+            "lead": "Stars",
+            "text": "If the three cards share one region, or the roll is doubles, draw one star in an empty state of that region instead of writing numbers. An exact-state star may be circled.",
+            "source": {
+              "page": 3,
+              "query": "instead of writing"
+            }
+          },
+          {
+            "lead": "Route",
+            "text": "When every state is filled, start anywhere and draw one continuous tour. The next adjacent state must be equal or higher. A star may stand for any number. Never revisit a state or step down.",
+            "source": {
+              "page": 4,
+              "query": "equal to or greater than"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few late-game rules change how the last spaces and blocked states work.",
+            "source": {
+              "page": 3,
+              "query": "do not flip cards"
+            },
+            "bullets": [
+              {
+                "lead": "Last spaces",
+                "text": "When only one or two empty states remain, skip the cards. Roll and write in any leftover states, still following the usual number rules.",
+                "source": {
+                  "page": 3,
+                  "query": "freely write numbers"
+                }
+              },
+              {
+                "lead": "No legal space",
+                "text": "If a number has nowhere legal to go, mark an X in any empty state. The scoring route cannot pass through an X.",
+                "source": {
+                  "page": 4,
+                  "query": "put an X in any empty state"
+                }
+              },
+              {
+                "lead": "Doubles at the end",
+                "text": "If two states remain and doubles appear, place the star in either leftover state, then take one more last turn as usual.",
+                "source": {
+                  "page": 4,
+                  "query": "play one more last turn"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Two different cards",
+          "text": "Each of the two numbers must use a different card from the three that were flipped.",
+          "source": {
+            "page": 3,
+            "query": "a different card must"
+          }
+        },
+        {
+          "lead": "No revisits",
+          "text": "The scoring route can never return to a state that was already visited.",
+          "source": {
+            "page": 4,
+            "query": "already visited"
+          }
+        },
+        {
+          "lead": "X blocks the path",
+          "text": "During scoring, the tour may not pass through a state marked with an X.",
+          "source": {
+            "page": 4,
+            "query": "may not pass through an X"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Region",
+          "desc": [
+            {
+              "lead": "Map split",
+              "text": "The map has five regions. Each state sits where two of those regions meet.",
+              "source": {
+                "page": 1,
+                "query": "intersection of two regions"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Star",
+          "desc": [
+            {
+              "lead": "Wild mark",
+              "text": "A star is wild and may count as any number when the route is drawn.",
+              "source": {
+                "page": 4,
+                "query": "Stars are wild"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Circled mark",
+          "desc": [
+            {
+              "lead": "Exact state",
+              "text": "Writing on the exact state shown on a card lets you circle that number or star.",
+              "source": {
+                "page": 3,
+                "query": "circle it"
+              }
+            }
+          ]
+        },
+        {
+          "term": "X",
+          "desc": [
+            {
+              "lead": "Blocked state",
+              "text": "An X fills a state when a rolled number has no legal home. The route cannot use that state.",
+              "source": {
+                "page": 4,
+                "query": "During"
+              }
+            }
+          ]
+        }
+      ]
     },
     "once-upon-a-castle": {
       "teachingScript": {
@@ -191525,7 +194594,147 @@
         "url": "https://www.youtube.com/watch?v=CyKjUXDe3Eg",
         "title": "How to Play Pente by Brian Hanna",
         "channel": "TheFreedmanCenterForDigitalScholarship"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win by making five or more stones in a straight line, or by capturing five or more pairs of opposing stones.",
+            "source": {
+              "page": 1,
+              "query": "two ways to win Pente"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Start with an empty board. The first player, chosen by chance, places one stone on the center point. After that, players take turns placing one stone on any empty intersection.",
+            "source": {
+              "page": 1,
+              "query": "playing one stone on the"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "Stones go on line intersections, including the edge, not inside the squares. A move ends when the stone is released. A placed stone stays put unless a capture removes it.",
+            "source": {
+              "page": 1,
+              "query": "intersections of the lines"
+            }
+          },
+          {
+            "lead": "Capture",
+            "text": "A pair of adjacent enemy stones can be captured by bracketing both ends with your stones. The four stones must sit in one straight line, including diagonals. Remove the captured pair at once.",
+            "source": {
+              "page": 1,
+              "query": "bracketing its two ends"
+            }
+          },
+          {
+            "lead": "Safe pair",
+            "text": "You may play between two enemy stones. That does not capture your own pair.",
+            "source": {
+              "page": 1,
+              "query": "forms a pair between two enemy stones"
+            }
+          },
+          {
+            "lead": "Five",
+            "text": "Five in a row must be consecutive and straight, in any direction. Six or more also wins.",
+            "source": {
+              "page": 1,
+              "query": "need not be exactly five"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few capture and win details decide close games.",
+            "source": {
+              "page": 2,
+              "query": "five-in-a-row, he or she wins immediately"
+            },
+            "bullets": [
+              {
+                "lead": "Immediate win",
+                "text": "Five in a row wins at once, even if the opponent could capture across that line.",
+                "source": {
+                  "page": 2,
+                  "query": "wins immediately"
+                }
+              },
+              {
+                "lead": "Must remove",
+                "text": "Captured stones must come off the board. If everyone misses a capture and notices later, those stones stay.",
+                "source": {
+                  "page": 2,
+                  "query": "Captured stones must be removed"
+                }
+              },
+              {
+                "lead": "Multiple pairs",
+                "text": "One move may capture two or more pairs at the same time.",
+                "source": {
+                  "page": 1,
+                  "query": "capture two or more pairs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Intersection",
+          "desc": [
+            {
+              "lead": "Play point",
+              "text": "Stones are played on the crossings of the lines, including the board edge.",
+              "source": {
+                "page": 1,
+                "query": "rather than in the squares"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Pair",
+          "desc": [
+            {
+              "lead": "Two stones",
+              "text": "Two adjacent stones of one player can be captured if the opponent brackets both ends.",
+              "source": {
+                "page": 1,
+                "query": "two stones (and only two)"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Capture",
+          "desc": [
+            {
+              "lead": "Bracket",
+              "text": "A capture removes the bracketed pair from the board and sets it aside in view.",
+              "source": {
+                "page": 1,
+                "query": "removed from the grid"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Five-in-a-row",
+          "desc": [
+            {
+              "lead": "Line win",
+              "text": "Five or more consecutive stones in a straight line win the game.",
+              "source": {
+                "page": 1,
+                "query": "five (or more) stones"
+              }
+            }
+          ]
+        }
+      ]
     },
     "pericles-the-peloponnesian-wars": {
       "commonMistakes": [
@@ -195598,6 +198807,180 @@
         "Highest score.",
         "A line of 6 is a Qwirkle, worth 6 extra.",
         "A tie is shared."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Play tiles that share a shape or a color, score the lines you make, and finish with the highest total. Completing a line of six is a qwirkle and scores extra points.",
+            "source": {
+              "page": 1,
+              "query": "alignez des tuiles"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Put all 108 tiles in the bag. Each player draws six and stands them so the faces stay hidden. Leave the bag where everyone can reach it.",
+            "source": {
+              "page": 2,
+              "query": "Piochez"
+            }
+          },
+          {
+            "lead": "Opening",
+            "text": "Everyone names the largest set in hand that shares one shape or one color. The biggest set is laid as a line and scores 1 point per tile. That player draws back to six. A tie goes to the oldest tied player.",
+            "source": {
+              "page": 2,
+              "query": "annonce à voix haute sa combinaison"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On a turn, either play tiles or trade tiles. After the action, the player on the left goes next.",
+            "source": {
+              "page": 3,
+              "query": "une seule de ces deux actions"
+            }
+          },
+          {
+            "lead": "Playing",
+            "text": "Play one tile, or several that all share a shape or all share a color, with no duplicate. Add them to one existing line. A line is 1 to 6 neighboring tiles that share exactly one trait.",
+            "source": {
+              "page": 3,
+              "query": "plusieurs tuiles de la même forme"
+            }
+          },
+          {
+            "lead": "Scoring",
+            "text": "Score 1 point for every tile in each line you create or extend. A finished line of six is a qwirkle and adds 6 more points on top of the tiles just placed.",
+            "source": {
+              "page": 4,
+              "query": "rapporte 6 points"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When the bag is empty, play continues until someone lays a last tile. That player scores 6 extra points and the game stops at once. Highest score wins; a tie is shared.",
+            "source": {
+              "page": 5,
+              "query": "marque 6 points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few placement and end-game limits are easy to skip.",
+            "source": {
+              "page": 4,
+              "query": "prolonger une ligne des deux côtés"
+            },
+            "bullets": [
+              {
+                "lead": "Same line",
+                "text": "Tiles played together must join one line, though they need not sit next to each other. You may grow a line from both ends.",
+                "source": {
+                  "page": 4,
+                  "query": "des deux côtés"
+                }
+              },
+              {
+                "lead": "Trade limit",
+                "text": "When few tiles remain in the bag, you cannot trade more tiles than the bag still holds.",
+                "source": {
+                  "page": 5,
+                  "query": "plus qu’il n’y en a"
+                }
+              },
+              {
+                "lead": "No more draws",
+                "text": "Once the end is triggered, nobody draws or trades.",
+                "source": {
+                  "page": 5,
+                  "query": "il n’est plus possible"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "No duplicates",
+          "text": "A line may not contain two tiles that share both the same shape and the same color.",
+          "source": {
+            "page": 3,
+            "query": "strictement identique"
+          }
+        },
+        {
+          "lead": "One trait",
+          "text": "If you play more than one tile, they must all share a shape or all share a color.",
+          "source": {
+            "page": 3,
+            "query": "elles doivent partager"
+          }
+        },
+        {
+          "lead": "Trade after empty",
+          "text": "After the bag is empty and the end is triggered, trading tiles is no longer allowed.",
+          "source": {
+            "page": 5,
+            "query": "Échanger des tuiles"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Line",
+          "desc": [
+            {
+              "lead": "Shared trait",
+              "text": "A line is 1 to 6 neighboring tiles that all share the same shape or the same color.",
+              "source": {
+                "page": 3,
+                "query": "1 à 6 tuiles adjacentes"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Duplicate",
+          "desc": [
+            {
+              "lead": "Exact match",
+              "text": "A duplicate is a tile with both the same shape and the same color as another tile.",
+              "source": {
+                "page": 3,
+                "query": "même forme ET de même couleur"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Qwirkle",
+          "desc": [
+            {
+              "lead": "Six in a line",
+              "text": "Finishing a line of six tiles is a qwirkle and scores 6 extra points.",
+              "source": {
+                "page": 4,
+                "query": "ligne de 6 tuiles"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Hand",
+          "desc": [
+            {
+              "lead": "Six tiles",
+              "text": "Each player keeps six tiles, hidden from the others, and draws back up after playing.",
+              "source": {
+                "page": 2,
+                "query": "constituent votre main"
+              }
+            }
+          ]
+        }
       ]
     },
     "qwixx": {
@@ -208795,6 +212178,175 @@
       ],
       "scoringSummary": [
         "First to 15 victory points."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Play minions onto bases and score them. The first player to reach 15 victory points wins.",
+            "source": {
+              "page": 2,
+              "query": "15 victory points"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player shuffles two different 20-card factions into a 40-card deck. Shuffle the bases and place one more base than the player count. Draw five cards. A hand with no minions is shown, discarded, and replaced; the second hand must be kept.",
+            "source": {
+              "page": 4,
+              "query": "one base per player, plus"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn you may play one minion, one action, or one of each, for free, in any order. You may also play nothing.",
+            "source": {
+              "page": 5,
+              "query": "play one minion"
+            }
+          },
+          {
+            "lead": "Play",
+            "text": "A minion goes beside a chosen base, facing you, then its ability happens. An action is shown, resolved, and discarded unless it stays in play as Ongoing.",
+            "source": {
+              "page": 5,
+              "query": "put the minion card beside it"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "After playing, if any base's total power meets or beats its breakpoint, scoring must start. The current player chooses the order if several bases are ready.",
+            "source": {
+              "page": 7,
+              "query": "equals or exceeds the base"
+            }
+          },
+          {
+            "lead": "Awards",
+            "text": "The player with the most power on the base takes the left victory-point number, second takes the middle, and third takes the right. You need at least one minion there to score.",
+            "source": {
+              "page": 7,
+              "query": "winner! That"
+            }
+          },
+          {
+            "lead": "Madness",
+            "text": "Madness cards start in their own deck. Draw them only when a card says so. At the end, every 2 Madness cards you hold cost 1 victory point.",
+            "source": {
+              "page": 8,
+              "query": "collected to form the"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "At the end of a turn, if anyone has 15 or more victory points, the highest total wins. A tie means another turn.",
+            "source": {
+              "page": 16,
+              "query": "15 or more victory"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few scoring and Madness limits change the finish.",
+            "source": {
+              "page": 8,
+              "query": "penalty to their final"
+            },
+            "bullets": [
+              {
+                "lead": "Still scores",
+                "text": "If power drops below the breakpoint after scoring has started, finish scoring that base anyway.",
+                "source": {
+                  "page": 7,
+                  "query": "finish scoring the base"
+                }
+              },
+              {
+                "lead": "Ties",
+                "text": "Tied players each take the best place they tied for. A tie for runner-up means nobody takes third.",
+                "source": {
+                  "page": 8,
+                  "query": "best position they tied for"
+                }
+              },
+              {
+                "lead": "Hand limit",
+                "text": "After drawing 2 cards, discard down to 10 if needed. An empty deck is rebuilt by shuffling the discard pile.",
+                "source": {
+                  "page": 5,
+                  "query": "discard down to 10"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Base",
+          "desc": [
+            {
+              "lead": "Scoring site",
+              "text": "Bases sit in the middle. A base scores when the minions on it reach its breakpoint.",
+              "source": {
+                "page": 7,
+                "query": "ready to score"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Minion",
+          "desc": [
+            {
+              "lead": "Power card",
+              "text": "A minion is played beside a base and adds its power there.",
+              "source": {
+                "page": 5,
+                "query": "choose a base"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Action",
+          "desc": [
+            {
+              "lead": "One-shot or ongoing",
+              "text": "An action is played for its effect, then discarded unless it has an Ongoing ability.",
+              "source": {
+                "page": 5,
+                "query": "discard the action"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Madness",
+          "desc": [
+            {
+              "lead": "Penalty cards",
+              "text": "Madness cards act like actions once drawn, then subtract victory points at the end of the game.",
+              "source": {
+                "page": 8,
+                "query": "Each player then"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Breakpoint",
+          "desc": [
+            {
+              "lead": "Score trigger",
+              "text": "The breakpoint is the power total that makes a base ready to score.",
+              "source": {
+                "page": 7,
+                "query": "equals"
+              }
+            }
+          ]
+        }
       ]
     },
     "smash-up-what-were-we-thinking": {
@@ -210531,7 +214083,194 @@
         "url": "https://www.youtube.com/watch?v=D7Kg_0MEj4Y",
         "title": "Space Cadets Dice Duel Tutorial mp4",
         "channel": "Geoffrey Engelstein"
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Two crews fight in real time. A team wins by causing four damage to the other ship with torpedoes or mines.",
+            "source": {
+              "page": 2,
+              "query": "four points"
+            }
+          },
+          {
+            "lead": "Stations",
+            "text": "Each ship has Engineering, Helm, Weapons, Sensors, Shields, and Tractor Beams. There are no turns. Players keep rolling and acting until one side wins.",
+            "source": {
+              "page": 2,
+              "query": "no turns"
+            }
+          },
+          {
+            "lead": "Energy",
+            "text": "Engineering rolls white energy dice and sends matching numbers to stations. Sixes must be rerolled. A station cannot roll its own dice until it receives energy.",
+            "source": {
+              "page": 4,
+              "query": "MAY NOT be rolled until"
+            }
+          },
+          {
+            "lead": "Helm",
+            "text": "Helm places three dice, then moves the ship in A, B, C order. The ship does not move until all three dice are placed. Asteroids strip shields; nebulae strip sensors.",
+            "source": {
+              "page": 5,
+              "query": "DOES NOT move until all three Helm Dice"
+            }
+          },
+          {
+            "lead": "Fire",
+            "text": "A torpedo needs a nose, body, and tail die. To hit, the enemy must be in the front or rear arc, a torpedo must be loaded on that side, and lock points must at least equal range plus enemy jammers. Range is not counted diagonally.",
+            "source": {
+              "page": 8,
+              "query": "Lock points at least equal"
+            }
+          },
+          {
+            "lead": "Damage",
+            "text": "A hit still has to beat shields. No shields means automatic damage. Three shield dice block automatically. One or two shields require a blast roll. Each damage removes one energy die. The fourth lost die destroys the ship.",
+            "source": {
+              "page": 8,
+              "query": "fourth die it explodes"
+            }
+          },
+          {
+            "lead": "Tractor",
+            "text": "Tractor strength must equal double the range. Crystals can be grabbed without stopping play. Moving the enemy ship stops the action. Mines damage any ship that enters their square, and shields do not block mines.",
+            "source": {
+              "page": 9,
+              "query": "DOUBLE"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "A few combat stops and crystal spends decide fights.",
+            "source": {
+              "page": 8,
+              "query": "action on both ships immediately stops"
+            },
+            "bullets": [
+              {
+                "lead": "Freeze",
+                "text": "Shouting Fire or Tractor stops both ships. Dice go down until that action is resolved.",
+                "source": {
+                  "page": 8,
+                  "query": "dice are placed down"
+                }
+              },
+              {
+                "lead": "Crystals",
+                "text": "One crystal can override a station or warp jump. Two crystals can restore one energy die after damage. Used crystals return to the map after the next torpedo launch.",
+                "source": {
+                  "page": 11,
+                  "query": "Station Override"
+                }
+              },
+              {
+                "lead": "Visible boards",
+                "text": "Station displays must stay visible to the other team. A die in the wrong area is removed.",
+                "source": {
+                  "page": 10,
+                  "query": "must be visible to their opponents"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Need energy",
+          "text": "A station cannot roll its dice until Engineering has given that station energy.",
+          "source": {
+            "page": 4,
+            "query": "MAY NOT be rolled until that Station receives Energy Dice"
+          }
+        },
+        {
+          "lead": "Helm waits",
+          "text": "Helm waits to move the ship until every helm slot is filled.",
+          "source": {
+            "page": 5,
+            "query": "You may not move after"
+          }
+        },
+        {
+          "lead": "Need lock",
+          "text": "A ship with no lock points can never hit the enemy, even in the same square.",
+          "source": {
+            "page": 9,
+            "query": "no lock points"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Energy die",
+          "desc": [
+            {
+              "lead": "White die",
+              "text": "White energy dice are rolled at Engineering and sent to stations to unlock those stations' dice.",
+              "source": {
+                "page": 4,
+                "query": "white dice are called"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Lock",
+          "desc": [
+            {
+              "lead": "Targeting",
+              "text": "Lock icons on sensor dice add lock points. Those points must cover range plus the enemy's jammers.",
+              "source": {
+                "page": 8,
+                "query": "Range plus enemy Jammer"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Jammer",
+          "desc": [
+            {
+              "lead": "Defense",
+              "text": "Jammer icons make it harder for the enemy to hit. A legal launch still clears the target's jammers.",
+              "source": {
+                "page": 8,
+                "query": "Jammer dice on the target"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Crystal",
+          "desc": [
+            {
+              "lead": "Special spend",
+              "text": "Crystals are taken with tractor beams and spent for override, warp jump, or energy surge.",
+              "source": {
+                "page": 11,
+                "query": "discarding different amounts of crystals"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Mine",
+          "desc": [
+            {
+              "lead": "Hidden hazard",
+              "text": "A released mine stays in the ship's square. Any ship that later enters that square takes 1 damage.",
+              "source": {
+                "page": 9,
+                "query": "takes one point of"
+              }
+            }
+          ]
+        }
+      ]
     },
     "spirit-island": {
       "bggTime": {
@@ -215834,6 +219573,167 @@
       "scoringSummary": [
         "Most points.",
         "Then the fewest sad animals."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Heal, feed, and care for animals, then score victory points from happy animals and locations. Most victory points wins.",
+            "source": {
+              "page": 1,
+              "query": "Victory Points"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Shuffle animals sad side up and reveal two beside the deck. Shuffle help cards and reveal three. Shuffle locations and reveal three. The player who last petted an animal starts.",
+            "source": {
+              "page": 2,
+              "query": "placing the deck sad side up"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Draw two cards from the animal and help rows or decks, in any mix. Locations are not drawn this way.",
+            "source": {
+              "page": 3,
+              "query": "two cards in any combination"
+            }
+          },
+          {
+            "lead": "Play",
+            "text": "You may play an animal from hand, which often triggers a matching draw. You may flip an animal to its happy side by discarding the listed help cards, or any 2 help cards per symbol. You may assign happy animals to take a location.",
+            "source": {
+              "page": 3,
+              "query": "Flip an Animal"
+            }
+          },
+          {
+            "lead": "Hand",
+            "text": "At the end of the turn, discard down to 5 cards. The next player refills the animal, help, and location rows.",
+            "source": {
+              "page": 3,
+              "query": "more than 5 cards"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When someone has 10 happy animals and locations combined, finish the round so every player has taken the same number of turns.",
+            "source": {
+              "page": 5,
+              "query": "10 cards between Happy Animals and"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Add victory points on happy animals and locations. Lose 1 point for each remaining sad animal, including those in hand. Most victory points wins. A tie goes to fewer sad animals, then a shared win.",
+            "source": {
+              "page": 5,
+              "query": "loses 1 point"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Draw limits and assignment rules are easy to miss.",
+            "source": {
+              "page": 4,
+              "query": "never among the Locations"
+            },
+            "bullets": [
+              {
+                "lead": "Match the draw",
+                "text": "An animal's draw effect must match the printed symbol or color. If nothing matches, or you decline, skip the effect.",
+                "source": {
+                  "page": 4,
+                  "query": "printed on the draw effect"
+                }
+              },
+              {
+                "lead": "Assigned",
+                "text": "A happy animal tucked under a location cannot be used to take another location.",
+                "source": {
+                  "page": 5,
+                  "query": "tuck them under"
+                }
+              },
+              {
+                "lead": "Wild",
+                "text": "A location needs the listed species, or any wild animal.",
+                "source": {
+                  "page": 5,
+                  "query": "any Wild Animal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Sad animal",
+          "desc": [
+            {
+              "lead": "Unflipped card",
+              "text": "Animals enter play on the sad side. They stay sad until you pay the help cost and flip them.",
+              "source": {
+                "page": 3,
+                "query": "Sad side"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Happy animal",
+          "desc": [
+            {
+              "lead": "Flipped card",
+              "text": "A happy animal scores its victory points and can be assigned to a location.",
+              "source": {
+                "page": 3,
+                "query": "Flip an Animal to its Happy side"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Help card",
+          "desc": [
+            {
+              "lead": "Payment",
+              "text": "Food, love, and care cards pay the cost to make an animal happy. Any 2 help cards can replace one required symbol.",
+              "source": {
+                "page": 3,
+                "query": "discard from their hand"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Location",
+          "desc": [
+            {
+              "lead": "Assignment card",
+              "text": "A location scores victory points after you assign the required happy animals to it.",
+              "source": {
+                "page": 5,
+                "query": "assign the"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Horizontal cards",
+          "desc": [
+            {
+              "lead": "End trigger",
+              "text": "Happy animals and locations count as horizontal cards. Reaching 10 of them starts the final round.",
+              "source": {
+                "page": 5,
+                "query": "10 horizontal cards"
+              }
+            }
+          ]
+        }
       ]
     },
     "survive-escape-from-atlantis": {
@@ -227453,6 +231353,180 @@
       ],
       "scoringSummary": [
         "Last player still building."
+      ],
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build the campfire with tweezers. The last player still in the game is named Best Camper.",
+            "source": {
+              "page": 1,
+              "query": "Best Camper"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay the campfire card in the middle and place three logs to match it. Mix the remaining logs and all fire cubes in the tin. Shuffle the cards into a face-down deck. The player who most recently went camping starts, then play goes clockwise.",
+            "source": {
+              "page": 1,
+              "query": "three logs onto the campfire"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Turn over the top card. It tells you which logs and fire cubes to add with the tweezers. Then pass the tweezers clockwise.",
+            "source": {
+              "page": 2,
+              "query": "Reveal a card"
+            }
+          },
+          {
+            "lead": "One piece",
+            "text": "If the card shows one piece, lift a matching piece from the tin and place it on pieces already on the fire. Never place new pieces on the campfire card itself.",
+            "source": {
+              "page": 2,
+              "query": "only one piece"
+            }
+          },
+          {
+            "lead": "Several pieces",
+            "text": "If the card shows two or three pieces, first build that arrangement beside the fire, then lift and place the whole group onto the fire in one go.",
+            "source": {
+              "page": 2,
+              "query": "two or three pieces"
+            }
+          },
+          {
+            "lead": "Drops",
+            "text": "Dropping pieces before they reach the fire is allowed; pick them up again with the tweezers. Dropping onto the campfire card, or knocking any piece off the fire, eliminates you.",
+            "source": {
+              "page": 2,
+              "query": "you are eliminated from the game"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "If the cards run out and two or more players remain, those players share the victory.",
+            "source": {
+              "page": 1,
+              "query": "share the victory"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Hand and placement limits eliminate careless turns.",
+            "source": {
+              "page": 2,
+              "query": "switch"
+            },
+            "bullets": [
+              {
+                "lead": "Other hand",
+                "text": "A switch-hands icon means using the tweezers in the non-dominant hand.",
+                "source": {
+                  "page": 2,
+                  "query": "non-dominant hand"
+                }
+              },
+              {
+                "lead": "Not on the card",
+                "text": "New pieces must go on logs or fire cubes already on the fire, never on the campfire card.",
+                "source": {
+                  "page": 2,
+                  "query": "If the card shows only one piece"
+                }
+              },
+              {
+                "lead": "Falling pieces",
+                "text": "Any piece that falls off the fire goes back in the tin, and that player is out.",
+                "source": {
+                  "page": 2,
+                  "query": "Put any"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Tweezers only",
+          "text": "Pieces are lifted and placed with the tweezers. Letting pieces fall off the fire eliminates the player.",
+          "source": {
+            "page": 1,
+            "query": "If you let any pieces"
+          }
+        },
+        {
+          "lead": "Not on the card",
+          "text": "New pieces may not be placed onto the campfire card itself.",
+          "source": {
+            "page": 2,
+            "query": "If the card shows two or three pieces"
+          }
+        },
+        {
+          "lead": "Knock-off",
+          "text": "Causing any new or existing piece to fall off the fire eliminates that player.",
+          "source": {
+            "page": 2,
+            "query": "fall off of the fire"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Campfire card",
+          "desc": [
+            {
+              "lead": "Base",
+              "text": "The campfire card sits in the middle and starts with three logs arranged as shown.",
+              "source": {
+                "page": 1,
+                "query": "campfire card in the middle"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Fire cube",
+          "desc": [
+            {
+              "lead": "Hot piece",
+              "text": "Fire cubes are mixed in the tin with leftover logs and added when a card shows them.",
+              "source": {
+                "page": 1,
+                "query": "20 fire"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Tweezers",
+          "desc": [
+            {
+              "lead": "Only tool",
+              "text": "Players use the tweezers to lift pieces from the tin and place them on the fire.",
+              "source": {
+                "page": 1,
+                "query": "pair"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Switch hands",
+          "desc": [
+            {
+              "lead": "Other hand",
+              "text": "A switch-hands icon requires the non-dominant hand for that turn.",
+              "source": {
+                "page": 2,
+                "query": "hold the tweezers"
+              }
+            }
+          ]
+        }
       ]
     },
     "tiny-epic-western": {
@@ -228842,7 +232916,194 @@
             }
           ]
         }
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Keep your path from running off the board. The last marker still on the board wins.",
+            "source": {
+              "page": 1,
+              "query": "Outlast"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay out the board, set the dragon tile aside, mix the path tiles, and give three face-down tiles to each player. The rest form the draw pile. The oldest player starts.",
+            "source": {
+              "page": 1,
+              "query": "deal three face"
+            }
+          },
+          {
+            "lead": "Start marks",
+            "text": "The first player places a marker on any start mark on the edge. Placement continues clockwise before any tiles are played.",
+            "source": {
+              "page": 1,
+              "query": "chosen a"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Each turn has three parts: play a path tile, move the markers, then draw tiles.",
+            "source": {
+              "page": 1,
+              "query": "three parts"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "Play one tile from hand onto the open square next to your marker, in any rotation. Once placed, a tile stays for the rest of the game.",
+            "source": {
+              "page": 1,
+              "query": "cannot be moved for the rest of the game"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "Move your marker to the open end of its path, then move every other marker next to the new tile. A path that reaches the board edge eliminates that player.",
+            "source": {
+              "page": 1,
+              "query": "open end of his or her path connects"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Early on, only the active player draws. Later, starting with the active player, anyone with fewer than three tiles draws until everyone has three or the pile is empty.",
+            "source": {
+              "page": 1,
+              "query": "each player with fewer than three path tiles draws"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Collisions, self-elimination, and the dragon tile change late play.",
+            "source": {
+              "page": 1,
+              "query": "Remember not to shuffle the"
+            },
+            "bullets": [
+              {
+                "lead": "Collision",
+                "text": "If two markers' paths run into each other, both players are eliminated.",
+                "source": {
+                  "page": 1,
+                  "query": "Both players are eliminated"
+                }
+              },
+              {
+                "lead": "Self exit",
+                "text": "You may not send your own path off the board unless no other move is possible.",
+                "source": {
+                  "page": 1,
+                  "query": "A player may not willingly connect"
+                }
+              },
+              {
+                "lead": "Dragon",
+                "text": "In games with three or more players, a player who cannot draw takes the dragon tile. Later, that player draws first when tiles return. Do not shuffle the dragon tile into the pile.",
+                "source": {
+                  "page": 1,
+                  "query": "takes the Dragon tile instead"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "No self exit",
+          "text": "A player may not connect their own path to the board edge unless no other move is possible.",
+          "source": {
+            "page": 1,
+            "query": "may not willingly connect"
+          }
+        },
+        {
+          "lead": "Tile stays",
+          "text": "After a path tile is placed, it stays in that square until the game ends.",
+          "source": {
+            "page": 1,
+            "query": "Once a tile has been placed"
+          }
+        },
+        {
+          "lead": "Markers first",
+          "text": "Markers are placed on start marks before any path tiles are played.",
+          "source": {
+            "page": 1,
+            "query": "before any tiles are played"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Path tile",
+          "desc": [
+            {
+              "lead": "Route piece",
+              "text": "Each path tile shows four paths that meet eight edge points. Neighboring tiles continue those paths.",
+              "source": {
+                "page": 1,
+                "query": "four lines"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Marker",
+          "desc": [
+            {
+              "lead": "Player stone",
+              "text": "Each player uses one marker to follow the open end of their path.",
+              "source": {
+                "page": 1,
+                "query": "marker stones"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Start mark",
+          "desc": [
+            {
+              "lead": "Edge entry",
+              "text": "Start marks are the short beige ticks printed around the outside of the board.",
+              "source": {
+                "page": 1,
+                "query": "short beige marks"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Dragon tile",
+          "desc": [
+            {
+              "lead": "Draw marker",
+              "text": "The dragon tile tracks who draws first when new tiles become available in games with three or more players.",
+              "source": {
+                "page": 1,
+                "query": "used to keep"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Active player",
+          "desc": [
+            {
+              "lead": "Current turn",
+              "text": "The player taking the turn is the active player and places the next tile.",
+              "source": {
+                "page": 1,
+                "query": "called the active player"
+              }
+            }
+          ]
+        }
+      ]
     },
     "twice-as-clever": {
       "commonMistakes": [
