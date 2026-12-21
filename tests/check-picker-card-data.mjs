@@ -592,7 +592,31 @@ const groupFill = new Set([
   "exit-the-game-the-magical-academy",
   "gobblet",
   "itchy-feet-the-travel-game",
-  "modern-art-card-game"
+  "modern-art-card-game",
+  "monza",
+  "planet",
+  "slide-quest",
+  "smash-up-munchkin",
+  "tiny-epic-western",
+  "carcassonne-the-discovery",
+  "catan-junior",
+  "l-l-a-m-a",
+  "the-chameleon",
+  "trash-pandas",
+  "vivid-memories",
+  "age-of-war",
+  "cloud-city",
+  "exit-the-game-prison-break",
+  "forbidden-sky",
+  "labyrinth",
+  "pentago",
+  "pit",
+  "slingz",
+  "taco-cat-goat-cheese-pizza",
+  "tapple",
+  "the-fuzzies",
+  "bamboleo",
+  "boggle"
 ]);
 const videoFill = new Set([
   "1754-conquest-the-french-and-indian-war",
@@ -1028,6 +1052,9 @@ for (const slug of slugs) {
       return copy;
     };
     assert(JSON.stringify(withoutSymbolFields(stripGroup(current))) === JSON.stringify(withoutSymbolFields(stripGroup(previous))), slug + " changed more than rules content");
+  } else if (slug === "mycelia") {
+    assert(entry.teachingScript && entry.commonMistakes, "mycelia sourced rules");
+    assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), "mycelia changed more than rules content");
   } else {
     assert(JSON.stringify(withoutSymbolFields(current)) === JSON.stringify(withoutSymbolFields(previous)), slug + " catalog fields changed");
   }
@@ -1044,9 +1071,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "144"].join(".");
-const currentVersion = ["2026", "11", "21", "145"].join(".");
-const currentEscaped = ["2026", "11", "21", "145"].join("\\.");
+const previousVersion = ["2026", "11", "21", "145"].join(".");
+const currentVersion = ["2026", "11", "21", "146"].join(".");
+const currentEscaped = ["2026", "11", "21", "146"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1066,9 +1093,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "144"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "145"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .145");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .146");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
