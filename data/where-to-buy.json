@@ -10,7 +10,7 @@
     "Amazon",
     "Target"
   ],
-  "checkedAt": "2026-12-13T19:25:46-05:00",
+  "checkedAt": "2026-12-20T19:21:18-05:00",
   "source": "Box refresh.py of confirmed product URLs. Failed fetches are omitted, not guessed.",
   "games": {
     "7-wonders-duel": {
@@ -26,20 +26,20 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:04-05:00",
+          "checkedAt": "2026-12-20T19:17:35-05:00",
           "msrp": 36.99
         },
         {
           "store": "Noble Knight",
           "title": "7 Wonders Duel",
           "url": "https://www.nobleknight.com/P/2147601643/7-Wonders-Duel",
-          "price": 30.0,
+          "price": 31.95,
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:04-05:00",
+          "checkedAt": "2026-12-20T19:17:35-05:00",
           "notes": [
-            "VG+/NM"
+            "SW (VG+/New)"
           ],
           "msrp": 36.99
         }
@@ -58,7 +58,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:09-05:00",
+          "checkedAt": "2026-12-20T19:17:40-05:00",
           "msrp": 39.99
         },
         {
@@ -69,7 +69,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:09-05:00",
+          "checkedAt": "2026-12-20T19:17:40-05:00",
           "notes": [
             "EX/NM"
           ],
@@ -90,7 +90,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:11-05:00",
+          "checkedAt": "2026-12-20T19:17:44-05:00",
           "quantity": 3,
           "msrp": 40.0,
           "sku": "LKY035"
@@ -103,7 +103,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:11-05:00",
+          "checkedAt": "2026-12-20T19:17:44-05:00",
           "notes": [
             "EX/NM"
           ],
@@ -124,7 +124,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:13-05:00",
+          "checkedAt": "2026-12-20T19:17:46-05:00",
           "quantity": 14,
           "sku": "ASMSTG2662EN"
         },
@@ -136,7 +136,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:17-05:00",
+          "checkedAt": "2026-12-20T19:17:48-05:00",
           "sku": "STG2662EN"
         }
       ]
@@ -154,8 +154,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:18-05:00",
-          "quantity": 156,
+          "checkedAt": "2026-12-20T19:17:49-05:00",
+          "quantity": 148,
           "msrp": 29.99,
           "sku": "LKGLK0175"
         },
@@ -167,7 +167,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:18-05:00",
+          "checkedAt": "2026-12-20T19:17:49-05:00",
           "msrp": 29.99
         }
       ]
@@ -185,8 +185,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:31-05:00",
-          "quantity": 30,
+          "checkedAt": "2026-12-20T19:18:01-05:00",
+          "quantity": 7,
           "msrp": 32.15,
           "sku": "TCI013"
         }
@@ -201,13 +201,14 @@
           "store": "Noble Knight",
           "title": "Jaipur",
           "url": "https://www.nobleknight.com/P/2147419889/Jaipur",
-          "price": 30.0,
+          "price": 24.0,
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:37-05:00",
+          "checkedAt": "2026-12-20T19:18:09-05:00",
           "notes": [
-            "VG+/NM"
+            "VG+/NM",
+            "rules VG+"
           ]
         }
       ]
@@ -225,8 +226,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:38-05:00",
-          "quantity": 8,
+          "checkedAt": "2026-12-20T19:18:09-05:00",
+          "quantity": 5,
           "msrp": 24.99,
           "sku": "BLG03600"
         }
@@ -245,20 +246,10 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:40-05:00",
-          "quantity": 18,
+          "checkedAt": "2026-12-20T19:18:12-05:00",
+          "quantity": 11,
           "msrp": 19.95,
           "sku": "TAK691821"
-        },
-        {
-          "store": "Noble Knight",
-          "title": "Lost Cities Card Game",
-          "url": "https://www.nobleknight.com/P/2147579385/Lost-Cities-Card-Game",
-          "price": 29.95,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:22:41-05:00"
         }
       ]
     },
@@ -275,8 +266,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:43-05:00",
-          "quantity": 9,
+          "checkedAt": "2026-12-20T19:18:14-05:00",
+          "quantity": 2,
           "msrp": 29.99,
           "sku": "AWGDTE02ON"
         }
@@ -288,19 +279,6 @@
       "bggId": 30549,
       "offers": [
         {
-          "store": "GameNerdz",
-          "title": "Pandemic",
-          "url": "https://www.gamenerdz.com/pandemic",
-          "price": 39.99,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:22:45-05:00",
-          "quantity": 1,
-          "msrp": 49.99,
-          "sku": "ZMGZM7101"
-        },
-        {
           "store": "Noble Knight",
           "title": "Pandemic (2nd Edition)",
           "url": "https://www.nobleknight.com/P/2147525858/Pandemic-2nd-Edition",
@@ -308,20 +286,20 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:45-05:00",
+          "checkedAt": "2026-12-20T19:18:17-05:00",
           "msrp": 49.99
         },
         {
           "store": "Noble Knight",
           "title": "Pandemic (2nd Edition)",
           "url": "https://www.nobleknight.com/P/2147525858/Pandemic-2nd-Edition",
-          "price": 26.97,
+          "price": 43.95,
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:45-05:00",
+          "checkedAt": "2026-12-20T19:18:17-05:00",
           "notes": [
-            "EX/NM"
+            "SW (VG+/New)"
           ],
           "msrp": 49.99
         }
@@ -340,8 +318,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:22:50-05:00",
-          "quantity": 49,
+          "checkedAt": "2026-12-20T19:18:22-05:00",
+          "quantity": 41,
           "msrp": 39.95,
           "sku": "FGGSA201"
         }
@@ -356,24 +334,45 @@
           "store": "Noble Knight",
           "title": "Sky Team",
           "url": "https://www.nobleknight.com/P/2148087526/Sky-Team",
-          "price": 99.95,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:22:55-05:00"
-        },
-        {
-          "store": "Noble Knight",
-          "title": "Sky Team",
-          "url": "https://www.nobleknight.com/P/2148087526/Sky-Team",
-          "price": 60.0,
+          "price": 65.0,
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:22:55-05:00",
+          "checkedAt": "2026-12-20T19:18:28-05:00",
           "notes": [
             "Fair/NM"
           ]
+        }
+      ]
+    },
+    "splendor-duel": {
+      "slug": "splendor-duel",
+      "name": "Splendor Duel",
+      "bggId": 364073,
+      "offers": [
+        {
+          "store": "GameNerdz",
+          "title": "Splendor: Duel",
+          "url": "https://www.gamenerdz.com/splendor-duel",
+          "price": 26.39,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-20T19:18:33-05:00",
+          "quantity": 127,
+          "msrp": 32.99,
+          "sku": "ASMSCSPL2P01EN"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Splendor Duel",
+          "url": "https://www.nobleknight.com/P/2148006540/Splendor-Duel",
+          "price": 29.95,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-20T19:18:33-05:00",
+          "msrp": 32.99
         }
       ]
     },
@@ -390,8 +389,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:04-05:00",
-          "quantity": 106,
+          "checkedAt": "2026-12-20T19:18:35-05:00",
+          "quantity": 100,
           "sku": "HBGSMTT01EN"
         },
         {
@@ -402,7 +401,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:04-05:00",
+          "checkedAt": "2026-12-20T19:18:35-05:00",
           "msrp": 24.99
         },
         {
@@ -413,7 +412,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:23:04-05:00",
+          "checkedAt": "2026-12-20T19:18:35-05:00",
           "notes": [
             "EX/NM"
           ],
@@ -434,7 +433,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:13-05:00",
+          "checkedAt": "2026-12-20T19:18:45-05:00",
           "msrp": 24.95
         },
         {
@@ -445,7 +444,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:23:13-05:00",
+          "checkedAt": "2026-12-20T19:18:45-05:00",
           "notes": [
             "VG+/NM"
           ],
@@ -466,8 +465,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:14-05:00",
-          "quantity": 217,
+          "checkedAt": "2026-12-20T19:18:46-05:00",
+          "quantity": 204,
           "sku": "ODLO01EN"
         },
         {
@@ -478,7 +477,28 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:15-05:00"
+          "checkedAt": "2026-12-20T19:18:47-05:00"
+        }
+      ]
+    },
+    "the-fox-in-the-forest": {
+      "slug": "the-fox-in-the-forest",
+      "name": "The Fox in the Forest",
+      "bggId": 221965,
+      "offers": [
+        {
+          "store": "Noble Knight",
+          "title": "Fox in the Forest, The",
+          "url": "https://www.nobleknight.com/P/2147670823/Fox-in-the-Forest-The",
+          "price": 12.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-20T19:18:53-05:00",
+          "notes": [
+            "VG+/NM"
+          ],
+          "msrp": 15.99
         }
       ]
     },
@@ -495,10 +515,21 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:24-05:00",
-          "quantity": 106,
+          "checkedAt": "2026-12-20T19:18:56-05:00",
+          "quantity": 71,
           "msrp": 39.99,
           "sku": "ASM7DUMEEN01"
+        },
+        {
+          "store": "Miniature Market",
+          "title": "The Lord of the Rings: Duel for Middle-Earth",
+          "url": "https://www.miniaturemarket.com/lord-rings-duel-for-middle-earth-7dume-en01.html",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-20T19:19:03-05:00",
+          "sku": "7DUME-EN01"
         }
       ]
     },
@@ -515,8 +546,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:32-05:00",
-          "quantity": 272,
+          "checkedAt": "2026-12-20T19:19:04-05:00",
+          "quantity": 266,
           "msrp": 26.99,
           "sku": "ODLO05EN"
         },
@@ -528,18 +559,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:32-05:00"
-        },
-        {
-          "store": "Miniature Market",
-          "title": "The Two Towers: Trick-Taking Game",
-          "url": "https://www.miniaturemarket.com/The-Two-Towers-Trick-Taking-Game/ODLO05EN",
-          "price": 26.99,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:23:42-05:00",
-          "sku": "ODLO05EN"
+          "checkedAt": "2026-12-20T19:19:04-05:00"
         }
       ]
     },
@@ -556,8 +576,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:42-05:00",
-          "quantity": 144,
+          "checkedAt": "2026-12-20T19:19:13-05:00",
+          "quantity": 141,
           "msrp": 49.99,
           "sku": "DOW7201N"
         },
@@ -565,15 +585,26 @@
           "store": "Noble Knight",
           "title": "Ticket to Ride",
           "url": "https://www.nobleknight.com/P/2147344771/Ticket-to-Ride",
-          "price": 24.0,
+          "price": 30.0,
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:23:44-05:00",
+          "checkedAt": "2026-12-20T19:19:15-05:00",
           "notes": [
-            "Fair/VG+"
+            "Fair/NM"
           ],
           "msrp": 54.99
+        },
+        {
+          "store": "Miniature Market",
+          "title": "Ticket to Ride (Refresh)",
+          "url": "https://www.miniaturemarket.com/ticket-to-ride-refresh-dow7201n.html",
+          "price": 39.99,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "new",
+          "checkedAt": "2026-12-20T19:19:24-05:00",
+          "sku": "DOW7201N"
         }
       ]
     },
@@ -590,21 +621,10 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:53-05:00",
-          "quantity": 431,
+          "checkedAt": "2026-12-20T19:19:24-05:00",
+          "quantity": 410,
           "msrp": 32.99,
           "sku": "ASMTOYEN01"
-        },
-        {
-          "store": "Noble Knight",
-          "title": "Toy Battle",
-          "url": "https://www.nobleknight.com/P/2148291764/Toy-Battle",
-          "price": 30.95,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:23:53-05:00",
-          "msrp": 32.99
         }
       ]
     },
@@ -614,19 +634,6 @@
       "bggId": 274364,
       "offers": [
         {
-          "store": "GameNerdz",
-          "title": "Watergate",
-          "url": "https://www.gamenerdz.com/watergate",
-          "price": 27.97,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:23:55-05:00",
-          "quantity": 2,
-          "msrp": 34.95,
-          "sku": "CTGFG1001"
-        },
-        {
           "store": "Noble Knight",
           "title": "Watergate",
           "url": "https://www.nobleknight.com/P/2147763761/Watergate",
@@ -634,7 +641,20 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:57-05:00"
+          "checkedAt": "2026-12-20T19:19:28-05:00"
+        },
+        {
+          "store": "Noble Knight",
+          "title": "Watergate",
+          "url": "https://www.nobleknight.com/P/2147763761/Watergate",
+          "price": 28.0,
+          "currency": "USD",
+          "inStock": true,
+          "condition": "used",
+          "checkedAt": "2026-12-20T19:19:28-05:00",
+          "notes": [
+            "EX/NM"
+          ]
         }
       ]
     },
@@ -651,31 +671,10 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:23:58-05:00",
-          "quantity": 77,
+          "checkedAt": "2026-12-20T19:19:29-05:00",
+          "quantity": 74,
           "msrp": 82.0,
           "sku": "GMT2325-24"
-        }
-      ]
-    },
-    "air-land-and-sea-critters-at-war": {
-      "slug": "air-land-and-sea-critters-at-war",
-      "name": "Air, Land &amp; Sea: Critters at War",
-      "bggId": 342857,
-      "offers": [
-        {
-          "store": "Noble Knight",
-          "title": "Air, Land, & Sea - Critters at War",
-          "url": "https://www.nobleknight.com/P/2147952148/Air-Land-and-Sea---Critters-at-War",
-          "price": 11.0,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "used",
-          "checkedAt": "2026-12-13T19:24:03-05:00",
-          "notes": [
-            "VG+/NM"
-          ],
-          "msrp": 19.99
         }
       ]
     },
@@ -692,7 +691,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:14-05:00",
+          "checkedAt": "2026-12-20T19:19:45-05:00",
           "quantity": 9,
           "msrp": 29.99,
           "sku": "NMG60160EN"
@@ -705,7 +704,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:14-05:00",
+          "checkedAt": "2026-12-20T19:19:45-05:00",
           "msrp": 29.99
         },
         {
@@ -716,7 +715,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:24-05:00",
+          "checkedAt": "2026-12-20T19:19:54-05:00",
           "sku": "NMG60160EN"
         }
       ]
@@ -730,11 +729,15 @@
           "store": "Noble Knight",
           "title": "Caper - Europe",
           "url": "https://www.nobleknight.com/P/2147963895/Caper---Europe",
-          "price": 34.99,
+          "price": 30.0,
           "currency": "USD",
           "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:24:24-05:00"
+          "condition": "used",
+          "checkedAt": "2026-12-20T19:19:55-05:00",
+          "notes": [
+            "EX/NM"
+          ],
+          "msrp": 34.99
         }
       ]
     },
@@ -751,7 +754,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:28-05:00",
+          "checkedAt": "2026-12-20T19:19:57-05:00",
           "quantity": 29,
           "msrp": 19.99,
           "sku": "AWGAW11CWX1"
@@ -764,7 +767,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:28-05:00",
+          "checkedAt": "2026-12-20T19:19:57-05:00",
           "msrp": 19.99
         },
         {
@@ -775,7 +778,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:34-05:00",
+          "checkedAt": "2026-12-20T19:20:05-05:00",
           "sku": "AWGAW11CWX1"
         }
       ]
@@ -793,8 +796,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:44-05:00",
-          "quantity": 5,
+          "checkedAt": "2026-12-20T19:20:16-05:00",
+          "quantity": 4,
           "sku": "IVG800"
         },
         {
@@ -805,7 +808,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:45-05:00"
+          "checkedAt": "2026-12-20T19:20:16-05:00"
         },
         {
           "store": "Noble Knight",
@@ -815,7 +818,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:24:45-05:00",
+          "checkedAt": "2026-12-20T19:20:16-05:00",
           "notes": [
             "NM"
           ]
@@ -828,25 +831,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:55-05:00",
+          "checkedAt": "2026-12-20T19:20:26-05:00",
           "sku": "IVG800"
-        }
-      ]
-    },
-    "scales-of-fate": {
-      "slug": "scales-of-fate",
-      "name": "Scales of Fate",
-      "bggId": 437356,
-      "offers": [
-        {
-          "store": "Noble Knight",
-          "title": "Scales of Fate",
-          "url": "https://www.nobleknight.com/P/2148397545/Scales-of-Fate",
-          "price": 39.99,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:24:57-05:00"
         }
       ]
     },
@@ -863,7 +849,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:57-05:00",
+          "checkedAt": "2026-12-20T19:20:29-05:00",
           "quantity": 14,
           "sku": "ASMSTG2668EN"
         },
@@ -875,7 +861,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:24:58-05:00"
+          "checkedAt": "2026-12-20T19:20:31-05:00"
         }
       ],
       "compareUrl": "https://boardgameprices.com/item/show/23597/everdell"
@@ -893,8 +879,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:05-05:00",
-          "quantity": 18,
+          "checkedAt": "2026-12-20T19:20:37-05:00",
+          "quantity": 16,
           "sku": "IVSMNTITAN"
         },
         {
@@ -905,7 +891,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:05-05:00"
+          "checkedAt": "2026-12-20T19:20:37-05:00"
         },
         {
           "store": "Noble Knight",
@@ -915,7 +901,7 @@
           "currency": "USD",
           "inStock": true,
           "condition": "used",
-          "checkedAt": "2026-12-13T19:25:05-05:00",
+          "checkedAt": "2026-12-20T19:20:37-05:00",
           "notes": [
             "Fair/NM",
             "cards sealed"
@@ -936,8 +922,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:15-05:00",
-          "quantity": 36,
+          "checkedAt": "2026-12-20T19:20:47-05:00",
+          "quantity": 26,
           "sku": "AEG7098"
         }
       ],
@@ -956,8 +942,8 @@
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:25-05:00",
-          "quantity": 283,
+          "checkedAt": "2026-12-20T19:20:58-05:00",
+          "quantity": 277,
           "msrp": 74.99,
           "sku": "DOWDO9101"
         },
@@ -965,23 +951,12 @@
           "store": "Noble Knight",
           "title": "Heat - Pedal to the Metal",
           "url": "https://www.nobleknight.com/P/2148016754/Heat---Pedal-to-the-Metal",
-          "price": 62.96,
+          "price": 67.95,
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:26-05:00",
+          "checkedAt": "2026-12-20T19:20:58-05:00",
           "msrp": 74.99
-        },
-        {
-          "store": "Miniature Market",
-          "title": "Heat: Pedal to the Metal",
-          "url": "https://www.miniaturemarket.com/dow9101.html",
-          "price": 59.99,
-          "currency": "USD",
-          "inStock": true,
-          "condition": "new",
-          "checkedAt": "2026-12-13T19:25:35-05:00",
-          "sku": "DOW9101"
         }
       ],
       "compareUrl": "https://boardgameprices.com/item/show/42726/heat-pedal-to-the-metal"
@@ -992,15 +967,15 @@
       "bggId": 342942,
       "offers": [
         {
-          "store": "Miniature Market",
-          "title": "Ark Nova",
-          "url": "https://www.miniaturemarket.com/csgfs5100.html",
+          "store": "Noble Knight",
+          "title": "Ark Nova (2nd Printing)",
+          "url": "https://www.nobleknight.com/P/2147955535/Ark-Nova-2nd-Printing",
           "price": 63.99,
           "currency": "USD",
           "inStock": true,
           "condition": "new",
-          "checkedAt": "2026-12-13T19:25:46-05:00",
-          "sku": "CSGFS5100"
+          "checkedAt": "2026-12-20T19:21:09-05:00",
+          "msrp": 79.99
         }
       ],
       "compareUrl": "https://boardgameprices.com/item/show/40549/ark-nova"

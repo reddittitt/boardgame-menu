@@ -24,13 +24,13 @@ function slugify(value) {
     .replace(/(^-|-$)/g, "");
 }
 
-const FILE_SHA = "2bdc6599471cda21e2a35a998c4ddebce8fc749befa1bfe86c1615e2d925dc8b";
+const FILE_SHA = "86918a9981af89d0a9cbc23279600fd8cf51530d01db74dfdab3ae423b1f43a9";
 assert(crypto.createHash("sha256").update(dataBytes).digest("hex") === FILE_SHA, "where-to-buy.json bytes changed");
 assert(data.currency === "USD", "currency");
 assert(data.priceIncludesShipping === false, "shipping flag");
 assert(Array.isArray(data.storePreference), "store preference");
 assert(data.storePreference.join("|") === "GameNerdz|Noble Knight|Gamers Guild|Miniature Market|CoolStuffInc|Amazon|Target", "store preference order");
-assert(data.checkedAt === "2026-12-13T19:25:46-05:00", "file checkedAt");
+assert(data.checkedAt === "2026-12-20T19:21:18-05:00", "file checkedAt");
 assert(data.games && typeof data.games === "object" && !Array.isArray(data.games), "games object");
 
 const slugs = Object.keys(data.games);
@@ -115,7 +115,7 @@ assert(listsCard.includes("data-pack-slug"), "pack swipe row remains");
 assert(!listsCard.includes("target="), "lists card does not nest a link");
 assert(!listsCard.includes("group-rating") && !listsCard.includes("groupRating"), "list cards do not grow a rating square");
 
-assert(sw.includes('var VERSION = "2026.11.21.136";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.137";'), "service worker version");
 assert(sw.includes("./data/where-to-buy.json"), "price file is in the shell with the other data files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
