@@ -431,6 +431,42 @@
     "query": "gets the highest value",
     "from": "index"
   },
+  "captain-sonar": {
+    "text": "In turn-by-turn play, one team is chosen at random to open.",
+    "page": 2,
+    "query": "randomly determine a team to take the first turn",
+    "from": "index"
+  },
+  "carcassonne": {
+    "text": "Turns move clockwise, and the youngest person at the table opens play.",
+    "page": 4,
+    "query": "starting with the youngest player",
+    "from": "index"
+  },
+  "carcassonne-hunters-and-gatherers": {
+    "text": "The youngest person at the table opens, and later turns continue clockwise.",
+    "page": 3,
+    "query": "The youngest player takes the first turn",
+    "from": "index"
+  },
+  "carcassonne-over-hill-and-dale": {
+    "text": "Play proceeds clockwise, beginning with the youngest person at the table.",
+    "page": 3,
+    "query": "The youngest player begins",
+    "from": "index"
+  },
+  "carcassonne-star-wars": {
+    "text": "The table plays clockwise, and the youngest person makes the opening move.",
+    "page": 2,
+    "query": "youngest player gets to make the first move",
+    "from": "index"
+  },
+  "carcassonne-the-castle": {
+    "text": "The two players agree among themselves on who will open the game.",
+    "page": 2,
+    "query": "The players decide between themselves who will start the game",
+    "from": "index"
+  },
   "carcassonne-the-city": {
     "text": "Players choose a starting player, who begins by drawing the top-most tile from the 1st stack and placing it face up in the middle of the table.",
     "page": 2,
@@ -441,6 +477,12 @@
     "text": "Players choose a starting player using any method they want.",
     "page": 1,
     "query": "players choose a starting player using any",
+    "from": "index"
+  },
+  "carcassonne-wheel-of-fortune": {
+    "text": "The group agrees on a starting player using any method they prefer.",
+    "page": 2,
+    "query": "who will be the starting player, using any method they choose",
     "from": "index"
   },
   "carpe-diem": {
@@ -467,10 +509,28 @@
     "query": "Randomly select a first player",
     "from": "index"
   },
+  "castle-panic-big-box": {
+    "text": "The group selects someone to open, and play then continues clockwise.",
+    "page": 3,
+    "query": "Choose a player to go first",
+    "from": "index"
+  },
   "catan": {
     "text": "The player with the highest roll is the first player.",
     "page": 5,
     "query": "The player with the highest roll is",
+    "from": "index"
+  },
+  "catan-dice-game": {
+    "text": "The dice go to the youngest person at the table, who is the starting player.",
+    "page": 1,
+    "query": "give them to the youngest player",
+    "from": "index"
+  },
+  "catan-junior": {
+    "text": "The youngest person at the table opens the game and takes the first turn.",
+    "page": 3,
+    "query": "The youngest player starts the game",
     "from": "index"
   },
   "caverna-the-cave-farmers": {
@@ -509,11 +569,59 @@
     "query": "player with the white pieces commences the game",
     "from": "index"
   },
+  "clank-a-deck-building-adventure": {
+    "text": "The sneakiest person at the table goes first, or the group may pick at random.",
+    "page": 2,
+    "query": "sneakiest player gets to go",
+    "from": "index"
+  },
+  "clever-cubed": {
+    "text": "Whoever has had the worst luck takes the six dice and opens the game.",
+    "page": 2,
+    "query": "The unluckiest player takes the 6 dice and starts the game",
+    "from": "index"
+  },
   "cloud-city": {
     "text": "The first player is the person whose head is the most in the clouds.",
     "page": 1,
     "query": "whose head is the most in the clouds",
     "from": "rules"
+  },
+  "cloudage": {
+    "text": "Whoever most recently purchased a plant becomes the start player and takes the marker.",
+    "page": 5,
+    "query": "The last player to buy a plant is the start player",
+    "from": "index"
+  },
+  "clue-master-detective": {
+    "text": "Everyone rolls, play proceeds to the left, and the highest result opens.",
+    "page": 8,
+    "query": "the highest roller starts",
+    "from": "index"
+  },
+  "clue-treachery-at-tudor-mansion": {
+    "text": "The youngest person at the table opens, and turns then rotate to the left.",
+    "page": 3,
+    "query": "The youngest player goes first",
+    "from": "index"
+  },
+  "co-second-chance": {
+    "text": "The person who last planted a tree opens play and receives the Start Player token.",
+    "page": 4,
+    "query": "Whoever most recently planted a tree goes first",
+    "from": "index"
+  },
+  "cockroach-poker-royal": {
+    "text": "The youngest person at the table opens by passing a face-down card with a claim.",
+    "page": 10,
+    "query": "The youngest player begins",
+    "from": "index"
+  },
+  "coconuts": {
+    "text": "Starting with the youngest person, players take turns launching one coconut.",
+    "page": 2,
+    "query": "Beginning with the youngest",
+    "from": "index"
   },
   "codenames": {
     "text": "The key card lights show which team gives the opening clue.",
@@ -521,10 +629,34 @@
     "query": "starting team will give the first clue",
     "from": "index"
   },
+  "codenames-duet": {
+    "text": "Whoever first thinks of a usable clue opens the game by giving it.",
+    "page": 4,
+    "query": "The first player to find a good clue starts the game",
+    "from": "index"
+  },
+  "codenames-pictures": {
+    "text": "Lights on the key card show which team opens and gives the first clue.",
+    "page": 3,
+    "query": "The lights on the sides of the key card indicate which team starts",
+    "from": "index"
+  },
   "coffee-rush-winter": {
     "text": "Choose a starting player. They take the starting player token and place it open side up.",
     "page": 3,
     "query": "Choose a starting player",
+    "from": "index"
+  },
+  "colosseum": {
+    "text": "On the opening turn, the seat immediately left of the Emperor receives the First Player token.",
+    "page": 4,
+    "query": "whose arena is immediately to the left of the Emperor",
+    "from": "index"
+  },
+  "concept": {
+    "text": "The table decides somehow which two neighboring players will form the opening team.",
+    "page": 2,
+    "query": "determine in some manner the two neighbors",
     "from": "index"
   },
   "container": {
@@ -557,10 +689,22 @@
     "query": "choose a player to take the first turn",
     "from": "index"
   },
+  "critters-at-war-flies-lies-and-supplies": {
+    "text": "Whoever is dealt the white Supreme Commander card takes the opening turn.",
+    "page": 2,
+    "query": "The player who received the white Supreme Commander card",
+    "from": "index"
+  },
   "cryptid": {
     "text": "Choose a starting player; the rules suggest the person who set up the map.",
     "page": 4,
     "query": "whoever sets up the map",
+    "from": "index"
+  },
+  "cuzco": {
+    "text": "Order tokens are dealt at random, and whoever holds token 1 acts first.",
+    "page": 7,
+    "query": "beginning with the player with order token 1",
     "from": "index"
   },
   "cytosis-a-cell-biology-board-game": {
@@ -575,16 +719,46 @@
     "query": "Randomly choose a starting player and place",
     "from": "index"
   },
+  "dark-moon": {
+    "text": "The person seated to the Commander's left becomes the start player.",
+    "page": 3,
+    "query": "The player to the left of the Commander will be the start player",
+    "from": "index"
+  },
+  "deadwood-1876": {
+    "text": "Everyone rolls a black die, and the highest result opens play.",
+    "page": 3,
+    "query": "The highest roller goes first",
+    "from": "index"
+  },
+  "deception-murder-in-hong-kong": {
+    "text": "Role cards are shuffled, and whoever receives the Forensic Scientist card runs the game.",
+    "page": 3,
+    "query": "The player receiving the Forensic Scientist card reveals their identity",
+    "from": "index"
+  },
   "deep-regrets": {
     "text": "Give the first player marker to the person who has had the most regrettable day.",
     "page": 4,
     "query": "most regrettable day",
     "from": "rules"
   },
+  "deliverance": {
+    "text": "The group chooses which angel acts first and gives that angel the Initiative token.",
+    "page": 10,
+    "query": "Choose the first angel to act",
+    "from": "index"
+  },
   "dinosaur-island": {
     "text": "The player who most recently extracted DNA from a mosquito trapped in amber will be the first player.",
     "page": 5,
     "query": "The player who most recently extracted DNA",
+    "from": "index"
+  },
+  "dinosaur-world": {
+    "text": "The opening player is whoever last trained a raptor, or else someone chosen at random.",
+    "page": 6,
+    "query": "most recently trained",
     "from": "index"
   },
   "distilled": {
@@ -593,10 +767,34 @@
     "query": "Randomly choose a player to take the",
     "from": "index"
   },
+  "dixit": {
+    "text": "After setup, whoever first thinks of a riddle clue becomes storyteller for the opening turn.",
+    "page": 2,
+    "query": "the first player who finds a clue to form a riddle",
+    "from": "index"
+  },
+  "dixit-disney-edition": {
+    "text": "After setup, whoever first invents a riddle clue becomes Storyteller for the opening turn.",
+    "page": 2,
+    "query": "the first player who finds a clue to form a riddle",
+    "from": "index"
+  },
+  "dixit-odyssey": {
+    "text": "Whoever first invents a riddle clue becomes storyteller for the opening turn.",
+    "page": 2,
+    "query": "The first player who finds a clue to form a riddle",
+    "from": "index"
+  },
   "dominion": {
     "text": "Randomly choose a starting player.",
     "page": 4,
     "query": "Randomly choose a starting player",
+    "from": "index"
+  },
+  "dont-l-l-a-m-a-dice": {
+    "text": "The youngest person at the table opens the first round.",
+    "page": 1,
+    "query": "The youngest player goes first",
     "from": "index"
   },
   "dune-imperium-uprising": {
