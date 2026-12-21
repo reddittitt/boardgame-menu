@@ -16,13 +16,35 @@ function read(file) {
   return fs.readFileSync(path.join(root, file), "utf8");
 }
 
+const NUMBER_WORDS = {
+  "1": ["a", "an", "one"],
+  "2": ["two"],
+  "3": ["three"],
+  "4": ["four"],
+  "5": ["five"],
+  "6": ["six"],
+  "7": ["seven"],
+  "8": ["eight"],
+  "9": ["nine"],
+  "10": ["ten"],
+  "11": ["eleven"],
+  "12": ["twelve"]
+};
+
+function hasWord(text, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|[^A-Za-z])" + escaped + "([^A-Za-z]|$)", "i").test(text);
+}
+
 function quoted(count, line) {
   const text = norm(line);
   const token = norm(count);
-  if (!token) return false;
-  if (/\d/.test(token)) return text.includes(token);
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp("(^|[^A-Za-z])" + escaped + "([^A-Za-z]|$)").test(text);
+  if (!token) return true;
+  if (/\d/.test(token)) {
+    if (text.includes(token)) return true;
+    return (NUMBER_WORDS[token] || []).some(function (word) { return hasWord(text, word); });
+  }
+  return hasWord(text, token);
 }
 
 const data = JSON.parse(read("components.json"));
@@ -42,7 +64,7 @@ let others = 0;
 Object.keys(data).forEach(function (slug) {
   const entry = data[slug];
   assert(entry.source === "rulebook" || entry.source === "bgg", slug + " source");
-  assert(Array.isArray(entry.items) && entry.items.length >= 2, slug + " items");
+  assert(Array.isArray(entry.items) && entry.items.length >= 1, slug + " items");
   if (entry.source === "bgg") {
     assert(/BoardGameGeek/.test(entry.label), slug + " bgg label");
     assert(/^\d+$/.test(entry.bggId), slug + " bgg id");

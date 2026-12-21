@@ -93,6 +93,29 @@ for (const slug of skipped) {
   check(slug + " stays absent", !data[slug] && !previous[slug]);
 }
 
+const five = data["five-crowns"];
+check("five-crowns lists two 58-card decks", !!(five && five.items.length === 1 && five.items[0].count === "2" && five.items[0].name === "58-card decks"));
+check("five-crowns does not split jokers suits or ranks into separate items", !!(five && five.items.every((item) => !/^(Jokers|suits|cards)$/i.test(item.name))));
+
+const moon = data.moonrakers;
+check("moonrakers drops denomination labels counted as quantities", !!(moon && moon.items.every((item) => item.name !== "Credit" && item.lines[0] !== "3 Credit" && item.lines[0] !== "1 Credit")));
+check("moonrakers keeps counted ship parts and crew", !!(moon && moon.items.some((item) => item.count === "37" && item.name === "Ship Parts") && moon.items.some((item) => item.count === "20" && item.name === "Crew Cards")));
+
+const blokus = data.blokus;
+check("blokus includes the game board", !!(blokus && blokus.items.some((item) => item.name === "Game board" && item.lines[0] === "Game board")));
+check("blokus does not duplicate the 21-per-color breakdown", !!(blokus && blokus.items.filter((item) => item.count === "21").length === 0 && blokus.items.some((item) => item.count === "84")));
+
+const fire = data["fire-tower"];
+check("fire-tower includes weathervane wind die and flame meeple", !!(fire && ["Weathervane (double-sided)", "Wind Die (eight-sided)", "Flame Meeple"].every((name) => fire.items.some((item) => item.name === name))));
+
+const chess = data.chess;
+check("chess kings and queens use count 1", !!(chess && ["white king", "white queen", "black king", "black queen"].every((name) => chess.items.some((item) => item.name === name && item.count === "1"))));
+
+const als = data["air-land-and-sea"];
+const alsBlocked = new Set(["Air", "Land", "Sea", "Sixes", "Threes", "Ones"]);
+check("air-land-and-sea drops diagram labels", !!(als && als.items.every((item) => !alsBlocked.has(item.name))));
+check("air-land-and-sea keeps named counted components", !!(als && als.items.some((item) => item.count === "18" && /BattleCards/.test(item.name)) && als.items.some((item) => item.count === "1" && item.name === "Rulebook")));
+
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 check("version 152", sw.includes('var VERSION = "2026.11.21.152";'));
