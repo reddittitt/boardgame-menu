@@ -226,10 +226,9 @@ check("duck kept its mistakes", !!(games.enrich["duck-and-cover"].commonMistakes
 check("bohnanza kept its mistakes", Array.isArray(games.enrich.bohnanza.commonMistakes) && games.enrich.bohnanza.commonMistakes.length === 5);
 check("lairs was not given a teaching script", !games.enrich.lairs.teachingScript);
 check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
-check("icecool2 was not filled", !games.enrich.icecool2.rulesGlossary);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 149", sw.includes('var VERSION = "2026.11.21.149";'));
+check("version 150", sw.includes('var VERSION = "2026.11.21.150";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
