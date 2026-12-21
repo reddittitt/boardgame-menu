@@ -211,7 +211,7 @@ check("crokinole was not filled", !games.enrich.crokinole.teachingScript);
 check("dixit journey was not filled", !games.enrich["dixit-journey"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.159";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.160";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

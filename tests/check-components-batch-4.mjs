@@ -63,7 +63,7 @@ check("25 new checklists", added.length === 25);
 check("6 skipped games", skipped.length === 6);
 check("batch covers 31 target slugs", added.length + skipped.length === 31);
 check("previous components.json parsed", previous && typeof previous === "object");
-check("511 pre-existing keys", Object.keys(previous).length === 511);
+check("532 pre-existing keys", Object.keys(previous).length === 532);
 
 const previousKeys = Object.keys(previous);
 let preserved = 0;
@@ -95,7 +95,27 @@ const laterAdded = [
   "on-the-dot",
   "once-upon-a-castle",
   "orchard-9-card-solitaire-game",
-  "otys"
+  "otys",
+  "pente",
+  "pericles-the-peloponnesian-wars",
+  "planet",
+  "pyramix",
+  "qwixx",
+  "rear-window",
+  "rush-m-d",
+  "scattergories",
+  "scrabble-slam",
+  "sekigahara-the-unification-of-japan",
+  "slingz",
+  "smash-up",
+  "smash-up-cease-and-desist",
+  "smash-up-excellent-movies-dudes",
+  "smash-up-marvel",
+  "smash-up-oops-you-did-it-again",
+  "smash-up-that-70s-expansion",
+  "smash-up-world-tour-culture-shock",
+  "smash-up-world-tour-international-incident",
+  "snailed-it",
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -233,7 +253,7 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.159";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.160";'));
 check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
