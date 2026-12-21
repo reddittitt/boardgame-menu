@@ -1475,6 +1475,18 @@
     "query": "detective chooses a character among the four and plays it",
     "from": "index"
   },
+  "mr-jack-pocket": {
+    "text": "Odd-numbered turns open with the Investigator, while even-numbered turns open with Jack.",
+    "page": 6,
+    "query": "Odd Turns (1-3-5-7) – the Investigator starts",
+    "from": "index"
+  },
+  "my-farm-shop": {
+    "text": "Whoever last visited a farm takes the three dice and opens as start player.",
+    "page": 2,
+    "query": "most recently visited a farm takes the 3 Dice",
+    "from": "index"
+  },
   "my-lil-everdell": {
     "text": "Give the Sun Token to the shortest player, who then takes the opening turn.",
     "page": 4,
@@ -1487,16 +1499,46 @@
     "query": "determine first player",
     "from": "index"
   },
+  "mycelia": {
+    "text": "The mushroom enthusiast at the table receives the first-player marker and opens play.",
+    "page": 5,
+    "query": "likes mushrooms the most gets the first player",
+    "from": "index"
+  },
   "mycelia-2024": {
     "text": "The first player is determined by whoever saw a mushroom in the wild last, or you can put a spore from each player into a hat and see whose is drawn first, or argue about it for 15 minutes.",
     "page": 3,
     "query": "mushroom in the wild",
     "from": "index"
   },
+  "mysterium": {
+    "text": "After roles are assigned, the ghost takes the opening turn of the seance.",
+    "page": 3,
+    "query": "The game begins with the ghost’s turn",
+    "from": "index"
+  },
   "mythic-mischief": {
     "text": "Each team rolls an Action die, and the higher roll chooses which team opens.",
     "page": 12,
     "query": "The team with a higher",
+    "from": "index"
+  },
+  "near-and-far": {
+    "text": "The table names a starting player and hands that person the first-player token.",
+    "page": 9,
+    "query": "Choose a 1st player and give that player",
+    "from": "index"
+  },
+  "nemesis": {
+    "text": "Numbered help cards are dealt at random, and Player 1 receives the first-player token.",
+    "page": 8,
+    "query": "Player 1 gets the First Player token",
+    "from": "index"
+  },
+  "nevsky-teutons-and-rus-in-collision-1240-1242": {
+    "text": "Unless a rule says otherwise, the Teutonic side acts before the Russians in each step.",
+    "page": 9,
+    "query": "the Teutons go first and the Russians second",
     "from": "index"
   },
   "new-york-1901": {
@@ -1517,10 +1559,28 @@
     "query": "Choose a first player",
     "from": "index"
   },
+  "no-thanks": {
+    "text": "Whoever most recently said the game’s title phrase opens the first turn.",
+    "page": 3,
+    "query": "most recently starts the game",
+    "from": "index"
+  },
   "nocturne": {
     "text": "Select a starting player at random and you are ready.",
     "page": 6,
     "query": "Select a starting player at random and",
+    "from": "index"
+  },
+  "notre-dame": {
+    "text": "The group selects a start player, who receives the bell-ringer figure.",
+    "page": 2,
+    "query": "The players choose a start player",
+    "from": "index"
+  },
+  "nyakuza": {
+    "text": "The eldest player claims the Amulet and opens as first player.",
+    "page": 2,
+    "query": "The oldest player takes the Amulet",
     "from": "index"
   },
   "oath": {
@@ -1529,16 +1589,58 @@
     "query": "Choose a player to be the Chancellor in any way",
     "from": "index"
   },
+  "oh-my-goods": {
+    "text": "The hardest recent worker, or a random player, becomes the first active player.",
+    "page": 2,
+    "query": "most recently worked the hardest",
+    "from": "index"
+  },
+  "on-tour": {
+    "text": "The player judged to have the best musical taste rolls the dice to open play.",
+    "page": 2,
+    "query": "best music taste begins the game",
+    "from": "index"
+  },
+  "once-upon-a-castle": {
+    "text": "The youngest player takes both dice and opens the castle-building.",
+    "page": 1,
+    "query": "The youngest player, the first to play",
+    "from": "index"
+  },
   "onitama": {
     "text": "Flip an extra Move card; the pawn color matching its stamp takes the opening turn.",
     "page": 5,
     "query": "color as that stamp will go",
     "from": "index"
   },
+  "orl-ans": {
+    "text": "The youngest player is given the start-player token for the opening round.",
+    "page": 4,
+    "query": "The youngest player receives the Start Player Token",
+    "from": "index"
+  },
   "ostia-mariner-edition": {
     "text": "Whoever was last aboard a boat starts, or else pick the first player at random.",
     "page": 7,
     "query": "most recently on a",
+    "from": "index"
+  },
+  "otys": {
+    "text": "Whoever can hold their breath longest takes the first-player marker and opens.",
+    "page": 6,
+    "query": "greatest lung capacity takes the First Player marker",
+    "from": "index"
+  },
+  "outfoxed": {
+    "text": "The person who last ate pie begins, and turns then pass to the left.",
+    "page": 1,
+    "query": "most recently ate pie starts the game",
+    "from": "index"
+  },
+  "oz-fluxx": {
+    "text": "The dealer opens, or the table may instead pick a player at random.",
+    "page": 1,
+    "query": "The dealer goes first",
     "from": "index"
   },
   "paladins-of-the-west-kingdom": {
@@ -1577,6 +1679,12 @@
     "query": "The player who last used a",
     "from": "index"
   },
+  "pente": {
+    "text": "Chance decides who places the opening stone on the center point.",
+    "page": 1,
+    "query": "The first player (chosen by chance) begins the game",
+    "from": "index"
+  },
   "petrichor": {
     "text": "Give the first player marker to the poor soul who was most recently caught in the rain.",
     "page": 9,
@@ -1594,6 +1702,18 @@
     "page": 3,
     "query": "1st player marker",
     "from": "rules"
+  },
+  "planet": {
+    "text": "The youngest player claims the first-player token and play begins.",
+    "page": 2,
+    "query": "The youngest player takes the First Player token",
+    "from": "index"
+  },
+  "planet-unknown": {
+    "text": "One player is chosen as station commander and receives that token.",
+    "page": 3,
+    "query": "Choose a player to be station commander",
+    "from": "index"
   },
   "play-nine": {
     "text": "The lowest drawn card deals, and the seat to that dealer's left opens play.",
@@ -1637,10 +1757,52 @@
     "query": "players choose a starting player using any",
     "from": "index"
   },
+  "pyramix": {
+    "text": "The player with the pointiest nose opens, and turns then pass left.",
+    "page": 1,
+    "query": "Whoever has the most triangular nose goes first",
+    "from": "index"
+  },
+  "quadropolis": {
+    "text": "The table picks a first player however it likes and gives that player the Mayor pawn.",
+    "page": 2,
+    "query": "Designate the fi rst player by the method of your liking",
+    "from": "index"
+  },
+  "queendomino": {
+    "text": "Kings are drawn from a hand one by one, and the first king pulled selects a domino first.",
+    "page": 3,
+    "query": "The first King to be pulled indicates which player can",
+    "from": "index"
+  },
+  "quiddler": {
+    "text": "Whoever sits immediately clockwise of the dealer opens the round.",
+    "page": 1,
+    "query": "The player to the dealer’s left goes first",
+    "from": "index"
+  },
+  "qwirkle": {
+    "text": "Each player announces their best matching set, and the largest announced set is played first.",
+    "page": 2,
+    "query": "Le joueur ayant la combinaison la plus élevée",
+    "from": "index"
+  },
+  "qwixx": {
+    "text": "Players roll until someone gets a six, and that person becomes the first active player.",
+    "page": 1,
+    "query": "roll a 6 takes on the role",
+    "from": "index"
+  },
   "raccoon-tycoon": {
     "text": "Pick the starting seat randomly and hand that player the Start Player Token.",
     "page": 6,
     "query": "Select a start player randomly",
+    "from": "index"
+  },
+  "rack-o": {
+    "text": "Players cut for the deal, the low card deals, and turns begin to the dealer’s left.",
+    "page": 2,
+    "query": "Cut for the deal. Low card deals first",
     "from": "index"
   },
   "rage": {
@@ -1661,10 +1823,28 @@
     "query": "rolls both dice to determine a starting player",
     "from": "rules"
   },
+  "rat-a-tat-cat": {
+    "text": "One player is chosen as dealer, and the player to that dealer’s left opens.",
+    "page": 1,
+    "query": "The player to the left of the dealer goes first",
+    "from": "index"
+  },
+  "rear-window": {
+    "text": "Each day opens with the Director placing the window cards on the current board.",
+    "page": 6,
+    "query": "The Director places eight Window cards",
+    "from": "index"
+  },
   "rebel-princess-deluxe-edition": {
     "text": "The seat to the dealer's left opens the game.",
     "page": 4,
     "query": "The player to the left of the dealer will start the game",
+    "from": "index"
+  },
+  "red7": {
+    "text": "The highest card currently leads at Red, and the player to that person’s left opens.",
+    "page": 1,
+    "query": "the player to their left goes first",
     "from": "index"
   },
   "rent-a-hero": {
@@ -1673,11 +1853,29 @@
     "query": "Randomly choose the starting player",
     "from": "index"
   },
+  "rhino-hero": {
+    "text": "Whoever last did a good deed may open; if the table cannot agree, the youngest player starts.",
+    "page": 4,
+    "query": "Whoever has done a good deed most recently may start",
+    "from": "index"
+  },
   "rivals-for-catan": {
     "text": "The high roller is the starting player and draws the 3 top cards from one of the 4 draw stacks.",
     "page": 6,
     "query": "The high roller is the starting player and draws the 3 top",
     "from": "rules"
+  },
+  "robinson-crusoe-adventures-on-the-cursed-island": {
+    "text": "The youngest player becomes first player and takes the matching token.",
+    "page": 5,
+    "query": "The youngest player becomes the First Player",
+    "from": "index"
+  },
+  "rolling-america": {
+    "text": "Whoever last visited another state opens, and play then continues to the left.",
+    "page": 1,
+    "query": "Whoever most recently visited another state",
+    "from": "index"
   },
   "rook": {
     "text": "The highest drawn card deals, and bidding opens with the seat to the dealer's left.",
@@ -1689,6 +1887,18 @@
     "text": "Players Determine the seating order and the first player randomly.",
     "page": 22,
     "query": "Players Determine the seating order and the",
+    "from": "index"
+  },
+  "rummikub": {
+    "text": "Each player draws a tile, and the highest number takes the opening turn.",
+    "page": 1,
+    "query": "the player with the highest number goes",
+    "from": "index"
+  },
+  "sabika": {
+    "text": "Starting tiles are revealed together, and the highest numbered tile takes the starting-player token.",
+    "page": 5,
+    "query": "Starting Tile with the highest number",
     "from": "index"
   },
   "sagrada": {
