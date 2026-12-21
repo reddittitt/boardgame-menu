@@ -45,11 +45,11 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 910, "catalog size " + json.names.length);
+assert(json.names.length === 911, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.137"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.138"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -154,7 +154,7 @@ for (const name of OWNER_NAMES) counts[name] = 0;
 for (const game of Object.values(games)) {
   for (const name of game.owners) counts[name] += 1;
 }
-assert(counts.Cody === 199, "Cody " + counts.Cody);
+assert(counts.Cody === 200, "Cody " + counts.Cody);
 assert(counts.Zeek === 72, "Zeek " + counts.Zeek);
 assert(counts.Tim === 480, "Tim " + counts.Tim);
 assert(counts.John === 134, "John " + counts.John);
@@ -162,7 +162,7 @@ assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
 const myGames = Object.values(games).filter((game) => game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true)));
-assert(myGames.length === 199, "My games " + myGames.length);
+assert(myGames.length === 200, "My games " + myGames.length);
 assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");
 for (const slug of ["just-one", "so-clover"]) {
@@ -216,6 +216,12 @@ assert(!!wyrm && wyrm.bggId === "410201" && wyrm.mine === true && wyrm.group !==
 assert(wyrm.players === "1–5" && wyrm.time === "90" && wyrm.year === "2024", "wyrmspan essentials");
 assert(myGames.includes(wyrm) && wyrm.owners.includes("Cody"), "wyrmspan owners " + wyrm.owners.join(","));
 assert(!map["410201"], "wyrmspan is not named in the owner map");
+const winter = games["coffee-rush-winter"];
+assert(!!winter && winter.bggId === "462564" && winter.mine === true && winter.group !== true, "coffee rush winter row");
+assert(winter.players === "2–4" && winter.time === "30–40" && winter.year === "2026", "coffee rush winter essentials");
+assert(myGames.includes(winter) && winter.owners.length === 1 && winter.owners[0] === "Cody", "coffee rush winter owners");
+assert(!map["462564"], "coffee rush winter is not named in the owner map");
+assert(winter.cover === "covers/coffee-rush-winter.webp", "coffee rush winter cover");
 for (const slug of ["magical-athlete-second-wind", "mythic-mischief"]) {
   assert(games[slug].mine === true, slug + " mine");
   assert(games[slug].owners.includes("Cody"), slug + " Cody owns");

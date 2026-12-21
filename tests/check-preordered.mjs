@@ -34,7 +34,7 @@ data.ids.forEach(function (id) {
   assert(!seen[id], "duplicate id " + id);
   seen[id] = true;
 });
-const expectedIds = [11, 35503, 374595, 425276, 444291, 449969, 452264, 452858, 460556, 462207, 465617, 468395, 469367, 475323, 475489, 479726];
+const expectedIds = [11, 35503, 374595, 425276, 444291, 449969, 452264, 452858, 460556, 462207, 462564, 465617, 468395, 469367, 475323, 475489, 479726];
 assert(JSON.stringify(data.ids) === JSON.stringify(expectedIds), "ids were edited");
 const raw = read("data/preordered.json");
 assert(!/@/.test(raw), "email in preordered.json");
@@ -103,7 +103,8 @@ const expectedExclude = [
   "gather-an-everdell-card-game",
   "honors-end",
   "tag-team-snk-arcade-legends",
-  "unmatched-adventures-teenage-mutant-ninja-turtles"
+  "unmatched-adventures-teenage-mutant-ninja-turtles",
+  "coffee-rush-winter"
 ];
 assert(excludeSlugs.join(",") === expectedExclude.join(","), "vacation exclude list changed");
 assert(html.includes("if (!pickVacationEligible(game, state.who)) return false;"), "picker still applies the exclude list");
@@ -125,7 +126,7 @@ const zeek = seedFromOwners("Zeek", [
 ]);
 assert(zeek.length === 1 && zeek[0].bggId === 3, "another owner's shelf still seeds a shared preorder");
 
-assert(sw.includes('var VERSION = "2026.11.21.137";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.138";'), "service worker version");
 assert(sw.includes('"./preordered.js"'), "preordered.js is in the shell");
 assert(sw.includes('"./data/preordered.json"'), "preordered.json is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
