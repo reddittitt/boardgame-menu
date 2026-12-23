@@ -228,6 +228,13 @@ const laterAdded = [
   "clever-cubed", "cloudage", "co-second-chance", "cockroach-poker", "cockroach-poker-royal",
   "coconuts", "codenames-pictures", "colosseum", "cosmic-encounter", "costa-rica", "crokinole",
   "cuzco", "cytosis-a-cell-biology-board-game", "dark-moon", "deadwood-1876",
+  "deception-murder-in-hong-kong", "deliverance", "dimension", "dinosaur-island",
+  "disney-villainous-the-worst-takes-it-all", "distilled", "dixit-disney-edition", "dixit-odyssey",
+  "dragonrealm", "dragons-breath", "el-grande", "exit-the-game-the-disappearance-of-sherlock-holmes",
+  "ezra-and-nehemiah", "factory-funner", "flick-em-up", "flip-city", "forbidden-desert",
+  "forbidden-jungle", "forbidden-sky", "galaxy-trucker", "galaxy-trucker-second-edition",
+  "garden-guests", "ghosts-of-christmas", "guildhall", "horrified", "horrified-american-monsters",
+  "in-the-palm-of-your-hand", "jenga-maker", "kanagawa",
 ];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("pc1 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
@@ -236,9 +243,9 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 170", sw.includes('var VERSION = "2026.11.21.171";'));
+check("version 170", sw.includes('var VERSION = "2026.11.21.172";'));
 check("no stale 169", !sw.includes("2026.11.21.169"));
-check("rules version 170", rules.includes("v.171 (VERSION 2026.11.21.171)"));
+check("rules version 170", rules.includes("v.172 (VERSION 2026.11.21.172)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

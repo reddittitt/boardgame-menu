@@ -270,7 +270,7 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.171";'));
+check("version 157", sw.includes('var VERSION = "2026.11.21.172";'));
 check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

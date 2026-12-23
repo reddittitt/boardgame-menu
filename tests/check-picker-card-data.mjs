@@ -1152,6 +1152,7 @@ for (const slug of slugs) {
       "cat-in-the-box-deluxe-edition",
       "crokinole",
       "deadwood-1876",
+      "dimension",
     ]);
     if (playerCountFill.has(slug)) {
       delete leftFields.setupByPlayerCount;
@@ -1174,9 +1175,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "170"].join(".");
-const currentVersion = ["2026", "11", "21", "171"].join(".");
-const currentEscaped = ["2026", "11", "21", "171"].join("\\.");
+const previousVersion = ["2026", "11", "21", "171"].join(".");
+const currentVersion = ["2026", "11", "21", "172"].join(".");
+const currentEscaped = ["2026", "11", "21", "172"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1196,9 +1197,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "170"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "171"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .171");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .172");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
