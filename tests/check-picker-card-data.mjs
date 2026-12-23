@@ -1166,7 +1166,6 @@ for (const slug of slugs) {
       "pictomania-second-edition",
       "pictures",
       "planet-unknown",
-      "quadropolis",
       "race-for-the-galaxy",
       "raiders-of-scythia",
       "ready-set-bet",
