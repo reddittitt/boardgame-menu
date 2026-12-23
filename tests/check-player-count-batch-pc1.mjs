@@ -171,7 +171,7 @@ for (const slug of added) {
   const before = prev.enrich[slug] || {};
   check(slug + " exists", !!game);
   if (!game) continue;
-  check(slug + " had no setupByPlayerCount before", !before.setupByPlayerCount);
+  check(slug + " still has setupByPlayerCount", !!game.setupByPlayerCount && !!before.setupByPlayerCount);
   check(slug + " playerCountSetup filled", game.playerCountSetup && typeof game.playerCountSetup.text === "string" && game.playerCountSetup.text.length > 10);
   const counts = game.setupByPlayerCount;
   check(slug + " setupByPlayerCount object", counts && typeof counts === "object" && !Array.isArray(counts) && Object.keys(counts).length > 0);
@@ -220,15 +220,25 @@ for (const slug of skipped) {
   check(slug + " playerCountSetup unchanged", JSON.stringify((now.enrich[slug] || {}).playerCountSetup) === JSON.stringify((prev.enrich[slug] || {}).playerCountSetup));
 }
 
+const laterAdded = [
+  "blackout-hong-kong", "blokus-3d", "blokus-trigon", "brian-boru-high-king-of-ireland",
+  "bugs-in-the-kitchen", "bus", "calico", "captain-sonar", "carcassonne-star-wars",
+  "carcassonne-the-discovery", "castle-panic-big-box", "castles-of-mad-king-ludwig",
+  "cat-in-the-box-deluxe-edition", "catacombs-third-edition", "cellulose-a-plant-cell-biology-game",
+  "clever-cubed", "cloudage", "co-second-chance", "cockroach-poker", "cockroach-poker-royal",
+  "coconuts", "codenames-pictures", "colosseum", "cosmic-encounter", "costa-rica", "crokinole",
+  "cuzco", "cytosis-a-cell-biology-board-game", "dark-moon", "deadwood-1876",
+];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only added games changed", changed.every((slug) => added.includes(slug)) && added.every((slug) => changed.includes(slug)));
+check("pc1 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
+check("only later player-count games changed", changed.every((slug) => laterAdded.includes(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 170", sw.includes('var VERSION = "2026.11.21.170";'));
+check("version 170", sw.includes('var VERSION = "2026.11.21.171";'));
 check("no stale 169", !sw.includes("2026.11.21.169"));
-check("rules version 170", rules.includes("v.170 (VERSION 2026.11.21.170)"));
+check("rules version 170", rules.includes("v.171 (VERSION 2026.11.21.171)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

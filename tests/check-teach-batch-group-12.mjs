@@ -200,7 +200,7 @@ check("boonlake kept its glossary", Array.isArray(games.enrich.boonlake.rulesGlo
 check("wayfarers kept its glossary", Array.isArray(games.enrich["wayfarers-of-the-south-tigris"].rulesGlossary) && games.enrich["wayfarers-of-the-south-tigris"].rulesGlossary.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 139", sw.includes('var VERSION = "2026.11.21.170";'));
+check("version 139", sw.includes('var VERSION = "2026.11.21.171";'));
 check("no stale 138", !sw.includes("2026.11.21.138"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
