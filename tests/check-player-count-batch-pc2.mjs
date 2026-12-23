@@ -238,6 +238,12 @@ const laterAdded = [
   "forbidden-jungle", "forbidden-sky", "galaxy-trucker", "galaxy-trucker-second-edition",
   "garden-guests", "ghosts-of-christmas", "guildhall", "horrified", "horrified-american-monsters",
   "in-the-palm-of-your-hand", "jenga-maker", "kanagawa",
+  "lie", "mississippi-queen", "mists-over-carcassonne", "modern-art-card-game",
+  "my-little-scythe", "new-york-1901", "notre-dame", "now-boarding", "on-the-dot",
+  "petrichor", "pictomania-second-edition", "pictures", "planet-unknown", "quadropolis",
+  "race-for-the-galaxy", "raiders-of-scythia", "ready-set-bet", "red7",
+  "robinson-crusoe-adventures-on-the-cursed-island", "rolling-america", "rush-m-d",
+  "sabika", "salem-1692", "scythe", "shadows-over-camelot", "shake-that-city", "shakespeare",
 ];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("pc2 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
@@ -246,9 +252,9 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 171", sw.includes('var VERSION = "2026.11.21.172";'));
+check("version 171", sw.includes('var VERSION = "2026.11.21.173";'));
 check("no stale 170", !sw.includes("2026.11.21.170"));
-check("rules version 171", rules.includes("v.172 (VERSION 2026.11.21.172)"));
+check("rules version 171", rules.includes("v.173 (VERSION 2026.11.21.173)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
