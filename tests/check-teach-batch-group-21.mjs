@@ -206,12 +206,12 @@ check("moonrakers kept its glossary", Array.isArray(games.enrich["moonrakers-tit
 check("yahtzee kept its mistakes", !!(games.enrich.yahtzee.commonMistakes && games.enrich.yahtzee.commonMistakes.bullets));
 check("garden guests kept its mistakes", !!(games.enrich["garden-guests"].commonMistakes && games.enrich["garden-guests"].commonMistakes.bullets));
 check("lairs was not filled", !games.enrich.lairs.teachingScript);
-check("colony wars was not filled", !games.enrich["star-realms-colony-wars"].teachingScript);
-check("crokinole was not filled", !games.enrich.crokinole.teachingScript);
-check("dixit journey was not filled", !games.enrich["dixit-journey"].teachingScript);
+check("colony wars now has a teaching script", !!games.enrich["star-realms-colony-wars"].teachingScript);
+check("crokinole now has a teaching script", !!games.enrich.crokinole.teachingScript);
+check("dixit journey stays unfilled because its rulebook is truncated", !games.enrich["dixit-journey"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

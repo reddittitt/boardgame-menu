@@ -24,7 +24,7 @@ check("blank slate video title", video && video.title === "Blank Slate - How To 
 check("blank slate video channel", video && video.channel === "Watch It Played");
 check("blank slate rulebook indexed", !!(blank.rulebook && blank.rulebookSearchable === true));
 check("blank slate still scores 25", typeof blank.scoringSummary === "string" && blank.scoringSummary.includes("25"));
-check("blank slate still has no teach script", !blank.teachingScript);
+check("blank slate now has a teach script", !!(blank && blank.teachingScript && Array.isArray(blank.teachingScript.bullets)));
 
 const mythic = games.enrich["mythic-mischief"];
 const mistakes = JSON.stringify(mythic && mythic.commonMistakes);
@@ -37,7 +37,7 @@ check("mythic old first game kept", JSON.stringify(mythic.firstGameSetup).includ
 check("mythic names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(mistakes));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 121", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 121", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 120", !sw.includes("2026.11.21.120"));
 
 if (failures.length) {

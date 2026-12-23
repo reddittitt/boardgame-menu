@@ -208,8 +208,10 @@ for (const slug of added) {
   const strippedPrev = JSON.parse(JSON.stringify(before));
   delete strippedNow.setupByPlayerCount;
   delete strippedNow.playerCountSetup;
+  delete strippedNow.teachingScript;
   delete strippedPrev.setupByPlayerCount;
   delete strippedPrev.playerCountSetup;
+  delete strippedPrev.teachingScript;
   check(slug + " other fields unchanged", JSON.stringify(strippedNow) === JSON.stringify(strippedPrev));
 }
 
@@ -220,14 +222,15 @@ for (const slug of skipped) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const rulebookIndexed = new Set(["blank-slate","catan-on-the-road","dutch-blitz","earth","finspan","jibber-jabble","parks-europe","radlands","square-one"]);
-check("only added games changed", changed.every((slug) => added.includes(slug) || rulebookIndexed.has(slug)));
+const teachBatchT1 = new Set(["blank-slate","earth","parks-europe","beyond-balderdash","boop","brass-pittsburgh","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
+check("only added games changed", changed.every((slug) => added.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 176", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 176", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 175", !sw.includes("2026.11.21.175"));
-check("rules version 176", rules.includes("v.177 (VERSION 2026.11.21.177)"));
+check("rules version 176", rules.includes("v.178 (VERSION 2026.11.21.178)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

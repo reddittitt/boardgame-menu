@@ -80,12 +80,12 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "c6aa1a4622e554ea229998722210898c269a485a927f6dfe1e5b3946ee8a2e8a";
+const SCRIPT_HASH = "943b10cfdb57801d5efae7caf5f3659a418f20b1e1acd3bc66aed4548091148e";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
-assert(baseScripts === 559, "base teaching scripts " + baseScripts);
+assert(baseScripts === 581, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
-assert(sw.includes('var VERSION = "2026.11.21.177";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.178";'), "service worker version");
 assert(sw.includes('"./teach-mode-core.mjs"'), "teach mode module is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -145,7 +145,7 @@ try {
   const rows = await page.evaluate(function () { return window.BGQuickTeachAudit(); });
   assert(Array.isArray(rows), "audit rows");
   const withBase = rows.filter(function (row) { return row.hasBase; });
-  assert(withBase.length === 559, "audit base games " + withBase.length);
+  assert(withBase.length === 581, "audit base games " + withBase.length);
   let compared = 0;
   rows.forEach(function (row) {
     function pair(label, value) {
@@ -168,7 +168,7 @@ try {
   assert(wonders && wonders.counts["2"] && wonders.counts["4"], "wonders count map");
   assert(wonders.counts["2"].checklist > 0 && wonders.counts["4"].checklist > 0, "wonders counts render");
   assert(wonders.expansions.Cities && wonders.expansions.Cities.checklist >= wonders.defaultSteps.checklist, "cities addendum");
-  assert(!rows.some(function (row) { return row.slug === "blank-slate"; }), "no script stays out");
+  assert(rows.some(function (row) { return row.slug === "blank-slate" && row.hasBase; }), "blank slate teach script is counted");
   const allowed = {
     "fonts.googleapis.com": true,
     "fonts.gstatic.com": true,

@@ -16411,6 +16411,92 @@
       }
     },
     "brass-pittsburgh": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build industries and links across two eras. After both eras, the most victory points wins.",
+            "source": {
+              "page": 5,
+              "query": "The player with the most VPs after both"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Use the 2-player board side or the 3-4 player side. Each player starts with 30 dollars, income 0, and a hidden hand of cards.",
+            "source": {
+              "page": 2,
+              "query": "Take 30 dollars from the general"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "On your turn you take 2 actions, except the first round of the game, when you take 1. Each action discards a card.",
+            "source": {
+              "page": 3,
+              "query": "you must perform 2 actions"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Discard a matching industry or location card, pay the cost, and place the lowest available tile of that industry in a legal spot.",
+            "source": {
+              "page": 4,
+              "query": "Pay the build cost"
+            }
+          },
+          {
+            "lead": "Network",
+            "text": "A network action places one or two link tiles. Light trains, heavy trains, and pipelines expand where you can build and sell.",
+            "source": {
+              "page": 4,
+              "query": "Place a link tile"
+            }
+          },
+          {
+            "lead": "Era",
+            "text": "An era ends after the round in which every player has used the last cards in hand. Score flipped industries and train links, then prepare era 2.",
+            "source": {
+              "page": 5,
+              "query": "When each era ends, resolve the industries"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Selling, loans, and turn order follow strict limits.",
+            "source": {
+              "page": 5,
+              "query": "Ties are broken by"
+            },
+            "bullets": [
+              {
+                "lead": "Sell",
+                "text": "A sell action discards a card and flips connected sellable industries. Oil is usually required to flip them.",
+                "source": {
+                  "page": 4,
+                  "query": "Choose one or more of your unflipped"
+                }
+              },
+              {
+                "lead": "Loan",
+                "text": "A loan gives 30 dollars and drops income by 3 levels. Loans are never repaid.",
+                "source": {
+                  "page": 5,
+                  "query": "Take $30 from the general"
+                }
+              },
+              {
+                "lead": "Order",
+                "text": "Next round's order follows money spent this round: least spent goes first.",
+                "source": {
+                  "page": 3,
+                  "query": "player who spent the least will go"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 120,
         "max": 120
@@ -26906,6 +26992,92 @@
       "rulebookSearchable": true
     },
     "earth": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Plant a 4-by-4 tableau and score the most victory points. Filling the 16th space ends the game after that round.",
+            "source": {
+              "page": 1,
+              "query": "a 16-card grid arranged 4 cards wide by 4"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes an Island, a Climate, and a personal Ecosystem, chooses a side, and takes the Soil printed on the Island. Four Fauna cards and two shared Ecosystems sit on the Fauna board.",
+            "source": {
+              "page": 2,
+              "query": "Shuffle the Island cards"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "The active player picks one of four actions and takes the strong benefit. Everyone else takes the weaker version of that same action.",
+            "source": {
+              "page": 3,
+              "query": "choose any 1 of the 4 action spaces"
+            }
+          },
+          {
+            "lead": "Plant",
+            "text": "On a plant action the active player may put out as many as 2 cards, then draws 4 and keeps 1. The other 3 go to the shared discard, not Compost. Other players may plant 1 and may draw 1.",
+            "source": {
+              "page": 3,
+              "query": "You may plant up to 2 cards"
+            }
+          },
+          {
+            "lead": "Other actions",
+            "text": "Composting gives Soil and facedown Compost cards. Watering places Sprouts. Growing draws cards and places Growth. Matching colored abilities then fire, row by row from the top left.",
+            "source": {
+              "page": 3,
+              "query": "You may gain 5 Soil from"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Add card values, 1 point per Compost card, Sprout, and Trunk, Canopy values instead of Trunks, plus Ecosystem, Fauna, Terrain, and Event points. Most points wins. A tie goes to leftover Soil.",
+            "source": {
+              "page": 8,
+              "query": "the player with the most VP is the winner"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "The 7-point finish bonus, ability costs, and Event cards are easy to mishandle.",
+            "source": {
+              "page": 8,
+              "query": "the active player claims the bonus"
+            },
+            "bullets": [
+              {
+                "lead": "Finish",
+                "text": "The first player to complete a tableau takes 7 points. If two players finish on the same turn, the active player takes that bonus.",
+                "source": {
+                  "page": 8,
+                  "query": "If multiple players, not including the active"
+                }
+              },
+              {
+                "lead": "Costs",
+                "text": "A negative cost or a cost before a colon must be paid in full. You may skip any ability.",
+                "source": {
+                  "page": 3,
+                  "query": "it is mandatory to pay the cost in full"
+                }
+              },
+              {
+                "lead": "Events",
+                "text": "An Event can be played at any time, even on someone else's turn, and then stays in the Event space.",
+                "source": {
+                  "page": 3,
+                  "query": "Event cards can be played at any time"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 45,
         "max": 90
@@ -118907,6 +119079,92 @@
       }
     },
     "parks-europe": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Hike three seasons through European parks. After the third season, the most points wins.",
+            "source": {
+              "page": 4,
+              "query": "After the third season, the hike is"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Build the trail, deal Park and Conservation displays, flip a Season card, and give each player two hikers, a mug, a carabiner, and one Wonder card.",
+            "source": {
+              "page": 3,
+              "query": "Shuffle the 6"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Move one hiker as far down the trail as you like, land on a site, and take its action. Hikers never move backward.",
+            "source": {
+              "page": 4,
+              "query": "move either one of your two"
+            }
+          },
+          {
+            "lead": "Share",
+            "text": "A site holds only one hiker unless you spend a communal Campfire or a Campfire Wonder card.",
+            "source": {
+              "page": 4,
+              "query": "cannot share a Trail Site with"
+            }
+          },
+          {
+            "lead": "Parks",
+            "text": "A Parks action lets you reserve one park or visit as many parks as you can pay for. Wildlife is wild when visiting parks.",
+            "source": {
+              "page": 6,
+              "query": "Reserve a Park OR Visit Parks"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Add visited park points, leftover Campfire cards, photos and albums, then award tokens. The Chalet track breaks ties.",
+            "source": {
+              "page": 10,
+              "query": "The player with the most points wins!"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Snow, hand limits, and Trail's End spaces catch new hikers.",
+            "source": {
+              "page": 5,
+              "query": "take up two Resource spaces"
+            },
+            "bullets": [
+              {
+                "lead": "Snow",
+                "text": "Snow takes two spaces on the mat and cannot be discarded to make room. Only a Chalet visit clears it.",
+                "source": {
+                  "page": 5,
+                  "query": "Snow can"
+                }
+              },
+              {
+                "lead": "Wonder",
+                "text": "You may hold more than three Wonder cards during a turn, but you must discard down to three at the end of the turn.",
+                "source": {
+                  "page": 9,
+                  "query": "maximum of three Wonder Cards"
+                }
+              },
+              {
+                "lead": "End",
+                "text": "Campfires cannot share Trail's End spaces. Each exclusive Trail's End space holds one hiker.",
+                "source": {
+                  "page": 9,
+                  "query": "Campfires cannot be used at Trail"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "cover": "covers/parks-europe.webp",
       "players": "1–5",
       "time": "40–70",
@@ -135701,6 +135959,92 @@
       }
     },
     "beyond-balderdash": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Bluff the table with made-up answers, and also try to spot the real one. The first player to the finish space wins.",
+            "source": {
+              "page": 1,
+              "query": "The main"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Give each player a pen and a bluff sheet. Put every token on Start. High die roll becomes the first Dasher.",
+            "source": {
+              "page": 1,
+              "query": "places it"
+            }
+          },
+          {
+            "lead": "Round",
+            "text": "The Dasher draws a card, picks one of the five categories, and reads only the question. Everyone else writes a fake answer.",
+            "source": {
+              "page": 1,
+              "query": "chooses one of the five"
+            }
+          },
+          {
+            "lead": "Read",
+            "text": "The Dasher copies the real answer, mixes it with the bluffs, and reads every answer twice without hinting which is true.",
+            "source": {
+              "page": 1,
+              "query": "read each one"
+            }
+          },
+          {
+            "lead": "Vote",
+            "text": "Starting left of the Dasher, each player names the answer they think is real. Then the Dasher reveals the true answer and scores.",
+            "source": {
+              "page": 1,
+              "query": "guesses which answer"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "A vote for your bluff is 1 point. Finding the real answer is 2. If nobody finds it, the Dasher scores 3. A near-copy of the real answer scores 3 and sits out the vote.",
+            "source": {
+              "page": 2,
+              "query": "earns 2 points for choosing"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Close answers, double spaces, and the two-player variant change the usual round.",
+            "source": {
+              "page": 2,
+              "query": "should not read"
+            },
+            "bullets": [
+              {
+                "lead": "Close",
+                "text": "If two or more answers are too close to the truth, cancel the round and draw a new card. Those close answers still score 3.",
+                "source": {
+                  "page": 2,
+                  "query": "automatically award"
+                }
+              },
+              {
+                "lead": "Double",
+                "text": "Landing on Double Score doubles the next round's points.",
+                "source": {
+                  "page": 2,
+                  "query": "DOUBLE SCORE"
+                }
+              },
+              {
+                "lead": "Two",
+                "text": "With two players, the Dasher draws three cards and the other player picks the true answer from those three.",
+                "source": {
+                  "page": 2,
+                  "query": "takes"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 45,
         "max": 45
@@ -136614,6 +136958,92 @@
       }
     },
     "blank-slate": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Write one answer that finishes the Word Cue. First player to 25 points wins.",
+            "source": {
+              "page": 2,
+              "query": "Once a player has reached 25 points, they win!"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay out the score board. Each player takes a slate, writes their name in that slate color, and the group picks who is Selector first.",
+            "source": {
+              "page": 2,
+              "query": "choose a Slate"
+            }
+          },
+          {
+            "lead": "Cue",
+            "text": "The Selector draws a Word Cue, reads it aloud, and leaves it face up.",
+            "source": {
+              "page": 2,
+              "query": "The Selector selects a Word Cue card"
+            }
+          },
+          {
+            "lead": "Answer",
+            "text": "Every player tries to write the same word as exactly one other player. Reveal answers one at a time, starting left of the Selector.",
+            "source": {
+              "page": 2,
+              "query": "starting with the person to the Selector"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "An exact pair scores 3 each. A word shared by more than two players scores 1 each. An unmatched word scores 0.",
+            "source": {
+              "page": 3,
+              "query": "3 points for pairs of"
+            }
+          },
+          {
+            "lead": "Next",
+            "text": "Put the used cue on the discard side of the box. The player left of the Selector becomes the new Selector.",
+            "source": {
+              "page": 3,
+              "query": "pass the box to the person to the left"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Answers have a few hard limits, and the Selector is not scoring a trivia quiz.",
+            "source": {
+              "page": 3,
+              "query": "HOW TO FILL IN THE BLANKS"
+            },
+            "bullets": [
+              {
+                "lead": "Letters",
+                "text": "Do not finish a cue by tacking on a single letter.",
+                "source": {
+                  "page": 3,
+                  "query": "Single-letter additions are no good!"
+                }
+              },
+              {
+                "lead": "One word",
+                "text": "A compound, a two-word phrase, or a proper noun is fine if you still write only one answer.",
+                "source": {
+                  "page": 3,
+                  "query": "two-word phrase"
+                }
+              },
+              {
+                "lead": "Deck",
+                "text": "If the draw side runs out, flip the box and draw from the used cues.",
+                "source": {
+                  "page": 4,
+                  "query": "flip the box around and draw from the discard side"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 35
@@ -139303,6 +139733,92 @@
       }
     },
     "boop": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Place kittens, graduate them into cats, and win with three cats in a row, or by having all eight cats on the bed.",
+            "source": {
+              "page": 2,
+              "query": "get three cats in a row to win"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Flip the box bottom, put the quilt on it, and give each player 8 kittens. The 8 cats start in reserve.",
+            "source": {
+              "page": 2,
+              "query": "8 Kittens of their color"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "On your turn, put one piece from your pool onto any empty stitched square.",
+            "source": {
+              "page": 2,
+              "query": "placing one of your Kittens onto the bed"
+            }
+          },
+          {
+            "lead": "Boop",
+            "text": "The new piece pushes every adjacent piece, including diagonals, one space away. A piece pushed off the bed returns to its owner's pool.",
+            "source": {
+              "page": 3,
+              "query": "pushing them one space away"
+            }
+          },
+          {
+            "lead": "Graduate",
+            "text": "After the push, three of your kittens in a row become cats and return to your pool as cats. You always keep 8 active pieces.",
+            "source": {
+              "page": 3,
+              "query": "graduates all three into Cats"
+            }
+          },
+          {
+            "lead": "Win",
+            "text": "Check a win only after every pushed piece has finished moving.",
+            "source": {
+              "page": 4,
+              "query": "Only check for a WIN after all booped pieces complete their movement"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Lines, cats, and chain reactions do not work the way new players expect.",
+            "source": {
+              "page": 3,
+              "query": "cannot push those"
+            },
+            "bullets": [
+              {
+                "lead": "Line",
+                "text": "A piece played into a line of two or more cannot push those pieces. They can still be pushed from another direction.",
+                "source": {
+                  "page": 3,
+                  "query": "another piece played into that line cannot push those"
+                }
+              },
+              {
+                "lead": "Cats",
+                "text": "Kittens cannot push cats. Cats can push cats and kittens.",
+                "source": {
+                  "page": 4,
+                  "query": "Cats CANNOT be booped by"
+                }
+              },
+              {
+                "lead": "Chain",
+                "text": "A pushed piece does not push anything else when it lands.",
+                "source": {
+                  "page": 3,
+                  "query": "does not cause a chain reaction"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 30
@@ -139880,6 +140396,92 @@
       }
     },
     "bus": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Run buses that carry passengers to the building they currently want. Most points after time stones are subtracted wins.",
+            "source": {
+              "page": 2,
+              "query": "Whomever has scored the most points wins"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Give each player markers, 5 buses, and a score disk on zero. Put time stones by the clock: 4 stones in a 3-player game, otherwise 5.",
+            "source": {
+              "page": 1,
+              "query": "3-player game: Only use 4 time stones"
+            }
+          },
+          {
+            "lead": "Choose",
+            "text": "Each round, players place action markers. You must choose at least two actions, then may pass after that.",
+            "source": {
+              "page": 1,
+              "query": "a minimum of two actions each round"
+            }
+          },
+          {
+            "lead": "Resolve",
+            "text": "Resolve actions from top to bottom. Line Expansion, Passengers, and Buildings give the first chooser the most pieces, then one fewer for each later chooser.",
+            "source": {
+              "page": 1,
+              "query": "from top"
+            }
+          },
+          {
+            "lead": "Ride",
+            "text": "Vrrooomm is the only scoring action. Each bus carries at most one passenger who wants to leave, to an empty matching building on your line. Each delivery scores 1.",
+            "source": {
+              "page": 2,
+              "query": "For each passenger that you move, you score"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends at once when the last time stone is taken, or at the end of a round if only one player still has action markers or no building spots remain.",
+            "source": {
+              "page": 2,
+              "query": "The game ends in one of three ways"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Lines, the clock, and passenger demand have easy-to-miss limits.",
+            "source": {
+              "page": 2,
+              "query": "Each time stone counts as one"
+            },
+            "bullets": [
+              {
+                "lead": "Line",
+                "text": "A route must stay a single line. You cannot run a stretch beside your own line.",
+                "source": {
+                  "page": 2,
+                  "query": "parallel to one of their own lines"
+                }
+              },
+              {
+                "lead": "Clock",
+                "text": "Only one player may take Clock each round. Stopping time takes a time stone, which is minus 1 point.",
+                "source": {
+                  "page": 2,
+                  "query": "Clock action can be chosen by only one"
+                }
+              },
+              {
+                "lead": "Want",
+                "text": "Only passengers who want to leave their current crossing can be carried. Each building holds one passenger.",
+                "source": {
+                  "page": 2,
+                  "query": "Only passengers that want to get away can"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 20
@@ -147027,6 +147629,92 @@
       }
     },
     "castles-of-mad-king-ludwig": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build a castle of room tiles. Rooms score when placed, then Favors and leftover money score at the end.",
+            "source": {
+              "page": 3,
+              "query": "scored immediately"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Use the 4-player Contract board side or the 2-3 player side. Deal a Foyer, 3 Bonus cards, and 15000 Marks. Each player returns 1 Bonus card.",
+            "source": {
+              "page": 3,
+              "query": "returns 1"
+            }
+          },
+          {
+            "lead": "Price",
+            "text": "The Master Builder draws room cards for empty price spaces and may reprice every room, one room per price.",
+            "source": {
+              "page": 3,
+              "query": "may move the rooms to any prices"
+            }
+          },
+          {
+            "lead": "Buy",
+            "text": "Starting left of the Master Builder, each player buys a priced room, or a Hallway or Stairs for 3000, paying the Master Builder. A pass gives that player 5000.",
+            "source": {
+              "page": 3,
+              "query": "chooses one of the priced Room"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "A new room must share at least one doorway with a room already in the castle, may not overlap, and the castle must keep at least one outside entrance.",
+            "source": {
+              "page": 3,
+              "query": "Rules for Placing Rooms"
+            }
+          },
+          {
+            "lead": "Favors",
+            "text": "At the end, each Favor scores 8, 4, 2, and 1 for first through fourth. You need at least one matching item to score a Favor. Ties split the tied places.",
+            "source": {
+              "page": 5,
+              "query": "Ist Place: 8 points"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Unbought rooms, downstairs doors, and illegal buys catch new builders.",
+            "source": {
+              "page": 3,
+              "query": "If you cannot place a room legally, you may not purchase it"
+            },
+            "bullets": [
+              {
+                "lead": "Discount",
+                "text": "A room left on the Contract board gains a 1000 coin. The buyer keeps any coins already on that tile.",
+                "source": {
+                  "page": 3,
+                  "query": "get a 1000 coin from the bank"
+                }
+              },
+              {
+                "lead": "Down",
+                "text": "Downstairs rooms and downstairs hallways connect to upstairs rooms only through stairs.",
+                "source": {
+                  "page": 3,
+                  "query": "may only connect to upsta"
+                }
+              },
+              {
+                "lead": "Master",
+                "text": "When the Master Builder buys, they pay the bank and take 5000 from the bank. Then the Master Builder token moves one seat left.",
+                "source": {
+                  "page": 3,
+                  "query": "When it comes to the Master Builder"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 90,
         "max": 90
@@ -147353,6 +148041,92 @@
       ]
     },
     "cat-in-the-box-deluxe-edition": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Play as many rounds as there are players. Highest total score wins. A final-round tie shares the win if still tied.",
+            "source": {
+              "page": 10,
+              "query": "The winner"
+            }
+          },
+          {
+            "lead": "Deal",
+            "text": "Deal hands evenly. With 2 to 4 players each gets 10 cards; with 5 players each gets 9. Then everyone sets one card face down out of the round.",
+            "source": {
+              "page": 4,
+              "query": "Deal player's hand"
+            }
+          },
+          {
+            "lead": "Predict",
+            "text": "Starting player first, each player predicts how many tricks they will win. A 3-player game cannot predict 2 tricks.",
+            "source": {
+              "page": 4,
+              "query": "Predict tricks in clockwise order"
+            }
+          },
+          {
+            "lead": "Trick",
+            "text": "Play a card and declare its color. The research board space for that color and number must be empty, and that color's X on your board must still be covered.",
+            "source": {
+              "page": 6,
+              "query": "To positively declare a valid color"
+            }
+          },
+          {
+            "lead": "Win trick",
+            "text": "Red beats the led color. The led color beats the other colors. Among the remaining cards, the highest number wins. The winner leads the next trick.",
+            "source": {
+              "page": 7,
+              "query": "The player who played the strongest card is the winner of this trick"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Each trick won is 1 point. An exact prediction scores 1 per token in your largest orthogonally connected group on the research board.",
+            "source": {
+              "page": 9,
+              "query": "Each player gains | point for each trick won"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Lead color, paradox, and the two-player game change the usual trick.",
+            "source": {
+              "page": 6,
+              "query": "may not declare red"
+            },
+            "bullets": [
+              {
+                "lead": "Lead",
+                "text": "The start player usually may not lead red. Red becomes legal as a lead after any token sits on the red row, or if no other color can be declared.",
+                "source": {
+                  "page": 6,
+                  "query": "The start player must declare blue, yellow, or green"
+                }
+              },
+              {
+                "lead": "Paradox",
+                "text": "If you cannot legally declare any card, a paradox stops the round. You then score minus 1 per trick won and no prediction bonus.",
+                "source": {
+                  "page": 8,
+                  "query": "A paradox cannot be created on purpose"
+                }
+              },
+              {
+                "lead": "Two",
+                "text": "With two players there is no prediction. Winning 4 or fewer tricks counts as a successful prediction.",
+                "source": {
+                  "page": 10,
+                  "query": "Do not predict victory in a 2 player game"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 40
@@ -157875,6 +158649,92 @@
       ]
     },
     "crokinole": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "A game is 4 rounds. The higher round score earns 2 points, and a tied round gives each side 1 point.",
+            "source": {
+              "page": 1,
+              "query": "A\"game\" shall consist of 4 rounds"
+            }
+          },
+          {
+            "lead": "Shot",
+            "text": "Players shoot clockwise. A disc starts flat, touching the outer line of your quadrant, and is flicked with a finger.",
+            "source": {
+              "page": 2,
+              "query": "A disc must start from a flat, stationary position"
+            }
+          },
+          {
+            "lead": "Valid",
+            "text": "If any opposing disc is on the board, your shot must hit an opposing disc, directly or by bumping your own disc into it.",
+            "source": {
+              "page": 1,
+              "query": "must strike an opposing disc"
+            }
+          },
+          {
+            "lead": "Open",
+            "text": "If no opposing disc is in play, the shot disc or a disc it hits must finish touching or inside the 15 line.",
+            "source": {
+              "page": 1,
+              "query": "No Hiding"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "The hole is 20, then 15, 10, and 5. A disc scores the lowest region it touches. A 20 must lie fully in the hole.",
+            "source": {
+              "page": 1,
+              "query": "The centre hole shall count 20"
+            }
+          },
+          {
+            "lead": "Miss",
+            "text": "An invalid shot removes the shooting disc and every disc it struck, including any 20s, and those discs do not score.",
+            "source": {
+              "page": 1,
+              "query": "a valid shot is not made"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Lines, the ditch, and 20s have strict scoring.",
+            "source": {
+              "page": 1,
+              "query": "scores the lower value of the two regions"
+            },
+            "bullets": [
+              {
+                "lead": "Line",
+                "text": "A disc that rests on a boundary scores the lower of the two neighboring regions.",
+                "source": {
+                  "page": 1,
+                  "query": "A disc shail score the lowest value"
+                }
+              },
+              {
+                "lead": "Out",
+                "text": "A disc that touches or crosses the outer line is out, unless it returns under its own momentum without hitting anything else.",
+                "source": {
+                  "page": 2,
+                  "query": "it is out.of-play"
+                }
+              },
+              {
+                "lead": "Twenty",
+                "text": "Sunk 20s stay off the board until the round ends, then count with the discs still on the board.",
+                "source": {
+                  "page": 1,
+                  "query": "any 20's sunk shall be removed"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 30,
         "max": 30
@@ -159702,6 +160562,92 @@
       }
     },
     "deadwood-1876": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Steal Safes, gather Gold for your establishment, then survive the Final Showdown. The last player alive wins.",
+            "source": {
+              "page": 2,
+              "query": "The last person alive is the winner"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place the establishments, draw stars from the bag, and deal 4 cards each, or 3 cards at 8-9 players. Deal two Safes each, then pass one left.",
+            "source": {
+              "page": 2,
+              "query": "deal four face down"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Play one card as its special item or as its gun. A gun starts a Robbery of a Safe or a Duel with another player.",
+            "source": {
+              "page": 3,
+              "query": "play one Deadwood card"
+            }
+          },
+          {
+            "lead": "Fight",
+            "text": "Attacker and defender each play a gun and roll the matching die. Highest total wins. Ties reroll. A Robbery win steals that Safe.",
+            "source": {
+              "page": 3,
+              "query": "Winning a Duel lets you change"
+            }
+          },
+          {
+            "lead": "Heist",
+            "text": "After the last player in the circle acts, reveal the top middle Safe. Everyone plays a gun and rolls. Highest roll takes that Safe.",
+            "source": {
+              "page": 4,
+              "query": "Reveal the top Safe card from the middle"
+            }
+          },
+          {
+            "lead": "Showdown",
+            "text": "After final turns and Badge turns, the establishment with the most Gold advances. Those players fight until one remains.",
+            "source": {
+              "page": 4,
+              "query": "THEY MUST ALL FIGHT TO THE DEATH"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Safe order, the three-Safe limit, and Holsters are easy to break.",
+            "source": {
+              "page": 5,
+              "query": "THE 3 LAWS OF DEADWOOD"
+            },
+            "bullets": [
+              {
+                "lead": "Order",
+                "text": "Safes stay face down in a row. Shuffle them only right after a Robbery or Heist adds a Safe to your set.",
+                "source": {
+                  "page": 5,
+                  "query": "You may shuffle your Safe cards only immediately after"
+                }
+              },
+              {
+                "lead": "Limit",
+                "text": "If you would gain a fourth Safe, give one Safe to a player with the fewest Safes. The limit ends when the Badge Round begins.",
+                "source": {
+                  "page": 5,
+                  "query": "There is a three Safe limit"
+                }
+              },
+              {
+                "lead": "Holster",
+                "text": "A Holster is played out of turn to help an attacker or defender. You cannot Holster yourself or the person you are fighting.",
+                "source": {
+                  "page": 6,
+                  "query": "you can never give a Holster to yourself"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 40
@@ -161686,6 +162632,92 @@
       }
     },
     "dimension": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Place spheres to satisfy task cards. After six rounds, most points wins. A points tie goes to more bonus tokens.",
+            "source": {
+              "page": 2,
+              "query": "The player with the most points wins the game"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes a tray, 15 spheres, an overview tile, and 10 points in tokens. Shuffle the task cards.",
+            "source": {
+              "page": 1,
+              "query": "Each player takes 15 spheres"
+            }
+          },
+          {
+            "lead": "Round",
+            "text": "Reveal six task cards, flip the hourglass, and place spheres until the sand runs out. Then nobody may add, remove, or move a sphere.",
+            "source": {
+              "page": 2,
+              "query": "Draw the top six task cards"
+            }
+          },
+          {
+            "lead": "Points",
+            "text": "Gain 1 point per sphere on your tray. Lose 2 points for each unfinished task.",
+            "source": {
+              "page": 2,
+              "query": "+1 point for each sphere on your own tray"
+            }
+          },
+          {
+            "lead": "Bonus",
+            "text": "If you finish every task and used all five colors, take 1 bonus token.",
+            "source": {
+              "page": 2,
+              "query": "+1 bonus token for using all five colors and completing all tasks"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "After six rounds, convert bonus tokens to points with the printed table, then compare totals.",
+            "source": {
+              "page": 2,
+              "query": "After six rounds, the players receive point tokens for their bonus tokens"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Touching, stacking, and conflicting cards have exact meanings.",
+            "source": {
+              "page": 3,
+              "query": "all spheres directly adjacent to each other"
+            },
+            "bullets": [
+              {
+                "lead": "Stack",
+                "text": "One sphere sits on exactly three spheres below it. A tray holds 11 spheres on three levels.",
+                "source": {
+                  "page": 2,
+                  "query": "one sphere fits on top of exactly"
+                }
+              },
+              {
+                "lead": "Touch",
+                "text": "Spheres that sit directly next to each other count as touching, even if the tray leaves a small gap.",
+                "source": {
+                  "page": 3,
+                  "query": "The orange sphere in the center touches all"
+                }
+              },
+              {
+                "lead": "Clash",
+                "text": "If two revealed tasks contradict, each player picks which one to follow and loses 2 points on the other.",
+                "source": {
+                  "page": 4,
+                  "query": "IF Task Cards Contradict Each Other"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "playerCountSetup": {
         "text": "Each seat still takes a tray and fifteen spheres. Spare spheres stay boxed when fewer than four people play, and a solo game uses the same rules."
       },
@@ -162444,6 +163476,92 @@
       }
     },
     "dinosaur-world": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build the most exciting park and finish with the highest score. A tie goes to leftover DNA, then to last place in turn order.",
+            "source": {
+              "page": 17,
+              "query": "The player with the highest final score is the winner"
+            }
+          },
+          {
+            "lead": "Rounds",
+            "text": "The game lasts 5 rounds. Each round has hire, public actions, private actions, a Jeeple tour, then income and cleanup.",
+            "source": {
+              "page": 8,
+              "query": "The game is played over 5 Rounds"
+            }
+          },
+          {
+            "lead": "Hire",
+            "text": "Reveal worker cards equal to players plus 1. In turn order, each player drafts one card and takes those workers.",
+            "source": {
+              "page": 9,
+              "query": "Reveal Worker Database cards from the deck equal to the"
+            }
+          },
+          {
+            "lead": "Public",
+            "text": "Draw DNA dice equal to players plus 2. In turn order, take one public action or pass. After a pass you sit out the rest of that phase.",
+            "source": {
+              "page": 9,
+              "query": "players take turns performing 1 public action"
+            }
+          },
+          {
+            "lead": "DNA",
+            "text": "Spend 1 to 3 workers on one DNA die. You gain that die's DNA once per worker spent, then return the die to the bag.",
+            "source": {
+              "page": 9,
+              "query": "spend 1-3 Workers of any color"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "When the round marker reaches the end of the track, the game ends at once and final scores are counted.",
+            "source": {
+              "page": 8,
+              "query": "the game ends immediately"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Paddocks, empty exhibits, and leftover workers have strict limits.",
+            "source": {
+              "page": 19,
+              "query": "Dino Paddocks cannot be built adjacent to other Dino Paddocks"
+            },
+            "bullets": [
+              {
+                "lead": "Paddock",
+                "text": "A new paddock cannot sit next to another paddock, and you may never have two tiles with the same name.",
+                "source": {
+                  "page": 19,
+                  "query": "You may never have 2 tiles with the exact same name"
+                }
+              },
+              {
+                "lead": "Empty",
+                "text": "A paddock with no dinosaurs cannot be activated on the Jeeple tour.",
+                "source": {
+                  "page": 19,
+                  "query": "If you visit a Dino Paddock that has no Dinos, you may not activate it"
+                }
+              },
+              {
+                "lead": "Save",
+                "text": "Workers spent on public actions return to the supply. Unused workers may be saved for the next round.",
+                "source": {
+                  "page": 19,
+                  "query": "Workers spent on Public Actions are returned to the supply"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 60,
         "max": 120
@@ -178880,6 +179998,92 @@
       ]
     },
     "fugitive": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The Fugitive wins by playing hideout 42. The Marshal wins by revealing every hideout on the escape path.",
+            "source": {
+              "page": 1,
+              "query": "play the #42 Hideout card to escape"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Place hideout 0 in the center. Split the other hideouts into decks 1-14, 15-28, and 29-41. The Fugitive draws 3, 2, and 0 cards from those decks. The Marshal starts with no hand.",
+            "source": {
+              "page": 2,
+              "query": "Deck 1 (4-14): Draw 3 cards"
+            }
+          },
+          {
+            "lead": "First",
+            "text": "The Fugitive goes first and places 1 or 2 hideouts. The Marshal then draws 2 cards and guesses.",
+            "source": {
+              "page": 4,
+              "query": "The Fugitive always takes the first turn"
+            }
+          },
+          {
+            "lead": "Later",
+            "text": "On later turns the Fugitive draws 1 card and may place 1 hideout or pass. The Marshal draws 1 card and guesses.",
+            "source": {
+              "page": 4,
+              "query": "The Fugitive draws 1 card from any deck"
+            }
+          },
+          {
+            "lead": "Range",
+            "text": "A new hideout is usually at most 3 higher than the previous one, and never lower. Sprint cards under the hideout add their sprint values to that range.",
+            "source": {
+              "page": 5,
+              "query": "up to 3 higher than the previous"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "The Marshal names a number from 1 to 41. A hit reveals that hideout and its sprint cards. A series guess reveals nothing unless every named number is a hideout.",
+            "source": {
+              "page": 6,
+              "query": "Guess a single Hideout"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Sprints, passes, and the manhunt are easy to misplay.",
+            "source": {
+              "page": 7,
+              "query": "Start a manhunt"
+            },
+            "bullets": [
+              {
+                "lead": "Sprint",
+                "text": "Sprint cards stay face down, but the Marshal can see how many were used. You may play extra sprint cards even when you do not need them.",
+                "source": {
+                  "page": 5,
+                  "query": "how many Sprint"
+                }
+              },
+              {
+                "lead": "Pass",
+                "text": "The Fugitive may pass and play nothing, saving cards while the Marshal keeps guessing.",
+                "source": {
+                  "page": 6,
+                  "query": "The Fugitive can choose to pass his turn"
+                }
+              },
+              {
+                "lead": "Hunt",
+                "text": "A manhunt starts only if 42 is played while the highest revealed hideout is 29 or lower. One wrong guess lets the Fugitive escape.",
+                "source": {
+                  "page": 7,
+                  "query": "highest revealed Hideout"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 5,
         "max": 20
@@ -179667,6 +180871,92 @@
       ]
     },
     "gem": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Win gem cards in auctions and finish with the most points. A tie goes to the player with more gems still invested.",
+            "source": {
+              "page": 1,
+              "query": "The player with the most points is the winner"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes coin cards 1, 2, and 3, invested side up. Deal six gem stacks: 4-3-3-3-3-2 at 2 or 4 players, or six stacks of 3 at 3 players.",
+            "source": {
+              "page": 1,
+              "query": "2 OR 4 players: Deal out stacks of 4, 3, 3, 3, 3, and 2 cards"
+            }
+          },
+          {
+            "lead": "Auction",
+            "text": "Flip the leftmost stack. Each player bids once, clockwise, and a bid must beat the previous bid and be payable with invested cards.",
+            "source": {
+              "page": 1,
+              "query": "players may only make asingle"
+            }
+          },
+          {
+            "lead": "Pay",
+            "text": "The winner rotates invested cards whose values add up to at least the bid. No change is given. The won gem enters play leveraged, red side up.",
+            "source": {
+              "page": 1,
+              "query": "The highest bidder pays the amount bid"
+            }
+          },
+          {
+            "lead": "Reinvest",
+            "text": "After the auctions, starting with the last gem winner, players may spend invested cards to flip leveraged cards back to invested.",
+            "source": {
+              "page": 1,
+              "query": "Aelnvestment Phase"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "After round 6, leveraged cards are removed. Each invested gem is 1 point. A shared majority of a gem type is 2. An exclusive majority is 3.",
+            "source": {
+              "page": 1,
+              "query": "GAME END: The game ends after the Reinvestment Phase of Round 6"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Passing, zero bids, and card use have limits.",
+            "source": {
+              "page": 1,
+              "query": "A player may \"pass\""
+            },
+            "bullets": [
+              {
+                "lead": "Pass",
+                "text": "Passing in one auction does not keep you out of the next auction that round.",
+                "source": {
+                  "page": 1,
+                  "query": "still participate in the next auction"
+                }
+              },
+              {
+                "lead": "Zero",
+                "text": "A bid of 0 can win if every other player passes.",
+                "source": {
+                  "page": 1,
+                  "query": "a bid of"
+                }
+              },
+              {
+                "lead": "Once",
+                "text": "In reinvestment, a card may be used to pay or may be flipped, but not both.",
+                "source": {
+                  "page": 1,
+                  "query": "may either be used for reinvesting, OR be invested"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 15,
         "max": 15
@@ -181092,6 +182382,92 @@
       "rulesStatus": "pending"
     },
     "goodcritters": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Collect loot across heists. When The Fuzz appears, leftover table loot is seized and the richest stash wins.",
+            "source": {
+              "page": 5,
+              "query": "The critter with the most valuable"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes 5 action cards and a threat marker, plus one loot card of each value from 2000 to 5000. Keep the stash secret.",
+            "source": {
+              "page": 4,
+              "query": "Give each player 4 Loot cards"
+            }
+          },
+          {
+            "lead": "Show",
+            "text": "The Boss turns up loot cards equal to players plus 2, then assigns every face-up card. The Boss may keep cards or give none to someone.",
+            "source": {
+              "page": 6,
+              "query": "equal to the number"
+            }
+          },
+          {
+            "lead": "Vote",
+            "text": "Everyone plays one action card at the same time. Then cards resolve clockwise from the Boss.",
+            "source": {
+              "page": 7,
+              "query": "each player must choose exactly one of their Action cards"
+            }
+          },
+          {
+            "lead": "Result",
+            "text": "More Yes than No: the split stands and the Boss stays. A tie: the split stands and the Boss passes left. More No: the loot returns and a No voter becomes Boss.",
+            "source": {
+              "page": 10,
+              "query": "RESULTS OF THE VOTE"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "If The Fuzz is drawn while revealing loot, the game ends at once. If it appears during a Skim, finish the current round.",
+            "source": {
+              "page": 11,
+              "query": "This can happen during Step 1"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Skim, Rob, and Guard do not work the way a first vote suggests.",
+            "source": {
+              "page": 9,
+              "query": "only the first player to reveal a Skim card"
+            },
+            "bullets": [
+              {
+                "lead": "Skim",
+                "text": "Only the first Skim revealed each round takes the top card of the loot pile.",
+                "source": {
+                  "page": 9,
+                  "query": "Anybody else"
+                }
+              },
+              {
+                "lead": "Rob",
+                "text": "A Rob steals a random stash card from the player in front of your threat marker. No marker means the Rob does nothing.",
+                "source": {
+                  "page": 9,
+                  "query": "the Rob action has no effect"
+                }
+              },
+              {
+                "lead": "Guard",
+                "text": "Guard is revealed out of turn when you are robbed. It blocks every rob that round and steals from each robber.",
+                "source": {
+                  "page": 9,
+                  "query": "A single Guard card protects the player from all"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 30,
         "max": 45
@@ -184737,6 +186113,92 @@
       ]
     },
     "hue": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Place cards to grow color areas, then keep one card as a secret score card. Most points wins.",
+            "source": {
+              "page": 1,
+              "query": "Players try to score the most points"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Deal each player 1 poison card. Place 3 starting cards in a diagonal. Deal 5 standard cards each, or 4 each at 5 players. Oldest player starts.",
+            "source": {
+              "page": 1,
+              "query": "deal 1 to each player face down"
+            }
+          },
+          {
+            "lead": "Play",
+            "text": "Play exactly 1 card so a square side touches another full square. Colors do not have to match. A card may cover exactly one square of an earlier card.",
+            "source": {
+              "page": 1,
+              "query": "he must play"
+            }
+          },
+          {
+            "lead": "Poison",
+            "text": "A poison card plays like any other card. If its skull square touches the same color, that whole connected color area scores 0.",
+            "source": {
+              "page": 1,
+              "query": "the whole contiguous color"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "Stop when every player has 1 card left. That last card is the score card. Its three colors score, and the middle color scores double.",
+            "source": {
+              "page": 1,
+              "query": "The last (unplayed) card"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "A color scores only its largest connected area. A solid square is 3. A small rectangle is 1. A tie goes to the start player, or else clockwise from the start player.",
+            "source": {
+              "page": 1,
+              "query": "largest contiguously connected area"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Covering, poison score cards, and leftover cards are easy to get wrong.",
+            "source": {
+              "page": 1,
+              "query": "MUST cover exactly one third"
+            },
+            "bullets": [
+              {
+                "lead": "Cover",
+                "text": "Covering is optional, but a cover must hide exactly one full square, never a partial square.",
+                "source": {
+                  "page": 1,
+                  "query": "Once a card"
+                }
+              },
+              {
+                "lead": "Keep",
+                "text": "You may keep a poison card as the score card. Score it like any other card and ignore the skull.",
+                "source": {
+                  "page": 1,
+                  "query": "If a player selects a Poison"
+                }
+              },
+              {
+                "lead": "Move",
+                "text": "Once a card is played, it never moves.",
+                "source": {
+                  "page": 1,
+                  "query": "it may never be moved"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 10,
         "max": 10
@@ -195675,6 +197137,92 @@
       ]
     },
     "lie": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Bid on how many dice of one face the whole table holds. The last player who can still draw a card wins.",
+            "source": {
+              "page": 1,
+              "query": "Be the last player with one or more cards remaining"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Shuffle all 30 cards into a face-down pile. Oldest player starts the first round.",
+            "source": {
+              "page": 1,
+              "query": "Shuffle all 30 cards"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Each round, players draw together. The first round deals 5 cards. Each card is rotated so the chosen die faces up, then hands stay locked.",
+            "source": {
+              "page": 1,
+              "query": "Each player draws cards (5 in the first"
+            }
+          },
+          {
+            "lead": "Bid",
+            "text": "A bid is a quantity plus a die face. Each new bid must raise the quantity, or keep the quantity and raise the face.",
+            "source": {
+              "page": 1,
+              "query": "bid a higher quantity of any die number"
+            }
+          },
+          {
+            "lead": "Call",
+            "text": "On your turn you must raise the bid or say Lie. Everyone then reveals the upward faces. Count only those chosen dice.",
+            "source": {
+              "page": 1,
+              "query": "The player may challenge the previous bid"
+            }
+          },
+          {
+            "lead": "Result",
+            "text": "If the table shows fewer dice than the bid, the challenger wins. If the count meets or beats the bid, the challenger loses. The loser draws 1 fewer card next round.",
+            "source": {
+              "page": 1,
+              "query": "the challenger wins the round"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Opening bids, unused faces, and leftover cards matter.",
+            "source": {
+              "page": 1,
+              "query": "the winner of the previous round makes"
+            },
+            "bullets": [
+              {
+                "lead": "Open",
+                "text": "After the first round, the winner of the last challenge makes the opening bid.",
+                "source": {
+                  "page": 1,
+                  "query": "the oldest player"
+                }
+              },
+              {
+                "lead": "Count",
+                "text": "Only the die on top of each card counts. The unused face on the bottom is ignored.",
+                "source": {
+                  "page": 1,
+                  "query": "count"
+                }
+              },
+              {
+                "lead": "Reset",
+                "text": "After a challenge, every card returns to the center pile and a new round begins.",
+                "source": {
+                  "page": 1,
+                  "query": "all cards are returned to the center"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "playerCountSetup": {
         "text": "Every table shuffles the same thirty cards. At four to six players the book also offers a shorter finish once someone can no longer draw."
       },
@@ -224192,6 +225740,92 @@
       ]
     },
     "rear-window": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Watchers guess residents and attributes from silent window clues. Everyone wins or loses together unless a murder is in play.",
+            "source": {
+              "page": 6,
+              "query": "all players win or lose together"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "One player is Director. Watchers choose twelve attributes. The Director secretly builds the Solution Board and may include a murder tile.",
+            "source": {
+              "page": 4,
+              "query": "choose any twelve Attributes"
+            }
+          },
+          {
+            "lead": "Day",
+            "text": "Each of four days has a window phase, a deduction phase, and a scoring phase.",
+            "source": {
+              "page": 8,
+              "query": "Each day has three phases"
+            }
+          },
+          {
+            "lead": "Clues",
+            "text": "The Director plays eight window cards and may not speak. Up to two cards each day may be played face down. Then the Director draws eight new cards.",
+            "source": {
+              "page": 8,
+              "query": "The Director plays eight Window cards"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "Watchers discuss and place a resident and an attribute on every apartment. They may not repeat a resident or attribute on the same day.",
+            "source": {
+              "page": 9,
+              "query": "The Watchers cannot place two of the same Resident token"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "The Director counts correct spots, at most eight. A purple attribute counts only if both the tile and its extra resident match.",
+            "source": {
+              "page": 10,
+              "query": "Eight is the most the Watchers can score"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Murder scoring, placards, and silence change the usual co-op.",
+            "source": {
+              "page": 10,
+              "query": "IF THERE WAS A MURDER"
+            },
+            "bullets": [
+              {
+                "lead": "No murder",
+                "text": "If there is no murder, the Watchers must get all eight spots right by Day 4, and may win earlier.",
+                "source": {
+                  "page": 10,
+                  "query": "IF THERE WAS NOT A MURDER"
+                }
+              },
+              {
+                "lead": "Murder",
+                "text": "On Day 4 the Watchers may place the murder tile. If a murder is real, the Director wins with six or seven correct spots and a missed murder. Watchers win with seven or eight correct spots including the murder.",
+                "source": {
+                  "page": 10,
+                  "query": "THE DIRECTOR WINS"
+                }
+              },
+              {
+                "lead": "Placard",
+                "text": "Each Watcher placard may be used once in the whole game, and only during deduction.",
+                "source": {
+                  "page": 9,
+                  "query": "each one may be used only once during the entire game"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 40,
         "max": 40
@@ -245676,6 +247310,92 @@
       }
     },
     "star-realms-colony-wars": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Each player starts at 50 Authority. Reduce the opponent to 0 to win.",
+            "source": {
+              "page": 1,
+              "query": "Each player starts with a score of 50 Authority"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each personal deck is 8 Scouts and 2 Vipers. Lay out 10 Explorers and a trade row of 5. First player draws 3 cards; the other player draws 5.",
+            "source": {
+              "page": 1,
+              "query": "8 Scout cards and 2 Viper cards"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "A turn is Main, Discard, then Draw. In Main you may play cards, use abilities, buy cards, and attack, in any order.",
+            "source": {
+              "page": 1,
+              "query": "Each turn has three"
+            }
+          },
+          {
+            "lead": "Trade",
+            "text": "Trade buys from the trade row or the Explorer pile. Bought cards go to your discard. The trade row always refills to 5.",
+            "source": {
+              "page": 1,
+              "query": "Trade is used to acquire cards"
+            }
+          },
+          {
+            "lead": "Combat",
+            "text": "Combat hits the opponent's Authority or a base. A base is destroyed only if you spend Combat equal to its Defense in one turn.",
+            "source": {
+              "page": 1,
+              "query": "Each Base has a Defense"
+            }
+          },
+          {
+            "lead": "Draw",
+            "text": "Discard leftover Trade and Combat, put ships and leftover hand cards in the discard, then draw 5. An empty deck is refilled by shuffling the discard.",
+            "source": {
+              "page": 1,
+              "query": "Draw 5 cards, then"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Outposts, scrap, and the first-player draw change early turns.",
+            "source": {
+              "page": 1,
+              "query": "If you have an Outpost in play"
+            },
+            "bullets": [
+              {
+                "lead": "Outpost",
+                "text": "While you have an Outpost, you and your other bases cannot be attacked until every Outpost is destroyed.",
+                "source": {
+                  "page": 1,
+                  "query": "protect you and your other"
+                }
+              },
+              {
+                "lead": "Scrap",
+                "text": "Using a scrap ability removes that card from the game. Scrapping a card some other way does not trigger the scrap ability.",
+                "source": {
+                  "page": 1,
+                  "query": "If you choose to use a cards Scrap Ability"
+                }
+              },
+              {
+                "lead": "Start",
+                "text": "The first player draws only 3 cards on the opening turn.",
+                "source": {
+                  "page": 1,
+                  "query": "draws three cards"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 20,
         "max": 20
@@ -261346,6 +263066,92 @@
       ]
     },
     "the-resistance-avalon": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Good wins by passing three quests and keeping Merlin hidden. Evil wins with three failed quests, five rejected teams in one round, or by naming Merlin.",
+            "source": {
+              "page": 1,
+              "query": "Good wins the game by"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Deal loyalty cards, including Merlin and the Assassin. Evil players learn each other, then Merlin sees Evil. A random Leader starts.",
+            "source": {
+              "page": 2,
+              "query": "Merlin looks into the future"
+            }
+          },
+          {
+            "lead": "Team",
+            "text": "The Leader proposes a team of the size required for the current quest. The Leader may join the team.",
+            "source": {
+              "page": 3,
+              "query": "the Leader takes the required number of Team"
+            }
+          },
+          {
+            "lead": "Vote",
+            "text": "Everyone votes. A majority approves. A tie rejects. After a reject, leadership passes clockwise.",
+            "source": {
+              "page": 4,
+              "query": "The Team is approved if the majority accepts"
+            }
+          },
+          {
+            "lead": "Quest",
+            "text": "Team members play Success or Fail face down. Good must play Success. One Fail fails the quest, except quest 4 at 7 or more players, which needs two Fails.",
+            "source": {
+              "page": 5,
+              "query": "The Quest fails if one (or more) Fail cards have been played"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "The game ends at three successes or three fails. After three successes, Evil may try to assassinate Merlin.",
+            "source": {
+              "page": 6,
+              "query": "The game ends immediately after either three successful or three failed Quests"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Assassination, quest 4, and hidden cards are easy to skip.",
+            "source": {
+              "page": 6,
+              "query": "Assassinate Merlin"
+            },
+            "bullets": [
+              {
+                "lead": "Shot",
+                "text": "If three quests succeed, the Assassin names one Good player as Merlin. A correct name gives Evil the win.",
+                "source": {
+                  "page": 6,
+                  "query": "correctly naming which of the Good players is Merlin"
+                }
+              },
+              {
+                "lead": "Fourth",
+                "text": "In games of 7 or more, the fourth quest fails only if at least two Fail cards are played.",
+                "source": {
+                  "page": 5,
+                  "query": "requires at least two Quest Fail"
+                }
+              },
+              {
+                "lead": "Hide",
+                "text": "Character cards stay hidden. Players may say anything, but they may not reveal the card itself.",
+                "source": {
+                  "page": 1,
+                  "query": "A player"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "bggTime": {
         "min": 30,
         "max": 30
@@ -275301,6 +277107,92 @@
       }
     },
     "werewords": {
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "The village tries to guess the Magic Word. Werewolves try to stop that, or to find the Seer after a correct guess.",
+            "source": {
+              "page": 1,
+              "query": "You have only four minutes to"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Deal role cards totaling players plus 1, including Mayor, Seer, and Werewolves. Use 2 Werewolves at 7-11 players and 3 at 12 or more. One card stays in the center.",
+            "source": {
+              "page": 3,
+              "query": "the total"
+            }
+          },
+          {
+            "lead": "Night",
+            "text": "The app wakes the Mayor, who picks the Magic Word. Then the Seer and the Werewolves see the word.",
+            "source": {
+              "page": 4,
+              "query": "MAYOR, choose a Magic Word"
+            }
+          },
+          {
+            "lead": "Day",
+            "text": "Players ask yes-or-no questions. The Mayor cannot speak and answers with tokens. Only one question may be asked of the Mayor at a time.",
+            "source": {
+              "page": 6,
+              "query": "yes"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "A correct guess must name the whole word. An indirect question that merely includes the word does not count.",
+            "source": {
+              "page": 7,
+              "query": "directly ask the complete Word"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "If the word is guessed, the Werewolf has a short chance to point at the Seer. If time runs out, the village votes for a Werewolf.",
+            "source": {
+              "page": 8,
+              "query": "If the Werewolf finds the Seer"
+            }
+          },
+          {
+            "lead": "New players miss",
+            "text": "Mayor limits, tokens, and the vote have strict timing.",
+            "source": {
+              "page": 6,
+              "query": "The Mayor may not point at any"
+            },
+            "bullets": [
+              {
+                "lead": "Mayor",
+                "text": "The Mayor may not speak, point, or ignore a question until time ends or the word is guessed.",
+                "source": {
+                  "page": 6,
+                  "query": "players or tokens, or speak until"
+                }
+              },
+              {
+                "lead": "Tokens",
+                "text": "When the last Yes/No token is given out, the day ends.",
+                "source": {
+                  "page": 7,
+                  "query": "last Yes/No"
+                }
+              },
+              {
+                "lead": "Vote",
+                "text": "If the word is not guessed, players get one minute, then vote. A tie that includes a Werewolf is a village win. If every player gets one vote, the Werewolves win.",
+                "source": {
+                  "page": 9,
+                  "query": "If there is a tie for the most votes"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "playerCountSetup": {
         "text": "Role cards scale with the table: one Werewolf through six players, and two Werewolves from seven to ten."
       },
