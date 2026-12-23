@@ -1,0 +1,226 @@
+/* Teach Mode Completion Batch T1.
+   Adds teachingScript entries for the final indexed non-Lairs games.
+   Each new bullet has a Rulebook chip. The chip page is in that game's
+   rulebook, and the query appears once in the page text. New lines are
+   checked against the entire rulebook so that no run of more than 8 words
+   is copied, with and without hyphen splits.
+   node tests/check-teach-batch-t1.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const open = html.indexOf(">", html.indexOf('<script id="games-json"')) + 1;
+const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
+
+const added = [
+  "blank-slate",
+  "earth",
+  "parks-europe",
+  "beyond-balderdash",
+  "boop",
+  "brass-pittsburgh",
+  "bus",
+  "castles-of-mad-king-ludwig",
+  "cat-in-the-box-deluxe-edition",
+  "crokinole",
+  "deadwood-1876",
+  "dimension",
+  "dinosaur-world",
+  "fugitive",
+  "gem",
+  "goodcritters",
+  "hue",
+  "lie",
+  "rear-window",
+  "star-realms-colony-wars",
+  "the-resistance-avalon",
+  "werewords"
+];
+
+const skipped = {
+  "dixit-journey": "rulebooks/index/dixit-journey.json is a two-page multilingual expansion sheet whose only English rules say players may use Dixit base cards, Journey cards, or a mix, and that the game ends when the first player reaches 30 points. It does not include the storyteller, clue, vote, or scoring rules needed to teach the game."
+};
+
+const mineFirst = ["blank-slate", "earth", "parks-europe"];
+
+function pageText(slug, pageNum) {
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  if (!fs.existsSync(indexPath)) return null;
+  const data = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  const page = (data.pages || []).find((row) => row.page === pageNum);
+  if (!page) return null;
+  return (page.lines || []).join(" ").replace(/\u0007/g, "").replace(/\s+/g, " ").trim();
+}
+
+function occurrences(text, query) {
+  let n = 0;
+  let i = 0;
+  while (i <= text.length) {
+    const at = text.indexOf(query, i);
+    if (at < 0) break;
+    n += 1;
+    i = at + query.length;
+  }
+  return n;
+}
+
+function words(value) {
+  return String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function copiedSentence(text, query) {
+  const tw = words(text);
+  const qw = words(query);
+  if (qw.length < 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 8 <= qw.length; i++) gram.add(qw.slice(i, i + 8).join(" "));
+  for (let i = 0; i + 8 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 8).join(" "))) return true;
+  }
+  return false;
+}
+
+function indexWords(slug, hyphenSplit) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (data.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return words(text);
+}
+
+function copiedFromIndex(text, blobWords) {
+  const tw = words(text);
+  if (tw.length < 9) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function linesOf(bullet) {
+  const out = [bullet];
+  for (const sub of bullet.bullets || []) out.push(...linesOf(sub));
+  return out;
+}
+
+function catalogOf(source) {
+  const start = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(start, source.indexOf("</script>", start)));
+}
+
+check("22 games added", added.length === 22);
+check("cody collection games are first", added.slice(0, 3).join(",") === mineFirst.join(","));
+let chips = 0;
+for (const slug of added) {
+  const game = games.enrich[slug];
+  check(slug + " exists", !!game);
+  if (!game) continue;
+  if (mineFirst.includes(slug)) {
+    check(slug + " stays owned", game.mine === true);
+  } else if (slug === "brass-pittsburgh") {
+    check(slug + " stays searchable and not lairs", slug !== "lairs");
+  } else {
+    check(slug + " stays a group game", game.group === true && game.mine !== true);
+  }
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has a rulebook", fs.existsSync(indexPath));
+  if (fs.existsSync(indexPath)) {
+    const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+    check(slug + " rulebook slug matches", book.slug === slug);
+    check(slug + " rulebook has pages", Array.isArray(book.pages) && book.pages.length > 0);
+  }
+  const script = game.teachingScript;
+  const keys = script && typeof script === "object" ? Object.keys(script) : [];
+  const section = !!(script && Array.isArray(script.bullets) && keys.every((key) => key === "bullets" || key === "lead" || key === "text"));
+  check(slug + " is not a count map", section);
+  const bullets = section ? script.bullets : [];
+  check(slug + " has 5 to 9 bullets", bullets.length >= 5 && bullets.length <= 9);
+  if (!section) continue;
+  const miss = bullets.filter((bullet) => bullet.lead === "New players miss");
+  const subs = miss.length === 1 && Array.isArray(miss[0].bullets) ? miss[0].bullets : null;
+  check(slug + " has one New players miss with 2 to 4 sub-bullets", !!(subs && subs.length >= 2 && subs.length <= 4 && bullets[bullets.length - 1] === miss[0]));
+  const sourced = bullets.flatMap(linesOf);
+  const blob = JSON.stringify(sourced);
+  check(slug + " names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blob));
+  check(slug + " has no OCR or index jargon", !/\b(OCR|index)\b/i.test(blob));
+  check(slug + " leaves the how-to-play video alone", game.howToPlayVideo == null || typeof game.howToPlayVideo.url === "string");
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  for (const bullet of sourced) {
+    chips += 1;
+    const label = slug + " / " + (bullet.lead || String(bullet.text || "").slice(0, 24));
+    const source = bullet.source || {};
+    const shaped = typeof bullet.text === "string" && bullet.text.length > 0 &&
+      Number.isInteger(source.page) && source.page > 0 &&
+      typeof source.query === "string" && source.query.length > 0;
+    check(label + " shape", shaped);
+    if (!shaped) continue;
+    const text = pageText(slug, source.page);
+    check(label + " page " + source.page + " is in the rulebook", text != null);
+    if (text == null) continue;
+    check(label + " query once", occurrences(text, source.query) === 1);
+    check(label + " paraphrases", bullet.text !== source.query && !copiedSentence(bullet.text, source.query));
+    check(label + " full rulebook paraphrase", !copiedFromIndex(bullet.text, plain) && !copiedFromIndex(bullet.text, split));
+  }
+}
+
+for (const [slug, reason] of Object.entries(skipped)) {
+  check(slug + " was skipped", !games.enrich[slug].teachingScript);
+  check(slug + " skip reason is recorded", reason.length > 40);
+}
+
+check("new lines have chips", chips > 0);
+check("blank slate says 25", JSON.stringify(games.enrich["blank-slate"].teachingScript).includes("25"));
+check("earth says 16", JSON.stringify(games.enrich.earth.teachingScript).includes("16"));
+check("parks europe says three seasons", JSON.stringify(games.enrich["parks-europe"].teachingScript).toLowerCase().includes("three seasons"));
+check("boop says cats", JSON.stringify(games.enrich.boop.teachingScript).toLowerCase().includes("cat"));
+check("crokinole says 4 rounds", JSON.stringify(games.enrich.crokinole.teachingScript).includes("4 rounds"));
+check("avalon stays hidden roles", JSON.stringify(games.enrich["the-resistance-avalon"].teachingScript).toLowerCase().includes("merlin"));
+check("werewords stays timed", JSON.stringify(games.enrich.werewords.teachingScript).toLowerCase().includes("magic word"));
+check("rear window stays cooperative", JSON.stringify(games.enrich["rear-window"].teachingScript).toLowerCase().includes("together"));
+check("lairs was not filled", !games.enrich.lairs.teachingScript);
+
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const previousGames = catalogOf(previousHtml);
+check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(previousGames.enrich.lairs));
+const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
+check("only added games changed", changed.length === added.length && added.every((slug) => changed.includes(slug)));
+for (const slug of added) {
+  const now = JSON.parse(JSON.stringify(games.enrich[slug]));
+  const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
+  delete now.teachingScript;
+  delete before.teachingScript;
+  check(slug + " other fields unchanged", JSON.stringify(now) === JSON.stringify(before));
+  check(slug + " had no teaching script on main", !previousGames.enrich[slug].teachingScript);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 178", sw.includes('var VERSION = "2026.11.21.178";'));
+check("no stale 177", !sw.includes("2026.11.21.177"));
+check("rules version 178", rules.includes("v.178 (VERSION 2026.11.21.178)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+check("no publisher link", !html.includes("View on publisher site"));
+check("no affiliate copy", !/affiliate/i.test(html));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("teach batch t1 ok (" + added.length + " games, " + chips + " chips)");

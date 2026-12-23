@@ -216,14 +216,14 @@ check("castle panic stays cooperative", JSON.stringify(games.enrich["castle-pani
 check("grove stays a solitaire", JSON.stringify(games.enrich["grove-9-card-solitaire-game"].teachingScript).toLowerCase().includes("grove"));
 check("codenames duet stays cooperative", JSON.stringify(games.enrich["codenames-duet"].teachingScript).toLowerCase().includes("partner"));
 check("menara says points nowhere required but stays cooperative", JSON.stringify(games.enrich.menara.teachingScript).toLowerCase().includes("together"));
-check("dixit journey was not filled", !games.enrich["dixit-journey"].teachingScript);
+check("dixit journey stays unfilled because its rulebook is truncated", !games.enrich["dixit-journey"].teachingScript);
 check("dinosaur island kept its glossary", Array.isArray(games.enrich["dinosaur-island"].rulesGlossary) && games.enrich["dinosaur-island"].rulesGlossary.length === 5);
 check("codenames duet kept its glossary", Array.isArray(games.enrich["codenames-duet"].rulesGlossary) && games.enrich["codenames-duet"].rulesGlossary.length === 6);
 check("isle of skye kept its glossary", Array.isArray(games.enrich["isle-of-skye-from-chieftain-to-king"].rulesGlossary) && games.enrich["isle-of-skye-from-chieftain-to-king"].rulesGlossary.length === 5);
 check("clever cubed says points", JSON.stringify(games.enrich["clever-cubed"].teachingScript).includes("point"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 140", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 140", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 139", !sw.includes("2026.11.21.139"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

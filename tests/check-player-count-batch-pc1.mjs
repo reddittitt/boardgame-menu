@@ -222,8 +222,10 @@ for (const slug of added) {
   const strippedPrev = JSON.parse(JSON.stringify(before));
   delete strippedNow.setupByPlayerCount;
   delete strippedNow.playerCountSetup;
+  delete strippedNow.teachingScript;
   delete strippedPrev.setupByPlayerCount;
   delete strippedPrev.playerCountSetup;
+  delete strippedPrev.teachingScript;
   check(slug + " other fields unchanged", JSON.stringify(strippedNow) === JSON.stringify(strippedPrev));
 }
 
@@ -265,16 +267,22 @@ const laterAdded = [
   "the-thing-the-boardgame", "things-in-rings", "through-the-desert", "tianxia", "tichu", "times-up-title-recall", "tiny-epic-western", "trails", "trismegistus-the-ultimate-formula", "twice-as-clever", "two-rooms-and-a-boom", "tybor-the-builder", "viral", "vivid-memories", "votes-for-women", "wayfarers-of-the-south-tigris", "werewords", "western-legends", "wild-space", "windmill-valley",
 ];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("pc1 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
+function withoutTeach(game) {
+  const copy = JSON.parse(JSON.stringify(game || {}));
+  delete copy.teachingScript;
+  return copy;
+}
+check("pc1 added games unchanged", added.every((slug) => JSON.stringify(withoutTeach(now.enrich[slug])) === JSON.stringify(withoutTeach(prev.enrich[slug]))));
 const rulebookIndexed = new Set(["blank-slate","catan-on-the-road","dutch-blitz","earth","finspan","jibber-jabble","parks-europe","radlands","square-one"]);
-check("only later player-count games changed", changed.every((slug) => laterAdded.includes(slug) || rulebookIndexed.has(slug)));
+const teachBatchT1 = new Set(["blank-slate","earth","parks-europe","beyond-balderdash","boop","brass-pittsburgh","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
+check("only later player-count games changed", changed.every((slug) => laterAdded.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 170", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 170", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 169", !sw.includes("2026.11.21.169"));
-check("rules version 170", rules.includes("v.177 (VERSION 2026.11.21.177)"));
+check("rules version 170", rules.includes("v.178 (VERSION 2026.11.21.178)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

@@ -41,9 +41,7 @@ const noFirstGame = [
   "shallow-regrets"
 ];
 const stillNoTeach = [
-  "blank-slate",
-  "burgle-bros-3-future-flip",
-  "earth"
+  "burgle-bros-3-future-flip"
 ];
 
 function contentIsEmpty(value) {

@@ -194,13 +194,13 @@ check("new lines have chips", chips > 0);
 check("calico scores points", JSON.stringify(games.enrich.calico.teachingScript).includes("point"));
 check("for northwood stays solo", JSON.stringify(games.enrich["for-northwood-a-solo-trick-taking-game"].teachingScript).toLowerCase().includes("visit"));
 check("coraquest stays cooperative", JSON.stringify(games.enrich.coraquest.teachingScript).toLowerCase().includes("cooperat"));
-check("crokinole was not filled", !games.enrich.crokinole.teachingScript);
+check("crokinole now has a teaching script", !!games.enrich.crokinole.teachingScript);
 check("ezra kept its glossary", Array.isArray(games.enrich["ezra-and-nehemiah"].rulesGlossary) && games.enrich["ezra-and-nehemiah"].rulesGlossary.length === 5);
 check("boonlake kept its glossary", Array.isArray(games.enrich.boonlake.rulesGlossary) && games.enrich.boonlake.rulesGlossary.length === 5);
 check("wayfarers kept its glossary", Array.isArray(games.enrich["wayfarers-of-the-south-tigris"].rulesGlossary) && games.enrich["wayfarers-of-the-south-tigris"].rulesGlossary.length === 5);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 139", sw.includes('var VERSION = "2026.11.21.177";'));
+check("version 139", sw.includes('var VERSION = "2026.11.21.178";'));
 check("no stale 138", !sw.includes("2026.11.21.138"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
