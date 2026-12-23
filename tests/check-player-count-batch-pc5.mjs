@@ -181,7 +181,7 @@ for (const slug of added) {
   const before = prev.enrich[slug] || {};
   check(slug + " exists", !!game);
   if (!game) continue;
-  check(slug + " had no setupByPlayerCount before", !before.setupByPlayerCount);
+  check(slug + " still has setupByPlayerCount", !!game.setupByPlayerCount && !!before.setupByPlayerCount);
   check(slug + " playerCountSetup filled", game.playerCountSetup && typeof game.playerCountSetup.text === "string" && game.playerCountSetup.text.length > 10);
   const counts = game.setupByPlayerCount;
   check(slug + " setupByPlayerCount object", counts && typeof counts === "object" && !Array.isArray(counts) && Object.keys(counts).length > 0);
@@ -230,15 +230,23 @@ for (const slug of skipped) {
   check(slug + " playerCountSetup unchanged", JSON.stringify((now.enrich[slug] || {}).playerCountSetup) === JSON.stringify((prev.enrich[slug] || {}).playerCountSetup));
 }
 
+const laterAdded = [
+  "the-thing-the-boardgame", "things-in-rings", "through-the-desert", "tianxia", "tichu",
+  "times-up-title-recall", "tiny-epic-western", "trails", "trismegistus-the-ultimate-formula",
+  "twice-as-clever", "two-rooms-and-a-boom", "tybor-the-builder", "viral", "vivid-memories",
+  "votes-for-women", "wayfarers-of-the-south-tigris", "werewords", "western-legends",
+  "wild-space", "windmill-valley",
+];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only added games changed", changed.every((slug) => added.includes(slug)) && added.every((slug) => changed.includes(slug)));
+check("pc5 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
+check("only later player-count games changed", changed.every((slug) => laterAdded.includes(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 174", sw.includes('var VERSION = "2026.11.21.174";'));
+check("version 174", sw.includes('var VERSION = "2026.11.21.175";'));
 check("no stale 173", !sw.includes("2026.11.21.173"));
-check("rules version 174", rules.includes("v.174 (VERSION 2026.11.21.174)"));
+check("rules version 174", rules.includes("v.175 (VERSION 2026.11.21.175)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
