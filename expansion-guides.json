@@ -2740,5 +2740,128 @@
         "sourceUrl": "https://boardgamegeek.com/boardgame/400617"
       }
     }
+  },
+  "codenames": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Fairy Tales": {
+        "adds": "This pack adds a fairy-tale word set of 50 new words for Codenames or Codenames: Duet. Shuffle those cards into the base word deck in any mix, or play two full games using only the 25 cards from this pack. It also includes 3 new agent tiles and 4 fairy-tale pictures for Codenames: Pictures.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/464602",
+        "combines": "A copy of Codenames or Codenames: Duet is required to play this pack.",
+        "players": "Made for Codenames, which supports 4-8 players, or Codenames: Duet."
+      },
+      "Sci-Fi": {
+        "adds": "This pack adds a science-fiction word set of 50 new words for Codenames or Codenames: Duet. Shuffle those cards into the base word deck in any mix, or play two full games using only the 25 cards from this pack. It also includes 3 new agent tiles and 4 sci-fi pictures for Codenames: Pictures.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/464604",
+        "combines": "A copy of Codenames or Codenames: Duet is required to play this pack.",
+        "players": "Made for Codenames, which supports 4-8 players, or Codenames: Duet."
+      }
+    }
+  },
+  "kingdomino": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "The Lost Treasures": {
+        "adds": "This mini-expansion adds treasure tokens with gemstones. After base setup, two gems stay revealed. When a placed domino completes a square of four different adjacent landscapes, take one visible gem, set it at that crossing, and orient it. Gems add crowns, and some show a skull that zeros the pointed territory. Collecting five different gem types, with the Joker counting as any type, wins at once.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/464263",
+        "players": "Uses the same 2 to 4 player range as Kingdomino."
+      }
+    }
+  },
+  "radlands": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Cult of Chrome": {
+        "adds": "Cult of Chrome adds 32 extra camps to Radlands, plus 10 rebalanced replacement camps for the existing deck. The v2 rulebook lists the camp deck as the original 34 camps plus those 32 expansion camps, and it recommends learning with the original camps before mixing the expansion in.",
+        "source": "Rulebook",
+        "sourceUrl": "https://roxley.com/radlands-rulebook",
+        "firstPlay": "Learn the base camps first, then mix the expansion camps into the deck.",
+        "players": "Radlands remains a 2-player game with this expansion."
+      }
+    }
+  },
+  "tend": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Tend: Cellar": {
+        "adds": "Cellar turns Tend into a three-game mini-campaign. Each player keeps a Cellar sheet across games, unlocks Artisan Equipment to refine goods into Artisan Goods, and uses Storage to start later games with supplies. Artisan Goods can go in the Cargo Manifest or a new Market Stall, where completed rows and columns score campaign bonuses.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/477842",
+        "players": "Supports 1 to 6 players, matching the Tend base game."
+      },
+      "Tend: Hive": {
+        "adds": "Hive adds a new sheet for gathering wild Bees, building Apiaries, and producing Honey. Bee Dice each round show which Bees can join a Hive. New upgrades change the base task actions, and Artisan Goods can go in the Cargo Manifest or a Cargo Pod that also triples one base-game good.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/477856",
+        "players": "Supports 1 to 6 players, matching the Tend base game."
+      }
+    }
+  },
+  "fractured-sky": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Rift": {
+        "adds": "Rift adds a set-collection layer to Fractured Sky. Gathering more of one color improves the offering you present, and finishing sets unlocks multiplied rewards. Combat results matter more, late-game objectives weigh more heavily, and chasing sets makes plans easier to read or easier to bluff.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/421463",
+        "players": "BoardGameGeek lists 2 to 5 players for this expansion."
+      }
+    }
+  },
+  "growing-grounds": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "That Cold Week": {
+        "adds": "That Cold Week is a solo, diceless campaign told as a seven-day winter journal. The first day's freeze blocks leaf growth, so that day uses stems only. Matching three identical daytime-tracker numbers lets you take bonus energy, a free leaf, or a free stem. Cold rest days score every 3 in the tracker and count connected creepers.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/468208",
+        "players": "This campaign is a solo challenge for 1 player."
+      }
+    }
+  },
+  "unmatched-adventures-teenage-mutant-ninja-turtles": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Shredder vs Krang": {
+        "adds": "This set lets Shredder or Krang enter competitive Unmatched play. Shredder uses Foot soldiers plus Bebop and Rocksteady to control the map. Krang uses the Die of Ultimate Destruction for swingy results. Each villain includes 1 character card and 30 action cards for competitive games.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/429397",
+        "combines": "The Teenage Mutant Ninja Turtles Adventures box is required to use these decks.",
+        "players": "Competitive play supports 1 to 4 players."
+      }
+    }
+  },
+  "explorers-of-navoria": {
+    "storedInBaseBox": true,
+    "expansions": {
+      "Forgotten Lands": {
+        "adds": "Forgotten Lands gives each player an asymmetric power and new starting equipment, plus a new worker location and a new card deck. Explorer-track end bonuses become variable scoring objectives, with extra faction bonuses for finishing a track first, and each round has its own scoring goal. The box also includes pieces for a fifth player and a solo campaign with three difficulty levels.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/411026",
+        "players": "Adds the components needed for a fifth player, and supports 1 to 5 players."
+      }
+    }
+  },
+  "star-wars-villainous": {
+    "storedInBaseBox": false,
+    "expansions": {
+      "Scum and Villainy": {
+        "adds": "This standalone set adds Boba Fett and two other villains, each with a unique ambition that powers Force, leadership, or luck effects. Villain-specific missions and ship rules are included. These villains can be mixed with Power of the Dark Side or played on their own.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/387836",
+        "combines": "Villains from this set can mix with Star Wars Villainous: Power of the Dark Side.",
+        "players": "BoardGameGeek lists 2 to 3 players for this set."
+      },
+      "Revenge at Last": {
+        "adds": "This standalone set adds Darth Maul and Captain Phasma. Phasma keeps elite soldiers after a Vanish action to post a First Order officer at each location, and can sacrifice allies to promote others. Maul recruits a hero as an apprentice and weakens heroes instead of discarding them on Vanquish. These villains can mix with Power of the Dark Side or Scum and Villainy.",
+        "source": "BoardGameGeek",
+        "sourceUrl": "https://boardgamegeek.com/boardgameexpansion/417130",
+        "combines": "Villains from this set can mix with Power of the Dark Side or Scum and Villainy.",
+        "players": "BoardGameGeek lists 2 players for this standalone set."
+      }
+    }
   }
 }

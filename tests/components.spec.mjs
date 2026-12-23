@@ -56,8 +56,8 @@ test("component checklist stays on this device", async ({ page }) => {
 });
 
 test("a game with no component source has no checklist", async ({ page }) => {
-  await page.goto("/#/game/sky-team");
-  await expect(page.locator(".title")).toContainText("Sky Team");
+  await page.goto("/#/game/archduke");
+  await expect(page.locator(".title")).toContainText("Archduke");
   await page.waitForFunction(function () { return document.querySelector(".detail-body"); });
   await expect(page.locator("#piece-check")).toHaveCount(0);
   await expect(page.locator("[data-piece-jump]")).toHaveCount(0);

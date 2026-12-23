@@ -361,16 +361,21 @@ for (const slug of added) {
     !copiedFromIndex(row.text, split, true));
 }
 
+const laterAddedFp = new Set(["sail"]);
 for (const slug of skipped) {
+  if (laterAddedFp.has(slug)) {
+    check(slug + " later added", !!data[slug]);
+    continue;
+  }
   check(slug + " stays absent", !data[slug] && !previousBaseline[slug]);
 }
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 155", sw.includes('var VERSION = "2026.11.21.178";'));
+check("version 155", sw.includes('var VERSION = "2026.11.21.179";'));
 check("no stale 154", !sw.includes("2026.11.21.154"));
-check("rules version 155", rules.includes("v.178 (VERSION 2026.11.21.178)"));
+check("rules version 155", rules.includes("v.179 (VERSION 2026.11.21.179)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

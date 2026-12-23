@@ -134,7 +134,8 @@ assert(data["mage-knight-board-game"].expansions["Mage Knight Board Game: Krang 
 assert(data["mage-knight-board-game"].expansions["Mage Knight Board Game: Shades of Tezla Expansion"].items.some((item) => item.count === "24" && item.name === "Faction Tokens"), "tezla faction tokens");
 assert(data.azul && data.azul.source === "bgg", "azul is the bgg fallback");
 assert(/BoardGameGeek/.test(data.azul.label), "azul labeled");
-assert(!data["sky-team"], "no checklist without a source");
+assert(!data["archduke"], "no checklist without a source");
+assert(data["sky-team"] && data["sky-team"].source === "rulebook", "sky-team checklist");
 assert(collection > 0 && others > 0, "both groups");
 
 const wiki = extractWiki("<p><strong>Components</strong></p><ul><li>85 Habitat Tiles</li><li>1 Cloth Bag</li><li>5 Starter tiles</li></ul><p>FAQ</p><ul><li>9 Ignore this</li></ul>");
@@ -151,7 +152,7 @@ assert(!enoughItems([{ count: "1", name: "Rulebook" }]), "one item rejected when
 assert(!enoughItems([{ count: "", name: "Game board" }]), "one uncounted item is rejected");
 
 const sw = read("sw.js");
-assert(/var VERSION = "2026\.11\.21\.178";/.test(sw), "service worker version");
+assert(/var VERSION = "2026\.11\.21\.179";/.test(sw), "service worker version");
 assert(sw.includes("./components.json"), "components.json is a shell file");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);

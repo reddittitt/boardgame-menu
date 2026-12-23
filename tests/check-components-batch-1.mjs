@@ -185,6 +185,12 @@ const laterAdded = [
   "parks-europe",
   "radlands",
   "square-one",
+  "bohnanza",
+  "moonrakers-titan-edition",
+  "rage",
+  "sky-team",
+  "spot-it",
+  "turing-machine"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -211,6 +217,10 @@ for (const slug of added) {
 }
 
 for (const slug of skipped) {
+  if (laterAdded.includes(slug)) {
+    check(slug + " later added", !!data[slug]);
+    continue;
+  }
   check(slug + " stays absent", !data[slug] && !previous[slug]);
 }
 
@@ -239,7 +249,7 @@ check("air-land-and-sea keeps named counted components", !!(als && als.items.som
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 153", sw.includes('var VERSION = "2026.11.21.178";'));
+check("version 153", sw.includes('var VERSION = "2026.11.21.179";'));
 check("no stale 152", !sw.includes("2026.11.21.152"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

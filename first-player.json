@@ -1499,6 +1499,12 @@
     "query": "least D Hazard goes first",
     "from": "index"
   },
+  "moonrakers-titan-edition": {
+    "text": "Everyone rolls the hazard dice, and whoever shows the fewest hazard faces opens as Mission Leader, with ties rolling again.",
+    "page": 14,
+    "query": "least D Hazard goes first",
+    "from": "index"
+  },
   "moonrollers": {
     "text": "The first player is the player who last won a game of Moonrakers (or is chosen randomly).",
     "page": 4,
@@ -1953,6 +1959,12 @@
     "text": "The player in the most colorful clothes is Start Player, or else pick at random, and takes the Dice Bag.",
     "page": 3,
     "query": "Choose the player wearing the most colorful",
+    "from": "index"
+  },
+  "sail": {
+    "text": "The side holding the Round Disc leads the opening trick of each round, and the winner of a trick leads the next one.",
+    "page": 2,
+    "query": "Round Disc on their",
     "from": "index"
   },
   "salem-1692": {

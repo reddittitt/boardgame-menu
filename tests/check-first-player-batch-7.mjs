@@ -561,16 +561,21 @@ for (const slug of added) {
     !copiedFromIndex(row.text, split, true));
 }
 
+const laterAddedFp = new Set(["moonrakers-titan-edition"]);
 for (const slug of skipped) {
+  if (laterAddedFp.has(slug)) {
+    check(slug + " later added", !!data[slug]);
+    continue;
+  }
   check(slug + " stays absent", !data[slug] && !previousBaseline[slug]);
 }
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 165", sw.includes('var VERSION = "2026.11.21.178";'));
+check("version 165", sw.includes('var VERSION = "2026.11.21.179";'));
 check("no stale 164", !sw.includes("2026.11.21.164"));
-check("rules version 165", rules.includes("v.178 (VERSION 2026.11.21.178)"));
+check("rules version 165", rules.includes("v.179 (VERSION 2026.11.21.179)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -586,7 +591,7 @@ const nowCatalog = catalogOf(html);
 const prevCatalog = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(nowCatalog.enrich.lairs) === JSON.stringify(prevCatalog.enrich.lairs));
 check("lairs owners untouched", JSON.stringify((nowCatalog.ownersByBggId || {})["404883"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["404883"]) && JSON.stringify((nowCatalog.ownersByBggId || {})["468508"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["468508"]));
-check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one"])));
+check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one","bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine"])));
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));
