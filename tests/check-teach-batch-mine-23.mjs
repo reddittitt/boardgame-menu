@@ -22,7 +22,7 @@ check("blank slate stays owned", !!blank && blank.mine === true);
 check("blank slate video url", video && video.url === "https://www.youtube.com/watch?v=om_O_8KAo2E");
 check("blank slate video title", video && video.title === "Blank Slate - How To Play");
 check("blank slate video channel", video && video.channel === "Watch It Played");
-check("blank slate still has no rulebook file", !blank.rulebook);
+check("blank slate rulebook indexed", !!(blank.rulebook && blank.rulebookSearchable === true));
 check("blank slate still scores 25", typeof blank.scoringSummary === "string" && blank.scoringSummary.includes("25"));
 check("blank slate still has no teach script", !blank.teachingScript);
 
@@ -37,7 +37,7 @@ check("mythic old first game kept", JSON.stringify(mythic.firstGameSetup).includ
 check("mythic names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(mistakes));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 121", sw.includes('var VERSION = "2026.11.21.175";'));
+check("version 121", sw.includes('var VERSION = "2026.11.21.176";'));
 check("no stale 120", !sw.includes("2026.11.21.120"));
 
 if (failures.length) {

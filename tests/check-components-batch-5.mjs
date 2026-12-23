@@ -230,7 +230,7 @@ check("otys does not treat per-player key rates or diagram side labels as compon
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.175";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.176";'));
 check("no stale 159", !sw.includes("2026.11.21.159"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

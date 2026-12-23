@@ -895,12 +895,18 @@ for (const slug of slugs) {
     assert(entry.picker.kinds.join() === "party,word", "blank slate kinds");
     assert(typeof entry.scoringSummary === "string" && entry.scoringSummary.includes("25") && entry.quickStart, "blank slate rules");
     assert(String(entry.cover || "").includes("__itemrep/") && String(entry.cover).startsWith("https://cf.geekdo-images.com/"), "blank slate cover");
-    assert(!entry.rulebook, "blank slate has no rulebook file");
+    assert(entry.rulebook && entry.rulebookSearchable === true, "blank slate rulebook indexed");
     continue;
   }
   if (onTheRoad) {
     assert(!!oldEntry && !!entry, "on the road enrich");
-    assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), "on the road changed");
+    const stripRoad = (row) => {
+      const copy = withoutSymbolFields(row);
+      delete copy.rulebookPublisher;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(stripRoad(entry)) === JSON.stringify(stripRoad(oldEntry)), "on the road changed");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "464675", "on the road row");
     assert(entry.year === "2026" && entry.players === "3–4" && entry.time === "15", "on the road facts");
     assert(entry.bggTime && entry.bggTime.min === 15 && entry.bggTime.max === 30, "on the road time");
@@ -1046,6 +1052,14 @@ for (const slug of slugs) {
       assert(entry.teachingScript, slug + " sourced rules");
       if (!collectionTeach.has(slug)) assert(entry.mine === true, slug + " mine");
     }
+    if (slug === "finspan") {
+      delete left.rulebook;
+      delete left.rulebookPublisher;
+      delete left.rulebookSearchable;
+      delete right.rulebook;
+      delete right.rulebookPublisher;
+      delete right.rulebookSearchable;
+    }
     assert(JSON.stringify(left) === JSON.stringify(right), slug + " changed more than expansions");
   } else if (radlandsMenu) {
     assert(entry.mine === true, "radlands mine");
@@ -1058,7 +1072,13 @@ for (const slug of slugs) {
       delete copy.expansions;
       return copy;
     };
-    assert(JSON.stringify(withoutSymbolFields(stripRow(current))) === JSON.stringify(withoutSymbolFields(stripRow(previous))), "radlands changed more than its menu row");
+    const stripRadlands = (row) => {
+      const copy = withoutSymbolFields(stripRow(row));
+      delete copy.rulebookPublisher;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(stripRadlands(current)) === JSON.stringify(stripRadlands(previous)), "radlands changed more than its menu row");
   } else if (tmntSourced) {
     assert(entry.year === "2025" && entry.players === "1–4" && entry.time === "20–40", "tmnt facts");
     assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 40, "tmnt bgg time");
@@ -1083,7 +1103,15 @@ for (const slug of slugs) {
       return copy;
     };
     if (slug === "so-clover") assert(entry.teachingScript && entry.quickStart, "so clover sourced rules");
-    assert(JSON.stringify(withoutSymbolFields(stripPicker(current))) === JSON.stringify(withoutSymbolFields(stripPicker(previous))), slug + " changed more than the picker");
+    const stripPickerIndex = (row) => {
+      const copy = withoutSymbolFields(stripPicker(row));
+      if (slug === "jibber-jabble") {
+        delete copy.rulebookPublisher;
+        delete copy.rulebookSearchable;
+      }
+      return copy;
+    };
+    assert(JSON.stringify(stripPickerIndex(current)) === JSON.stringify(stripPickerIndex(previous)), slug + " changed more than the picker");
   } else if (infamousStats) {
     const stripStats = (row) => {
       const copy = JSON.parse(JSON.stringify(row));
@@ -1099,7 +1127,13 @@ for (const slug of slugs) {
   } else if (slug === "square-one") {
     assert(entry.mine === true && entry.group === true && entry.bggId === "416232", "square one row");
     assert(!entry.rulesStatus && entry.quickStart && entry.endGameScoring && entry.teachingScript, "square one sourced rules");
-    assert(JSON.stringify(withoutSymbolFields(stripContent(current))) === JSON.stringify(withoutSymbolFields(stripContent(previous))), "square one changed more than rules content");
+    const stripSquare = (row) => {
+      const copy = withoutSymbolFields(stripContent(row));
+      delete copy.rulebookPublisher;
+      delete copy.rulebookSearchable;
+      return copy;
+    };
+    assert(JSON.stringify(stripSquare(current)) === JSON.stringify(stripSquare(previous)), "square one changed more than rules content");
   } else if (contentFill.has(slug)) {
     assert(entry.teachingScript, slug + " sourced rules");
     if (!collectionTeach.has(slug)) assert(entry.mine === true, slug + " mine");
@@ -1108,6 +1142,12 @@ for (const slug of slugs) {
     if (slug === "kingdomino-origins" || slug === "moonrakers-titan-edition" || slug === "fractured-sky") {
       delete leftContent.mine;
       delete rightContent.mine;
+    }
+    if (slug === "dutch-blitz") {
+      delete leftContent.rulebookPublisher;
+      delete leftContent.rulebookSearchable;
+      delete rightContent.rulebookPublisher;
+      delete rightContent.rulebookSearchable;
     }
     assert(JSON.stringify(leftContent) === JSON.stringify(rightContent), slug + " changed more than rules content");
   } else if (videoFill.has(slug)) {
@@ -1142,9 +1182,15 @@ for (const slug of slugs) {
   } else {
     const leftFields = withoutSymbolFields(current);
     const rightFields = withoutSymbolFields(previous);
-    if (slug === "parks-europe") {
+    if (slug === "parks-europe" || slug === "earth") {
       delete leftFields.mine;
       delete rightFields.mine;
+      delete leftFields.rulebook;
+      delete leftFields.rulebookPublisher;
+      delete leftFields.rulebookSearchable;
+      delete rightFields.rulebook;
+      delete rightFields.rulebookPublisher;
+      delete rightFields.rulebookSearchable;
     }
     const playerCountFill = new Set([
       "bus",
@@ -1251,9 +1297,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "174"].join(".");
-const currentVersion = ["2026", "11", "21", "175"].join(".");
-const currentEscaped = ["2026", "11", "21", "175"].join("\\.");
+const previousVersion = ["2026", "11", "21", "175"].join(".");
+const currentVersion = ["2026", "11", "21", "176"].join(".");
+const currentEscaped = ["2026", "11", "21", "176"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1273,9 +1319,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "174"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "175"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .175");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .176");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
