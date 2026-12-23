@@ -189,7 +189,7 @@ check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
 check("shakespeare kept its mistakes", Array.isArray(games.enrich.shakespeare.commonMistakes) && games.enrich.shakespeare.commonMistakes.length === 4);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 152", sw.includes('var VERSION = "2026.11.21.174";'));
+check("version 152", sw.includes('var VERSION = "2026.11.21.175";'));
 check("no stale 150", !sw.includes("2026.11.21.150"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
