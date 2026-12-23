@@ -132,6 +132,13 @@ const laterAdded = [
   "whale-riders",
   "word-on-the-street",
   "worlds-fair-1893",
+  "blank-slate",
+  "catan-on-the-road",
+  "dutch-blitz",
+  "jibber-jabble",
+  "parks-europe",
+  "radlands",
+  "square-one",
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -269,7 +276,7 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.176";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.177";'));
 check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

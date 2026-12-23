@@ -293,6 +293,12 @@
     "query": "determine a starting player by your favorite house rule",
     "from": "index"
   },
+  "blank-slate": {
+    "text": "The group chooses who will serve as the opening Selector.",
+    "page": 2,
+    "query": "act as Selector first",
+    "from": "index"
+  },
   "blokus": {
     "text": "Pick any player to take the opening turn, then continue clockwise.",
     "page": 1,
@@ -531,6 +537,12 @@
     "text": "The youngest person at the table opens the game and takes the first turn.",
     "page": 3,
     "query": "The youngest player starts the game",
+    "from": "index"
+  },
+  "catan-on-the-road": {
+    "text": "Whoever is dealt the settlement card naming them the starting player takes the opening turn.",
+    "page": 1,
+    "query": "goes first",
     "from": "index"
   },
   "caverna-the-cave-farmers": {
@@ -815,6 +827,18 @@
     "query": "Objective shows the First Player marker",
     "from": "index"
   },
+  "dutch-blitz": {
+    "text": "A chosen player, often the scorekeeper, calls the start and everyone plays together.",
+    "page": 1,
+    "query": "usually the scorekeeper",
+    "from": "index"
+  },
+  "earth": {
+    "text": "After everyone is ready, a starting player is chosen at random and receives both player tokens.",
+    "page": 2,
+    "query": "randomly choose a starting",
+    "from": "index"
+  },
   "el-grande": {
     "text": "The person who most recently traveled to Spain receives the First Player marker and opens the round.",
     "page": 3,
@@ -855,6 +879,12 @@
     "text": "Choose a starting player, that player chooses.",
     "page": 4,
     "query": "Choose a starting player, that player chooses",
+    "from": "index"
+  },
+  "finspan": {
+    "text": "The opening player is chosen at random and receives the first-player token.",
+    "page": 2,
+    "query": "Randomly select the first player",
     "from": "index"
   },
   "fire-tower": {
@@ -1197,6 +1227,12 @@
     "text": "One player is chosen at random to serve as Captain for the opening round.",
     "page": 5,
     "query": "Designate 1 player at random to be",
+    "from": "index"
+  },
+  "jibber-jabble": {
+    "text": "The table chooses someone to be the first Guesser.",
+    "page": 1,
+    "query": "first Guesser",
     "from": "index"
   },
   "joraku": {
@@ -1667,6 +1703,12 @@
     "query": "the player who most recently took a hike",
     "from": "index"
   },
+  "parks-europe": {
+    "text": "The player whose chalet token sits furthest along the track takes the first turn of the season.",
+    "page": 4,
+    "query": "will take the first turn",
+    "from": "index"
+  },
   "parks-second-edition": {
     "text": "The last visitor to a National Park receives the First Hiker Token; otherwise assign it randomly.",
     "page": 3,
@@ -1803,6 +1845,12 @@
     "text": "Players cut for the deal, the low card deals, and turns begin to the dealer’s left.",
     "page": 2,
     "query": "Cut for the deal. Low card deals first",
+    "from": "index"
+  },
+  "radlands": {
+    "text": "A water disc is flipped, and the water side decides who starts.",
+    "page": 9,
+    "query": "flip a water disc",
     "from": "index"
   },
   "rage": {
@@ -2199,6 +2247,12 @@
     "text": "The most suspicious-looking player deals the first round, starts the timer, and asks the opening question.",
     "page": 3,
     "query": "most suspicious-looking player is the dealer in the first round",
+    "from": "index"
+  },
+  "square-one": {
+    "text": "Player aids are shuffled, and whoever draws the aid with the First Player badge starts.",
+    "page": 4,
+    "query": "First Player badge",
     "from": "index"
   },
   "star-fluxx": {
