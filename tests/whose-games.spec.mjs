@@ -44,7 +44,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
   await page.locator('.collection-filter button[data-collection="mine"]').click();
   await waitForList(page);
   const myGames = leadingCount(await page.locator("#search-count").innerText());
-  expect(myGames).toBe(200);
+  expect(myGames).toBe(201);
 
   await page.locator('.collection-filter button[data-collection="all"]').click();
   await waitForList(page);
@@ -89,7 +89,7 @@ test("whose games is a union filter and stays off the game page", async ({ page 
 
   await page.getByRole("button", { name: "Zeek’s games", exact: true }).click();
   await waitForList(page);
-  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(200);
+  expect(leadingCount(await page.locator("#search-count").innerText())).toBe(201);
   await expect(card(page, "jibber-jabble")).toHaveCount(1);
   await expect(card(page, "just-one")).toHaveCount(1);
   await expect(card(page, "so-clover")).toHaveCount(1);

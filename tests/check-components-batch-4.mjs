@@ -269,7 +269,7 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.168";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.169";'));
 check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -278,7 +278,15 @@ check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
 check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
 check("lairs untouched in components", JSON.stringify(data.lairs) === JSON.stringify(previous.lairs));
-check("index.html untouched", fs.readFileSync(path.join(root, "index.html"), "utf8") === execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+const nowCatalog = catalogOf(html);
+const prevCatalog = catalogOf(previousHtml);
+check("lairs enrich untouched", JSON.stringify(nowCatalog.enrich.lairs) === JSON.stringify(prevCatalog.enrich.lairs));
+check("lairs owners untouched", JSON.stringify((nowCatalog.ownersByBggId || {})["404883"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["404883"]) && JSON.stringify((nowCatalog.ownersByBggId || {})["468508"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["468508"]));
 const firstPlayerNow = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
 const firstPlayerPrev = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
 check("pre-existing first-player entries unchanged", Object.keys(firstPlayerPrev).every((slug) => JSON.stringify(firstPlayerNow[slug]) === JSON.stringify(firstPlayerPrev[slug])));

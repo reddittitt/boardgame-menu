@@ -24,8 +24,8 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const OWNERS_HASH = "117051522ff39588d28b6df409f3ad9cab73f3b6bf04a59af4d80552f7e439ee";
-const RAW_OWNERS_HASH = "afc94ca1124cc3c57b341dc512c70e0055886bc15809676d10f8d61446c23186";
+const OWNERS_HASH = "07e6dbf159b4fd8eb747fde64be403a928d251883b163e8452d6099b04b3174d";
+const RAW_OWNERS_HASH = "ce3d79b32e2cc529ebd31f74f2afc85816fd58cd6d458200f6202dc2bd737c2a";
 
 function assert(cond, message) {
   if (!cond) failures.push(message);

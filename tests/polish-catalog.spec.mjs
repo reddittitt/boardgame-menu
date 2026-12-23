@@ -84,7 +84,7 @@ test("Unmatched Adventures TMNT keeps its catalog row and shows the IELLO rules"
   await expect(page.locator(".game-meta-bar")).toContainText("2025");
   await expect(page.locator(".game-meta-bar")).toContainText("1–4");
   await expect(page.locator(".game-meta-bar")).toContainText("20–40");
-  await expect(page.locator(".title-row .preordered-badge")).toHaveText("Preordered");
+  await expect(page.locator(".title-row .preordered-badge")).toHaveCount(0);
   await coverLoaded(page);
   await expect(page.locator("#teach-link")).toHaveCount(0);
   await expect(page.locator("#setup-chapter")).toContainText("Shredder");
@@ -113,9 +113,9 @@ test("Unmatched Adventures TMNT keeps its catalog row and shows the IELLO rules"
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(function () { document.documentElement.setAttribute("data-theme", "classic"); });
   await page.goto("/#/?q=Teenage%20Mutant%20Ninja%20Turtles");
-  const card = page.locator('[data-catalog-section="preordered"] a.card[href="/game/unmatched-adventures-teenage-mutant-ninja-turtles/"]');
+  const card = page.locator('a.card[href="/game/unmatched-adventures-teenage-mutant-ninja-turtles/"]');
   await expect(card).toBeVisible();
-  await expect(card.locator(".preordered-badge")).toHaveText("Preordered");
+  await expect(card.locator(".preordered-badge")).toHaveCount(0);
   await expect(card.locator(".sub")).toContainText("2025");
   await expect(card.locator(".sub")).toContainText("1–4");
   await expect(card.locator(".sub")).toContainText("20–40");

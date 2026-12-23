@@ -111,7 +111,8 @@ for (const slug of slugs) {
   const game = games.enrich[slug];
   check(slug + " exists", !!game);
   if (!game) continue;
-  check(slug + " stays a group game", game.group === true && game.mine !== true);
+  if (slug === "bohnanza") check(slug + " stays a group game Cody also owns", game.group === true && game.mine === true);
+  else check(slug + " stays a group game", game.group === true && game.mine !== true);
   check(slug + " stays searchable", game.rulebookSearchable === true);
   const script = game.teachingScript;
   const keys = script && typeof script === "object" ? Object.keys(script) : [];
@@ -171,7 +172,7 @@ check("times up scores points", JSON.stringify(games.enrich["times-up-title-reca
 check("el grande did not teach the short game as standard", !JSON.stringify(games.enrich["el-grande"].commonMistakes).includes("Short game"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 127", sw.includes('var VERSION = "2026.11.21.168";'));
+check("version 127", sw.includes('var VERSION = "2026.11.21.169";'));
 check("no stale 126", !sw.includes("2026.11.21.126"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 
