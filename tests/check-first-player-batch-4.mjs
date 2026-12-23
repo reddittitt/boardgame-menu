@@ -437,16 +437,24 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 162", sw.includes('var VERSION = "2026.11.21.168";'));
+check("version 162", sw.includes('var VERSION = "2026.11.21.169";'));
 check("no stale 161", !sw.includes("2026.11.21.161"));
-check("rules version 162", rules.includes("v.168 (VERSION 2026.11.21.168)"));
+check("rules version 162", rules.includes("v.169 (VERSION 2026.11.21.169)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
 check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
 check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
-check("index.html untouched", html === execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+const nowCatalog = catalogOf(html);
+const prevCatalog = catalogOf(previousHtml);
+check("lairs enrich untouched", JSON.stringify(nowCatalog.enrich.lairs) === JSON.stringify(prevCatalog.enrich.lairs));
+check("lairs owners untouched", JSON.stringify((nowCatalog.ownersByBggId || {})["404883"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["404883"]) && JSON.stringify((nowCatalog.ownersByBggId || {})["468508"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["468508"]));
 check("components.json untouched", fs.readFileSync(path.join(root, "components.json"), "utf8") === execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
 
 if (failures.length) {

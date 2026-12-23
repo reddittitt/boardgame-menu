@@ -98,7 +98,7 @@ check("paladins rounds", JSON.stringify(pal.remindersText).includes("7 rounds"))
 check("paladins old favour kept", JSON.stringify(pal.commonMistakes).includes("once per Round"));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 119", sw.includes('var VERSION = "2026.11.21.168";'));
+check("version 119", sw.includes('var VERSION = "2026.11.21.169";'));
 check("no stale 118", !sw.includes("2026.11.21.118"));
 
 if (failures.length) {
