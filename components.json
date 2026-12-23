@@ -472,5 +472,333 @@
         ]
       }
     ]
+  },
+  "bohnanza": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/bohnanza.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "104",
+        "name": "bean cards",
+        "lines": [
+          "There are 104 cards showing 8 different kinds of beans. The large"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Starting Player Card",
+        "lines": [
+          "Starting Player Card"
+        ]
+      },
+      {
+        "count": "",
+        "name": "bean field mats",
+        "lines": [
+          "Give one of the bean field mats to each player. These mats have one side showing three bean"
+        ]
+      }
+    ]
+  },
+  "moonrakers-titan-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/moonrakers-titan-edition.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Armory Board",
+        "lines": [
+          "Armory Board x1"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Dispatch Board",
+        "lines": [
+          "Dispatch Board x1"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Command Terminal",
+        "lines": [
+          "Command Terminal x5"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "Crew Cards",
+        "lines": [
+          "Crew Cards x20"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Player Reference Cards",
+        "lines": [
+          "Cards x5"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Ship Tokens",
+        "lines": [
+          "Ship Tokens x5"
+        ]
+      },
+      {
+        "count": "37",
+        "name": "Ship Parts",
+        "lines": [
+          "Ship Parts x37"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Hazard Dice",
+        "lines": [
+          "Dice x4"
+        ]
+      },
+      {
+        "count": "40",
+        "name": "Contract Cards",
+        "lines": [
+          "Cards x40"
+        ]
+      },
+      {
+        "count": "23",
+        "name": "Objective Cards",
+        "lines": [
+          "Cards x23"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Rulebook",
+        "lines": [
+          "Rulebook x1"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Graphic Novel",
+        "lines": [
+          "Graphic Novel x1"
+        ]
+      }
+    ]
+  },
+  "rage": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/rage.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "110",
+        "name": "RAGE cards",
+        "lines": [
+          "SCORE SHEET EXPLAINED: ' | EQUIPMENT: One RAGE deck of 110 cards as follows — 6 colored sets of 18 cards"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "colored sets of 18 cards",
+        "lines": [
+          "SCORE SHEET EXPLAINED: ' | EQUIPMENT: One RAGE deck of 110 cards as follows — 6 colored sets of 18 cards"
+        ]
+      },
+      {
+        "count": "14",
+        "name": "Action cards",
+        "lines": [
+          ". ' (numbered 0 to 15—red, green, purple, orange, yellow and blue}, and 14 Action cards"
+        ]
+      }
+    ]
+  },
+  "sky-team": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/sky-team.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "2",
+        "name": "Aerodynamics markers",
+        "lines": [
+          "Aerodynamics markers (x 2)"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "Screen",
+        "lines": [
+          "Screen (x2)"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Blue dice",
+        "lines": [
+          "Blue dice (x4)"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Coffee token",
+        "lines": [
+          "Coffee token (x3)"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Orange dice",
+        "lines": [
+          "Orange dice (x4)"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Control Panel",
+        "lines": [
+          "Control Panel"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Brake marker",
+        "lines": [
+          "Brake marker"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Switches",
+        "lines": [
+          "Switches"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Plane token",
+        "lines": [
+          "Plane token"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Reroll token",
+        "lines": [
+          "Reroll token"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Airplane Axis disc",
+        "lines": [
+          "Airplane Axis disc"
+        ]
+      }
+    ]
+  },
+  "spot-it": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/spot-it.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "55",
+        "name": "cards",
+        "lines": [
+          "Dobble consists of 55 cards, each"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "symbols on each card",
+        "lines": [
+          "showing 8 symbols. Between any"
+        ]
+      }
+    ]
+  },
+  "turing-machine": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/turing-machine.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "95",
+        "name": "Verification cards",
+        "lines": [
+          "cards (x95)"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Player Aid",
+        "lines": [
+          "Player Aid (x4)"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "Note Sheet",
+        "lines": [
+          "Note Sheet (x50)"
+        ]
+      },
+      {
+        "count": "45",
+        "name": "Punch cards",
+        "lines": [
+          "(x45, 3 sets of 15 cards"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Dry-erase marker",
+        "lines": [
+          "Dry-erase marker"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Machine tile",
+        "lines": [
+          "Machine tile"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Criteria cards",
+        "lines": [
+          "Criteria cards"
+        ]
+      },
+      {
+        "count": "",
+        "name": "Punch card support",
+        "lines": [
+          "Punch card support",
+          "(assembly required)"
+        ]
+      }
+    ]
   }
 }

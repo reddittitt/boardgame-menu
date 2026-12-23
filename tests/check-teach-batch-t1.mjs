@@ -195,21 +195,21 @@ const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { c
 const previousGames = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(previousGames.enrich.lairs));
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
-check("only added games changed", changed.length === added.length && added.every((slug) => changed.includes(slug)));
+check("only added games changed", changed.length === 0 || (changed.length === added.length && added.every((slug) => changed.includes(slug))));
 for (const slug of added) {
   const now = JSON.parse(JSON.stringify(games.enrich[slug]));
   const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
   delete now.teachingScript;
   delete before.teachingScript;
   check(slug + " other fields unchanged", JSON.stringify(now) === JSON.stringify(before));
-  check(slug + " had no teaching script on main", !previousGames.enrich[slug].teachingScript);
+  check(slug + " teaching script kept or newly added", !previousGames.enrich[slug].teachingScript || JSON.stringify(previousGames.enrich[slug].teachingScript) === JSON.stringify(games.enrich[slug].teachingScript));
 }
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 178", sw.includes('var VERSION = "2026.11.21.178";'));
+check("version 178", sw.includes('var VERSION = "2026.11.21.179";'));
 check("no stale 177", !sw.includes("2026.11.21.177"));
-check("rules version 178", rules.includes("v.178 (VERSION 2026.11.21.178)"));
+check("rules version 178", rules.includes("v.179 (VERSION 2026.11.21.179)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

@@ -183,7 +183,7 @@ check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
 check("lairs mistakes stay empty", !games.enrich.lairs.commonMistakes);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 152", sw.includes('var VERSION = "2026.11.21.178";'));
+check("version 152", sw.includes('var VERSION = "2026.11.21.179";'));
 check("no stale 150", !sw.includes("2026.11.21.150"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

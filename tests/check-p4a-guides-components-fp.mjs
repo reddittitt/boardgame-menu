@@ -1,0 +1,240 @@
+/* Batch P4-A: expansion guides, Cody component lists, and first-player rules.
+   Run: node tests/check-p4a-guides-components-fp.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const guideGames = [
+  "codenames",
+  "kingdomino",
+  "radlands",
+  "tend",
+  "fractured-sky",
+  "growing-grounds",
+  "unmatched-adventures-teenage-mutant-ninja-turtles",
+  "explorers-of-navoria",
+  "star-wars-villainous"
+];
+
+const componentAdded = [
+  "bohnanza",
+  "moonrakers-titan-edition",
+  "rage",
+  "sky-team",
+  "spot-it",
+  "turing-machine"
+];
+
+const componentSkipped = {
+  archduke: "rulebooks/index/archduke.json has no component list",
+  "azul-duel": "rulebooks/index/azul-duel.json has setup steps but no component list",
+  "hive-pocket": "rulebooks/index/hive-pocket.json has no component list",
+  "play-nine": "rulebooks/index/play-nine.json has no component list",
+  "shallow-regrets": "rulebooks/index/shallow-regrets.json COMPONENTS heading is unreadable",
+  oath: "rulebooks/index/oath.json has no component list",
+  unmatched: "rulebooks/index/unmatched.json has no component list"
+};
+
+const firstAdded = ["moonrakers-titan-edition", "sail"];
+
+const firstSkipped = {
+  "chronicles-of-crime": "fully cooperative; the indexed rules have no first-player rule",
+  graft: "players choose and reveal cards simultaneously; no first-player rule",
+  "hive-pocket": "play begins with one player placing a piece, but the index never says who starts",
+  ravine: "foraging is simultaneous and the game begins by drawing a Night card",
+  tend: "all players use the shared task deck simultaneously",
+  "time-to-panic": "turns move clockwise, but the index never says who takes the first turn",
+  "turing-machine": "players compose proposals and question Verifiers simultaneously",
+  "vinhos-deluxe-edition": "the indexed pages never say how the starting player order is chosen",
+  "welcome-to-the-moon": "each turn is simultaneous",
+  "7-wonders-second-edition": "cards are played simultaneously each Age",
+  "7-wonders-dice": "each player simultaneously takes one of three actions",
+  "burgle-bros": "rulebooks/index/burgle-bros.json is a German index, not the English edition",
+  cartographers: "players draw on their maps at the same time; no first-player rule",
+  "for-sale-autorama": "the index never says who opens the first Advisor auction",
+  inkling: "players arrange ink cards and guess during shared phases; no first-player rule",
+  "light-speed-arena": "players reveal spaceship tiles simultaneously",
+  "magic-maze-pocket": "heroes act simultaneously in real time",
+  "moon-colony-bloodbath": "players follow Progress-card instructions simultaneously",
+  "tag-team": "both players flip and resolve Fight cards simultaneously",
+  "duck-and-cover": "all players simultaneously move the card the Captain reads",
+  "spot-it": "the mini-games are simultaneous"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  const raw = (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "").trim()).filter(Boolean).join(" ");
+  const parts = [];
+  (page.lines || []).forEach((line) => {
+    let text = String(line || "").replace(/\u0007/g, "").trim();
+    if (!text) return;
+    if (parts.length && /[A-Za-z]-$/.test(parts[parts.length - 1]) && /^[a-z]/.test(text)) {
+      parts[parts.length - 1] = parts[parts.length - 1].slice(0, -1) + text;
+      return;
+    }
+    parts.push(text);
+  });
+  return (raw + " " + parts.join(" ")).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const file = path.join(root, "rulebooks/index", slug + ".json");
+  if (!fs.existsSync(file)) return [];
+  const dataIndex = JSON.parse(fs.readFileSync(file, "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  if (!fs.existsSync(path.join(root, "rulebooks/index", slug + ".json"))) return true;
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const guides = JSON.parse(fs.readFileSync(path.join(root, "expansion-guides.json"), "utf8"));
+const previousGuides = JSON.parse(execFileSync("git", ["show", "origin/main:expansion-guides.json"], { cwd: root, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 }));
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("pre-existing expansion guides unchanged", Object.keys(previousGuides).every((slug) => JSON.stringify(guides[slug]) === JSON.stringify(previousGuides[slug])));
+check("no unexpected new expansion guides", Object.keys(guides).every((slug) => previousGuides[slug] || guideGames.includes(slug)));
+check("lairs stays absent from expansion guides", !guides.lairs && !previousGuides.lairs);
+
+for (const slug of guideGames) {
+  const game = now.enrich[slug];
+  const page = guides[slug];
+  check(slug + " guide exists", !!page);
+  if (!page || !game) continue;
+  check(slug + " storedInBaseBox", page.storedInBaseBox === !!game.mine);
+  const names = (game.expansions || []).map((exp) => exp && exp.name).filter(Boolean);
+  check(slug + " covers every catalog expansion", names.every((name) => page.expansions && page.expansions[name]));
+  for (const name of names) {
+    const entry = page.expansions[name];
+    check(slug + " / " + name + " adds", typeof entry.adds === "string" && entry.adds.trim().length >= 40);
+    check(slug + " / " + name + " source", entry.source === "BoardGameGeek" || entry.source === "Rulebook");
+    check(slug + " / " + name + " sourceUrl", /^https:\/\//.test(entry.sourceUrl || ""));
+    ["firstPlay", "players", "combines"].forEach((key) => {
+      if (entry[key] == null) return;
+      check(slug + " / " + name + " " + key, typeof entry[key] === "string" && entry[key].trim().length >= 12);
+    });
+    const blob = JSON.stringify(entry);
+    check(slug + " / " + name + " no owner name", !/cody/i.test(blob));
+    check(slug + " / " + name + " no index jargon", !/\b(OCR|index)\b/i.test(blob));
+    check(slug + " / " + name + " paraphrases rulebook", paraphrases(slug, entry.adds) && paraphrases(slug, entry.firstPlay || "") && paraphrases(slug, entry.players || "") && paraphrases(slug, entry.combines || ""));
+  }
+}
+
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+check("lairs stays absent from components", !components.lairs && !previousComponents.lairs);
+
+for (const slug of componentAdded) {
+  const entry = components[slug];
+  check(slug + " component list exists", !!entry);
+  if (!entry) continue;
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  check(slug + " component page in index", !!page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  (entry.items || []).forEach((item, index) => {
+    check(slug + " item " + index + " name", !!(item && typeof item.name === "string" && item.name.trim()));
+    check(slug + " item " + index + " lines", !!(item && Array.isArray(item.lines) && item.lines.length > 0));
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", cited.has(line)));
+  });
+}
+
+for (const slug of Object.keys(componentSkipped)) {
+  check(slug + " component stays absent", !components[slug] && !previousComponents[slug]);
+}
+
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug)));
+check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
+check("lairs stays absent from first-player.json", !Object.prototype.hasOwnProperty.call(firstPlayer, "lairs"));
+
+for (const slug of firstAdded) {
+  const row = firstPlayer[slug];
+  check(slug + " first-player exists", !!row);
+  if (!row) continue;
+  check(slug + " first-player was missing before", !previousFirst[slug]);
+  check(slug + " first-player text", typeof row.text === "string" && row.text.trim().length > 10);
+  check(slug + " first-player query", typeof row.query === "string" && row.query.trim().length > 5);
+  check(slug + " first-player page", Number.isInteger(row.page) && row.page >= 1);
+  check(slug + " first-player from index", row.from === "index");
+  check(slug + " first-player not a win condition", !/\bfirst player to\b/i.test(row.text));
+  check(slug + " first-player one sentence", (row.text.match(/[.!?]/g) || []).length === 1 && /[.!?]$/.test(row.text.trim()));
+  check(slug + " first-player query on page", pageBlob(slug, row.page).includes(String(row.query).toLowerCase()));
+  check(slug + " first-player paraphrases", paraphrases(slug, row.text));
+  check(slug + " first-player has no index jargon", !/\b(OCR|index)\b/i.test(row.text));
+}
+
+for (const slug of Object.keys(firstSkipped)) {
+  check(slug + " first-player stays absent", !firstPlayer[slug] && !previousFirst[slug]);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 179", sw.includes('var VERSION = "2026.11.21.179";'));
+check("no stale 178", !sw.includes("2026.11.21.178"));
+check("rules version 179", rules.includes("v.179 (VERSION 2026.11.21.179)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("index.html otherwise unchanged", html === previousHtml);
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("p4a guides components first-player ok (" + guideGames.length + " guides, " + componentAdded.length + " components, " + firstAdded.length + " first-player)");
