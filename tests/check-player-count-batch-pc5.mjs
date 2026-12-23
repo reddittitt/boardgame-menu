@@ -1,0 +1,255 @@
+/* Player-count setup for Batch PC5: 45 multi-player group games,
+   sherlock-holmes-consulting-detective through the-networks-primetime.
+   Each added bullet is paraphrased from that game's own rulebooks/index/<slug>.json.
+   node tests/check-player-count-batch-pc5.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const added = [
+  "smash-up",
+  "smash-up-excellent-movies-dudes",
+  "smash-up-marvel",
+  "smash-up-munchkin",
+  "smash-up-pretty-pretty-smash-up",
+  "smash-up-the-obligatory-cthulhu-set",
+  "smash-up-what-were-we-thinking",
+  "smash-up-world-tour-culture-shock",
+  "sol-last-days-of-a-star",
+  "space-cadets-dice-duel",
+  "spirit-island",
+  "star-trek-catan",
+  "steam-park",
+  "stroganov",
+  "super-kawaii-pets",
+  "survive-escape-from-atlantis",
+  "tabannusi-builders-of-ur",
+  "take-5",
+  "tang-garden",
+  "teotihuacan-city-of-gods",
+  "terraforming-mars",
+  "thats-a-question",
+  "the-7th-citadel",
+  "the-7th-continent",
+  "the-castles-of-burgundy",
+  "the-chameleon",
+  "the-gallerist",
+  "the-grizzled",
+  "the-magnificent",
+  "the-networks-primetime",
+];
+
+const skipped = [
+  "sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases",
+  "silver-and-gold",
+  "skull",
+  "slingz",
+  "snailed-it",
+  "sorry-sliders",
+  "spyfall",
+  "star-fluxx",
+  "taboo",
+  "tainted-grail-the-fall-of-avalon",
+  "tapple",
+  "thats-not-a-hat-pop-culture",
+  "the-fuzzies",
+  "the-loop",
+  "the-lord-of-the-rings-the-card-game",
+];
+
+const target = [
+  "sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases",
+  "silver-and-gold",
+  "skull",
+  "slingz",
+  "smash-up",
+  "smash-up-excellent-movies-dudes",
+  "smash-up-marvel",
+  "smash-up-munchkin",
+  "smash-up-pretty-pretty-smash-up",
+  "smash-up-the-obligatory-cthulhu-set",
+  "smash-up-what-were-we-thinking",
+  "smash-up-world-tour-culture-shock",
+  "snailed-it",
+  "sol-last-days-of-a-star",
+  "sorry-sliders",
+  "space-cadets-dice-duel",
+  "spirit-island",
+  "spyfall",
+  "star-fluxx",
+  "star-trek-catan",
+  "steam-park",
+  "stroganov",
+  "super-kawaii-pets",
+  "survive-escape-from-atlantis",
+  "tabannusi-builders-of-ur",
+  "taboo",
+  "tainted-grail-the-fall-of-avalon",
+  "take-5",
+  "tang-garden",
+  "tapple",
+  "teotihuacan-city-of-gods",
+  "terraforming-mars",
+  "thats-a-question",
+  "thats-not-a-hat-pop-culture",
+  "the-7th-citadel",
+  "the-7th-continent",
+  "the-castles-of-burgundy",
+  "the-chameleon",
+  "the-fuzzies",
+  "the-gallerist",
+  "the-grizzled",
+  "the-loop",
+  "the-lord-of-the-rings-the-card-game",
+  "the-magnificent",
+  "the-networks-primetime",
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((p) => p.page === pageNum);
+  if (!page) return "";
+  return page.lines.map((line) => line.replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function walkBullets(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkBullets(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (typeof value.text === "string") out.push(value);
+    if (value.bullets) walkBullets(value.bullets, out);
+    Object.keys(value).forEach((key) => {
+      if (key === "bullets" || key === "text" || key === "lead" || key === "source" || key === "players") return;
+      if (value[key] && typeof value[key] === "object") walkBullets(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("batch covers the 45 target slugs", target.length === 45);
+check("added plus skipped equals the target list", added.length + skipped.length === target.length);
+check("added and skipped partition the target list", target.every((slug) => added.includes(slug) !== skipped.includes(slug)));
+
+for (const slug of added) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " exists", !!game);
+  if (!game) continue;
+  check(slug + " had no setupByPlayerCount before", !before.setupByPlayerCount);
+  check(slug + " playerCountSetup filled", game.playerCountSetup && typeof game.playerCountSetup.text === "string" && game.playerCountSetup.text.length > 10);
+  const counts = game.setupByPlayerCount;
+  check(slug + " setupByPlayerCount object", counts && typeof counts === "object" && !Array.isArray(counts) && Object.keys(counts).length > 0);
+  if (!counts) continue;
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  if (!fs.existsSync(indexPath)) continue;
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  const intro = game.playerCountSetup.text;
+  check(slug + " intro paraphrases",
+    !copiedFromIndex(intro, plain, false) &&
+    !copiedFromIndex(intro, split, false) &&
+    !copiedFromIndex(intro, plain, true) &&
+    !copiedFromIndex(intro, split, true));
+  for (const count of Object.keys(counts)) {
+    const block = counts[count];
+    const bullets = walkBullets(block);
+    check(slug + " " + count + " has bullets", bullets.length > 0);
+    for (const item of bullets) {
+      const source = item.source || {};
+      check(slug + " " + count + " query", typeof source.query === "string" && source.query.trim().length > 3);
+      check(slug + " " + count + " page", Number.isInteger(source.page) && source.page >= 1);
+      const blob = pageBlob(slug, source.page);
+      check(slug + " " + count + " query on page " + source.page, blob.includes(String(source.query).toLowerCase()));
+      check(slug + " " + count + " paraphrases",
+        !copiedFromIndex(item.text, plain, false) &&
+        !copiedFromIndex(item.text, split, false) &&
+        !copiedFromIndex(item.text, plain, true) &&
+        !copiedFromIndex(item.text, split, true));
+    }
+  }
+  const strippedNow = JSON.parse(JSON.stringify(game));
+  const strippedPrev = JSON.parse(JSON.stringify(before));
+  delete strippedNow.setupByPlayerCount;
+  delete strippedNow.playerCountSetup;
+  delete strippedPrev.setupByPlayerCount;
+  delete strippedPrev.playerCountSetup;
+  check(slug + " other fields unchanged", JSON.stringify(strippedNow) === JSON.stringify(strippedPrev));
+}
+
+for (const slug of skipped) {
+  check(slug + " setup unchanged", JSON.stringify((now.enrich[slug] || {}).setupByPlayerCount) === JSON.stringify((prev.enrich[slug] || {}).setupByPlayerCount));
+  check(slug + " playerCountSetup unchanged", JSON.stringify((now.enrich[slug] || {}).playerCountSetup) === JSON.stringify((prev.enrich[slug] || {}).playerCountSetup));
+}
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only added games changed", changed.every((slug) => added.includes(slug)) && added.every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 174", sw.includes('var VERSION = "2026.11.21.174";'));
+check("no stale 173", !sw.includes("2026.11.21.173"));
+check("rules version 174", rules.includes("v.174 (VERSION 2026.11.21.174)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+check("components.json untouched", fs.readFileSync(path.join(root, "components.json"), "utf8") === execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+check("first-player.json untouched", fs.readFileSync(path.join(root, "first-player.json"), "utf8") === execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("player count batch pc5 ok (" + added.length + " added, " + skipped.length + " skipped)");

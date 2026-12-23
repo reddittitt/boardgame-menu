@@ -237,6 +237,15 @@ const laterAdded = [
   "race-for-the-galaxy", "raiders-of-scythia", "ready-set-bet", "red7",
   "robinson-crusoe-adventures-on-the-cursed-island", "rolling-america", "rush-m-d",
   "sabika", "salem-1692", "scythe", "shadows-over-camelot", "shake-that-city", "shakespeare",
+  "smash-up", "smash-up-excellent-movies-dudes", "smash-up-marvel", "smash-up-munchkin",
+  "smash-up-pretty-pretty-smash-up", "smash-up-the-obligatory-cthulhu-set",
+  "smash-up-what-were-we-thinking", "smash-up-world-tour-culture-shock",
+  "sol-last-days-of-a-star", "space-cadets-dice-duel", "spirit-island", "star-trek-catan",
+  "steam-park", "stroganov", "super-kawaii-pets", "survive-escape-from-atlantis",
+  "tabannusi-builders-of-ur", "take-5", "tang-garden", "teotihuacan-city-of-gods",
+  "terraforming-mars", "thats-a-question", "the-7th-citadel", "the-7th-continent",
+  "the-castles-of-burgundy", "the-chameleon", "the-gallerist", "the-grizzled",
+  "the-magnificent", "the-networks-primetime",
 ];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("pc3 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
@@ -245,9 +254,9 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 172", sw.includes('var VERSION = "2026.11.21.173";'));
+check("version 172", sw.includes('var VERSION = "2026.11.21.174";'));
 check("no stale 171", !sw.includes("2026.11.21.171"));
-check("rules version 172", rules.includes("v.173 (VERSION 2026.11.21.173)"));
+check("rules version 172", rules.includes("v.174 (VERSION 2026.11.21.174)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

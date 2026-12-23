@@ -37,7 +37,7 @@ check("mythic old first game kept", JSON.stringify(mythic.firstGameSetup).includ
 check("mythic names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(mistakes));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 121", sw.includes('var VERSION = "2026.11.21.173";'));
+check("version 121", sw.includes('var VERSION = "2026.11.21.174";'));
 check("no stale 120", !sw.includes("2026.11.21.120"));
 
 if (failures.length) {
