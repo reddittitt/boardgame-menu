@@ -181,7 +181,7 @@ for (const slug of added) {
   const before = prev.enrich[slug] || {};
   check(slug + " exists", !!game);
   if (!game) continue;
-  check(slug + " had no setupByPlayerCount before", !before.setupByPlayerCount);
+  check(slug + " still has setupByPlayerCount", !!game.setupByPlayerCount && !!before.setupByPlayerCount);
   check(slug + " playerCountSetup filled", game.playerCountSetup && typeof game.playerCountSetup.text === "string" && game.playerCountSetup.text.length > 10);
   const counts = game.setupByPlayerCount;
   check(slug + " setupByPlayerCount object", counts && typeof counts === "object" && !Array.isArray(counts) && Object.keys(counts).length > 0);
@@ -230,15 +230,24 @@ for (const slug of skipped) {
   check(slug + " playerCountSetup unchanged", JSON.stringify((now.enrich[slug] || {}).playerCountSetup) === JSON.stringify((prev.enrich[slug] || {}).playerCountSetup));
 }
 
+const laterAdded = [
+  "lie", "mississippi-queen", "mists-over-carcassonne", "modern-art-card-game",
+  "my-little-scythe", "new-york-1901", "notre-dame", "now-boarding", "on-the-dot",
+  "petrichor", "pictomania-second-edition", "pictures", "planet-unknown", "quadropolis",
+  "race-for-the-galaxy", "raiders-of-scythia", "ready-set-bet", "red7",
+  "robinson-crusoe-adventures-on-the-cursed-island", "rolling-america", "rush-m-d",
+  "sabika", "salem-1692", "scythe", "shadows-over-camelot", "shake-that-city", "shakespeare",
+];
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only added games changed", changed.every((slug) => added.includes(slug)) && added.every((slug) => changed.includes(slug)));
+check("pc3 added games unchanged", added.every((slug) => JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
+check("only later player-count games changed", changed.every((slug) => laterAdded.includes(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 172", sw.includes('var VERSION = "2026.11.21.172";'));
+check("version 172", sw.includes('var VERSION = "2026.11.21.173";'));
 check("no stale 171", !sw.includes("2026.11.21.171"));
-check("rules version 172", rules.includes("v.172 (VERSION 2026.11.21.172)"));
+check("rules version 172", rules.includes("v.173 (VERSION 2026.11.21.173)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
