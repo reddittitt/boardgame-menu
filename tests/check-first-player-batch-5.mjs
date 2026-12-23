@@ -10,6 +10,18 @@ import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
+
+function e1JsonUnchanged(file, allowed) {
+  const now = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+  const prev = JSON.parse(execFileSync("git", ["show", "origin/main:" + file], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+  const keys = new Set([...Object.keys(now), ...Object.keys(prev)]);
+  for (const slug of keys) {
+    if (allowed.has(slug)) continue;
+    if (JSON.stringify(now[slug]) !== JSON.stringify(prev[slug])) return false;
+  }
+  return Object.keys(now).every((slug) => prev[slug] || allowed.has(slug));
+}
+
 function check(name, ok) {
   if (!ok) failures.push(name);
   console.log((ok ? "ok " : "FAIL ") + name);
@@ -477,9 +489,9 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 163", sw.includes('var VERSION = "2026.11.21.176";'));
+check("version 163", sw.includes('var VERSION = "2026.11.21.177";'));
 check("no stale 162", !sw.includes("2026.11.21.162"));
-check("rules version 163", rules.includes("v.176 (VERSION 2026.11.21.176)"));
+check("rules version 163", rules.includes("v.177 (VERSION 2026.11.21.177)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -495,7 +507,7 @@ const nowCatalog = catalogOf(html);
 const prevCatalog = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(nowCatalog.enrich.lairs) === JSON.stringify(prevCatalog.enrich.lairs));
 check("lairs owners untouched", JSON.stringify((nowCatalog.ownersByBggId || {})["404883"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["404883"]) && JSON.stringify((nowCatalog.ownersByBggId || {})["468508"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["468508"]));
-check("components.json untouched", fs.readFileSync(path.join(root, "components.json"), "utf8") === execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one"])));
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));

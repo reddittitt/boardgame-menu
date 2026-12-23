@@ -1,0 +1,267 @@
+/* Collection-First Enrichment Batch E1.
+   Adds rulebook-sourced player-count setup, component lists, and first-player
+   rules for the nine newly indexed mine:true games.
+   node tests/check-enrichment-batch-e1.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const target = [
+  "blank-slate",
+  "catan-on-the-road",
+  "dutch-blitz",
+  "earth",
+  "finspan",
+  "jibber-jabble",
+  "parks-europe",
+  "radlands",
+  "square-one"
+];
+
+const playerCountAdded = [
+  "catan-on-the-road",
+  "dutch-blitz",
+  "earth",
+  "parks-europe"
+];
+
+const playerCountSkipped = [
+  "blank-slate",
+  "finspan",
+  "jibber-jabble",
+  "radlands",
+  "square-one"
+];
+
+const componentsAdded = [
+  "blank-slate",
+  "catan-on-the-road",
+  "dutch-blitz",
+  "jibber-jabble",
+  "parks-europe",
+  "radlands",
+  "square-one"
+];
+
+const componentsSkipped = [
+  "earth",
+  "finspan"
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((p) => p.page === pageNum);
+  if (!page) return "";
+  const raw = (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "").trim()).filter(Boolean).join(" ");
+  const parts = [];
+  (page.lines || []).forEach((line) => {
+    let text = String(line || "").replace(/\u0007/g, "").trim();
+    if (!text) return;
+    if (parts.length && /[A-Za-z]-$/.test(parts[parts.length - 1]) && /^[a-z]/.test(text)) {
+      parts[parts.length - 1] = parts[parts.length - 1].slice(0, -1) + text;
+      return;
+    }
+    parts.push(text);
+  });
+  return (raw + " " + parts.join(" ")).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+function walkBullets(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkBullets(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (typeof value.text === "string") out.push(value);
+    if (value.bullets) walkBullets(value.bullets, out);
+    Object.keys(value).forEach((key) => {
+      if (key === "bullets" || key === "text" || key === "lead" || key === "source" || key === "players" || key === "details") return;
+      if (value[key] && typeof value[key] === "object") walkBullets(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "players" || key === "query" || key === "page" || key === "from" || key === "origin") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("batch covers the 9 target slugs", target.length === 9);
+check("player-count added plus skipped equals the target list", playerCountAdded.length + playerCountSkipped.length === target.length);
+check("player-count added and skipped partition the target list", target.every((slug) => playerCountAdded.includes(slug) !== playerCountSkipped.includes(slug)));
+check("component added plus skipped equals the target list", componentsAdded.length + componentsSkipped.length === target.length);
+
+for (const slug of target) {
+  check(slug + " stays owned", !!(now.enrich[slug] && now.enrich[slug].mine === true));
+  check(slug + " has an index", fs.existsSync(path.join(root, "rulebooks/index", slug + ".json")));
+}
+
+for (const slug of playerCountAdded) {
+  const game = now.enrich[slug];
+  check(slug + " playerCountSetup filled", !!game.playerCountSetup);
+  const counts = game.setupByPlayerCount;
+  check(slug + " setupByPlayerCount object", counts && typeof counts === "object" && Object.keys(counts).length > 0);
+  if (!counts) continue;
+  const introTexts = userFacingText(game.playerCountSetup);
+  check(slug + " intro paraphrases", introTexts.every((text) => paraphrases(slug, text)));
+  check(slug + " intro has no index jargon", introTexts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  for (const count of Object.keys(counts)) {
+    const bullets = walkBullets(counts[count]);
+    check(slug + " " + count + " has bullets", bullets.length > 0);
+    for (const item of bullets) {
+      const source = item.source || {};
+      check(slug + " " + count + " query", typeof source.query === "string" && source.query.trim().length > 3);
+      check(slug + " " + count + " page", Number.isInteger(source.page) && source.page >= 1);
+      const blob = pageBlob(slug, source.page);
+      check(slug + " " + count + " query on page " + source.page, blob.includes(String(source.query).toLowerCase()));
+      check(slug + " " + count + " paraphrases", paraphrases(slug, item.text) && (!item.details || paraphrases(slug, item.details)));
+      check(slug + " " + count + " has no index jargon", !/\b(OCR|index)\b/i.test(String(item.text || "") + " " + String(item.details || "")));
+    }
+  }
+}
+
+for (const slug of playerCountSkipped) {
+  check(slug + " setup unchanged", JSON.stringify((now.enrich[slug] || {}).setupByPlayerCount) === JSON.stringify((prev.enrich[slug] || {}).setupByPlayerCount));
+  check(slug + " playerCountSetup unchanged", JSON.stringify((now.enrich[slug] || {}).playerCountSetup) === JSON.stringify((prev.enrich[slug] || {}).playerCountSetup));
+}
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only player-count games changed in the catalog", changed.every((slug) => playerCountAdded.includes(slug)) && playerCountAdded.every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+
+const previousComponentKeys = Object.keys(previousComponents);
+check("pre-existing component keys unchanged", previousComponentKeys.every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentsAdded.includes(slug)));
+
+for (const slug of componentsAdded) {
+  const entry = components[slug];
+  check(slug + " component list exists", !!entry);
+  if (!entry) continue;
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  check(slug + " component page in index", !!page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  (entry.items || []).forEach((item, index) => {
+    check(slug + " item " + index + " name", !!(item && typeof item.name === "string" && item.name.trim()));
+    check(slug + " item " + index + " lines", !!(item && Array.isArray(item.lines) && item.lines.length > 0));
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", cited.has(line)));
+  });
+}
+
+for (const slug of componentsSkipped) {
+  check(slug + " existing component list kept", JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug]));
+}
+
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
+check("lairs stays absent from first-player.json", !Object.prototype.hasOwnProperty.call(firstPlayer, "lairs"));
+
+for (const slug of target) {
+  const row = firstPlayer[slug];
+  check(slug + " first-player exists", !!row);
+  if (!row) continue;
+  check(slug + " first-player was missing before", !previousFirst[slug]);
+  check(slug + " first-player text", typeof row.text === "string" && row.text.trim().length > 10);
+  check(slug + " first-player query", typeof row.query === "string" && row.query.trim().length > 5);
+  check(slug + " first-player page", Number.isInteger(row.page) && row.page >= 1);
+  check(slug + " first-player from index", row.from === "index");
+  check(slug + " first-player not a win condition", !/\bfirst player to\b/i.test(row.text));
+  check(slug + " first-player one sentence", (row.text.match(/[.!?]/g) || []).length === 1 && /[.!?]$/.test(row.text.trim()));
+  check(slug + " first-player query on page", pageBlob(slug, row.page).includes(String(row.query).toLowerCase()));
+  check(slug + " first-player paraphrases", paraphrases(slug, row.text));
+  check(slug + " first-player has no index jargon", !/\b(OCR|index)\b/i.test(row.text));
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 177", sw.includes('var VERSION = "2026.11.21.177";'));
+check("no stale 176", !sw.includes("2026.11.21.176"));
+check("rules version 177", rules.includes("v.177 (VERSION 2026.11.21.177)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("enrichment batch e1 ok (" + target.length + " games)");

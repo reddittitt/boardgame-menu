@@ -904,6 +904,8 @@ for (const slug of slugs) {
       const copy = withoutSymbolFields(row);
       delete copy.rulebookPublisher;
       delete copy.rulebookSearchable;
+      delete copy.playerCountSetup;
+      delete copy.setupByPlayerCount;
       return copy;
     };
     assert(JSON.stringify(stripRoad(entry)) === JSON.stringify(stripRoad(oldEntry)), "on the road changed");
@@ -1275,6 +1277,10 @@ for (const slug of slugs) {
       "western-legends",
       "wild-space",
       "windmill-valley",
+      "catan-on-the-road",
+      "dutch-blitz",
+      "earth",
+      "parks-europe",
     ]);
     if (playerCountFill.has(slug)) {
       delete leftFields.setupByPlayerCount;
@@ -1297,9 +1303,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "175"].join(".");
-const currentVersion = ["2026", "11", "21", "176"].join(".");
-const currentEscaped = ["2026", "11", "21", "176"].join("\\.");
+const previousVersion = ["2026", "11", "21", "176"].join(".");
+const currentVersion = ["2026", "11", "21", "177"].join(".");
+const currentEscaped = ["2026", "11", "21", "177"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1319,9 +1325,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "175"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "176"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .176");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .177");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
