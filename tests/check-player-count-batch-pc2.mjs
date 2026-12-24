@@ -297,16 +297,16 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 171", sw.includes('var VERSION = "2026.11.21.183";'));
+check("version 171", sw.includes('var VERSION = "2026.11.21.184";'));
 check("no stale 170", !sw.includes("2026.11.21.170"));
-check("rules version 171", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+check("rules version 171", rules.includes("v.184 (VERSION 2026.11.21.184)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
 check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
 check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
-check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one","bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine"])));
+check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one","bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine","1754-conquest-the-french-and-indian-war","arboretum","brass-pittsburgh","deadwood-1876","fugitive","horrified-american-monsters","hue","itchy-feet-the-travel-game","lie"])));
 check("first-player.json untouched", e1JsonUnchanged("first-player.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","earth","finspan","jibber-jabble","parks-europe","radlands","square-one","moonrakers-titan-edition","sail"])));
 
 if (failures.length) {

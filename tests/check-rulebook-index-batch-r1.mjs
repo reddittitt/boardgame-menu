@@ -87,8 +87,8 @@ check("working tree adds no pdf", !fs.readdirSync(path.join(root, "rulebooks")).
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 176", sw.includes('var VERSION = "2026.11.21.183";'));
-check("rules version 176", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+check("version 176", sw.includes('var VERSION = "2026.11.21.184";'));
+check("rules version 176", rules.includes("v.184 (VERSION 2026.11.21.184)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

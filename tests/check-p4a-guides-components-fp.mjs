@@ -30,7 +30,16 @@ const componentAdded = [
   "rage",
   "sky-team",
   "spot-it",
-  "turing-machine"
+  "turing-machine",
+  "1754-conquest-the-french-and-indian-war",
+  "arboretum",
+  "brass-pittsburgh",
+  "deadwood-1876",
+  "fugitive",
+  "horrified-american-monsters",
+  "hue",
+  "itchy-feet-the-travel-game",
+  "lie"
 ];
 
 const componentSkipped = {
@@ -221,9 +230,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.183";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.184";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+check("rules version 179", rules.includes("v.184 (VERSION 2026.11.21.184)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
