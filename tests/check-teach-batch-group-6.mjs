@@ -95,7 +95,7 @@ check("jungle one hand", JSON.stringify(jungle.remindersText).includes("one hand
 check("jungle old teach kept", !!jungle.teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 123", sw.includes('var VERSION = "2026.11.21.180";'));
+check("version 123", sw.includes('var VERSION = "2026.11.21.181";'));
 check("no stale 122", !sw.includes("2026.11.21.122"));
 
 if (failures.length) {

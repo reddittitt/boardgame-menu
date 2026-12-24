@@ -643,9 +643,9 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 167", sw.includes('var VERSION = "2026.11.21.180";'));
+check("version 167", sw.includes('var VERSION = "2026.11.21.181";'));
 check("no stale 166", !sw.includes("2026.11.21.166"));
-check("rules version 167", rules.includes("v.180 (VERSION 2026.11.21.180)"));
+check("rules version 167", rules.includes("v.181 (VERSION 2026.11.21.181)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

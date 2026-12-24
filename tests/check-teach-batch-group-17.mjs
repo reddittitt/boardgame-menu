@@ -208,7 +208,7 @@ check("stormy flight kept its mistakes", Array.isArray(games.enrich["exit-the-ga
 check("on tour now has a teaching script", !!games.enrich["on-tour"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 145", sw.includes('var VERSION = "2026.11.21.180";'));
+check("version 145", sw.includes('var VERSION = "2026.11.21.181";'));
 check("no stale 144", !sw.includes("2026.11.21.144"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

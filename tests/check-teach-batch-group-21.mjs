@@ -211,7 +211,7 @@ check("crokinole now has a teaching script", !!games.enrich.crokinole.teachingSc
 check("dixit journey stays unfilled because its rulebook is truncated", !games.enrich["dixit-journey"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.180";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.181";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
