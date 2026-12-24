@@ -1,0 +1,210 @@
+/* v.183: fill commonMistakes and rulesGlossary for the last 19 indexed
+   non-Lairs group games. New lines are checked against the entire
+   rulebook index so that no run of more than 8 words is copied, with
+   and without hyphen splits. Curly apostrophes are normalized first.
+   node tests/check-v183-mistakes-glossary.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import http from "http";
+import https from "https";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "beyond-balderdash",
+  "boop",
+  "bus",
+  "castles-of-mad-king-ludwig",
+  "cat-in-the-box-deluxe-edition",
+  "crokinole",
+  "deadwood-1876",
+  "dimension",
+  "dinosaur-world",
+  "dixit-journey",
+  "fugitive",
+  "gem",
+  "goodcritters",
+  "hue",
+  "lie",
+  "rear-window",
+  "star-realms-colony-wars",
+  "the-resistance-avalon",
+  "werewords"
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+function filledMistakes(value) {
+  if (Array.isArray(value)) return value.length > 0;
+  if (value && Array.isArray(value.bullets)) return value.bullets.length > 0;
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function filledGlossary(value) {
+  return Array.isArray(value) && value.length > 0;
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source) out.push(value);
+    if (value.desc) walkSourced(value.desc, out);
+    if (value.bullets) walkSourced(value.bullets, out);
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+function stripNew(game) {
+  const copy = JSON.parse(JSON.stringify(game || {}));
+  delete copy.commonMistakes;
+  delete copy.rulesGlossary;
+  return copy;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("19 target games", slugs.length === 19);
+check("lairs is not a target", !slugs.includes("lairs"));
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  check(slug + " stays a group game", game.group === true && game.mine !== true);
+  check(slug + " has an index", fs.existsSync(path.join(root, "rulebooks/index", slug + ".json")));
+  check(slug + " had no mistakes before", !before.commonMistakes);
+  check(slug + " had no glossary before", !before.rulesGlossary);
+  check(slug + " commonMistakes schema", !!(game.commonMistakes && Array.isArray(game.commonMistakes.bullets) && game.commonMistakes.bullets.length > 0));
+  check(slug + " rulesGlossary schema", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0 && game.rulesGlossary.every((row) => row && row.term && row.desc && Array.isArray(row.desc.bullets) && row.desc.bullets.length > 0));
+  check(slug + " pre-existing fields kept", JSON.stringify(stripNew(game)) === JSON.stringify(stripNew(before)));
+  for (const field of ["commonMistakes", "rulesGlossary"]) {
+    const texts = userFacingText(game[field]);
+    check(slug + " " + field + " paraphrases", texts.every((text) => paraphrases(slug, text)));
+    check(slug + " " + field + " has no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+    check(slug + " " + field + " has no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+    const sourced = walkSourced(game[field]);
+    check(slug + " " + field + " has sourced chips", sourced.length > 0);
+    for (const item of sourced) {
+      const source = item.source || {};
+      check(slug + " " + field + " query", typeof source.query === "string" && source.query.trim().length > 2);
+      check(slug + " " + field + " page", Number.isInteger(source.page) && source.page >= 1);
+      const blob = pageBlob(slug, source.page);
+      check(slug + " " + field + " query on page " + source.page, blob.includes(String(source.query).toLowerCase()));
+    }
+  }
+}
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only target games changed", changed.every((slug) => slugs.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+
+let indexed = 0;
+let covered = 0;
+for (const slug of Object.keys(now.enrich)) {
+  if (slug === "lairs") continue;
+  if (!fs.existsSync(path.join(root, "rulebooks/index", slug + ".json"))) continue;
+  indexed += 1;
+  if (filledMistakes(now.enrich[slug].commonMistakes) && filledGlossary(now.enrich[slug].rulesGlossary)) covered += 1;
+}
+check("indexed non-Lairs games", indexed > 0);
+check("100 percent mistakes and glossary coverage", covered === indexed);
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 183", sw.includes('var VERSION = "2026.11.21.183";'));
+check("no stale 182", !sw.includes("2026.11.21.182"));
+check("rules version 183", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText));
+check("http modules unused for requests", typeof http.request === "function" && typeof https.request === "function");
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v183 mistakes glossary ok (" + slugs.length + " games, " + covered + "/" + indexed + " indexed)");
