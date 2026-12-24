@@ -800,5 +800,416 @@
         ]
       }
     ]
+  },
+  "1754-conquest-the-french-and-indian-war": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/1754-conquest-the-french-and-indian-war.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "12",
+        "name": "Yellow Faction Cards",
+        "lines": [
+          "12 Yellow Faction Cards"
+        ]
+      },
+      {
+        "count": "45",
+        "name": "Yellow Canadiens Unit Cubes",
+        "lines": [
+          "45 Yellow Canadiens Unit Cubes"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Yellow Canadiens Battle Dice",
+        "lines": [
+          "3 Yellow Canadiens Battle Dice"
+        ]
+      },
+      {
+        "count": "12",
+        "name": "White Faction Cards",
+        "lines": [
+          "12 White Faction Cards"
+        ]
+      },
+      {
+        "count": "45",
+        "name": "White Colonials Unit Cubes",
+        "lines": [
+          "45 White Colonials Unit Cubes"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "White Colonials Battle Dice",
+        "lines": [
+          "3 White Colonials Battle Dice"
+        ]
+      },
+      {
+        "count": "40",
+        "name": "green Native Units",
+        "lines": [
+          "sides. Place the 40 green Native Units and the"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "green Native Battle Dice",
+        "lines": [
+          "2 green Native Battle Dice next to the map"
+        ]
+      }
+    ]
+  },
+  "arboretum": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/arboretum.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "80",
+        "name": "cards",
+        "lines": [
+          "This game is composed of 80 cards in 10 different colors,"
+        ]
+      }
+    ]
+  },
+  "brass-pittsburgh": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/brass-pittsburgh.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "4",
+        "name": "Player Boards",
+        "lines": [
+          "| video tutorials on how to play: F 4 x Player Boards |"
+        ]
+      },
+      {
+        "count": "144",
+        "name": "Industry tiles",
+        "lines": [
+          "144 x Industry tiles (36 per colour) 12 x Whiskey Tokens —_ — —— —"
+        ]
+      },
+      {
+        "count": "12",
+        "name": "Whiskey Tokens",
+        "lines": [
+          "144 x Industry tiles (36 per colour) 12 x Whiskey Tokens —_ — —— —"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "Quality Rewards Tiles",
+        "lines": [
+          "6 x Quality Rewards Tiles i"
+        ]
+      }
+    ]
+  },
+  "deadwood-1876": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/deadwood-1876.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "3",
+        "name": "WOODEN PLATFORMS",
+        "lines": [
+          "‘ 3 WOODEN PLATFORMS 9 WOODEN STAR PAWNS 2. Each player chooses a character card. Place matching stars"
+        ]
+      },
+      {
+        "count": "9",
+        "name": "WOODEN STAR PAWNS",
+        "lines": [
+          "‘ 3 WOODEN PLATFORMS 9 WOODEN STAR PAWNS 2. Each player chooses a character card. Place matching stars"
+        ]
+      },
+      {
+        "count": "",
+        "name": "CHARACTER CARDS",
+        "lines": [
+          "q CHARACTER CARDS LINEN BAG remaining Deadwood cards face down in a deck in the center"
+        ]
+      },
+      {
+        "count": "",
+        "name": "LINEN BAG",
+        "lines": [
+          "q CHARACTER CARDS LINEN BAG remaining Deadwood cards face down in a deck in the center"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "DEADWOOD CARDS",
+        "lines": [
+          "50 DEADWOOD CARDS games), Deal two Safes, face down, to each player. Place any"
+        ]
+      }
+    ]
+  },
+  "fugitive": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/fugitive.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "43",
+        "name": "Hideout cards",
+        "lines": [
+          "The main deck is composed of 43 Hideout cards,"
+        ]
+      }
+    ]
+  },
+  "horrified-american-monsters": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/horrified-american-monsters.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Frenzy Marker",
+        "lines": [
+          "1 Frenzy Marker"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Terror Marker",
+        "lines": [
+          "1 Terror Marker"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Eye of the Mothman",
+        "lines": [
+          "1 Eye of the Mothman"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "Violins",
+        "lines": [
+          "7 Violins"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Item Bag",
+        "lines": [
+          "1 Item Bag"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Trap Tokens",
+        "lines": [
+          "4 Trap Tokens"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Footprints",
+        "lines": [
+          "4 Footprints"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Reference Cards",
+        "lines": [
+          "5 Reference Cards"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Photo Tokens",
+        "lines": [
+          "5 Photo Tokens"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Dice",
+        "lines": [
+          "3 Dice"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "Death Marks",
+        "lines": [
+          "8 Death Marks"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "High School Overlay",
+        "lines": [
+          "1 High School Overlay"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Trail Tokens",
+        "lines": [
+          "5 Trail Tokens"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Monster Cards",
+        "lines": [
+          "30 Monster Cards"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Abandoned Mine Overlay",
+        "lines": [
+          "1 Abandoned Mine",
+          "Overlay"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Farm Overlay",
+        "lines": [
+          "1 Farm Overlay"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "Perk Cards",
+        "lines": [
+          "20 Perk Cards"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "Clue Tokens",
+        "lines": [
+          "7 Clue Tokens"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "City Hall Overlay",
+        "lines": [
+          "1 City Hall Overlay"
+        ]
+      },
+      {
+        "count": "45",
+        "name": "Monster Tokens",
+        "lines": [
+          "45 Monster Tokens"
+        ]
+      }
+    ]
+  },
+  "hue": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/hue.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "30",
+        "name": "Cards",
+        "lines": [
+          "30 Cards: During the game, players may switch their Score Card since this"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "Standard Cards",
+        "lines": [
+          "20 Standard Cards 5 Starting Cards 5 Poison Cards information is secret and isn’t determined until they have a single card"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Starting Cards",
+        "lines": [
+          "20 Standard Cards 5 Starting Cards 5 Poison Cards information is secret and isn’t determined until they have a single card"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Poison Cards",
+        "lines": [
+          "20 Standard Cards 5 Starting Cards 5 Poison Cards information is secret and isn’t determined until they have a single card"
+        ]
+      }
+    ]
+  },
+  "itchy-feet-the-travel-game": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/itchy-feet-the-travel-game.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "13",
+        "name": "Countries",
+        "lines": [
+          "COUNTRIES (x13)"
+        ]
+      },
+      {
+        "count": "32",
+        "name": "Items",
+        "lines": [
+          "ITEMS (x32)"
+        ]
+      },
+      {
+        "count": "12",
+        "name": "Passports",
+        "lines": [
+          "PASSPORTS (x12)"
+        ]
+      }
+    ]
+  },
+  "lie": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/lie.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "30",
+        "name": "Cards",
+        "lines": [
+          "30 Cards: Each card has a die face on the top, If the active player chooses ACTION 2 (challenge), he challenges the"
+        ]
+      }
+    ]
   }
 }

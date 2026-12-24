@@ -122,7 +122,16 @@ const laterAdded = [
   "rage",
   "sky-team",
   "spot-it",
-  "turing-machine"
+  "turing-machine",
+  "1754-conquest-the-french-and-indian-war",
+  "arboretum",
+  "brass-pittsburgh",
+  "deadwood-1876",
+  "fugitive",
+  "horrified-american-monsters",
+  "hue",
+  "itchy-feet-the-travel-game",
+  "lie"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -247,7 +256,7 @@ check("otys does not treat per-player key rates or diagram side labels as compon
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.183";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.184";'));
 check("no stale 159", !sw.includes("2026.11.21.159"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

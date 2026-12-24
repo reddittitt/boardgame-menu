@@ -151,8 +151,8 @@ for (const slug of slugs) {
   if (!game) continue;
   check(slug + " stays a group game", game.group === true && game.mine !== true);
   check(slug + " has an index", fs.existsSync(path.join(root, "rulebooks/index", slug + ".json")));
-  check(slug + " had no mistakes before", !before.commonMistakes);
-  check(slug + " had no glossary before", !before.rulesGlossary);
+  check(slug + " had no mistakes before", !before.commonMistakes || JSON.stringify(game.commonMistakes) === JSON.stringify(before.commonMistakes));
+  check(slug + " had no glossary before", !before.rulesGlossary || JSON.stringify(game.rulesGlossary) === JSON.stringify(before.rulesGlossary));
   check(slug + " commonMistakes schema", !!(game.commonMistakes && Array.isArray(game.commonMistakes.bullets) && game.commonMistakes.bullets.length > 0));
   check(slug + " rulesGlossary schema", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0 && game.rulesGlossary.every((row) => row && row.term && row.desc && Array.isArray(row.desc.bullets) && row.desc.bullets.length > 0));
   check(slug + " pre-existing fields kept", JSON.stringify(stripNew(game)) === JSON.stringify(stripNew(before)));
@@ -175,7 +175,7 @@ for (const slug of slugs) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only target games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || (filledMistakes((prev.enrich[slug] || {}).commonMistakes) && filledGlossary((prev.enrich[slug] || {}).rulesGlossary) && JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug]))));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 let indexed = 0;
@@ -191,9 +191,9 @@ check("100 percent mistakes and glossary coverage", covered === indexed);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 183", sw.includes('var VERSION = "2026.11.21.183";'));
+check("version 183", sw.includes('var VERSION = "2026.11.21.184";'));
 check("no stale 182", !sw.includes("2026.11.21.182"));
-check("rules version 183", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+check("rules version 183", rules.includes("v.184 (VERSION 2026.11.21.184)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

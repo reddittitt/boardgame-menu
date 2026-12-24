@@ -489,9 +489,9 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 163", sw.includes('var VERSION = "2026.11.21.183";'));
+check("version 163", sw.includes('var VERSION = "2026.11.21.184";'));
 check("no stale 162", !sw.includes("2026.11.21.162"));
-check("rules version 163", rules.includes("v.183 (VERSION 2026.11.21.183)"));
+check("rules version 163", rules.includes("v.184 (VERSION 2026.11.21.184)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -507,7 +507,7 @@ const nowCatalog = catalogOf(html);
 const prevCatalog = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(nowCatalog.enrich.lairs) === JSON.stringify(prevCatalog.enrich.lairs));
 check("lairs owners untouched", JSON.stringify((nowCatalog.ownersByBggId || {})["404883"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["404883"]) && JSON.stringify((nowCatalog.ownersByBggId || {})["468508"]) === JSON.stringify((prevCatalog.ownersByBggId || {})["468508"]));
-check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one","bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine"])));
+check("components.json untouched", e1JsonUnchanged("components.json", new Set(["blank-slate","catan-on-the-road","dutch-blitz","jibber-jabble","parks-europe","radlands","square-one","bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine","1754-conquest-the-french-and-indian-war","arboretum","brass-pittsburgh","deadwood-1876","fugitive","horrified-american-monsters","hue","itchy-feet-the-travel-game","lie"])));
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));
