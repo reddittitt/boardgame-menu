@@ -1211,5 +1211,870 @@
         ]
       }
     ]
+  },
+  "pictures": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pictures.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "91",
+        "name": "photo cards",
+        "lines": [
+          "91 photo cards 48 coordinates set 1: set 2:"
+        ]
+      },
+      {
+        "count": "48",
+        "name": "coordinates tokens",
+        "lines": [
+          "91 photo cards 48 coordinates set 1: set 2:"
+        ]
+      },
+      {
+        "count": "24",
+        "name": "colored cubes",
+        "lines": [
+          "(double-sided) tokens 24 colored cubes (3 of each color) 6 different"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "building blocks",
+        "lines": [
+          "(double-sided) tokens 24 colored cubes (3 of each color) 6 different"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Pictures frame",
+        "lines": [
+          "(3 of each) and 1 Pictures frame building blocks"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "oval number tokens",
+        "lines": [
+          "4 oval number tokens"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "oval letter tokens",
+        "lines": [
+          "4 oval letter tokens"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "Pictures plates",
+        "lines": [
+          "4 Pictures plates"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "cloth bag",
+        "lines": [
+          "set 3: set 4: set 5: 1 cloth bag"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "sticks",
+        "lines": [
+          "4 sticks and 19 icon cards 1 long and 1 note pad"
+        ]
+      },
+      {
+        "count": "19",
+        "name": "icon cards",
+        "lines": [
+          "4 sticks and 19 icon cards 1 long and 1 note pad"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "note pad",
+        "lines": [
+          "4 sticks and 19 icon cards 1 long and 1 note pad"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "stones",
+        "lines": [
+          "4 stones 1 short shoe lace"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "short shoe lace",
+        "lines": [
+          "4 stones 1 short shoe lace"
+        ]
+      }
+    ]
+  },
+  "quiddler": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/quiddler.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "2",
+        "name": "59-card decks",
+        "lines": [
+          "The game consists of two 59-card decks with"
+        ]
+      }
+    ]
+  },
+  "sol-last-days-of-a-star": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/sol-last-days-of-a-star.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Mothership",
+        "lines": [
+          "1 MOTHERSHIP"
+        ]
+      },
+      {
+        "count": "13",
+        "name": "Sundivers",
+        "lines": [
+          "13 SUNDIVERS"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Solar Gates",
+        "lines": [
+          "5 SOLARG AT E S"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Energy Nodes",
+        "lines": [
+          "3 ENERGY NODES"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Game Board",
+        "lines": [
+          "1 GAMEB OA R D"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Effect Cards",
+        "lines": [
+          "30 EFFECT CARDS"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Sundiver Foundries",
+        "lines": [
+          "3 SUNDIVER",
+          "FOUNDRIES"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Player Holds",
+        "lines": [
+          "5 P L AY ERHOLDS"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Transmit Towers",
+        "lines": [
+          "3 TRANSMIT",
+          "TOWE RS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Momentum Track",
+        "lines": [
+          "1 MOMENTUMTR AC K"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "Player Aids",
+        "lines": [
+          "5 P L AY ERAIDS"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "Trigger Events",
+        "lines": [
+          "8 TRIGGER",
+          "EVENTS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Movement Marker",
+        "lines": [
+          "1 MOVE M E NT",
+          "MARKER"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Instability Marker",
+        "lines": [
+          "1 I N S TA BILITYMARKER"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "Suit Tokens",
+        "lines": [
+          "7 SUIT TOKENS"
+        ]
+      },
+      {
+        "count": "89",
+        "name": "Energy Cubes",
+        "lines": [
+          "89 ENERGY CUBES"
+        ]
+      }
+    ]
+  },
+  "tabannusi-builders-of-ur": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/tabannusi-builders-of-ur.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "5",
+        "name": "property cost tiles",
+        "lines": [
+          "5 prope rt ycost",
+          "tiles"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "double-sided main board",
+        "lines": [
+          "1 double - sidedmainb oa r d"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "action tiles",
+        "lines": [
+          "6 action tiles"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "brown ship tiles",
+        "lines": [
+          "5 brown ship tiles"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "yellow ship tiles",
+        "lines": [
+          "5 y e l lo wshiptiles"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "white ship tiles",
+        "lines": [
+          "5 white ship tiles"
+        ]
+      },
+      {
+        "count": "",
+        "name": "player boards",
+        "lines": [
+          "PLAYER BOARDS"
+        ]
+      },
+      {
+        "count": "",
+        "name": "barge tiles",
+        "lines": [
+          "BARGE TILES"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "white project tiles",
+        "lines": [
+          "20 whiteproject",
+          "tiles"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "yellow project tiles",
+        "lines": [
+          "20 y e l lo wproject",
+          "tiles"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "brown project tiles",
+        "lines": [
+          "20 brownproject",
+          "tiles"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "regular water tiles",
+        "lines": [
+          "20 regularw at e r",
+          "tiles"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "special water tiles",
+        "lines": [
+          "10 specialw at e r",
+          "tiles"
+        ]
+      },
+      {
+        "count": "",
+        "name": "decree cards",
+        "lines": [
+          "decree cards"
+        ]
+      },
+      {
+        "count": "",
+        "name": "harbormaster tiles",
+        "lines": [
+          "HARBORMASTER TILES"
+        ]
+      },
+      {
+        "count": "",
+        "name": "urban cards",
+        "lines": [
+          "URBAN CARDS"
+        ]
+      },
+      {
+        "count": "",
+        "name": "ziggurat tiles",
+        "lines": [
+          "ZIGGURAT tiles"
+        ]
+      },
+      {
+        "count": "",
+        "name": "crate tiles",
+        "lines": [
+          "crAte tiles"
+        ]
+      },
+      {
+        "count": "",
+        "name": "garden tiles",
+        "lines": [
+          "gArden TILES"
+        ]
+      },
+      {
+        "count": "14",
+        "name": "houses of each color",
+        "lines": [
+          "14 housesofeachco lo r"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "resource dice of each color",
+        "lines": [
+          "7 diceofeachco lo r"
+        ]
+      },
+      {
+        "count": "",
+        "name": "gold tokens",
+        "lines": [
+          "GOLD tokens"
+        ]
+      },
+      {
+        "count": "",
+        "name": "starting player token",
+        "lines": [
+          "STARTING PLAYER token"
+        ]
+      },
+      {
+        "count": "",
+        "name": "assistants",
+        "lines": [
+          "ASSISTANTS"
+        ]
+      },
+      {
+        "count": "",
+        "name": "scoring markers",
+        "lines": [
+          "SCORING MARKERS"
+        ]
+      },
+      {
+        "count": "",
+        "name": "architects",
+        "lines": [
+          "ARCHITECTS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "automa urban cards",
+        "lines": [
+          "4 a u to maur ba n",
+          "ca r d s"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "king cards",
+        "lines": [
+          "4 king ca r d s"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "number tiles",
+        "lines": [
+          "3 number tiles"
+        ]
+      },
+      {
+        "count": "15",
+        "name": "automa cards",
+        "lines": [
+          "15 a u to m a ca r d s"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "cotton bag",
+        "lines": [
+          "1 c ot to n ba g"
+        ]
+      }
+    ]
+  },
+  "tainted-grail-the-fall-of-avalon": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/tainted-grail-the-fall-of-avalon.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "4",
+        "name": "starting letters",
+        "lines": [
+          "4 STARTING LETTERS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Ailei model",
+        "lines": [
+          "1 A ILEI MODEL"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Beor model",
+        "lines": [
+          "1 B EOR MODEL"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Arev model",
+        "lines": [
+          "1 A REV MODEL"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Maggot model",
+        "lines": [
+          "1 M AGGOT MODEL"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "brown tray",
+        "lines": [
+          "1 BROWN T RAY"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "gray tray",
+        "lines": [
+          "1 GRAY T RAY"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "blue tray",
+        "lines": [
+          "1 BLUE T RAY"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "green tray",
+        "lines": [
+          "1 GREEN T RAY"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Fore-dweller model",
+        "lines": [
+          "1 F ORE - DWELLER",
+          "MODEL"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "Menhir models",
+        "lines": [
+          "3 M ENHIR MODELS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "character tiles",
+        "lines": [
+          "4 C HARACTER T ILES"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "save sheets",
+        "lines": [
+          "30 SAVE SHEETS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "adventure maps",
+        "lines": [
+          "4 ADVENTURE MAPS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "regular die",
+        "lines": [
+          "1 REGULAR D IE"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "time tokens",
+        "lines": [
+          "8 T IME T OKENS"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "dials",
+        "lines": [
+          "10 D IALS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "quest tokens",
+        "lines": [
+          "4 Q UEST T OKENS"
+        ]
+      },
+      {
+        "count": "90",
+        "name": "universal markers",
+        "lines": [
+          "90 UNIVERSAL",
+          "MARKERS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "health limiters",
+        "lines": [
+          "4 H EALTH LIMITERS"
+        ]
+      },
+      {
+        "count": "25",
+        "name": "large markers",
+        "lines": [
+          "25 LARGE MARKERS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "guardian die",
+        "lines": [
+          "1 GUARDIAN D IE"
+        ]
+      },
+      {
+        "count": "556",
+        "name": "standard cards",
+        "lines": [
+          "S TANDARD CARDS (556):"
+        ]
+      },
+      {
+        "count": "31",
+        "name": "green encounter cards",
+        "lines": [
+          "31 GREEN E NCOUNTERS"
+        ]
+      },
+      {
+        "count": "31",
+        "name": "grey encounter cards",
+        "lines": [
+          "31 GREY E NCOUNTERS"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "blue basic combat and diplomacy cards",
+        "lines": [
+          "50 BLUE B ASIC",
+          "C OMBAT /D IPLOMACY CARDS"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Beor cards",
+        "lines": [
+          "30 B EOR CARDS"
+        ]
+      },
+      {
+        "count": "31",
+        "name": "purple encounter cards",
+        "lines": [
+          "31 PURPLE E NCOUNTERS"
+        ]
+      },
+      {
+        "count": "31",
+        "name": "blue encounter cards",
+        "lines": [
+          "31 BLUE E NCOUNTERS"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "gray basic combat and diplomacy cards",
+        "lines": [
+          "50 GRAY B ASIC",
+          "C OMBAT /D IPLOMACY CARDS"
+        ]
+      },
+      {
+        "count": "63",
+        "name": "location cards",
+        "lines": [
+          "63 L OCATIONS CARDS"
+        ]
+      },
+      {
+        "count": "70",
+        "name": "story event cards",
+        "lines": [
+          "70 S TORY E VENT CARDS"
+        ]
+      },
+      {
+        "count": "143",
+        "name": "small cards",
+        "lines": [
+          "S MALL CARDS (143):"
+        ]
+      },
+      {
+        "count": "22",
+        "name": "random event cards",
+        "lines": [
+          "22 R ANDOM E VENT CARDS"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Maggot cards",
+        "lines": [
+          "30 M AGGOT CARDS"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "advancement pool divider cards",
+        "lines": [
+          "8 A DVANCEMENT P OOL",
+          "DIVIDER CARDS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "You're Dying card",
+        "lines": [
+          "1 Y OU ’ RE D YING CARD"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "You're Dying co-op cards",
+        "lines": [
+          "4 Y OU ’ RE D YING",
+          "( CO - OP ) CARDS"
+        ]
+      },
+      {
+        "count": "72",
+        "name": "oversized cards",
+        "lines": [
+          "O VERSIZED CARDS (72):"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Arev cards",
+        "lines": [
+          "30 A REV CARDS"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "brown basic combat and diplomacy cards",
+        "lines": [
+          "50 BROWN B ASIC",
+          "C OMBAT /D IPLOMACY CARDS"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "You're Going Insane cards",
+        "lines": [
+          "4 Y OU ’ RE G OING",
+          "I NSANE CARDS"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "Ailei cards",
+        "lines": [
+          "30 A ILEI CARDS"
+        ]
+      },
+      {
+        "count": "50",
+        "name": "green basic combat and diplomacy cards",
+        "lines": [
+          "50 GREEN B ASIC",
+          "C OMBAT /D IPLOMACY CARDS"
+        ]
+      },
+      {
+        "count": "43",
+        "name": "secret cards",
+        "lines": [
+          "43 S ECRET CARDS"
+        ]
+      },
+      {
+        "count": "65",
+        "name": "item cards",
+        "lines": [
+          "65 I TEM CARDS"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "other divider cards",
+        "lines": [
+          "3 OTHER DIVIDER CARDS"
+        ]
+      },
+      {
+        "count": "36",
+        "name": "skill cards",
+        "lines": [
+          "36 S KILL CARDS"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "help cards",
+        "lines": [
+          "10 H ELP CARDS"
+        ]
+      }
+    ]
+  },
+  "thats-not-a-hat-pop-culture": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/thats-not-a-hat-pop-culture.json",
+    "page": 10,
+    "bggId": "",
+    "items": [
+      {
+        "count": "110",
+        "name": "cards",
+        "lines": [
+          "If you’re playing with the special cards, put all 110 cards"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "special cards",
+        "lines": [
+          "Before your first game, separate the 30"
+        ]
+      }
+    ]
   }
 }

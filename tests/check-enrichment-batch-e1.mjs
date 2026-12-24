@@ -207,7 +207,7 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const previousComponentKeys = Object.keys(previousComponents);
 check("pre-existing component keys unchanged", previousComponentKeys.every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
-check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentsAdded.includes(slug) || ["bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine","1754-conquest-the-french-and-indian-war","arboretum","brass-pittsburgh","deadwood-1876","fugitive","horrified-american-monsters","hue","itchy-feet-the-travel-game","lie"].includes(slug)));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentsAdded.includes(slug) || ["bohnanza","moonrakers-titan-edition","rage","sky-team","spot-it","turing-machine","1754-conquest-the-french-and-indian-war","arboretum","brass-pittsburgh","deadwood-1876","fugitive","horrified-american-monsters","hue","itchy-feet-the-travel-game","lie","pictures","quiddler","sol-last-days-of-a-star","tabannusi-builders-of-ur","tainted-grail-the-fall-of-avalon","thats-not-a-hat-pop-culture"].includes(slug)));
 
 for (const slug of componentsAdded) {
   const entry = components[slug];
@@ -253,9 +253,9 @@ for (const slug of target) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 177", sw.includes('var VERSION = "2026.11.21.184";'));
+check("version 177", sw.includes('var VERSION = "2026.11.21.185";'));
 check("no stale 176", !sw.includes("2026.11.21.176"));
-check("rules version 177", rules.includes("v.184 (VERSION 2026.11.21.184)"));
+check("rules version 177", rules.includes("v.185 (VERSION 2026.11.21.185)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

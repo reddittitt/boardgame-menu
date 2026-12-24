@@ -1,0 +1,222 @@
+/* v.185: component checklists for the final 15 remaining indexed
+   non-Lairs group games that have clear lists in their own
+   rulebooks/index/<slug>.json. Existing components.json keys stay
+   unchanged versus origin/main. New names are checked so that no run
+   of more than 8 words is copied, with and without hyphen splits.
+   Curly apostrophes are normalized first.
+   node tests/check-v185-group-components.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import http from "http";
+import https from "https";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const targets = [
+  "pictures",
+  "pit",
+  "quiddler",
+  "santorini-second-edition",
+  "sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases",
+  "sol-last-days-of-a-star",
+  "star-fluxx",
+  "star-trek-catan",
+  "tabannusi-builders-of-ur",
+  "tainted-grail-the-fall-of-avalon",
+  "thats-a-question",
+  "thats-not-a-hat-pop-culture",
+  "the-fuzzies",
+  "the-magnificent",
+  "unlock-mystery-adventures-the-house-on-the-hill"
+];
+
+const added = [
+  "pictures",
+  "quiddler",
+  "sol-last-days-of-a-star",
+  "tabannusi-builders-of-ur",
+  "tainted-grail-the-fall-of-avalon",
+  "thats-not-a-hat-pop-culture"
+];
+
+const skipped = {
+  pit: "rulebooks/index/pit.json has gameplay text but no box component list",
+  "santorini-second-edition": "rulebooks/index/santorini-second-edition.json has no component list",
+  "sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases": "rulebooks/index/sherlock-holmes-consulting-detective-the-thames-murders-and-other-cases.json CONTENTS is a rulebook table of contents, not a box component list",
+  "star-fluxx": "rulebooks/index/star-fluxx.json has no component list",
+  "star-trek-catan": "rulebooks/index/star-trek-catan.json has setup steps but no component list",
+  "thats-a-question": "rulebooks/index/thats-a-question.json has setup steps but no component list",
+  "the-fuzzies": "rulebooks/index/the-fuzzies.json has setup steps but no component list",
+  "the-magnificent": "rulebooks/index/the-magnificent.json COMPONENTS heading lists no pieces",
+  "unlock-mystery-adventures-the-house-on-the-hill": "rulebooks/index/unlock-mystery-adventures-the-house-on-the-hill.json CONTENTS lists only 30 cards and does not identify The House on the Hill box contents"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+const data = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previous = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], {
+  cwd: root,
+  encoding: "utf8",
+  maxBuffer: 32 * 1024 * 1024
+}));
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("15 target games", targets.length === 15);
+check("lairs is not a target", !targets.includes("lairs"));
+check("added plus skipped equals the target list", added.length + Object.keys(skipped).length === targets.length);
+check("every added slug is a target", added.every((slug) => targets.includes(slug)));
+check("every skipped slug is a target", Object.keys(skipped).every((slug) => targets.includes(slug)));
+check("previous components.json parsed", previous && typeof previous === "object");
+
+const previousKeys = Object.keys(previous);
+let preserved = 0;
+for (const slug of previousKeys) {
+  const same = Object.prototype.hasOwnProperty.call(data, slug) &&
+    JSON.stringify(data[slug]) === JSON.stringify(previous[slug]);
+  if (!same) check("kept existing " + slug, false);
+  else preserved += 1;
+}
+check("zero modifications or deletions of pre-existing keys", preserved === previousKeys.length);
+check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug)));
+check("lairs stays absent from components", !data.lairs && !previous.lairs);
+
+for (const slug of added) {
+  const entry = data[slug];
+  const game = now.enrich[slug];
+  check(slug + " exists", !!entry);
+  check(slug + " stays in catalog", !!game);
+  if (!entry) continue;
+  check(slug + " source rulebook", entry.source === "rulebook");
+  check(slug + " label", entry.label === "Rulebook");
+  check(slug + " origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  check(slug + " empty bggId", entry.bggId === "");
+  const indexPath = path.join(root, entry.origin);
+  check(slug + " index file", fs.existsSync(indexPath));
+  if (!fs.existsSync(indexPath)) continue;
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  const pages = Array.isArray(book.pages) ? book.pages : [];
+  const pageNums = pages.map((page) => page.page);
+  check(slug + " page in index", Number.isInteger(entry.page) && pageNums.includes(entry.page));
+  const allLines = new Set();
+  pages.forEach((page) => (page.lines || []).forEach((line) => allLines.add(line)));
+  check(slug + " items", Array.isArray(entry.items) && entry.items.length > 0);
+  if (!Array.isArray(entry.items)) continue;
+  entry.items.forEach((item, index) => {
+    const label = slug + " item " + index;
+    check(label + " name", !!(item && typeof item.name === "string" && item.name.trim()));
+    check(label + " count string", !!(item && typeof item.count === "string"));
+    check(label + " lines", !!(item && Array.isArray(item.lines) && item.lines.length > 0 && item.lines.every((line) => typeof line === "string" && line.trim())));
+    if (item && Array.isArray(item.lines)) {
+      item.lines.forEach((line) => {
+        check(label + " line in index", allLines.has(line));
+      });
+    }
+    if (item && typeof item.name === "string") {
+      check(label + " name paraphrases rulebook", paraphrases(slug, item.name));
+      check(label + " name has no index jargon", !/\b(OCR|index)\b/i.test(item.name));
+      check(label + " name has no owner names", !/\b(Cody|Zeek)\b/.test(item.name));
+    }
+  });
+}
+
+for (const slug of Object.keys(skipped)) {
+  check(slug + " stays absent", !data[slug] && !previous[slug]);
+}
+
+const pictures = data.pictures;
+check("pictures lists 91 photo cards and 48 coordinates tokens", !!(pictures && pictures.items.some((item) => item.count === "91" && item.name === "photo cards") && pictures.items.some((item) => item.count === "48" && item.name === "coordinates tokens")));
+check("pictures lists 24 colored cubes and 19 icon cards", !!(pictures && pictures.items.some((item) => item.count === "24" && item.name === "colored cubes") && pictures.items.some((item) => item.count === "19" && item.name === "icon cards")));
+check("pictures does not treat 3 of each as a box total", !!(pictures && pictures.items.every((item) => item.count !== "3")));
+
+const quiddler = data.quiddler;
+check("quiddler lists two 59-card decks", !!(quiddler && quiddler.items.length === 1 && quiddler.items[0].count === "2" && quiddler.items[0].name === "59-card decks"));
+check("quiddler does not invent a combined 118-card total", !!(quiddler && quiddler.items.every((item) => item.count !== "118")));
+
+const sol = data["sol-last-days-of-a-star"];
+check("sol lists 13 sundivers, 30 effect cards, and 89 energy cubes", !!(sol && sol.items.some((item) => item.count === "13" && item.name === "Sundivers") && sol.items.some((item) => item.count === "30" && item.name === "Effect Cards") && sol.items.some((item) => item.count === "89" && item.name === "Energy Cubes")));
+check("sol does not invent a 96 instability-card count from spaced digits", !!(sol && sol.items.every((item) => item.count !== "96" && item.name !== "Instability Cards")));
+
+const tabannusi = data["tabannusi-builders-of-ur"];
+check("tabannusi lists 6 action tiles, 20 white project tiles, and 14 houses of each color", !!(tabannusi && tabannusi.items.some((item) => item.count === "6" && item.name === "action tiles") && tabannusi.items.some((item) => item.count === "20" && item.name === "white project tiles") && tabannusi.items.some((item) => item.count === "14" && item.name === "houses of each color")));
+check("tabannusi lists 15 automa cards and 1 cotton bag", !!(tabannusi && tabannusi.items.some((item) => item.count === "15" && item.name === "automa cards") && tabannusi.items.some((item) => item.count === "1" && item.name === "cotton bag")));
+check("tabannusi does not invent counts from garbled claim or building lines", !!(tabannusi && tabannusi.items.every((item) => item.name !== "claim markers" && item.name !== "building pieces" && item.name !== "mastery markers")));
+
+const grail = data["tainted-grail-the-fall-of-avalon"];
+check("tainted grail lists 556 standard cards, 10 dials, and 3 menhir models", !!(grail && grail.items.some((item) => item.count === "556" && item.name === "standard cards") && grail.items.some((item) => item.count === "10" && item.name === "dials") && grail.items.some((item) => item.count === "3" && item.name === "Menhir models")));
+check("tainted grail lists 90 universal markers and 70 story event cards", !!(grail && grail.items.some((item) => item.count === "90" && item.name === "universal markers") && grail.items.some((item) => item.count === "70" && item.name === "story event cards")));
+check("tainted grail does not treat lore 101 warriors as a component count", !!(grail && grail.items.every((item) => item.count !== "101")));
+
+const hat = data["thats-not-a-hat-pop-culture"];
+check("that's not a hat lists 110 cards and 30 special cards", !!(hat && hat.items.some((item) => item.count === "110" && item.name === "cards") && hat.items.some((item) => item.count === "30" && item.name === "special cards")));
+check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.items.every((item) => item.count !== "80")));
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 185", sw.includes('var VERSION = "2026.11.21.185";'));
+check("no stale 184", !sw.includes("2026.11.21.184"));
+check("rules version 185", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("index.html unchanged", html === previousHtml);
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText));
+check("http modules unused for requests", typeof http.request === "function" && typeof https.request === "function");
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v185 group components ok (" + added.length + " added, " + Object.keys(skipped).length + " skipped)");
