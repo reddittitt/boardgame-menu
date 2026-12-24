@@ -221,9 +221,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.182";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.183";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.182 (VERSION 2026.11.21.182)"));
+check("rules version 179", rules.includes("v.183 (VERSION 2026.11.21.183)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -242,6 +242,14 @@ check("index.html otherwise unchanged", (() => {
       delete left.enrich[slug][key];
       delete right.enrich[slug][key];
     });
+  }
+  const v183Fill = ["beyond-balderdash","boop","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","dixit-journey","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"];
+  for (const slug of v183Fill) {
+    if (!left.enrich[slug] || !right.enrich[slug]) return false;
+    delete left.enrich[slug].commonMistakes;
+    delete left.enrich[slug].rulesGlossary;
+    delete right.enrich[slug].commonMistakes;
+    delete right.enrich[slug].rulesGlossary;
   }
   return JSON.stringify(left) === JSON.stringify(right);
 })());

@@ -212,6 +212,10 @@ for (const slug of added) {
   delete strippedPrev.setupByPlayerCount;
   delete strippedPrev.playerCountSetup;
   delete strippedPrev.teachingScript;
+  delete strippedNow.commonMistakes;
+  delete strippedNow.rulesGlossary;
+  delete strippedPrev.commonMistakes;
+  delete strippedPrev.rulesGlossary;
   check(slug + " other fields unchanged", JSON.stringify(strippedNow) === JSON.stringify(strippedPrev));
 }
 
@@ -223,15 +227,16 @@ for (const slug of skipped) {
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const rulebookIndexed = new Set(["blank-slate","catan-on-the-road","dutch-blitz","earth","finspan","jibber-jabble","parks-europe","radlands","square-one","moonrakers-titan-edition","sail"]);
 const teachBatchT1 = new Set(["blank-slate","earth","parks-europe","beyond-balderdash","boop","brass-pittsburgh","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
+const v183Fill = new Set(["beyond-balderdash","boop","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","dixit-journey","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
 const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
-check("only added games changed", changed.every((slug) => added.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug) || v182Fill.has(slug)));
+check("only added games changed", changed.every((slug) => added.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug) || v182Fill.has(slug) || v183Fill.has(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 176", sw.includes('var VERSION = "2026.11.21.182";'));
+check("version 176", sw.includes('var VERSION = "2026.11.21.183";'));
 check("no stale 175", !sw.includes("2026.11.21.175"));
-check("rules version 176", rules.includes("v.182 (VERSION 2026.11.21.182)"));
+check("rules version 176", rules.includes("v.183 (VERSION 2026.11.21.183)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
