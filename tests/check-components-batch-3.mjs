@@ -178,7 +178,13 @@ const laterAdded = [
   "horrified-american-monsters",
   "hue",
   "itchy-feet-the-travel-game",
-  "lie"
+  "lie",
+  "pictures",
+  "quiddler",
+  "sol-last-days-of-a-star",
+  "tabannusi-builders-of-ur",
+  "tainted-grail-the-fall-of-avalon",
+  "thats-not-a-hat-pop-culture"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -296,7 +302,7 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.184";'));
+check("version 157", sw.includes('var VERSION = "2026.11.21.185";'));
 check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
