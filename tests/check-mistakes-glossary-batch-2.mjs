@@ -122,7 +122,7 @@ let teaching = 0;
 for (const slug of Object.keys(games.enrich)) {
   if (games.enrich[slug] && games.enrich[slug].teachingScript) teaching += 1;
 }
-check("teachingScript count stays 581", teaching === 581);
+check("teachingScript count stays 582", teaching === 582);
 
 for (const slug of slugs) {
   const game = games.enrich[slug];
@@ -189,7 +189,7 @@ check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
 check("shakespeare kept its mistakes", Array.isArray(games.enrich.shakespeare.commonMistakes) && games.enrich.shakespeare.commonMistakes.length === 4);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 152", sw.includes('var VERSION = "2026.11.21.181";'));
+check("version 152", sw.includes('var VERSION = "2026.11.21.182";'));
 check("no stale 150", !sw.includes("2026.11.21.150"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

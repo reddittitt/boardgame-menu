@@ -46,9 +46,8 @@ const added = [
   "werewords"
 ];
 
-const skipped = {
-  "dixit-journey": "rulebooks/index/dixit-journey.json is a two-page multilingual expansion sheet whose only English rules say players may use Dixit base cards, Journey cards, or a mix, and that the game ends when the first player reaches 30 points. It does not include the storyteller, clue, vote, or scoring rules needed to teach the game."
-};
+const skipped = {};
+const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
 
 const mineFirst = ["blank-slate", "earth", "parks-europe"];
 
@@ -195,21 +194,23 @@ const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { c
 const previousGames = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(previousGames.enrich.lairs));
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
-check("only added games changed", changed.length === 0 || (changed.length === added.length && added.every((slug) => changed.includes(slug))));
+check("only added games changed", changed.every((slug) => added.includes(slug) || v182Fill.has(slug)));
 for (const slug of added) {
   const now = JSON.parse(JSON.stringify(games.enrich[slug]));
   const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
   delete now.teachingScript;
   delete before.teachingScript;
+  if (slug === "parks-europe") ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources"].forEach((key) => { delete now[key]; delete before[key]; });
+  if (slug === "blank-slate") ["commonMistakes","rulesGlossary","startingResources"].forEach((key) => { delete now[key]; delete before[key]; });
   check(slug + " other fields unchanged", JSON.stringify(now) === JSON.stringify(before));
   check(slug + " teaching script kept or newly added", !previousGames.enrich[slug].teachingScript || JSON.stringify(previousGames.enrich[slug].teachingScript) === JSON.stringify(games.enrich[slug].teachingScript));
 }
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 178", sw.includes('var VERSION = "2026.11.21.181";'));
+check("version 178", sw.includes('var VERSION = "2026.11.21.182";'));
 check("no stale 177", !sw.includes("2026.11.21.177"));
-check("rules version 178", rules.includes("v.181 (VERSION 2026.11.21.181)"));
+check("rules version 178", rules.includes("v.182 (VERSION 2026.11.21.182)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

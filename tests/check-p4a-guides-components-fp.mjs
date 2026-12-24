@@ -221,9 +221,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.181";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.182";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.181 (VERSION 2026.11.21.181)"));
+check("rules version 179", rules.includes("v.182 (VERSION 2026.11.21.182)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -231,7 +231,20 @@ check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
 check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
-check("index.html otherwise unchanged", html === previousHtml);
+check("index.html otherwise unchanged", (() => {
+  const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
+  const keys = ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources","teachingScript"];
+  const left = JSON.parse(JSON.stringify(now));
+  const right = JSON.parse(JSON.stringify(prev));
+  for (const slug of v182Fill) {
+    if (!left.enrich[slug] || !right.enrich[slug]) return false;
+    keys.forEach((key) => {
+      delete left.enrich[slug][key];
+      delete right.enrich[slug][key];
+    });
+  }
+  return JSON.stringify(left) === JSON.stringify(right);
+})());
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));

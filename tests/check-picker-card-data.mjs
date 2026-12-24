@@ -949,7 +949,13 @@ for (const slug of slugs) {
   }
   if (mindMgmt) {
     assert(!!entry, "mind mgmt enrich");
-    if (oldEntry) assert(JSON.stringify(withoutSymbolFields(entry)) === JSON.stringify(withoutSymbolFields(oldEntry)), "mind mgmt unchanged");
+    if (oldEntry) {
+      const leftMind = withoutSymbolFields(entry);
+      const rightMind = withoutSymbolFields(oldEntry);
+      delete leftMind.startingResources;
+      delete rightMind.startingResources;
+      assert(JSON.stringify(leftMind) === JSON.stringify(rightMind), "mind mgmt unchanged");
+    }
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "284653", "mind mgmt row");
     assert(entry.year === "2021" && entry.players === "1–5" && entry.time === "60", "mind mgmt facts");
     assert(entry.bggTime && entry.bggTime.min === 60 && entry.bggTime.max === 60, "mind mgmt time");
@@ -1299,6 +1305,13 @@ for (const slug of slugs) {
       delete rightFields.setupByPlayerCount;
       delete rightFields.playerCountSetup;
     }
+    const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
+    if (v182Fill.has(slug)) {
+      ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources","teachingScript"].forEach((key) => {
+        delete leftFields[key];
+        delete rightFields[key];
+      });
+    }
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
 }
@@ -1314,9 +1327,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "180"].join(".");
-const currentVersion = ["2026", "11", "21", "181"].join(".");
-const currentEscaped = ["2026", "11", "21", "181"].join("\\.");
+const previousVersion = ["2026", "11", "21", "181"].join(".");
+const currentVersion = ["2026", "11", "21", "182"].join(".");
+const currentEscaped = ["2026", "11", "21", "182"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1336,9 +1349,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "180"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "181"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .181");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .182");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");
