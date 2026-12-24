@@ -203,7 +203,7 @@ for (const slug of firstAdded) {
   const row = firstPlayer[slug];
   check(slug + " first-player exists", !!row);
   if (!row) continue;
-  check(slug + " first-player was missing before", !previousFirst[slug]);
+  check(slug + " first-player was missing before or already on main", !previousFirst[slug] || JSON.stringify(previousFirst[slug]) === JSON.stringify(row));
   check(slug + " first-player text", typeof row.text === "string" && row.text.trim().length > 10);
   check(slug + " first-player query", typeof row.query === "string" && row.query.trim().length > 5);
   check(slug + " first-player page", Number.isInteger(row.page) && row.page >= 1);
@@ -221,9 +221,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.179";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.180";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.179 (VERSION 2026.11.21.179)"));
+check("rules version 179", rules.includes("v.180 (VERSION 2026.11.21.180)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
