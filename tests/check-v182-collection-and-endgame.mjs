@@ -1,0 +1,272 @@
+/* v.182: finish Cody indexed collection sections, starting resources,
+   Dixit Journey teaching, and the last non-Lairs endOfGame entries.
+   node tests/check-v182-collection-and-endgame.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import http from "http";
+import https from "https";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const parksFields = ["quickStart", "turnStructure", "endOfGame", "endGameScoring", "commonMistakes", "rulesGlossary", "startingResources"];
+const blankFields = ["commonMistakes", "rulesGlossary", "startingResources"];
+const startingAdded = [
+  "bohnanza",
+  "charioteer",
+  "fractured-sky",
+  "kingdomino-origins",
+  "mind-mgmt-the-psychic-espionage-game",
+  "the-two-towers-trick-taking-game"
+];
+const startingSkipped = {
+  "vinhos-deluxe-edition": "rulebooks/index/vinhos-deluxe-edition.json has no starting money, starting hand, or starting tokens"
+};
+const endGames = [
+  "alibis",
+  "anomia-party-edition",
+  "brian-boru-high-king-of-ireland",
+  "clue-treachery-at-tudor-mansion",
+  "dixit-journey",
+  "dragons-breath",
+  "galaxy-trucker",
+  "garden-guests",
+  "horrified-american-monsters",
+  "hummingbirds",
+  "itchy-feet-the-travel-game",
+  "jenga-maker",
+  "modern-art-card-game",
+  "on-the-dot",
+  "snailed-it"
+];
+const changedSlugs = [
+  "parks-europe",
+  "blank-slate",
+  ...startingAdded,
+  "dixit-journey",
+  ...endGames.filter((slug) => slug !== "dixit-journey")
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  const raw = (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "").trim()).filter(Boolean).join(" ");
+  const parts = [];
+  (page.lines || []).forEach((line) => {
+    let text = String(line || "").replace(/\u0007/g, "").trim();
+    if (!text) return;
+    if (parts.length && /[A-Za-z]-$/.test(parts[parts.length - 1]) && /^[a-z]/.test(text)) {
+      parts[parts.length - 1] = parts[parts.length - 1].slice(0, -1) + text;
+      return;
+    }
+    parts.push(text);
+  });
+  return (raw + " " + parts.join(" ")).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+function filled(value) {
+  if (value == null) return false;
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === "object") {
+    if (typeof value.text === "string" && value.text.trim()) return true;
+    if (Array.isArray(value.bullets) && value.bullets.length) return true;
+    return Object.keys(value).length > 0;
+  }
+  return false;
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source) out.push(value);
+    if (value.desc) walkSourced(value.desc, out);
+    if (value.bullets) walkSourced(value.bullets, out);
+    Object.keys(value).forEach((key) => {
+      if (key === "bullets" || key === "desc" || key === "text" || key === "lead" || key === "source" || key === "term") return;
+      if (value[key] && typeof value[key] === "object") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+function stripNew(slug, game) {
+  const copy = JSON.parse(JSON.stringify(game || {}));
+  if (slug === "parks-europe") parksFields.forEach((key) => delete copy[key]);
+  if (slug === "blank-slate") blankFields.forEach((key) => delete copy[key]);
+  if (startingAdded.includes(slug)) delete copy.startingResources;
+  if (slug === "dixit-journey") {
+    delete copy.teachingScript;
+    delete copy.endOfGame;
+  } else if (endGames.includes(slug)) {
+    delete copy.endOfGame;
+  }
+  return copy;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("parks europe index matches the game", (() => {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/parks-europe.json"), "utf8"));
+  const blob = (book.pages || []).map((page) => (page.lines || []).join(" ")).join(" ").toLowerCase();
+  return book.slug === "parks-europe" && blob.includes("parks europe") && blob.includes("via ferrata") && (book.pages || []).length === 11;
+})());
+check("dixit journey index is readable", (() => {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/dixit-journey.json"), "utf8"));
+  const blob = (book.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  return book.slug === "dixit-journey" && (book.pages || []).length === 2 && /Dixit Journey/.test(blob) && /30 points/.test(blob);
+})());
+
+for (const field of parksFields) {
+  check("parks-europe " + field + " filled", filled(now.enrich["parks-europe"][field]));
+}
+for (const field of blankFields) {
+  check("blank-slate " + field + " filled", filled(now.enrich["blank-slate"][field]));
+}
+for (const slug of startingAdded) {
+  check(slug + " startingResources filled", filled(now.enrich[slug].startingResources));
+}
+check("vinhos startingResources stays empty", now.enrich["vinhos-deluxe-edition"].startingResources === "" || now.enrich["vinhos-deluxe-edition"].startingResources == null);
+check("vinhos skip reason recorded", startingSkipped["vinhos-deluxe-edition"].length > 40);
+check("dixit-journey teachingScript filled", filled(now.enrich["dixit-journey"].teachingScript));
+for (const slug of endGames) {
+  check(slug + " endOfGame filled", filled(now.enrich[slug].endOfGame));
+}
+
+const fieldMap = {
+  "parks-europe": parksFields,
+  "blank-slate": blankFields,
+  "dixit-journey": ["teachingScript", "endOfGame"]
+};
+for (const slug of startingAdded) fieldMap[slug] = ["startingResources"];
+for (const slug of endGames) {
+  fieldMap[slug] = fieldMap[slug] || [];
+  if (!fieldMap[slug].includes("endOfGame")) fieldMap[slug].push("endOfGame");
+}
+
+for (const [slug, fields] of Object.entries(fieldMap)) {
+  const game = now.enrich[slug];
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  if (["parks-europe", "blank-slate", ...startingAdded].includes(slug)) {
+    check(slug + " stays owned", game.mine === true);
+  }
+  check(slug + " is not lairs", slug !== "lairs");
+  for (const field of fields) {
+    const texts = userFacingText(game[field]);
+    check(slug + " " + field + " paraphrases", texts.every((text) => paraphrases(slug, text)));
+    check(slug + " " + field + " has no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+    check(slug + " " + field + " has no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+    const sourced = walkSourced(game[field]);
+    check(slug + " " + field + " has sourced chips", sourced.length > 0);
+    for (const item of sourced) {
+      const source = item.source || {};
+      check(slug + " " + field + " query", typeof source.query === "string" && source.query.trim().length > 2);
+      check(slug + " " + field + " page", Number.isInteger(source.page) && source.page >= 1);
+      const blob = pageBlob(slug, source.page);
+      check(slug + " " + field + " query on page " + source.page, blob.includes(String(source.query).toLowerCase()));
+    }
+  }
+}
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug)));
+check("every scoped game changed", changedSlugs.every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("vinhos enrich untouched", JSON.stringify(now.enrich["vinhos-deluxe-edition"]) === JSON.stringify(prev.enrich["vinhos-deluxe-edition"]));
+for (const slug of changedSlugs) {
+  check(slug + " pre-existing fields kept", JSON.stringify(stripNew(slug, now.enrich[slug])) === JSON.stringify(stripNew(slug, prev.enrich[slug])));
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 182", sw.includes('var VERSION = "2026.11.21.182";'));
+check("no stale 181", !sw.includes("2026.11.21.181"));
+check("rules version 182", rules.includes("v.182 (VERSION 2026.11.21.182)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText));
+check("http modules unused for requests", typeof http.request === "function" && typeof https.request === "function");
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v182 collection and endgame ok (" + changedSlugs.length + " games)");

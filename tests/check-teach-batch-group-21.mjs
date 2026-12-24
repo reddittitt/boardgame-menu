@@ -208,10 +208,10 @@ check("garden guests kept its mistakes", !!(games.enrich["garden-guests"].common
 check("lairs was not filled", !games.enrich.lairs.teachingScript);
 check("colony wars now has a teaching script", !!games.enrich["star-realms-colony-wars"].teachingScript);
 check("crokinole now has a teaching script", !!games.enrich.crokinole.teachingScript);
-check("dixit journey stays unfilled because its rulebook is truncated", !games.enrich["dixit-journey"].teachingScript);
+check("dixit journey teaching script is filled from the expansion sheet", !!games.enrich["dixit-journey"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.181";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.182";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
