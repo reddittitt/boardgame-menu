@@ -1347,6 +1347,8 @@
     text-overflow:ellipsis;
   }
   .essential-links .teach-open { margin:0; }
+  .lairs-play-online { margin:0 0 8px; }
+  .lairs-play-online .essential-link { width:auto; min-width:148px; display:inline-flex; }
   .essential-notes {
     margin:0;
     min-width:0;
@@ -293186,8 +293188,12 @@
       items.push('<button type="button" class="essential-link" id="bag-pack" aria-haspopup="dialog" aria-expanded="false" aria-controls="bag-picker">Pack in bag</button>');
     }
     var notes = renderEssentialNotes(game);
-    if (!items.length) return notes;
-    return '<nav class="essential-links" aria-label="Game links">' + items.join("") + "</nav>" + notes;
+    var playOnline = "";
+    if (game && game.slug === "lairs") {
+      playOnline = '<p class="lairs-play-online"><a class="essential-link" href="' + escapeHtml((basePath() || "") + "/play/lairs/") + '">Play Online</a></p>';
+    }
+    if (!items.length) return playOnline + notes;
+    return playOnline + '<nav class="essential-links" aria-label="Game links">' + items.join("") + "</nav>" + notes;
   }
   function renderEssentialNotes(game) {
     var extras = game && Array.isArray(game.extraEssentials) ? game.extraEssentials : [];

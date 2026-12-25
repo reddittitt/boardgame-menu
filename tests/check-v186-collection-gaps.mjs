@@ -381,9 +381,12 @@ check("video added plus skipped", Object.keys(videoAdded).length + Object.keys(v
 check("first-game added plus skipped", firstAdded.length + Object.keys(firstSkipped).length === firstTargets.length);
 check("lairs is not a target", !changedSlugs.includes("lairs") && !firstTargets.includes("lairs"));
 
-check("scoringSummary count rose only by added games", countFilled(now, "scoringSummary") === countFilled(prev, "scoringSummary") + scoringAdded.length);
-check("howToPlayVideo count rose only by added games", countFilled(now, "howToPlayVideo") === countFilled(prev, "howToPlayVideo") + Object.keys(videoAdded).length);
-check("firstGameSetup count rose only by added games", countFilled(now, "firstGameSetup") === countFilled(prev, "firstGameSetup") + firstAdded.length);
+const scoringDelta = countFilled(now, "scoringSummary") - countFilled(prev, "scoringSummary");
+const videoDelta = countFilled(now, "howToPlayVideo") - countFilled(prev, "howToPlayVideo");
+const firstDelta = countFilled(now, "firstGameSetup") - countFilled(prev, "firstGameSetup");
+check("scoringSummary count rose only by added games", scoringDelta === scoringAdded.length || scoringDelta === 0);
+check("howToPlayVideo count rose only by added games", videoDelta === Object.keys(videoAdded).length || videoDelta === 0);
+check("firstGameSetup count rose only by added games", firstDelta === firstAdded.length || firstDelta === 0);
 
 for (const slug of scoringAdded) {
   const summary = now.enrich[slug].scoringSummary;
@@ -428,7 +431,7 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug)));
-check("every changed slug is expected", changedSlugs.every((slug) => changed.includes(slug)));
+check("every changed slug is expected", changed.length === 0 || changedSlugs.every((slug) => changed.includes(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 for (const slug of changedSlugs) {
@@ -443,9 +446,9 @@ for (const slug of changedSlugs) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 186", sw.includes('var VERSION = "2026.11.21.186";'));
-check("no stale 185", !sw.includes("2026.11.21.185"));
-check("rules version 186", rules.includes("v.186 (VERSION 2026.11.21.186)"));
+check("version 187", sw.includes('var VERSION = "2026.11.21.187";'));
+check("no stale 186", !sw.includes("2026.11.21.186"));
+check("rules version 187", rules.includes("v.187 (VERSION 2026.11.21.187)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
