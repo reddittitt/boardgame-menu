@@ -1,0 +1,1258 @@
+{
+  "create": {
+    "code": "SMOKE1",
+    "token": "test-token-not-a-real-secret",
+    "you": "p1",
+    "view": {
+      "version": 3,
+      "configId": "base-2p",
+      "seed": 0,
+      "rngState": 0,
+      "phase": "building",
+      "mode": "solo",
+      "pace": "live",
+      "modules": {
+        "challenges": false,
+        "twists": false,
+        "challengeId": "mirror-maze"
+      },
+      "players": {
+        "p1": {
+          "id": "p1",
+          "name": "Smoke",
+          "seat": "human",
+          "lair": {
+            "walls": [],
+            "features": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "submitted": false
+          },
+          "map": {
+            "known": [],
+            "walls": [],
+            "features": {},
+            "located": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "scrounged": []
+          },
+          "explorerAt": null,
+          "cubes": [
+            {
+              "id": "p1-b0",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b1",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b2",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b3",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-q",
+              "kind": "quickness",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-p",
+              "kind": "perception",
+              "zone": "spent"
+            }
+          ],
+          "achievements": {
+            "chests": 0,
+            "monsters": 0,
+            "traps": 0
+          },
+          "treasures": [],
+          "faceUpTreasureIds": null,
+          "flippedTreasureIds": [],
+          "etherealUsedThisTurn": false,
+          "exited": false,
+          "exitOrder": null,
+          "firstTurnDone": false,
+          "junk": [],
+          "vpTokens": 0,
+          "attributesChosen": true,
+          "twistHand": [],
+          "enteredExit": false
+        },
+        "p2": {
+          "id": "p2",
+          "name": "Rival AI",
+          "seat": "ai",
+          "aiLevel": "standard",
+          "lair": {
+            "walls": [],
+            "features": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "submitted": true
+          },
+          "map": {
+            "known": [],
+            "walls": [],
+            "features": {},
+            "located": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "scrounged": []
+          },
+          "explorerAt": null,
+          "cubes": [
+            {
+              "id": "p2-b0",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b1",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b2",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b3",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-q",
+              "kind": "quickness",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-p",
+              "kind": "perception",
+              "zone": "spent"
+            }
+          ],
+          "achievements": {
+            "chests": 0,
+            "monsters": 0,
+            "traps": 0
+          },
+          "treasures": [],
+          "faceUpTreasureIds": null,
+          "flippedTreasureIds": [],
+          "etherealUsedThisTurn": false,
+          "exited": false,
+          "exitOrder": null,
+          "firstTurnDone": false,
+          "junk": [],
+          "vpTokens": 0,
+          "attributesChosen": true,
+          "twistHand": [],
+          "enteredExit": false
+        }
+      },
+      "current": "p1",
+      "firstExplorer": null,
+      "firstFinisher": "p2",
+      "turnNumber": 0,
+      "pending": null,
+      "deck": [
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden"
+      ],
+      "display": [
+        "grim-chalice",
+        "warriors-amulet",
+        "scroll-of-discord"
+      ],
+      "discard": [],
+      "junkDeck": [],
+      "junkDiscard": [],
+      "twistDeck": [],
+      "twistDiscard": [],
+      "reprieve": null,
+      "catalog": [
+        {
+          "id": "trapsters-medallion",
+          "name": "Trapster's Medallion",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perTrap",
+              "points": 2,
+              "text": "+2 for each successfully-disarmed Trap on your mat."
+            }
+          ],
+          "rulesText": "+2 for each successfully-disarmed Trap on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "pilferers-pendant",
+          "name": "Pilferer's Pendant",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perChest",
+              "points": 1,
+              "text": "+1 for each opened Chest on your mat."
+            }
+          ],
+          "rulesText": "+1 for each opened Chest on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "warriors-amulet",
+          "name": "Warrior's Amulet",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perMonster",
+              "points": 1,
+              "text": "+1 for each defeated Monster on your mat."
+            }
+          ],
+          "rulesText": "+1 for each defeated Monster on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "ethereal-orb",
+          "name": "Ethereal Orb",
+          "type": "orb",
+          "baseScore": 2,
+          "bonuses": [],
+          "rulesText": "Once per turn, you may spend 1 Perception to learn about one Unknown space of your choice.",
+          "ability": {
+            "kind": "ethereal",
+            "text": "Once per turn, you may spend 1 Perception to learn about one Unknown space of your choice."
+          },
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "obsidian-orb",
+          "name": "Obsidian Orb",
+          "type": "orb",
+          "baseScore": 2,
+          "bonuses": [],
+          "rulesText": "Flip this card face-down permanently, to learn about one Unknown space that contains a Feature. Builder chooses the space.",
+          "ability": {
+            "kind": "obsidian",
+            "text": "Flip this card face-down permanently, to learn about one Unknown space that contains a Feature. Builder chooses the space."
+          },
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "moon-shard-1",
+          "name": "Moon Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "moon-shard-2",
+          "name": "Moon Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "sun-shard-1",
+          "name": "Sun Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "sun-shard-2",
+          "name": "Sun Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "tranquil-goblet",
+          "name": "Tranquil Goblet",
+          "type": "cup",
+          "keyword": "harmony",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "shattered-grail",
+          "name": "Shattered Grail",
+          "type": "cup",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "shard",
+              "points": 2,
+              "text": "+2 if you have a Shard."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup. +2 if you have a Shard.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "grim-chalice",
+          "name": "Grim Chalice",
+          "type": "cup",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "tome-of-divinity",
+          "name": "Tome of Divinity",
+          "type": "book",
+          "keyword": "harmony",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "book",
+              "points": 3,
+              "text": "+3 if you have any other Book."
+            }
+          ],
+          "rulesText": "+3 if you have any other Book.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "volume-of-dark-secrets",
+          "name": "Volume of Dark Secrets",
+          "type": "book",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "book",
+              "points": 3,
+              "text": "+3 if you have any other Book."
+            }
+          ],
+          "rulesText": "+3 if you have any other Book.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "scroll-of-discord",
+          "name": "Scroll of Discord",
+          "type": "scroll",
+          "baseScore": 3,
+          "bonuses": [
+            {
+              "kind": "perKeyword",
+              "keyword": "discord",
+              "points": 2,
+              "includeSelf": false,
+              "text": "+2 for each DISCORD item you have."
+            }
+          ],
+          "rulesText": "+2 for each DISCORD item you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "scroll-of-harmony",
+          "name": "Scroll of Harmony",
+          "type": "scroll",
+          "baseScore": 3,
+          "bonuses": [
+            {
+              "kind": "perKeyword",
+              "keyword": "harmony",
+              "points": 2,
+              "includeSelf": false,
+              "text": "+2 for each HARMONY item you have."
+            }
+          ],
+          "rulesText": "+2 for each HARMONY item you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "priest-statue",
+          "name": "Priest Statue",
+          "type": "statue",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "cup",
+              "points": 2,
+              "text": "+2 if you have any Cup."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have. +2 if you have any Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "demon-statue",
+          "name": "Demon Statue",
+          "type": "statue",
+          "keyword": "discord",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "guardian-statue",
+          "name": "Guardian Statue",
+          "type": "statue",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "amulet",
+              "points": 2,
+              "text": "+2 if you have any Amulet."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have. +2 if you have any Amulet.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "goddess-statue",
+          "name": "Goddess Statue",
+          "type": "statue",
+          "keyword": "harmony",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "gladewalkers-tiara",
+          "name": "Gladewalker's Tiara",
+          "type": "crown",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "crown",
+              "points": 1,
+              "text": "+1 if you have any other Crown."
+            },
+            {
+              "kind": "ifNoUnknownSpaces",
+              "points": 3,
+              "text": "+3 if there are no Unknown spaces on your map."
+            }
+          ],
+          "rulesText": "+1 if you have any other Crown. +3 if there are no Unknown spaces on your map.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "stygian-crown",
+          "name": "Stygian Crown",
+          "type": "crown",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "crown",
+              "points": 1,
+              "text": "+1 if you have any other Crown."
+            },
+            {
+              "kind": "ifFirstExit",
+              "points": 3,
+              "text": "+3 if you exited the Lair first."
+            }
+          ],
+          "rulesText": "+1 if you have any other Crown. +3 if you exited the Lair first.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        }
+      ],
+      "exitCount": 0,
+      "finalTurnFor": null,
+      "log": [
+        {
+          "id": "1-0",
+          "turn": 0,
+          "actor": "system",
+          "text": "Build your secret lair. Use all features and at least 17 of your 20 walls."
+        },
+        {
+          "id": "2-0",
+          "turn": 0,
+          "actor": "p2",
+          "text": "Rival AI seals a legal lair."
+        }
+      ],
+      "result": null,
+      "lastRoll": null,
+      "ignoreStrike": false,
+      "freeCreep": false,
+      "rewardQueue": [],
+      "afterTwist": null,
+      "twistPlayed": null,
+      "deferredAdapt": [],
+      "wispReturn": null,
+      "stumbleLeft": false,
+      "monsterDice": 2
+    }
+  },
+  "get": {
+    "view": {
+      "version": 3,
+      "configId": "base-2p",
+      "seed": 0,
+      "rngState": 0,
+      "phase": "building",
+      "mode": "solo",
+      "pace": "live",
+      "modules": {
+        "challenges": false,
+        "twists": false,
+        "challengeId": "mirror-maze"
+      },
+      "players": {
+        "p1": {
+          "id": "p1",
+          "name": "Smoke",
+          "seat": "human",
+          "lair": {
+            "walls": [],
+            "features": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "submitted": false
+          },
+          "map": {
+            "known": [],
+            "walls": [],
+            "features": {},
+            "located": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "scrounged": []
+          },
+          "explorerAt": null,
+          "cubes": [
+            {
+              "id": "p1-b0",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b1",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b2",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-b3",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-q",
+              "kind": "quickness",
+              "zone": "spent"
+            },
+            {
+              "id": "p1-p",
+              "kind": "perception",
+              "zone": "spent"
+            }
+          ],
+          "achievements": {
+            "chests": 0,
+            "monsters": 0,
+            "traps": 0
+          },
+          "treasures": [],
+          "faceUpTreasureIds": null,
+          "flippedTreasureIds": [],
+          "etherealUsedThisTurn": false,
+          "exited": false,
+          "exitOrder": null,
+          "firstTurnDone": false,
+          "junk": [],
+          "vpTokens": 0,
+          "attributesChosen": true,
+          "twistHand": [],
+          "enteredExit": false
+        },
+        "p2": {
+          "id": "p2",
+          "name": "Rival AI",
+          "seat": "ai",
+          "aiLevel": "standard",
+          "lair": {
+            "walls": [],
+            "features": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "submitted": true
+          },
+          "map": {
+            "known": [],
+            "walls": [],
+            "features": {},
+            "located": {},
+            "monsterTargets": {},
+            "trapTargets": {},
+            "scrounged": []
+          },
+          "explorerAt": null,
+          "cubes": [
+            {
+              "id": "p2-b0",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b1",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b2",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-b3",
+              "kind": "basic",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-q",
+              "kind": "quickness",
+              "zone": "spent"
+            },
+            {
+              "id": "p2-p",
+              "kind": "perception",
+              "zone": "spent"
+            }
+          ],
+          "achievements": {
+            "chests": 0,
+            "monsters": 0,
+            "traps": 0
+          },
+          "treasures": [],
+          "faceUpTreasureIds": null,
+          "flippedTreasureIds": [],
+          "etherealUsedThisTurn": false,
+          "exited": false,
+          "exitOrder": null,
+          "firstTurnDone": false,
+          "junk": [],
+          "vpTokens": 0,
+          "attributesChosen": true,
+          "twistHand": [],
+          "enteredExit": false
+        }
+      },
+      "current": "p1",
+      "firstExplorer": null,
+      "firstFinisher": "p2",
+      "turnNumber": 0,
+      "pending": null,
+      "deck": [
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden"
+      ],
+      "display": [
+        "grim-chalice",
+        "warriors-amulet",
+        "scroll-of-discord"
+      ],
+      "discard": [],
+      "junkDeck": [],
+      "junkDiscard": [],
+      "twistDeck": [],
+      "twistDiscard": [],
+      "reprieve": null,
+      "catalog": [
+        {
+          "id": "trapsters-medallion",
+          "name": "Trapster's Medallion",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perTrap",
+              "points": 2,
+              "text": "+2 for each successfully-disarmed Trap on your mat."
+            }
+          ],
+          "rulesText": "+2 for each successfully-disarmed Trap on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "pilferers-pendant",
+          "name": "Pilferer's Pendant",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perChest",
+              "points": 1,
+              "text": "+1 for each opened Chest on your mat."
+            }
+          ],
+          "rulesText": "+1 for each opened Chest on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "warriors-amulet",
+          "name": "Warrior's Amulet",
+          "type": "amulet",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perMonster",
+              "points": 1,
+              "text": "+1 for each defeated Monster on your mat."
+            }
+          ],
+          "rulesText": "+1 for each defeated Monster on your mat.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "ethereal-orb",
+          "name": "Ethereal Orb",
+          "type": "orb",
+          "baseScore": 2,
+          "bonuses": [],
+          "rulesText": "Once per turn, you may spend 1 Perception to learn about one Unknown space of your choice.",
+          "ability": {
+            "kind": "ethereal",
+            "text": "Once per turn, you may spend 1 Perception to learn about one Unknown space of your choice."
+          },
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "obsidian-orb",
+          "name": "Obsidian Orb",
+          "type": "orb",
+          "baseScore": 2,
+          "bonuses": [],
+          "rulesText": "Flip this card face-down permanently, to learn about one Unknown space that contains a Feature. Builder chooses the space.",
+          "ability": {
+            "kind": "obsidian",
+            "text": "Flip this card face-down permanently, to learn about one Unknown space that contains a Feature. Builder chooses the space."
+          },
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "moon-shard-1",
+          "name": "Moon Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "moon-shard-2",
+          "name": "Moon Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "sun-shard-1",
+          "name": "Sun Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "sun-shard-2",
+          "name": "Sun Shard",
+          "type": "shard",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherNamedShard",
+              "points": 2,
+              "text": "+2 for each Shard you have that doesn't have the same name as this one."
+            }
+          ],
+          "rulesText": "+2 for each Shard you have that doesn't have the same name as this one.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "tranquil-goblet",
+          "name": "Tranquil Goblet",
+          "type": "cup",
+          "keyword": "harmony",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "shattered-grail",
+          "name": "Shattered Grail",
+          "type": "cup",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "shard",
+              "points": 2,
+              "text": "+2 if you have a Shard."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup. +2 if you have a Shard.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "grim-chalice",
+          "name": "Grim Chalice",
+          "type": "cup",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "cup",
+              "points": 4,
+              "text": "+4 if you have any other Cup."
+            }
+          ],
+          "rulesText": "+4 if you have any other Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "tome-of-divinity",
+          "name": "Tome of Divinity",
+          "type": "book",
+          "keyword": "harmony",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "book",
+              "points": 3,
+              "text": "+3 if you have any other Book."
+            }
+          ],
+          "rulesText": "+3 if you have any other Book.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "volume-of-dark-secrets",
+          "name": "Volume of Dark Secrets",
+          "type": "book",
+          "keyword": "discord",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "book",
+              "points": 3,
+              "text": "+3 if you have any other Book."
+            }
+          ],
+          "rulesText": "+3 if you have any other Book.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "scroll-of-discord",
+          "name": "Scroll of Discord",
+          "type": "scroll",
+          "baseScore": 3,
+          "bonuses": [
+            {
+              "kind": "perKeyword",
+              "keyword": "discord",
+              "points": 2,
+              "includeSelf": false,
+              "text": "+2 for each DISCORD item you have."
+            }
+          ],
+          "rulesText": "+2 for each DISCORD item you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "scroll-of-harmony",
+          "name": "Scroll of Harmony",
+          "type": "scroll",
+          "baseScore": 3,
+          "bonuses": [
+            {
+              "kind": "perKeyword",
+              "keyword": "harmony",
+              "points": 2,
+              "includeSelf": false,
+              "text": "+2 for each HARMONY item you have."
+            }
+          ],
+          "rulesText": "+2 for each HARMONY item you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "priest-statue",
+          "name": "Priest Statue",
+          "type": "statue",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "cup",
+              "points": 2,
+              "text": "+2 if you have any Cup."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have. +2 if you have any Cup.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "demon-statue",
+          "name": "Demon Statue",
+          "type": "statue",
+          "keyword": "discord",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "guardian-statue",
+          "name": "Guardian Statue",
+          "type": "statue",
+          "baseScore": 1,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            },
+            {
+              "kind": "ifHasType",
+              "treasureType": "amulet",
+              "points": 2,
+              "text": "+2 if you have any Amulet."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have. +2 if you have any Amulet.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "goddess-statue",
+          "name": "Goddess Statue",
+          "type": "statue",
+          "keyword": "harmony",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "perOtherType",
+              "treasureType": "statue",
+              "points": 1,
+              "text": "+1 for each other Statue you have."
+            }
+          ],
+          "rulesText": "+1 for each other Statue you have.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "gladewalkers-tiara",
+          "name": "Gladewalker's Tiara",
+          "type": "crown",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "crown",
+              "points": 1,
+              "text": "+1 if you have any other Crown."
+            },
+            {
+              "kind": "ifNoUnknownSpaces",
+              "points": 3,
+              "text": "+3 if there are no Unknown spaces on your map."
+            }
+          ],
+          "rulesText": "+1 if you have any other Crown. +3 if there are no Unknown spaces on your map.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        },
+        {
+          "id": "stygian-crown",
+          "name": "Stygian Crown",
+          "type": "crown",
+          "baseScore": 2,
+          "bonuses": [
+            {
+              "kind": "ifOtherType",
+              "treasureType": "crown",
+              "points": 1,
+              "text": "+1 if you have any other Crown."
+            },
+            {
+              "kind": "ifFirstExit",
+              "points": 3,
+              "text": "+3 if you exited the Lair first."
+            }
+          ],
+          "rulesText": "+1 if you have any other Crown. +3 if you exited the Lair first.",
+          "isPlaceholder": false,
+          "expansion": "base"
+        }
+      ],
+      "exitCount": 0,
+      "finalTurnFor": null,
+      "log": [
+        {
+          "id": "1-0",
+          "turn": 0,
+          "actor": "system",
+          "text": "Build your secret lair. Use all features and at least 17 of your 20 walls."
+        },
+        {
+          "id": "2-0",
+          "turn": 0,
+          "actor": "p2",
+          "text": "Rival AI seals a legal lair."
+        }
+      ],
+      "result": null,
+      "lastRoll": null,
+      "ignoreStrike": false,
+      "freeCreep": false,
+      "rewardQueue": [],
+      "afterTwist": null,
+      "twistPlayed": null,
+      "deferredAdapt": [],
+      "wispReturn": null,
+      "stumbleLeft": false,
+      "monsterDice": 2
+    },
+    "waiting": false,
+    "recap": [],
+    "you": "p1"
+  }
+}

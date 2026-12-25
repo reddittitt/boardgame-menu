@@ -13,8 +13,10 @@
    A cache-busted read of this file is left
    to the network so the page can compare it with GET_VERSION. Bare
    /sw.js may be edge-cached for hours.
+   /play/ is a separate static app. Those navigations and assets pass
+   through so this worker never substitutes the BGQuick shell.
 */
-var VERSION = "2026.11.21.186";
+var VERSION = "2026.11.21.187";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -244,6 +246,7 @@ function cacheOne(raw, pin) {
   try { url = new URL(raw, self.location.href); }
   catch (err) { return Promise.resolve("skip"); }
   if (url.origin !== self.location.origin) return Promise.resolve("skip");
+  if (url.pathname === "/play" || url.pathname.indexOf("/play/") === 0) return Promise.resolve("skip");
   if (url.pathname.indexOf("/put-away/") !== -1) return Promise.resolve("skip");
   if (/\.pdf$/i.test(url.pathname)) return Promise.resolve("skip");
   if (/\/sw\.js$/i.test(url.pathname)) return Promise.resolve("skip");
@@ -406,6 +409,7 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
   if (request.headers.has("range")) return;
+  if (url.pathname === "/play" || url.pathname.indexOf("/play/") === 0) return;
   if (url.pathname.indexOf("/put-away/") !== -1) return;
   if (/\.pdf$/i.test(url.pathname)) return;
   if (/\/sw\.js$/i.test(url.pathname)) return;
