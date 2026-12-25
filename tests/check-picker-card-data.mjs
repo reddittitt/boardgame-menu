@@ -1018,7 +1018,13 @@ for (const slug of slugs) {
   }
   if (coffeeRushWinter) {
     assert(!!entry, "coffee rush winter enrich");
-    if (oldEntry) assert(JSON.stringify(entry) === JSON.stringify(oldEntry), "coffee rush winter unchanged");
+    if (oldEntry) {
+      const leftCoffee = JSON.parse(JSON.stringify(entry));
+      const rightCoffee = JSON.parse(JSON.stringify(oldEntry));
+      delete leftCoffee.firstGameSetup;
+      delete rightCoffee.firstGameSetup;
+      assert(JSON.stringify(leftCoffee) === JSON.stringify(rightCoffee), "coffee rush winter unchanged");
+    }
     else assert(!oldEntry, "coffee rush winter is new");
     assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "462564", "coffee rush winter row");
     assert(entry.year === "2026" && entry.players === "2–4" && entry.time === "30–40", "coffee rush winter facts");
@@ -1067,6 +1073,12 @@ for (const slug of slugs) {
       delete right.rulebook;
       delete right.rulebookPublisher;
       delete right.rulebookSearchable;
+      delete left.firstGameSetup;
+      delete right.firstGameSetup;
+    }
+    if (slug === "moonrakers-titan-edition") {
+      delete left.howToPlayVideo;
+      delete right.howToPlayVideo;
     }
     assert(JSON.stringify(left) === JSON.stringify(right), slug + " changed more than expansions");
   } else if (radlandsMenu) {
@@ -1156,6 +1168,10 @@ for (const slug of slugs) {
       delete leftContent.rulebookSearchable;
       delete rightContent.rulebookPublisher;
       delete rightContent.rulebookSearchable;
+    }
+    if (slug === "moonrakers-titan-edition" || slug === "tag-team-arthurs-legacy") {
+      delete leftContent.howToPlayVideo;
+      delete rightContent.howToPlayVideo;
     }
     assert(JSON.stringify(leftContent) === JSON.stringify(rightContent), slug + " changed more than rules content");
   } else if (videoFill.has(slug)) {
@@ -1323,6 +1339,15 @@ for (const slug of slugs) {
       delete rightFields.commonMistakes;
       delete rightFields.rulesGlossary;
     }
+    const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+    if (v186Fill.has(slug)) {
+      delete leftFields.scoringSummary;
+      delete leftFields.howToPlayVideo;
+      delete leftFields.firstGameSetup;
+      delete rightFields.scoringSummary;
+      delete rightFields.howToPlayVideo;
+      delete rightFields.firstGameSetup;
+    }
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
 }
@@ -1338,9 +1363,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "184"].join(".");
-const currentVersion = ["2026", "11", "21", "185"].join(".");
-const currentEscaped = ["2026", "11", "21", "185"].join("\\.");
+const previousVersion = ["2026", "11", "21", "185"].join(".");
+const currentVersion = ["2026", "11", "21", "186"].join(".");
+const currentEscaped = ["2026", "11", "21", "186"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1360,9 +1385,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "184"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "185"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .185");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .186");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

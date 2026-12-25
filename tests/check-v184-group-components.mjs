@@ -252,9 +252,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 184", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -262,7 +262,17 @@ check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
 check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
 check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
-check("index.html unchanged", html === previousHtml);
+check("index.html catalog only adds v186 collection gaps", (() => {
+  const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+  const keys = ["scoringSummary","howToPlayVideo","firstGameSetup"];
+  const left = JSON.parse(JSON.stringify(now));
+  const right = JSON.parse(JSON.stringify(prev));
+  for (const slug of v186Fill) {
+    if (!left.enrich[slug] || !right.enrich[slug]) return false;
+    keys.forEach((key) => { delete left.enrich[slug][key]; delete right.enrich[slug][key]; });
+  }
+  return JSON.stringify(left) === JSON.stringify(right);
+})());
 
 const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
 check("check stays offline", !/\bfetch\s*\(/.test(selfText));

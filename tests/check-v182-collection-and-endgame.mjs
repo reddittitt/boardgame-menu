@@ -162,9 +162,14 @@ function userFacingText(value, out) {
 
 function stripNew(slug, game) {
   const copy = JSON.parse(JSON.stringify(game || {}));
-  if (slug === "parks-europe") parksFields.forEach((key) => delete copy[key]);
+  if (slug === "parks-europe") {
+    parksFields.forEach((key) => delete copy[key]);
+    delete copy.scoringSummary;
+    delete copy.howToPlayVideo;
+  }
   if (slug === "blank-slate") blankFields.forEach((key) => delete copy[key]);
   if (startingAdded.includes(slug)) delete copy.startingResources;
+  if (slug === "fractured-sky" || slug === "kingdomino-origins") delete copy.firstGameSetup;
   if (slug === "dixit-journey") {
     delete copy.teachingScript;
     delete copy.endOfGame;
@@ -246,7 +251,8 @@ for (const [slug, fields] of Object.entries(fieldMap)) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const v183Fill = new Set(["beyond-balderdash","boop","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","dixit-journey","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
-check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug) || v183Fill.has(slug)));
+const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug) || v183Fill.has(slug) || v186Fill.has(slug)));
 check("v182 fields stay filled", filled(now.enrich["parks-europe"].commonMistakes) && filled(now.enrich["blank-slate"].rulesGlossary) && filled(now.enrich["dixit-journey"].endOfGame));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("vinhos enrich untouched", JSON.stringify(now.enrich["vinhos-deluxe-edition"]) === JSON.stringify(prev.enrich["vinhos-deluxe-edition"]));
@@ -256,9 +262,9 @@ for (const slug of changedSlugs) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 182", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 182", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 181", !sw.includes("2026.11.21.181"));
-check("rules version 182", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 182", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

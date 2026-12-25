@@ -195,13 +195,15 @@ const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { c
 const previousGames = catalogOf(previousHtml);
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(previousGames.enrich.lairs));
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
-check("only added games changed", changed.every((slug) => added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug)));
+const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+check("only added games changed", changed.every((slug) => added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug)));
 for (const slug of added) {
   const now = JSON.parse(JSON.stringify(games.enrich[slug]));
   const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
   delete now.teachingScript;
   delete before.teachingScript;
-  if (slug === "parks-europe") ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources"].forEach((key) => { delete now[key]; delete before[key]; });
+  if (slug === "parks-europe") ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources","scoringSummary","howToPlayVideo"].forEach((key) => { delete now[key]; delete before[key]; });
+  if (slug === "earth") ["firstGameSetup"].forEach((key) => { delete now[key]; delete before[key]; });
   if (slug === "blank-slate") ["commonMistakes","rulesGlossary","startingResources"].forEach((key) => { delete now[key]; delete before[key]; });
   if (v183Fill.has(slug)) ["commonMistakes","rulesGlossary"].forEach((key) => { delete now[key]; delete before[key]; });
   check(slug + " other fields unchanged", JSON.stringify(now) === JSON.stringify(before));
@@ -210,9 +212,9 @@ for (const slug of added) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 178", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 178", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 177", !sw.includes("2026.11.21.177"));
-check("rules version 178", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 178", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

@@ -174,7 +174,8 @@ for (const slug of slugs) {
 }
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only target games changed", changed.every((slug) => slugs.includes(slug)));
+const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+check("only target games changed", changed.every((slug) => slugs.includes(slug) || v186Fill.has(slug)));
 check("every target game changed", slugs.every((slug) => changed.includes(slug) || (filledMistakes((prev.enrich[slug] || {}).commonMistakes) && filledGlossary((prev.enrich[slug] || {}).rulesGlossary) && JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug]))));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
@@ -191,9 +192,9 @@ check("100 percent mistakes and glossary coverage", covered === indexed);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 183", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 183", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 182", !sw.includes("2026.11.21.182"));
-check("rules version 183", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 183", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
