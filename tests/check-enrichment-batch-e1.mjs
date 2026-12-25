@@ -202,7 +202,8 @@ const teachBatchT1 = new Set(["blank-slate","earth","parks-europe","beyond-balde
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const v183Fill = new Set(["beyond-balderdash","boop","bus","castles-of-mad-king-ludwig","cat-in-the-box-deluxe-edition","crokinole","deadwood-1876","dimension","dinosaur-world","dixit-journey","fugitive","gem","goodcritters","hue","lie","rear-window","star-realms-colony-wars","the-resistance-avalon","werewords"]);
 const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
-check("only player-count games changed in the catalog", changed.every((slug) => playerCountAdded.includes(slug) || teachBatchT1.has(slug) || v182Fill.has(slug) || v183Fill.has(slug)));
+const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
+check("only player-count games changed in the catalog", changed.every((slug) => playerCountAdded.includes(slug) || teachBatchT1.has(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug)));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const previousComponentKeys = Object.keys(previousComponents);
@@ -253,9 +254,9 @@ for (const slug of target) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 177", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 177", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 176", !sw.includes("2026.11.21.176"));
-check("rules version 177", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 177", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

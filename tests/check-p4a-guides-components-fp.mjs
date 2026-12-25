@@ -230,9 +230,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.185";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.186";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.185 (VERSION 2026.11.21.185)"));
+check("rules version 179", rules.includes("v.186 (VERSION 2026.11.21.186)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -259,6 +259,16 @@ check("index.html otherwise unchanged", (() => {
     delete left.enrich[slug].rulesGlossary;
     delete right.enrich[slug].commonMistakes;
     delete right.enrich[slug].rulesGlossary;
+  }
+  const v186Fill = ["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"];
+  for (const slug of v186Fill) {
+    if (!left.enrich[slug] || !right.enrich[slug]) return false;
+    delete left.enrich[slug].scoringSummary;
+    delete left.enrich[slug].howToPlayVideo;
+    delete left.enrich[slug].firstGameSetup;
+    delete right.enrich[slug].scoringSummary;
+    delete right.enrich[slug].howToPlayVideo;
+    delete right.enrich[slug].firstGameSetup;
   }
   return JSON.stringify(left) === JSON.stringify(right);
 })());

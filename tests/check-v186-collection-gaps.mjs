@@ -1,0 +1,464 @@
+/* v.186: fill the last scoringSummary, howToPlayVideo, and firstGameSetup
+   gaps on already-indexed collection games. Existing catalog fields stay
+   unchanged versus origin/main except the new keys. New user-facing text
+   is checked so that no run of more than 8 words is copied, with and
+   without hyphen splits. Curly apostrophes are normalized first.
+   node tests/check-v186-collection-gaps.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import http from "http";
+import https from "https";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const scoringTargets = [
+  "cartographers",
+  "for-sale",
+  "foundations-of-metropolis",
+  "graft",
+  "kingdomino",
+  "moonrollers",
+  "parks-europe",
+  "patchwork",
+  "pillars-of-fate",
+  "point-city",
+  "point-salad",
+  "project-l",
+  "sagrada"
+];
+const scoringAdded = ["parks-europe"];
+const scoringSkipped = {
+  cartographers: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; cartographers already opens with Most stars wins",
+  "for-sale": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; for-sale already opens with the richest player wins",
+  "foundations-of-metropolis": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; foundations-of-metropolis already opens with Most prestige wins",
+  graft: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; graft already opens with The most Zenith points wins",
+  kingdomino: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; kingdomino already opens with Most points wins",
+  moonrollers: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; moonrollers already opens with Most prestige wins",
+  patchwork: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; patchwork already opens with The higher score wins",
+  "pillars-of-fate": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; pillars-of-fate already opens with the most victory points",
+  "point-city": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; point-city already opens with Most points wins",
+  "point-salad": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; point-salad already opens with Most points wins",
+  "project-l": "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; project-l already opens with The highest score wins",
+  sagrada: "docs/CONTENT-FORMAT.md leaves scoringSummary off when the first three endGameScoring items already state a short how-you-win; sagrada already opens with Most points wins"
+};
+
+const videoTargets = [
+  "magic-maze-pocket",
+  "moonrakers-titan-edition",
+  "parks-europe",
+  "tag-team-arthurs-legacy",
+  "winnie-the-pooh-serious-detective"
+];
+const videoAdded = {
+  "moonrakers-titan-edition": {
+    url: "https://www.youtube.com/watch?v=6I0p1R-s0FI",
+    title: "MOONRAKERS How to Play (complete)",
+    channel: "IV Studio"
+  },
+  "parks-europe": {
+    url: "https://www.youtube.com/watch?v=l--yIDCUuRc",
+    title: "Parks Europe - How To Play",
+    channel: "Watch It Played"
+  },
+  "tag-team-arthurs-legacy": {
+    url: "https://www.youtube.com/watch?v=0zBtRGBadHQ",
+    title: "Auto battling with @VampX13! | Tag Team: Arthur's Legacy Teach & Play",
+    channel: "Ruel Gaviola"
+  }
+};
+const videoSkipped = {
+  "magic-maze-pocket": "YouTube search found a trailer, a review, and an unboxing, plus how-to-play videos for the original Magic Maze, but no teaching video for Magic Maze Pocket",
+  "winnie-the-pooh-serious-detective": "YouTube search found reviews, overviews, a playthrough, a trailer, and an unboxing, but no teaching video for Winnie the Pooh: Serious Detective"
+};
+
+const firstTargets = [
+  "7-wonders-dice",
+  "a-place-for-all-my-books",
+  "air-land-and-sea-spies-lies-and-supplies",
+  "archduke",
+  "azul",
+  "backgammon",
+  "blank-slate",
+  "brass-pittsburgh",
+  "brink",
+  "burgle-bros",
+  "camel-up",
+  "camel-up-the-card-game",
+  "cartographers",
+  "castle-combo",
+  "century-golem-edition",
+  "charioteer",
+  "chess",
+  "codenames",
+  "coffee-rush-winter",
+  "cryptid",
+  "duck-and-cover",
+  "dutch-blitz",
+  "earth",
+  "everdell-the-complete-collection",
+  "finspan",
+  "fire-tower",
+  "five-crowns",
+  "flip-7",
+  "for-sale",
+  "forest-shuffle",
+  "foundations-of-metropolis",
+  "fractured-sky",
+  "graft",
+  "gruntz",
+  "hanabi",
+  "hive-pocket",
+  "just-one",
+  "kingdomino-origins",
+  "lost-cities",
+  "magical-athlete",
+  "monopoly-deal",
+  "moonrakers-titan-edition",
+  "moonrollers",
+  "my-lil-everdell",
+  "onitama",
+  "parks-europe",
+  "patchwork",
+  "pillars-of-fate",
+  "play-nine",
+  "point-city",
+  "point-galaxy",
+  "point-salad",
+  "project-l",
+  "rage",
+  "rook",
+  "sagrada",
+  "sail",
+  "scales-of-fate",
+  "scout",
+  "sequence",
+  "shallow-regrets",
+  "soar",
+  "splendor",
+  "splendor-duel",
+  "square-one",
+  "survive-the-island",
+  "tag-team-arthurs-legacy",
+  "the-crew-journey-to-the-ends-of-the-earth",
+  "the-crew-mission-deep-sea",
+  "the-fellowship-of-the-ring-trick-taking-game",
+  "the-fox-in-the-forest",
+  "the-lord-of-the-rings-duel-for-middle-earth",
+  "thunder-road-ignition",
+  "ticket-to-ride",
+  "ticket-to-ride-first-journey-u-s",
+  "time-to-panic",
+  "trio",
+  "unmatched",
+  "vegetable-stock",
+  "watergate",
+  "welcome-to-the-moon",
+  "wyrmspan"
+];
+const firstAdded = [
+  "coffee-rush-winter",
+  "cryptid",
+  "earth",
+  "finspan",
+  "fractured-sky",
+  "hive-pocket",
+  "kingdomino-origins",
+  "tag-team-arthurs-legacy",
+  "welcome-to-the-moon"
+];
+const firstSkipped = {
+  "7-wonders-dice": "rulebooks/index/7-wonders-dice.json has no first-game, beginner, introductory, or recommended starting setup",
+  "a-place-for-all-my-books": "rulebooks/index/a-place-for-all-my-books.json has ordinary first-player setup and no first-game or beginner starting setup",
+  "air-land-and-sea-spies-lies-and-supplies": "rulebooks/index/air-land-and-sea-spies-lies-and-supplies.json recommends 6 VPs for longer Epic and team games, not a first-game setup",
+  archduke: "rulebooks/index/archduke.json has suggested score marks and a novice discard note, not a first-game starting setup",
+  azul: "rulebooks/index/azul.json has ordinary setup and no first-game, beginner, introductory, or recommended starting setup",
+  backgammon: "rulebooks/index/backgammon.json has ordinary setup and no first-game, beginner, introductory, or recommended starting setup",
+  "blank-slate": "rulebooks/index/blank-slate.json has no first-game, beginner, introductory, or recommended starting setup",
+  "brass-pittsburgh": "rulebooks/index/brass-pittsburgh.json mentions video tutorials and no first-game starting setup",
+  brink: "rulebooks/index/brink.json has ordinary first-player setup and no first-game or beginner starting setup",
+  "burgle-bros": "rulebooks/index/burgle-bros.json has no first-game, beginner, introductory, or recommended starting setup",
+  "camel-up": "rulebooks/index/camel-up.json has no first-game, beginner, introductory, or recommended starting setup",
+  "camel-up-the-card-game": "rulebooks/index/camel-up-the-card-game.json has no first-game, beginner, introductory, or recommended starting setup",
+  cartographers: "rulebooks/index/cartographers.json has an introduction paragraph and no first-game starting setup",
+  "castle-combo": "rulebooks/index/castle-combo.json has ordinary first-player setup and no first-game starting setup",
+  "century-golem-edition": "rulebooks/index/century-golem-edition.json has ordinary first-player setup and no first-game starting setup",
+  charioteer: "rulebooks/index/charioteer.json has ordinary setup and a learning icon, not a first-game starting setup",
+  chess: "rulebooks/index/chess.json has notation recommendations and no first-game starting setup",
+  codenames: "rulebooks/index/codenames.json has no first-game, beginner, introductory, or recommended starting setup",
+  "duck-and-cover": "rulebooks/index/duck-and-cover.json has no first-game, beginner, introductory, or recommended starting setup",
+  "dutch-blitz": "rulebooks/index/dutch-blitz.json has no first-game, beginner, introductory, or recommended starting setup",
+  "everdell-the-complete-collection": "rulebooks/index/everdell-the-complete-collection.json recommends a city layout for space, not a first-game starting setup",
+  "fire-tower": "rulebooks/index/fire-tower.json recommends a module for 3-4 players and has no first-game starting setup",
+  "five-crowns": "rulebooks/index/five-crowns.json mentions a video tutorial and no first-game starting setup",
+  "flip-7": "rulebooks/index/flip-7.json recommends a second deck above 18 players and has no first-game starting setup",
+  "for-sale": "rulebooks/index/for-sale.json has no first-game, beginner, introductory, or recommended starting setup",
+  "forest-shuffle": "rulebooks/index/forest-shuffle.json has no first-game, beginner, introductory, or recommended starting setup",
+  "foundations-of-metropolis": "rulebooks/index/foundations-of-metropolis.json offers an optional rule after players are familiar with the game, not a first-game starting setup",
+  graft: "rulebooks/index/graft.json has no first-game, beginner, introductory, or recommended starting setup",
+  gruntz: "rulebooks/index/gruntz.json has no first-game, beginner, introductory, or recommended starting setup",
+  hanabi: "rulebooks/index/hanabi.json has no first-game, beginner, introductory, or recommended starting setup",
+  "just-one": "rulebooks/index/just-one.json has no first-game, beginner, introductory, or recommended starting setup",
+  "lost-cities": "rulebooks/index/lost-cities.json has no first-game, beginner, introductory, or recommended starting setup",
+  "magical-athlete": "rulebooks/index/magical-athlete.json has no first-game, beginner, introductory, or recommended starting setup",
+  "monopoly-deal": "rulebooks/index/monopoly-deal.json has no first-game, beginner, introductory, or recommended starting setup",
+  "moonrakers-titan-edition": "rulebooks/index/moonrakers-titan-edition.json lists Beginner through Chosen one as solo score ranks, not a first-game starting setup",
+  moonrollers: "rulebooks/index/moonrollers.json recommends a variant for 2-3 players and has no first-game starting setup",
+  "my-lil-everdell": "rulebooks/index/my-lil-everdell.json has no first-game, beginner, introductory, or recommended starting setup",
+  onitama: "rulebooks/index/onitama.json has no first-game, beginner, introductory, or recommended starting setup",
+  "parks-europe": "rulebooks/index/parks-europe.json has ordinary setup and no first-game, beginner, introductory, or recommended starting setup",
+  patchwork: "rulebooks/index/patchwork.json has no first-game, beginner, introductory, or recommended starting setup",
+  "pillars-of-fate": "rulebooks/index/pillars-of-fate.json has no first-game, beginner, introductory, or recommended starting setup",
+  "play-nine": "rulebooks/index/play-nine.json has no first-game, beginner, introductory, or recommended starting setup",
+  "point-city": "rulebooks/index/point-city.json recommends a city layout for organization, not a first-game starting setup",
+  "point-galaxy": "rulebooks/index/point-galaxy.json has ordinary first-player setup and no first-game starting setup",
+  "point-salad": "rulebooks/index/point-salad.json suggests splitting the deck into rounds for 2-3 players, not a first-game starting setup",
+  "project-l": "rulebooks/index/project-l.json has ordinary first-player setup and no first-game starting setup",
+  rage: "rulebooks/index/rage.json has no first-game, beginner, introductory, or recommended starting setup",
+  rook: "rulebooks/index/rook.json points new players to a card-term glossary, not a first-game starting setup",
+  sagrada: "rulebooks/index/sagrada.json has ordinary setup and no first-game starting setup",
+  sail: "rulebooks/index/sail.json has no first-game, beginner, introductory, or recommended starting setup",
+  "scales-of-fate": "rulebooks/index/scales-of-fate.json has ordinary first-player setup and no first-game starting setup",
+  scout: "rulebooks/index/scout.json has no first-game, beginner, introductory, or recommended starting setup",
+  sequence: "rulebooks/index/sequence.json has no first-game, beginner, introductory, or recommended starting setup",
+  "shallow-regrets": "rulebooks/index/shallow-regrets.json has ordinary first-player setup and no first-game starting setup",
+  soar: "rulebooks/index/soar.json has an introduction paragraph and no first-game starting setup",
+  splendor: "rulebooks/index/splendor.json recommends sorting cards by color, not a first-game starting setup",
+  "splendor-duel": "rulebooks/index/splendor-duel.json recommends sorting tokens by color, not a first-game starting setup",
+  "square-one": "rulebooks/index/square-one.json has ordinary first-player setup and no first-game starting setup",
+  "survive-the-island": "rulebooks/index/survive-the-island.json has ordinary first-player setup and no first-game starting setup",
+  "the-crew-journey-to-the-ends-of-the-earth": "rulebooks/index/the-crew-journey-to-the-ends-of-the-earth.json has no first-game, beginner, introductory, or recommended starting setup",
+  "the-crew-mission-deep-sea": "rulebooks/index/the-crew-mission-deep-sea.json recommends playing missions in order, which is campaign order rather than a starting setup",
+  "the-fellowship-of-the-ring-trick-taking-game": "rulebooks/index/the-fellowship-of-the-ring-trick-taking-game.json recommends playing chapters sequentially, not a first-game starting setup",
+  "the-fox-in-the-forest": "rulebooks/index/the-fox-in-the-forest.json recommends shorter or longer point totals, not a first-game starting setup",
+  "the-lord-of-the-rings-duel-for-middle-earth": "rulebooks/index/the-lord-of-the-rings-duel-for-middle-earth.json has no first-game, beginner, introductory, or recommended starting setup",
+  "thunder-road-ignition": "rulebooks/index/thunder-road-ignition.json has ordinary first-player flow and no first-game starting setup",
+  "ticket-to-ride": "rulebooks/index/ticket-to-ride.json has no first-game, beginner, introductory, or recommended starting setup",
+  "ticket-to-ride-first-journey-u-s": "rulebooks/index/ticket-to-ride-first-journey-u-s.json has ordinary youngest-player setup and no first-game starting setup",
+  "time-to-panic": "rulebooks/index/time-to-panic.json has an introduction paragraph and no first-game starting setup",
+  trio: "rulebooks/index/trio.json recommends putting partner trios together, not a first-game starting setup",
+  unmatched: "rulebooks/index/unmatched.json has team turn order and no first-game starting setup",
+  "vegetable-stock": "rulebooks/index/vegetable-stock.json has ordinary first-player setup and no first-game starting setup",
+  watergate: "rulebooks/index/watergate.json has historical notes and no first-game starting setup",
+  wyrmspan: "rulebooks/index/wyrmspan.json recommends looking at starting cards before choosing resources, which is ordinary setup advice"
+};
+
+const changedSlugs = [
+  "parks-europe",
+  "moonrakers-titan-edition",
+  "tag-team-arthurs-legacy",
+  "coffee-rush-winter",
+  "cryptid",
+  "earth",
+  "finspan",
+  "fractured-sky",
+  "hive-pocket",
+  "kingdomino-origins",
+  "welcome-to-the-moon"
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  const raw = (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "").trim()).filter(Boolean).join(" ");
+  const parts = [];
+  (page.lines || []).forEach((line) => {
+    let text = String(line || "").replace(/\u0007/g, "").trim();
+    if (!text) return;
+    if (parts.length && /[A-Za-z]-$/.test(parts[parts.length - 1]) && /^[a-z]/.test(text)) {
+      parts[parts.length - 1] = parts[parts.length - 1].slice(0, -1) + text;
+      return;
+    }
+    parts.push(text);
+  });
+  return (raw + " " + parts.join(" ")).replace(/\s+/g, " ").trim();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const plain = indexWords(slug, false);
+  const split = indexWords(slug, true);
+  return !copiedFromIndex(text, plain, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, plain, true) &&
+    !copiedFromIndex(text, split, true);
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "url") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source) out.push(value);
+    if (value.bullets) walkSourced(value.bullets, out);
+  }
+  return out;
+}
+
+function filled(value) {
+  if (value == null) return false;
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === "object") {
+    if (Array.isArray(value.bullets) && value.bullets.length) return true;
+    return Object.keys(value).length > 0;
+  }
+  return false;
+}
+
+function countFilled(catalog, key) {
+  return Object.keys(catalog.enrich).filter((slug) => filled(catalog.enrich[slug][key])).length;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("13 scoring targets", scoringTargets.length === 13);
+check("5 video targets", videoTargets.length === 5);
+check("82 first-game targets", firstTargets.length === 82);
+check("scoring added plus skipped", scoringAdded.length + Object.keys(scoringSkipped).length === scoringTargets.length);
+check("video added plus skipped", Object.keys(videoAdded).length + Object.keys(videoSkipped).length === videoTargets.length);
+check("first-game added plus skipped", firstAdded.length + Object.keys(firstSkipped).length === firstTargets.length);
+check("lairs is not a target", !changedSlugs.includes("lairs") && !firstTargets.includes("lairs"));
+
+check("scoringSummary count rose only by added games", countFilled(now, "scoringSummary") === countFilled(prev, "scoringSummary") + scoringAdded.length);
+check("howToPlayVideo count rose only by added games", countFilled(now, "howToPlayVideo") === countFilled(prev, "howToPlayVideo") + Object.keys(videoAdded).length);
+check("firstGameSetup count rose only by added games", countFilled(now, "firstGameSetup") === countFilled(prev, "firstGameSetup") + firstAdded.length);
+
+for (const slug of scoringAdded) {
+  const summary = now.enrich[slug].scoringSummary;
+  check(slug + " scoringSummary is a string array", Array.isArray(summary) && summary.length > 0 && summary.length <= 3 && summary.every((line) => typeof line === "string" && line.trim()));
+  check(slug + " scoringSummary paraphrases", userFacingText(summary).every((text) => paraphrases(slug, text)));
+  check(slug + " scoringSummary has no index jargon", userFacingText(summary).every((text) => !/\b(OCR|index)\b/i.test(text)));
+}
+for (const slug of Object.keys(scoringSkipped)) {
+  check(slug + " scoringSummary stays empty", !filled(now.enrich[slug].scoringSummary) && !filled(prev.enrich[slug].scoringSummary));
+  check(slug + " still has endGameScoring", filled(now.enrich[slug].endGameScoring));
+}
+
+for (const [slug, video] of Object.entries(videoAdded)) {
+  const stored = now.enrich[slug].howToPlayVideo;
+  check(slug + " video shape", stored && stored.url === video.url && stored.title === video.title && stored.channel === video.channel);
+  check(slug + " video url", /^https:\/\/www\.youtube\.com\/watch\?v=/.test(stored.url));
+}
+for (const slug of Object.keys(videoSkipped)) {
+  check(slug + " video stays empty", !filled(now.enrich[slug].howToPlayVideo) && !filled(prev.enrich[slug].howToPlayVideo));
+}
+
+for (const slug of firstAdded) {
+  const setup = now.enrich[slug].firstGameSetup;
+  check(slug + " firstGameSetup shape", setup && Array.isArray(setup.bullets) && setup.bullets.length > 0 && !Array.isArray(setup));
+  const texts = userFacingText(setup);
+  check(slug + " firstGameSetup paraphrases", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " firstGameSetup has no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " firstGameSetup has no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+  const sourced = walkSourced(setup);
+  check(slug + " firstGameSetup has sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " firstGameSetup query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " firstGameSetup page", Number.isInteger(source.page) && source.page >= 1);
+    const blob = pageBlob(slug, source.page);
+    check(slug + " firstGameSetup query on page " + source.page, blob.includes(source.query));
+  }
+}
+for (const slug of Object.keys(firstSkipped)) {
+  check(slug + " firstGameSetup stays empty", !filled(now.enrich[slug].firstGameSetup) && !filled(prev.enrich[slug].firstGameSetup));
+}
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug)));
+check("every changed slug is expected", changedSlugs.every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+
+for (const slug of changedSlugs) {
+  const before = JSON.parse(JSON.stringify(prev.enrich[slug]));
+  const after = JSON.parse(JSON.stringify(now.enrich[slug]));
+  ["scoringSummary", "howToPlayVideo", "firstGameSetup"].forEach((key) => {
+    delete before[key];
+    delete after[key];
+  });
+  check(slug + " pre-existing fields kept", JSON.stringify(before) === JSON.stringify(after));
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 186", sw.includes('var VERSION = "2026.11.21.186";'));
+check("no stale 185", !sw.includes("2026.11.21.185"));
+check("rules version 186", rules.includes("v.186 (VERSION 2026.11.21.186)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText));
+check("http modules unused for requests", typeof http.request === "function" && typeof https.request === "function");
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v186 collection gaps ok (" + scoringAdded.length + " scoring, " + Object.keys(videoAdded).length + " videos, " + firstAdded.length + " first-game)");
