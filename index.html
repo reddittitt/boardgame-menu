@@ -303263,6 +303263,81 @@
     markRecentlyViewed(g);
     mountRulebookSearch(g, rulebookHref);
     paintSetupPhoto(slug, selectedCount, selectedSetupId);
+    /* A byCount photo needs a selected player count. Games without
+       setupByPlayerCount never set one, so gate the photo from the
+       printed player range and keep every other section unchanged. */
+    if (!hasSetupByPlayerCount) {
+      loadSetupPhotoSpec(slug).then(function (spec) {
+        if (detailSlug !== slug) return;
+        if (!spec || !spec.byCount || typeof spec.byCount !== "object" || Array.isArray(spec.byCount)) return;
+        var span = playerSpan(g.players);
+        var photoCounts = [];
+        if (span && !span.open && span.max >= span.min && (span.max - span.min) <= 12) {
+          for (var n = span.min; n <= span.max; n++) photoCounts.push(String(n));
+        } else {
+          photoCounts = Object.keys(spec.byCount).sort(function (a, b) {
+            return parseInt(a, 10) - parseInt(b, 10);
+          });
+        }
+        if (!photoCounts.length) return;
+        var requested = (detailQuery && detailQuery.count) || urlPlayerCount() || ((playMemory[slug] && playMemory[slug].count) || "");
+        selectedCount = countIsListed(photoCounts, requested) ? String(requested) : photoCounts[0];
+        if (countIsListed(photoCounts, (detailQuery && detailQuery.count) || urlPlayerCount())) urlLockedCount = true;
+
+        var bar = document.getElementById("table-bar");
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.className = "table-bar";
+          bar.id = "table-bar";
+          var body = appEl.querySelector(".detail-body");
+          if (body && body.parentNode) body.parentNode.insertBefore(bar, body);
+        }
+        var top = bar.querySelector(".table-bar-top");
+        if (!top) {
+          top = document.createElement("div");
+          top.className = "table-bar-top";
+          bar.insertBefore(top, bar.firstChild);
+        }
+        if (!top.querySelector(".playercount-controls")) {
+          var controls = document.createElement("div");
+          controls.className = "playercount-controls";
+          controls.setAttribute("role", "group");
+          controls.setAttribute("aria-label", "Player count");
+          controls.innerHTML = photoCounts.map(function (c) {
+            var on = c === String(selectedCount);
+            return (
+              '<button type="button" class="pc-btn" data-count="' + escapeHtml(c) + '" ' +
+              'aria-pressed="' + (on ? "true" : "false") + '"' +
+              (on ? ' data-active="true"' : "") +
+              ">" + escapeHtml(c) + "p</button>"
+            );
+          }).join("");
+          top.appendChild(controls);
+        }
+        Array.prototype.forEach.call(top.querySelectorAll(".pc-btn[data-count]"), function (btn) {
+          btn.addEventListener("click", function () {
+            var count = btn.getAttribute("data-count");
+            if (!count) return;
+            selectedCount = count;
+            urlLockedCount = true;
+            Array.prototype.forEach.call(top.querySelectorAll(".pc-btn[data-count]"), function (other) {
+              var on = other.getAttribute("data-count") === String(selectedCount);
+              if (on) {
+                other.setAttribute("data-active", "true");
+                other.setAttribute("aria-pressed", "true");
+              } else {
+                other.removeAttribute("data-active");
+                other.setAttribute("aria-pressed", "false");
+              }
+            });
+            paintSetupPhoto(slug, selectedCount, selectedSetupId);
+            savePlayMemory();
+          });
+        });
+        paintSetupPhoto(slug, selectedCount, selectedSetupId);
+        savePlayMemory();
+      });
+    }
     paintExpansionGuide(slug);
     mountPieceCheck(g, {
       count: selectedCount,
