@@ -125,6 +125,12 @@
     "query": "Determine a start player",
     "from": "index"
   },
+  "ai-space-puzzle": {
+    "text": "The table chooses who plays the AI, and every round opens with that player's message.",
+    "page": 3,
+    "query": "role of the AI",
+    "from": "index"
+  },
   "air-land-and-sea": {
     "text": "Whoever is dealt the red Supreme Commander card opens the battle.",
     "page": 3,
@@ -221,6 +227,12 @@
     "query": "most recently went swimming becomes the starting player",
     "from": "rules"
   },
+  "avant-carde": {
+    "text": "A random player receives the first-player token and shops first.",
+    "page": 3,
+    "query": "Give a random player the First Player Token",
+    "from": "index"
+  },
   "azul": {
     "text": "The player who most recently visited Portugal takes the starting player marker (F).",
     "page": 2,
@@ -273,6 +285,12 @@
     "text": "The player who did not deal takes the opening turn, and the two players then alternate.",
     "page": 1,
     "query": "The non-dealer plays first",
+    "from": "index"
+  },
+  "bear-raid": {
+    "text": "The table chooses who opens and gives that player the first-player marker.",
+    "page": 1,
+    "query": "Choose a player to go first",
     "from": "index"
   },
   "beyond-balderdash": {
@@ -519,6 +537,12 @@
     "text": "The group selects someone to open, and play then continues clockwise.",
     "page": 3,
     "query": "Choose a player to go first",
+    "from": "index"
+  },
+  "catacombs-and-castles": {
+    "text": "The team opposite the printed board side takes the first hero action.",
+    "page": 5,
+    "query": "goes first",
     "from": "index"
   },
   "catan": {
@@ -893,6 +917,12 @@
     "query": "Choose a starting player, that player chooses",
     "from": "index"
   },
+  "fiction": {
+    "text": "The Lie-brarian opens by choosing the secret word and starting the timer.",
+    "page": 2,
+    "query": "Starts the 10-minute timer",
+    "from": "index"
+  },
   "finspan": {
     "text": "The opening player is chosen at random and receives the first-player token.",
     "page": 2,
@@ -1149,6 +1179,12 @@
     "text": "Whoever shuffled the status deck opens the first auction.",
     "page": 3,
     "query": "player who shuffled the deck starts the game",
+    "from": "index"
+  },
+  "hollywood-1947": {
+    "text": "The lowest job number opens the round, and turns then move clockwise.",
+    "page": 5,
+    "query": "lowest number on their",
     "from": "index"
   },
   "horrified": {
@@ -1895,6 +1931,12 @@
     "query": "Bidding begins with the player to the dealer",
     "from": "index"
   },
+  "ragnarocks": {
+    "text": "A random choice decides who plays ivory, and ivory takes the opening turn of the basic game.",
+    "page": 3,
+    "query": "Randomly determine which player",
+    "from": "index"
+  },
   "raiders-of-scythia": {
     "text": "Randomly decide on a starting player for the game.",
     "page": 4,
@@ -2451,6 +2493,12 @@
     "text": "The player who most recently won a game of Terraforming Mars is given the first player marker.",
     "page": 7,
     "query": "The player who most recently won a",
+    "from": "index"
+  },
+  "tetrarchia": {
+    "text": "Diocletian takes the opening turn, and later turns follow the Roma icon clockwise.",
+    "page": 2,
+    "query": "start the game with Diocletian",
     "from": "index"
   },
   "thats-a-question": {
