@@ -45,7 +45,7 @@ const indexed = {
   },
   "shh": {
     needles: ["vowel", "consonant", "shh"],
-    rulebook: "https://www.dropbox.com/s/71pz2276thdsq4s/SHH_Rules_Sheet.pdf?dl=0",
+    rulebook: "https://www.dropbox.com/s/71pz2276thdsq4s/SHH_Rules_Sheet.pdf?dl=1",
     firstPlayer: true
   },
   "pharaohs-gulo-gulo": {
