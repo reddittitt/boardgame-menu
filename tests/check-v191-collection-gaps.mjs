@@ -1,0 +1,196 @@
+/* v.191: Raiders of Scythia starting resources, Rallyman: GT official
+   index and sourced core sections, and collection games that still have
+   no official English publisher PDF.
+   node tests/check-v191-collection-gaps.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const open = html.indexOf(">", html.indexOf('<script id="games-json"')) + 1;
+const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
+const prevHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prevOpen = prevHtml.indexOf(">", prevHtml.indexOf('<script id="games-json"')) + 1;
+const prev = JSON.parse(prevHtml.slice(prevOpen, prevHtml.indexOf("</script>", prevOpen)));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/manifest.json"), "utf8"));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+function pageBlob(slug, page) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const found = (data.pages || []).find((item) => item.page === page);
+  return ((found && found.lines) || []).join("\n");
+}
+
+function walkSourced(value, out) {
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return;
+  }
+  if (value.source && typeof value.source === "object") out.push(value);
+  Object.keys(value).forEach((key) => {
+    if (key !== "source") walkSourced(value[key], out);
+  });
+}
+
+function userFacingText(value, out) {
+  if (typeof value === "string") {
+    if (value.trim()) out.push(value);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return;
+  }
+  Object.keys(value).forEach((key) => {
+    if (key !== "source") userFacingText(value[key], out);
+  });
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const text = (data.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplit) {
+  const tw = words(text, hyphenSplit);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  return !copiedFromIndex(text, indexWords(slug, true), true) && !copiedFromIndex(text, indexWords(slug, false), false);
+}
+
+const skipped = {
+  "candy-land-bluey": "Hasbro instructions.hasbro.com lists other Candy Land editions, including A4813, G1726, and licensed editions, but search for model G1014 and Candy Land Bluey returns no instruction PDF. Classic Candy Land PDFs are different editions.",
+  "explorers-of-navoria": "Dranda Games product page for the Explorers of Navoria base game shows rulebook cover images and a how-to-play video, and https://www.drandagames.co.uk/pages/downloads and /pages/rules return HTTP 404. No live publisher PDF URL was found.",
+  "magical-athlete-second-wind": "CMYK product page for Magical Athlete: Second Wind links a how-to-play video and no rules PDF. https://www.cmyk.games/pages/rules and /pages/downloads return HTTP 404. BGG, retailer, and fan copies are not a publisher-hosted PDF.",
+  "mountain-goats-legacy": "Allplay product page links only https://cdn.shopify.com/s/files/1/0143/6178/8473/files/MGL-Journal-v6.pdf, a one-page score journal, not the rulebook. The Allplay assets rulebook URL pattern returns HTTP 404. Ostia lists a German Mountain Goats Saga PDF, which is not the English Allplay edition.",
+  "skulls-of-sedlec-essential-collection": "https://buttonshygames.com/products/skulls-of-sedlec-essential-collection returns HTTP 404. Button Shy lists the wallet game and expansions, not an Essential Collection rules PDF. The itch.io print-and-play file is a paid download for a different product."
+};
+
+const raiders = games.enrich["raiders-of-scythia"];
+check("raiders stays group", !!(raiders && raiders.group === true && raiders.bggId === "301880"));
+check("raiders index kept", fs.existsSync(path.join(root, "rulebooks/index/raiders-of-scythia.json")));
+check("raiders startingResources filled", !!(raiders && raiders.startingResources && Array.isArray(raiders.startingResources.bullets) && raiders.startingResources.bullets.length >= 4));
+check("raiders first-player kept", !!(firstPlayer["raiders-of-scythia"] && previousFirst["raiders-of-scythia"] && JSON.stringify(firstPlayer["raiders-of-scythia"]) === JSON.stringify(previousFirst["raiders-of-scythia"])));
+{
+  const before = JSON.parse(JSON.stringify(prev.enrich["raiders-of-scythia"]));
+  const after = JSON.parse(JSON.stringify(raiders));
+  delete before.startingResources;
+  delete after.startingResources;
+  check("raiders other fields kept", JSON.stringify(before) === JSON.stringify(after));
+}
+
+const rally = games.enrich["rallyman-gt"];
+const rallyPdf = "https://www.bouvier-international.com/images/contenu_rallyman_hgg/rallyman_gt/regles%20du%20jeu/Anglais/RALLYMAN-GT_CORE_Rulebook_1-1_EN.pdf";
+check("rallyman stays owned", !!(rally && rally.mine === true && rally.bggId === "256589"));
+check("rallyman index exists", fs.existsSync(path.join(root, "rulebooks/index/rallyman-gt.json")));
+check("rallyman listed in manifest", Array.isArray(manifest.games) && manifest.games.includes("rallyman-gt"));
+check("rallyman searchable publisher pdf", !!(rally && rally.rulebook === rallyPdf && rally.rulebookPublisher === rallyPdf && rally.rulebookSearchable === true));
+check("rallyman startingResources filled", !!(rally && rally.startingResources && Array.isArray(rally.startingResources.bullets) && rally.startingResources.bullets.length > 0));
+check("rallyman first-player added", !!(firstPlayer["rallyman-gt"] && firstPlayer["rallyman-gt"].from === "index"));
+{
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/rallyman-gt.json"), "utf8"));
+  const pages = Array.isArray(data.pages) ? data.pages : [];
+  const lines = pages.flatMap((page) => Array.isArray(page.lines) ? page.lines : []);
+  const blob = lines.join(" ").toLowerCase();
+  check("rallyman slug matches", data.slug === "rallyman-gt");
+  check("rallyman has pages and lines", pages.length > 0 && lines.length > 0);
+  check("rallyman names the game", blob.includes("rallyman") && blob.includes("gear") && blob.includes("holy grail"));
+  check("rallyman names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blob));
+}
+
+const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
+check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
+check("manifest added rallyman-gt", !(previousManifest.games || []).includes("rallyman-gt") && (manifest.games || []).includes("rallyman-gt"));
+
+for (const slug of ["raiders-of-scythia", "rallyman-gt"]) {
+  const fields = slug === "raiders-of-scythia"
+    ? ["startingResources"]
+    : ["quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources"];
+  const sourced = [];
+  const texts = [];
+  fields.forEach((field) => {
+    walkSourced(games.enrich[slug][field], sourced);
+    userFacingText(games.enrich[slug][field], texts);
+  });
+  if (slug === "rallyman-gt") userFacingText(firstPlayer[slug] && firstPlayer[slug].text, texts);
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).toLowerCase().includes(String(source.query).toLowerCase()));
+  }
+  check(slug + " paraphrases index", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+}
+
+if (firstPlayer["rallyman-gt"]) {
+  const row = firstPlayer["rallyman-gt"];
+  check("rallyman first-player query on page", pageBlob("rallyman-gt", row.page).toLowerCase().includes(String(row.query).toLowerCase()));
+}
+
+for (const [slug, reason] of Object.entries(skipped)) {
+  check(slug + " stays unindexed", !fs.existsSync(path.join(root, "rulebooks/index", slug + ".json")));
+  check(slug + " stays out of the manifest", !(manifest.games || []).includes(slug));
+  check(slug + " skip reason recorded", typeof reason === "string" && reason.length > 40);
+  check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
+}
+
+const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only raiders and rallyman enrich changed", changed.every((slug) => slug === "raiders-of-scythia" || slug === "rallyman-gt"));
+check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 191", sw.includes('var VERSION = "2026.11.21.191";'));
+check("no stale 190", !sw.includes("2026.11.21.190"));
+check("rules version 191", rules.includes("v.191 (VERSION 2026.11.21.191)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v191 collection gaps ok");

@@ -199,9 +199,9 @@ check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.it
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 185", sw.includes('var VERSION = "2026.11.21.190";'));
+check("version 185", sw.includes('var VERSION = "2026.11.21.191";'));
 check("no stale 184", !sw.includes("2026.11.21.184"));
-check("rules version 185", rules.includes("v.190 (VERSION 2026.11.21.190)"));
+check("rules version 185", rules.includes("v.191 (VERSION 2026.11.21.191)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -226,7 +226,11 @@ check("index.html catalog only adds v186 collection gaps", (() => {
     v189Keys.forEach((key) => { delete left.enrich[slug][key]; delete right.enrich[slug][key]; });
   }
   delete left.enrich["rallyman-gt"];
-  if (Array.isArray(left.names)) left.names = left.names.filter((name) => name !== "Rallyman: GT");
+  delete right.enrich["rallyman-gt"];
+  if (left.enrich["raiders-of-scythia"] && right.enrich["raiders-of-scythia"]) {
+    delete left.enrich["raiders-of-scythia"].startingResources;
+    delete right.enrich["raiders-of-scythia"].startingResources;
+  }
   if (left.enrich["kelp-shark-vs-octopus"] && right.enrich["kelp-shark-vs-octopus"]) {
     delete left.enrich["kelp-shark-vs-octopus"].expansions;
     delete right.enrich["kelp-shark-vs-octopus"].expansions;
