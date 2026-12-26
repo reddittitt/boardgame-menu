@@ -199,9 +199,9 @@ check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.it
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 185", sw.includes('var VERSION = "2026.11.21.187";'));
+check("version 185", sw.includes('var VERSION = "2026.11.21.188";'));
 check("no stale 184", !sw.includes("2026.11.21.184"));
-check("rules version 185", rules.includes("v.187 (VERSION 2026.11.21.187)"));
+check("rules version 185", rules.includes("v.188 (VERSION 2026.11.21.188)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

@@ -16,7 +16,7 @@
    /play/ is a separate static app. Those navigations and assets pass
    through so this worker never substitutes the BGQuick shell.
 */
-var VERSION = "2026.11.21.187";
+var VERSION = "2026.11.21.188";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
