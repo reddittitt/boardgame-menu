@@ -56,6 +56,7 @@ const ADDED = [
 const SKIPPED = [
   ["367966", "endeavor-deep-sea", "Endeavor: Deep Sea"]
 ];
+const v189Filled = new Set([]);
 const CONTENT = ["quickStart", "setupByPlayerCount", "teachingScript", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "picker", "howToPlayVideo", "rulebook", "rulesGlossary", "description"];
 
 function gameById(id) {
@@ -81,7 +82,8 @@ for (const [id, name, year, players, time] of ADDED) {
   assert(!Object.prototype.hasOwnProperty.call(map, id), slug + " is in ownersByBggId");
   assert(row.year === year && row.players === players && row.time === time, slug + " facts");
   assert(row.bggTime && row.bggTime.min > 0 && row.bggTime.max > 0, slug + " bgg time");
-  assert(row.rulesStatus === "pending", slug + " rules");
+  if (!v189Filled.has(slug)) assert(row.rulesStatus === "pending", slug + " rules");
+  else assert(row.rulebook && row.quickStart && row.turnStructure && row.endOfGame && row.endGameScoring && row.rulesStatus !== "pending", slug + " sourced rules");
   assert(row.cover === "covers/" + slug + ".webp", slug + " cover path");
   assert(!/^https?:/i.test(row.cover), slug + " cover is remote");
   const cover = path.join(root, row.cover);
@@ -91,7 +93,7 @@ for (const [id, name, year, players, time] of ADDED) {
   assert(typeof row.bggRank === "number" && row.bggRank > 0 && row.bggRank <= 100, slug + " rank");
   assert(row.playerPoll && row.playerPoll.best && row.playerPoll.recommended, slug + " poll");
   assert(row.bgStatsUrl === "https://app.bgstatsapp.com/addPlay.html?gameId=" + id, slug + " stats url");
-  for (const key of CONTENT) assert(row[key] == null, slug + " has " + key);
+  if (!v189Filled.has(slug)) for (const key of CONTENT) assert(row[key] == null, slug + " has " + key);
   assert(!listSlugs.has(slug), slug + " is on a list");
   assert(!preIds.has(id), slug + " invented preorder");
   const page = path.join(root, "game", slug, "index.html");
