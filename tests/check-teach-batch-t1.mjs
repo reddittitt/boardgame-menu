@@ -197,7 +197,7 @@ check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stri
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
 const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
 const v189Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only added games changed", changed.every((slug) => v189Fill.has(slug) || added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia" || slug === "qe" || slug === "dixit-journey" || slug === "a-gentle-rain" || slug === "kelp-shark-vs-octopus" || slug === "roll-through-the-ages-the-bronze-age" || slug === "everdell-duo" || slug === "the-search-for-lost-species" || slug === "santorini-pantheon-edition" || slug === "fleet-the-dice-game-second-edition" || slug === "doomtown-reloaded"));
+check("only added games changed", changed.every((slug) => v189Fill.has(slug) || added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia" || slug === "qe" || slug === "dixit-journey" || slug === "a-gentle-rain" || slug === "kelp-shark-vs-octopus" || slug === "roll-through-the-ages-the-bronze-age" || slug === "everdell-duo" || slug === "the-search-for-lost-species" || slug === "santorini-pantheon-edition" || slug === "fleet-the-dice-game-second-edition" || slug === "doomtown-reloaded" || slug === "tac-tac-jack" || slug === "hollywood-1947" || slug === "sequoia" || slug === "bear-raid" || slug === "ragnarocks" || slug === "fiction" || slug === "avant-carde" || slug === "ai-space-puzzle" || slug === "catacombs-and-castles" || slug === "tetrarchia"));
 for (const slug of added) {
   const now = JSON.parse(JSON.stringify(games.enrich[slug]));
   const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
@@ -213,9 +213,9 @@ for (const slug of added) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 178", sw.includes('var VERSION = "2026.11.21.192";'));
+check("version 178", sw.includes('var VERSION = "2026.11.21.193";'));
 check("no stale 177", !sw.includes("2026.11.21.177"));
-check("rules version 178", rules.includes("v.192 (VERSION 2026.11.21.192)"));
+check("rules version 178", rules.includes("v.193 (VERSION 2026.11.21.193)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

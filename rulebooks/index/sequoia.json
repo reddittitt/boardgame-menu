@@ -1,0 +1,101 @@
+{
+  "slug": "sequoia",
+  "pages": [
+    {
+      "page": 1,
+      "lines": [
+        "Watch your trees grow, but be mindful",
+        "where you choose to plant them, as only the",
+        "tallest of trees in each forest are worth",
+        "points at the end of the game.",
+        "Sequoia * A 10 minute game, for 2 to 5 players",
+        "COMPONENTS 1 11 Forest cards: numbered 2 to 12.",
+        "11 First place tokens: 1x(2pt, 6pt), 3x(3pt, 4pt, 5pt)",
+        "11 Second place tokens: 10x(1pt), 1x(2pt)",
+        "25 dice: 5 for each player.",
+        "100 tree tokens: 20 for each player."
+      ]
+    },
+    {
+      "page": 2,
+      "lines": [
+        "setup",
+        "1 Lay the forest cards on the table.",
+        "2 Randomly assign a 1st and 2nd",
+        "place token to each forest card.",
+        "3 Give each player their trees and",
+        "corresponding dice.",
+        "each turn...",
+        "1 All players simultaneously and",
+        "secretly roll their dice.",
+        "2 Players secretly make two pairs,",
+        "and leave one die out. Everyone",
+        "reveals their pairs simultaneously.",
+        "3 Each player places a tree token in",
+        "the forest that matches each of",
+        "their dice pairs.",
+        "After 10 turns (when you are out",
+        "of trees), score all the forests."
+      ]
+    },
+    {
+      "page": 3,
+      "lines": [
+        "sequoia!",
+        "If you roll the same number on",
+        "all 5 dice, yell “Sequoia!” and",
+        "turn each die to any face you",
+        "desire, creating two pairs as",
+        "normal.",
+        "White has the most tree",
+        "tokens in forest #8,",
+        "so White receives",
+        "the 1st place card ...",
+        "scoring",
+        "For each forest, the 1st and 2nd",
+        "place point tokens go to the",
+        "players with the 1st and 2nd",
+        "most tree tokens in that forest.",
+        "TIES",
+        "If there is a tie for 1st place,",
+        "remove all tree tokens from the",
+        "players not tied for 1st place.",
+        "If there is a tie for 2nd place,",
+        "give the 1st place token to the",
+        "1st place player, then remove all",
+        "tree tokens from players not tied",
+        "for 2nd place.",
+        "... Blue and Green are tied for second place.",
+        "Orange and Pink remove their tree tokens",
+        "from the forest card. Blue and",
+        "Green will play Tiebreaker",
+        "turns."
+      ]
+    },
+    {
+      "page": 4,
+      "lines": [
+        "TIEBREAKer TURNS",
+        "After scoring all forests, players",
+        "involved in any ties play another",
+        "turn. New tokens can only be",
+        "added where a player is tied;",
+        "therefore, some pairs of dice will",
+        "have no effect.",
+        "Score after every tiebreaker turn",
+        "and continue playing tiebreaker",
+        "turns until all remaining Point",
+        "Tokens have been rewarded.",
+        "game end",
+        "The player with the most points",
+        "wins. Tied players share the victory.",
+        "faq & translations",
+        "bgt.life/sequoia-rules",
+        "credits",
+        "Designer: Chad DeShon",
+        "Artists: Anca Gavril & Daniel Profiri",
+        "Publisher: BoardGameTables.com"
+      ]
+    }
+  ]
+}

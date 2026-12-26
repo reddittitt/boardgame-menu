@@ -52,10 +52,10 @@ check("art points", JSON.stringify(art.endGameScoring).includes("points"));
 
 check("santorini sourced setup", !!(games.enrich["santorini-pantheon-edition"].quickStart && games.enrich["santorini-pantheon-edition"].quickStart.bullets.length));
 check("stop thief has no invented setup", !games.enrich["stop-thief"].quickStart);
-check("tac tac jack has no invented setup", !games.enrich["tac-tac-jack"].quickStart);
+check("tac tac jack sourced setup", !!(games.enrich["tac-tac-jack"].quickStart && games.enrich["tac-tac-jack"].quickStart.bullets && games.enrich["tac-tac-jack"].quickStart.bullets.length));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 124", sw.includes('var VERSION = "2026.11.21.192";'));
+check("version 124", sw.includes('var VERSION = "2026.11.21.193";'));
 check("no stale 123", !sw.includes("2026.11.21.123"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 
