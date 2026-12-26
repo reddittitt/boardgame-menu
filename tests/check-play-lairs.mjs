@@ -51,7 +51,7 @@ check("setup photo stays", fs.existsSync(path.join(root, "setup-photos/lairs.web
 check("insert gallery stays off", !fs.existsSync(path.join(root, "insert-photos")));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("service worker version", sw.includes('var VERSION = "2026.11.21.187";'));
+check("service worker version", sw.includes('var VERSION = "2026.11.21.188";'));
 const fetchAt = sw.indexOf('self.addEventListener("fetch"');
 const respondAt = sw.indexOf("respondWith", fetchAt);
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
