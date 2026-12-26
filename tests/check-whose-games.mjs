@@ -45,11 +45,11 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 911, "catalog size " + json.names.length);
+assert(json.names.length === 912, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.189"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.190"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -154,7 +154,7 @@ for (const name of OWNER_NAMES) counts[name] = 0;
 for (const game of Object.values(games)) {
   for (const name of game.owners) counts[name] += 1;
 }
-assert(counts.Cody === 201, "Cody " + counts.Cody);
+assert(counts.Cody === 202, "Cody " + counts.Cody);
 assert(counts.Zeek === 72, "Zeek " + counts.Zeek);
 assert(counts.Tim === 480, "Tim " + counts.Tim);
 assert(counts.John === 134, "John " + counts.John);
@@ -162,7 +162,7 @@ assert(counts.Ryan === 39, "Ryan " + counts.Ryan);
 assert(counts.Andrew === 13, "Andrew " + counts.Andrew);
 
 const myGames = Object.values(games).filter((game) => game.unowned !== true && (game.mine === true || (game.mine !== true && game.group !== true)));
-assert(myGames.length === 201, "My games " + myGames.length);
+assert(myGames.length === 202, "My games " + myGames.length);
 assert(myGames.length === counts.Cody, "My games matches Cody " + myGames.length);
 assert(myGames.every((game) => game.owners.includes("Cody")), "every My games entry includes Cody");
 for (const slug of ["just-one", "so-clover"]) {

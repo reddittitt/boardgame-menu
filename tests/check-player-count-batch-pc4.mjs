@@ -278,14 +278,14 @@ const v183Fill = new Set(["beyond-balderdash","boop","bus","castles-of-mad-king-
 const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
 const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
 const v189Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only later player-count games changed", changed.every((slug) => v189Fill.has(slug) || laterAdded.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug)));
+check("only later player-count games changed", changed.every((slug) => v189Fill.has(slug) || laterAdded.includes(slug) || rulebookIndexed.has(slug) || teachBatchT1.has(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus"));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 173", sw.includes('var VERSION = "2026.11.21.189";'));
+check("version 173", sw.includes('var VERSION = "2026.11.21.190";'));
 check("no stale 172", !sw.includes("2026.11.21.172"));
-check("rules version 173", rules.includes("v.189 (VERSION 2026.11.21.189)"));
+check("rules version 173", rules.includes("v.190 (VERSION 2026.11.21.190)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

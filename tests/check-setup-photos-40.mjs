@@ -55,7 +55,7 @@ check("parks europe alt names the Chalet", String(parks.alt || "").includes("Cha
 
 const preordered = JSON.parse(fs.readFileSync(path.join(root, "data/preordered.json"), "utf8"));
 check("coffee rush winter left preorders", Array.isArray(preordered.ids) && !preordered.ids.includes(462564));
-check("preorder asOf", preordered.asOf === "2026-12-24");
+check("preorder asOf", preordered.asOf === "2026-12-26");
 
 const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
 const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
@@ -63,9 +63,9 @@ check("no pdf files in this change", [...pending, ...untracked].every((name) => 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 181", sw.includes('var VERSION = "2026.11.21.189";'));
+check("version 181", sw.includes('var VERSION = "2026.11.21.190";'));
 check("no stale 180", !sw.includes("2026.11.21.180"));
-check("rules version 181", rules.includes("v.189 (VERSION 2026.11.21.189)"));
+check("rules version 181", rules.includes("v.190 (VERSION 2026.11.21.190)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

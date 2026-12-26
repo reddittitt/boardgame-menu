@@ -230,9 +230,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.189";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.190";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.189 (VERSION 2026.11.21.189)"));
+check("rules version 179", rules.includes("v.190 (VERSION 2026.11.21.190)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -276,6 +276,12 @@ check("index.html otherwise unchanged", (() => {
   for (const slug of v189Fill) {
     if (!left.enrich[slug] || !right.enrich[slug]) return false;
     v189Keys.forEach((key) => { delete left.enrich[slug][key]; delete right.enrich[slug][key]; });
+  }
+  delete left.enrich["rallyman-gt"];
+  if (Array.isArray(left.names)) left.names = left.names.filter((name) => name !== "Rallyman: GT");
+  if (left.enrich["kelp-shark-vs-octopus"] && right.enrich["kelp-shark-vs-octopus"]) {
+    delete left.enrich["kelp-shark-vs-octopus"].expansions;
+    delete right.enrich["kelp-shark-vs-octopus"].expansions;
   }
   return JSON.stringify(left) === JSON.stringify(right);
 })());

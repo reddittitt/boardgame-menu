@@ -68,9 +68,9 @@ for (const name of json.names) {
   games[slug] = game;
 }
 
-assert(json.names.length === 911, "catalog size " + json.names.length);
+assert(json.names.length === 912, "catalog size " + json.names.length);
 const cody = Object.values(games).filter((game) => game.owners.includes("Cody"));
-assert(cody.length === 201, "Cody " + cody.length);
+assert(cody.length === 202, "Cody " + cody.length);
 
 const codySlugs = {};
 cody.forEach((game) => { codySlugs[game.slug] = true; });
@@ -262,7 +262,7 @@ for (const game of pickerGames) {
 assert(ineligible === 15, "ineligible picker games " + ineligible);
 assert(eligible === 175, "eligible picker games " + eligible);
 const visibleCody = cody.filter((game) => vacationEligible(game, ["Cody"]));
-assert(visibleCody.length === 176, "visible Cody cards " + visibleCody.length);
+assert(visibleCody.length === 177, "visible Cody cards " + visibleCody.length);
 for (const game of visibleCody) {
   if (!game.picker) continue;
   const cats = pickCategories(game);
