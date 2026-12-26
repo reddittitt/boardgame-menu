@@ -53,9 +53,9 @@ check("no pdf files in this change", [...pending, ...untracked].every((name) => 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 181", sw.includes('var VERSION = "2026.11.21.194";'));
+check("version 181", sw.includes('var VERSION = "2026.11.21.195";'));
 check("no stale 179", !sw.includes("2026.11.21.179"));
-check("rules version 181", rules.includes("v.194 (VERSION 2026.11.21.194)"));
+check("rules version 181", rules.includes("v.195 (VERSION 2026.11.21.195)"));
 
 if (failures.length) {
   console.error(failures.length + " failed");

@@ -605,6 +605,12 @@
     "query": "Choose a first player at random",
     "from": "index"
   },
+  "checkers": {
+    "text": "Dark always moves first, and the first game draws lots for colors before later games swap colors.",
+    "page": 1,
+    "query": "The dark men always have the first move",
+    "from": "index"
+  },
   "chess": {
     "text": "White opens the game and the two sides then move in turn.",
     "page": 2,
@@ -633,6 +639,12 @@
     "text": "Whoever most recently purchased a plant becomes the start player and takes the marker.",
     "page": 5,
     "query": "The last player to buy a plant is the start player",
+    "from": "index"
+  },
+  "clue-junior-the-case-of-the-broken-toy": {
+    "text": "The youngest player takes the first turn.",
+    "page": 1,
+    "query": "The youngest player goes first",
     "from": "index"
   },
   "clue-master-detective": {
@@ -801,6 +813,12 @@
     "text": "The opening player is whoever last trained a raptor, or else someone chosen at random.",
     "page": 6,
     "query": "most recently trained",
+    "from": "index"
+  },
+  "disney-mickey-and-the-beanstalk": {
+    "text": "The youngest player takes the spinner and plays first.",
+    "page": 3,
+    "query": "Give the youngest player the spinner",
     "from": "index"
   },
   "distilled": {
@@ -1505,6 +1523,12 @@
     "query": "starting player, as indicated in the scenario",
     "from": "index"
   },
+  "memory": {
+    "text": "The youngest player starts, then turns pass to the left.",
+    "page": 1,
+    "query": "Youngest player goes first",
+    "from": "index"
+  },
   "men-nefer": {
     "text": "Randomly decide who will be the starting player, and this player places their Water Lily on position 1 of the Turn Order Track.",
     "page": 6,
@@ -1907,6 +1931,12 @@
     "query": "players choose a starting player using any",
     "from": "index"
   },
+  "pyramid-arcade": {
+    "text": "Most games leave the first player open, so two players can flip the turn token and a larger group can roll the color die.",
+    "page": 9,
+    "query": "who goes first",
+    "from": "index"
+  },
   "pyramix": {
     "text": "The player with the pointiest nose opens, and turns then pass left.",
     "page": 1,
@@ -2043,6 +2073,12 @@
     "text": "The youngest player becomes first player and takes the matching token.",
     "page": 5,
     "query": "The youngest player becomes the First Player",
+    "from": "index"
+  },
+  "rococo-deluxe-edition": {
+    "text": "The last player to have used a needle and thread becomes start player and takes the gold thimble.",
+    "page": 4,
+    "query": "last player to use a",
     "from": "index"
   },
   "roll-through-the-ages-the-bronze-age": {
@@ -2453,6 +2489,12 @@
     "query": "The game begins with the player who paid the",
     "from": "index"
   },
+  "stockpile-epic-edition": {
+    "text": "The diner who spent the most on the last meal takes the first-player token.",
+    "page": 4,
+    "query": "paid the",
+    "from": "index"
+  },
   "stratego": {
     "text": "The player commanding the red army takes the opening move.",
     "page": 2,
@@ -2467,6 +2509,12 @@
   },
   "suburbia": {
     "text": "A start player is chosen at random and given the Start Player marker.",
+    "page": 3,
+    "query": "Randomly choose a start player",
+    "from": "index"
+  },
+  "suburbia-collectors-edition": {
+    "text": "Choose a start player at random and give that player the start marker.",
     "page": 3,
     "query": "Randomly choose a start player",
     "from": "index"
@@ -2889,6 +2937,12 @@
     "text": "Give the Starting Player Marker to the player who most recently sacrificed something.",
     "page": 4,
     "query": "Give the Starting Player Marker to the",
+    "from": "index"
+  },
+  "ultimatch": {
+    "text": "Whoever added the highest number to the shared hand starts, with a tie going to the player nearest the dealer's left.",
+    "page": 1,
+    "query": "highest numerical card",
     "from": "index"
   },
   "unicorn-glitterluck-cloud-stacking": {
