@@ -359,6 +359,12 @@
     "query": "The player who most recently pet a",
     "from": "index"
   },
+  "braintopia": {
+    "text": "The youngest player turns the first card, and later cards follow the same race to answer.",
+    "page": 8,
+    "query": "The youngest player starts",
+    "from": "index"
+  },
   "brass-birmingham": {
     "text": "Shuffle every Character tile and lay them on the Turn Order Track in a random sequence.",
     "page": 3,
@@ -821,6 +827,12 @@
     "query": "The first player who finds a clue to form a riddle",
     "from": "index"
   },
+  "domain": {
+    "text": "The players decide who places the first shape, then they alternate turns.",
+    "page": 1,
+    "query": "who will go first",
+    "from": "index"
+  },
   "dominion": {
     "text": "Randomly choose a starting player.",
     "page": 4,
@@ -1005,6 +1017,12 @@
     "text": "The bidder who lives in the largest house opens the first auction.",
     "page": 3,
     "query": "lives in the largest house begins",
+    "from": "index"
+  },
+  "forbidden-bridge": {
+    "text": "The youngest player takes the first turn, and play then continues clockwise.",
+    "page": 5,
+    "query": "Youngest player goes first",
     "from": "index"
   },
   "forbidden-desert": {
@@ -1359,6 +1377,12 @@
     "text": "Whoever most recently flew a kite is Start Player, or the table may choose at random.",
     "page": 2,
     "query": "a kite is the Start Player",
+    "from": "index"
+  },
+  "kraken-attack": {
+    "text": "Whoever does the best octopus imitation takes the first turn, then play continues clockwise.",
+    "page": 7,
+    "query": "best octopus imitation",
     "from": "index"
   },
   "l-l-a-m-a": {
@@ -1799,11 +1823,23 @@
     "query": "Give the first player marker to the",
     "from": "index"
   },
+  "pharaohs-gulo-gulo": {
+    "text": "Whoever can best imitate a mummy walk opens, and later turns proceed clockwise.",
+    "page": 7,
+    "query": "best walk like a mummy",
+    "from": "index"
+  },
   "photosynthesis": {
     "text": "The youngest player starts the game, making sure to take the First Player Token.",
     "page": 2,
     "query": "The youngest player starts the game, making sure to take the First",
     "from": "rules"
+  },
+  "pick-a-pepper": {
+    "text": "Whoever most recently ate something very spicy holds the spoon and opens the first round.",
+    "page": 3,
+    "query": "really spicy meal",
+    "from": "index"
   },
   "pillars-of-fate": {
     "text": "Choose a starting player and give them the 1st player marker.",
@@ -1857,6 +1893,12 @@
     "text": "Shuffle the Player mats, including the one with the first-player marker, and deal them out; whoever gets that marked mat opens.",
     "page": 5,
     "query": "receives the first Player mat will start",
+    "from": "index"
+  },
+  "psychic-pizza-deliverers-go-to-the-ghost-town": {
+    "text": "The deliverer who most recently ate pizza helps set turn order, otherwise the table uses rock-paper-scissors.",
+    "page": 5,
+    "query": "eaten a pizza",
     "from": "index"
   },
   "puerto-rico": {
@@ -2159,6 +2201,12 @@
     "query": "A player is chosen as the “lead investigator”",
     "from": "index"
   },
+  "shh": {
+    "text": "The youngest player starts the first active word, then turns continue clockwise.",
+    "page": 1,
+    "query": "The youngest player starts the first Active Word",
+    "from": "index"
+  },
   "silver-and-gold": {
     "text": "The table names any player to open, and that start player later rotates clockwise after the third action.",
     "page": 2,
@@ -2217,6 +2265,12 @@
     "text": "The person who most recently borrowed something takes the opening turn, then play continues clockwise.",
     "page": 4,
     "query": "Whoever borrowed something most recently goes first",
+    "from": "index"
+  },
+  "smash-up-disney-edition": {
+    "text": "The player who most recently watched a Disney animated film takes the first turn, then play continues clockwise.",
+    "page": 5,
+    "query": "Whoever most recently watched a Disney animated film",
     "from": "index"
   },
   "smash-up-excellent-movies-dudes": {

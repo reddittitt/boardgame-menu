@@ -1216,7 +1216,7 @@ for (const slug of slugs) {
       delete rightVideo.commonMistakes;
       delete rightVideo.rulesGlossary;
     }
-    if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species", "tac-tac-jack", "hollywood-1947", "sequoia", "bear-raid", "ragnarocks", "fiction", "avant-carde", "ai-space-puzzle", "catacombs-and-castles", "tetrarchia"].includes(slug)) {
+    if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species", "tac-tac-jack", "hollywood-1947", "sequoia", "bear-raid", "ragnarocks", "fiction", "avant-carde", "ai-space-puzzle", "catacombs-and-castles", "tetrarchia", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "iwo-jima-1945", "domain", "smash-up-disney-edition"].includes(slug)) {
       ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus"].forEach((key) => {
         delete leftVideo[key];
         delete rightVideo[key];
@@ -1383,7 +1383,7 @@ for (const slug of slugs) {
         delete rightFields[key];
       });
     }
-    const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia"]);
+    const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition"]);
     if (v192Fill.has(slug)) continue;
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
@@ -1401,8 +1401,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "193"].join(".");
-const currentEscaped = ["2026", "11", "21", "193"].join("\\.");
+const currentVersion = ["2026", "11", "21", "194"].join(".");
+const currentEscaped = ["2026", "11", "21", "194"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
