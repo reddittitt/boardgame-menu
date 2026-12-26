@@ -1,4 +1,4 @@
-/* v.188: verified two-player Charioteer and four-player TMNT setup photos.
+/* v.188: verified Charioteer and four-player TMNT setup photos.
    node tests/check-v188-setup-photos.mjs */
 import fs from "fs";
 import path from "path";
@@ -48,49 +48,51 @@ const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
 const catalog = new Set((games.names || []).map(slugify));
 const owners = ["Cody", "Zeek", "Tim", "John", "Ryan", "Andrew"];
 
-const photos = {
-  charioteer: {
-    count: "2",
-    width: 1600,
-    height: 1200,
-    credit: "Photo: Nap16 on BoardGameGeek",
-    href: "https://boardgamegeek.com/image/7311512/charioteer"
-  },
-  "unmatched-adventures-teenage-mutant-ninja-turtles": {
-    count: "4",
-    width: 1600,
-    height: 1067,
-    credit: "Photo: Roger_IELLO on BoardGameGeek",
-    href: "https://boardgamegeek.com/image/9288283/unmatched-adventures-teenage-mutant-ninja-turtles"
-  }
-};
-
-for (const [slug, expect] of Object.entries(photos)) {
-  check(slug + " catalog slug", catalog.has(slug) && !!games.enrich[slug]);
-  const metaPath = path.join(root, "setup-photos", slug + ".json");
+function checkImage(slug, width, height) {
   const imagePath = path.join(root, "setup-photos", slug + ".webp");
-  check(slug + " json", fs.existsSync(metaPath));
   check(slug + " webp exists", fs.existsSync(imagePath));
-  if (!fs.existsSync(metaPath) || !fs.existsSync(imagePath)) continue;
-
-  const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
-  const blob = JSON.stringify(meta);
-  check(slug + " json shape", meta && typeof meta === "object" && !Array.isArray(meta) && meta.byCount && typeof meta.byCount === "object" && !meta.src && !meta.byVariant);
-  const counts = Object.keys(meta.byCount || {});
-  check(slug + " only " + expect.count + " players", counts.length === 1 && counts[0] === expect.count);
-  const photo = meta.byCount && meta.byCount[expect.count];
-  check(slug + " photo object", photo && typeof photo === "object");
-  check(slug + " src", photo && photo.src === slug + ".webp");
-  check(slug + " credit", photo && photo.credit === expect.credit);
-  check(slug + " href", photo && photo.href === expect.href);
-  check(slug + " alt includes credit", photo && String(photo.alt || "").includes(expect.credit));
-  check(slug + " names nobody", owners.every((name) => !new RegExp("\\b" + name + "\\b").test(blob)));
-
-  const image = fs.readFileSync(imagePath);
-  const size = webpSize(image);
+  if (!fs.existsSync(imagePath)) return;
+  const size = webpSize(fs.readFileSync(imagePath));
   check(slug + " valid webp", !!size);
-  check(slug + " size " + expect.width + "x" + expect.height, size && size.width === expect.width && size.height === expect.height);
+  check(slug + " size " + width + "x" + height, size && size.width === width && size.height === height);
 }
+
+const charioteerSlug = "charioteer";
+check(charioteerSlug + " catalog slug", catalog.has(charioteerSlug) && !!games.enrich[charioteerSlug]);
+const charioteerPath = path.join(root, "setup-photos", charioteerSlug + ".json");
+check(charioteerSlug + " json", fs.existsSync(charioteerPath));
+if (fs.existsSync(charioteerPath)) {
+  const meta = JSON.parse(fs.readFileSync(charioteerPath, "utf8"));
+  const blob = JSON.stringify(meta);
+  check(charioteerSlug + " flat json", meta && typeof meta === "object" && !Array.isArray(meta) && !meta.byCount && !meta.byVariant);
+  check(charioteerSlug + " src", meta.src === "charioteer.webp");
+  check(charioteerSlug + " alt starts with two-player setup", String(meta.alt || "").startsWith("Two-player starting setup of Charioteer"));
+  check(charioteerSlug + " credit", meta.credit === "Photo: Nap16 on BoardGameGeek");
+  check(charioteerSlug + " href", meta.href === "https://boardgamegeek.com/image/7311512/charioteer");
+  check(charioteerSlug + " alt includes credit", String(meta.alt || "").includes("Photo: Nap16 on BoardGameGeek"));
+  check(charioteerSlug + " names nobody", owners.every((name) => !new RegExp("\\b" + name + "\\b").test(blob)));
+}
+checkImage(charioteerSlug, 1600, 1200);
+
+const tmntSlug = "unmatched-adventures-teenage-mutant-ninja-turtles";
+check(tmntSlug + " catalog slug", catalog.has(tmntSlug) && !!games.enrich[tmntSlug]);
+const tmntPath = path.join(root, "setup-photos", tmntSlug + ".json");
+check(tmntSlug + " json", fs.existsSync(tmntPath));
+if (fs.existsSync(tmntPath)) {
+  const meta = JSON.parse(fs.readFileSync(tmntPath, "utf8"));
+  const blob = JSON.stringify(meta);
+  check(tmntSlug + " json shape", meta && typeof meta === "object" && !Array.isArray(meta) && meta.byCount && typeof meta.byCount === "object" && !meta.src && !meta.byVariant);
+  const counts = Object.keys(meta.byCount || {});
+  check(tmntSlug + " only 4 players", counts.length === 1 && counts[0] === "4");
+  const photo = meta.byCount && meta.byCount["4"];
+  check(tmntSlug + " photo object", photo && typeof photo === "object");
+  check(tmntSlug + " src", photo && photo.src === tmntSlug + ".webp");
+  check(tmntSlug + " credit", photo && photo.credit === "Photo: Roger_IELLO on BoardGameGeek");
+  check(tmntSlug + " href", photo && photo.href === "https://boardgamegeek.com/image/9288283/unmatched-adventures-teenage-mutant-ninja-turtles");
+  check(tmntSlug + " alt includes credit", photo && String(photo.alt || "").includes("Photo: Roger_IELLO on BoardGameGeek"));
+  check(tmntSlug + " names nobody", owners.every((name) => !new RegExp("\\b" + name + "\\b").test(blob)));
+}
+checkImage(tmntSlug, 1600, 1067);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
