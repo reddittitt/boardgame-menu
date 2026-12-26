@@ -809,6 +809,12 @@
     "query": "The youngest player goes first",
     "from": "index"
   },
+  "doomtown-reloaded": {
+    "text": "Each day, the lowball winner of the Gambling phase goes first and wins ties.",
+    "page": 17,
+    "query": "Winner goes first during each phase",
+    "from": "index"
+  },
   "dragonrealm": {
     "text": "The adventurer who has journeyed farthest from home opens, and turns then pass left.",
     "page": 3,
@@ -855,6 +861,12 @@
     "text": "Whoever is the most modest among the group takes the opening turn.",
     "page": 6,
     "query": "The most humble player goes first",
+    "from": "index"
+  },
+  "everdell-duo": {
+    "text": "The player who most recently napped takes the Hare workers and Hare opens the winter season.",
+    "page": 3,
+    "query": "most recently took a nap",
     "from": "index"
   },
   "everdell-the-complete-collection": {
@@ -915,6 +927,12 @@
     "text": "Choose the first player.",
     "page": 5,
     "query": "choose the first player",
+    "from": "index"
+  },
+  "fleet-the-dice-game-second-edition": {
+    "text": "Hand the starting marker to a player chosen at random, and after each round that marker passes left.",
+    "page": 3,
+    "query": "first player marker to a random player",
     "from": "index"
   },
   "flick-em-up": {
@@ -1263,6 +1281,12 @@
     "text": "A start player is chosen at random, and that player opens the first round.",
     "page": 7,
     "query": "start player at random",
+    "from": "index"
+  },
+  "kelp-shark-vs-octopus": {
+    "text": "The Octopus takes the opening turn, then the two players alternate.",
+    "page": 5,
+    "query": "The Octopus takes the first turn",
     "from": "index"
   },
   "kinfire-delve-vainglorys-grotto": {
@@ -1811,6 +1835,12 @@
     "query": "Whoever has the most triangular nose goes first",
     "from": "index"
   },
+  "qe": {
+    "text": "The player who last visited a bank opens as auctioneer and keeps the first-auctioneer token for the whole game.",
+    "page": 1,
+    "query": "most recently visited a bank",
+    "from": "index"
+  },
   "quadropolis": {
     "text": "The table picks a first player however it likes and gives that player the Mayor pawn.",
     "page": 2,
@@ -1931,6 +1961,12 @@
     "query": "The youngest player becomes the First Player",
     "from": "index"
   },
+  "roll-through-the-ages-the-bronze-age": {
+    "text": "Choose a start player, who takes the dice first and marks a star for the last turn.",
+    "page": 3,
+    "query": "Determine a start player",
+    "from": "index"
+  },
   "rolling-america": {
     "text": "Whoever last visited another state opens, and play then continues to the left.",
     "page": 1,
@@ -1977,6 +2013,12 @@
     "text": "Whoever receives the black cat takes the opening turn, and play then proceeds clockwise.",
     "page": 5,
     "query": "The player who was given the black cat goes first",
+    "from": "index"
+  },
+  "santorini-pantheon-edition": {
+    "text": "In the first two-player game Artemis takes the opening turn, and later games may agree on a start player or roll for one.",
+    "page": 1,
+    "query": "Artemis is the start player",
     "from": "index"
   },
   "santorini-second-edition": {
@@ -2571,6 +2613,12 @@
     "text": "Randomly pick a Leader, who receives the Leader token and begins.",
     "page": 2,
     "query": "Randomly select a Leader",
+    "from": "index"
+  },
+  "the-search-for-lost-species": {
+    "text": "Whoever sits farthest behind on the time track is the active scientist and acts next.",
+    "page": 12,
+    "query": "farthest back on the time track",
     "from": "index"
   },
   "the-thing-the-boardgame": {

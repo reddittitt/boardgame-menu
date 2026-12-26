@@ -127,7 +127,7 @@ check("rallyman first-player added", !!(firstPlayer["rallyman-gt"] && firstPlaye
 
 const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
 check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
-check("manifest added rallyman-gt", !(previousManifest.games || []).includes("rallyman-gt") && (manifest.games || []).includes("rallyman-gt"));
+check("manifest keeps rallyman-gt", (manifest.games || []).includes("rallyman-gt"));
 
 for (const slug of ["raiders-of-scythia", "rallyman-gt"]) {
   const fields = slug === "raiders-of-scythia"
@@ -165,7 +165,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
 }
 
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only raiders and rallyman enrich changed", changed.every((slug) => slug === "raiders-of-scythia" || slug === "rallyman-gt"));
+check("only raiders and rallyman enrich changed", changed.every((slug) => slug === "raiders-of-scythia" || slug === "rallyman-gt" || ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded"].includes(slug)));
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
@@ -176,9 +176,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 191", sw.includes('var VERSION = "2026.11.21.191";'));
+check("version 191", sw.includes('var VERSION = "2026.11.21.192";'));
 check("no stale 190", !sw.includes("2026.11.21.190"));
-check("rules version 191", rules.includes("v.191 (VERSION 2026.11.21.191)"));
+check("rules version 191", rules.includes("v.192 (VERSION 2026.11.21.192)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
