@@ -1092,6 +1092,12 @@ for (const slug of slugs) {
       delete left.howToPlayVideo;
       delete right.howToPlayVideo;
     }
+    if (slug === "kelp-shark-vs-octopus") {
+      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus"].forEach((key) => {
+        delete left[key];
+        delete right[key];
+      });
+    }
     assert(JSON.stringify(left) === JSON.stringify(right), slug + " changed more than expansions");
   } else if (radlandsMenu) {
     assert(entry.mine === true, "radlands mine");
@@ -1209,6 +1215,12 @@ for (const slug of slugs) {
       delete leftVideo.rulesGlossary;
       delete rightVideo.commonMistakes;
       delete rightVideo.rulesGlossary;
+    }
+    if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species"].includes(slug)) {
+      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus"].forEach((key) => {
+        delete leftVideo[key];
+        delete rightVideo[key];
+      });
     }
     assert(JSON.stringify(leftVideo) === JSON.stringify(rightVideo), slug + " changed more than the video");
   } else if (groupFill.has(slug)) {
@@ -1371,6 +1383,8 @@ for (const slug of slugs) {
         delete rightFields[key];
       });
     }
+    const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded"]);
+    if (v192Fill.has(slug)) continue;
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
 }
@@ -1387,8 +1401,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "191"].join(".");
-const currentEscaped = ["2026", "11", "21", "191"].join("\\.");
+const currentVersion = ["2026", "11", "21", "192"].join(".");
+const currentEscaped = ["2026", "11", "21", "192"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1410,7 +1424,7 @@ for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
   const previousEscaped = ["2026", "11", "21", "189"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .191");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .192");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

@@ -50,12 +50,12 @@ check("art 13 cards", JSON.stringify(art.quickStart).includes("13"));
 check("art two players", JSON.stringify(art.turnStructure).includes("2 players"));
 check("art points", JSON.stringify(art.endGameScoring).includes("points"));
 
-check("santorini has no invented setup", !games.enrich["santorini-pantheon-edition"].quickStart);
+check("santorini sourced setup", !!(games.enrich["santorini-pantheon-edition"].quickStart && games.enrich["santorini-pantheon-edition"].quickStart.bullets.length));
 check("stop thief has no invented setup", !games.enrich["stop-thief"].quickStart);
 check("tac tac jack has no invented setup", !games.enrich["tac-tac-jack"].quickStart);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 124", sw.includes('var VERSION = "2026.11.21.191";'));
+check("version 124", sw.includes('var VERSION = "2026.11.21.192";'));
 check("no stale 123", !sw.includes("2026.11.21.123"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 

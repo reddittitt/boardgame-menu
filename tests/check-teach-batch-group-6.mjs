@@ -79,7 +79,7 @@ check("yahtzee zero", JSON.stringify(yahtzee.commonMistakes).includes("zero"));
 
 const dixit = games.enrich["dixit-journey"];
 check("dixit 30", JSON.stringify(dixit.endGameScoring).includes("30 points"));
-check("dixit no invented setup", !dixit.quickStart && !dixit.turnStructure);
+check("dixit sourced setup", !!(dixit.quickStart && dixit.turnStructure && dixit.quickStart.bullets && dixit.quickStart.bullets.length));
 
 const pictures = games.enrich.pictures;
 check("pictures five rounds", JSON.stringify(pictures.remindersText).includes("5 rounds"));
@@ -95,7 +95,7 @@ check("jungle one hand", JSON.stringify(jungle.remindersText).includes("one hand
 check("jungle old teach kept", !!jungle.teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 123", sw.includes('var VERSION = "2026.11.21.191";'));
+check("version 123", sw.includes('var VERSION = "2026.11.21.192";'));
 check("no stale 122", !sw.includes("2026.11.21.122"));
 
 if (failures.length) {

@@ -52,7 +52,7 @@ const componentSkipped = {
   unmatched: "rulebooks/index/unmatched.json has no component list"
 };
 
-const firstAdded = ["moonrakers-titan-edition", "sail", "rallyman-gt"];
+const firstAdded = ["moonrakers-titan-edition", "sail", "rallyman-gt", "qe", "kelp-shark-vs-octopus", "roll-through-the-ages-the-bronze-age", "everdell-duo", "the-search-for-lost-species", "santorini-pantheon-edition", "fleet-the-dice-game-second-edition", "doomtown-reloaded"];
 
 const firstSkipped = {
   "chronicles-of-crime": "fully cooperative; the indexed rules have no first-player rule",
@@ -230,9 +230,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.191";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.192";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.191 (VERSION 2026.11.21.191)"));
+check("rules version 179", rules.includes("v.192 (VERSION 2026.11.21.192)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -279,6 +279,7 @@ check("index.html otherwise unchanged", (() => {
   }
   delete left.enrich["rallyman-gt"];
   delete right.enrich["rallyman-gt"];
+  ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   if (left.enrich["raiders-of-scythia"] && right.enrich["raiders-of-scythia"]) {
     delete left.enrich["raiders-of-scythia"].startingResources;
     delete right.enrich["raiders-of-scythia"].startingResources;

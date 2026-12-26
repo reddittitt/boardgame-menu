@@ -1,0 +1,256 @@
+/* v.192: official English rulebooks and core sections for ten group games.
+   node tests/check-v192-group-rulebooks.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const open = html.indexOf(">", html.indexOf('<script id="games-json"')) + 1;
+const games = JSON.parse(html.slice(open, html.indexOf("</script>", open)));
+const prevHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prevOpen = prevHtml.indexOf(">", prevHtml.indexOf('<script id="games-json"')) + 1;
+const prev = JSON.parse(prevHtml.slice(prevOpen, prevHtml.indexOf("</script>", prevOpen)));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/manifest.json"), "utf8"));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+const indexed = {
+  "qe": {
+    needles: ["auctioneer", "company", "quantitative"],
+    rulebook: "https://cdn2.shopify.com/s/files/1/0143/6178/8473/files/QE_rulebook_2019_EN.pdf?3501878",
+    firstPlayer: true
+  },
+  "dixit-journey": {
+    needles: ["dixit journey", "30 points", "scoring track"],
+    rulebook: "https://cdn.svc.asmodee.net/production-asmodeees/uploads/2023/06/DIXIT-3_JOURNEY_rules_BD.pdf",
+    firstPlayer: false
+  },
+  "a-gentle-rain": {
+    needles: ["blossom", "lake tiles", "starting tile"],
+    rulebook: "https://drive.google.com/uc?export=download&id=1k6UpbblmTBAYVH8tzv8cChmti45STq6Z",
+    firstPlayer: false
+  },
+  "kelp-shark-vs-octopus": {
+    needles: ["octopus", "shark", "kelp"],
+    rulebook: "https://drive.google.com/uc?export=download&id=1V7YOUSt2n5tkr4Y9rZnk-z3Ts9hWQn9v",
+    firstPlayer: true
+  },
+  "roll-through-the-ages-the-bronze-age": {
+    needles: ["developments", "disasters", "monuments"],
+    rulebook: "https://drive.google.com/uc?export=download&id=12Um7iBxGpvahnxgmzZpiyo0jDknrLEbN",
+    firstPlayer: true
+  },
+  "everdell-duo": {
+    needles: ["everdell duo", "meadow", "journey"],
+    rulebook: "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/Duo_Rulebook_V06_20240712-Web.pdf?v=1723217162",
+    firstPlayer: true
+  },
+  "the-search-for-lost-species": {
+    needles: ["lost species", "sighting", "time track"],
+    rulebook: "https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Search%20for%20Lost%20Species/LostSpecies_Rulebook_P3_WEB.pdf",
+    firstPlayer: true
+  },
+  "santorini-pantheon-edition": {
+    needles: ["artemis", "demeter", "level-3"],
+    rulebook: "https://cdn.shopify.com/s/files/1/0246/2190/8043/files/Santorini_Rulebooks_v11_WEB.pdf?v=1736195287",
+    firstPlayer: true
+  },
+  "fleet-the-dice-game-second-edition": {
+    needles: ["boat phase", "town phase", "fishing phase"],
+    rulebook: "https://drive.google.com/uc?export=download&id=1dvjodWYwdNsF5XZicMCUur4fTyBVTexr",
+    firstPlayer: true
+  },
+  "doomtown-reloaded": {
+    needles: ["doomtown", "ghost rock", "sundown"],
+    rulebook: "https://pineboxentertainment.com/wp-content/uploads/2018/07/doomtown_rulebook_v1.4.0.pdf",
+    firstPlayer: true
+  }
+};
+
+const skipped = {
+  "candy-land-bluey": "Hasbro instructions.hasbro.com lists other Candy Land editions, including A4813 and G1726, but a search for model G1014 and Candy Land Bluey returns no instruction PDF. Classic Candy Land PDFs are different editions.",
+  "the-lord-of-the-rings-fate-of-the-fellowship": "Z-Man and Asmodee US product pages do not expose a live publisher-hosted English PDF. Guessed CDN rulebook paths return HTML 404 pages rather than a PDF.",
+  "paperback": "Fowers Games hosts the Paperback product page, but https://www.fowers.games/pages/rules and the Paperback rules path return HTTP 404. No standalone publisher PDF URL was found.",
+  "deep-sea-adventure": "The Oink Games Deep Sea Adventure page is live and has no English rulebook PDF download. Retailer and fan copies are not a publisher-hosted PDF.",
+  "fuse": "Renegade hosts rules for FUSE: Countdown, which is a different product. The 2015 FUSE base-game rulebook is not published as a PDF on the Renegade FUSE page.",
+  "castles-of-mad-king-ludwig-collectors-edition": "Bezier Games hosts a scanned base second-edition PDF with no text layer. That file is not the Collector's Edition rulebook, and the scan has no selectable English rules text.",
+  "botswana": "25th Century Games does not publish a direct English Botswana rulebook PDF on its site.",
+  "hardback": "Fowers Games does not publish a direct Hardback rulebook PDF download.",
+  "trains-rising-sun": "Alderac hosts trains2_rulebook-v2-1small.pdf, but the server sends X-Frame-Options: SAMEORIGIN, so the in-app viewer cannot frame that file.",
+  "timeline-events": "Asmodee hosts a Timeline Twist PDF. That file is not the 2011 Timeline: Events rulebook.",
+  "voyages": "Postmark Games does not publish a free public Voyages rulebook PDF. The demo rules link returns HTTP 404.",
+  "butterfly-garden": "The catalog entry is the 2012 edition. The Capstone PDF is the 2024 Reiner Knizia retheme, which is a different edition.",
+  "ingenious-travel-edition": "Ravensburger does not publish a direct Ingenious Travel Edition rulebook PDF."
+};
+
+const fields = ["quickStart", "turnStructure", "endOfGame", "endGameScoring"];
+
+function pageBlob(slug, page) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const found = (data.pages || []).find((item) => item.page === page);
+  return ((found && found.lines) || []).join("\n");
+}
+
+function walkSourced(value, out) {
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return;
+  }
+  if (value.source && typeof value.source === "object") out.push(value);
+  Object.keys(value).forEach((key) => {
+    if (key !== "source") walkSourced(value[key], out);
+  });
+}
+
+function userFacingText(value, out) {
+  if (typeof value === "string") {
+    if (value.trim()) out.push(value);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return;
+  }
+  Object.keys(value).forEach((key) => {
+    if (key !== "source") userFacingText(value[key], out);
+  });
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const text = (data.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplit) {
+  const tw = words(text, hyphenSplit);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  return !copiedFromIndex(text, indexWords(slug, true), true) && !copiedFromIndex(text, indexWords(slug, false), false);
+}
+
+check("ten games indexed", Object.keys(indexed).length === 10);
+for (const [slug, spec] of Object.entries(indexed)) {
+  const game = games.enrich[slug];
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " stays group", !!(game && game.group === true));
+  check(slug + " rules are no longer pending", !!(game && game.rulesStatus !== "pending"));
+  check(slug + " index exists", fs.existsSync(indexPath));
+  check(slug + " listed in manifest", Array.isArray(manifest.games) && manifest.games.includes(slug));
+  check(slug + " searchable publisher pdf", !!(game && game.rulebook === spec.rulebook && game.rulebookPublisher === spec.rulebook && game.rulebookSearchable === true));
+  check(slug + " core sections filled", fields.every((field) => game && game[field] && Array.isArray(game[field].bullets) && game[field].bullets.length > 0));
+  if (slug !== "dixit-journey" && slug !== "a-gentle-rain") {
+    check(slug + " startingResources filled", !!(game && game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
+  }
+  if (slug === "a-gentle-rain") {
+    check(slug + " startingResources filled", !!(game && game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
+  }
+  if (!fs.existsSync(indexPath)) continue;
+  const data = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  const pages = Array.isArray(data.pages) ? data.pages : [];
+  const lines = pages.flatMap((page) => Array.isArray(page.lines) ? page.lines : []);
+  const blob = lines.join(" ").toLowerCase();
+  check(slug + " slug matches", data.slug === slug);
+  check(slug + " has pages and lines", pages.length > 0 && lines.length > 0);
+  check(slug + " names the game", spec.needles.every((needle) => blob.includes(needle)));
+  check(slug + " names no owner", !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(blob));
+  const sourced = [];
+  const texts = [];
+  fields.concat(["startingResources"]).forEach((field) => {
+    if (!game[field]) return;
+    walkSourced(game[field], sourced);
+    userFacingText(game[field], texts);
+  });
+  if (spec.firstPlayer) {
+    check(slug + " first-player added", !!(firstPlayer[slug] && firstPlayer[slug].from === "index"));
+    if (firstPlayer[slug]) {
+      texts.push(firstPlayer[slug].text);
+      check(slug + " first-player query on page", pageBlob(slug, firstPlayer[slug].page).toLowerCase().includes(String(firstPlayer[slug].query).toLowerCase()));
+    }
+  }
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).toLowerCase().includes(String(source.query).toLowerCase()));
+  }
+  check(slug + " every core bullet sourced", fields.every((field) => (game[field].bullets || []).every((bullet) => bullet && bullet.source && bullet.source.query && bullet.source.page)));
+  check(slug + " paraphrases index", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+}
+
+const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
+check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
+for (const slug of Object.keys(indexed)) {
+  if (slug === "dixit-journey") {
+    check("dixit-journey stayed in the manifest", (manifest.games || []).includes(slug));
+  } else {
+    check(slug + " added to manifest", !(previousManifest.games || []).includes(slug) && (manifest.games || []).includes(slug));
+  }
+}
+
+for (const [slug, reason] of Object.entries(skipped)) {
+  check(slug + " stays unindexed", !fs.existsSync(path.join(root, "rulebooks/index", slug + ".json")));
+  check(slug + " stays out of the manifest", !(manifest.games || []).includes(slug));
+  check(slug + " skip reason recorded", typeof reason === "string" && reason.length > 40);
+  check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
+}
+
+const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
+check("all ten group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 192", sw.includes('var VERSION = "2026.11.21.192";'));
+check("no stale 191", !sw.includes("2026.11.21.191"));
+check("rules version 192", rules.includes("v.192 (VERSION 2026.11.21.192)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v192 group rulebooks ok (" + Object.keys(indexed).length + " indexed)");
