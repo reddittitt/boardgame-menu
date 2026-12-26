@@ -230,9 +230,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.188";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.189";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.188 (VERSION 2026.11.21.188)"));
+check("rules version 179", rules.includes("v.189 (VERSION 2026.11.21.189)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -269,6 +269,13 @@ check("index.html otherwise unchanged", (() => {
     delete right.enrich[slug].scoringSummary;
     delete right.enrich[slug].howToPlayVideo;
     delete right.enrich[slug].firstGameSetup;
+  }
+
+  const v189Fill = ["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"];
+  const v189Keys = ["rulebook","rulebookPublisher","rulebookSearchable","quickStart","turnStructure","endOfGame","endGameScoring","rulesStatus"];
+  for (const slug of v189Fill) {
+    if (!left.enrich[slug] || !right.enrich[slug]) return false;
+    v189Keys.forEach((key) => { delete left.enrich[slug][key]; delete right.enrich[slug][key]; });
   }
   return JSON.stringify(left) === JSON.stringify(right);
 })());
