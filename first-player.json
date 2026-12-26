@@ -1877,6 +1877,12 @@
     "query": "rolls both dice to determine a starting player",
     "from": "rules"
   },
+  "rallyman-gt": {
+    "text": "Gear markers are drawn to set the grid, and the car in Pole Position opens the race.",
+    "page": 4,
+    "query": "The first player takes the dice and the race can now begin!",
+    "from": "index"
+  },
   "rat-a-tat-cat": {
     "text": "One player is chosen as dealer, and the player to that dealer’s left opens.",
     "page": 1,

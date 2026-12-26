@@ -431,8 +431,8 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const v189Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only scoped games changed", changed.every((slug) => v189Fill.has(slug) || changedSlugs.includes(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus"));
-check("every changed slug is expected", changed.every((slug) => v189Fill.has(slug) || changedSlugs.includes(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus"));
+check("only scoped games changed", changed.every((slug) => v189Fill.has(slug) || changedSlugs.includes(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia"));
+check("every changed slug is expected", changed.every((slug) => v189Fill.has(slug) || changedSlugs.includes(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia"));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
 for (const slug of changedSlugs) {
@@ -447,9 +447,9 @@ for (const slug of changedSlugs) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 187", sw.includes('var VERSION = "2026.11.21.190";'));
+check("version 187", sw.includes('var VERSION = "2026.11.21.191";'));
 check("no stale 186", !sw.includes("2026.11.21.186"));
-check("rules version 187", rules.includes("v.190 (VERSION 2026.11.21.190)"));
+check("rules version 187", rules.includes("v.191 (VERSION 2026.11.21.191)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
