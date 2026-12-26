@@ -174,7 +174,8 @@ const expansionEdits = new Set([
   "wingspan",
   "star-wars-villainous",
   "explorers-of-navoria",
-  "fractured-sky"
+  "fractured-sky",
+  "kelp-shark-vs-octopus"
 ]);
 function withoutMyRating(entry) {
   const copy = JSON.parse(JSON.stringify(entry));
@@ -867,6 +868,7 @@ for (const slug of slugs) {
   const chariotOwned = slug === "charioteer";
   const wyrmspanOwned = slug === "wyrmspan";
   const coffeeRushWinter = slug === "coffee-rush-winter";
+  const rallymanGt = slug === "rallyman-gt";
   if (!pickerAdds && !legacyAdd && !radlandsMenu && !blankSlate && !onTheRoad && !duckOwned && !skulls && !vegetable && !mindMgmt && !chariotOwned && !wyrmspanOwned && !coffeeRushWinter) {
     assert(JSON.stringify(core(oldEntry)) === JSON.stringify(core(entry)), slug + " blurb or kinds changed");
   }
@@ -1014,6 +1016,16 @@ for (const slug of slugs) {
     assert(entry.picker && entry.picker.mechanic === "Drafting" && entry.picker.box === "2–6" && entry.picker.best === "4", "vegetable picker");
     assert(entry.picker.kinds.join() === "card", "vegetable kinds");
     assert(entry.cover === "covers/vegetable-stock.webp", "vegetable cover");
+    continue;
+  }
+  if (rallymanGt) {
+    assert(!!entry && !oldEntry, "rallyman gt is new");
+    assert(entry.mine === true && entry.group !== true && entry.unowned !== true && entry.bggId === "256589", "rallyman gt row");
+    assert(entry.year === "2020" && entry.players === "1–6" && entry.time === "45–60", "rallyman gt facts");
+    assert(entry.bgStatsUrl === "https://app.bgstatsapp.com/addPlay.html?gameId=256589", "rallyman gt stats url");
+    assert(entry.cover === "covers/rallyman-gt.webp", "rallyman gt cover");
+    assert(entry.rulebook && entry.howToPlayVideo && entry.quickStart && entry.turnStructure && entry.endOfGame && entry.endGameScoring, "rallyman gt essentials");
+    assert(Array.isArray(entry.expansions) && entry.expansions.length === 6, "rallyman gt expansions");
     continue;
   }
   if (coffeeRushWinter) {
@@ -1370,9 +1382,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "188"].join(".");
-const currentVersion = ["2026", "11", "21", "189"].join(".");
-const currentEscaped = ["2026", "11", "21", "189"].join("\\.");
+const previousVersion = ["2026", "11", "21", "189"].join(".");
+const currentVersion = ["2026", "11", "21", "190"].join(".");
+const currentEscaped = ["2026", "11", "21", "190"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
@@ -1392,9 +1404,9 @@ const pinned = [
 ];
 for (const file of pinned) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  const previousEscaped = ["2026", "11", "21", "188"].join("\\.");
+  const previousEscaped = ["2026", "11", "21", "189"].join("\\.");
   assert(!text.includes(previousVersion) && !text.includes(previousEscaped), file + " still on the previous version");
-  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .189");
+  assert(text.includes(currentVersion) || text.includes(currentEscaped), file + " missing .190");
 }
 const similarDir = path.join(root, "data", "similar");
 assert(fs.existsSync(path.join(similarDir, "azul.json")), "per-game recs are the allowed addition");

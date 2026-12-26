@@ -1,4 +1,4 @@
-/* v.189: official English rulebooks and core sections for nine group games.
+/* v.190: official English rulebooks and core sections for nine group games.
    node tests/check-v189-group-rulebooks.mjs */
 import { execFileSync } from "child_process";
 import fs from "fs";
@@ -108,9 +108,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 189", sw.includes('var VERSION = "2026.11.21.189";'));
+check("version 189", sw.includes('var VERSION = "2026.11.21.190";'));
 check("no stale 188", !sw.includes("2026.11.21.188"));
-check("rules version 189", rules.includes("v.189 (VERSION 2026.11.21.189)"));
+check("rules version 189", rules.includes("v.190 (VERSION 2026.11.21.190)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

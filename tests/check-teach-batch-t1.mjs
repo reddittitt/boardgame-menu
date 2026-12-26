@@ -197,7 +197,7 @@ check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stri
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(previousGames.enrich[slug]));
 const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
 const v189Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only added games changed", changed.every((slug) => v189Fill.has(slug) || added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug)));
+check("only added games changed", changed.every((slug) => v189Fill.has(slug) || added.includes(slug) || v182Fill.has(slug) || v183Fill.has(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus"));
 for (const slug of added) {
   const now = JSON.parse(JSON.stringify(games.enrich[slug]));
   const before = JSON.parse(JSON.stringify(previousGames.enrich[slug] || {}));
@@ -213,9 +213,9 @@ for (const slug of added) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 178", sw.includes('var VERSION = "2026.11.21.189";'));
+check("version 178", sw.includes('var VERSION = "2026.11.21.190";'));
 check("no stale 177", !sw.includes("2026.11.21.177"));
-check("rules version 178", rules.includes("v.189 (VERSION 2026.11.21.189)"));
+check("rules version 178", rules.includes("v.190 (VERSION 2026.11.21.190)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
