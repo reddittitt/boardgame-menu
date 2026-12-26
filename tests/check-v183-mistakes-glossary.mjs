@@ -181,7 +181,7 @@ for (const slug of slugs) {
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const v186Fill = new Set(["parks-europe","moonrakers-titan-edition","tag-team-arthurs-legacy","coffee-rush-winter","cryptid","earth","finspan","fractured-sky","hive-pocket","kingdomino-origins","welcome-to-the-moon"]);
 const v189Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only target games changed", changed.every((slug) => v189Fill.has(slug) || slugs.includes(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia" || slug === "qe" || slug === "dixit-journey" || slug === "a-gentle-rain" || slug === "kelp-shark-vs-octopus" || slug === "roll-through-the-ages-the-bronze-age" || slug === "everdell-duo" || slug === "the-search-for-lost-species" || slug === "santorini-pantheon-edition" || slug === "fleet-the-dice-game-second-edition" || slug === "doomtown-reloaded" || slug === "tac-tac-jack" || slug === "hollywood-1947" || slug === "sequoia" || slug === "bear-raid" || slug === "ragnarocks" || slug === "fiction" || slug === "avant-carde" || slug === "ai-space-puzzle" || slug === "catacombs-and-castles" || slug === "tetrarchia"));
+check("only target games changed", changed.every((slug) => v189Fill.has(slug) || slugs.includes(slug) || v186Fill.has(slug) || slug === "rallyman-gt" || slug === "kelp-shark-vs-octopus" || slug === "raiders-of-scythia" || slug === "qe" || slug === "dixit-journey" || slug === "a-gentle-rain" || slug === "kelp-shark-vs-octopus" || slug === "roll-through-the-ages-the-bronze-age" || slug === "everdell-duo" || slug === "the-search-for-lost-species" || slug === "santorini-pantheon-edition" || slug === "fleet-the-dice-game-second-edition" || slug === "doomtown-reloaded" || slug === "tac-tac-jack" || slug === "hollywood-1947" || slug === "sequoia" || slug === "bear-raid" || slug === "ragnarocks" || slug === "fiction" || slug === "avant-carde" || slug === "ai-space-puzzle" || slug === "catacombs-and-castles" || slug === "tetrarchia" || slug === "psychic-pizza-deliverers-go-to-the-ghost-town" || slug === "braintopia" || slug === "kraken-attack" || slug === "shh" || slug === "pharaohs-gulo-gulo" || slug === "pick-a-pepper" || slug === "forbidden-bridge" || slug === "iwo-jima-1945" || slug === "domain" || slug === "smash-up-disney-edition"));
 check("every target game changed", slugs.every((slug) => changed.includes(slug) || (filledMistakes((prev.enrich[slug] || {}).commonMistakes) && filledGlossary((prev.enrich[slug] || {}).rulesGlossary) && JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug]))));
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 
@@ -189,7 +189,7 @@ let indexed = 0;
 let covered = 0;
 for (const slug of Object.keys(now.enrich)) {
   if (slug === "lairs") continue;
-  if (v189Fill.has(slug) || slug === "rallyman-gt" || ["qe","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia"].includes(slug)) continue;
+  if (v189Fill.has(slug) || slug === "rallyman-gt" || ["qe","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition"].includes(slug)) continue;
   if (!fs.existsSync(path.join(root, "rulebooks/index", slug + ".json"))) continue;
   indexed += 1;
   if (filledMistakes(now.enrich[slug].commonMistakes) && filledGlossary(now.enrich[slug].rulesGlossary)) covered += 1;
@@ -199,9 +199,9 @@ check("100 percent mistakes and glossary coverage", covered === indexed);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 183", sw.includes('var VERSION = "2026.11.21.193";'));
+check("version 183", sw.includes('var VERSION = "2026.11.21.194";'));
 check("no stale 182", !sw.includes("2026.11.21.182"));
-check("rules version 183", rules.includes("v.193 (VERSION 2026.11.21.193)"));
+check("rules version 183", rules.includes("v.194 (VERSION 2026.11.21.194)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
