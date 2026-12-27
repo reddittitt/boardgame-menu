@@ -208,7 +208,7 @@ for (const slug of slugs) {
 }
 
 const componentAdded = ["rallyman-gt", "kelp-shark-vs-octopus", "the-search-for-lost-species"];
-const laterComponents = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition"];
+const laterComponents = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island"];
 check("three new component lists", componentAdded.every((slug) => !!components[slug]));
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
@@ -257,9 +257,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 201", sw.includes('var VERSION = "2026.11.21.202";'));
+check("version 201", sw.includes('var VERSION = "2026.11.21.203";'));
 check("no stale 200", !sw.includes("2026.11.21.200"));
-check("rules version 201", rules.includes("v.202 (VERSION 2026.11.21.202)"));
+check("rules version 201", rules.includes("v.203 (VERSION 2026.11.21.203)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
