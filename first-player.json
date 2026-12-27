@@ -569,6 +569,12 @@
     "query": "Choose a player to go first",
     "from": "index"
   },
+  "castles-of-mad-king-ludwig-collectors-edition": {
+    "text": "The chosen Master Builder opens the first round after receiving that token.",
+    "page": 5,
+    "query": "Choose 1 player to be the",
+    "from": "index"
+  },
   "catacombs-and-castles": {
     "text": "The team opposite the printed board side takes the first hero action.",
     "page": 5,
@@ -1833,6 +1839,12 @@
     "text": "The dealer opens, or the table may instead pick a player at random.",
     "page": 1,
     "query": "The dealer goes first",
+    "from": "index"
+  },
+  "pachisi": {
+    "text": "The highest dice total starts the game, and play then continues to the left.",
+    "page": 1,
+    "query": "Highest roller",
     "from": "index"
   },
   "paladins-of-the-west-kingdom": {

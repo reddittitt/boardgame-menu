@@ -150123,13 +150123,264 @@
       "bggRating": 8.3,
       "bggRank": 1097,
       "group": true,
-      "rulesStatus": "pending",
+      "rulebook": "https://beziergames.com/cdn/shop/files/CACE_Online_Rules_6aca590b-4a05-4c79-a666-9f1bfcb15e9d.pdf",
+      "rulebookPublisher": "https://beziergames.com/cdn/shop/files/CACE_Online_Rules_6aca590b-4a05-4c79-a666-9f1bfcb15e9d.pdf",
+      "rulebookSearchable": true,
       "expansions": [
         {
           "name": "Castles of Mad King Ludwig: Renovations",
           "symbolSource": null,
           "bggId": "369683",
           "rulesStatus": "pending"
+        }
+      ],
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Board",
+            "text": "Put the Summer Lake scoreboard at one end of the table. The Winter Lake side may be used if the table layout needs it. Seat the five island trays in their insets.",
+            "source": {
+              "page": 4,
+              "query": "Place the Summer Lake scoreboard"
+            }
+          },
+          {
+            "lead": "Rooms and cards",
+            "text": "Shuffle the Room cards and deal 11 per player into the Room card tray. Count room tiles of each size for the player count from the setup chart and stack them face down. For every Room card, take a matching-size tile and lay it face up under the scoreboard. Do not price those rooms yet.",
+            "source": {
+              "page": 4,
+              "query": "11 per player"
+            }
+          },
+          {
+            "lead": "Favors and money",
+            "text": "Shuffle the Favors and turn the charted number face up. Shuffle the Bonus cards into the taller Favor inset. Put the coin supply where every player can reach it. On a first game, skip the 5-player setup.",
+            "source": {
+              "page": 4,
+              "query": "Place the coins"
+            }
+          },
+          {
+            "lead": "Players",
+            "text": "Give each player a foyer, a matching swan token, 3 Bonus cards, and 15000. Choose one player as Master Builder and give that player the Master Builder token.",
+            "source": {
+              "page": 5,
+              "query": "Give each player a foyer"
+            }
+          },
+          {
+            "lead": "Opening order",
+            "text": "Starting with the Master Builder, place swans on the score track: the Master Builder on 0, the player to the left on 1, and so on. In turn order, each player keeps 2 of the 3 Bonus cards and returns the other to the bottom of the deck. The Master Builder then prices the rooms. No extra Room cards are drawn on the first turn.",
+            "source": {
+              "page": 6,
+              "query": "Master Builder places theirs on the 0"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "Price the rooms",
+            "text": "The Master Builder draws Room cards equal to any empty spaces under the scoreboard and places matching room tiles at chosen prices, one room per price. Existing rooms may be moved to new prices. If a drawn size is gone, draw a replacement Room card.",
+            "source": {
+              "page": 7,
+              "query": "The Master Builder draws Room cards"
+            }
+          },
+          {
+            "lead": "Buy",
+            "text": "Starting left of the Master Builder, each player buys one priced room, hallway, or stairs and pays the Master Builder. Hallways and stairs cost 3000. A purchased room is added to that castle and scored at once. A player who passes takes 5000, and the Master Builder gets nothing.",
+            "source": {
+              "page": 7,
+              "query": "chooses 1 of the priced rooms"
+            }
+          },
+          {
+            "lead": "Master Builder buy",
+            "text": "When the Master Builder buys, payment goes to the supply. If the Master Builder passes, the supply pays 5000. Unbought rooms gain a 1000 coin from the supply, and the buyer keeps every coin sitting on the chosen tile.",
+            "source": {
+              "page": 7,
+              "query": "If a player passes, they receive 5000"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "A new room must connect at least one entrance to the castle, may rotate in 90-degree steps, and must leave at least one outside entrance. Rooms may not overlap, and a room that cannot be placed legally may not be bought. Stairs must sit between upstairs rooms and downstairs rooms.",
+            "source": {
+              "page": 7,
+              "query": "Connect at least 1 entrance from the new room"
+            }
+          },
+          {
+            "lead": "Pass the token",
+            "text": "After the round, the Master Builder token moves one player to the left. Money stays public.",
+            "source": {
+              "page": 7,
+              "query": "1 player to the left"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "Last round",
+            "text": "The game ends right after the round in which the Room card deck runs out. If the last turn has more empty spaces than remaining cards, the Master Builder draws what is left, takes those rooms, shuffles the used Room cards, and draws enough to fill the row so the last round still has a full set.",
+            "source": {
+              "page": 8,
+              "query": "The game is over immediately after the round"
+            }
+          },
+          {
+            "lead": "Final scoring",
+            "text": "After that round, score depleted room stacks, King's Favors, Bonus cards, and 1 VP per full 10000 in cash. Swan, Decree, and Tower Favor scoring apply only when those expansions are in play.",
+            "source": {
+              "page": 9,
+              "query": "Each player receives 2 VPs for each room"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Winner",
+            "text": "The player with the most Victory Points wins.",
+            "source": {
+              "page": 9,
+              "query": "The player with the most VPs wins"
+            }
+          },
+          {
+            "lead": "Ties",
+            "text": "If players tie on points, the tied player whose castle has the most square feet wins. If that is still tied, the tied player with the largest castle and the most money wins. If a tie remains, the first of those remaining tied players to take the Master Builder token wins.",
+            "source": {
+              "page": 9,
+              "query": "tied player with the largest castle"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Player kit",
+            "text": "Each player starts with a foyer, a matching swan, 3 Bonus cards, and 15000.",
+            "source": {
+              "page": 5,
+              "query": "3 Bonus cards, and 15000"
+            }
+          },
+          {
+            "lead": "Market",
+            "text": "The Room card tray holds 11 cards per player. Face-up Favors follow the setup chart for the player count.",
+            "source": {
+              "page": 4,
+              "query": "Shuffle the Room cards, count out"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Unpriced rooms",
+          "text": "Leave the opening rooms unpriced. The first Master Builder sets prices at the start of play.",
+          "source": {
+            "page": 4,
+            "query": "monetary values"
+          }
+        },
+        {
+          "lead": "First game size",
+          "text": "Skip a 5-player game the first time you play this edition.",
+          "source": {
+            "page": 4,
+            "query": "do not play with 5 players"
+          }
+        },
+        {
+          "lead": "Opening refill",
+          "text": "The first turn does not draw extra Room cards after setup.",
+          "source": {
+            "page": 6,
+            "query": "additional room"
+          }
+        },
+        {
+          "lead": "Doorways",
+          "text": "A newly bought room must join the castle through at least one entrance.",
+          "source": {
+            "page": 7,
+            "query": "Connect at least 1 entrance"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Master Builder",
+          "desc": [
+            {
+              "lead": "Price setter",
+              "text": "One player starts as Master Builder, prices the rooms, and later passes that token left.",
+              "source": {
+                "page": 5,
+                "query": "Master Builder"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Foyer",
+          "desc": [
+            {
+              "lead": "Starting room",
+              "text": "Each player begins with a foyer and builds the castle out from it.",
+              "source": {
+                "page": 5,
+                "query": "foyer"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Favor",
+          "desc": [
+            {
+              "lead": "End bonus",
+              "text": "Face-up Favors score at the end for the players who meet each Favor.",
+              "source": {
+                "page": 4,
+                "query": "Favors"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Bonus card",
+          "desc": [
+            {
+              "lead": "Secret goal",
+              "text": "Each player starts with Bonus cards, keeps two, and scores the kept cards at the end.",
+              "source": {
+                "page": 5,
+                "query": "3 Bonus cards"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Room card",
+          "desc": [
+            {
+              "lead": "Size draw",
+              "text": "Room cards name the tile sizes that enter the market each round.",
+              "source": {
+                "page": 4,
+                "query": "Room cards"
+              }
+            }
+          ]
         }
       ]
     },
@@ -155974,7 +156225,6 @@
       "bggRating": 6.3,
       "bggRank": 9398,
       "group": true,
-      "rulesStatus": "pending",
       "rulebook": "https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/741187ad-8522-4ad3-8206-d6d6369529d2/F56990791_INST_ClueEscape_TudorMansion_MPC_F23.pdf",
       "rulebookPublisher": "https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/741187ad-8522-4ad3-8206-d6d6369529d2/F56990791_INST_ClueEscape_TudorMansion_MPC_F23.pdf",
       "rulebookSearchable": true,
@@ -156106,7 +156356,7 @@
                 "text": "If the numbered card is missing, or it does not show SOLVED, the guess failed. Put a wrong card back and try again.",
                 "source": {
                   "page": 4,
-                  "query": "put it back in the deck and attempt to solve again"
+                  "query": "back in the deck and attempt to solve again"
                 }
               },
               {
@@ -156187,7 +156437,7 @@
               "text": "A card with a lettered puzzle-piece icon. Cards that share a letter belong to one puzzle.",
               "source": {
                 "page": 2,
-                "query": "Puzzle pieces with the same letter go together"
+                "query": "with the same letter go together"
               }
             }
           ]
@@ -156233,6 +156483,26 @@
             "source": {
               "page": 5,
               "query": "solve the final mystery at the end of the game"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Box",
+            "text": "The box includes six plastic pawns, six gameboards, two secret envelopes, one unknown object, and 124 cards.",
+            "source": {
+              "page": 1,
+              "query": "6 plastic pawns"
+            }
+          },
+          {
+            "lead": "Tutorial",
+            "text": "Start with the tutorial board, the pawns in its center, and the Tutorial Deck beside it. Do not look through the cards.",
+            "source": {
+              "page": 2,
+              "query": "DO NOT LOOK THROUGH THE CARDS"
             }
           }
         ]
@@ -194186,7 +194456,6 @@
       "bggRating": 6.6,
       "bggRank": 9140,
       "group": true,
-      "rulesStatus": "pending",
       "rulebook": "https://assets.allplay.com/board-games-itchy-feet-rulebook-link.pdf",
       "rulebookPublisher": "https://assets.allplay.com/board-games-itchy-feet-rulebook-link.pdf",
       "rulebookSearchable": true,
@@ -194298,7 +194567,7 @@
             "text": "Travel through your own country, then be first to reach the center country.",
             "source": {
               "page": 1,
-              "query": "travel” to the center country wins"
+              "query": "travel” to the center"
             }
           },
           {
@@ -194346,7 +194615,7 @@
             "text": "Whoever first reaches the middle country wins the game.",
             "source": {
               "page": 1,
-              "query": "first to travel to the center country"
+              "query": "first to travel to the center"
             }
           },
           {
@@ -194370,7 +194639,7 @@
                 "text": "If your hand is empty at the start of your turn, draw 3 cards. That draw is not your action.",
                 "source": {
                   "page": 1,
-                  "query": "hand is empty"
+                  "query": "empty, draw 3 cards"
                 }
               },
               {
@@ -194494,6 +194763,34 @@
             "source": {
               "page": 2,
               "query": "A player with 4 Postcards"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Passports",
+            "text": "Each player starts with one passport in hand. Extra passports are put away.",
+            "source": {
+              "page": 1,
+              "query": "Every player takes a passport"
+            }
+          },
+          {
+            "lead": "Hand",
+            "text": "After the item cards are shuffled, each player draws 3 cards.",
+            "source": {
+              "page": 1,
+              "query": "Every player draws 3 cards"
+            }
+          },
+          {
+            "lead": "Countries",
+            "text": "Place one random country in front of each player and one random country in the center. Put the other countries away.",
+            "source": {
+              "page": 1,
+              "query": "Place 1 random country card in the center"
             }
           }
         ]
@@ -195679,7 +195976,6 @@
       "bggRating": 6.7,
       "bggRank": 13521,
       "group": true,
-      "rulesStatus": "pending",
       "rulebook": "https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/518a94d5-9562-4f82-93d3-4b55886a8b4a/F45280000_INST_JENGA_MAKER_S22.pdf",
       "rulebookPublisher": "https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/518a94d5-9562-4f82-93d3-4b55886a8b4a/F45280000_INST_JENGA_MAKER_S22.pdf",
       "rulebookSearchable": true,
@@ -195687,7 +195983,7 @@
         "bullets": [
           {
             "lead": "Blocks and crown",
-            "text": "The box has 28 wooden blocks, a wooden crown, and 200 Jenga Maker cards. Pile the blocks in the center so everyone can reach them. The more chaotic the pile, the better. Take the crown out and place it evenly between the teams.",
+            "text": "The box has 28 wooden blocks, a wooden crown, and 200 Jenga Maker cards. Heap the blocks in the middle so every player can reach them. A messier heap is better. Take the crown out and set it evenly between the teams.",
             "source": {
               "page": 1,
               "query": "Pile the blocks in the center of play"
@@ -195727,10 +196023,10 @@
         "bullets": [
           {
             "lead": "Three builds",
-            "text": "The first team to complete and crown three builds wins the game.",
+            "text": "A team wins once it has finished and crowned three builds.",
             "source": {
               "page": 2,
-              "query": "The first team to complete and crown three builds wins the game"
+              "query": "crown three builds"
             }
           }
         ]
@@ -195935,13 +196231,25 @@
               "page": 2,
               "query": "to complete and"
             }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Pieces",
+            "text": "Play uses 28 wooden blocks, one wooden crown, and 200 Jenga Maker cards.",
+            "source": {
+              "page": 1,
+              "query": "28 wooden blocks"
+            }
           },
           {
-            "lead": "Two players",
-            "text": "In the two-player mode, the first player to 3 points wins.",
+            "lead": "Teams",
+            "text": "Split into two even teams. Each team chooses one Director; the other players are Makers.",
             "source": {
-              "page": 2,
-              "query": "The first player to 3 points wins!"
+              "page": 1,
+              "query": "Divide into two even teams"
             }
           }
         ]
@@ -218946,7 +219254,6 @@
       "bggRating": 6.1,
       "bggRank": 8222,
       "group": true,
-      "rulesStatus": "pending",
       "rulebook": "https://gamewright.com/pdfs/Rules/OntheDot-RULES.pdf",
       "rulebookPublisher": "https://gamewright.com/pdfs/Rules/OntheDot-RULES.pdf",
       "rulebookSearchable": true,
@@ -218954,7 +219261,7 @@
         "bullets": [
           {
             "lead": "Pattern cards",
-            "text": "Shuffle the pattern cards and set them face down in the middle of the playing area.",
+            "text": "Shuffle the pattern cards and make a face-down stack in the center of the playing area.",
             "source": {
               "page": 1,
               "query": "stack them face down in the middle of"
@@ -218990,7 +219297,7 @@
           },
           {
             "lead": "Leave the card clear",
-            "text": "You may not cover or block the face-up pattern card with your squares.",
+            "text": "Keep the face-up pattern card uncovered. Your squares may not hide or block it.",
             "source": {
               "page": 1,
               "query": "You may not cover or block the face up pattern card"
@@ -219053,7 +219360,7 @@
             "text": "Reveal the top pattern. Without taking turns, everyone races to arrange their four squares to match the dots.",
             "source": {
               "page": 1,
-              "query": "without taking turns, race to arrange your four squares"
+              "query": "without taking turns, race to"
             }
           },
           {
@@ -219069,7 +219376,7 @@
             "text": "When you think the pattern is solved, call the game name. Play stops and everyone checks the dots.",
             "source": {
               "page": 1,
-              "query": "yell “On the Dot!” and play stops"
+              "query": "yell “On the Dot!” and"
             }
           },
           {
@@ -219101,7 +219408,7 @@
                 "text": "Keep the revealed pattern fully visible. Your overlays stay off that card.",
                 "source": {
                   "page": 1,
-                  "query": "You may not cover or block the face up pattern card with your squares"
+                  "query": "You may not cover or block the face up pattern card"
                 }
               },
               {
@@ -219117,7 +219424,7 @@
                 "text": "A wrong solution puts you out for that round. The other players continue until someone solves it.",
                 "source": {
                   "page": 1,
-                  "query": "all the other players continue until someone solves the pattern"
+                  "query": "continue until someone solves the pattern"
                 }
               }
             ]
@@ -219130,7 +219437,7 @@
           "text": "A legal copy always uses every overlay in your color set.",
           "source": {
             "page": 1,
-            "query": "You must always use all four transparent squares to duplicate the pattern"
+            "query": "You must always use all four transparent squares to duplicate the"
           }
         },
         {
@@ -219146,7 +219453,7 @@
           "text": "Keep the revealed pattern fully visible. Your overlays stay off that card.",
           "source": {
             "page": 1,
-            "query": "You may not cover or block the face up pattern card with your squares"
+            "query": "You may not cover or block the face up pattern card"
           }
         },
         {
@@ -219202,7 +219509,7 @@
               "text": "One revealed pattern. A correct call wins the card; a wrong call sits that player out.",
               "source": {
                 "page": 1,
-                "query": "start a new round by revealing the next card"
+                "query": "start a new round by revealing the next"
               }
             }
           ]
@@ -219217,13 +219524,25 @@
               "page": 1,
               "query": "Play until a player has won five cards"
             }
-          },
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
           {
-            "lead": "Alternate",
-            "text": "In the alternate race, the first player to solve five cards wins.",
+            "lead": "Cards",
+            "text": "The box has 64 pattern cards.",
             "source": {
               "page": 1,
-              "query": "The first player to solve five"
+              "query": "64 pattern cards"
+            }
+          },
+          {
+            "lead": "Squares",
+            "text": "There are 16 transparent squares, four in each color set. Each player uses one matching set of four.",
+            "source": {
+              "page": 1,
+              "query": "16 transparent squares"
             }
           }
         ]
@@ -221906,7 +222225,234 @@
       "bggRating": 4.5,
       "bggRank": 31639,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://www.hasbro.com/common/instruct/Parcheesi_(2001).pdf",
+      "rulebookPublisher": "https://www.hasbro.com/common/instruct/Parcheesi_(2001).pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Race to get every one of your four pawns from START into HOME. The sheet is for 2 to 4 players.",
+            "source": {
+              "page": 1,
+              "query": "Be first to move all four of your pawns"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Each player takes four matching animal pawns and places them in the START circle whose color and animal match those pawns. Sit so each START circle is on that player's right.",
+            "source": {
+              "page": 1,
+              "query": "Each player takes four matching animal"
+            }
+          },
+          {
+            "lead": "Start",
+            "text": "All players roll the dice. The highest roller starts, and play continues to the left.",
+            "source": {
+              "page": 1,
+              "query": "Highest roller"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "Enter",
+            "text": "A pawn enters only on a five: a 5 on one or both dice, or a combination totaling 5. Place it on your ENTER space. You must enter a pawn when you can. If a five cannot enter, try to use it for movement.",
+            "source": {
+              "page": 1,
+              "query": "Pawns are entered only on die rolls"
+            }
+          },
+          {
+            "lead": "Move",
+            "text": "Move entered pawns counterclockwise by the dice. You may move one or two pawns. If you cannot use both dice, you may move one pawn by one die. You must move when a legal move exists. No more than two of your pawns may share a space.",
+            "source": {
+              "page": 1,
+              "query": "You must move whenever possible"
+            }
+          },
+          {
+            "lead": "Doublets",
+            "text": "Matching dice are doublets and grant another roll. After all four pawns are entered, a doublets bonus uses the tops and bottoms of both dice, always totaling 14, split among pawns. If you cannot take the full bonus, do not move. The third doublets in a row returns the pawn closest to HOME to START and ends the turn.",
+            "source": {
+              "page": 2,
+              "query": "A roll of matching dice is called"
+            }
+          },
+          {
+            "lead": "Capture and safety",
+            "text": "Landing on an opponent by exact count sends that pawn back to START, except on a home path or most Safety spaces. Lotus spaces, including ENTER spaces, are Safety spaces and cannot be shared by different colors. Two same-color pawns form a blockade that cannot be landed on, passed, or captured.",
+            "source": {
+              "page": 2,
+              "query": "SAFETY SPACES"
+            }
+          },
+          {
+            "lead": "Home",
+            "text": "A pawn enters the home path and HOME only by exact count. After a capture, move any one pawn 20 extra spaces. After a pawn reaches HOME, move any one pawn 10 extra spaces. If the full bonus cannot be moved, it is forfeited.",
+            "source": {
+              "page": 2,
+              "query": "enter home by exact die roll"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "All home",
+            "text": "The game ends when one player has moved all four pawns HOME.",
+            "source": {
+              "page": 2,
+              "query": "The first player to move all four"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Winner",
+            "text": "The first player to move all four pawns HOME wins.",
+            "source": {
+              "page": 2,
+              "query": "pawns HOME wins"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Kit",
+            "text": "The box has a gameboard, 16 animal pawns, and 2 wooden dice.",
+            "source": {
+              "page": 1,
+              "query": "16 animal pawns"
+            }
+          },
+          {
+            "lead": "Start circles",
+            "text": "Each player begins with four matching pawns in the matching START circle.",
+            "source": {
+              "page": 1,
+              "query": "Place your pawns in the"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Need a five",
+          "text": "A pawn leaves START only when the dice show a five in one of the listed ways.",
+          "source": {
+            "page": 1,
+            "query": "entered only on die rolls"
+          }
+        },
+        {
+          "lead": "Must enter",
+          "text": "If a five can bring a pawn onto the board, you have to enter that pawn.",
+          "source": {
+            "page": 1,
+            "query": "When possible you must enter a"
+          }
+        },
+        {
+          "lead": "Must move",
+          "text": "If any entered pawn has a legal move, you cannot skip the turn.",
+          "source": {
+            "page": 1,
+            "query": "You must move whenever possible"
+          }
+        },
+        {
+          "lead": "Exact home",
+          "text": "A pawn reaches HOME only when the roll matches the remaining spaces exactly.",
+          "source": {
+            "page": 2,
+            "query": "enter home by exact die roll"
+          }
+        },
+        {
+          "lead": "Two pawns",
+          "text": "No more than two of your own pawns may share one space.",
+          "source": {
+            "page": 1,
+            "query": "No more than two of your pawns"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "START",
+          "desc": [
+            {
+              "lead": "Home circle",
+              "text": "Each player begins with four pawns in the matching START circle.",
+              "source": {
+                "page": 1,
+                "query": "START circle"
+              }
+            }
+          ]
+        },
+        {
+          "term": "ENTER",
+          "desc": [
+            {
+              "lead": "First space",
+              "text": "A pawn that enters the board is placed on that player's ENTER space.",
+              "source": {
+                "page": 1,
+                "query": "ENTER space"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Doublets",
+          "desc": [
+            {
+              "lead": "Matching dice",
+              "text": "Matching dice are doublets and grant another roll.",
+              "source": {
+                "page": 2,
+                "query": "doublets"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Safety space",
+          "desc": [
+            {
+              "lead": "Lotus space",
+              "text": "Lotus spaces, including ENTER spaces, are Safety spaces that rival colors cannot share.",
+              "source": {
+                "page": 2,
+                "query": "SAFETY SPACES"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Blockade",
+          "desc": [
+            {
+              "lead": "Two matching pawns",
+              "text": "Two pawns of the same color on one path space form a blockade.",
+              "source": {
+                "page": 2,
+                "query": "BLOCKADES"
+              }
+            }
+          ]
+        }
+      ]
     },
     "paperback": {
       "bggTime": {
@@ -260017,12 +260563,226 @@
       "bggRating": 6.2,
       "bggRank": 5206,
       "group": true,
-      "rulesStatus": "pending",
+      "rulebook": "http://info.melissaanddoug.com/documents/Product%20Information/Play%20Instructions/English/004371_Suspend_Instructions.pdf",
+      "rulebookPublisher": "http://info.melissaanddoug.com/documents/Product%20Information/Play%20Instructions/English/004371_Suspend_Instructions.pdf",
+      "rulebookSearchable": true,
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=tTJ9KMdaO-k",
         "title": "Suspend - How to Play",
         "channel": "Marbles The Brain Store"
-      }
+      },
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Stand",
+            "text": "On a level surface, build the stand: three frame rods into the wooden base, then the wooden connector and the hooked frame rod. Decide before play whether the wooden connector is a legal hang point.",
+            "source": {
+              "page": 1,
+              "query": "assemble the stand"
+            }
+          },
+          {
+            "lead": "Pieces",
+            "text": "Give every player the same number of each color piece. Extra pieces go in a draw pile for anyone to use. The sheet lists 24 game rods, 4 frame rods, a colored die, a wooden base, and a wooden connector.",
+            "source": {
+              "page": 1,
+              "query": "24 Game Rods"
+            }
+          },
+          {
+            "lead": "Beginner game",
+            "text": "Players alternate hanging pieces, beginning with the longest rods and working down to the shortest. Whoever empties a pile first wins.",
+            "source": {
+              "page": 1,
+              "query": "Beginner Game"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "One hand",
+            "text": "Use only one hand to place a piece. If the other hand touches a hanging piece, take the piece back and lose the turn. The move is finished when the hand leaves the piece.",
+            "source": {
+              "page": 1,
+              "query": "one hand to place"
+            }
+          },
+          {
+            "lead": "Where to hang",
+            "text": "A piece may hang from any part of another game piece except a notch or straight section that is already taken. If it slides onto an occupied spot, that hang is not allowed.",
+            "source": {
+              "page": 1,
+              "query": "already occupied"
+            }
+          },
+          {
+            "lead": "Falls",
+            "text": "If a hang makes any part of the structure touch the table, reposition that piece. If one or more pieces fall, pick them up and add them to your pile.",
+            "source": {
+              "page": 1,
+              "query": "touch the play"
+            }
+          },
+          {
+            "lead": "Optional modes",
+            "text": "The standard game is the beginner hang. Intermediate play uses the die for color, the expert tournament scores leftover notches, and solo play is free building.",
+            "source": {
+              "page": 1,
+              "query": "Intermediate Game"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "Empty pile",
+            "text": "In the standard beginner game, play ends when a player has no pieces left.",
+            "source": {
+              "page": 1,
+              "query": "The first player to run out of"
+            }
+          },
+          {
+            "lead": "Tie reverse",
+            "text": "If the end is tied, reverse the turn order. The last player who placed a piece removes one piece, then the previous player removes one, and so on. A player who makes pieces fall is out. The player who removes the most pieces wins.",
+            "source": {
+              "page": 1,
+              "query": "If there is a tie, reverse the order"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Beginner win",
+            "text": "In the beginner game, the winner is whoever has no pieces left first.",
+            "source": {
+              "page": 1,
+              "query": "pieces is the winner"
+            }
+          },
+          {
+            "lead": "Optional tournament",
+            "text": "If the table chooses the expert tournament, the round winner scores zero and others score one point per leftover notch. Players who reach 20 points are eliminated. Play until one champion remains.",
+            "source": {
+              "page": 1,
+              "query": "Expert Tournament"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Shared kit",
+            "text": "The box includes 24 game rods, 4 frame rods, a colored die, a wooden base, and a wooden connector.",
+            "source": {
+              "page": 1,
+              "query": "Colored Die, Wooden Base"
+            }
+          },
+          {
+            "lead": "Equal piles",
+            "text": "Each player starts with the same count of each color piece. Spare pieces wait in a shared draw pile.",
+            "source": {
+              "page": 1,
+              "query": "number of each color"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Second hand",
+          "text": "Touching a hanging piece with the other hand cancels the move and costs the turn.",
+          "source": {
+            "page": 1,
+            "query": "one hand to place"
+          }
+        },
+        {
+          "lead": "Taken notch",
+          "text": "Do not hang on a notch or straight section that another piece already uses.",
+          "source": {
+            "page": 1,
+            "query": "already occupied"
+          }
+        },
+        {
+          "lead": "Table touch",
+          "text": "If the structure touches the table, put that piece back and try a legal hang.",
+          "source": {
+            "page": 1,
+            "query": "touch the play"
+          }
+        },
+        {
+          "lead": "Fallen pieces",
+          "text": "Pieces that fall during your hang go back into your own pile.",
+          "source": {
+            "page": 1,
+            "query": "pieces to fall"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Game rod",
+          "desc": [
+            {
+              "lead": "Hang piece",
+              "text": "The colored game rods are the pieces players hang on the stand.",
+              "source": {
+                "page": 1,
+                "query": "Game Rods"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Frame rod",
+          "desc": [
+            {
+              "lead": "Stand piece",
+              "text": "Frame rods build the stand, including the hooked rod at the top.",
+              "source": {
+                "page": 1,
+                "query": "Frame Rods"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Wooden connector",
+          "desc": [
+            {
+              "lead": "Optional hang",
+              "text": "Decide before play whether the wooden connector may be used as a hang point.",
+              "source": {
+                "page": 1,
+                "query": "wooden connector"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Beginner game",
+          "desc": [
+            {
+              "lead": "Standard hang",
+              "text": "The standard game is taking turns hanging pieces from longest to shortest.",
+              "source": {
+                "page": 1,
+                "query": "Beginner Game"
+              }
+            }
+          ]
+        }
+      ]
     },
     "tabannusi-builders-of-ur": {
       "playerCountSetup": {
@@ -280709,12 +281469,226 @@
       "bggRating": 6.1,
       "bggRank": 9004,
       "group": true,
-      "rulesStatus": "pending",
+      "rulebook": "https://www.hasbro.com/common/instruct/TrueColors.pdf",
+      "rulebookPublisher": "https://www.hasbro.com/common/instruct/TrueColors.pdf",
+      "rulebookSearchable": true,
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=CurkGo3dgNo",
         "title": "How to Play True Colors in 3 Minutes - The Rules Girl",
         "channel": "The Dice Tower"
-      }
+      },
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Table",
+            "text": "Put the card tray within reach. Each player takes a clip and wears it where the color is visible. Unused clips and matching voting decks stay out of play.",
+            "source": {
+              "page": 1,
+              "query": "Put the card tray within easy reach"
+            }
+          },
+          {
+            "lead": "Voting cards",
+            "text": "Split each voting deck in play as evenly as possible among the players. Extra cards go back in the tray. Keep voting cards secret.",
+            "source": {
+              "page": 1,
+              "query": "divide each deck in play as evenly as"
+            }
+          },
+          {
+            "lead": "Questions and boxes",
+            "text": "Each player takes one question card and one voting box, sliding the question into the front slot. Question cards are two-sided. Choose a Scorekeeper and give that player the scorepad.",
+            "source": {
+              "page": 1,
+              "query": "Select a Scorekeeper"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "Read and vote",
+            "text": "Everyone secretly reads their question, then votes for the player or players the question fits. Each player always casts 2 votes by dropping two voting cards into the box without opening it. Votes may be two colors, two cards of one color, or votes for yourself. Votes cannot be changed.",
+            "source": {
+              "page": 1,
+              "query": "Players must always cast 2 votes"
+            }
+          },
+          {
+            "lead": "Pass",
+            "text": "After voting, pass the boxes to the left until every player has voted on every question and each box returns to its owner.",
+            "source": {
+              "page": 2,
+              "query": "voting boxes to their left"
+            }
+          },
+          {
+            "lead": "Guess",
+            "text": "The player left of the Scorekeeper reads the question aloud without opening the box, then guesses MOST, SOME, or NONE for their own clip color. Other players guess in clockwise order. The Scorekeeper records each guess.",
+            "source": {
+              "page": 2,
+              "query": "MOST votes for that question"
+            }
+          },
+          {
+            "lead": "Count",
+            "text": "After every guess, the reader opens the box and counts the votes one at a time. Then the next box is scored the same way, one box at a time clockwise.",
+            "source": {
+              "page": 2,
+              "query": "opens the box and counts"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "All boxes",
+            "text": "Play continues until every question box has been read and scored.",
+            "source": {
+              "page": 2,
+              "query": "all boxes have"
+            }
+          },
+          {
+            "lead": "Longer play",
+            "text": "For a longer session, play several games and add the scores. Split the voting cards as evenly as you can for each new game.",
+            "source": {
+              "page": 2,
+              "query": "Play several games"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Correct guesses",
+            "text": "A correct MOST guess scores 3, even if two players tie for most votes. A correct SOME guess scores 1. A correct NONE guess scores 3. A wrong guess scores 0.",
+            "source": {
+              "page": 2,
+              "query": "get 3 points"
+            }
+          },
+          {
+            "lead": "Winner",
+            "text": "After every question is scored, the player with the highest total wins.",
+            "source": {
+              "page": 2,
+              "query": "highest score wins"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Box contents",
+            "text": "The game includes 216 voting cards, 120 two-sided question cards, 6 voting boxes, 6 clips, a card tray, and a scorepad.",
+            "source": {
+              "page": 1,
+              "query": "216 voting cards"
+            }
+          },
+          {
+            "lead": "Dealt cards",
+            "text": "Each player starts with a clip, a secret set of voting cards, one question card, and one voting box.",
+            "source": {
+              "page": 1,
+              "query": "Take Your Question Card"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Two votes",
+          "text": "Every vote uses exactly two voting cards, even when both cards name the same player.",
+          "source": {
+            "page": 1,
+            "query": "Players must always cast 2 votes"
+          }
+        },
+        {
+          "lead": "Closed box",
+          "text": "Drop votes through the slot. Do not open the box while voting.",
+          "source": {
+            "page": 1,
+            "query": "open the box"
+          }
+        },
+        {
+          "lead": "Locked vote",
+          "text": "A card dropped into the box stays there. The vote cannot be changed.",
+          "source": {
+            "page": 1,
+            "query": "not be changed"
+          }
+        },
+        {
+          "lead": "Secret cards",
+          "text": "Keep your voting cards hidden from the other players for the whole game.",
+          "source": {
+            "page": 1,
+            "query": "Keep your voting cards secret"
+          }
+        }
+      ],
+      "rulesGlossary": [
+        {
+          "term": "Clip",
+          "desc": [
+            {
+              "lead": "Player color",
+              "text": "Each player wears a clip so the table can see that player's color.",
+              "source": {
+                "page": 1,
+                "query": "plastic clip"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Voting box",
+          "desc": [
+            {
+              "lead": "Secret ballot",
+              "text": "Each question sits in a voting box that players pass after they vote.",
+              "source": {
+                "page": 1,
+                "query": "voting boxes"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Scorekeeper",
+          "desc": [
+            {
+              "lead": "Score pad",
+              "text": "One player keeps the scorepad and records every guess.",
+              "source": {
+                "page": 1,
+                "query": "Scorekeeper"
+              }
+            }
+          ]
+        },
+        {
+          "term": "MOST",
+          "desc": [
+            {
+              "lead": "Top votes",
+              "text": "A MOST guess says your color received more votes than any other color.",
+              "source": {
+                "page": 2,
+                "query": "MOST votes"
+              }
+            }
+          ]
+        }
+      ]
     },
     "tsuro": {
       "bggTime": {

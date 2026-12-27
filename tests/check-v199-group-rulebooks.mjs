@@ -110,7 +110,6 @@ const skipped = {
   "paperback": "Fowers Games does not host a live English Paperback rulebook PDF.",
   "deep-sea-adventure": "Oink Games does not host a live English Deep Sea Adventure rulebook PDF.",
   "fuse": "Renegade hosts rules for FUSE: Countdown, which is a different product from the 2015 FUSE catalog edition.",
-  "castles-of-mad-king-ludwig-collectors-edition": "Bezier Games hosts the standard second-edition Castles of Mad King Ludwig PDF, not the Collector's Edition catalog rules.",
   "botswana": "25th Century Games does not host a live English Botswana rulebook PDF.",
   "hardback": "Fowers Games does not host a live English Hardback rulebook PDF.",
   "timeline-events": "The live English Asmodee Timeline PDF is a multi-theme booklet, and that CDN currently fails certificate checks.",
@@ -254,13 +253,15 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
+const later = new Set(["castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
-check("all ten group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("v199 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("names unchanged", JSON.stringify(games.names) === JSON.stringify(prev.names));
 check("owners unchanged", JSON.stringify(games.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
-check("anomia party first-player added", !!(firstPlayer["anomia-party-edition"] && !previousFirst["anomia-party-edition"]));
+check("later first-player keys allowed", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || later.has(slug)));
+check("anomia party first-player added", !!(firstPlayer["anomia-party-edition"] && firstPlayer["anomia-party-edition"].from === "index"));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
 
 const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
@@ -269,9 +270,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 199", sw.includes('var VERSION = "2026.11.21.199";'));
+check("version 199", sw.includes('var VERSION = "2026.11.21.200";'));
 check("no stale 198", !sw.includes("2026.11.21.198"));
-check("rules version 199", rules.includes("v.199 (VERSION 2026.11.21.199)"));
+check("rules version 199", rules.includes("v.200 (VERSION 2026.11.21.200)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
