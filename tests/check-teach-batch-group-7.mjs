@@ -55,7 +55,7 @@ check("snailed points", JSON.stringify(snailed.endGameScoring).includes("points"
 check("snailed may agree", JSON.stringify(snailed.remindersText).includes("may agree"));
 
 const garden = games.enrich["garden-guests"];
-check("garden board first", garden.quickStart.bullets[0].lead === "Board" && garden.quickStart.bullets[0].text === "Place the board on the table in between all of the players." && garden.quickStart.bullets[0].source.page === 2 && garden.quickStart.bullets[0].source.query === "Place the board on the table in between all of the players");
+check("garden board first", garden.quickStart.bullets[0].lead === "Board" && garden.quickStart.bullets[0].text === "Put the board on the table so every player can reach it." && garden.quickStart.bullets[0].source.page === 2 && garden.quickStart.bullets[0].source.query === "Place the board on the table in between all of the players");
 check("garden seven cards", JSON.stringify(garden.quickStart).includes("draws 7"));
 check("garden silence", JSON.stringify(garden.commonMistakes).includes("not allowed to consult"));
 
@@ -71,7 +71,7 @@ check("doomlings has no invented setup", !games.enrich.doomlings.quickStart && !
 check("forbidden bridge sourced setup", !!(games.enrich["forbidden-bridge"].quickStart && games.enrich["forbidden-bridge"].quickStart.bullets && games.enrich["forbidden-bridge"].quickStart.bullets.length));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 124", sw.includes('var VERSION = "2026.11.21.198";'));
+check("version 124", sw.includes('var VERSION = "2026.11.21.199";'));
 check("no stale 123", !sw.includes("2026.11.21.123"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 
