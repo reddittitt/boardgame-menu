@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
+const v209Fill = new Set(["blank-slate","bohnanza","coffee-rush-winter","kelp-shark-vs-octopus","kingdomino-origins","raiders-of-scythia","rallyman-gt","tag-team-arthurs-legacy","the-two-towers-trick-taking-game","vinhos-deluxe-edition","brass-pittsburgh","my-lil-everdell","a-gest-of-robin-hood","blokus","caper-europe","fire-tower","men-nefer","money","monkey-palace","mythic-mischief","parks-second-edition","the-old-kings-crown","winnie-the-pooh-serious-detective","fractured-sky"]);
 const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
 function check(name, ok) {
   if (!ok) failures.push(name);
@@ -256,7 +257,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
 
 const later = new Set(["rallyman-gt","qe","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","castles-of-mad-king-ludwig-collectors-edition","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","blood-rage","axis-and-allies-1941","horizons-of-spirit-island","kahuna","letters-from-whitechapel","sidereal-confluence","space-alert","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","undaunted-stalingrad","wavelength","santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kiri-ai-the-duel","avant-carde","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","stop-thief","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the ten group games changed", changed.every((slug) => v208Fill.has(slug) || Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("only the ten group games changed", changed.every((slug) => v208Fill.has(slug) || v209Fill.has(slug) || Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v199 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("names unchanged", JSON.stringify(games.names) === JSON.stringify(prev.names));
 check("owners unchanged", JSON.stringify(games.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
@@ -271,9 +272,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 199", sw.includes('var VERSION = "2026.11.21.208";'));
+check("version 199", sw.includes('var VERSION = "2026.11.21.209";'));
 check("no stale 198", !sw.includes("2026.11.21.198"));
-check("rules version 199", rules.includes("v.208 (VERSION 2026.11.21.208)"));
+check("rules version 199", rules.includes("v.209 (VERSION 2026.11.21.209)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

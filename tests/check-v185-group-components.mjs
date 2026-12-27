@@ -199,9 +199,9 @@ check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.it
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 185", sw.includes('var VERSION = "2026.11.21.208";'));
+check("version 185", sw.includes('var VERSION = "2026.11.21.209";'));
 check("no stale 184", !sw.includes("2026.11.21.184"));
-check("rules version 185", rules.includes("v.208 (VERSION 2026.11.21.208)"));
+check("rules version 185", rules.includes("v.209 (VERSION 2026.11.21.209)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -238,6 +238,7 @@ check("index.html catalog only adds v186 collection gaps", (() => {
   }
     const v208Drop = ["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"];
   v208Drop.forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
+  ["blank-slate","bohnanza","kelp-shark-vs-octopus","raiders-of-scythia","the-two-towers-trick-taking-game","vinhos-deluxe-edition","a-gest-of-robin-hood","blokus","caper-europe","fire-tower","men-nefer","money","monkey-palace","mythic-mischief","parks-second-edition","the-old-kings-crown","winnie-the-pooh-serious-detective"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   return JSON.stringify(left) === JSON.stringify(right);
 })());
 
