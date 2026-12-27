@@ -84,7 +84,6 @@ const skipped = {
   "castles-of-mad-king-ludwig-collectors-edition": "Bezier Games hosts a scanned base second-edition PDF with no text layer. That file is not the Collector's Edition rulebook, and the scan has no selectable English rules text.",
   "botswana": "25th Century Games does not publish a direct English Botswana rulebook PDF on its site.",
   "hardback": "Fowers Games does not publish a direct Hardback rulebook PDF download.",
-  "trains-rising-sun": "Alderac hosts trains2_rulebook-v2-1small.pdf, but the server sends X-Frame-Options: SAMEORIGIN, so the in-app viewer cannot frame that file.",
   "timeline-events": "Asmodee hosts a Timeline Twist PDF. That file is not the 2011 Timeline: Events rulebook.",
   "voyages": "Postmark Games does not publish a free public Voyages rulebook PDF. The demo rules link returns HTTP 404.",
   "butterfly-garden": "The catalog entry is the 2012 edition. The Capstone PDF is the 2024 Reiner Knizia retheme, which is a different edition.",
@@ -219,7 +218,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"]);
+const later = new Set(["tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v192 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -233,9 +232,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 192", sw.includes('var VERSION = "2026.11.21.196";'));
+check("version 192", sw.includes('var VERSION = "2026.11.21.197";'));
 check("no stale 191", !sw.includes("2026.11.21.191"));
-check("rules version 192", rules.includes("v.196 (VERSION 2026.11.21.196)"));
+check("rules version 192", rules.includes("v.197 (VERSION 2026.11.21.197)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

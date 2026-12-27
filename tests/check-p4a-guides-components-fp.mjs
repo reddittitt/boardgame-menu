@@ -52,7 +52,7 @@ const componentSkipped = {
   unmatched: "rulebooks/index/unmatched.json has no component list"
 };
 
-const firstAdded = ["moonrakers-titan-edition", "sail", "rallyman-gt", "qe", "kelp-shark-vs-octopus", "roll-through-the-ages-the-bronze-age", "everdell-duo", "the-search-for-lost-species", "santorini-pantheon-edition", "fleet-the-dice-game-second-edition", "doomtown-reloaded", "hollywood-1947", "bear-raid", "ragnarocks", "avant-carde", "fiction", "catacombs-and-castles", "tetrarchia", "ai-space-puzzle", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "domain", "smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","kahuna","letters-from-whitechapel","pax-pamir-second-edition","space-alert"];
+const firstAdded = ["moonrakers-titan-edition", "sail", "rallyman-gt", "qe", "kelp-shark-vs-octopus", "roll-through-the-ages-the-bronze-age", "everdell-duo", "the-search-for-lost-species", "santorini-pantheon-edition", "fleet-the-dice-game-second-edition", "doomtown-reloaded", "hollywood-1947", "bear-raid", "ragnarocks", "avant-carde", "fiction", "catacombs-and-castles", "tetrarchia", "ai-space-puzzle", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "domain", "smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","kahuna","letters-from-whitechapel","pax-pamir-second-edition","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","trains-rising-sun"];
 
 const firstSkipped = {
   "chronicles-of-crime": "fully cooperative; the indexed rules have no first-player rule",
@@ -75,7 +75,9 @@ const firstSkipped = {
   "moon-colony-bloodbath": "players follow Progress-card instructions simultaneously",
   "tag-team": "both players flip and resolve Fight cards simultaneously",
   "duck-and-cover": "all players simultaneously move the card the Captain reads",
-  "spot-it": "the mini-games are simultaneous"
+  "spot-it": "the mini-games are simultaneous",
+  "the-uzzle": "players race at the same time to match a pattern; no first-player rule",
+  "wavelength": "the indexed rules never say how the opening team is chosen"
 };
 
 function catalogOf(source) {
@@ -230,9 +232,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.196";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.197";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.196 (VERSION 2026.11.21.196)"));
+check("rules version 179", rules.includes("v.197 (VERSION 2026.11.21.197)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -279,7 +281,7 @@ check("index.html otherwise unchanged", (() => {
   }
   delete left.enrich["rallyman-gt"];
   delete right.enrich["rallyman-gt"];
-  ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
+  ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   if (left.enrich["raiders-of-scythia"] && right.enrich["raiders-of-scythia"]) {
     delete left.enrich["raiders-of-scythia"].startingResources;
     delete right.enrich["raiders-of-scythia"].startingResources;
