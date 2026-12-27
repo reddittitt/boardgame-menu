@@ -80,12 +80,12 @@ for (const slug of Object.keys(games.enrich).sort()) {
   if (rows.some(function (row) { return row[0] === "base"; })) baseScripts += 1;
   packed.push([slug, rows]);
 }
-const SCRIPT_HASH = "6dd2fcaa40d032da778d2d83544bb198deab75b2aea07f9479b1afed27aaf43b";
+const SCRIPT_HASH = "658e7eb0342d3379e92046a0ebb6cbab1de3f9222fd70b01758a5767345022ca";
 const hash = crypto.createHash("sha256").update(JSON.stringify(packed)).digest("hex");
-assert(baseScripts === 582, "base teaching scripts " + baseScripts);
+assert(baseScripts === 590, "base teaching scripts " + baseScripts);
 assert(hash === SCRIPT_HASH, "teachingScript hash changed " + hash);
 
-assert(sw.includes('var VERSION = "2026.11.21.200";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.201";'), "service worker version");
 assert(sw.includes('"./teach-mode-core.mjs"'), "teach mode module is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -145,7 +145,7 @@ try {
   const rows = await page.evaluate(function () { return window.BGQuickTeachAudit(); });
   assert(Array.isArray(rows), "audit rows");
   const withBase = rows.filter(function (row) { return row.hasBase; });
-  assert(withBase.length === 582, "audit base games " + withBase.length);
+  assert(withBase.length === 590, "audit base games " + withBase.length);
   let compared = 0;
   rows.forEach(function (row) {
     function pair(label, value) {

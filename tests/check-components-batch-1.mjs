@@ -205,7 +205,10 @@ const laterAdded = [
   "sol-last-days-of-a-star",
   "tabannusi-builders-of-ur",
   "tainted-grail-the-fall-of-avalon",
-  "thats-not-a-hat-pop-culture"
+  "thats-not-a-hat-pop-culture",
+  "rallyman-gt",
+  "kelp-shark-vs-octopus",
+  "the-search-for-lost-species"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -264,7 +267,7 @@ check("air-land-and-sea keeps named counted components", !!(als && als.items.som
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 153", sw.includes('var VERSION = "2026.11.21.200";'));
+check("version 153", sw.includes('var VERSION = "2026.11.21.201";'));
 check("no stale 152", !sw.includes("2026.11.21.152"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

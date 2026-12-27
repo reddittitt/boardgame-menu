@@ -156,7 +156,10 @@ const laterAdded = [
   "sol-last-days-of-a-star",
   "tabannusi-builders-of-ur",
   "tainted-grail-the-fall-of-avalon",
-  "thats-not-a-hat-pop-culture"
+  "thats-not-a-hat-pop-culture",
+  "rallyman-gt",
+  "kelp-shark-vs-octopus",
+  "the-search-for-lost-species"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
@@ -252,9 +255,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.200";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.201";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.200 (VERSION 2026.11.21.200)"));
+check("rules version 184", rules.includes("v.201 (VERSION 2026.11.21.201)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
