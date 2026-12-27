@@ -247,6 +247,12 @@ check("gather pending removed", gather.rulesStatus !== "pending" && !gather.rule
   check("gather " + field, filled(gather[field]));
 });
 check("gather no first game", !filled(gather.firstGameSetup));
+{
+  const fool = (gather.rulesGlossary || []).find((entry) => entry.term === "Fool");
+  const desc = fool && fool.desc && fool.desc[0];
+  check("gather fool glossary penalty", !!(desc && desc.lead === "Penalty" && desc.text === "A Fool can be placed in another player's town and counts as negative points at the end." && desc.source && desc.source.page === 2 && desc.source.query === "placing a Fool"));
+  check("gather fool glossary drops shared space", JSON.stringify(gather.rulesGlossary).includes("Shared space") === false);
+}
 
 const journeys = now.enrich["everdell-journeys"];
 check("journeys pending removed", journeys.rulesStatus !== "pending" && !journeys.rulesStatus);
