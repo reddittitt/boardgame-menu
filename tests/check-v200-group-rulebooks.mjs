@@ -325,7 +325,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const laterEnrich = new Set(["rallyman-gt","kelp-shark-vs-octopus","qe","a-gentle-rain","castles-of-mad-king-ludwig-collectors-edition","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","blood-rage","axis-and-allies-1941","horizons-of-spirit-island","kahuna","letters-from-whitechapel","sidereal-confluence","space-alert","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","undaunted-stalingrad","wavelength"]);
+const laterEnrich = new Set(["rallyman-gt","kelp-shark-vs-octopus","qe","a-gentle-rain","castles-of-mad-king-ludwig-collectors-edition","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","blood-rage","axis-and-allies-1941","horizons-of-spirit-island","kahuna","letters-from-whitechapel","sidereal-confluence","space-alert","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","undaunted-stalingrad","wavelength","santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the qualifying group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || laterEnrich.has(slug)));
 check("all qualifying group games changed", Object.keys(indexed).every((slug) => changed.includes(slug) || !!(games.enrich[slug] && games.enrich[slug].quickStart && games.enrich[slug].turnStructure)));
@@ -342,9 +342,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 200", sw.includes('var VERSION = "2026.11.21.203";'));
+check("version 200", sw.includes('var VERSION = "2026.11.21.204";'));
 check("no stale 199", !sw.includes("2026.11.21.199"));
-check("rules version 200", rules.includes("v.203 (VERSION 2026.11.21.203)"));
+check("rules version 200", rules.includes("v.204 (VERSION 2026.11.21.204)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

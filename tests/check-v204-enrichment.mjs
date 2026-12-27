@@ -1,0 +1,298 @@
+/* v.204: rulebook-sourced enrichment for eight group games. New lines
+   are checked against the cited page and against the whole rulebook so
+   that no run of more than 8 words is copied, with hyphen-split and
+   hyphen-joined sequences. Curly apostrophes are normalized first.
+   node tests/check-v204-enrichment.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "wavelength",
+  "undaunted-stalingrad",
+  "santorini-pantheon-edition",
+  "fleet-the-dice-game-second-edition",
+  "kahuna",
+  "trains-rising-sun",
+  "doomtown-reloaded",
+  "wits-and-wagers-its-vegas-baby"
+];
+
+const skipped = {
+  "wavelength first-player": "the rulebook never names a method for choosing the first team",
+  "wavelength startingResources": "startingResources was already filled from the rulebook",
+  "wavelength components": "the indexed rulebook has no component list, only a setup diagram",
+  "wavelength player-count setup": "the rulebook does not vary setup by player count",
+  "wavelength firstGameSetup": "the rulebook has no distinct first-game setup",
+  "undaunted-stalingrad first-player": "first-player.json already has a sourced undaunted-stalingrad rule",
+  "undaunted-stalingrad startingResources": "startingResources was already filled from the rulebook",
+  "undaunted-stalingrad player-count setup": "the rulebook is a two-player game and does not vary setup by player count",
+  "santorini-pantheon-edition first-player": "first-player.json already has a sourced santorini-pantheon rule",
+  "santorini-pantheon-edition startingResources": "startingResources was already filled from the rulebook",
+  "santorini-pantheon-edition components": "the indexed rulebook has no component list",
+  "santorini-pantheon-edition player-count setup": "the indexed rulebook does not give a 3- or 4-player setup",
+  "fleet-the-dice-game-second-edition first-player": "first-player.json already has a sourced fleet rule",
+  "fleet-the-dice-game-second-edition startingResources": "startingResources was already filled from the rulebook",
+  "fleet-the-dice-game-second-edition firstGameSetup": "the rulebook has no distinct first-game setup",
+  "kahuna first-player": "first-player.json already has a sourced kahuna rule",
+  "kahuna startingResources": "startingResources was already filled from the rulebook",
+  "kahuna player-count setup": "the rulebook is a two-player game and does not vary setup by player count",
+  "kahuna firstGameSetup": "the rulebook has no distinct first-game setup",
+  "trains-rising-sun first-player": "first-player.json already has a sourced trains-rising-sun rule",
+  "trains-rising-sun startingResources": "startingResources was already filled from the rulebook",
+  "trains-rising-sun components": "components.json already has a trains-rising-sun checklist",
+  "doomtown-reloaded first-player": "first-player.json already has a sourced doomtown rule",
+  "doomtown-reloaded startingResources": "startingResources was already filled from the rulebook",
+  "doomtown-reloaded components": "the indexed rulebook has no component list",
+  "doomtown-reloaded player-count setup": "the rulebook does not vary setup by player count",
+  "doomtown-reloaded firstGameSetup": "the rulebook has no distinct first-game setup",
+  "wits-and-wagers-its-vegas-baby first-player": "the rulebook never names a first player",
+  "wits-and-wagers-its-vegas-baby startingResources": "startingResources was already filled from the rulebook",
+  "wits-and-wagers-its-vegas-baby firstGameSetup": "the rulebook has no distinct first-game setup"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source && typeof value.source === "object" && value.source.query) out.push(value);
+    Object.keys(value).forEach((key) => {
+      if (key !== "source") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "players" || key === "origin" || key === "label" || key === "lines" || key === "count" || key === "bggId") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("eight target games", slugs.length === 8);
+check("lairs is not a target", !slugs.includes("lairs"));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+
+const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  check(slug + " teachingScript added", !!(game.teachingScript && Array.isArray(game.teachingScript.bullets) && game.teachingScript.bullets.length >= 5));
+  check(slug + " commonMistakes added", Array.isArray(game.commonMistakes) && game.commonMistakes.length > 0);
+  check(slug + " rulesGlossary added", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0);
+  check(slug + " startingResources kept", JSON.stringify(game.startingResources) === JSON.stringify(before.startingResources));
+  for (const key of Object.keys(before)) {
+    if (addedFields.includes(key)) continue;
+    check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+  const texts = [];
+  const sourced = [];
+  addedFields.forEach((field) => {
+    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    userFacingText(game[field], texts);
+    walkSourced(game[field], sourced);
+  });
+  check(slug + " new text paraphrases", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+check("wavelength has no player-count setup", !now.enrich.wavelength.setupByPlayerCount && !now.enrich.wavelength.playerCountSetup);
+check("wavelength has no first-game setup", !now.enrich.wavelength.firstGameSetup);
+check("undaunted first-game setup added", !!(now.enrich["undaunted-stalingrad"].firstGameSetup));
+check("undaunted has no player-count setup", !now.enrich["undaunted-stalingrad"].setupByPlayerCount && !now.enrich["undaunted-stalingrad"].playerCountSetup);
+check("santorini first-game setup added", !!(now.enrich["santorini-pantheon-edition"].firstGameSetup));
+check("santorini has no player-count setup", !now.enrich["santorini-pantheon-edition"].setupByPlayerCount && !now.enrich["santorini-pantheon-edition"].playerCountSetup);
+check("fleet player-count setup added", !!(now.enrich["fleet-the-dice-game-second-edition"].setupByPlayerCount && now.enrich["fleet-the-dice-game-second-edition"].setupByPlayerCount["1"] && now.enrich["fleet-the-dice-game-second-edition"].setupByPlayerCount["4"]));
+check("fleet has no first-game setup", !now.enrich["fleet-the-dice-game-second-edition"].firstGameSetup);
+check("kahuna has no player-count setup", !now.enrich.kahuna.setupByPlayerCount && !now.enrich.kahuna.playerCountSetup);
+check("kahuna has no first-game setup", !now.enrich.kahuna.firstGameSetup);
+check("trains player-count setup added", !!(now.enrich["trains-rising-sun"].setupByPlayerCount && now.enrich["trains-rising-sun"].setupByPlayerCount["2"] && now.enrich["trains-rising-sun"].setupByPlayerCount["3"]));
+check("trains first-game setup added", !!(now.enrich["trains-rising-sun"].firstGameSetup));
+check("doomtown has no player-count setup", !now.enrich["doomtown-reloaded"].setupByPlayerCount && !now.enrich["doomtown-reloaded"].playerCountSetup);
+check("doomtown has no first-game setup", !now.enrich["doomtown-reloaded"].firstGameSetup);
+check("wits player-count setup added", !!(now.enrich["wits-and-wagers-its-vegas-baby"].setupByPlayerCount && now.enrich["wits-and-wagers-its-vegas-baby"].setupByPlayerCount["5"] && now.enrich["wits-and-wagers-its-vegas-baby"].setupByPlayerCount["7"]));
+check("wits has no first-game setup", !now.enrich["wits-and-wagers-its-vegas-baby"].firstGameSetup);
+
+const undauntedTexts = [];
+userFacingText(now.enrich["undaunted-stalingrad"].teachingScript, undauntedTexts);
+userFacingText(now.enrich["undaunted-stalingrad"].commonMistakes, undauntedTexts);
+userFacingText(now.enrich["undaunted-stalingrad"].rulesGlossary, undauntedTexts);
+userFacingText(now.enrich["undaunted-stalingrad"].firstGameSetup, undauntedTexts);
+check("undaunted stays spoiler-free", undauntedTexts.every((text) => !/\b(locked cards|upgrade cards|reserve cards|mine counters|smoke counters|tunnel markers|january square)\b/i.test(text)));
+
+const componentAdded = ["undaunted-stalingrad", "fleet-the-dice-game-second-edition", "kahuna", "wits-and-wagers-its-vegas-baby"];
+check("four new component lists", componentAdded.every((slug) => components[slug] && !previousComponents[slug]));
+check("wavelength components stay absent", !components.wavelength && !previousComponents.wavelength);
+check("santorini components stay absent", !components["santorini-pantheon-edition"] && !previousComponents["santorini-pantheon-edition"]);
+check("doomtown components stay absent", !components["doomtown-reloaded"] && !previousComponents["doomtown-reloaded"]);
+check("trains components kept", JSON.stringify(components["trains-rising-sun"]) === JSON.stringify(previousComponents["trains-rising-sun"]));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+for (const slug of componentAdded) {
+  const entry = components[slug];
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  (entry.items || []).forEach((item, index) => {
+    check(slug + " item " + index + " name", !!(item && item.name));
+    check(slug + " item " + index + " paraphrases", paraphrases(slug, item.name));
+    const itemPage = item && item.source && Number.isInteger(item.source.page) ? item.source.page : entry.page;
+    const itemCited = new Set((((book.pages || []).find((row) => row.page === itemPage) || {}).lines) || []);
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", itemCited.has(line) || cited.has(line)));
+    if (item && item.source && item.source.query) {
+      check(slug + " item " + index + " query on page " + item.source.page, pageBlob(slug, item.source.page).includes(String(item.source.query).toLowerCase()));
+    }
+  });
+}
+
+const undauntedItems = (components["undaunted-stalingrad"] && components["undaunted-stalingrad"].items) || [];
+check("undaunted lists 129 board tiles", undauntedItems.some((item) => item.count === "129" && item.source && item.source.query === "129 board tiles"));
+check("undaunted lists 4 ten-sided dice", undauntedItems.some((item) => item.count === "4" && item.source && item.source.query === "4 ten-sided dice"));
+const fleetItems = (components["fleet-the-dice-game-second-edition"] && components["fleet-the-dice-game-second-edition"].items) || [];
+check("fleet lists 6 boat dice", fleetItems.some((item) => item.count === "6" && item.source && item.source.query === "6 Boat Dice"));
+check("fleet lists 3 captain tokens", fleetItems.some((item) => item.count === "3" && item.source && item.source.query === "3 Captain Tokens"));
+const kahunaItems = (components.kahuna && components.kahuna.items) || [];
+check("kahuna lists 50 bridges", kahunaItems.some((item) => item.count === "50" && item.source && item.source.query === "50 Kahuna bridges"));
+check("kahuna lists 24 island cards", kahunaItems.some((item) => item.count === "24" && item.source && item.source.query === "24 Island cards"));
+const witsItems = (components["wits-and-wagers-its-vegas-baby"] && components["wits-and-wagers-its-vegas-baby"].items) || [];
+check("wits lists 112 question cards", witsItems.some((item) => item.count === "112" && item.source && item.source.query === "112 cards with 222 questions"));
+check("wits lists 2 blockers", witsItems.some((item) => item.count === "2" && item.source && item.source.query === "2 blockers"));
+
+check("wavelength first-player stays absent", !firstPlayer.wavelength);
+check("wits first-player stays absent", !firstPlayer["wits-and-wagers-its-vegas-baby"]);
+
+for (const [name, reason] of Object.entries(skipped)) {
+  check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 204", sw.includes('var VERSION = "2026.11.21.204";'));
+check("no stale 203", !sw.includes("2026.11.21.203"));
+check("rules version 204", rules.includes("v.204 (VERSION 2026.11.21.204)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v204 enrichment ok (" + slugs.length + " games)");

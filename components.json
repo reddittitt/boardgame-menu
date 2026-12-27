@@ -4405,5 +4405,418 @@
         }
       }
     ]
+  },
+  "undaunted-stalingrad": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/undaunted-stalingrad.json",
+    "page": 5,
+    "bggId": "",
+    "items": [
+      {
+        "count": "6",
+        "name": "Soviet combat counters",
+        "lines": [
+          "6 Soviet combat",
+          "counters"
+        ],
+        "source": {
+          "page": 5,
+          "query": "6 Soviet combat"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Soviet control markers",
+        "lines": [
+          "24 Soviet control",
+          "markers"
+        ],
+        "source": {
+          "page": 5,
+          "query": "24 Soviet control"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Soviet scenario book",
+        "lines": [
+          "1 Soviet scenario book"
+        ],
+        "source": {
+          "page": 5,
+          "query": "1 Soviet scenario book"
+        }
+      },
+      {
+        "count": "35",
+        "name": "Soviet starting cards",
+        "lines": [
+          "35 Soviet",
+          "starting cards"
+        ],
+        "source": {
+          "page": 5,
+          "query": "35 Soviet"
+        }
+      },
+      {
+        "count": "35",
+        "name": "German starting cards",
+        "lines": [
+          "35 German",
+          "starting cards"
+        ],
+        "source": {
+          "page": 5,
+          "query": "35 German"
+        }
+      },
+      {
+        "count": "6",
+        "name": "German combat counters",
+        "lines": [
+          "6 German combat",
+          "counters"
+        ],
+        "source": {
+          "page": 5,
+          "query": "6 German combat"
+        }
+      },
+      {
+        "count": "24",
+        "name": "German control markers",
+        "lines": [
+          "24 German control",
+          "markers"
+        ],
+        "source": {
+          "page": 5,
+          "query": "24 German control"
+        }
+      },
+      {
+        "count": "1",
+        "name": "German scenario book",
+        "lines": [
+          "1 German scenario book"
+        ],
+        "source": {
+          "page": 5,
+          "query": "1 German scenario book"
+        }
+      },
+      {
+        "count": "17",
+        "name": "objective markers",
+        "lines": [
+          "17 objective",
+          "markers"
+        ],
+        "source": {
+          "page": 5,
+          "query": "17 objective"
+        }
+      },
+      {
+        "count": "1",
+        "name": "initiative marker",
+        "lines": [
+          "1 initiative marker"
+        ],
+        "source": {
+          "page": 5,
+          "query": "1 initiative marker"
+        }
+      },
+      {
+        "count": "4",
+        "name": "ten-sided dice",
+        "lines": [
+          "4 ten-sided dice"
+        ],
+        "source": {
+          "page": 5,
+          "query": "4 ten-sided dice"
+        }
+      },
+      {
+        "count": "129",
+        "name": "board tiles",
+        "lines": [
+          "129 board tiles"
+        ],
+        "source": {
+          "page": 5,
+          "query": "129 board tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "map book",
+        "lines": [
+          "1 map book"
+        ],
+        "source": {
+          "page": 5,
+          "query": "1 map book"
+        }
+      },
+      {
+        "count": "25",
+        "name": "routed markers",
+        "lines": [
+          "25 routed markers"
+        ],
+        "source": {
+          "page": 5,
+          "query": "25 routed markers"
+        }
+      }
+    ]
+  },
+  "fleet-the-dice-game-second-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/fleet-the-dice-game-second-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "2",
+        "name": "score pads",
+        "lines": [
+          "2 Score Pads"
+        ],
+        "source": {
+          "page": 2,
+          "query": "2 Score Pads"
+        }
+      },
+      {
+        "count": "10",
+        "name": "dice",
+        "lines": [
+          "10 Dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Dice"
+        }
+      },
+      {
+        "count": "6",
+        "name": "boat dice",
+        "lines": [
+          "6 Boat Dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Boat Dice"
+        }
+      },
+      {
+        "count": "4",
+        "name": "town dice",
+        "lines": [
+          "4 Town Dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 Town Dice"
+        }
+      },
+      {
+        "count": "1",
+        "name": "first player marker",
+        "lines": [
+          "1 First Player Marker"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 First Player Marker"
+        }
+      },
+      {
+        "count": "3",
+        "name": "captain tokens",
+        "lines": [
+          "3 Captain Tokens (for solo play)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Captain Tokens"
+        }
+      }
+    ]
+  },
+  "kahuna": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/kahuna.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 Game board depicting",
+          "12 islands interconnected",
+          "by dotted lines"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Game board depicting"
+        }
+      },
+      {
+        "count": "50",
+        "name": "Kahuna bridges",
+        "lines": [
+          "50 Kahuna bridges",
+          "(25 black and",
+          "25 white)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "50 Kahuna bridges"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Kahuna tokens",
+        "lines": [
+          "20 Kahuna tokens",
+          "(10 black and",
+          "10 white)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "20 Kahuna tokens"
+        }
+      },
+      {
+        "count": "24",
+        "name": "island cards",
+        "lines": [
+          "24 Island cards",
+          "(2 per island)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "24 Island cards"
+        }
+      }
+    ]
+  },
+  "wits-and-wagers-its-vegas-baby": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/wits-and-wagers-its-vegas-baby.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "felt betting mat",
+        "lines": [
+          "28” x 11” felt betting mat, 14 betting tokens, 80 cardboard poker chips, 1 removable poker chip tray,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "felt betting mat"
+        }
+      },
+      {
+        "count": "14",
+        "name": "betting tokens",
+        "lines": [
+          "28” x 11” felt betting mat, 14 betting tokens, 80 cardboard poker chips, 1 removable poker chip tray,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "14 betting tokens"
+        }
+      },
+      {
+        "count": "80",
+        "name": "cardboard poker chips",
+        "lines": [
+          "28” x 11” felt betting mat, 14 betting tokens, 80 cardboard poker chips, 1 removable poker chip tray,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "80 cardboard poker chips"
+        }
+      },
+      {
+        "count": "1",
+        "name": "poker chip tray",
+        "lines": [
+          "28” x 11” felt betting mat, 14 betting tokens, 80 cardboard poker chips, 1 removable poker chip tray,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 removable poker chip tray"
+        }
+      },
+      {
+        "count": "112",
+        "name": "question cards",
+        "lines": [
+          "112 cards with 222 questions, 1 card box, 7 dry erase markers, 7 dry erase answer boards, 2 blockers"
+        ],
+        "source": {
+          "page": 1,
+          "query": "112 cards with 222 questions"
+        }
+      },
+      {
+        "count": "1",
+        "name": "card box",
+        "lines": [
+          "112 cards with 222 questions, 1 card box, 7 dry erase markers, 7 dry erase answer boards, 2 blockers"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 card box"
+        }
+      },
+      {
+        "count": "7",
+        "name": "dry erase markers",
+        "lines": [
+          "112 cards with 222 questions, 1 card box, 7 dry erase markers, 7 dry erase answer boards, 2 blockers"
+        ],
+        "source": {
+          "page": 1,
+          "query": "7 dry erase markers"
+        }
+      },
+      {
+        "count": "7",
+        "name": "dry erase answer boards",
+        "lines": [
+          "112 cards with 222 questions, 1 card box, 7 dry erase markers, 7 dry erase answer boards, 2 blockers"
+        ],
+        "source": {
+          "page": 1,
+          "query": "7 dry erase answer boards"
+        }
+      },
+      {
+        "count": "2",
+        "name": "blockers",
+        "lines": [
+          "112 cards with 222 questions, 1 card box, 7 dry erase markers, 7 dry erase answer boards, 2 blockers"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 blockers"
+        }
+      }
+    ]
   }
 }
