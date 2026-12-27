@@ -5956,5 +5956,512 @@
         }
       }
     ]
+  },
+  "kraken-attack": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/kraken-attack.json",
+    "page": 6,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "kraken tracking board",
+        "lines": [
+          "1 Kraken tracking board"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 Kraken tracking board"
+        }
+      },
+      {
+        "count": "1",
+        "name": "ship board",
+        "lines": [
+          "1 Ship board"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 Ship board"
+        }
+      },
+      {
+        "count": "40",
+        "name": "action cards",
+        "lines": [
+          "40 Action cards"
+        ],
+        "source": {
+          "page": 6,
+          "query": "40 Action cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "kraken figurine",
+        "lines": [
+          "1 Kraken figurine"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 Kraken figurine"
+        }
+      },
+      {
+        "count": "4",
+        "name": "pirate pawns",
+        "lines": [
+          "4 Pirate pawns"
+        ],
+        "source": {
+          "page": 6,
+          "query": "4 Pirate pawns"
+        }
+      },
+      {
+        "count": "4",
+        "name": "player aid cards",
+        "lines": [
+          "4 Player Aid cards"
+        ],
+        "source": {
+          "page": 6,
+          "query": "4 Player Aid cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "ship rails",
+        "lines": [
+          "8 Ship’s Rails"
+        ],
+        "source": {
+          "page": 6,
+          "query": "8 Ship’s Rails"
+        }
+      },
+      {
+        "count": "8",
+        "name": "tentacle figurines",
+        "lines": [
+          "8 Tentacle figurines",
+          "(4 purple and 4 red)"
+        ],
+        "source": {
+          "page": 6,
+          "query": "8 Tentacle figurines"
+        }
+      },
+      {
+        "count": "4",
+        "name": "hole tokens",
+        "lines": [
+          "4 Hole tokens"
+        ],
+        "source": {
+          "page": 6,
+          "query": "4 Hole tokens"
+        }
+      },
+      {
+        "count": "3",
+        "name": "kraken attack tokens",
+        "lines": [
+          "3 Kraken Attack tokens"
+        ],
+        "source": {
+          "page": 6,
+          "query": "3 Kraken Attack tokens"
+        }
+      },
+      {
+        "count": "4",
+        "name": "whirlpool tokens",
+        "lines": [
+          "4 Whirlpool tokens"
+        ],
+        "source": {
+          "page": 6,
+          "query": "4 Whirlpool tokens"
+        }
+      },
+      {
+        "count": "6",
+        "name": "kraken dice",
+        "lines": [
+          "6 Kraken dice"
+        ],
+        "source": {
+          "page": 6,
+          "query": "6 Kraken dice"
+        }
+      }
+    ]
+  },
+  "pyramid-poker": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pyramid-poker.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "54",
+        "name": "blocks",
+        "lines": [
+          "54 blocks"
+        ],
+        "source": {
+          "page": 1,
+          "query": "54 blocks"
+        }
+      },
+      {
+        "count": "1",
+        "name": "pyramid foundation",
+        "lines": [
+          "1 Pyramid Foundation"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Pyramid Foundation"
+        }
+      }
+    ]
+  },
+  "smash-up-disney-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/smash-up-disney-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "160",
+        "name": "game cards",
+        "lines": [
+          "+ 160 Game Cards (8 Factions with 20 cards each)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "160 Game Cards"
+        }
+      },
+      {
+        "count": "16",
+        "name": "base cards",
+        "lines": [
+          "+ 16 Base Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "16 Base Cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "card dividers",
+        "lines": [
+          "+ 8 Card Dividers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "8 Card Dividers"
+        }
+      },
+      {
+        "count": "5",
+        "name": "base mats",
+        "lines": [
+          "+5 Base Mats"
+        ],
+        "source": {
+          "page": 2,
+          "query": "+5 Base Mats"
+        }
+      },
+      {
+        "count": "2",
+        "name": "token sheets",
+        "lines": [
+          "+2 Token Sheets"
+        ],
+        "source": {
+          "page": 2,
+          "query": "+2 Token Sheets"
+        }
+      },
+      {
+        "count": "",
+        "name": "rulebook",
+        "lines": [
+          "+» Rulebook"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Rulebook"
+        }
+      }
+    ]
+  },
+  "shh": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/shh.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "5",
+        "name": "vowel cards",
+        "lines": [
+          "5 Vowel Cards 4 Pass Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "5 Vowel Cards"
+        }
+      },
+      {
+        "count": "4",
+        "name": "pass cards",
+        "lines": [
+          "5 Vowel Cards 4 Pass Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 Pass Cards"
+        }
+      },
+      {
+        "count": "21",
+        "name": "consonant cards",
+        "lines": [
+          "21 Consonant Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "21 Consonant Cards"
+        }
+      }
+    ]
+  },
+  "pharaohs-gulo-gulo": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pharaohs-gulo-gulo.json",
+    "page": 6,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 game board"
+        }
+      },
+      {
+        "count": "1",
+        "name": "mummy trap bowl",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "mummy trap"
+        }
+      },
+      {
+        "count": "20",
+        "name": "boulders",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "20 boulders"
+        }
+      },
+      {
+        "count": "1",
+        "name": "staff",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "staff"
+        }
+      },
+      {
+        "count": "6",
+        "name": "adventurers",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "6 adventurers"
+        }
+      },
+      {
+        "count": "1",
+        "name": "mummy",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 mummy"
+        }
+      },
+      {
+        "count": "24",
+        "name": "scarabs",
+        "lines": [
+          "1 game board, 1 mummy trap (bowl with 20 boulders and 1 Pharaoh‘s staff), 6 adventurers, 1 mummy, 24 scarabs, 8 burial chamber"
+        ],
+        "source": {
+          "page": 6,
+          "query": "24 scarabs"
+        }
+      },
+      {
+        "count": "8",
+        "name": "burial chamber markers",
+        "lines": [
+          "markers, 16 pyramid markers, 8 desert markers, 1 debris bag, 1 set of instructions"
+        ],
+        "source": {
+          "page": 6,
+          "query": "8 burial chamber"
+        }
+      },
+      {
+        "count": "16",
+        "name": "pyramid markers",
+        "lines": [
+          "markers, 16 pyramid markers, 8 desert markers, 1 debris bag, 1 set of instructions"
+        ],
+        "source": {
+          "page": 6,
+          "query": "16 pyramid markers"
+        }
+      },
+      {
+        "count": "8",
+        "name": "desert markers",
+        "lines": [
+          "markers, 16 pyramid markers, 8 desert markers, 1 debris bag, 1 set of instructions"
+        ],
+        "source": {
+          "page": 6,
+          "query": "8 desert markers"
+        }
+      },
+      {
+        "count": "1",
+        "name": "debris bag",
+        "lines": [
+          "markers, 16 pyramid markers, 8 desert markers, 1 debris bag, 1 set of instructions"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 debris bag"
+        }
+      },
+      {
+        "count": "1",
+        "name": "instructions",
+        "lines": [
+          "markers, 16 pyramid markers, 8 desert markers, 1 debris bag, 1 set of instructions"
+        ],
+        "source": {
+          "page": 6,
+          "query": "1 set of instructions"
+        }
+      }
+    ]
+  },
+  "pick-a-pepper": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pick-a-pepper.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "110",
+        "name": "chili cards",
+        "lines": [
+          "110 Chili Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "110 Chili Cards"
+        }
+      },
+      {
+        "count": "104",
+        "name": "number cards",
+        "lines": [
+          "104 Number Cards with values 1-13 (8 each)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "104 Number Cards"
+        }
+      },
+      {
+        "count": "6",
+        "name": "wild cards",
+        "lines": [
+          "6 “Wild” Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Wild"
+        }
+      },
+      {
+        "count": "22",
+        "name": "chili sauces",
+        "lines": [
+          "22 Chili Sauces"
+        ],
+        "source": {
+          "page": 1,
+          "query": "22 Chili Sauces"
+        }
+      },
+      {
+        "count": "1",
+        "name": "stirring spoon",
+        "lines": [
+          "1 Stirring",
+          "Spoon"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Stirring"
+        }
+      },
+      {
+        "count": "1",
+        "name": "card divider",
+        "lines": [
+          "1 Card Divider made up of 3 puzzle pieces"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Card Divider"
+        }
+      }
+    ]
   }
 }
