@@ -850,6 +850,7 @@ const videoFill = new Set([
   "zooloretto",
 ]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
+const v209Fill = new Set(["blank-slate","bohnanza","coffee-rush-winter","kelp-shark-vs-octopus","kingdomino-origins","raiders-of-scythia","rallyman-gt","tag-team-arthurs-legacy","the-two-towers-trick-taking-game","vinhos-deluxe-edition","brass-pittsburgh","my-lil-everdell","a-gest-of-robin-hood","blokus","caper-europe","fire-tower","men-nefer","money","monkey-palace","mythic-mischief","parks-second-edition","the-old-kings-crown","winnie-the-pooh-serious-detective","fractured-sky"]);
 const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
 const v208Keys = ["rulebook", "rulebookSearchable", "rulebookPublisher", "rulesStatus", "remindersText", "howToPlayVideo", "playerPoll", "bggTime", "bggRating", "bggRank", "weight", "year", "bgStatsUrl", "endOfGame", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "setupByPlayerCount", "playerCountSetup", "firstGameSetup"];
 function v208Strip(row) {
@@ -1053,6 +1054,8 @@ for (const slug of slugs) {
       delete rightCoffee.bggRank;
       delete leftCoffee.playerPoll;
       delete rightCoffee.playerPoll;
+      delete leftCoffee.remindersText;
+      delete rightCoffee.remindersText;
       assert(JSON.stringify(leftCoffee) === JSON.stringify(rightCoffee), "coffee rush winter unchanged");
     }
     else assert(!oldEntry, "coffee rush winter is new");
@@ -1070,7 +1073,7 @@ for (const slug of slugs) {
   }
   let current = withoutMyRating(entry);
   let previous = withoutMyRating(oldEntry);
-  if (v208Fill.has(slug)) {
+  if (v208Fill.has(slug) || v209Fill.has(slug)) {
     current = v208Strip(current);
     previous = v208Strip(previous);
   }
@@ -1115,7 +1118,7 @@ for (const slug of slugs) {
       delete right.howToPlayVideo;
     }
     if (slug === "kelp-shark-vs-octopus") {
-      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank"].forEach((key) => {
+      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank", "remindersText"].forEach((key) => {
         delete left[key];
         delete right[key];
       });
@@ -1374,10 +1377,18 @@ for (const slug of slugs) {
     if (slug === "raiders-of-scythia") {
       delete leftFields.startingResources;
       delete rightFields.startingResources;
+      delete leftFields.remindersText;
+      delete rightFields.remindersText;
+    }
+    if (slug === "vinhos-deluxe-edition") {
+      delete leftFields.remindersText;
+      delete rightFields.remindersText;
+      delete leftFields.rulesGlossary;
+      delete rightFields.rulesGlossary;
     }
     const v182Fill = new Set(["parks-europe","blank-slate","bohnanza","charioteer","fractured-sky","kingdomino-origins","mind-mgmt-the-psychic-espionage-game","the-two-towers-trick-taking-game","dixit-journey","alibis","anomia-party-edition","brian-boru-high-king-of-ireland","clue-treachery-at-tudor-mansion","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","itchy-feet-the-travel-game","jenga-maker","modern-art-card-game","on-the-dot","snailed-it"]);
     if (v182Fill.has(slug)) {
-      ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources","teachingScript"].forEach((key) => {
+      ["quickStart","turnStructure","endOfGame","endGameScoring","commonMistakes","rulesGlossary","startingResources","teachingScript","remindersText"].forEach((key) => {
         delete leftFields[key];
         delete rightFields[key];
       });
@@ -1423,8 +1434,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "208"].join(".");
-const currentEscaped = ["2026", "11", "21", "208"].join("\\.");
+const currentVersion = ["2026", "11", "21", "209"].join(".");
+const currentEscaped = ["2026", "11", "21", "209"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",

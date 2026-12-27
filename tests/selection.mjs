@@ -1,5 +1,5 @@
 /* Condition engine + selection-aware Root/Wingspan coverage.
-   VERSION 2026.11.21.208
+   VERSION 2026.11.21.209
    Run: node tests/selection.mjs */
 import fs from "fs";
 import path from "path";
