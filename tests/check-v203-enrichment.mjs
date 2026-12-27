@@ -30,6 +30,7 @@ const skipped = {
   "space-alert first-player": "first-player.json already has a sourced space-alert rule",
   "space-alert startingResources": "startingResources was already filled from the rulebook",
   "space-alert firstGameSetup": "the indexed rulebook has no distinct first-game setup",
+  "space-alert components": "the indexed rulebook has no component list, only a setup diagram",
   "sidereal-confluence first-player": "the rulebook is a simultaneous game and never names a first player",
   "sidereal-confluence startingResources": "startingResources was already filled from the rulebook",
   "sidereal-confluence firstGameSetup": "the rulebook has no distinct first-game setup",
@@ -207,9 +208,11 @@ userFacingText(now.enrich["t-i-m-e-stories"].setupByPlayerCount, timeTexts);
 userFacingText(now.enrich["t-i-m-e-stories"].firstGameSetup, timeTexts);
 check("time stays spoiler-free", timeTexts.every((text) => !/\b(asylum|madeleine|vasil|hyacinthe|day room|scriptarium|desmarteau)\b/i.test(text)));
 
-check("six new component lists", slugs.every((slug) => components[slug] && !previousComponents[slug]));
-check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || slugs.includes(slug)));
-for (const slug of slugs) {
+const componentAdded = slugs.filter((slug) => slug !== "space-alert");
+check("five new component lists", componentAdded.every((slug) => components[slug] && !previousComponents[slug]));
+check("space alert components stay absent", !components["space-alert"] && !previousComponents["space-alert"]);
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+for (const slug of componentAdded) {
   const entry = components[slug];
   check(slug + " component source rulebook", entry.source === "rulebook");
   check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
@@ -232,9 +235,6 @@ for (const slug of slugs) {
 const timeItems = (components["t-i-m-e-stories"] && components["t-i-m-e-stories"].items) || [];
 check("time lists 8 agent pawns", timeItems.some((item) => item.count === "8" && item.source && item.source.query === "8 AGENT PAWNS"));
 check("time lists 24 state tokens", timeItems.some((item) => item.count === "24" && item.source && item.source.query === "24 STATE TOKENS"));
-const spaceItems = (components["space-alert"] && components["space-alert"].items) || [];
-check("space alert lists 16 threat tokens", spaceItems.some((item) => item.count === "16" && item.source && item.source.query === "2 sets of 8"));
-check("space alert lists uncounted bank", spaceItems.some((item) => item.count === "" && item.name === "bank" && item.source && item.source.query === "Bank."));
 const siderealItems = (components["sidereal-confluence"] && components["sidereal-confluence"].items) || [];
 check("sidereal lists 41 research cards", siderealItems.some((item) => item.count === "41" && item.source && item.source.query === "41 Research cards"));
 check("sidereal lists uncounted player screens", siderealItems.some((item) => item.count === "" && item.name === "player screens" && item.source && item.source.query === "Player Screens (1 per race)"));
