@@ -4818,5 +4818,275 @@
         }
       }
     ]
+  },
+  "tac-tac-jack": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/tac-tac-jack.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "8",
+        "name": "core blocks",
+        "lines": [
+          "8 Core Blocks"
+        ],
+        "source": {
+          "page": 1,
+          "query": "8 Core Blocks"
+        }
+      },
+      {
+        "count": "32",
+        "name": "bark blocks",
+        "lines": [
+          "32 Bark Blocks (12 of three different colors)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "32 Bark Blocks"
+        }
+      },
+      {
+        "count": "1",
+        "name": "tree base block",
+        "lines": [
+          "1 Tree Base Block"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Tree Base Block"
+        }
+      },
+      {
+        "count": "",
+        "name": "rulebook",
+        "lines": [
+          "Rulebook"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Rulebook"
+        }
+      }
+    ]
+  },
+  "hollywood-1947": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/hollywood-1947.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "15",
+        "name": "genre posters",
+        "lines": [
+          "15 GENRE POSTERS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "15 GENRE POSTERS"
+        }
+      },
+      {
+        "count": "9",
+        "name": "film strips",
+        "lines": [
+          "9 film strips"
+        ],
+        "source": {
+          "page": 3,
+          "query": "9 film strips"
+        }
+      },
+      {
+        "count": "9",
+        "name": "dice",
+        "lines": [
+          "9 dice"
+        ],
+        "source": {
+          "page": 3,
+          "query": "9 dice"
+        }
+      },
+      {
+        "count": "9",
+        "name": "loyalty cards",
+        "lines": [
+          "9 loya lt ycards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "9 loya lt ycards"
+        }
+      },
+      {
+        "count": "60",
+        "name": "propaganda cards",
+        "lines": [
+          "6 0 p r o pag a n da cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 0 p r o pag a n da cards"
+        }
+      },
+      {
+        "count": "9",
+        "name": "job cards",
+        "lines": [
+          "9 job cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "9 job cards"
+        }
+      },
+      {
+        "count": "4",
+        "name": "tokens",
+        "lines": [
+          "4 to kens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 to kens"
+        }
+      }
+    ]
+  },
+  "sequoia": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/sequoia.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "11",
+        "name": "forest cards",
+        "lines": [
+          "COMPONENTS 1 11 Forest cards: numbered 2 to 12."
+        ],
+        "source": {
+          "page": 1,
+          "query": "11 Forest cards"
+        }
+      },
+      {
+        "count": "11",
+        "name": "first place tokens",
+        "lines": [
+          "11 First place tokens: 1x(2pt, 6pt), 3x(3pt, 4pt, 5pt)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "11 First place tokens"
+        }
+      },
+      {
+        "count": "11",
+        "name": "second place tokens",
+        "lines": [
+          "11 Second place tokens: 10x(1pt), 1x(2pt)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "11 Second place tokens"
+        }
+      },
+      {
+        "count": "25",
+        "name": "dice",
+        "lines": [
+          "25 dice: 5 for each player."
+        ],
+        "source": {
+          "page": 1,
+          "query": "25 dice"
+        }
+      },
+      {
+        "count": "100",
+        "name": "tree tokens",
+        "lines": [
+          "100 tree tokens: 20 for each player."
+        ],
+        "source": {
+          "page": 1,
+          "query": "100 tree tokens"
+        }
+      }
+    ]
+  },
+  "ragnarocks": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/ragnarocks.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "32",
+        "name": "mythology cards",
+        "lines": [
+          "32 Mythology Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "32 Mythology Cards"
+        }
+      },
+      {
+        "count": "40",
+        "name": "runestones",
+        "lines": [
+          "40 Runestones"
+        ],
+        "source": {
+          "page": 2,
+          "query": "40 Runestones"
+        }
+      },
+      {
+        "count": "1",
+        "name": "tree stand insert",
+        "lines": [
+          "1 Tree",
+          "Stand",
+          "Insert"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Tree"
+        }
+      },
+      {
+        "count": "6",
+        "name": "viking pawns",
+        "lines": [
+          "6 Viking Pawns"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Viking Pawns"
+        }
+      },
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 Game",
+          "Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Game"
+        }
+      }
+    ]
   }
 }
