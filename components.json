@@ -2395,5 +2395,923 @@
         ]
       }
     ]
+  },
+  "twilight-imperium-fourth-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/twilight-imperium-fourth-edition.json",
+    "page": 4,
+    "bggId": "",
+    "items": [
+      {
+        "count": "6",
+        "name": "command sheets",
+        "lines": [
+          "6 Command Sheets"
+        ],
+        "source": {
+          "page": 4,
+          "query": "6 Command Sheets"
+        }
+      },
+      {
+        "count": "17",
+        "name": "faction sheets",
+        "lines": [
+          "17 Faction Sheets"
+        ],
+        "source": {
+          "page": 4,
+          "query": "17 Faction Sheets"
+        }
+      },
+      {
+        "count": "51",
+        "name": "system tiles",
+        "lines": [
+          "51 System Tiles"
+        ],
+        "source": {
+          "page": 4,
+          "query": "51 System Tiles"
+        }
+      },
+      {
+        "count": "354",
+        "name": "plastic units, 59 in each of 6 colors",
+        "lines": [
+          "354 Plastic Units",
+          "(59 Units In 6 Colors)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "354 Plastic Units"
+        }
+      },
+      {
+        "count": "8",
+        "name": "strategy cards",
+        "lines": [
+          "8 Strategy Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "8 Strategy Cards"
+        }
+      },
+      {
+        "count": "59",
+        "name": "planet cards",
+        "lines": [
+          "59 Planet Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "59 Planet Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "victory point track",
+        "lines": [
+          "1 Victory Point Track"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Victory Point Track"
+        }
+      },
+      {
+        "count": "8",
+        "name": "ten-sided dice",
+        "lines": [
+          "8 Ten-Sided Dice"
+        ],
+        "source": {
+          "page": 4,
+          "query": "8 Ten-Sided Dice"
+        }
+      },
+      {
+        "count": "40",
+        "name": "objective cards",
+        "lines": [
+          "40 Objective Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "40 Objective Cards"
+        }
+      },
+      {
+        "count": "80",
+        "name": "action cards",
+        "lines": [
+          "80 Action Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "80 Action Cards"
+        }
+      },
+      {
+        "count": "50",
+        "name": "agenda cards",
+        "lines": [
+          "50 Agenda Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "50 Agenda Cards"
+        }
+      },
+      {
+        "count": "41",
+        "name": "promissory note cards",
+        "lines": [
+          "41 Promissory Note Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "41 Promissory Note Cards"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Creuss alpha/beta wormhole tokens",
+        "lines": [
+          "2 Creuss Alpha/Beta",
+          "Wormhole Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "Wormhole Tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Naalu 0 token",
+        "lines": [
+          "1 Naalu “0” Token"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Naalu"
+        }
+      },
+      {
+        "count": "1",
+        "name": "speaker token",
+        "lines": [
+          "1 Speaker Token"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Speaker Token"
+        }
+      },
+      {
+        "count": "1",
+        "name": "custodians token",
+        "lines": [
+          "1 Custodians Token"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Custodians Token"
+        }
+      },
+      {
+        "count": "122",
+        "name": "technology cards",
+        "lines": [
+          "122 Technology Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "122 Technology Cards"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Nekro X/Y assimilator tokens",
+        "lines": [
+          "2 Nekro X/Y",
+          "Assimilator Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "Assimilator Tokens"
+        }
+      },
+      {
+        "count": "272",
+        "name": "command tokens",
+        "lines": [
+          "272 Command",
+          "Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "272 Command"
+        }
+      },
+      {
+        "count": "62",
+        "name": "unit upgrade technology cards",
+        "lines": [
+          "62 Unit Upgrade",
+          "Technology Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "62 Unit Upgrade"
+        }
+      },
+      {
+        "count": "289",
+        "name": "control tokens",
+        "lines": [
+          "289 Control",
+          "Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "289 Control"
+        }
+      },
+      {
+        "count": "48",
+        "name": "double-sided trade good and commodity tokens",
+        "lines": [
+          "48 Trade Good and",
+          "Commodity Tokens",
+          "(Double-Sided)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "48 Trade Good and"
+        }
+      },
+      {
+        "count": "49",
+        "name": "infantry tokens",
+        "lines": [
+          "49 Infantry Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "49 Infantry Tokens"
+        }
+      },
+      {
+        "count": "49",
+        "name": "fighter tokens",
+        "lines": [
+          "49 Fighter Tokens"
+        ],
+        "source": {
+          "page": 4,
+          "query": "49 Fighter Tokens"
+        }
+      }
+    ]
+  },
+  "star-wars-rebellion": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/star-wars-rebellion.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "rules reference",
+        "lines": [
+          "1 Rules Reference and"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Rules Reference"
+        }
+      },
+      {
+        "count": "1",
+        "name": "learn to play booklet",
+        "lines": [
+          "1 Learn to Play Booklet"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Learn to Play Booklet"
+        }
+      },
+      {
+        "count": "1",
+        "name": "game board, split in 2 halves",
+        "lines": [
+          "1 Game Board (split in 2 halves)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Game Board (split in 2 halves)"
+        }
+      },
+      {
+        "count": "15",
+        "name": "objective cards",
+        "lines": [
+          "15 Objective Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "15 Objective Cards"
+        }
+      },
+      {
+        "count": "25",
+        "name": "leaders with plastic stands, 12 Imperial and 13 Rebel",
+        "lines": [
+          "25 Leaders with Plastic Stands",
+          "(12 Imperial, 13 Rebel)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "25 Leaders with Plastic Stands"
+        }
+      },
+      {
+        "count": "3",
+        "name": "destroyed system markers",
+        "lines": [
+          "3 Destroyed",
+          "System Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Destroyed"
+        }
+      },
+      {
+        "count": "2",
+        "name": "faction sheets, 1 Imperial and 1 Rebel",
+        "lines": [
+          "2 Faction Sheets",
+          "(1 Imperial, 1 Rebel)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 Faction Sheets"
+        }
+      },
+      {
+        "count": "68",
+        "name": "mission cards, 39 Imperial and 29 Rebel",
+        "lines": [
+          "68 Mission Cards",
+          "(39 Imperial, 29 Rebel)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "68 Mission Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "time marker",
+        "lines": [
+          "1 Time Marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Time Marker"
+        }
+      },
+      {
+        "count": "1",
+        "name": "reputation marker",
+        "lines": [
+          "1 Reputation",
+          "Marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Reputation"
+        }
+      },
+      {
+        "count": "32",
+        "name": "damage markers, 24 single and 8 double",
+        "lines": [
+          "32 Damage Markers",
+          "(24 single, 8 double)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "32 Damage Markers"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Rebel loyalty markers",
+        "lines": [
+          "12 Rebel",
+          "Loyalty Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 Rebel"
+        }
+      },
+      {
+        "count": "27",
+        "name": "subjugation/Imperial loyalty markers",
+        "lines": [
+          "27 Subjugation/",
+          "Imperial Loyalty",
+          "Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "27 Subjugation"
+        }
+      },
+      {
+        "count": "31",
+        "name": "probe cards",
+        "lines": [
+          "31 Probe Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "31 Probe Cards"
+        }
+      },
+      {
+        "count": "10",
+        "name": "custom dice, 5 black and 5 red",
+        "lines": [
+          "10 Custom Dice",
+          "(5 Black, 5 Red)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Custom Dice"
+        }
+      },
+      {
+        "count": "10",
+        "name": "sabotage markers",
+        "lines": [
+          "10 Sabotage Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Sabotage Markers"
+        }
+      },
+      {
+        "count": "7",
+        "name": "attachment rings",
+        "lines": [
+          "7 Attachment Rings"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Attachment Rings"
+        }
+      },
+      {
+        "count": "30",
+        "name": "tactic cards, 15 ground and 15 space",
+        "lines": [
+          "30 Tactic Cards",
+          "(15 Ground, 15 Space)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "30 Tactic Cards"
+        }
+      },
+      {
+        "count": "34",
+        "name": "action cards, 16 Imperial and 18 Rebel",
+        "lines": [
+          "34 Action Cards",
+          "(16 Imperial, 18 Rebel)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "34 Action Cards"
+        }
+      },
+      {
+        "count": "153",
+        "name": "plastic miniatures, 89 Imperial and 64 Rebel",
+        "lines": [
+          "153 Plastic Miniatures",
+          "(89 Imperial, 64 Rebel)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "153 Plastic Miniatures"
+        }
+      }
+    ]
+  },
+  "twilight-struggle": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/twilight-struggle.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "22 by 34 inch map board",
+        "lines": [
+          "One 22” by 34” Map Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Map Board"
+        }
+      },
+      {
+        "count": "2",
+        "name": "sheets of markers",
+        "lines": [
+          "Two sheets of markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Two sheets of markers"
+        }
+      },
+      {
+        "count": "1",
+        "name": "rules booklet",
+        "lines": [
+          "One Rules Booklet"
+        ],
+        "source": {
+          "page": 2,
+          "query": "One Rules Booklet"
+        }
+      },
+      {
+        "count": "2",
+        "name": "player aid cards",
+        "lines": [
+          "Two Player Aid Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Two Player Aid Cards"
+        }
+      },
+      {
+        "count": "110",
+        "name": "cards",
+        "lines": [
+          "110 Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "110 Cards"
+        }
+      },
+      {
+        "count": "2",
+        "name": "6-sided dice",
+        "lines": [
+          "Two 6-sided dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Two 6-sided dice"
+        }
+      }
+    ]
+  },
+  "ticket-to-ride-legacy-legends-of-the-west": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/ticket-to-ride-legacy-legends-of-the-west.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "puzzle-cut board, 5 pieces at the start",
+        "lines": [
+          "1 puzzle-cut board (5 pieces at the start of the game)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 puzzle-cut board"
+        }
+      },
+      {
+        "count": "136",
+        "name": "illustrated cards",
+        "lines": [
+          "136 illustrated cards:"
+        ],
+        "source": {
+          "page": 3,
+          "query": "136 illustrated cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "train deck of 90 cards",
+        "lines": [
+          "1 train deck - (90 cards: 12 train cars of each color, 12 locomotives,",
+          "6 newspaper cards)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 train deck"
+        }
+      },
+      {
+        "count": "1",
+        "name": "ticket deck of 33 cards",
+        "lines": [
+          "1 ticket deck - (33 cards)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 ticket deck"
+        }
+      },
+      {
+        "count": "280",
+        "name": "plastic trains in five player colors",
+        "lines": [
+          "2 80 plastic trains (56 each in blue, red, green, yellow, and black)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "plastic trains"
+        }
+      },
+      {
+        "count": "1",
+        "name": "event deck of 7 cards",
+        "lines": [
+          "1 event deck",
+          "(7 cards)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 event deck"
+        }
+      },
+      {
+        "count": "5",
+        "name": "company bonus cards",
+        "lines": [
+          "5 company bonus",
+          "cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 company bonus"
+        }
+      },
+      {
+        "count": "1",
+        "name": "caboose card",
+        "lines": [
+          "1 caboose card"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 caboose card"
+        }
+      },
+      {
+        "count": "5",
+        "name": "company boxes, 1 in each player color",
+        "lines": [
+          "5 company boxes (1 in each player color)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 company boxes"
+        }
+      },
+      {
+        "count": "",
+        "name": "dollar coins in different denominations",
+        "lines": [
+          "Dollar coins in different denominations"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Dollar coins in different denominations"
+        }
+      },
+      {
+        "count": "",
+        "name": "bank slips",
+        "lines": [
+          "Bank slips"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Bank slips"
+        }
+      },
+      {
+        "count": "1",
+        "name": "rules booklet",
+        "lines": [
+          "1 rules booklet"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 rules booklet"
+        }
+      },
+      {
+        "count": "8",
+        "name": "frontier boxes and a conductor's toolbox",
+        "lines": [
+          "8 frontier boxes and a conductor’s toolbox"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 frontier boxes"
+        }
+      },
+      {
+        "count": "8",
+        "name": "frontier boards",
+        "lines": [
+          "8 frontier boards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 frontier boards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "story deck",
+        "lines": [
+          "1 story deck"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 story deck"
+        }
+      },
+      {
+        "count": "77",
+        "name": "postcards",
+        "lines": [
+          "77 postcards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "77 postcards"
+        }
+      }
+    ]
+  },
+  "pax-pamir-second-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pax-pamir-second-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "map",
+        "lines": [
+          "The Map"
+        ],
+        "source": {
+          "page": 2,
+          "query": "The Map"
+        }
+      },
+      {
+        "count": "36",
+        "name": "coalition blocks",
+        "lines": [
+          "Coalition Blocks (36)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Coalition Blocks (36)"
+        }
+      },
+      {
+        "count": "55",
+        "name": "cylinders",
+        "lines": [
+          "Cylinders (55)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cylinders (55)"
+        }
+      },
+      {
+        "count": "",
+        "name": "loyalty dials and player boards",
+        "lines": [
+          "Loyalty Dial and Player",
+          "Board in each player color"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Loyalty Dial and Player"
+        }
+      },
+      {
+        "count": "",
+        "name": "favored suit marker",
+        "lines": [
+          "Favored Suit Marker"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Favored Suit Marker"
+        }
+      },
+      {
+        "count": "",
+        "name": "ruler tokens",
+        "lines": [
+          "Ruler Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Ruler Tokens"
+        }
+      },
+      {
+        "count": "36",
+        "name": "coins in the money supply",
+        "lines": [
+          "Money Supply (36)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Money Supply (36)"
+        }
+      },
+      {
+        "count": "142",
+        "name": "cards",
+        "lines": [
+          "Cards (142)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Cards (142)"
+        }
+      },
+      {
+        "count": "16",
+        "name": "event cards",
+        "lines": [
+          "There are three types of cards in Pax Pamir: event cards (16), court cards (100), and Wakhan cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "event cards (16)"
+        }
+      },
+      {
+        "count": "100",
+        "name": "court cards",
+        "lines": [
+          "There are three types of cards in Pax Pamir: event cards (16), court cards (100), and Wakhan cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "court cards (100)"
+        }
+      },
+      {
+        "count": "26",
+        "name": "Wakhan cards, 24 AI and 2 aid",
+        "lines": [
+          "There are three types of cards in Pax Pamir: event cards (16), court cards (100), and Wakhan cards",
+          "(24 AI and 2 aid)."
+        ],
+        "source": {
+          "page": 3,
+          "query": "Wakhan cards"
+        }
+      }
+    ]
   }
 }

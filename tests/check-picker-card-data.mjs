@@ -1093,7 +1093,7 @@ for (const slug of slugs) {
       delete right.howToPlayVideo;
     }
     if (slug === "kelp-shark-vs-octopus") {
-      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"].forEach((key) => {
+      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank"].forEach((key) => {
         delete left[key];
         delete right[key];
       });
@@ -1217,7 +1217,7 @@ for (const slug of slugs) {
       delete rightVideo.rulesGlossary;
     }
     if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species", "tac-tac-jack", "hollywood-1947", "sequoia", "bear-raid", "ragnarocks", "fiction", "avant-carde", "ai-space-puzzle", "catacombs-and-castles", "tetrarchia", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "iwo-jima-1945", "domain", "smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"].includes(slug)) {
-      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"].forEach((key) => {
+      ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus", "commonMistakes", "rulesGlossary", "teachingScript", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank"].forEach((key) => {
         delete leftVideo[key];
         delete rightVideo[key];
       });
@@ -1401,8 +1401,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "201"].join(".");
-const currentEscaped = ["2026", "11", "21", "201"].join("\\.");
+const currentVersion = ["2026", "11", "21", "202"].join(".");
+const currentEscaped = ["2026", "11", "21", "202"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
