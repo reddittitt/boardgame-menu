@@ -2076,5 +2076,324 @@
         ]
       }
     ]
+  },
+  "rallyman-gt": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/rallyman-gt.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "31",
+        "name": "double-sided track tiles",
+        "lines": [
+          "31 double-sided Track tiles"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "cars",
+        "lines": [
+          "6 Cars"
+        ]
+      },
+      {
+        "count": "11",
+        "name": "dice",
+        "lines": [
+          "11 Dice"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "rulebook",
+        "lines": [
+          "1 Rulebook"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "pit stop tile",
+        "lines": [
+          "1 Pit Stop tile"
+        ]
+      },
+      {
+        "count": "48",
+        "name": "gear markers",
+        "lines": [
+          "48 Gear markers"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "round marker",
+        "lines": [
+          "1 Round marker"
+        ]
+      },
+      {
+        "count": "12",
+        "name": "dashboards",
+        "lines": [
+          "12 Dashboards"
+        ]
+      },
+      {
+        "count": "42",
+        "name": "damage tokens",
+        "lines": [
+          "42 Damage tokens"
+        ]
+      },
+      {
+        "count": "160",
+        "name": "focus tokens",
+        "lines": [
+          "160 Focus tokens"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "driver cards",
+        "lines": [
+          "6 Driver cards"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "damage token bag",
+        "lines": [
+          "1 Damage token bag"
+        ]
+      }
+    ]
+  },
+  "kelp-shark-vs-octopus": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/kelp-shark-vs-octopus.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "shark miniature",
+        "lines": [
+          "1 Shark Miniature"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "shark player aids",
+        "lines": [
+          "2 Player Aids"
+        ]
+      },
+      {
+        "count": "18",
+        "name": "blocks, including the octopus, food, traps, and shells",
+        "lines": [
+          "18 Blocks (1 Octopus, 4 Food, 4 Traps,",
+          "1 Double Shell, 8 Shells)"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "hand size token",
+        "lines": [
+          "1 Hand Size Token"
+        ]
+      },
+      {
+        "count": "35",
+        "name": "blue, yellow, and red dice",
+        "lines": [
+          "15 Blue Dice, 10 Yellow Dice, 10 Red Dice"
+        ]
+      },
+      {
+        "count": "23",
+        "name": "shark cards",
+        "lines": [
+          "23 Shark Cards"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "growth tiles",
+        "lines": [
+          "4 Growth Tiles"
+        ]
+      },
+      {
+        "count": "24",
+        "name": "octopus cards",
+        "lines": [
+          "24 Octopus Cards"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "octopus player aids",
+        "lines": [
+          "2 Player Aids"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "octopus confrontation cards",
+        "lines": [
+          "3 Octopus",
+          "Confrontation Cards"
+        ]
+      },
+      {
+        "count": "3",
+        "name": "shark confrontation cards",
+        "lines": [
+          "3 Shark",
+          "Confrontation Cards"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "dice bag",
+        "lines": [
+          "5 1 Dice Bag"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Dice Bag"
+        }
+      },
+      {
+        "count": "1",
+        "name": "double-sided board",
+        "lines": [
+          "1 Doublesided",
+          "Board"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "octopus bag",
+        "lines": [
+          "and 7 shells) into the Octopus bag."
+        ],
+        "source": {
+          "page": 5,
+          "query": "Octopus bag"
+        }
+      }
+    ]
+  },
+  "the-search-for-lost-species": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/the-search-for-lost-species.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "a. 1 Game Board"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "pad of note sheets",
+        "lines": [
+          "b. 1 Pad of Note Sheets"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "player screens",
+        "lines": [
+          "c. 4 Player Screens"
+        ]
+      },
+      {
+        "count": "8",
+        "name": "scientist pawns",
+        "lines": [
+          "d. 8 Scientist Pawns"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "expedition leader pawn",
+        "lines": [
+          "e. 1 Expedition Leader Pawn"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "mountain tokens",
+        "lines": [
+          "f. 7 Mountain Tokens"
+        ]
+      },
+      {
+        "count": "18",
+        "name": "town cards",
+        "lines": [
+          "g. 18 Town Cards"
+        ]
+      },
+      {
+        "count": "6",
+        "name": "lost species cards",
+        "lines": [
+          "h. 6 Lost Species Cards"
+        ]
+      },
+      {
+        "count": "40",
+        "name": "sighting tokens",
+        "lines": [
+          "i. 40 Sighting Tokens"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "timing tokens",
+        "lines": [
+          "j. 30 Timing Tokens"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "camera trap tokens",
+        "lines": [
+          "k. 4 Camera Trap Tokens"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "town tokens",
+        "lines": [
+          "l. 4 Town Tokens"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "constructible boat token holder",
+        "lines": [
+          "m. 1 Constructible Boat Token Holder"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "lory diamond tokens",
+        "lines": [
+          "n. 4 Lory Diamond Tokens"
+        ]
+      }
+    ]
   }
 }
