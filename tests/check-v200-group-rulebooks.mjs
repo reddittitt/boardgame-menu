@@ -325,14 +325,16 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
+const later = new Set();
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the qualifying group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
-check("all qualifying group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("only the qualifying group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("v200 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("names unchanged", JSON.stringify(games.names) === JSON.stringify(prev.names));
 check("owners unchanged", JSON.stringify(games.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
-check("castles collectors first-player added", !!(firstPlayer["castles-of-mad-king-ludwig-collectors-edition"] && !previousFirst["castles-of-mad-king-ludwig-collectors-edition"]));
-check("pachisi first-player added", !!(firstPlayer["pachisi"] && !previousFirst["pachisi"]));
+check("later first-player keys allowed", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || later.has(slug)));
+check("castles collectors first-player kept", !!(firstPlayer["castles-of-mad-king-ludwig-collectors-edition"] && firstPlayer["castles-of-mad-king-ludwig-collectors-edition"].from === "index"));
+check("pachisi first-player kept", !!(firstPlayer["pachisi"] && firstPlayer["pachisi"].from === "index"));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
 
 const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
@@ -341,9 +343,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 200", sw.includes('var VERSION = "2026.11.21.200";'));
+check("version 200", sw.includes('var VERSION = "2026.11.21.201";'));
 check("no stale 199", !sw.includes("2026.11.21.199"));
-check("rules version 200", rules.includes("v.200 (VERSION 2026.11.21.200)"));
+check("rules version 200", rules.includes("v.201 (VERSION 2026.11.21.201)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
