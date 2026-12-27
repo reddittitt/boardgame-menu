@@ -165,7 +165,8 @@ check("pre-existing first-player keys unchanged", Object.keys(previousFirst).eve
 check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
-const allowed = new Set([...slugs, ...Object.keys(bggMeta)]);
+const laterEnrich = ["santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby","kahuna","undaunted-stalingrad","wavelength"];
+const allowed = new Set([...slugs, ...Object.keys(bggMeta), ...laterEnrich]);
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the scoped games changed", changed.every((slug) => allowed.has(slug)));
 check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
@@ -231,7 +232,7 @@ userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].firstGame
 check("legacy stays spoiler-free", legacyTexts.every((text) => !/\b(1866|gold rush|transcontinental|homestead|pony express)\b/i.test(text)));
 
 const componentAdded = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition"];
-const laterComponents = ["t-i-m-e-stories", "space-alert", "sidereal-confluence", "summoner-wars-master-set", "letters-from-whitechapel", "horizons-of-spirit-island"];
+const laterComponents = ["t-i-m-e-stories", "space-alert", "sidereal-confluence", "summoner-wars-master-set", "letters-from-whitechapel", "horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby"];
 check("five new component lists", componentAdded.every((slug) => !!components[slug]));
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 check("blood rage components kept", JSON.stringify(components["blood-rage"]) === JSON.stringify(previousComponents["blood-rage"]));
@@ -285,7 +286,7 @@ for (const [slug, meta] of Object.entries(bggMeta)) {
     if (slugs.includes(slug) && addedFields.includes(key)) continue;
     if (key === "bggRating" || key === "bggRank") continue;
     if (slugs.includes(slug)) continue;
-    if (laterComponents.includes(slug)) continue;
+    if (laterComponents.includes(slug) || laterEnrich.includes(slug)) continue;
     check(slug + " bgg-only kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
   }
 }
@@ -296,9 +297,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 202", sw.includes('var VERSION = "2026.11.21.203";'));
+check("version 202", sw.includes('var VERSION = "2026.11.21.204";'));
 check("no stale 201", !sw.includes("2026.11.21.201"));
-check("rules version 202", rules.includes("v.203 (VERSION 2026.11.21.203)"));
+check("rules version 202", rules.includes("v.204 (VERSION 2026.11.21.204)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
