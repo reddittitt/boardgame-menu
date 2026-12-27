@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Character aids for the asymmetric games whose unique text is in the
    official booklet. Each checked phrase is also in the rulebook index.
-   VERSION 2026.11.21.209 */
+   VERSION 2026.11.21.210 */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";

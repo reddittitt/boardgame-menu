@@ -119845,12 +119845,122 @@
             "text": "Each starts with five inventory cards."
           },
           {
-            "text": "Place a fort before either player runs out of cards."
+            "text": "Try to set the fort before a player has no cards left to play."
           }
         ]
       },
-      "startingResources": "",
-      "remindersText": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Screen",
+            "text": "Each player takes a player screen and the map cards with the matching back.",
+            "source": {
+              "page": 4,
+              "query": "Player screen"
+            }
+          },
+          {
+            "lead": "Characters",
+            "text": "Keep your own character card and the partner card behind the screen.",
+            "source": {
+              "page": 4,
+              "query": "YOURS"
+            }
+          },
+          {
+            "lead": "Crew",
+            "text": "Each player places five crew tokens on their own character card.",
+            "source": {
+              "page": 4,
+              "query": "5 Crew tokens"
+            }
+          },
+          {
+            "lead": "Guessing",
+            "text": "Each player takes the five guessing tokens that match the partner's crew.",
+            "source": {
+              "page": 4,
+              "query": "Guessing tokens"
+            }
+          },
+          {
+            "lead": "Inventory",
+            "text": "Find the five map cards that match your crew tokens and lay them face up.",
+            "source": {
+              "page": 5,
+              "query": "this is your Inventory"
+            }
+          },
+          {
+            "lead": "Row",
+            "text": "Shuffle the rest of the deck and flip three cards to form the action row.",
+            "source": {
+              "page": 5,
+              "query": "Action Row"
+            }
+          },
+          {
+            "lead": "Opening",
+            "text": "Player 1 flips one card into the middle to start the map.",
+            "source": {
+              "page": 5,
+              "query": "start the Map"
+            }
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Discard order",
+            "text": "Penalty and monster discards come from the deck first, then the action row left to right, then the inventory.",
+            "source": {
+              "page": 10,
+              "query": "discard from the top of your deck"
+            }
+          },
+          {
+            "lead": "Bonus",
+            "text": "Playing a terrain that matches a bonus arch lets you shuffle one discard back into your deck.",
+            "source": {
+              "page": 10,
+              "query": "BONUS ACTION"
+            }
+          },
+          {
+            "lead": "Optional acts",
+            "text": "You may refresh the action row or pay the penalty to remove a map card, as often as you like.",
+            "source": {
+              "page": 11,
+              "query": "ON Y OUR TURN YOU MAY"
+            }
+          },
+          {
+            "lead": "Guessing",
+            "text": "At any time you may rearrange guessing tokens on the partner card behind your screen.",
+            "source": {
+              "page": 11,
+              "query": "Reposition the Guessing tokens"
+            }
+          },
+          {
+            "lead": "Fort talk",
+            "text": "You may discuss public rules and whether all ten terrains are out, but not where or when to place the fort.",
+            "source": {
+              "page": 12,
+              "query": "Communication regarding Fort placement"
+            }
+          },
+          {
+            "lead": "Reject",
+            "text": "After the fort is placed, the partner may pay the penalty to send it back if a rule looks broken.",
+            "source": {
+              "page": 12,
+              "query": "return the Fort to the supply"
+            }
+          }
+        ]
+      },
       "playerCountSetup": "",
       "turnStructure": {
         "bullets": [
@@ -119871,7 +119981,48 @@
           }
         ]
       },
-      "commonMistakes": "",
+      "commonMistakes": [
+        {
+          "lead": "Talk",
+          "text": "Do not hint at your character rules or the hidden fort rules.",
+          "source": {
+            "page": 11,
+            "query": "Discuss or hint at the secret rules"
+          }
+        },
+        {
+          "lead": "Diagonal",
+          "text": "A new map card must touch a side, not only a corner.",
+          "source": {
+            "page": 8,
+            "query": "side-to-side, not"
+          }
+        },
+        {
+          "lead": "Inventory",
+          "text": "You start with five inventory cards and never refill that display.",
+          "source": {
+            "page": 8,
+            "query": "will not add any more"
+          }
+        },
+        {
+          "lead": "Split",
+          "text": "Removing a map card is illegal if it would break the map into separate pieces.",
+          "source": {
+            "page": 11,
+            "query": "split the existing"
+          }
+        },
+        {
+          "lead": "Monsters",
+          "text": "A monster in the row or column of the card you just placed costs one discard for each such monster.",
+          "source": {
+            "page": 9,
+            "query": "discard"
+          }
+        }
+      ],
       "endGameScoring": {
         "bullets": [
           {
@@ -119913,7 +120064,152 @@
           "duel"
         ]
       },
-      "bggRating": 7
+      "bggRating": 7,
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Work with your partner to chart a shared map and set the fort before either of you runs out of cards.",
+            "source": {
+              "page": 8,
+              "query": "place a Fort before either player runs out"
+            }
+          },
+          {
+            "lead": "Secret rules",
+            "text": "Each of you has private character rules. You may discuss the public rules board, but not those hidden orders.",
+            "source": {
+              "page": 8,
+              "query": "forbidden from discussing the secret"
+            }
+          },
+          {
+            "lead": "Place",
+            "text": "On your turn you must add one map card so it touches an existing card edge to edge.",
+            "source": {
+              "page": 8,
+              "query": "orthogonally adjacent"
+            }
+          },
+          {
+            "lead": "Sources",
+            "text": "That card may come from your inventory, the rightmost action-row card, or the top of your discard, which then costs two extra discards.",
+            "source": {
+              "page": 8,
+              "query": "ANY MAP CARD FROM YOUR INVENTORY"
+            }
+          },
+          {
+            "lead": "Growth",
+            "text": "When the map reaches a new size, flip the matching arch token and resolve any monster that appears.",
+            "source": {
+              "page": 9,
+              "query": "Terrain Reveal"
+            }
+          },
+          {
+            "lead": "End",
+            "text": "Once both fort spaces are filled, a player may try to place the fort instead of a normal turn if every terrain is on the map.",
+            "source": {
+              "page": 12,
+              "query": "Place the Fort"
+            }
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Inventory",
+          "desc": [
+            {
+              "lead": "Starting cards",
+              "text": "Each player keeps five face-up map cards in front of them for the whole game.",
+              "source": {
+                "page": 20,
+                "query": "Inventory does"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Action row",
+          "desc": [
+            {
+              "lead": "Three cards",
+              "text": "Each player has a row of three face-up map cards.",
+              "source": {
+                "page": 20,
+                "query": "sequence of 3 face up"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Map size",
+          "desc": [
+            {
+              "lead": "Rows and columns",
+              "text": "Size is the number of rows plus the number of columns the cards currently span.",
+              "source": {
+                "page": 20,
+                "query": "MAP SIZE"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Penalty",
+          "desc": [
+            {
+              "lead": "Discard cost",
+              "text": "The penalty is the highest number still showing in the penalty row.",
+              "source": {
+                "page": 20,
+                "query": "PENALTY COST"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Fort",
+          "desc": [
+            {
+              "lead": "Win card",
+              "text": "The fort is the objective card that must be placed to finish the expedition.",
+              "source": {
+                "page": 20,
+                "query": "FORT"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Arch token",
+          "desc": [
+            {
+              "lead": "Terrain token",
+              "text": "Arch tokens sit on the rules board and the mission board and mark terrain rules.",
+              "source": {
+                "page": 20,
+                "query": "ARCH TOKENS"
+              }
+            }
+          ]
+        }
+      ],
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "Characters",
+            "text": "For a first game, the rulebook recommends Lewis and Clark.",
+            "source": {
+              "page": 4,
+              "query": "recommend using Lewis"
+            }
+          }
+        ]
+      },
+      "rulebookSearchable": true
     },
     "corps-of-discovery-ultimate-edition": {
       "bggTime": {
@@ -119952,13 +120248,272 @@
       "year": "2026",
       "bggId": "468395",
       "youtube": "",
-      "quickStart": "",
-      "startingResources": "",
-      "remindersText": "",
-      "playerCountSetup": "",
-      "turnStructure": "",
-      "commonMistakes": "",
-      "endGameScoring": "",
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Inn",
+            "text": "Place the inn board in the center and set the round marker on round 1.",
+            "source": {
+              "page": 4,
+              "query": "Place the Inn Board"
+            }
+          },
+          {
+            "lead": "Songs",
+            "text": "Shuffle the song deck face down on the inn.",
+            "source": {
+              "page": 4,
+              "query": "Song Cards"
+            }
+          },
+          {
+            "lead": "Windows",
+            "text": "Randomly place one cheers window of each color on the inn and box the unused windows.",
+            "source": {
+              "page": 4,
+              "query": "Cheers Window"
+            }
+          },
+          {
+            "lead": "Journey deck",
+            "text": "Shuffle the journey cards into a face-down deck beside the inn and put the journal tokens in the bag.",
+            "source": {
+              "page": 4,
+              "query": "Journal Tokens"
+            }
+          },
+          {
+            "lead": "Traveler",
+            "text": "Each player chooses a traveler and takes the matching miniature, compass, tankard, five lit campfires, and journals.",
+            "source": {
+              "page": 4,
+              "query": "selects a Traveler"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Pieces",
+            "text": "Each player takes a traveler miniature and a matching compass on the zero space.",
+            "source": {
+              "page": 4,
+              "query": "Traveler Miniature"
+            }
+          },
+          {
+            "lead": "Tankard",
+            "text": "Place a tankard with the matching topper on the inn counter.",
+            "source": {
+              "page": 4,
+              "query": "Tankard Topper"
+            }
+          },
+          {
+            "lead": "Campfires",
+            "text": "Start with five campfire tokens, lit side up.",
+            "source": {
+              "page": 4,
+              "query": "5 Campfire Tokens"
+            }
+          },
+          {
+            "lead": "Journals",
+            "text": "Draw three journal tokens, keep two, and return the other to the bag.",
+            "source": {
+              "page": 4,
+              "query": "3 Journal Tokens"
+            }
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Rows",
+            "text": "Laying the plan in three rows of five makes the round easier to count.",
+            "source": {
+              "page": 6,
+              "query": "3 rows"
+            }
+          },
+          {
+            "lead": "Rearrange",
+            "text": "You may freely rearrange journey cards the traveler has not yet visited.",
+            "source": {
+              "page": 7,
+              "query": "freely rearrange"
+            }
+          },
+          {
+            "lead": "Multi travel",
+            "text": "You may visit more than one card in a turn if you can pay each travel cost.",
+            "source": {
+              "page": 7,
+              "query": "more than one card"
+            }
+          },
+          {
+            "lead": "Fame",
+            "text": "If you have at least as many cheers and songs as the player on your left, gain 5 points. Otherwise refresh one campfire.",
+            "source": {
+              "page": 10,
+              "query": "most Famous"
+            }
+          },
+          {
+            "lead": "Round reset",
+            "text": "After fame is compared, advance the round marker and every player refreshes one campfire.",
+            "source": {
+              "page": 10,
+              "query": "refresh 1"
+            }
+          },
+          {
+            "lead": "Open draft",
+            "text": "In the open-draft variant, deal eight face-up cards and take turns clockwise.",
+            "source": {
+              "page": 14,
+              "query": "face-up on the table"
+            }
+          }
+        ]
+      },
+      "playerCountSetup": {
+        "bullets": [
+          {
+            "lead": "Draft style",
+            "text": "Closed drafting is recommended for higher player counts. Open drafting is recommended only for lower counts.",
+            "source": {
+              "page": 5,
+              "query": "higher player counts"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "Rounds",
+            "text": "The game lasts three rounds. Each round you add five cards to your plan.",
+            "source": {
+              "page": 5,
+              "query": "3 rounds"
+            }
+          },
+          {
+            "lead": "Deal",
+            "text": "At the start of a closed-draft round, each player is dealt eight journey cards.",
+            "source": {
+              "page": 5,
+              "query": "dealt a hand of 8 cards"
+            }
+          },
+          {
+            "lead": "Plan",
+            "text": "Choose one card from your hand and add it face down to your plan.",
+            "source": {
+              "page": 6,
+              "query": "place it face-down"
+            }
+          },
+          {
+            "lead": "Pass",
+            "text": "When everyone has planned, pass the rest of the hand to the left, then reveal the planned card.",
+            "source": {
+              "page": 6,
+              "query": "pass the remaining cards"
+            }
+          },
+          {
+            "lead": "Journey",
+            "text": "Then travel by paying campfires, or rest if you cannot or choose not to travel.",
+            "source": {
+              "page": 6,
+              "query": "Travel or Rest"
+            }
+          },
+          {
+            "lead": "Close",
+            "text": "After five planned cards, discard the last three cards and score at the inn.",
+            "source": {
+              "page": 8,
+              "query": "discard the final 3 cards"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Same turn",
+          "text": "You cannot travel and rest on the same turn.",
+          "source": {
+            "page": 8,
+            "query": "cannot Travel and Rest"
+          }
+        },
+        {
+          "lead": "Unvisited",
+          "text": "Cards you have not reached do not count for scoring.",
+          "source": {
+            "page": 7,
+            "query": "have not visited"
+          }
+        },
+        {
+          "lead": "Campfire cap",
+          "text": "You never hold more campfire tokens than you started with.",
+          "source": {
+            "page": 7,
+            "query": "never have more Campfire"
+          }
+        },
+        {
+          "lead": "Journals",
+          "text": "You may keep only three active journals. A fourth forces a discard.",
+          "source": {
+            "page": 11,
+            "query": "up to 3 active"
+          }
+        },
+        {
+          "lead": "Backtrack",
+          "text": "You cannot travel backward to activate a card again.",
+          "source": {
+            "page": 7,
+            "query": "may not travel back"
+          }
+        },
+        {
+          "lead": "Caravan",
+          "text": "A caravan has no terrain of its own and does not charge the extra terrain campfire.",
+          "source": {
+            "page": 13,
+            "query": "Caravan"
+          }
+        }
+      ],
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Win",
+            "text": "The player with the most points wins.",
+            "source": {
+              "page": 12,
+              "query": "most points is the winner"
+            }
+          },
+          {
+            "lead": "Ties",
+            "text": "Ties go to most songs plus cheers, then most completed journals, then most lit campfires. If still tied, the win is shared.",
+            "source": {
+              "page": 12,
+              "query": "tiebreakers"
+            }
+          }
+        ]
+      },
       "expansions": [],
       "bggRank": 0,
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=468395",
@@ -119967,7 +120522,6 @@
         "title": "Everdell Journeys - How to Play",
         "channel": "Man vs Meeple"
       },
-      "rulesStatus": "pending",
       "bggRating": 7.14,
       "playerPoll": {
         "best": "2–5",
@@ -119976,7 +120530,202 @@
       "bggTime": {
         "min": 30,
         "max": 60
-      }
+      },
+      "rulebook": "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/FORCAMPAIGN_EverdellJourneysDeluxe_Rulebook_V5_20260904_YS_compressed.pdf?v=1788526170",
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "Finish",
+            "text": "The game ends after cheers are compared at the end of round 3.",
+            "source": {
+              "page": 12,
+              "query": "end of Round 3"
+            }
+          },
+          {
+            "lead": "Legends",
+            "text": "Then check legend cards. A legend scores 10 if your journey has at least as much of the named element as the player on your left.",
+            "source": {
+              "page": 12,
+              "query": "Legend cards"
+            }
+          },
+          {
+            "lead": "Songs",
+            "text": "Add song points and legend points to the points already scored.",
+            "source": {
+              "page": 12,
+              "query": "Song Card Points"
+            }
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Lead a traveler across fifteen planned cards. After three inn scorings, the most points wins.",
+            "source": {
+              "page": 5,
+              "query": "15 cards"
+            }
+          },
+          {
+            "lead": "Draft",
+            "text": "The default game uses closed drafting: plan a card, pass the rest left, then travel or rest, all at the same time.",
+            "source": {
+              "page": 5,
+              "query": "Closed Drafting"
+            }
+          },
+          {
+            "lead": "Travel",
+            "text": "Pay the card's travel cost in campfires. Changing terrain, including the first card, costs one extra campfire.",
+            "source": {
+              "page": 6,
+              "query": "additional"
+            }
+          },
+          {
+            "lead": "Activate",
+            "text": "A visited card scores from cards already traveled, including the card you are on, and may grant campfires, journals, or cheers.",
+            "source": {
+              "page": 7,
+              "query": "Activating Cards"
+            }
+          },
+          {
+            "lead": "Rest",
+            "text": "Resting lays the traveler down, refreshes up to three campfires, and gains a journal.",
+            "source": {
+              "page": 8,
+              "query": "Rest"
+            }
+          },
+          {
+            "lead": "Inn",
+            "text": "After each round, cheers windows score the visited journey. Compare fame with the player on your left.",
+            "source": {
+              "page": 8,
+              "query": "Inn Scoring Phase"
+            }
+          },
+          {
+            "lead": "Variant",
+            "text": "Open drafting is a variant: cards lie face up and players take turns one at a time.",
+            "source": {
+              "page": 14,
+              "query": "Open Draft"
+            }
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Plan",
+          "desc": [
+            {
+              "lead": "Chosen cards",
+              "text": "Your plan is the row of face-down cards you kept this game.",
+              "source": {
+                "page": 6,
+                "query": "into your Plan"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Closed draft",
+          "desc": [
+            {
+              "lead": "Default",
+              "text": "Closed drafting deals a hand, then everyone plans and passes at the same time.",
+              "source": {
+                "page": 5,
+                "query": "Closed Drafting"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Campfire",
+          "desc": [
+            {
+              "lead": "Travel cost",
+              "text": "Spent campfires flip from lit to extinguished.",
+              "source": {
+                "page": 6,
+                "query": "Campfire Tokens"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Cheers",
+          "desc": [
+            {
+              "lead": "Inn track",
+              "text": "Cheers move your tankard around the inn track. Completing a lap draws a song.",
+              "source": {
+                "page": 9,
+                "query": "Song Card"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Journal",
+          "desc": [
+            {
+              "lead": "Goal token",
+              "text": "A journal shows elements to visit and the points it awards when finished.",
+              "source": {
+                "page": 11,
+                "query": "Journals"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Song",
+          "desc": [
+            {
+              "lead": "Ongoing",
+              "text": "A song often grants an ongoing symbol and is worth end-game points.",
+              "source": {
+                "page": 11,
+                "query": "Song cards often"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Legend",
+          "desc": [
+            {
+              "lead": "End check",
+              "text": "A legend scores 10 only if your visited journey meets its comparison.",
+              "source": {
+                "page": 12,
+                "query": "worth 10"
+              }
+            }
+          ]
+        }
+      ],
+      "firstGameSetup": {
+        "bullets": [
+          {
+            "lead": "Tankards",
+            "text": "On a first play, assemble each tankard with its topper before setup.",
+            "source": {
+              "page": 4,
+              "query": "first play"
+            }
+          }
+        ]
+      },
+      "rulebookSearchable": true
     },
     "gather-an-everdell-card-game": {
       "bggTime": {
@@ -119993,18 +120742,432 @@
       "year": "2026",
       "bggId": "479726",
       "youtube": "",
-      "quickStart": "",
-      "startingResources": "",
-      "remindersText": "",
+      "quickStart": {
+        "bullets": [
+          {
+            "lead": "Deal",
+            "text": "Shuffle and deal five cards to each player. If a player is dealt an event, replace it and shuffle that event back in.",
+            "source": {
+              "page": 1,
+              "query": "deal a hand of 5 cards"
+            }
+          },
+          {
+            "lead": "Supply",
+            "text": "Leave the rest of the deck face down, with resource production tokens and Rugwort tokens nearby.",
+            "source": {
+              "page": 1,
+              "query": "Resource Production tokens and Rugwort"
+            }
+          },
+          {
+            "lead": "First",
+            "text": "The kindest player takes the first turn.",
+            "source": {
+              "page": 1,
+              "query": "kindest player goes first"
+            }
+          },
+          {
+            "lead": "Town",
+            "text": "Players spend resources to add critters and constructions to a town of up to seven spaces.",
+            "source": {
+              "page": 1,
+              "query": "7 spaces"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Hand",
+            "text": "Each player starts with five cards and may look at them.",
+            "source": {
+              "page": 1,
+              "query": "hand of 5 cards"
+            }
+          },
+          {
+            "lead": "Deck",
+            "text": "The remaining cards form a face-down draw pile.",
+            "source": {
+              "page": 1,
+              "query": "draw pile"
+            }
+          },
+          {
+            "lead": "Tokens",
+            "text": "Resource production tokens and Rugwort tokens stay within reach of everyone.",
+            "source": {
+              "page": 1,
+              "query": "within reach of all players"
+            }
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "One by one",
+            "text": "Always draw cards one at a time so an event can stop the draw.",
+            "source": {
+              "page": 1,
+              "query": "draw 1 at a time"
+            }
+          },
+          {
+            "lead": "Empty deck",
+            "text": "If the draw pile runs out, shuffle the discard pile, leaving removed events out.",
+            "source": {
+              "page": 1,
+              "query": "shuffle the"
+            }
+          },
+          {
+            "lead": "Duplicates",
+            "text": "Duplicate town cards are allowed unless a card says otherwise. Homestead is the exception for extra critters.",
+            "source": {
+              "page": 1,
+              "query": "duplicate cards"
+            }
+          },
+          {
+            "lead": "Fool finish",
+            "text": "If a fool fills another player's seventh space, that turn ends and everyone else still gets a last turn.",
+            "source": {
+              "page": 2,
+              "query": "played the Fool"
+            }
+          },
+          {
+            "lead": "Judge",
+            "text": "The Judge may name a resource card as well as a town card.",
+            "source": {
+              "page": 2,
+              "query": "name"
+            }
+          },
+          {
+            "lead": "Town Square",
+            "text": "Town Square may be discarded from hand or from the town, and either use counts as the action.",
+            "source": {
+              "page": 2,
+              "query": "Town Square"
+            }
+          }
+        ]
+      },
       "playerCountSetup": "",
-      "turnStructure": "",
-      "commonMistakes": "",
-      "endGameScoring": "",
+      "turnStructure": {
+        "bullets": [
+          {
+            "lead": "Draw",
+            "text": "Draw two cards, one at a time. An event stops the draw and is resolved at once.",
+            "source": {
+              "page": 1,
+              "query": "draw 1 at a time"
+            }
+          },
+          {
+            "lead": "Action",
+            "text": "Then take one action: add a town card or play a fool, buy a production token, discard and redraw, or get rid of Rugwort.",
+            "source": {
+              "page": 1,
+              "query": "PLAY 1 ACTION"
+            }
+          },
+          {
+            "lead": "Town",
+            "text": "Critters cost two berries. Constructions cost twigs, resin, or pebbles. An any-resource card may stand in for one resource.",
+            "source": {
+              "page": 1,
+              "query": "Critters always cost 2 berries"
+            }
+          },
+          {
+            "lead": "Share",
+            "text": "A critter may share a space with its matching construction, so both cards occupy one town space.",
+            "source": {
+              "page": 1,
+              "query": "share spaces"
+            }
+          },
+          {
+            "lead": "Hand",
+            "text": "If you hold nine or more cards at the end of the turn, discard down to eight.",
+            "source": {
+              "page": 2,
+              "query": "discard down to 8"
+            }
+          }
+        ]
+      },
+      "commonMistakes": [
+        {
+          "lead": "Event draw",
+          "text": "If the first drawn card is an event, do not draw a second card.",
+          "source": {
+            "page": 1,
+            "query": "does not"
+          }
+        },
+        {
+          "lead": "Redraw event",
+          "text": "An event during discard-and-redraw ends that action and the turn.",
+          "source": {
+            "page": 1,
+            "query": "Discard and Redraw action is immediately"
+          }
+        },
+        {
+          "lead": "Tokens",
+          "text": "Production tokens cannot pay event costs or the cost to remove Rugwort.",
+          "source": {
+            "page": 2,
+            "query": "may not be used"
+          }
+        },
+        {
+          "lead": "Move",
+          "text": "Town cards stay where they were played. You cannot rearrange them later to share a space.",
+          "source": {
+            "page": 1,
+            "query": "may not be rearranged"
+          }
+        },
+        {
+          "lead": "Rugwort",
+          "text": "A leftover Rugwort token costs 2 points unless a Watchtower is in that town.",
+          "source": {
+            "page": 2,
+            "query": "subtract 2 points"
+          }
+        }
+      ],
+      "endGameScoring": {
+        "bullets": [
+          {
+            "lead": "Total",
+            "text": "Add town card points, bonus effects, and minus points from Rugwort or fools.",
+            "source": {
+              "page": 2,
+              "query": "Point values of all played Town cards"
+            }
+          },
+          {
+            "lead": "Ignore",
+            "text": "Cards still in hand and production tokens do not add points.",
+            "source": {
+              "page": 2,
+              "query": "do not contribute"
+            }
+          },
+          {
+            "lead": "Win",
+            "text": "The highest total wins.",
+            "source": {
+              "page": 2,
+              "query": "highest total points"
+            }
+          },
+          {
+            "lead": "Ties",
+            "text": "A tie goes to most constructions, then most production tokens. If still tied, the win is shared.",
+            "source": {
+              "page": 2,
+              "query": "Most Constructions in Town"
+            }
+          }
+        ]
+      },
       "expansions": [],
       "bggRank": 0,
       "bgStatsUrl": "https://app.bgstatsapp.com/addPlay.html?gameId=479726",
-      "rulesStatus": "pending",
-      "bggRating": 8
+      "bggRating": 8,
+      "rulebook": "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/WEB_EverdellGather_Rulebook_V8_20260818_SL_YS.pdf?v=1788280119",
+      "endOfGame": {
+        "bullets": [
+          {
+            "lead": "Trigger",
+            "text": "As soon as a player fills the seventh town space, the game enters its last round.",
+            "source": {
+              "page": 2,
+              "query": "fills the 7th space"
+            }
+          },
+          {
+            "lead": "Last turns",
+            "text": "Each other player takes one more turn and skips the draw-two step.",
+            "source": {
+              "page": 2,
+              "query": "without"
+            }
+          },
+          {
+            "lead": "Overfill",
+            "text": "Card effects can leave a town with more than seven filled spaces.",
+            "source": {
+              "page": 2,
+              "query": "more than"
+            }
+          }
+        ]
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Build a woodland town. When someone fills seven spaces, finish the round and score.",
+            "source": {
+              "page": 1,
+              "query": "filled 7 spaces"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Deal five cards each, replacing any event, and put the production tokens and Rugwort tokens in reach.",
+            "source": {
+              "page": 1,
+              "query": "Shuffle the deck"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "Draw two cards one at a time, resolve any event, then take one action.",
+            "source": {
+              "page": 1,
+              "query": "Each turn, the active Player draws 2 cards"
+            }
+          },
+          {
+            "lead": "Build",
+            "text": "Pay resources to add a critter or construction, or play a fool into another town.",
+            "source": {
+              "page": 1,
+              "query": "ADD TO YOUR TOWN"
+            }
+          },
+          {
+            "lead": "Tokens",
+            "text": "Three matching resource cards may buy a production token that later pays that resource for free.",
+            "source": {
+              "page": 1,
+              "query": "3 matching Resource cards"
+            }
+          },
+          {
+            "lead": "Events",
+            "text": "Events affect every player and then leave the game, except Change of Season, which stays visible.",
+            "source": {
+              "page": 2,
+              "query": "EVENT CARDS"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "Add card points and bonuses, subtract Rugwort and fools, and award the win to the highest total.",
+            "source": {
+              "page": 2,
+              "query": "highest total points"
+            }
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Town",
+          "desc": [
+            {
+              "lead": "Tableau",
+              "text": "Your played critters and constructions form your town.",
+              "source": {
+                "page": 1,
+                "query": "tableau known as their Town"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Critter",
+          "desc": [
+            {
+              "lead": "Cost",
+              "text": "A critter always costs two berries.",
+              "source": {
+                "page": 1,
+                "query": "Critters always cost 2 berries"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Construction",
+          "desc": [
+            {
+              "lead": "Cost",
+              "text": "A construction costs some mix of twigs, resin, and pebbles.",
+              "source": {
+                "page": 1,
+                "query": "Constructions cost some"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Production token",
+          "desc": [
+            {
+              "lead": "Supply",
+              "text": "A production token supplies unlimited matching resources and is never spent.",
+              "source": {
+                "page": 1,
+                "query": "never"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Event",
+          "desc": [
+            {
+              "lead": "Interrupt",
+              "text": "An event drawn during the opening draw or a redraw is resolved before play continues.",
+              "source": {
+                "page": 2,
+                "query": "must be resolved"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Rugwort",
+          "desc": [
+            {
+              "lead": "Penalty",
+              "text": "Rugwort stays in a town until paid off and costs points if still there at the end.",
+              "source": {
+                "page": 2,
+                "query": "GET RID OF RUGWORT"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Fool",
+          "desc": [
+            {
+              "lead": "Penalty",
+              "text": "A Fool can be placed in another player's town and counts as negative points at the end.",
+              "source": {
+                "page": 2,
+                "query": "placing a Fool"
+              }
+            }
+          ]
+        }
+      ],
+      "rulebookSearchable": true
     },
     "an-infamous-traffic-second-edition": {
       "playerPoll": {
@@ -121394,9 +122557,114 @@
           }
         ]
       },
-      "startingResources": "",
-      "remindersText": "",
-      "playerCountSetup": "",
+      "startingResources": {
+        "bullets": [
+          {
+            "lead": "Board",
+            "text": "Lay out the board and keep the five dice beside it.",
+            "source": {
+              "page": 1,
+              "query": "Keep the five dice"
+            }
+          },
+          {
+            "lead": "Ra",
+            "text": "Place the Ra figure on the sun-track space that matches the number of players.",
+            "source": {
+              "page": 1,
+              "query": "correct number of players"
+            }
+          },
+          {
+            "lead": "Cubes",
+            "text": "Each player takes a crib sheet and the matching color markers.",
+            "source": {
+              "page": 1,
+              "query": "crib sheet"
+            }
+          },
+          {
+            "lead": "Tracks",
+            "text": "Put one marker at the start of the pharaoh track and one at the start of the Nile track.",
+            "source": {
+              "page": 1,
+              "query": "start of the green Pharaoh track"
+            }
+          },
+          {
+            "lead": "Score",
+            "text": "The start player puts a marker on space 10. Each later player starts one space higher.",
+            "source": {
+              "page": 1,
+              "query": "space 10 of the"
+            }
+          }
+        ]
+      },
+      "remindersText": {
+        "bullets": [
+          {
+            "lead": "Rerolls",
+            "text": "After the first roll you may reroll leftover dice twice, placing new suns after each roll.",
+            "source": {
+              "page": 1,
+              "query": "reroll any of the remaining dice"
+            }
+          },
+          {
+            "lead": "Monument cost",
+            "text": "The first monument cube costs one matching die. Each extra cube that turn costs two more dice.",
+            "source": {
+              "page": 3,
+              "query": "two more dice"
+            }
+          },
+          {
+            "lead": "Ankh pair",
+            "text": "Two ankhs may instead score 2 points at once and then cannot be used as other symbols.",
+            "source": {
+              "page": 3,
+              "query": "immediate"
+            }
+          },
+          {
+            "lead": "Stay put",
+            "text": "After scoring, most markers stay. Remove extra flood cubes and every civilization cube.",
+            "source": {
+              "page": 4,
+              "query": "markers remain on the board"
+            }
+          },
+          {
+            "lead": "Next epoch",
+            "text": "Return Ra to the starting space. The player who ended the epoch passes the dice onward.",
+            "source": {
+              "page": 4,
+              "query": "return the Ra figure"
+            }
+          },
+          {
+            "lead": "Civilization score",
+            "text": "Civilization cubes score from minus 5 up through 15, then those cubes come back.",
+            "source": {
+              "page": 4,
+              "query": "all Civilization markers are retrieved"
+            }
+          }
+        ]
+      },
+      "playerCountSetup": {
+        "bullets": [
+          {
+            "lead": "Ra start",
+            "text": "Place Ra on the sun-track space that shows the number of players.",
+            "source": {
+              "page": 1,
+              "query": "correct number of players"
+            }
+          }
+        ]
+      },
       "turnStructure": {
         "bullets": [
           {
@@ -121428,7 +122696,48 @@
           }
         ]
       },
-      "commonMistakes": "",
+      "commonMistakes": [
+        {
+          "lead": "Cap",
+          "text": "Pharaoh and Nile markers stop at space 12.",
+          "source": {
+            "page": 1,
+            "query": "not beyond 12"
+          }
+        },
+        {
+          "lead": "Ankh",
+          "text": "An ankh may copy a symbol only if at least one real die already shows that symbol.",
+          "source": {
+            "page": 1,
+            "query": "at least one die showing a Pharaoh"
+          }
+        },
+        {
+          "lead": "Once",
+          "text": "Each ankh die is used only once.",
+          "source": {
+            "page": 3,
+            "query": "only be applied once"
+          }
+        },
+        {
+          "lead": "Color",
+          "text": "A civilization cube on a color needs a die of that color showing civilization, not an ankh.",
+          "source": {
+            "page": 2,
+            "query": "not an Ankh"
+          }
+        },
+        {
+          "lead": "Limit",
+          "text": "Each player may place only one cube on a civilization color, and a color holds one fewer cube than the player count.",
+          "source": {
+            "page": 2,
+            "query": "one marker per color space"
+          }
+        }
+      ],
       "endGameScoring": {
         "bullets": [
           {
@@ -121476,7 +122785,140 @@
         "kinds": [
           "dice"
         ]
-      }
+      },
+      "teachingScript": {
+        "bullets": [
+          {
+            "lead": "Goal",
+            "text": "Play three epochs. After the last scoring, the highest score wins.",
+            "source": {
+              "page": 4,
+              "query": "most points wins"
+            }
+          },
+          {
+            "lead": "Setup",
+            "text": "Lay out the board, put Ra on the sun-track space for this player count, and give each player a crib sheet and matching cubes.",
+            "source": {
+              "page": 1,
+              "query": "Lay out the board"
+            }
+          },
+          {
+            "lead": "Turn",
+            "text": "The active player rolls all five dice, sets suns in front of Ra, and may reroll the other dice twice.",
+            "source": {
+              "page": 1,
+              "query": "rolls all five dice"
+            }
+          },
+          {
+            "lead": "Spend",
+            "text": "Remaining dice advance the pharaoh or Nile tracks, flood the Nile, or place civilization or monument cubes.",
+            "source": {
+              "page": 1,
+              "query": "applies his dice in any order"
+            }
+          },
+          {
+            "lead": "Ra",
+            "text": "One or two suns move Ra. Three suns score 3 and leave Ra still. Four or five suns may call a disaster.",
+            "source": {
+              "page": 3,
+              "query": "three dice showing Suns"
+            }
+          },
+          {
+            "lead": "Epoch",
+            "text": "When Ra reaches or passes the last sun space, finish the turn and score the epoch.",
+            "source": {
+              "page": 3,
+              "query": "Scoring an Epoch"
+            }
+          }
+        ]
+      },
+      "rulesGlossary": [
+        {
+          "term": "Epoch",
+          "desc": [
+            {
+              "lead": "Round",
+              "text": "The game has three epochs. An epoch ends when Ra reaches or passes the last sun space.",
+              "source": {
+                "page": 1,
+                "query": "three epochs"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Sun track",
+          "desc": [
+            {
+              "lead": "Ra path",
+              "text": "Suns go on the orange track in front of Ra, one die per space.",
+              "source": {
+                "page": 1,
+                "query": "orange Sun track"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Ankh",
+          "desc": [
+            {
+              "lead": "Wildcard",
+              "text": "An ankh can stand in for pharaoh, Nile, civilization, or monument under the matching rules.",
+              "source": {
+                "page": 3,
+                "query": "An Ankh can represent"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Flood",
+          "desc": [
+            {
+              "lead": "Nile bonus",
+              "text": "Three Nile faces, with ankhs allowed as substitutes, may flood instead of advancing.",
+              "source": {
+                "page": 2,
+                "query": "flood the Nile"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Disaster",
+          "desc": [
+            {
+              "lead": "Sun penalty",
+              "text": "Four or five suns let the active player punish the other players on one scoring area.",
+              "source": {
+                "page": 3,
+                "query": "Disaster"
+              }
+            }
+          ]
+        },
+        {
+          "term": "Monument",
+          "desc": [
+            {
+              "lead": "Late score",
+              "text": "Monument cubes score only after the third epoch.",
+              "source": {
+                "page": 4,
+                "query": "Monuments are only scored"
+              }
+            }
+          ]
+        }
+      ],
+      "rulebookSearchable": true
     },
     "tag-team-arthurs-legacy": {
       "rulebookSearchable": true,
@@ -325386,6 +326828,7 @@
     try {
       var u = new URL(href, window.location.href);
       if (u.hostname === "bgquick-rulebooks-relay.bgquick.workers.dev") return u.href;
+      if (u.hostname === "c.tabletopia.com" && /^\/games\/[^/]+\/rules\//.test(u.pathname || "")) return u.href;
       if (/\.pdf$/i.test(u.pathname || "")) return u.href;
     } catch (e) {}
     return "";
