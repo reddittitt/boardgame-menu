@@ -4032,6 +4032,12 @@
     white-space:nowrap;
     padding-top:10px;
   }
+  .piece-row.piece-row-uncounted {
+    grid-template-columns:44px minmax(0, 1fr);
+  }
+  .piece-row.piece-row-uncounted .piece-tools {
+    grid-column:2 / -1;
+  }
   .piece-name { min-width:0; line-height:1.35; padding-top:10px; }
   .piece-tools {
     grid-column:2 / -1;
@@ -316477,6 +316483,15 @@
   function pieceKey(item) {
     return String(item.count || "") + "\n" + String(item.name || "");
   }
+  function pieceCountText(item) {
+    if (!item || item.count == null) return "";
+    return String(item.count).trim();
+  }
+  function pieceItemLabel(item) {
+    var count = pieceCountText(item);
+    var name = String(item && item.name || "").trim();
+    return count ? count + " " + name : name;
+  }
   function readPieceState(slug) {
     try {
       var data = JSON.parse(localStorage.getItem("bgqPieces:" + slug) || "{}");
@@ -316532,7 +316547,7 @@
     function addEntry(block, label) {
       if (!block || !Array.isArray(block.items)) return;
       var list = filterBySelection(block.items, selection).filter(function (item) {
-        return item && String(item.count || "").trim() && String(item.name || "").trim();
+        return item && String(item.name || "").trim();
       });
       if (!list.length) return;
       items = items.concat(list.map(function (item) {
@@ -316621,14 +316636,18 @@
           list.appendChild(head);
         }
         var key = pieceKey(item);
+        var countText = pieceCountText(item);
         var row = document.createElement("li");
-        row.className = "piece-row";
+        row.className = countText ? "piece-row" : "piece-row piece-row-uncounted";
         var box = document.createElement("button");
         box.type = "button";
         box.className = "piece-box";
-        var count = document.createElement("span");
-        count.className = "piece-count";
-        count.textContent = String(item.count);
+        var count = null;
+        if (countText) {
+          count = document.createElement("span");
+          count.className = "piece-count";
+          count.textContent = countText;
+        }
         var name = document.createElement("span");
         name.className = "piece-name";
         name.textContent = String(item.name);
@@ -316644,12 +316663,12 @@
         note.maxLength = 160;
         note.placeholder = "What's missing";
         note.autocomplete = "off";
-        note.setAttribute("aria-label", "Missing note for " + item.count + " " + item.name);
+        note.setAttribute("aria-label", "Missing note for " + pieceItemLabel(item));
         function paintRow() {
           var on = !!state.checked[key];
           var text = String(state.notes[key] || "");
           box.setAttribute("aria-pressed", on ? "true" : "false");
-          box.setAttribute("aria-label", (on ? "Checked. " : "Not checked. ") + item.count + " " + item.name);
+          box.setAttribute("aria-label", (on ? "Checked. " : "Not checked. ") + pieceItemLabel(item));
           box.textContent = on ? "\u2713" : "";
           missing.setAttribute("aria-pressed", text ? "true" : "false");
           note.value = text;
@@ -316686,7 +316705,7 @@
         tools.appendChild(missing);
         tools.appendChild(note);
         row.appendChild(box);
-        row.appendChild(count);
+        if (count) row.appendChild(count);
         row.appendChild(name);
         row.appendChild(tools);
         list.appendChild(row);
@@ -316748,8 +316767,10 @@
       } else if (!step.group && lastGroup) {
         lastGroup = "";
       }
-      htmlSteps += '<div class="put-step"><span class="put-step-count">' + escapeHtml(String(step.count)) +
-        '</span><span class="put-step-name">Put away ' + escapeHtml(String(step.name)) + "</span></div>";
+      var stepCount = pieceCountText(step);
+      htmlSteps += '<div class="put-step">' +
+        (stepCount ? '<span class="put-step-count">' + escapeHtml(stepCount) + "</span>" : "") +
+        '<span class="put-step-name">Put away ' + escapeHtml(String(step.name)) + "</span></div>";
       if (step.group && lastGroup) {
         /* group stays open until next group */
       }
