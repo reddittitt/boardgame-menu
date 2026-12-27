@@ -198,9 +198,12 @@ checkField("tag-team-arthurs-legacy", "startingResources", arthur.startingResour
 check("arthur glossary kept", JSON.stringify(arthur.rulesGlossary) === JSON.stringify(prev.enrich["tag-team-arthurs-legacy"].rulesGlossary));
 
 const pooh = now.enrich["winnie-the-pooh-serious-detective"];
-check("pooh solo setup", !!(pooh.setupByPlayerCount && pooh.setupByPlayerCount["1"] && JSON.stringify(pooh.setupByPlayerCount).includes("2 detective boards")));
-check("pooh player count setup", !!(pooh.playerCountSetup && String(pooh.playerCountSetup.text || "").includes("two detective boards")));
-checkField("winnie-the-pooh-serious-detective", "setupByPlayerCount", pooh.setupByPlayerCount);
+check("pooh setupByPlayerCount stays empty", pooh.setupByPlayerCount == null || pooh.setupByPlayerCount === "");
+check("pooh player count setup", !!(pooh.playerCountSetup && Array.isArray(pooh.playerCountSetup.bullets) && pooh.playerCountSetup.bullets.length === 1));
+check("pooh solo boards", JSON.stringify(pooh.playerCountSetup).includes("2 Detective boards") && JSON.stringify(pooh.playerCountSetup).includes("play those detectives in turns"));
+checkField("winnie-the-pooh-serious-detective", "playerCountSetup", pooh.playerCountSetup);
+const serial = (now.enrich.money.rulesGlossary || []).find((row) => row && row.term === "Serial tie");
+check("money serial tie wording", !!(serial && JSON.stringify(serial).includes("tied player holding the lowest serial number on a bid card takes their turn first")));
 
 const sky = JSON.stringify(now.enrich["fractured-sky"]);
 const skyBefore = JSON.stringify(prev.enrich["fractured-sky"]);
