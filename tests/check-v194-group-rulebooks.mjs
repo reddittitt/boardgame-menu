@@ -84,15 +84,12 @@ const skipped = {
   "dig": "Perplext's Dig page is an HTML product page, not a direct English rulebook PDF, and Dig already has core rules.",
   "squire-for-hire": "Button Shy does not host a live Squire for Hire rulebook PDF. itch.io and fan copies are not publisher-hosted.",
   "bog": "Perplext's BOG page does not link a Dropbox or PDF rules file. BoardGameGeek copies are not publisher-hosted.",
-  "stop-thief": "Hasbro hosts StopThief.PDF, but the scan is too garbled for OCR, so a searchable English index cannot be built from that file.",
-  "pyramid-poker": "R and R Games hosts PyramidPoker_rules_english.pdf, but the server sends X-Frame-Options: SAMEORIGIN, so the in-app viewer cannot frame that file.",
   "matcha": "Grail Games does not publish a direct English Matcha rulebook PDF on its store page. BoardGameGeek and retailer copies are not publisher-hosted.",
   "the-alpha": "Games by Bicycle does not publish a live English Alpha rulebook PDF. RulesPal and retailer pages are not publisher-hosted PDFs.",
   "expedition-famous-explorers": "8th Summit does not host a live English Expedition rulebook PDF. Tesera and Super Meeple files are not the catalog edition from the publisher.",
   "monza-20th-anniversary": "HABA's Monza 20th Anniversary CDN URL fails certificate checks, and the guessed HABA Play PDF path returns HTTP 404. Other Monza PDFs are different editions.",
   "trophies": "Facade Games does not host a live Trophies rulebook PDF. The older trophies-rules-english.pdf path returns HTTP 404.",
   "rum": "Perplext's Rum page does not link a PDF rules sheet. A JPG rules image is not a publisher-hosted English PDF.",
-  "patrician-towers-of-influence": "Calliope Games does not expose a live English Patrician rulebook PDF on its site.",
   "true-colors": "No current publisher site hosts a direct English True Colors rulebook PDF. RulesPal is not a publisher-hosted file.",
   "bidder-up": "No publisher site currently hosts a direct English Bidder Up rulebook PDF.",
   "score-four": "Score Four is a traditional game with no current publisher-hosted English rulebook PDF for the catalog entry.",
@@ -104,7 +101,6 @@ const skipped = {
   "trigger": "Blue Orange does not expose a direct Trigger rulebook PDF on its product pages.",
   "trivial-pursuit-world-of-harry-potter-ultimate-edition": "The Winning Moves Harry Potter Ultimate Edition file found in this search is an image-only French PDF, not an English publisher rulebook.",
   "sow": "Perplext's Sow page does not link a Dropbox or PDF rules file.",
-  "taj": "Perplext and BoardGameGeek host Taj rules copies. No live publisher-hosted English PDF was found.",
   "meow": "Cranio Creations does not currently host a live English Meow rulebook PDF. Tesera copies are not publisher-hosted.",
   "the-peach-festival": "Thundergryph does not publish a free direct English Peach Festival rulebook PDF.",
   "spy": "Perplext's Spy page does not link a Dropbox or PDF rules file."
@@ -234,7 +230,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun"]);
+const later = new Set(["ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v194 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -248,9 +244,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 194", sw.includes('var VERSION = "2026.11.21.197";'));
+check("version 194", sw.includes('var VERSION = "2026.11.21.198";'));
 check("no stale 193", !sw.includes("2026.11.21.193"));
-check("rules version 194", rules.includes("v.197 (VERSION 2026.11.21.197)"));
+check("rules version 194", rules.includes("v.198 (VERSION 2026.11.21.198)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
