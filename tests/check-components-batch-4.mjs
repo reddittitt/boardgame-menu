@@ -177,7 +177,11 @@ const laterAdded = [
   "undaunted-stalingrad",
   "fleet-the-dice-game-second-edition",
   "kahuna",
-  "wits-and-wagers-its-vegas-baby"
+  "wits-and-wagers-its-vegas-baby",
+  "tac-tac-jack",
+  "hollywood-1947",
+  "sequoia",
+  "ragnarocks"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -319,7 +323,7 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.204";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.205";'));
 check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

@@ -174,7 +174,11 @@ const laterAdded = [
   "undaunted-stalingrad",
   "fleet-the-dice-game-second-edition",
   "kahuna",
-  "wits-and-wagers-its-vegas-baby"
+  "wits-and-wagers-its-vegas-baby",
+  "tac-tac-jack",
+  "hollywood-1947",
+  "sequoia",
+  "ragnarocks"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
@@ -270,9 +274,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.204";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.205";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.204 (VERSION 2026.11.21.204)"));
+check("rules version 184", rules.includes("v.205 (VERSION 2026.11.21.205)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
