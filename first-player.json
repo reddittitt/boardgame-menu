@@ -179,6 +179,12 @@
     "query": "The shuffler takes the first turn",
     "from": "index"
   },
+  "anomia-party-edition": {
+    "text": "Whoever shuffled the chosen deck flips the first card.",
+    "page": 1,
+    "query": "The shuffler takes the first turn",
+    "from": "index"
+  },
   "aquatica": {
     "text": "The player who most recently went diving in the sea takes the first turn.",
     "page": 7,

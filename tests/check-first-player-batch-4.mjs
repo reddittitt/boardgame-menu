@@ -49,6 +49,7 @@ const added = [
   "almoravid-reconquista-and-riposte-in-spain-1085-1086",
   "animal-upon-animal",
   "anomia",
+  "anomia-party-edition",
   "aquatica",
   "arboretum",
   "asante",
@@ -72,7 +73,6 @@ const added = [
 
 const skipped = [
   "7-wonders",
-  "anomia-party-edition",
   "blink",
   "blokus-3d",
   "boggle"
@@ -449,9 +449,9 @@ for (const slug of skipped) {
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 162", sw.includes('var VERSION = "2026.11.21.198";'));
+check("version 162", sw.includes('var VERSION = "2026.11.21.199";'));
 check("no stale 161", !sw.includes("2026.11.21.161"));
-check("rules version 162", rules.includes("v.198 (VERSION 2026.11.21.198)"));
+check("rules version 162", rules.includes("v.199 (VERSION 2026.11.21.199)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

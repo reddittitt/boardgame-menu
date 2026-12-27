@@ -49,7 +49,7 @@ assert(json.names.length === 912, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.198"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.199"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -96,7 +96,7 @@ for (const slug of added) {
   assert(!!game, "missing " + slug);
   if (!game) continue;
   assert(game.group === true, slug + " group");
-  const indexedNow = new Set(["star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength"]);
+  const indexedNow = new Set(["star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds"]);
   if (indexedNow.has(slug)) assert(game.rulesStatus !== "pending" && game.rulebookSearchable === true, slug + " indexed");
   else assert(game.rulesStatus === "pending", slug + " pending");
   assert(!!game.bggId && !!game.players && !!game.time && !!game.year, slug + " essentials");
