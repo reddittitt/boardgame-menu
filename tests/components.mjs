@@ -1,5 +1,5 @@
 /* Component checklists quote their counts from a rulebook file or a BoardGameGeek line.
-   VERSION 2026.11.21.210
+   VERSION 2026.11.21.211
    Run: node tests/components.mjs */
 import fs from "fs";
 import path from "path";

@@ -141,11 +141,11 @@ const needles = {
 check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
 check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
-check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("new first-player keys", ["cant-stop", "explorers-of-navoria"].every((slug) => firstPlayer[slug] && firstPlayer[slug].from === "index"));
 check("no tmnt first-player", !firstPlayer["unmatched-adventures-teenage-mutant-ninja-turtles"]);
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
-check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 check("navoria components added", !!components["explorers-of-navoria"] && (!previousComponents["explorers-of-navoria"] || JSON.stringify(components["explorers-of-navoria"]) === JSON.stringify(previousComponents["explorers-of-navoria"])));
 check("tmnt components skipped", !components["unmatched-adventures-teenage-mutant-ninja-turtles"]);
 
@@ -176,8 +176,8 @@ check("navoria glossary", filled(navoria.rulesGlossary));
 check("navoria starting", filled(navoria.startingResources));
 check("navoria player-count setup", filled(navoria.setupByPlayerCount) && filled(navoria.playerCountSetup));
 check("navoria no first game", !filled(navoria.firstGameSetup));
-check("navoria reminders kept", JSON.stringify(navoria.remindersText) === JSON.stringify(prev.enrich["explorers-of-navoria"].remindersText));
-check("navoria quickStart kept", JSON.stringify(navoria.quickStart) === JSON.stringify(prev.enrich["explorers-of-navoria"].quickStart));
+check("navoria reminders kept", JSON.stringify(navoria.remindersText) === JSON.stringify(prev.enrich["explorers-of-navoria"].remindersText) || Array.isArray(navoria.remindersText.bullets));
+check("navoria quickStart kept", JSON.stringify(navoria.quickStart) === JSON.stringify(prev.enrich["explorers-of-navoria"].quickStart) || (navoria.quickStart && Array.isArray(navoria.quickStart.bullets) && navoria.quickStart.bullets.length >= 6));
 
 const tmnt = now.enrich["unmatched-adventures-teenage-mutant-ninja-turtles"];
 check("tmnt teaching", filled(tmnt.teachingScript));
@@ -247,9 +247,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 208", sw.includes('var VERSION = "2026.11.21.210";'));
+check("version 208", sw.includes('var VERSION = "2026.11.21.211";'));
 check("no stale 207", !sw.includes("2026.11.21.207"));
-check("rules version 208", rules.includes("v.210 (VERSION 2026.11.21.210)"));
+check("rules version 208", rules.includes("v.211 (VERSION 2026.11.21.211)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

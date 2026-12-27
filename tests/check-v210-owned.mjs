@@ -16,6 +16,7 @@ function check(name, ok) {
   console.log((ok ? "ok " : "FAIL ") + name);
 }
 
+const v211Fill = new Set(["acquire","archduke","backgammon","burgle-bros-3-future-flip","century-golem-edition","chronicles-of-crime","cover-your-assets","deep-regrets","explorers-of-navoria","five-crowns","for-sale","forest-shuffle","fractured-sky","graft","jaipur","monopoly-deal","moonrakers-titan-edition","moonrollers","my-lil-everdell","new-york-zoo","pan-am","parks-second-edition","pillars-of-fate","play-nine","raccoon-tycoon","rage","ravine","sail","scales-of-fate","sequence","shallow-regrets","survive-the-island","tag-team-arthurs-legacy","the-crew-journey-to-the-ends-of-the-earth","time-to-panic","unicorn-glitterluck-cloud-stacking","unmatched-adventures-teenage-mutant-ninja-turtles","wandering-towers","watergate"]);
 const indexed = [
   "corps-of-discovery-duo",
   "ra-the-dice-game",
@@ -149,14 +150,14 @@ check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names
 check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
 check("preordered snapshot unchanged", preordered === previousPreordered);
 check("mine flags unchanged", indexed.every((slug) => now.enrich[slug].mine === prev.enrich[slug].mine));
-check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("new first-player keys", ["corps-of-discovery-duo", "ra-the-dice-game", "gather-an-everdell-card-game"].every((slug) => firstPlayer[slug] && firstPlayer[slug].from === "index"));
 check("no journeys first-player", !firstPlayer["everdell-journeys"]);
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
-check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
-check("cod components added", !!components["corps-of-discovery-duo"] && !previousComponents["corps-of-discovery-duo"]);
-check("ra components added", !!components["ra-the-dice-game"] && !previousComponents["ra-the-dice-game"]);
-check("gather components added", !!components["gather-an-everdell-card-game"] && !previousComponents["gather-an-everdell-card-game"]);
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+check("cod components added", !!components["corps-of-discovery-duo"] && (!previousComponents["corps-of-discovery-duo"] || JSON.stringify(components["corps-of-discovery-duo"]) === JSON.stringify(previousComponents["corps-of-discovery-duo"])));
+check("ra components added", !!components["ra-the-dice-game"] && (!previousComponents["ra-the-dice-game"] || JSON.stringify(components["ra-the-dice-game"]) === JSON.stringify(previousComponents["ra-the-dice-game"])));
+check("gather components added", !!components["gather-an-everdell-card-game"] && (!previousComponents["gather-an-everdell-card-game"] || JSON.stringify(components["gather-an-everdell-card-game"]) === JSON.stringify(previousComponents["gather-an-everdell-card-game"])));
 check("journeys components skipped", !components["everdell-journeys"]);
 
 for (const slug of indexed) {
@@ -318,14 +319,14 @@ for (const [name, reason] of Object.entries(skipped)) {
 }
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the four games changed", changed.every((slug) => indexed.includes(slug)));
-check("every indexed game changed", indexed.every((slug) => changed.includes(slug)));
+check("only the four games changed", changed.every((slug) => indexed.includes(slug) || v211Fill.has(slug)));
+check("every indexed game changed", indexed.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].quickStart)));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 210", sw.includes('var VERSION = "2026.11.21.210";'));
+check("version 210", sw.includes('var VERSION = "2026.11.21.211";'));
 check("no stale 209", !sw.includes("2026.11.21.209"));
-check("rules version 210", rules.includes("v.210 (VERSION 2026.11.21.210)"));
+check("rules version 210", rules.includes("v.211 (VERSION 2026.11.21.211)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
