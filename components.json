@@ -6579,5 +6579,185 @@
         ]
       }
     ]
+  },
+  "corps-of-discovery-duo": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/corps-of-discovery-duo.json",
+    "page": 1,
+    "bggId": "462207",
+    "items": [
+      {
+        "count": "2",
+        "name": "player screens",
+        "lines": [
+          "2 PLAYER SCREENS"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 PLAYER SCREENS"
+        }
+      },
+      {
+        "count": "8",
+        "name": "character cards",
+        "lines": [
+          "8 CHARACTER CARDS"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "hazard cards",
+        "lines": [
+          "20 HAZARD CARDS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "mission board",
+        "lines": [
+          "1 MISSION BOARD"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "upgrade cards",
+        "lines": [
+          "20 UPGRADE CARDS"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "vault tuckbox",
+        "lines": [
+          "1 VAULT TUCKBOX"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "rules board",
+        "lines": [
+          "1 RULES BOARD"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "fort locator tokens",
+        "lines": [
+          "2 FORT LOCATOR"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "fort cards",
+        "lines": [
+          "2 FORT"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "arch tokens",
+        "lines": [
+          "10 ARCH"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "crew tokens",
+        "lines": [
+          "10 CREW"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "player 1 map cards",
+        "lines": [
+          "30 PLAYER 1"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "guessing tokens",
+        "lines": [
+          "10 GUESSING"
+        ]
+      },
+      {
+        "count": "20",
+        "name": "character markers",
+        "lines": [
+          "20 CHARACTER"
+        ]
+      },
+      {
+        "count": "30",
+        "name": "player 2 map cards",
+        "lines": [
+          "30 PLAYER 2"
+        ]
+      },
+      {
+        "count": "9",
+        "name": "monsters",
+        "lines": [
+          "9 MONSTERS"
+        ]
+      }
+    ]
+  },
+  "ra-the-dice-game": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/ra-the-dice-game.json",
+    "page": 1,
+    "bggId": "35503",
+    "items": [
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 game board"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 game board"
+        }
+      },
+      {
+        "count": "",
+        "name": "rules",
+        "lines": [
+          "rules"
+        ]
+      },
+      {
+        "count": "92",
+        "name": "wooden cubes",
+        "lines": [
+          "92 wooden cubes"
+        ]
+      },
+      {
+        "count": "5",
+        "name": "dice",
+        "lines": [
+          "5 dice"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "Ra figure",
+        "lines": [
+          "1 Ra figure"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "summary cards",
+        "lines": [
+          "4 summary cards"
+        ]
+      }
+    ]
   }
 }

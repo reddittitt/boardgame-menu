@@ -755,6 +755,12 @@
     "query": "captained a seagoing vessel goes first",
     "from": "index"
   },
+  "corps-of-discovery-duo": {
+    "text": "Player 2 takes the opening turn after Player 1 starts the map.",
+    "page": 5,
+    "query": "Player 2 takes the",
+    "from": "index"
+  },
   "cosmic-encounter": {
     "text": "Choose First Player: If this is the players’ first game, the youngest player is the first player and takes the first turn when the game begins.",
     "page": 5,
@@ -1167,6 +1173,12 @@
     "text": "The team that includes someone who most recently worked in a garden opens, or the table may pick a starting team another way.",
     "page": 2,
     "query": "last worked in a garden goes first",
+    "from": "index"
+  },
+  "gather-an-everdell-card-game": {
+    "text": "The kindest player takes the first turn.",
+    "page": 1,
+    "query": "kindest player goes first",
     "from": "index"
   },
   "gem": {
@@ -2061,6 +2073,12 @@
     "text": "Players roll until someone gets a six, and that person becomes the first active player.",
     "page": 1,
     "query": "roll a 6 takes on the role",
+    "from": "index"
+  },
+  "ra-the-dice-game": {
+    "text": "The table chooses a start player, who then opens on the score track.",
+    "page": 1,
+    "query": "Select a start player",
     "from": "index"
   },
   "raccoon-tycoon": {
