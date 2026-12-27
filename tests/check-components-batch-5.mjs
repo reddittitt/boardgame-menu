@@ -171,7 +171,7 @@ const laterAdded = [
   "pharaohs-gulo-gulo",
   "pick-a-pepper"
 ,
-  "explorers-of-navoria", "ra-the-dice-game", "corps-of-discovery-duo"
+  "explorers-of-navoria", "ra-the-dice-game", "corps-of-discovery-duo", "gather-an-everdell-card-game"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 

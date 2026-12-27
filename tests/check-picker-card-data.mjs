@@ -173,7 +173,7 @@ const expansionEdits = new Set([
   "wandering-towers",
   "wingspan",
   "star-wars-villainous",
-  "explorers-of-navoria", "ra-the-dice-game",
+  "explorers-of-navoria",
   "fractured-sky",
   "kelp-shark-vs-octopus"
 ]);
@@ -851,11 +851,18 @@ const videoFill = new Set([
 ]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
 const v209Fill = new Set(["blank-slate","bohnanza","coffee-rush-winter","kelp-shark-vs-octopus","kingdomino-origins","raiders-of-scythia","rallyman-gt","tag-team-arthurs-legacy","the-two-towers-trick-taking-game","vinhos-deluxe-edition","brass-pittsburgh","my-lil-everdell","a-gest-of-robin-hood","blokus","caper-europe","fire-tower","men-nefer","money","monkey-palace","mythic-mischief","parks-second-edition","the-old-kings-crown","winnie-the-pooh-serious-detective","fractured-sky"]);
-const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "ra-the-dice-game", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
-const v208Keys = ["rulebook", "rulebookSearchable", "rulebookPublisher", "rulesStatus", "remindersText", "howToPlayVideo", "playerPoll", "bggTime", "bggRating", "bggRank", "weight", "year", "bgStatsUrl", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "setupByPlayerCount", "playerCountSetup", "firstGameSetup"];
+const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
+const v208Keys = ["rulebook", "rulebookSearchable", "rulebookPublisher", "rulesStatus", "remindersText", "howToPlayVideo", "playerPoll", "bggTime", "bggRating", "bggRank", "weight", "year", "bgStatsUrl", "endOfGame", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "setupByPlayerCount", "playerCountSetup", "firstGameSetup"];
+const v210Fill = new Set(["corps-of-discovery-duo", "ra-the-dice-game", "gather-an-everdell-card-game", "everdell-journeys"]);
+const v210Keys = ["rulebook", "rulebookSearchable", "rulesStatus", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "remindersText", "playerCountSetup", "firstGameSetup"];
 function v208Strip(row) {
   const copy = JSON.parse(JSON.stringify(row || {}));
   v208Keys.forEach((key) => delete copy[key]);
+  return copy;
+}
+function v210Strip(row) {
+  const copy = JSON.parse(JSON.stringify(row || {}));
+  v210Keys.forEach((key) => delete copy[key]);
   return copy;
 }
 for (const slug of slugs) {
@@ -1073,7 +1080,10 @@ for (const slug of slugs) {
   }
   let current = withoutMyRating(entry);
   let previous = withoutMyRating(oldEntry);
-  if (v208Fill.has(slug) || v209Fill.has(slug)) {
+  if (v210Fill.has(slug)) {
+    current = v210Strip(current);
+    previous = v210Strip(previous);
+  } else if (v208Fill.has(slug) || v209Fill.has(slug)) {
     current = v208Strip(current);
     previous = v208Strip(previous);
   }
@@ -1095,7 +1105,7 @@ for (const slug of slugs) {
   } else if (expansionEdits.has(slug)) {
     const left = contentFill.has(slug) ? stripContent(withoutExpansions(current)) : withoutExpansions(current);
     const right = contentFill.has(slug) ? stripContent(withoutExpansions(previous)) : withoutExpansions(previous);
-    if (slug === "explorers-of-navoria" || slug === "corps-of-discovery-duo" || slug === "ra-the-dice-game" || slug === "gather-an-everdell-card-game", "ra-the-dice-game" || slug === "moonrakers-titan-edition" || slug === "fractured-sky") {
+    if (slug === "explorers-of-navoria" || slug === "moonrakers-titan-edition" || slug === "fractured-sky") {
       delete left.mine;
       delete right.mine;
     }
@@ -1417,7 +1427,7 @@ for (const slug of slugs) {
       });
     }
     const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
-    if (v192Fill.has(slug)) continue;
+    if (v192Fill.has(slug) || v210Fill.has(slug)) continue;
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
 }

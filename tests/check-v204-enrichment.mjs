@@ -234,7 +234,7 @@ check("wavelength components stay absent", !components.wavelength && !previousCo
 check("santorini components stay absent", !components["santorini-pantheon-edition"] && !previousComponents["santorini-pantheon-edition"]);
 check("doomtown components stay absent", !components["doomtown-reloaded"] && !previousComponents["doomtown-reloaded"]);
 check("trains components kept", JSON.stringify(components["trains-rising-sun"]) === JSON.stringify(previousComponents["trains-rising-sun"]));
-const laterComponents = ["tac-tac-jack", "hollywood-1947", "sequoia", "ragnarocks", "fiction", "ai-space-puzzle", "catacombs-and-castles", "axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo"];
+const laterComponents = ["tac-tac-jack", "hollywood-1947", "sequoia", "ragnarocks", "fiction", "ai-space-puzzle", "catacombs-and-castles", "axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo","gather-an-everdell-card-game"];
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
   const entry = components[slug];

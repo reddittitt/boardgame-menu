@@ -234,7 +234,7 @@ check("ark components kept", JSON.stringify(components["the-ark-of-the-covenant"
 check("tetrarchia components kept", JSON.stringify(components.tetrarchia) === JSON.stringify(previousComponents.tetrarchia));
 check("bear raid components kept", JSON.stringify(components["bear-raid"]) === JSON.stringify(previousComponents["bear-raid"]));
 check("lignum components stay absent", !components.lignum && !previousComponents.lignum);
-const laterComponents = ["fiction", "ai-space-puzzle", "catacombs-and-castles", "axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo"];
+const laterComponents = ["fiction", "ai-space-puzzle", "catacombs-and-castles", "axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo","gather-an-everdell-card-game"];
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
   const entry = components[slug];

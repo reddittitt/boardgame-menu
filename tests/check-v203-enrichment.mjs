@@ -214,7 +214,7 @@ check("time stays spoiler-free", timeTexts.every((text) => !/\b(asylum|madeleine
 const componentAdded = slugs.filter((slug) => slug !== "space-alert");
 check("five new component lists", componentAdded.every((slug) => !!components[slug]));
 check("space alert components stay absent", !components["space-alert"] && !previousComponents["space-alert"]);
-const laterComponents = ["undaunted-stalingrad", "fleet-the-dice-game-second-edition", "kahuna", "wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo"];
+const laterComponents = ["undaunted-stalingrad", "fleet-the-dice-game-second-edition", "kahuna", "wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo","gather-an-everdell-card-game"];
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
   const entry = components[slug];

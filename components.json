@@ -6759,5 +6759,67 @@
         ]
       }
     ]
+  },
+  "gather-an-everdell-card-game": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/gather-an-everdell-card-game.json",
+    "page": 1,
+    "bggId": "479726",
+    "items": [
+      {
+        "count": "16",
+        "name": "Resource Production Tokens",
+        "lines": [
+          "16 Resource Production Tokens"
+        ],
+        "source": {
+          "page": 1,
+          "query": "16 Resource Production Tokens"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Rugwort Tokens",
+        "lines": [
+          "4 Rugwort Tokens"
+        ]
+      },
+      {
+        "count": "2",
+        "name": "Reference Cards",
+        "lines": [
+          "2 Reference Cards"
+        ]
+      },
+      {
+        "count": "25",
+        "name": "Critter Cards",
+        "lines": [
+          "25 Critter Cards"
+        ]
+      },
+      {
+        "count": "53",
+        "name": "Resource Cards",
+        "lines": [
+          "53 Resource Cards"
+        ]
+      },
+      {
+        "count": "23",
+        "name": "Construction Cards",
+        "lines": [
+          "23 Construction Cards"
+        ]
+      },
+      {
+        "count": "7",
+        "name": "Event Cards",
+        "lines": [
+          "7 Event Cards"
+        ]
+      }
+    ]
   }
 }

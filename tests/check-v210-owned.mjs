@@ -23,7 +23,6 @@ const indexed = [
   "everdell-journeys"
 ];
 const skipped = {
-  "gather-an-everdell-card-game components": "the components block is mixed with punchboard art and card text, so the inventory does not read cleanly",
   "gather-an-everdell-card-game firstGameSetup": "the rulebook has no distinct first-game setup",
   "gather-an-everdell-card-game playerCountSetup": "the rulebook has no distinct setup change by player count",
   "everdell-journeys components": "the contents list mixes Courage pieces with the core game and leaves some counts blank",
@@ -157,7 +156,7 @@ check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) 
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 check("cod components added", !!components["corps-of-discovery-duo"] && !previousComponents["corps-of-discovery-duo"]);
 check("ra components added", !!components["ra-the-dice-game"] && !previousComponents["ra-the-dice-game"]);
-check("gather components skipped", !components["gather-an-everdell-card-game"]);
+check("gather components added", !!components["gather-an-everdell-card-game"] && !previousComponents["gather-an-everdell-card-game"]);
 check("journeys components skipped", !components["everdell-journeys"]);
 
 for (const slug of indexed) {
@@ -179,6 +178,19 @@ check("journeys rulebook added", now.enrich["everdell-journeys"].rulebook === "h
 check("cod pages", JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/corps-of-discovery-duo.json"), "utf8")).pages.length === 20);
 check("ra pages", JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/ra-the-dice-game.json"), "utf8")).pages.length === 8);
 check("gather pages", JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/gather-an-everdell-card-game.json"), "utf8")).pages.length === 2);
+{
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/gather-an-everdell-card-game.json"), "utf8"));
+  const page1 = (book.pages.find((page) => page.page === 1) || {}).lines || [];
+  const setupAt = page1.indexOf("SETUP");
+  const overviewAt = page1.findIndex((line) => line.startsWith("As the seasons turn"));
+  const howAt = page1.indexOf("HOW TO PLAY");
+  const componentsAt = page1.indexOf("COMPONENTS");
+  check("gather overview reads before setup", overviewAt >= 0 && setupAt > overviewAt);
+  check("gather setup reads before how to play", howAt > setupAt);
+  check("gather setup line stays intact", page1.some((line) => line.includes("Shuffle the deck and deal a hand of 5 cards")));
+  check("gather components section is clean", componentsAt >= 0 && page1.slice(componentsAt, componentsAt + 8).join("|") === "COMPONENTS|16 Resource Production Tokens|4 Rugwort Tokens|2 Reference Cards|25 Critter Cards|53 Resource Cards|23 Construction Cards|7 Event Cards");
+  check("gather index drops punchboard labels", page1.every((line) => !/Punchboard|FRONT/.test(line)));
+}
 
 check("cod first player", firstPlayer["corps-of-discovery-duo"].query === "Player 2 takes the" && firstPlayer["corps-of-discovery-duo"].page === 5);
 check("ra first player", firstPlayer["ra-the-dice-game"].query === "Select a start player" && firstPlayer["ra-the-dice-game"].page === 1);
@@ -271,6 +283,12 @@ const raItems = (components["ra-the-dice-game"] && components["ra-the-dice-game"
 check("ra lists 92 cubes", raItems.some((item) => item.count === "92" && item.name === "wooden cubes"));
 check("ra rules count blank", raItems.some((item) => item.count === "" && item.name === "rules"));
 check("ra board query on page", pageBlob("ra-the-dice-game", 1).includes("1 game board"));
+const gatherItems = (components["gather-an-everdell-card-game"] && components["gather-an-everdell-card-game"].items) || [];
+check("gather lists 16 production tokens", gatherItems.some((item) => item.count === "16" && item.name === "Resource Production Tokens" && item.lines && item.lines[0] === "16 Resource Production Tokens"));
+check("gather lists 7 event cards", gatherItems.some((item) => item.count === "7" && item.name === "Event Cards" && item.lines && item.lines[0] === "7 Event Cards"));
+check("gather component lines on page", gatherItems.every((item) => (item.lines || []).every((line) => ((JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/gather-an-everdell-card-game.json"), "utf8")).pages.find((page) => page.page === 1) || {}).lines || []).includes(line))));
+check("tabletopia rules open as pdf", html.includes('u.hostname === "c.tabletopia.com" && /^\\/games\\/[^/]+\\/rules\\//.test(u.pathname || "")'));
+check("pdfTargetUrl still requires pdf suffix otherwise", html.includes('if (/\\.pdf$/i.test(u.pathname || "")) return u.href;'));
 
 for (const [name, reason] of Object.entries(skipped)) {
   check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);

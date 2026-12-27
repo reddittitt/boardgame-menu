@@ -238,7 +238,7 @@ check("avant carde components kept", JSON.stringify(components["avant-carde"]) =
 check("suspend components kept", JSON.stringify(components.suspend) === JSON.stringify(previousComponents.suspend));
 check("pizza components kept", JSON.stringify(components["psychic-pizza-deliverers-go-to-the-ghost-town"]) === JSON.stringify(previousComponents["psychic-pizza-deliverers-go-to-the-ghost-town"]));
 check("kiri components stay absent", !components["kiri-ai-the-duel"] && !previousComponents["kiri-ai-the-duel"]);
-const laterComponents = ["kraken-attack", "pyramid-poker", "smash-up-disney-edition", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo"];
+const laterComponents = ["kraken-attack", "pyramid-poker", "smash-up-disney-edition", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "explorers-of-navoria", "ra-the-dice-game","corps-of-discovery-duo","gather-an-everdell-card-game"];
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
   const entry = components[slug];

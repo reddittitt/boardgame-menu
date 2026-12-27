@@ -326828,6 +326828,7 @@
     try {
       var u = new URL(href, window.location.href);
       if (u.hostname === "bgquick-rulebooks-relay.bgquick.workers.dev") return u.href;
+      if (u.hostname === "c.tabletopia.com" && /^\/games\/[^/]+\/rules\//.test(u.pathname || "")) return u.href;
       if (/\.pdf$/i.test(u.pathname || "")) return u.href;
     } catch (e) {}
     return "";
