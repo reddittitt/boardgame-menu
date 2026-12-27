@@ -271,9 +271,9 @@ for (const slug of changedSlugs) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 182", sw.includes('var VERSION = "2026.11.21.206";'));
+check("version 182", sw.includes('var VERSION = "2026.11.21.207";'));
 check("no stale 181", !sw.includes("2026.11.21.181"));
-check("rules version 182", rules.includes("v.206 (VERSION 2026.11.21.206)"));
+check("rules version 182", rules.includes("v.207 (VERSION 2026.11.21.207)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

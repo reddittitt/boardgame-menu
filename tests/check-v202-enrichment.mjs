@@ -165,7 +165,7 @@ check("pre-existing first-player keys unchanged", Object.keys(previousFirst).eve
 check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
-const laterEnrich = ["santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby","kahuna","undaunted-stalingrad","wavelength","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kiri-ai-the-duel","avant-carde","suspend","psychic-pizza-deliverers-go-to-the-ghost-town"];
+const laterEnrich = ["santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby","kahuna","undaunted-stalingrad","wavelength","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kiri-ai-the-duel","avant-carde","suspend","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","stop-thief","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"];
 const allowed = new Set([...slugs, ...Object.keys(bggMeta), ...laterEnrich]);
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the scoped games changed", changed.every((slug) => allowed.has(slug)));
@@ -232,7 +232,7 @@ userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].firstGame
 check("legacy stays spoiler-free", legacyTexts.every((text) => !/\b(1866|gold rush|transcontinental|homestead|pony express)\b/i.test(text)));
 
 const componentAdded = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition"];
-const laterComponents = ["t-i-m-e-stories", "space-alert", "sidereal-confluence", "summoner-wars-master-set", "letters-from-whitechapel", "horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941"];
+const laterComponents = ["t-i-m-e-stories", "space-alert", "sidereal-confluence", "summoner-wars-master-set", "letters-from-whitechapel", "horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"];
 check("five new component lists", componentAdded.every((slug) => !!components[slug]));
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 check("blood rage components kept", JSON.stringify(components["blood-rage"]) === JSON.stringify(previousComponents["blood-rage"]));
@@ -297,9 +297,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 202", sw.includes('var VERSION = "2026.11.21.206";'));
+check("version 202", sw.includes('var VERSION = "2026.11.21.207";'));
 check("no stale 201", !sw.includes("2026.11.21.201"));
-check("rules version 202", rules.includes("v.206 (VERSION 2026.11.21.206)"));
+check("rules version 202", rules.includes("v.207 (VERSION 2026.11.21.207)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
