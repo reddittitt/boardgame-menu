@@ -49,7 +49,7 @@ assert(json.names.length === 912, "catalog size " + json.names.length);
 const unownedRows = Object.values(games).filter((game) => game.unowned === true);
 assert(unownedRows.length === 119, "unowned rows " + unownedRows.length);
 assert(unownedRows.every((game) => game.owners.length === 0 && game.mine !== true && game.group !== true), "unowned rows have no owner");
-assert(sw.includes('var VERSION = "2026.11.21.195"'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.196"'), "service worker version");
 assert(html.includes('data-facet="whose"'), "whose facet");
 assert(html.includes("Whose games"), "whose label");
 assert(html.includes('matchesOwners'), "owner match");
@@ -61,8 +61,6 @@ const added = [
   "60-second-city",
   "a-game-of-thrones-the-board-game-second-edition",
   "arkham-horror",
-  "axis-and-allies-1941",
-  "blood-rage",
   "brian-boru-high-king-of-ireland",
   "chaos-in-the-old-world",
   "coffee-rush",
@@ -72,18 +70,12 @@ const added = [
   "garden-guests",
   "gloomhaven",
   "gloomhaven-jaws-of-the-lion",
-  "horizons-of-spirit-island",
   "horrified-american-monsters",
   "hummingbirds",
   "inis",
-  "kahuna",
-  "letters-from-whitechapel",
   "mage-knight-board-game",
   "monopoly-deal-no-mercy",
   "pax-pamir",
-  "pax-pamir-second-edition",
-  "sidereal-confluence",
-  "space-alert",
   "star-wars-rebellion",
   "summoner-wars-master-set",
   "t-i-m-e-stories",
@@ -98,7 +90,7 @@ const added = [
   "wavelength",
   "zoo-vadis"
 ];
-assert(added.length === 39, "added list");
+assert(added.length === 31, "added list");
 for (const slug of added) {
   const game = games[slug];
   assert(!!game, "missing " + slug);

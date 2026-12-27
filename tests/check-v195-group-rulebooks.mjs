@@ -94,8 +94,7 @@ const skipped = {
   "stroganov-big-box": "Game Brewer hosts a Turukhan expansion PDF. The Stroganov base rulebook URLs return HTTP 404, so the Big Box catalog edition has no live publisher base PDF.",
   "colt-express-big-box": "Ludonaute hosts separate Colt Express base, marshal, and coach PDFs rather than one Big Box rulebook, and the base rules are 2-6 players while the catalog Big Box is 2-9.",
   "gloomhaven": "The catalog entry is the 2017 first edition. The live Cephalofair Drive file is the 2025 Gloomhaven rulebook, which is a different edition.",
-  "carcassonne-big-box-4": "This batch stops at ten games after Pyramid Arcade. Carcassonne Big Box 4 ranks below that unranked cutoff.",
-  "smash-up-10th-anniversary": "This batch stops at ten games after Pyramid Arcade. Smash Up 10th Anniversary ranks below that unranked cutoff."
+  "smash-up-10th-anniversary": "AEG did not publish a standalone Smash Up 10th Anniversary rulebook PDF. The official rules live on a wiki or HTML page rather than a direct English publisher PDF."
 };
 
 const fields = ["quickStart", "turnStructure", "endOfGame", "endGameScoring"];
@@ -212,7 +211,7 @@ for (const [slug, spec] of Object.entries(indexed)) {
 const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
 check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
 for (const slug of Object.keys(indexed)) {
-  check(slug + " added to manifest", !(previousManifest.games || []).includes(slug) && (manifest.games || []).includes(slug));
+  check(slug + " stayed in the manifest", (manifest.games || []).includes(slug));
 }
 
 for (const [slug, reason] of Object.entries(skipped)) {
@@ -222,9 +221,10 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
+const later = new Set(["carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
-check("all ten group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("v195 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
@@ -235,9 +235,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 195", sw.includes('var VERSION = "2026.11.21.195";'));
+check("version 195", sw.includes('var VERSION = "2026.11.21.196";'));
 check("no stale 194", !sw.includes("2026.11.21.194"));
-check("rules version 195", rules.includes("v.195 (VERSION 2026.11.21.195)"));
+check("rules version 195", rules.includes("v.196 (VERSION 2026.11.21.196)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
