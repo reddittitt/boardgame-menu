@@ -1,0 +1,308 @@
+/* v.202: rulebook-sourced enrichment for six group games, plus missing
+   BoardGameGeek rating and rank for seventeen catalog games. New lines
+   are checked against the cited page and against the whole rulebook so
+   that no run of more than 8 words is copied, with hyphen-split and
+   hyphen-joined sequences. Curly apostrophes are normalized first.
+   node tests/check-v202-enrichment.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "twilight-imperium-fourth-edition",
+  "star-wars-rebellion",
+  "twilight-struggle",
+  "ticket-to-ride-legacy-legends-of-the-west",
+  "pax-pamir-second-edition",
+  "blood-rage"
+];
+
+const bggMeta = {
+  "axis-and-allies-1941": { bggRating: 6.4, bggRank: 5526 },
+  "blood-rage": { bggRating: 7.89, bggRank: 70 },
+  "horizons-of-spirit-island": { bggRating: 8.11, bggRank: 457 },
+  "kahuna": { bggRating: 6.61, bggRank: 1675 },
+  "letters-from-whitechapel": { bggRating: 7.33, bggRank: 455 },
+  "pax-pamir-second-edition": { bggRating: 8.11, bggRank: 56 },
+  "sidereal-confluence": { bggRating: 7.75, bggRank: 401 },
+  "space-alert": { bggRating: 7.37, bggRank: 398 },
+  "star-wars-rebellion": { bggRating: 8.42, bggRank: 10 },
+  "summoner-wars-master-set": { bggRating: 7.47, bggRank: 425 },
+  "t-i-m-e-stories": { bggRating: 7.33, bggRank: 375 },
+  "the-uzzle": { bggRating: 5.64, bggRank: 23492 },
+  "ticket-to-ride-legacy-legends-of-the-west": { bggRating: 8.59, bggRank: 45 },
+  "twilight-imperium-fourth-edition": { bggRating: 8.55, bggRank: 7 },
+  "twilight-struggle": { bggRating: 8.22, bggRank: 17 },
+  "undaunted-stalingrad": { bggRating: 8.51, bggRank: 672 },
+  "wavelength": { bggRating: 7.18, bggRank: 550 }
+};
+
+const skipped = {
+  "twilight-imperium-fourth-edition first-player": "first-player.json already has a sourced twilight-imperium rule",
+  "twilight-imperium-fourth-edition startingResources": "startingResources was already filled from the rulebook",
+  "star-wars-rebellion first-player": "first-player.json already has a sourced rebellion rule",
+  "star-wars-rebellion startingResources": "startingResources was already filled from the rulebook",
+  "twilight-struggle first-player": "first-player.json already has a sourced twilight-struggle rule",
+  "twilight-struggle startingResources": "startingResources was already filled from the rulebook",
+  "twilight-struggle player-count setup": "the rulebook is a two-player game and does not vary setup by player count",
+  "twilight-struggle firstGameSetup": "the rulebook has no distinct first-game setup",
+  "ticket-to-ride-legacy-legends-of-the-west first-player": "first-player.json already has a sourced legends-of-the-west rule",
+  "ticket-to-ride-legacy-legends-of-the-west startingResources": "startingResources was already filled from the rulebook",
+  "pax-pamir-second-edition first-player": "first-player.json already has a sourced pax-pamir rule",
+  "pax-pamir-second-edition startingResources": "startingResources was already filled from the rulebook",
+  "pax-pamir-second-edition firstGameSetup": "the rulebook has no distinct first-game setup",
+  "blood-rage first-player": "first-player.json already has a sourced blood-rage rule",
+  "blood-rage startingResources": "startingResources was already filled from the rulebook",
+  "blood-rage components": "components.json already has a blood-rage checklist"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source && typeof value.source === "object" && value.source.query) out.push(value);
+    Object.keys(value).forEach((key) => {
+      if (key !== "source") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "players" || key === "origin" || key === "label" || key === "lines" || key === "count" || key === "bggId") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("six target games", slugs.length === 6);
+check("seventeen bgg games", Object.keys(bggMeta).length === 17);
+check("lairs is not a target", !slugs.includes("lairs"));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+
+const allowed = new Set([...slugs, ...Object.keys(bggMeta)]);
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the scoped games changed", changed.every((slug) => allowed.has(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("every bgg game changed", Object.keys(bggMeta).every((slug) => changed.includes(slug)));
+
+const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank"];
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  check(slug + " teachingScript added", !!(game.teachingScript && Array.isArray(game.teachingScript.bullets) && game.teachingScript.bullets.length >= 5));
+  check(slug + " commonMistakes added", Array.isArray(game.commonMistakes) && game.commonMistakes.length > 0);
+  check(slug + " rulesGlossary added", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0);
+  check(slug + " startingResources kept", JSON.stringify(game.startingResources) === JSON.stringify(before.startingResources));
+  for (const key of Object.keys(before)) {
+    if (addedFields.includes(key)) continue;
+    check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+  const texts = [];
+  const sourced = [];
+  addedFields.forEach((field) => {
+    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    userFacingText(game[field], texts);
+    walkSourced(game[field], sourced);
+  });
+  check(slug + " new text paraphrases", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+check("ti player-count setup added", !!(now.enrich["twilight-imperium-fourth-edition"].setupByPlayerCount && now.enrich["twilight-imperium-fourth-edition"].setupByPlayerCount["5"]));
+check("ti first-game setup added", !!(now.enrich["twilight-imperium-fourth-edition"].firstGameSetup));
+check("rebellion player-count setup added", !!(now.enrich["star-wars-rebellion"].setupByPlayerCount && now.enrich["star-wars-rebellion"].setupByPlayerCount["3"]));
+check("rebellion first-game setup added", !!(now.enrich["star-wars-rebellion"].firstGameSetup));
+check("struggle has no player-count setup", !now.enrich["twilight-struggle"].setupByPlayerCount && !now.enrich["twilight-struggle"].playerCountSetup);
+check("struggle has no first-game setup", !now.enrich["twilight-struggle"].firstGameSetup);
+check("legacy player-count setup added", !!(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].setupByPlayerCount && now.enrich["ticket-to-ride-legacy-legends-of-the-west"].setupByPlayerCount["2"]));
+check("legacy first-game setup added", !!(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].firstGameSetup));
+check("pax player-count setup added", !!(now.enrich["pax-pamir-second-edition"].setupByPlayerCount && now.enrich["pax-pamir-second-edition"].setupByPlayerCount["1"]));
+check("pax has no first-game setup", !now.enrich["pax-pamir-second-edition"].firstGameSetup);
+check("blood rage player-count setup added", !!(now.enrich["blood-rage"].setupByPlayerCount && now.enrich["blood-rage"].setupByPlayerCount["2"]));
+check("blood rage first-game setup added", !!(now.enrich["blood-rage"].firstGameSetup));
+
+const legacyTexts = [];
+userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].teachingScript, legacyTexts);
+userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].commonMistakes, legacyTexts);
+userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].rulesGlossary, legacyTexts);
+userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].setupByPlayerCount, legacyTexts);
+userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].firstGameSetup, legacyTexts);
+check("legacy stays spoiler-free", legacyTexts.every((text) => !/\b(1866|gold rush|transcontinental|homestead|pony express)\b/i.test(text)));
+
+const componentAdded = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition"];
+check("five new component lists", componentAdded.every((slug) => components[slug] && !previousComponents[slug]));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+check("blood rage components kept", JSON.stringify(components["blood-rage"]) === JSON.stringify(previousComponents["blood-rage"]));
+for (const slug of componentAdded) {
+  const entry = components[slug];
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  (entry.items || []).forEach((item, index) => {
+    check(slug + " item " + index + " name", !!(item && item.name));
+    check(slug + " item " + index + " paraphrases", paraphrases(slug, item.name));
+    const itemPage = item && item.source && Number.isInteger(item.source.page) ? item.source.page : entry.page;
+    const itemCited = new Set((((book.pages || []).find((row) => row.page === itemPage) || {}).lines) || []);
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", itemCited.has(line) || cited.has(line)));
+    if (item && item.source && item.source.query) {
+      check(slug + " item " + index + " query on page " + item.source.page, pageBlob(slug, item.source.page).includes(String(item.source.query).toLowerCase()));
+    }
+  });
+}
+
+const tiItems = (components["twilight-imperium-fourth-edition"] && components["twilight-imperium-fourth-edition"].items) || [];
+check("ti lists 354 plastic units", tiItems.some((item) => item.count === "354" && item.source && item.source.query === "354 Plastic Units"));
+const legacyItems = (components["ticket-to-ride-legacy-legends-of-the-west"] && components["ticket-to-ride-legacy-legends-of-the-west"].items) || [];
+check("legacy lists 280 plastic trains", legacyItems.some((item) => item.count === "280" && item.source && item.source.query === "plastic trains"));
+const paxItems = (components["pax-pamir-second-edition"] && components["pax-pamir-second-edition"].items) || [];
+check("pax lists 142 cards", paxItems.some((item) => item.count === "142" && item.source && item.source.page === 3));
+
+for (const [slug, meta] of Object.entries(bggMeta)) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog for bgg", !!game);
+  if (!game) continue;
+  check(slug + " rating added", game.bggRating === meta.bggRating);
+  check(slug + " rank added", game.bggRank === meta.bggRank);
+  check(slug + " rating was absent", before.bggRating === undefined);
+  check(slug + " rank was absent", before.bggRank === undefined);
+  for (const key of Object.keys(before)) {
+    if (slugs.includes(slug) && addedFields.includes(key)) continue;
+    if (key === "bggRating" || key === "bggRank") continue;
+    if (slugs.includes(slug)) continue;
+    check(slug + " bgg-only kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+}
+
+for (const [name, reason] of Object.entries(skipped)) {
+  check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 202", sw.includes('var VERSION = "2026.11.21.202";'));
+check("no stale 201", !sw.includes("2026.11.21.201"));
+check("rules version 202", rules.includes("v.202 (VERSION 2026.11.21.202)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v202 enrichment ok (" + slugs.length + " games)");
