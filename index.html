@@ -6072,7 +6072,8 @@
   </div>
 </dialog>
 
-<script id="games-json" type="application/json">{
+<script id="games-json" type="application/json">
+{
   "names": [
     "20 Strong",
     "7 Wonders",
@@ -153460,11 +153461,82 @@
       "bggRating": 5,
       "bggRank": 31627,
       "group": true,
-      "rulesStatus": "pending",
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=MOW9k_C4vFU",
         "title": "How to Play Checkers",
         "channel": "wikiHow"
+      },
+      "rulebook": "https://www.hasbro.com/common/instruct/Checkers.PDF",
+      "rulebookPublisher": "https://www.hasbro.com/common/instruct/Checkers.PDF",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Seat the board so each player has a dark corner on the left, then place twelve men on the dark squares of the first three rows.",
+            "source": {
+              "page": 1,
+              "query": "dark corner space at his left"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "A turn is one simple diagonal step forward onto a free dark square, or a jump.",
+            "source": {
+              "page": 2,
+              "query": "only to a square diagonally in front of him"
+            }
+          },
+          {
+            "text": "If an adjacent foe has an empty square beyond, you must jump and remove that piece. Extra jumps in the same turn are allowed.",
+            "source": {
+              "page": 2,
+              "query": "MUST do so"
+            }
+          },
+          {
+            "text": "A man that reaches the far row becomes a King and may then move or jump backward as well as forward.",
+            "source": {
+              "page": 2,
+              "query": "Kings can move and jump diagonally either forward or backward"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "Play ends when one side has no men left or cannot move. If neither can finish the other, the game is a draw.",
+            "source": {
+              "page": 1,
+              "query": "game becomes a"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Capture every opposing man, or leave the opponent with no legal move.",
+            "source": {
+              "page": 1,
+              "query": "capture all of the opponent"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "Each side starts with twelve men. The two center rows begin empty.",
+            "source": {
+              "page": 1,
+              "query": "twelve light colored men"
+            }
+          }
+        ]
       }
     },
     "clack": {
@@ -155325,11 +155397,110 @@
       "bggRating": 5.5,
       "bggRank": 27554,
       "group": true,
-      "rulesStatus": "pending",
       "howToPlayVideo": {
         "url": "https://www.youtube.com/watch?v=4lqFzFKHcJc",
         "title": "How to play Clue Junior Broken Toy setup board game AmassGames #tabletop #hasbro #kids #cluedo",
         "channel": "AmassGames"
+      },
+      "rulebook": "https://instructions.hasbro.com/api/download/C1293_en-us_Clue-Junior-Game-instructions.pdf",
+      "rulebookPublisher": "https://instructions.hasbro.com/api/download/C1293_en-us_Clue-Junior-Game-instructions.pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Hide one yellow base and one white base facedown in the center. Those pieces set the time and the broken toy, and the pawn holding the toy chest completes the solution.",
+            "source": {
+              "page": 1,
+              "query": "This is the time the toy was broken"
+            }
+          },
+          {
+            "text": "Put furniture on the remaining yellow bases in their rooms, then give each character a white base, including the toy chest.",
+            "source": {
+              "page": 1,
+              "query": "The character pawn with the toy"
+            }
+          },
+          {
+            "text": "Place every pawn on its start space, even with fewer than six players, then deal notepads.",
+            "source": {
+              "page": 1,
+              "query": "matching start spaces"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "Roll the die. Yellow peeks under any furniture, white peeks under any character, and a number moves up to that many footprints.",
+            "source": {
+              "page": 1,
+              "query": "Secretly peek under any furniture token"
+            }
+          },
+          {
+            "text": "You cannot land on another pawn or finish on the space where you started.",
+            "source": {
+              "page": 1,
+              "query": "You cannot land on other character pawns"
+            }
+          },
+          {
+            "text": "A yellow footprint lets you peek at that room's furniture; a white footprint lets you peek at any character; black gives nothing.",
+            "source": {
+              "page": 1,
+              "query": "Black footprint"
+            }
+          },
+          {
+            "text": "After looking, cross off what you saw. The toy chest marks the guilty character, but you still need the broken toy.",
+            "source": {
+              "page": 1,
+              "query": "Whoever has the"
+            }
+          },
+          {
+            "text": "On your turn you may accuse a character, toy, and time. Check the hidden pieces. A full match wins; a miss eliminates you.",
+            "source": {
+              "page": 1,
+              "query": "Make an accusation"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "Play continues until someone names all three solution parts correctly, or only one player remains.",
+            "source": {
+              "page": 1,
+              "query": "only one player is left"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "The first correct accusation wins. There is no point total.",
+            "source": {
+              "page": 1,
+              "query": "solved the mystery and won the game"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "Each player starts with a character pawn, a notepad, and the shared board of furniture and hidden bases.",
+            "source": {
+              "page": 1,
+              "query": "detective notepad"
+            }
+          }
+        ]
       }
     },
     "clue-master-detective": {
@@ -166945,7 +167116,127 @@
       "bggRating": 6.2,
       "bggRank": 15281,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://funko.com/on/demandware.static/-/Sites-funko-master-catalog/default/dwf928dfa6/images/Games%20PDFs/57141_MBS_Instructions.pdf",
+      "rulebookPublisher": "https://funko.com/on/demandware.static/-/Sites-funko-master-catalog/default/dwf928dfa6/images/Games%20PDFs/57141_MBS_Instructions.pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Assemble the board, stand the Giant on the castle floor facing the Lock Box, and sort Food by shape with plate sides up.",
+            "source": {
+              "page": 3,
+              "query": "Insert the Giant into his base"
+            }
+          },
+          {
+            "text": "Put the Keys in a pile, leave Courage tokens aside for a first game, and place the Golden Harp on the Lock Box mat.",
+            "source": {
+              "page": 3,
+              "query": "set aside the heart-shaped Courage tokens"
+            }
+          },
+          {
+            "text": "Each player takes a character mat and figure, starting in Happy Valley.",
+            "source": {
+              "page": 3,
+              "query": "places the matching mat"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "Spin. A plate locks a matching Food in the Lock Box and you spin again. A Giant result moves him to the nearest table edge of that color. Sneak leaves him still.",
+            "source": {
+              "page": 4,
+              "query": "If you spin a plate"
+            }
+          },
+          {
+            "text": "Move up to the spun number. You may pass other characters but not the turkey, and you may not stop in front of the Giant unless you spun Sneak.",
+            "source": {
+              "page": 4,
+              "query": "Move up to the number of spaces you spun"
+            }
+          },
+          {
+            "text": "If you stop on Food or a Key, take that token. You may carry three items and only one Key.",
+            "source": {
+              "page": 4,
+              "query": "You may only"
+            }
+          },
+          {
+            "text": "If the Giant stops in front of a character, he locks the Harp if that character holds it; otherwise he may lock one Food from a Food space.",
+            "source": {
+              "page": 5,
+              "query": "he may only lock up one item"
+            }
+          },
+          {
+            "text": "With a Key, stop on the Lock Box to return the Key and take the Harp or one Food.",
+            "source": {
+              "page": 5,
+              "query": "when you have a Key"
+            }
+          },
+          {
+            "text": "Sliding down to Happy Valley drops Food onto matching house spots or a Wild spot. The Harp stays by the castle.",
+            "source": {
+              "page": 5,
+              "query": "drop"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "The players win once every house is fed and every character plus the Harp is back in Happy Valley.",
+            "source": {
+              "page": 3,
+              "query": "all four houses are fed"
+            }
+          },
+          {
+            "text": "If all eight Lock Box spots fill, the Giant wins and the players lose.",
+            "source": {
+              "page": 3,
+              "query": "all eight spots"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "There are no points. The table either rescues the food and Harp or loses to a full Lock Box.",
+            "source": {
+              "page": 3,
+              "query": "Giant wins and the players lose"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "The box includes the Harp, four figures and mats, the Giant, Lock Box mat, boards, spinner, and 44 tokens.",
+            "source": {
+              "page": 1,
+              "query": "44 Tokens"
+            }
+          },
+          {
+            "text": "Courage tokens stay out of the first game. From the second game, place one on each Happy Valley house.",
+            "source": {
+              "page": 5,
+              "query": "For your second game"
+            }
+          }
+        ]
+      }
     },
     "distilled": {
       "playerCountSetup": {
@@ -206814,7 +207105,78 @@
       "bggRating": 4.8,
       "bggRank": 31569,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://www.hasbro.com/common/instruct/Memory.PDF",
+      "rulebookPublisher": "https://www.hasbro.com/common/instruct/Memory.PDF",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Punch the 72 picture cards, mix them face down, and lay a 9-by-8 grid. Beginners may use 18 pairs in a 6-by-6 grid.",
+            "source": {
+              "page": 1,
+              "query": "Form 9 rows of cards across and 8 rows down"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "Turn two cards fully face up so everyone can see them.",
+            "source": {
+              "page": 1,
+              "query": "turning any two cards picture-side-up"
+            }
+          },
+          {
+            "text": "A matching pair is kept, and that player turns again until a miss.",
+            "source": {
+              "page": 1,
+              "query": "takes another turn"
+            }
+          },
+          {
+            "text": "A miss turns both cards face down in the same places, and play passes left.",
+            "source": {
+              "page": 1,
+              "query": "picture-side-down again, in the same place"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "The game ends when every pair has been found and removed.",
+            "source": {
+              "page": 1,
+              "query": "all cards have been matched"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Count each player's pairs. The largest collection wins.",
+            "source": {
+              "page": 1,
+              "query": "most pairs of matching cards wins"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "The set is 72 picture cards and a storage tray. No player starts with cards in hand.",
+            "source": {
+              "page": 1,
+              "query": "72 picture cards"
+            }
+          }
+        ]
+      }
     },
     "menara": {
       "commonMistakes": [
@@ -214621,7 +214983,120 @@
       "weight": 3.23,
       "bggRating": 8.2,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/NW_OperationsManual_2021-05-03_WEB.pdf?v=1747682563",
+      "rulebookPublisher": "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/NW_OperationsManual_2021-05-03_WEB.pdf?v=1747682563",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Choose Captain Nemo's Motive during setup. That choice shapes scoring and how long the voyage can last.",
+            "source": {
+              "page": 2,
+              "query": "what will Captain"
+            }
+          },
+          {
+            "text": "If you are unsure about a difficulty setting, use Officer, the middle level.",
+            "source": {
+              "page": 2,
+              "query": "default Difficulty: OFFICER"
+            }
+          },
+          {
+            "text": "Full setup steps live in the Between Voyages Guide; this operations manual covers turn-by-turn play.",
+            "source": {
+              "page": 2,
+              "query": "core rules book for"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "Each turn runs Event, then usually Placement, then Action, until a defeat or the Finalé.",
+            "source": {
+              "page": 9,
+              "query": "Event Phase"
+            }
+          },
+          {
+            "text": "Reveal the top Draw Pile card and resolve its Event, TEST, or other text. KEEP cards wait in your Tableau.",
+            "source": {
+              "page": 9,
+              "query": "Place KEEP cards in your Tableau"
+            }
+          },
+          {
+            "text": "A TEST asks you to roll two dice and meet or beat the listed value, after applying modifiers.",
+            "source": {
+              "page": 2,
+              "query": "roll two six-sided dice"
+            }
+          },
+          {
+            "text": "Placement dice choose Oceans for new ships. Doubles on the two white dice cause a Lull Turn. Those white dice also set Action Points by their difference.",
+            "source": {
+              "page": 9,
+              "query": "Differential Roll result"
+            }
+          },
+          {
+            "text": "Spend Action Points to move, attack, and otherwise pursue the Motive.",
+            "source": {
+              "page": 9,
+              "query": "spend your Action Points to Move, Attack"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "The voyage ends at once if Nemo, Crew, or Hull is exhausted, Notoriety hits the Motive's Pariah box, Nadeen is lost, every Ocean is full when a Warship must be placed, or the Finalé is resolved.",
+            "source": {
+              "page": 32,
+              "query": "The game ends immediately when any of the following occurs"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "If the Finalé does not itself cause a defeat, score Victory Points shaped by the Motive. Defeat ends the game with no score.",
+            "source": {
+              "page": 32,
+              "query": "then the game is scored"
+            }
+          },
+          {
+            "text": "Sunk warships and non-warships, adventures, treasure, uprisings, science, wonders, and characters all feed the final total.",
+            "source": {
+              "page": 8,
+              "query": "Warship Sunk VPs"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "You command three Ship Resources: Captain Nemo, the Crew, and the Hull. Exerting them grants die modifiers, but emptying a track is defeat.",
+            "source": {
+              "page": 8,
+              "query": "three Ship Resources"
+            }
+          },
+          {
+            "text": "Notoriety starts as a track you do not want to climb. Rising infamy can end the mission.",
+            "source": {
+              "page": 7,
+              "query": "Notoriety track"
+            }
+          }
+        ]
+      }
     },
     "nevsky-teutons-and-rus-in-collision-1240-1242": {
       "commonMistakes": [
@@ -225909,7 +226384,99 @@
       "weight": 2.31,
       "bggRating": 7.8,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://www.looneylabs.com/sites/default/files/literature/Pyramids_Instruction_Guide.pdf",
+      "rulebookPublisher": "https://www.looneylabs.com/sites/default/files/literature/Pyramids_Instruction_Guide.pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Pick a game from the arcade cards or the contents. The book suggests Ice Dice first, then Hijinks, Pharaoh, or Color Wheel by group size.",
+            "source": {
+              "page": 4,
+              "query": "try Ice Dice"
+            }
+          },
+          {
+            "text": "Learn the naming: a Trio is one small, medium, and large pyramid. Trees and Nests are stacked or nested Trios.",
+            "source": {
+              "page": 5,
+              "query": "called a Trio"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "Each game in the box has its own turn rules. Simultaneous play is optional and uses a turn token for each game space.",
+            "source": {
+              "page": 9,
+              "query": "Turn Token"
+            }
+          },
+          {
+            "text": "Most games have no first-player rule. Two players can flip the turn token; larger groups can roll the color die.",
+            "source": {
+              "page": 9,
+              "query": "roll the color die to see who goes first"
+            }
+          },
+          {
+            "text": "In Ice Dice, roll the dice, take the matching pyramid from the Bank onto the Counter, and stop before a repeated color busts the Counter.",
+            "source": {
+              "page": 28,
+              "query": "press-your-luck game"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "Ice Dice ends when a player holds three single-color Trios. Other arcade games use the win condition printed for that game.",
+            "source": {
+              "page": 28,
+              "query": "Collect three single-color Trios"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Ice Dice is won by the first player to assemble three monochrome Trios. Extra pieces do not matter.",
+            "source": {
+              "page": 29,
+              "query": "three monochrome Trios to win"
+            }
+          },
+          {
+            "text": "Some games keep score with pyramids as tokens. Follow the scoring line for the chosen game.",
+            "source": {
+              "page": 11,
+              "query": "score-keeping tokens"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "The box holds 90 pyramids in ten colors, nine dice, boards, three card decks, a turn token, and a bag.",
+            "source": {
+              "page": 4,
+              "query": "90 Pyramids"
+            }
+          },
+          {
+            "text": "Ice Dice starts with every piece in the Bank and an empty Counter.",
+            "source": {
+              "page": 28,
+              "query": "all the pieces begin"
+            }
+          }
+        ]
+      }
     },
     "pyramid-poker": {
       "bggTime": {
@@ -234176,7 +234743,106 @@
       "weight": 3.06,
       "bggRating": 8.2,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://drive.google.com/uc?export=download&id=11XzaV_gCLn1mPTkuNBr5_XmDaFfdytIi",
+      "rulebookPublisher": "https://drive.google.com/uc?export=download&id=11XzaV_gCLn1mPTkuNBr5_XmDaFfdytIi",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Use the board side that matches the player count, place the Queen's Favor, and build the employee deck from Level VI up to Level I.",
+            "source": {
+              "page": 4,
+              "query": "SETUP BASE GAME"
+            }
+          },
+          {
+            "text": "Fill the resource and garment bags, then give each player a board, rack, five start employees, trademarks, a prestige counter on 0, 15 Livre, one Lace, and one Thread.",
+            "source": {
+              "page": 4,
+              "query": "15 Livre"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "A round has four phases: prepare, select three employees, take actions, then collect income. The game lasts seven rounds.",
+            "source": {
+              "page": 6,
+              "query": "Rococo is played over 7"
+            }
+          },
+          {
+            "text": "From round two, the previous Queen's Favor holder becomes start player. Refill employees, resources, and garment designs.",
+            "source": {
+              "page": 6,
+              "query": "Gold Thimble Start Player token"
+            }
+          },
+          {
+            "text": "On your turn play one employee, take one main action that employee is allowed to do, then optionally use that card's bonus.",
+            "source": {
+              "page": 7,
+              "query": "each player in turn must play"
+            }
+          },
+          {
+            "text": "Masters may take any main action. Journeymen cannot hire. Apprentices also cannot claim the Queen's Favor or tailor.",
+            "source": {
+              "page": 7,
+              "query": "can perform any one of"
+            }
+          },
+          {
+            "text": "Tailoring spends Livre and matching resources. Then rent the garment into a hall, or sell it for the printed Livre.",
+            "source": {
+              "page": 8,
+              "query": "Rent the Garment to a guest"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "The game ends after income in the seventh round, when the employee deck is empty, then final scoring begins.",
+            "source": {
+              "page": 11,
+              "query": "Collect Income phase of the 7th Round"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Convert leftover Livre at 1 prestige per 10 Livre, score employee crowns, Queen's Favor, hall majorities, decorations, and fireworks, then compare totals.",
+            "source": {
+              "page": 11,
+              "query": "Gain 1 Prestige Point for every 10 Livre"
+            }
+          },
+          {
+            "text": "Most prestige wins. A tie goes to the tied player with the most remaining Livre.",
+            "source": {
+              "page": 11,
+              "query": "most Prestige Points after the final scoring"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "Each player begins with 15 Livre, one Lace, one Thread, five start employees, and a prestige marker on zero.",
+            "source": {
+              "page": 4,
+              "query": "1 Lace token"
+            }
+          }
+        ]
+      }
     },
     "roll-for-the-galaxy": {
       "teachingScript": {
@@ -255906,7 +256572,99 @@
       "weight": 2.21,
       "bggRating": 7.9,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://www.nauvoogames.com/rules/Stockpile_Epic_Rules.pdf",
+      "rulebookPublisher": "https://www.nauvoogames.com/rules/Stockpile_Epic_Rules.pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Give each player a bidding meeple, a board, and $20,000. Set the turn marker for the player count and put tickers on the starting circles.",
+            "source": {
+              "page": 4,
+              "query": "$20,000 in Currency Cards"
+            }
+          },
+          {
+            "text": "Deal one random stock to each portfolio, shuffle the market, and give the first-player token to whoever paid the most for their last meal.",
+            "source": {
+              "page": 4,
+              "query": "paid the"
+            }
+          },
+          {
+            "text": "For a base-game forecast set, keep only +4, +2, +1, $$, -2, and -3. Epic modules add the extra cards.",
+            "source": {
+              "page": 4,
+              "query": "When playing the base game"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "A round has information, supply, demand, action, selling, and movement. Pass the first-player token left after each round.",
+            "source": {
+              "page": 5,
+              "query": "six phases"
+            }
+          },
+          {
+            "text": "Deal each player a hidden company and forecast, reveal one public pair, and leave any extras face down.",
+            "source": {
+              "page": 5,
+              "query": "Company Card and a Forecast Card"
+            }
+          },
+          {
+            "text": "Start each stockpile with one face-up market card. Each player then adds two cards, one face up and one face down.",
+            "source": {
+              "page": 5,
+              "query": "placed face-up and one card is placed face-down"
+            }
+          },
+          {
+            "text": "Bid on stockpiles in turn order. An outbid player re-bids later. Pay the winning bid and any trading fee, then keep stocks hidden.",
+            "source": {
+              "page": 6,
+              "query": "Bidding continues until all Bidding Tracks"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "After the last calendar round, finish movement, then resolve the game end.",
+            "source": {
+              "page": 16,
+              "query": "the game is over"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Pay majority-shareholder bonuses, sell remaining stock, settle expansion bonuses and fees, then total cash. Most money wins.",
+            "source": {
+              "page": 16,
+              "query": "Player with the most"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "Each investor starts with $20,000 in three $5K and five $1K bills, plus one starting stock.",
+            "source": {
+              "page": 4,
+              "query": "three $5K and five"
+            }
+          }
+        ]
+      }
     },
     "stop-thief": {
       "bggTime": {
@@ -257155,7 +257913,6 @@
       "weight": 2.76,
       "bggRating": 8,
       "group": true,
-      "rulesStatus": "pending",
       "expansions": [
         {
           "name": "Suburbia: Collector's Edition – Man vs. Meeple Studios",
@@ -257181,7 +257938,93 @@
           "bggId": "277303",
           "rulesStatus": "pending"
         }
-      ]
+      ],
+      "rulebook": "https://beziergames.com/cdn/shop/files/SUCE_Online_Rules_d4b35ba2-2c69-42e6-a16c-2296dbfb9cf8.pdf",
+      "rulebookPublisher": "https://beziergames.com/cdn/shop/files/SUCE_Online_Rules_d4b35ba2-2c69-42e6-a16c-2296dbfb9cf8.pdf",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Choose a start player at random. Each player takes $15, two facedown goals, a borough board, three investment markers, and matching wooden pieces.",
+            "source": {
+              "page": 3,
+              "query": "gather $15 in coins"
+            }
+          },
+          {
+            "text": "Set income to 0 and reputation to 1, then place Suburbs, Community Park, and Heavy Factory as shown.",
+            "source": {
+              "page": 3,
+              "query": "0 Income space"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "On your turn, place one building or investment marker, collect or pay income, adjust population from reputation, then refill the market.",
+            "source": {
+              "page": 4,
+              "query": "perform the following four actions in order"
+            }
+          },
+          {
+            "text": "Buying from the market costs the market fee plus the tile cost. You must be able to pay before placing the tile.",
+            "source": {
+              "page": 4,
+              "query": "Take a Tile from the Real Estate Market"
+            }
+          },
+          {
+            "text": "A basic tile from the supply still requires discarding a market tile afterward.",
+            "source": {
+              "page": 4,
+              "query": "Take a Basic Tile"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "When the One More Round tile appears, finish the current round, then play one last full round so everyone has the same number of turns.",
+            "source": {
+              "page": 5,
+              "query": "One More Round tile is flipped over"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "Score goals first, then convert leftover money at 1 population per $5. Highest population wins.",
+            "source": {
+              "page": 5,
+              "query": "highest Population on the Population board wins"
+            }
+          },
+          {
+            "text": "Ties go to reputation, then income, then leftover cash. A further tie is settled with another game.",
+            "source": {
+              "page": 5,
+              "query": "highest Reputation among tied players"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "Each player starts with $15, two private goals, three investment markers, income 0, and reputation 1.",
+            "source": {
+              "page": 3,
+              "query": "three Investment"
+            }
+          }
+        ]
+      }
     },
     "super-kawaii-pets": {
       "playerCountSetup": {
@@ -281538,7 +282381,113 @@
       "bggRating": 6,
       "bggRank": 14874,
       "group": true,
-      "rulesStatus": "pending"
+      "rulebook": "https://firesidegames.com/cdn/shop/files/Ultimatch-Rules-WEB_Rulebook.pdf?v=3334753947048918647",
+      "rulebookPublisher": "https://firesidegames.com/cdn/shop/files/Ultimatch-Rules-WEB_Rulebook.pdf?v=3334753947048918647",
+      "rulebookSearchable": true,
+      "quickStart": {
+        "bullets": [
+          {
+            "text": "Build a pyramid whose row count depends on the table: five rows for one to three players, six rows for four or five.",
+            "source": {
+              "page": 1,
+              "query": "1 to 3 players: 5 rows"
+            }
+          },
+          {
+            "text": "Deal the listed hand size, put the rest of the deck face down, then have each player add one card to the shared alta-hand.",
+            "source": {
+              "page": 1,
+              "query": "Have each player donate a card"
+            }
+          },
+          {
+            "text": "In a two- or three-player game, also add one card from the draw pile to that shared hand.",
+            "source": {
+              "page": 1,
+              "query": "2- or 3-player game"
+            }
+          }
+        ]
+      },
+      "turnStructure": {
+        "bullets": [
+          {
+            "text": "On a turn, offer a silent trade, try to match one face-up pyramid card, clear the matched cards, flip newly uncovered cards, then take any Ultimatch reward.",
+            "source": {
+              "page": 1,
+              "query": "follow this order of play"
+            }
+          },
+          {
+            "text": "A match uses one card of the same number or color, or two cards whose numbers add or subtract to the target, or whose primary colors mix to that secondary color.",
+            "source": {
+              "page": 1,
+              "query": "There are many ways to make a match"
+            }
+          },
+          {
+            "text": "You must match if you can. Passing is allowed only when every remaining match would use solely the shared hand, or when no match exists.",
+            "source": {
+              "page": 2,
+              "query": "You must make a match on your turn if you can"
+            }
+          },
+          {
+            "text": "Matching both color and number is an Ultimatch: draw two cards, keep one, and add the other to the shared hand.",
+            "source": {
+              "page": 2,
+              "query": "made an Ultimatch"
+            }
+          }
+        ]
+      },
+      "endOfGame": {
+        "bullets": [
+          {
+            "text": "The group wins when the last pyramid card is matched.",
+            "source": {
+              "page": 2,
+              "query": "last card in the pyramid"
+            }
+          },
+          {
+            "text": "If every player passes in immediate succession, the group loses.",
+            "source": {
+              "page": 2,
+              "query": "all the players pass immediately"
+            }
+          }
+        ]
+      },
+      "endGameScoring": {
+        "bullets": [
+          {
+            "text": "This is a cooperative win or loss. Clearing the pyramid is the win; a full round of passes is the loss.",
+            "source": {
+              "page": 2,
+              "query": "game ends in a win"
+            }
+          }
+        ]
+      },
+      "startingResources": {
+        "bullets": [
+          {
+            "text": "The deck is 48 unique cards: eight numbers in each of six colors. Each player also has a player aid.",
+            "source": {
+              "page": 1,
+              "query": "48 cards"
+            }
+          },
+          {
+            "text": "Hands start at 13 cards solo, 6 with two players, 4 with three, 5 with four, and 4 with five.",
+            "source": {
+              "page": 1,
+              "query": "1 player: 13 cards"
+            }
+          }
+        ]
+      }
     },
     "unlock-mystery-adventures-the-house-on-the-hill": {
       "bggTime": {
@@ -299326,7 +300275,8 @@
       "Cody"
     ]
   }
-}</script>
+}
+</script>
 
 <script src="./preordered.js"></script>
 <script src="./game-day-votes.js"></script>

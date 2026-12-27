@@ -107,8 +107,6 @@ const skipped = {
   "taj": "Perplext and BoardGameGeek host Taj rules copies. No live publisher-hosted English PDF was found.",
   "meow": "Cranio Creations does not currently host a live English Meow rulebook PDF. Tesera copies are not publisher-hosted.",
   "the-peach-festival": "Thundergryph does not publish a free direct English Peach Festival rulebook PDF.",
-  "ultimatch": "Fireside Games hosts a live Ultimatch English PDF, but this batch stops at ten games and Domain ranks higher.",
-  "disney-mickey-and-the-beanstalk": "This batch stops at ten games after Domain. Mickey and the Beanstalk ranks below that cutoff.",
   "spy": "Perplext's Spy page does not link a Dropbox or PDF rules file."
 };
 
@@ -226,7 +224,7 @@ for (const [slug, spec] of Object.entries(indexed)) {
 const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
 check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
 for (const slug of Object.keys(indexed)) {
-  check(slug + " added to manifest", !(previousManifest.games || []).includes(slug) && (manifest.games || []).includes(slug));
+  check(slug + " stayed in the manifest", (manifest.games || []).includes(slug));
 }
 
 for (const [slug, reason] of Object.entries(skipped)) {
@@ -236,9 +234,10 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
+const later = new Set(["ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
-check("all ten group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("v194 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
@@ -249,9 +248,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 194", sw.includes('var VERSION = "2026.11.21.194";'));
+check("version 194", sw.includes('var VERSION = "2026.11.21.195";'));
 check("no stale 193", !sw.includes("2026.11.21.193"));
-check("rules version 194", rules.includes("v.194 (VERSION 2026.11.21.194)"));
+check("rules version 194", rules.includes("v.195 (VERSION 2026.11.21.195)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
