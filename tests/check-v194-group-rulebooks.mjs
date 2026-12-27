@@ -76,7 +76,6 @@ const indexed = {
 };
 
 const skipped = {
-  "suspend": "Melissa and Doug's Suspend product page returns HTTP 404, and the product-docs library does not expose a live English Suspend instruction PDF.",
   "gueda-city-of-umbrellas": "The 25th Century Games Agueda product page has no English rulebook PDF. The English file on BoardGameGeek is not a publisher-hosted PDF.",
   "hispania": "Draco Ideas hosts a 2027 catalog PDF, not the Hispania rulebook. Gamer's HQ and Gamefound copies are not a live publisher-hosted English PDF.",
   "going-going-gone": "Stronghold printed the Going, Going, Gone rules on the auction paddle. No publisher site hosts a direct English rulebook PDF.",
@@ -90,7 +89,6 @@ const skipped = {
   "monza-20th-anniversary": "HABA's Monza 20th Anniversary CDN URL fails certificate checks, and the guessed HABA Play PDF path returns HTTP 404. Other Monza PDFs are different editions.",
   "trophies": "Facade Games does not host a live Trophies rulebook PDF. The older trophies-rules-english.pdf path returns HTTP 404.",
   "rum": "Perplext's Rum page does not link a PDF rules sheet. A JPG rules image is not a publisher-hosted English PDF.",
-  "true-colors": "No current publisher site hosts a direct English True Colors rulebook PDF. RulesPal is not a publisher-hosted file.",
   "bidder-up": "No publisher site currently hosts a direct English Bidder Up rulebook PDF.",
   "score-four": "Score Four is a traditional game with no current publisher-hosted English rulebook PDF for the catalog entry.",
   "squire-for-hire-mystic-runes": "Button Shy does not host a live Squire for Hire Mystic Runes rulebook PDF.",
@@ -230,7 +228,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath"]);
+const later = new Set(["ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v194 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -244,9 +242,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 194", sw.includes('var VERSION = "2026.11.21.199";'));
+check("version 194", sw.includes('var VERSION = "2026.11.21.200";'));
 check("no stale 193", !sw.includes("2026.11.21.193"));
-check("rules version 194", rules.includes("v.199 (VERSION 2026.11.21.199)"));
+check("rules version 194", rules.includes("v.200 (VERSION 2026.11.21.200)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

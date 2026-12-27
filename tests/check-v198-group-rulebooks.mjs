@@ -107,7 +107,6 @@ const skipped = {
   "kalah": "No live official English publisher PDF was found for the catalog Kalah entry.",
   "court-of-the-medici": "No live official English publisher PDF was found for Court of the Medici.",
   "north-wind": "Z-Man Games returns HTTP 403, and no live publisher-hosted English North Wind PDF was found.",
-  "suspend": "The Melissa and Doug Suspend instruction download returns HTTP 404.",
   "gueda-city-of-umbrellas": "25th Century Games does not host a live English Agueda rulebook PDF on its product page.",
   "hispania": "Draco Ideas sells Hispania with a printed rulebook and does not host a live English PDF download.",
   "going-going-gone": "No live official English publisher PDF was found for Going, Going, Gone.",
@@ -119,7 +118,6 @@ const skipped = {
   "monza-20th-anniversary": "HABA's instructions list hosts the classic Monza rules. The 20th Anniversary PDF URL returns HTTP 404.",
   "trophies": "Facade Games does not host a live Trophies rulebook PDF. The rules are printed on the tin.",
   "rum": "Perplext hosts a Rum rules image, not a live English PDF.",
-  "true-colors": "No live official English publisher PDF was found for True Colors.",
   "bidder-up": "No live official English publisher PDF was found for Bidder Up.",
   "score-four": "No live official English publisher PDF was found for Score Four.",
   "burgle-bros-3-future-flip": "The catalog rulebook field is a Fowers HTML page, not a live English PDF.",
@@ -145,7 +143,6 @@ const skipped = {
   "guess-in-10-animal-planet": "Skillmatics does not host a live English Guess in 10 Animal Planet PDF.",
   "backyard-builders-treehouse": "IELLO does not currently expose a live Backyard Builders Treehouse rules download.",
   "box": "Perplext hosts a BOX rules image, not a live English PDF.",
-  "pachisi": "This batch stops at ten games after TKO. Pachisi ranks after that cutoff."
 };
 
 const fields = ["quickStart", "turnStructure", "endOfGame", "endGameScoring"];
@@ -272,7 +269,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath"]);
+const later = new Set(["brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v198 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -288,9 +285,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 198", sw.includes('var VERSION = "2026.11.21.199";'));
+check("version 198", sw.includes('var VERSION = "2026.11.21.200";'));
 check("no stale 197", !sw.includes("2026.11.21.197"));
-check("rules version 198", rules.includes("v.199 (VERSION 2026.11.21.199)"));
+check("rules version 198", rules.includes("v.200 (VERSION 2026.11.21.200)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

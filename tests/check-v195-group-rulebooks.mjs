@@ -88,7 +88,6 @@ const skipped = {
   "guess-in-10-animal-planet": "Skillmatics does not host a standalone English Guess in 10 Animal Planet instruction PDF. Other editions use different manuals.",
   "backyard-builders-treehouse": "IELLO and Crash Games do not host a matching English Backyard Builders Treehouse rulebook PDF. Retailer copies are not publisher-hosted.",
   "box": "Perplext's BOX page does not link a Dropbox or PDF rules file.",
-  "pachisi": "Pachisi is a traditional game with no current publisher-hosted English rulebook PDF for the catalog entry. Hasbro's Parcheesi files are a different game.",
   "stroganov-big-box": "Game Brewer hosts a Turukhan expansion PDF. The Stroganov base rulebook URLs return HTTP 404, so the Big Box catalog edition has no live publisher base PDF.",
   "colt-express-big-box": "Ludonaute hosts separate Colt Express base, marshal, and coach PDFs rather than one Big Box rulebook, and the base rules are 2-6 players while the catalog Big Box is 2-9.",
   "gloomhaven": "The catalog entry is the 2017 first edition. The live Cephalofair Drive file is the 2025 Gloomhaven rulebook, which is a different edition.",
@@ -219,7 +218,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath"]);
+const later = new Set(["carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v195 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -233,9 +232,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 195", sw.includes('var VERSION = "2026.11.21.199";'));
+check("version 195", sw.includes('var VERSION = "2026.11.21.200";'));
 check("no stale 194", !sw.includes("2026.11.21.194"));
-check("rules version 195", rules.includes("v.199 (VERSION 2026.11.21.199)"));
+check("rules version 195", rules.includes("v.200 (VERSION 2026.11.21.200)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

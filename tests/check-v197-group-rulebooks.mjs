@@ -88,7 +88,6 @@ const skipped = {
   "paperback": "Fowers Games does not host a live English Paperback rulebook PDF on its product or rules pages.",
   "deep-sea-adventure": "Oink Games does not host a live English Deep Sea Adventure rulebook PDF. A library copy on another site is not a publisher-hosted file.",
   "fuse": "Renegade hosts rules for FUSE: Countdown, which is a different product from the 2015 FUSE catalog edition.",
-  "castles-of-mad-king-ludwig-collectors-edition": "Bezier Games hosts Collector's Edition FAQ text, but no live Collector's Edition English rulebook PDF was found on the publisher site.",
   "botswana": "25th Century Games does not publish a direct English Botswana rulebook PDF on its site.",
   "hardback": "Fowers Games does not publish a direct Hardback rulebook PDF download.",
   "timeline-events": "This batch stops at ten games after Trains: Rising Sun. Timeline: Events ranks after that cutoff."
@@ -218,7 +217,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath"]);
+const later = new Set(["wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko","brian-boru-high-king-of-ireland","galaxy-trucker","garden-guests","horrified-american-monsters","hummingbirds","anomia-party-edition","snailed-it","modern-art-card-game","alibis","dragons-breath","castles-of-mad-king-ludwig-collectors-edition","suspend","on-the-dot","true-colors","itchy-feet-the-travel-game","clue-treachery-at-tudor-mansion","jenga-maker","pachisi"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v197 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -232,9 +231,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 197", sw.includes('var VERSION = "2026.11.21.199";'));
+check("version 197", sw.includes('var VERSION = "2026.11.21.200";'));
 check("no stale 196", !sw.includes("2026.11.21.196"));
-check("rules version 197", rules.includes("v.199 (VERSION 2026.11.21.199)"));
+check("rules version 197", rules.includes("v.200 (VERSION 2026.11.21.200)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
