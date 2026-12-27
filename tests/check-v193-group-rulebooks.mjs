@@ -80,11 +80,9 @@ const skipped = {
   "timeline-music-and-cinema": "Asmodee hosts Timeline Twist PDFs. Those files are not the 2013 Timeline: Music and Cinema rulebook.",
   "new-bedford": "The catalog entry is the 2016 Greater Than Games edition. The live Dice Hate Me PDF is the 2014 first-edition rules, and Greater Than Games does not currently host the 2016 PDF.",
   "founding-fathers": "Jolly Roger Games does not publish a live Founding Fathers rulebook PDF on its site.",
-  "wits-and-wagers-its-vegas-baby": "North Star Games hosts how-to-play videos for It's Vegas, Baby, but no direct English rulebook PDF.",
   "seaside": "Randolph and Hachette do not publish a direct English Seaside rulebook PDF. Community and retailer copies are not publisher-hosted.",
   "kero": "Hurrican hosts a French Kero rules PDF. The English rules are not published as a direct PDF on the publisher site.",
   "the-flow-of-history": "TMG does not publish a direct English Flow of History rulebook PDF.",
-  "the-ark-of-the-covenant": "Inspiration Games does not currently host a live Ark of the Covenant rulebook PDF. Retailer and archive copies are not publisher-hosted.",
   "twixt": "No current Avalon Hill or Hasbro page hosts a direct English Twixt rulebook PDF. Fan and retailer copies are not publisher-hosted.",
   "xenon-profiteer": "Eagle-Gryphon's Xenon Profiteer product page does not expose a live publisher-hosted English PDF.",
   "gemblo": "No publisher site currently hosts a direct English Gemblo rulebook PDF. Retailer and fan copies are not publisher-hosted.",
@@ -98,12 +96,10 @@ const skipped = {
   "ubongo-duel": "Kosmos publishes German Ubongo Duel instructions. An English fan translation is not a publisher-hosted English PDF.",
   "monopoly-deal-pocket": "Hasbro hosts standard Monopoly Deal instructions. Those files are not the Pocket edition rulebook.",
   "santorini-new-york": "Roxley does not publish a direct Santorini New York rulebook PDF on its site.",
-  "lignum": "Mucke Spiele hosts German Lignum preview PDFs. The English rules page links to BoardGameGeek rather than a publisher English PDF.",
   "loopin-chewie": "Hasbro's live Loopin' Chewie instruction file found in this search is German. An English publisher PDF was not available.",
   "wok-star": "The catalog entry is the 2010 Gabob edition. Fowers hosts later-edition material, and Gabob does not currently host the 2010 English PDF.",
   "sausage-sizzle": "25th Century Games does not host a direct English Sausage Sizzle rulebook PDF on its product pages.",
   "kalah": "Kalah is a traditional mancala game with no current publisher-hosted English rulebook PDF for the catalog entry.",
-  "kiri-ai-the-duel": "Lucky Duck Games does not expose a direct English Kiri-ai rulebook PDF on its product page. Retailer Dropbox copies are not publisher-hosted.",
   "court-of-the-medici": "Z-Man and Evertide do not currently host a live English Court of the Medici rulebook PDF.",
   "north-wind": "Catan and Kosmos host the German Norderwind PDF. Z-Man does not currently host the English North Wind rulebook."
 };
@@ -230,7 +226,7 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
-const later = new Set(["psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun"]);
+const later = new Set(["psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert","star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","lignum","kiri-ai-the-duel","stop-thief","pyramid-poker","patrician-towers-of-influence","taj","fly","tko"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
 check("v193 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
@@ -244,9 +240,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 193", sw.includes('var VERSION = "2026.11.21.197";'));
+check("version 193", sw.includes('var VERSION = "2026.11.21.198";'));
 check("no stale 192", !sw.includes("2026.11.21.192"));
-check("rules version 193", rules.includes("v.197 (VERSION 2026.11.21.197)"));
+check("rules version 193", rules.includes("v.198 (VERSION 2026.11.21.198)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

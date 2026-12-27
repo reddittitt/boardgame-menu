@@ -1049,6 +1049,12 @@
     "query": "The dealer goes first",
     "from": "index"
   },
+  "fly": {
+    "text": "The youngest player takes a swatter and opens the game.",
+    "page": 1,
+    "query": "youngest player",
+    "from": "index"
+  },
   "for-sale": {
     "text": "The bidder who lives in the largest house opens the first auction.",
     "page": 3,
@@ -1865,6 +1871,12 @@
     "query": "The player who last used a",
     "from": "index"
   },
+  "patrician-towers-of-influence": {
+    "text": "The group names a starting builder, and turns then proceed clockwise.",
+    "page": 4,
+    "query": "Choose a starting player",
+    "from": "index"
+  },
   "pax-pamir-second-edition": {
     "text": "After every player has chosen a starting loyalty, the last player to choose takes the opening turn.",
     "page": 4,
@@ -1971,6 +1983,12 @@
     "text": "Most games leave the first player open, so two players can flip the turn token and a larger group can roll the color die.",
     "page": 9,
     "query": "who goes first",
+    "from": "index"
+  },
+  "pyramid-poker": {
+    "text": "Whoever first calls the starting phrase begins adding blocks to the pyramid.",
+    "page": 1,
+    "query": "Tut Tut",
     "from": "index"
   },
   "pyramix": {
@@ -2549,6 +2567,12 @@
     "query": "paid the",
     "from": "index"
   },
+  "stop-thief": {
+    "text": "Each detective rolls, the highest roll opens, and play continues to that detective's left.",
+    "page": 5,
+    "query": "highest number goes first",
+    "from": "index"
+  },
   "stratego": {
     "text": "The player commanding the red army takes the opening move.",
     "page": 2,
@@ -2619,6 +2643,12 @@
     "text": "Players act in whatever order they agree on; if they cannot settle it, the Character with the lowest number opens.",
     "page": 8,
     "query": "lowest Character Number goes",
+    "from": "index"
+  },
+  "taj": {
+    "text": "The player seated immediately clockwise from the dealer makes the opening proposal.",
+    "page": 1,
+    "query": "left of the",
     "from": "index"
   },
   "tang-garden": {
@@ -2703,6 +2733,12 @@
     "text": "Give the first-player token to whoever most recently won, or pick at random if the table prefers.",
     "page": 2,
     "query": "most recently won a game",
+    "from": "index"
+  },
+  "the-ark-of-the-covenant": {
+    "text": "The player who most recently read from the Bible takes the opening turn.",
+    "page": 2,
+    "query": "last read a portion of the Bible",
     "from": "index"
   },
   "the-castles-of-burgundy": {
