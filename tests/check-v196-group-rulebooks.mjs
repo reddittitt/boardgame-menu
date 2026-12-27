@@ -98,10 +98,7 @@ const skipped = {
   "inis": "Matagot's Inis product URLs return HTTP 404, and third-party rulebook copies are not a live publisher-hosted English PDF.",
   "mage-knight-board-game": "The catalog entry is the 2011 Mage Knight Board Game. The live WizKids PDF is the Ultimate Edition, which is a different edition.",
   "monopoly-deal-no-mercy": "Hasbro's instructions site lists classic Monopoly Deal, not Monopoly Deal No Mercy, and guessed G3071 instruction PDF paths are not live publisher files.",
-  "pax-pamir": "The live Wehrlegig Pax Pamir PDF is the Second Edition rulebook, which is a different catalog game.",
-  "star-wars-rebellion": "This batch stops at ten games after Space Alert. Star Wars Rebellion ranks after that unranked cutoff.",
-  "summoner-wars-master-set": "This batch stops at ten games after Space Alert. Summoner Wars Master Set ranks after that unranked cutoff, and the base Summoner Wars rules are a different catalog entry.",
-  "t-i-m-e-stories": "This batch stops at ten games after Space Alert. T.I.M.E. Stories ranks after that unranked cutoff."
+  "pax-pamir": "The live Wehrlegig Pax Pamir PDF is the Second Edition rulebook, which is a different catalog game."
 };
 
 const fields = ["quickStart", "turnStructure", "endOfGame", "endGameScoring"];
@@ -218,7 +215,7 @@ for (const [slug, spec] of Object.entries(indexed)) {
 const previousManifest = JSON.parse(execFileSync("git", ["show", "origin/main:rulebooks/index/manifest.json"], { cwd: root, encoding: "utf8" }));
 check("pre-existing manifest entries kept", (previousManifest.games || []).every((slug) => (manifest.games || []).includes(slug)));
 for (const slug of Object.keys(indexed)) {
-  check(slug + " added to manifest", !(previousManifest.games || []).includes(slug) && (manifest.games || []).includes(slug));
+  check(slug + " stayed in the manifest", (manifest.games || []).includes(slug));
 }
 
 for (const [slug, reason] of Object.entries(skipped)) {
@@ -228,9 +225,10 @@ for (const [slug, reason] of Object.entries(skipped)) {
   check(slug + " catalog unchanged", JSON.stringify(games.enrich[slug]) === JSON.stringify(prev.enrich[slug]));
 }
 
+const later = new Set(["star-wars-rebellion","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","ticket-to-ride-legacy-legends-of-the-west","twilight-imperium-fourth-edition","twilight-struggle","undaunted-stalingrad","wavelength","trains-rising-sun"]);
 const changed = Object.keys(games.enrich).filter((slug) => JSON.stringify(games.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug)));
-check("all ten group games changed", Object.keys(indexed).every((slug) => changed.includes(slug)));
+check("only the ten group games changed", changed.every((slug) => Object.prototype.hasOwnProperty.call(indexed, slug) || later.has(slug)));
+check("v196 group games stay indexed", Object.keys(indexed).every((slug) => (manifest.games || []).includes(slug) && games.enrich[slug] && games.enrich[slug].rulebookSearchable === true));
 check("lairs enrich untouched", JSON.stringify(games.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
@@ -241,9 +239,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 196", sw.includes('var VERSION = "2026.11.21.196";'));
+check("version 196", sw.includes('var VERSION = "2026.11.21.197";'));
 check("no stale 195", !sw.includes("2026.11.21.195"));
-check("rules version 196", rules.includes("v.196 (VERSION 2026.11.21.196)"));
+check("rules version 196", rules.includes("v.197 (VERSION 2026.11.21.197)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

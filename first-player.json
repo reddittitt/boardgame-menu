@@ -2513,6 +2513,12 @@
     "query": "The oldest player goes first",
     "from": "index"
   },
+  "star-wars-rebellion": {
+    "text": "In the Assignment Phase, the Rebel side assigns leaders first, then the Imperial side does the same.",
+    "page": 20,
+    "query": "Starting with the Rebels",
+    "from": "index"
+  },
   "star-wars-the-deckbuilding-game": {
     "text": "The Empire acts first, then the Rebels, and the two sides alternate until someone wins.",
     "page": 13,
@@ -2567,6 +2573,12 @@
     "query": "Randomly choose a start player",
     "from": "index"
   },
+  "summoner-wars-master-set": {
+    "text": "The player with the higher die roll chooses who takes the opening turn, rerolling any ties.",
+    "page": 8,
+    "query": "highest roll chooses",
+    "from": "index"
+  },
   "super-kawaii-pets": {
     "text": "Whoever most recently petted an animal opens the game and receives the First Player Card.",
     "page": 2,
@@ -2583,6 +2595,12 @@
     "text": "Whoever last came home safely from an island is named first player.",
     "page": 2,
     "query": "returned safe and sound from an island",
+    "from": "index"
+  },
+  "t-i-m-e-stories": {
+    "text": "A player chosen at random reads the base's first card aloud, after which the Time Captain role rotates.",
+    "page": 15,
+    "query": "elect a player at random",
     "from": "index"
   },
   "tabannusi-builders-of-ur": {
@@ -2891,6 +2909,12 @@
     "query": "The youngest player goes first",
     "from": "index"
   },
+  "ticket-to-ride-legacy-legends-of-the-west": {
+    "text": "The player holding the caboose card takes the opening turn, and play then continues clockwise.",
+    "page": 7,
+    "query": "caboose card",
+    "from": "index"
+  },
   "ticket-to-ride-london": {
     "text": "The youngest player starts, then turns proceed clockwise.",
     "page": 2,
@@ -2945,6 +2969,12 @@
     "query": "The player who most recently traveled by train is the starting player,",
     "from": "rules"
   },
+  "trains-rising-sun": {
+    "text": "The player who most recently rode a train takes the opening turn.",
+    "page": 4,
+    "query": "most recently traveled by train",
+    "from": "index"
+  },
   "trash-pandas": {
     "text": "Whoever took out the trash is the first player.",
     "page": 1,
@@ -2975,6 +3005,18 @@
     "query": "starting player, who picks up the 6",
     "from": "index"
   },
+  "twilight-imperium-fourth-edition": {
+    "text": "A randomly chosen speaker holds the speaker token and acts first when the game begins.",
+    "page": 6,
+    "query": "speaker and will go",
+    "from": "index"
+  },
+  "twilight-struggle": {
+    "text": "The USSR player places starting influence first and also takes the first action round of each turn.",
+    "page": 4,
+    "query": "USSR player sets up first",
+    "from": "index"
+  },
   "tybor-the-builder": {
     "text": "Randomly determine a player to get the First Player card.",
     "page": 2,
@@ -2991,6 +3033,12 @@
     "text": "Whoever added the highest number to the shared hand starts, with a tie going to the player nearest the dealer's left.",
     "page": 1,
     "query": "highest numerical card",
+    "from": "index"
+  },
+  "undaunted-stalingrad": {
+    "text": "In the first scenario, the Soviet player receives the initiative marker.",
+    "page": 10,
+    "query": "initiative marker to the Soviet",
     "from": "index"
   },
   "unicorn-glitterluck-cloud-stacking": {
