@@ -5088,5 +5088,895 @@
         }
       }
     ]
+  },
+  "fiction": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/fiction.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "dry-erase marker",
+        "lines": [
+          "1 Dry-erase marker"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Dry-erase marker"
+        }
+      },
+      {
+        "count": "1",
+        "name": "book card",
+        "lines": [
+          "1 Book card (from deck of 56)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Book card"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Lie-brarian board",
+        "lines": [
+          "1 Lie-brarian board"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Lie-brarian board"
+        }
+      },
+      {
+        "count": "60",
+        "name": "clue tokens",
+        "lines": [
+          "60 Clue tokens"
+        ],
+        "source": {
+          "page": 1,
+          "query": "60 Clue tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "guesser dry-erase marker",
+        "lines": [
+          "1 Dry-erase marker"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Dry-erase marker"
+        }
+      },
+      {
+        "count": "10",
+        "name": "guess boards",
+        "lines": [
+          "10 Guess boards (5 blue, 5 tan)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "10 Guess boards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "alphabet board",
+        "lines": [
+          "1 Alphabet board"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Alphabet board"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Fact/Fiction tokens",
+        "lines": [
+          "3 Fact/Fiction tokens"
+        ],
+        "source": {
+          "page": 1,
+          "query": "3 Fact/Fiction tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "10 minute timer (not provided)",
+        "lines": [
+          "10 minute timer (not provided)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "10 minute timer"
+        }
+      }
+    ]
+  },
+  "ai-space-puzzle": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/ai-space-puzzle.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "wooden stand for final combination card",
+        "lines": [
+          "Wooden stand for",
+          "Final Combination",
+          "card"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Wooden stand for"
+        }
+      },
+      {
+        "count": "16",
+        "name": "room tiles",
+        "lines": [
+          "16 Room tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "16 Room tiles"
+        }
+      },
+      {
+        "count": "10",
+        "name": "double-sided final combination cards",
+        "lines": [
+          "10 double-sided",
+          "Final Combination",
+          "cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 double-sided"
+        }
+      },
+      {
+        "count": "3",
+        "name": "double-sided crisis final combination cards",
+        "lines": [
+          "3 double-sided",
+          "Crisis Final",
+          "Combination cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 double-sided"
+        }
+      },
+      {
+        "count": "6",
+        "name": "color markers",
+        "lines": [
+          "6 Color markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Color markers"
+        }
+      },
+      {
+        "count": "4",
+        "name": "role cards",
+        "lines": [
+          "4 Role cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 Role cards"
+        }
+      },
+      {
+        "count": "6",
+        "name": "astronaut pawns",
+        "lines": [
+          "6 Astronaut pawns"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Astronaut pawns"
+        }
+      },
+      {
+        "count": "",
+        "name": "AI screen",
+        "lines": [
+          "AI screen"
+        ],
+        "source": {
+          "page": 2,
+          "query": "AI screen"
+        }
+      },
+      {
+        "count": "6",
+        "name": "color dice",
+        "lines": [
+          "6 Color Dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Color Dice"
+        }
+      },
+      {
+        "count": "",
+        "name": "rulebook",
+        "lines": [
+          "Rulebook"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Rulebook"
+        }
+      },
+      {
+        "count": "",
+        "name": "scenario book",
+        "lines": [
+          "Scenario book"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Scenario book"
+        }
+      },
+      {
+        "count": "",
+        "name": "neutral markers",
+        "lines": [
+          "Neutral markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Neutral markers"
+        }
+      },
+      {
+        "count": "",
+        "name": "astronaut key panel",
+        "lines": [
+          "Astronaut Key Panel"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Astronaut Key Panel"
+        }
+      },
+      {
+        "count": "",
+        "name": "communication tokens and crisis token",
+        "lines": [
+          "Communication",
+          "tokens and",
+          "Crisis token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Crisis token"
+        }
+      }
+    ]
+  },
+  "catacombs-and-castles": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/catacombs-and-castles.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "castle shield",
+        "lines": [
+          "Castle Shield x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Castle Shield x1"
+        }
+      },
+      {
+        "count": "4",
+        "name": "castle hero pieces",
+        "lines": [
+          "Castle Hero",
+          "Pieces x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Pieces x4"
+        }
+      },
+      {
+        "count": "8",
+        "name": "castle hero cards",
+        "lines": [
+          "Castle Hero",
+          "Cards x8"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x8"
+        }
+      },
+      {
+        "count": "4",
+        "name": "castle lord cards",
+        "lines": [
+          "Castle Lord",
+          "Cards x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x4"
+        }
+      },
+      {
+        "count": "13",
+        "name": "castle ability cards",
+        "lines": [
+          "Castle Ability",
+          "Cards x13"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x13"
+        }
+      },
+      {
+        "count": "2",
+        "name": "missile shots",
+        "lines": [
+          "Missile Shot x2",
+          "(Claw and",
+          "Grapple shots",
+          "on reverse)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Missile Shot x2"
+        }
+      },
+      {
+        "count": "3",
+        "name": "castle warrior cards",
+        "lines": [
+          "Castle Warrior",
+          "Cards x3"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x3"
+        }
+      },
+      {
+        "count": "1",
+        "name": "net shot",
+        "lines": [
+          "Net Shot x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Net Shot x1"
+        }
+      },
+      {
+        "count": "8",
+        "name": "catacomb hero cards",
+        "lines": [
+          "Catacomb Hero",
+          "Cards x8"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x8"
+        }
+      },
+      {
+        "count": "4",
+        "name": "catacomb lord cards",
+        "lines": [
+          "Catacomb Lord",
+          "Cards x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Cards x4"
+        }
+      },
+      {
+        "count": "",
+        "name": "catacomb ability cards",
+        "lines": [
+          "Catacomb",
+          "Ability Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Ability Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "catacomb shield",
+        "lines": [
+          "Catacomb Shield x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Catacomb Shield x1"
+        }
+      },
+      {
+        "count": "12",
+        "name": "catacomb warrior pieces",
+        "lines": [
+          "Catacomb Warrior Pieces x12"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Catacomb Warrior Pieces x12"
+        }
+      },
+      {
+        "count": "1",
+        "name": "shuriken shot",
+        "lines": [
+          "Shuriken",
+          "Shot x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Shot x1"
+        }
+      },
+      {
+        "count": "1",
+        "name": "longbow shot",
+        "lines": [
+          "Longbow",
+          "Shot x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Shot x1"
+        }
+      },
+      {
+        "count": "12",
+        "name": "castle warrior pieces",
+        "lines": [
+          "Castle Warrior Pieces x12"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Castle Warrior Pieces x12"
+        }
+      },
+      {
+        "count": "1",
+        "name": "fireball shot",
+        "lines": [
+          "Fireball Shot x1",
+          "(Vortex Shot",
+          "on reverse)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Fireball Shot x1"
+        }
+      },
+      {
+        "count": "1",
+        "name": "ice shot",
+        "lines": [
+          "Ice Shot x1",
+          "(Egg Shot",
+          "on reverse)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Ice Shot x1"
+        }
+      },
+      {
+        "count": "1",
+        "name": "web shot",
+        "lines": [
+          "Web Shot x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Web Shot x1"
+        }
+      },
+      {
+        "count": "",
+        "name": "catacomb warrior cards",
+        "lines": [
+          "Catacomb",
+          "Warrior Cards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Warrior Cards"
+        }
+      },
+      {
+        "count": "64",
+        "name": "health tokens",
+        "lines": [
+          "Catacomb / Castle",
+          "Health Tokens x64"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Health Tokens x64"
+        }
+      },
+      {
+        "count": "4",
+        "name": "corner segments",
+        "lines": [
+          "Corner Segments x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Corner Segments x4"
+        }
+      },
+      {
+        "count": "4",
+        "name": "short segments",
+        "lines": [
+          "Short Segments x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Short Segments x4"
+        }
+      },
+      {
+        "count": "4",
+        "name": "catacomb hero pieces",
+        "lines": [
+          "Catacomb Hero",
+          "Pieces x4"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Pieces x4"
+        }
+      },
+      {
+        "count": "2",
+        "name": "cylinder obstacles",
+        "lines": [
+          "Cylinder",
+          "Obstacles x2"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Obstacles x2"
+        }
+      },
+      {
+        "count": "8",
+        "name": "plastic stands",
+        "lines": [
+          "Plastic Stands x8"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Plastic Stands x8"
+        }
+      },
+      {
+        "count": "1",
+        "name": "double sided punch board",
+        "lines": [
+          "Double Sided",
+          "Punch Board x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Punch Board x1"
+        }
+      },
+      {
+        "count": "6",
+        "name": "reinforcement tokens",
+        "lines": [
+          "Reinforcement",
+          "Tokens x6"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Tokens x6"
+        }
+      },
+      {
+        "count": "12",
+        "name": "armour tokens",
+        "lines": [
+          "Armour",
+          "Tokens x12"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Tokens x12"
+        }
+      },
+      {
+        "count": "2",
+        "name": "cube obstacles",
+        "lines": [
+          "Cube",
+          "Obstacles x2"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Obstacles x2"
+        }
+      },
+      {
+        "count": "2",
+        "name": "sticker sheets",
+        "lines": [
+          "Sticker Sheets x2"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Sticker Sheets x2"
+        }
+      },
+      {
+        "count": "1",
+        "name": "double sided game board",
+        "lines": [
+          "Double Sided",
+          "Game Board x1"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Game Board x1"
+        }
+      },
+      {
+        "count": "2",
+        "name": "slab obstacles",
+        "lines": [
+          "Slab",
+          "Obstacles x2"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Obstacles x2"
+        }
+      }
+    ]
+  },
+  "axis-and-allies-1941": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/axis-and-allies-1941.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 game board",
+          "(with National Production and",
+          "Mobilization Zone charts)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 game board"
+        }
+      },
+      {
+        "count": "1",
+        "name": "battle strip",
+        "lines": [
+          "1 battle strip"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 battle strip"
+        }
+      },
+      {
+        "count": "160",
+        "name": "plastic miniatures",
+        "lines": [
+          "160 total (32 for each power)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "160 total"
+        }
+      },
+      {
+        "count": "40",
+        "name": "infantry",
+        "lines": [
+          "40 infantry"
+        ],
+        "source": {
+          "page": 3,
+          "query": "40 infantry"
+        }
+      },
+      {
+        "count": "25",
+        "name": "tanks",
+        "lines": [
+          "25 tanks"
+        ],
+        "source": {
+          "page": 3,
+          "query": "25 tanks"
+        }
+      },
+      {
+        "count": "20",
+        "name": "fighters",
+        "lines": [
+          "20 fighters"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 fighters"
+        }
+      },
+      {
+        "count": "1",
+        "name": "casualty strip",
+        "lines": [
+          "1 casualty strip"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 casualty strip"
+        }
+      },
+      {
+        "count": "10",
+        "name": "bombers",
+        "lines": [
+          "10 bombers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 bombers"
+        }
+      },
+      {
+        "count": "",
+        "name": "rulebook",
+        "lines": [
+          "Rulebook",
+          "(including 5 national setup charts)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Rulebook"
+        }
+      },
+      {
+        "count": "84",
+        "name": "die-cut pieces",
+        "lines": [
+          "Die-Cut Pieces: 84 total"
+        ],
+        "source": {
+          "page": 3,
+          "query": "84 total"
+        }
+      },
+      {
+        "count": "15",
+        "name": "submarines",
+        "lines": [
+          "15 submarines"
+        ],
+        "source": {
+          "page": 3,
+          "query": "15 submarines"
+        }
+      },
+      {
+        "count": "10",
+        "name": "battleships",
+        "lines": [
+          "10 battleships"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 battleships"
+        }
+      },
+      {
+        "count": "10",
+        "name": "destroyers",
+        "lines": [
+          "10 destroyers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 destroyers"
+        }
+      },
+      {
+        "count": "34",
+        "name": "unit stacking counters",
+        "lines": [
+          "34 unit stacking counters",
+          "(22 gray, 8 green, 4 red)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "34 unit stacking counters"
+        }
+      },
+      {
+        "count": "20",
+        "name": "transports",
+        "lines": [
+          "20 transports"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 transports"
+        }
+      },
+      {
+        "count": "50",
+        "name": "national control markers",
+        "lines": [
+          "50 national control markers",
+          "(10 for each power)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "50 national control markers"
+        }
+      },
+      {
+        "count": "4",
+        "name": "dice",
+        "lines": [
+          "Dice: 4 total"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Dice: 4 total"
+        }
+      },
+      {
+        "count": "10",
+        "name": "aircraft carriers",
+        "lines": [
+          "10 aircraft carriers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 aircraft carriers"
+        }
+      }
+    ]
   }
 }

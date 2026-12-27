@@ -206,7 +206,11 @@ const laterAdded = [
   "tac-tac-jack",
   "hollywood-1947",
   "sequoia",
-  "ragnarocks"
+  "ragnarocks",
+  "fiction",
+  "ai-space-puzzle",
+  "catacombs-and-castles",
+  "axis-and-allies-1941"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -324,7 +328,7 @@ check("cloud city does not split walkway or building subtypes", !!(cloud && clou
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 157", sw.includes('var VERSION = "2026.11.21.205";'));
+check("version 157", sw.includes('var VERSION = "2026.11.21.206";'));
 check("no stale 157", !sw.includes("2026.11.21.157"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
