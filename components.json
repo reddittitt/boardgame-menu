@@ -3313,5 +3313,1403 @@
         }
       }
     ]
+  },
+  "t-i-m-e-stories": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/t-i-m-e-stories.json",
+    "page": 4,
+    "bggId": "",
+    "items": [
+      {
+        "count": "8",
+        "name": "agent pawns",
+        "lines": [
+          "8 AGENT PAWNS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "8 AGENT PAWNS"
+        }
+      },
+      {
+        "count": "1",
+        "name": "time token",
+        "lines": [
+          "1 TIME TOKEN"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 TIME TOKEN"
+        }
+      },
+      {
+        "count": "1",
+        "name": "group token",
+        "lines": [
+          "1 GROUP TOKEN"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 GROUP TOKEN"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Time Captain die",
+        "lines": [
+          "1 TIME CAPTAIN DIE"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 TIME CAPTAIN DIE"
+        }
+      },
+      {
+        "count": "6",
+        "name": "action dice",
+        "lines": [
+          "6 ACTION DICE"
+        ],
+        "source": {
+          "page": 4,
+          "query": "6 ACTION DICE"
+        }
+      },
+      {
+        "count": "40",
+        "name": "normal shields / skull shields",
+        "lines": [
+          "40 NORMAL SHIELDS / SKULL SHIELDS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "40 NORMAL SHIELDS / SKULL SHIELDS"
+        }
+      },
+      {
+        "count": "7",
+        "name": "time shields",
+        "lines": [
+          "7 TIME SHIELDS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "7 TIME SHIELDS"
+        }
+      },
+      {
+        "count": "7",
+        "name": "heart shields",
+        "lines": [
+          "7 HEART SHIELDS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "7 HEART SHIELDS"
+        }
+      },
+      {
+        "count": "7",
+        "name": "special shields",
+        "lines": [
+          "7 SPECIAL SHIELDS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "7 SPECIAL SHIELDS"
+        }
+      },
+      {
+        "count": "140",
+        "name": "resource tokens",
+        "lines": [
+          "140 RESOURCE TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "140 RESOURCE TOKENS"
+        }
+      },
+      {
+        "count": "30",
+        "name": "life points (LP)",
+        "lines": [
+          "30 LIFE POINTS (LP)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "30 LIFE POINTS (LP)"
+        }
+      },
+      {
+        "count": "24",
+        "name": "state tokens",
+        "lines": [
+          "24 STATE TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "24 STATE TOKENS"
+        }
+      }
+    ]
+  },
+  "space-alert": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/space-alert.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "bank",
+        "lines": [
+          "Bank."
+        ],
+        "source": {
+          "page": 2,
+          "query": "Bank."
+        }
+      },
+      {
+        "count": "",
+        "name": "upper computer screen",
+        "lines": [
+          "Upper computer screen."
+        ],
+        "source": {
+          "page": 2,
+          "query": "Upper computer screen"
+        }
+      },
+      {
+        "count": "",
+        "name": "common external threat deck",
+        "lines": [
+          "common external"
+        ],
+        "source": {
+          "page": 2,
+          "query": "common external"
+        }
+      },
+      {
+        "count": "3",
+        "name": "external threat Trajectory Boards",
+        "lines": [
+          "Three randomly"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Three randomly"
+        }
+      },
+      {
+        "count": "",
+        "name": "serious external threat deck",
+        "lines": [
+          "serious external"
+        ],
+        "source": {
+          "page": 2,
+          "query": "serious external"
+        }
+      },
+      {
+        "count": "",
+        "name": "green energy blocks",
+        "lines": [
+          "Green energy"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Green energy"
+        }
+      },
+      {
+        "count": "3",
+        "name": "damage tile stacks",
+        "lines": [
+          "Three stacks of"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Three stacks of"
+        }
+      },
+      {
+        "count": "",
+        "name": "red damage blocks",
+        "lines": [
+          "Red damage"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Red damage"
+        }
+      },
+      {
+        "count": "",
+        "name": "black and white parameter blocks",
+        "lines": [
+          "Black and white blocks"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Black and white blocks"
+        }
+      },
+      {
+        "count": "16",
+        "name": "polygonal threat tokens",
+        "lines": [
+          "2 sets of 8"
+        ],
+        "source": {
+          "page": 2,
+          "query": "2 sets of 8"
+        }
+      },
+      {
+        "count": "",
+        "name": "Action Boards",
+        "lines": [
+          "Action"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Action"
+        }
+      },
+      {
+        "count": "",
+        "name": "Spaceship Board",
+        "lines": [
+          "Spaceship"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Spaceship"
+        }
+      },
+      {
+        "count": "",
+        "name": "action cards",
+        "lines": [
+          "Action"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Action"
+        }
+      },
+      {
+        "count": "",
+        "name": "action card deck",
+        "lines": [
+          "Action"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Action"
+        }
+      },
+      {
+        "count": "",
+        "name": "heroic action cards",
+        "lines": [
+          "Heroic"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Heroic"
+        }
+      },
+      {
+        "count": "1",
+        "name": "internal threat Trajectory Board",
+        "lines": [
+          "Randomly selected internal threat"
+        ],
+        "source": {
+          "page": 2,
+          "query": "internal threat"
+        }
+      },
+      {
+        "count": "",
+        "name": "lower computer screen",
+        "lines": [
+          "Lower computer screen."
+        ],
+        "source": {
+          "page": 2,
+          "query": "Lower computer screen"
+        }
+      },
+      {
+        "count": "",
+        "name": "mission step marker",
+        "lines": [
+          "Mission"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Mission"
+        }
+      },
+      {
+        "count": "",
+        "name": "common internal threat deck",
+        "lines": [
+          "common internal"
+        ],
+        "source": {
+          "page": 2,
+          "query": "common internal"
+        }
+      },
+      {
+        "count": "",
+        "name": "serious internal threat deck",
+        "lines": [
+          "serious internal"
+        ],
+        "source": {
+          "page": 2,
+          "query": "serious internal"
+        }
+      },
+      {
+        "count": "",
+        "name": "internal threat tokens",
+        "lines": [
+          "Internal threat"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Internal threat"
+        }
+      },
+      {
+        "count": "",
+        "name": "Mission Steps Board",
+        "lines": [
+          "Mission Steps Board (advanced side up)."
+        ],
+        "source": {
+          "page": 2,
+          "query": "Mission Steps Board"
+        }
+      },
+      {
+        "count": "3",
+        "name": "computer maintenance markers",
+        "lines": [
+          "maintenance markers)."
+        ],
+        "source": {
+          "page": 3,
+          "query": "maintenance markers"
+        }
+      },
+      {
+        "count": "",
+        "name": "battlebot squads",
+        "lines": [
+          "(battlebot squad lying"
+        ],
+        "source": {
+          "page": 3,
+          "query": "battlebot squad"
+        }
+      },
+      {
+        "count": "3",
+        "name": "visual confirmation markers",
+        "lines": [
+          "confirmation markers)."
+        ],
+        "source": {
+          "page": 3,
+          "query": "confirmation markers"
+        }
+      },
+      {
+        "count": "3",
+        "name": "rocket figures",
+        "lines": [
+          "(3 rocket figures)."
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 rocket figures"
+        }
+      },
+      {
+        "count": "3",
+        "name": "fuel capsules",
+        "lines": [
+          "(3 fuel capsules next to reactor)."
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 fuel capsules"
+        }
+      }
+    ]
+  },
+  "sidereal-confluence": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/sidereal-confluence.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "30",
+        "name": "1-point victory tokens",
+        "lines": [
+          "30 (1) Victory Point Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "30 (1) Victory Point Tokens"
+        }
+      },
+      {
+        "count": "20",
+        "name": "2-point victory tokens",
+        "lines": [
+          "20 (2) Victory Point Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 (2) Victory Point Tokens"
+        }
+      },
+      {
+        "count": "10",
+        "name": "5-point victory tokens",
+        "lines": [
+          "10 (5) Victory Point Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 (5) Victory Point Tokens"
+        }
+      },
+      {
+        "count": "30",
+        "name": "10-point victory tokens",
+        "lines": [
+          "30 (10) Victory Point Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "30 (10) Victory Point Tokens"
+        }
+      },
+      {
+        "count": "13",
+        "name": "5x tokens",
+        "lines": [
+          "13 “5x” tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "13 “5x” tokens"
+        }
+      },
+      {
+        "count": "6",
+        "name": "1x ship tokens",
+        "lines": [
+          "6 1x Ship Tokens (among 9 races)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 1x Ship Tokens"
+        }
+      },
+      {
+        "count": "3",
+        "name": "3x ship tokens for five races",
+        "lines": [
+          "3 3x Ship Tokens:",
+          "(Faderan, Im’dril, Kjas, Kt’, Yengii)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 3x Ship Tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "3x ship tokens for four races",
+        "lines": [
+          "3x Ship Tokens:",
+          "(Caylion, Eni Et, Unity, Zeth)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3x Ship Tokens:"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Faderan acknowledgement tokens",
+        "lines": [
+          "10 Faderan Acknowledgement Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Faderan Acknowledgement Tokens"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Caylion x2 tokens",
+        "lines": [
+          "6 Caylion “x2” Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Caylion “x2” Tokens"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Zeth envoy tokens",
+        "lines": [
+          "7 Zeth Envoy Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Zeth Envoy Tokens"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Kjasjavikalimm tiles",
+        "lines": [
+          "3 Kjasjavikalimm Tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Kjasjavikalimm Tiles"
+        }
+      },
+      {
+        "count": "45",
+        "name": "food and life support cubes",
+        "lines": [
+          "45 Food & Life Support Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "45 Food & Life Support Cubes"
+        }
+      },
+      {
+        "count": "45",
+        "name": "culture cubes",
+        "lines": [
+          "45 Culture Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "45 Culture Cubes"
+        }
+      },
+      {
+        "count": "45",
+        "name": "industry cubes",
+        "lines": [
+          "45 Industry Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "45 Industry Cubes"
+        }
+      },
+      {
+        "count": "35",
+        "name": "information cubes",
+        "lines": [
+          "35 Information Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "35 Information Cubes"
+        }
+      },
+      {
+        "count": "35",
+        "name": "biotechnology cubes",
+        "lines": [
+          "35 Biotechnology Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "35 Biotechnology Cubes"
+        }
+      },
+      {
+        "count": "35",
+        "name": "power cubes",
+        "lines": [
+          "35 Power; Electrical Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "35 Power; Electrical Cubes"
+        }
+      },
+      {
+        "count": "12",
+        "name": "large Unity wild cubes",
+        "lines": [
+          "12 Large Unity Wild Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 Large Unity Wild Cubes"
+        }
+      },
+      {
+        "count": "16",
+        "name": "small Unity wild cubes",
+        "lines": [
+          "16 Small Unity Wild Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "16 Small Unity Wild Cubes"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Ultratech octagons",
+        "lines": [
+          "24 Ultratech Octagons"
+        ],
+        "source": {
+          "page": 3,
+          "query": "24 Ultratech Octagons"
+        }
+      },
+      {
+        "count": "",
+        "name": "player screens",
+        "lines": [
+          "Player Screens (1 per race)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Player Screens (1 per race)"
+        }
+      },
+      {
+        "count": "",
+        "name": "race sheets",
+        "lines": [
+          "Race Sheets (1 per race)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Race Sheets (1 per race)"
+        }
+      },
+      {
+        "count": "",
+        "name": "starting cards",
+        "lines": [
+          "Starting Cards (1 per race)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Starting Cards (1 per race)"
+        }
+      },
+      {
+        "count": "41",
+        "name": "research cards",
+        "lines": [
+          "41 Research cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "41 Research cards"
+        }
+      },
+      {
+        "count": "40",
+        "name": "colony cards",
+        "lines": [
+          "40 Colony Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "40 Colony Cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "colony bid track cards",
+        "lines": [
+          "8 Colony Bid Track Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Colony Bid Track Cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "research team bid track cards",
+        "lines": [
+          "8 Research Team Bid Track Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Research Team Bid Track Cards"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Confluence cards",
+        "lines": [
+          "12 Confluence Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 Confluence Cards"
+        }
+      },
+      {
+        "count": "26",
+        "name": "Caylion cards",
+        "lines": [
+          "26 Caylion cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "26 Caylion cards"
+        }
+      },
+      {
+        "count": "32",
+        "name": "Eni Et cards",
+        "lines": [
+          "32 Eni Et cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "32 Eni Et cards"
+        }
+      },
+      {
+        "count": "38",
+        "name": "Faderan cards",
+        "lines": [
+          "38 Faderan cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "38 Faderan cards"
+        }
+      },
+      {
+        "count": "33",
+        "name": "Im'dril cards",
+        "lines": [
+          "33 Im’dril cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "33 Im’dril cards"
+        }
+      },
+      {
+        "count": "25",
+        "name": "Kjasjavikalimm cards",
+        "lines": [
+          "25 Kjasjavikalimm cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "25 Kjasjavikalimm cards"
+        }
+      },
+      {
+        "count": "41",
+        "name": "Kt'Zr'Kt'Rtl cards",
+        "lines": [
+          "41 Kt’Zr’Kt’Rtl cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "41 Kt’Zr’Kt’Rtl cards"
+        }
+      },
+      {
+        "count": "29",
+        "name": "Unity cards",
+        "lines": [
+          "29 Unity cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "29 Unity cards"
+        }
+      },
+      {
+        "count": "27",
+        "name": "Yengii cards",
+        "lines": [
+          "27 Yengii cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "27 Yengii cards"
+        }
+      },
+      {
+        "count": "27",
+        "name": "Zeth cards",
+        "lines": [
+          "27 Zeth cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "27 Zeth cards"
+        }
+      }
+    ]
+  },
+  "summoner-wars-master-set": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/summoner-wars-master-set.json",
+    "page": 4,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "rulebook",
+        "lines": [
+          "1 Rulebook • 1 Battlefield Board • 5 Six-Sided Dice"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Rulebook"
+        }
+      },
+      {
+        "count": "1",
+        "name": "battlefield board",
+        "lines": [
+          "1 Rulebook • 1 Battlefield Board • 5 Six-Sided Dice"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Battlefield Board"
+        }
+      },
+      {
+        "count": "5",
+        "name": "six-sided dice",
+        "lines": [
+          "1 Rulebook • 1 Battlefield Board • 5 Six-Sided Dice"
+        ],
+        "source": {
+          "page": 4,
+          "query": "5 Six-Sided Dice"
+        }
+      },
+      {
+        "count": "20",
+        "name": "wound markers",
+        "lines": [
+          "20 Wound Markers • 225 Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "20 Wound Markers"
+        }
+      },
+      {
+        "count": "225",
+        "name": "cards",
+        "lines": [
+          "20 Wound Markers • 225 Cards"
+        ],
+        "source": {
+          "page": 4,
+          "query": "225 Cards"
+        }
+      }
+    ]
+  },
+  "letters-from-whitechapel": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/letters-from-whitechapel.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "rulebook",
+        "lines": [
+          "– This rulebook"
+        ],
+        "source": {
+          "page": 3,
+          "query": "This rulebook"
+        }
+      },
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "– 1 Game board representing the Whitechapel district in 1888"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Game board"
+        }
+      },
+      {
+        "count": "6",
+        "name": "reference sheets",
+        "lines": [
+          "– 6 Reference sheets"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Reference sheets"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Jack's Letter sheets",
+        "lines": [
+          "– 4 Jack’s Letter sheets (Dear Boss, Saucy Jacky, From Hell, and"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Jack’s Letter sheets"
+        }
+      },
+      {
+        "count": "1",
+        "name": "die-cut punchboard",
+        "lines": [
+          "– 1 Die-cut punchboard containing:"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Die-cut punchboard"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Head of the Investigation tiles",
+        "lines": [
+          "- 5 Head of the Investigation tiles (1 each of blue, yellow, brown"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Head of the Investigation tiles"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Special Movement tokens",
+        "lines": [
+          "- 5 Special Movement tokens (3 Coach and 2 Alley)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Special Movement tokens"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Police Patrol tokens",
+        "lines": [
+          "– 7 Black wooden Police Patrol tokens (2 false tokens, and 1 each of"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Black wooden Police Patrol tokens"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Woman tokens",
+        "lines": [
+          "– 8 White wooden Woman tokens, 5 marked with red and 3 unmarked"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 White wooden Woman tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Time of the Crime token",
+        "lines": [
+          "– 1 Red wooden Time of the Crime token"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Red wooden Time of the Crime token"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Wretched pawns",
+        "lines": [
+          "– 5 White wooden Wretched pawns"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 White wooden Wretched pawns"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Policeman pawns",
+        "lines": [
+          "– 5 Wooden Policeman pawns (1 each of blue, yellow, brown, red, and"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Wooden Policeman pawns"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Jack pawns",
+        "lines": [
+          "– 2 Black wooden Jack pawns"
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 Black wooden Jack pawns"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Jack the Ripper screen",
+        "lines": [
+          "– 1 Jack the Ripper screen"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Jack the Ripper screen"
+        }
+      },
+      {
+        "count": "1",
+        "name": "pad of move track sheets",
+        "lines": [
+          "– 1 Pad of Jack the Ripper move track sheets"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Pad of Jack the Ripper move track sheets"
+        }
+      },
+      {
+        "count": "3",
+        "name": "False Clue markers",
+        "lines": [
+          "– 3 Transparent blue plastic False Clue markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Transparent blue plastic False Clue markers"
+        }
+      },
+      {
+        "count": "19",
+        "name": "Clue markers",
+        "lines": [
+          "– 19 Transparent yellow plastic Clue markers; and"
+        ],
+        "source": {
+          "page": 3,
+          "query": "19 Transparent yellow plastic Clue markers"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Crime Scene markers",
+        "lines": [
+          "– 5 Transparent red plastic Crime Scene markers."
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Transparent red plastic Crime Scene markers"
+        }
+      }
+    ]
+  },
+  "horizons-of-spirit-island": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/horizons-of-spirit-island.json",
+    "page": 4,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "gameboard",
+        "lines": [
+          "1 GAMEBOARD"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 GAMEBOARD"
+        }
+      },
+      {
+        "count": "1",
+        "name": "quick start guide",
+        "lines": [
+          "1 QUICK START GUIDE"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 QUICK START GUIDE"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Spirit panels",
+        "lines": [
+          "5 SPIRIT PANELS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "5 SPIRIT PANELS"
+        }
+      },
+      {
+        "count": "27",
+        "name": "Explorer tokens",
+        "lines": [
+          "27 EXPLORER TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "27 EXPLORER TOKENS"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Dahan tokens",
+        "lines": [
+          "24 DAHAN TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "24 DAHAN TOKENS"
+        }
+      },
+      {
+        "count": "18",
+        "name": "City tokens",
+        "lines": [
+          "18 CITY TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "18 CITY TOKENS"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Town tokens",
+        "lines": [
+          "24 TOWN TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "24 TOWN TOKENS"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Explorer x3 tokens",
+        "lines": [
+          "6 EXPLORER X3 TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "6 EXPLORER X3 TOKENS"
+        }
+      },
+      {
+        "count": "21",
+        "name": "Blight tokens",
+        "lines": [
+          "21 BLIGHT TOKENS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "21 BLIGHT TOKENS"
+        }
+      },
+      {
+        "count": "30",
+        "name": "Energy markers",
+        "lines": [
+          "30 ENERGY MARKERS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "30 ENERGY MARKERS"
+        }
+      },
+      {
+        "count": "21",
+        "name": "1-Energy markers",
+        "lines": [
+          "(21 1-ENERGY MARKERS)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "21 1-ENERGY MARKERS"
+        }
+      },
+      {
+        "count": "9",
+        "name": "3-Energy markers",
+        "lines": [
+          "(9 3-ENERGY MARKERS)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "9 3-ENERGY MARKERS"
+        }
+      },
+      {
+        "count": "39",
+        "name": "Spirit Presence",
+        "lines": [
+          "39 SPIRIT PRESENCE"
+        ],
+        "source": {
+          "page": 4,
+          "query": "39 SPIRIT PRESENCE"
+        }
+      },
+      {
+        "count": "9",
+        "name": "single-turn effect markers",
+        "lines": [
+          "9 SINGLE-TURN EFFECT MARKERS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "9 SINGLE-TURN EFFECT MARKERS"
+        }
+      },
+      {
+        "count": "21",
+        "name": "Fear markers",
+        "lines": [
+          "21 FEAR MARKERS"
+        ],
+        "source": {
+          "page": 4,
+          "query": "21 FEAR MARKERS"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Terror Level divider cards",
+        "lines": [
+          "2 TERROR LEVEL DIVIDER CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "2 TERROR LEVEL DIVIDER CARDS"
+        }
+      },
+      {
+        "count": "15",
+        "name": "Fear cards",
+        "lines": [
+          "15 FEAR CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "15 FEAR CARDS"
+        }
+      },
+      {
+        "count": "15",
+        "name": "Invader cards",
+        "lines": [
+          "15 INVADER CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "15 INVADER CARDS"
+        }
+      },
+      {
+        "count": "22",
+        "name": "Major Power cards",
+        "lines": [
+          "22 MAJOR POWER CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "22 MAJOR POWER CARDS"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Minor Power cards",
+        "lines": [
+          "36 MINOR POWER CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "36 MINOR POWER CARDS"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Unique Power cards",
+        "lines": [
+          "20 UNIQUE POWER CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "20 UNIQUE POWER CARDS"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Power Progression cards",
+        "lines": [
+          "5 POWER PROGRESSION CARDS"
+        ],
+        "source": {
+          "page": 5,
+          "query": "5 POWER PROGRESSION CARDS"
+        }
+      }
+    ]
   }
 }

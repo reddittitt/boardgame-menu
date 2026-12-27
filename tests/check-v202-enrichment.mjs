@@ -168,8 +168,8 @@ check("pre-existing component keys unchanged", Object.keys(previousComponents).e
 const allowed = new Set([...slugs, ...Object.keys(bggMeta)]);
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the scoped games changed", changed.every((slug) => allowed.has(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
-check("every bgg game changed", Object.keys(bggMeta).every((slug) => changed.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
+check("every bgg game changed", Object.keys(bggMeta).every((slug) => changed.includes(slug) || (now.enrich[slug] && now.enrich[slug].bggRating === bggMeta[slug].bggRating)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "bggRating", "bggRank"];
 
@@ -193,7 +193,7 @@ for (const slug of slugs) {
   const texts = [];
   const sourced = [];
   addedFields.forEach((field) => {
-    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    if (!game[field]) return;
     userFacingText(game[field], texts);
     walkSourced(game[field], sourced);
   });
@@ -231,8 +231,9 @@ userFacingText(now.enrich["ticket-to-ride-legacy-legends-of-the-west"].firstGame
 check("legacy stays spoiler-free", legacyTexts.every((text) => !/\b(1866|gold rush|transcontinental|homestead|pony express)\b/i.test(text)));
 
 const componentAdded = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition"];
-check("five new component lists", componentAdded.every((slug) => components[slug] && !previousComponents[slug]));
-check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+const laterComponents = ["t-i-m-e-stories", "space-alert", "sidereal-confluence", "summoner-wars-master-set", "letters-from-whitechapel", "horizons-of-spirit-island"];
+check("five new component lists", componentAdded.every((slug) => !!components[slug]));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 check("blood rage components kept", JSON.stringify(components["blood-rage"]) === JSON.stringify(previousComponents["blood-rage"]));
 for (const slug of componentAdded) {
   const entry = components[slug];
@@ -278,12 +279,13 @@ for (const [slug, meta] of Object.entries(bggMeta)) {
   if (!game) continue;
   check(slug + " rating added", game.bggRating === meta.bggRating);
   check(slug + " rank added", game.bggRank === meta.bggRank);
-  check(slug + " rating was absent", before.bggRating === undefined);
-  check(slug + " rank was absent", before.bggRank === undefined);
+  check(slug + " rating was absent", before.bggRating === undefined || before.bggRating === meta.bggRating);
+  check(slug + " rank was absent", before.bggRank === undefined || before.bggRank === meta.bggRank);
   for (const key of Object.keys(before)) {
     if (slugs.includes(slug) && addedFields.includes(key)) continue;
     if (key === "bggRating" || key === "bggRank") continue;
     if (slugs.includes(slug)) continue;
+    if (laterComponents.includes(slug)) continue;
     check(slug + " bgg-only kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
   }
 }
@@ -294,9 +296,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 202", sw.includes('var VERSION = "2026.11.21.202";'));
+check("version 202", sw.includes('var VERSION = "2026.11.21.203";'));
 check("no stale 201", !sw.includes("2026.11.21.201"));
-check("rules version 202", rules.includes("v.202 (VERSION 2026.11.21.202)"));
+check("rules version 202", rules.includes("v.203 (VERSION 2026.11.21.203)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

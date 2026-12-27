@@ -1,0 +1,279 @@
+/* v.203: rulebook-sourced enrichment for six group games. New lines
+   are checked against the cited page and against the whole rulebook so
+   that no run of more than 8 words is copied, with hyphen-split and
+   hyphen-joined sequences. Curly apostrophes are normalized first.
+   node tests/check-v203-enrichment.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "t-i-m-e-stories",
+  "space-alert",
+  "sidereal-confluence",
+  "summoner-wars-master-set",
+  "letters-from-whitechapel",
+  "horizons-of-spirit-island"
+];
+
+const skipped = {
+  "t-i-m-e-stories first-player": "first-player.json already has a sourced t-i-m-e-stories rule",
+  "t-i-m-e-stories startingResources": "startingResources was already filled from the rulebook",
+  "space-alert first-player": "first-player.json already has a sourced space-alert rule",
+  "space-alert startingResources": "startingResources was already filled from the rulebook",
+  "space-alert firstGameSetup": "the indexed rulebook has no distinct first-game setup",
+  "sidereal-confluence first-player": "the rulebook is a simultaneous game and never names a first player",
+  "sidereal-confluence startingResources": "startingResources was already filled from the rulebook",
+  "sidereal-confluence firstGameSetup": "the rulebook has no distinct first-game setup",
+  "summoner-wars-master-set first-player": "first-player.json already has a sourced summoner-wars rule",
+  "summoner-wars-master-set startingResources": "startingResources was already filled from the rulebook",
+  "summoner-wars-master-set firstGameSetup": "the rulebook has no distinct first-game setup",
+  "letters-from-whitechapel first-player": "first-player.json already has a sourced whitechapel rule",
+  "letters-from-whitechapel startingResources": "startingResources was already filled from the rulebook",
+  "letters-from-whitechapel player-count setup": "the rulebook does not vary setup by player count",
+  "letters-from-whitechapel firstGameSetup": "the rulebook has no distinct first-game setup",
+  "horizons-of-spirit-island first-player": "the rulebook is simultaneous and never names a first player",
+  "horizons-of-spirit-island startingResources": "startingResources was already filled from the rulebook"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source && typeof value.source === "object" && value.source.query) out.push(value);
+    Object.keys(value).forEach((key) => {
+      if (key !== "source") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "players" || key === "origin" || key === "label" || key === "lines" || key === "count" || key === "bggId") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("six target games", slugs.length === 6);
+check("lairs is not a target", !slugs.includes("lairs"));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+
+const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  check(slug + " teachingScript added", !!(game.teachingScript && Array.isArray(game.teachingScript.bullets) && game.teachingScript.bullets.length >= 5));
+  check(slug + " commonMistakes added", Array.isArray(game.commonMistakes) && game.commonMistakes.length > 0);
+  check(slug + " rulesGlossary added", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0);
+  check(slug + " startingResources kept", JSON.stringify(game.startingResources) === JSON.stringify(before.startingResources));
+  for (const key of Object.keys(before)) {
+    if (addedFields.includes(key)) continue;
+    check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+  const texts = [];
+  const sourced = [];
+  addedFields.forEach((field) => {
+    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    userFacingText(game[field], texts);
+    walkSourced(game[field], sourced);
+  });
+  check(slug + " new text paraphrases", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+check("time player-count setup added", !!(now.enrich["t-i-m-e-stories"].setupByPlayerCount && now.enrich["t-i-m-e-stories"].setupByPlayerCount["2"]));
+check("time first-game setup added", !!(now.enrich["t-i-m-e-stories"].firstGameSetup));
+check("space alert player-count setup added", !!(now.enrich["space-alert"].setupByPlayerCount && now.enrich["space-alert"].setupByPlayerCount["1"]));
+check("space alert has no first-game setup", !now.enrich["space-alert"].firstGameSetup);
+check("sidereal player-count setup added", !!(now.enrich["sidereal-confluence"].setupByPlayerCount && now.enrich["sidereal-confluence"].setupByPlayerCount["4"]));
+check("sidereal has no first-game setup", !now.enrich["sidereal-confluence"].firstGameSetup);
+check("summoner player-count setup added", !!(now.enrich["summoner-wars-master-set"].setupByPlayerCount && now.enrich["summoner-wars-master-set"].setupByPlayerCount["3"]));
+check("summoner has no first-game setup", !now.enrich["summoner-wars-master-set"].firstGameSetup);
+check("whitechapel has no player-count setup", !now.enrich["letters-from-whitechapel"].setupByPlayerCount && !now.enrich["letters-from-whitechapel"].playerCountSetup);
+check("whitechapel has no first-game setup", !now.enrich["letters-from-whitechapel"].firstGameSetup);
+check("horizons player-count setup added", !!(now.enrich["horizons-of-spirit-island"].setupByPlayerCount && now.enrich["horizons-of-spirit-island"].setupByPlayerCount["1"]));
+check("horizons first-game setup added", !!(now.enrich["horizons-of-spirit-island"].firstGameSetup));
+
+const timeTexts = [];
+userFacingText(now.enrich["t-i-m-e-stories"].teachingScript, timeTexts);
+userFacingText(now.enrich["t-i-m-e-stories"].commonMistakes, timeTexts);
+userFacingText(now.enrich["t-i-m-e-stories"].rulesGlossary, timeTexts);
+userFacingText(now.enrich["t-i-m-e-stories"].setupByPlayerCount, timeTexts);
+userFacingText(now.enrich["t-i-m-e-stories"].firstGameSetup, timeTexts);
+check("time stays spoiler-free", timeTexts.every((text) => !/\b(asylum|madeleine|vasil|hyacinthe|day room|scriptarium|desmarteau)\b/i.test(text)));
+
+check("six new component lists", slugs.every((slug) => components[slug] && !previousComponents[slug]));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || slugs.includes(slug)));
+for (const slug of slugs) {
+  const entry = components[slug];
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  (entry.items || []).forEach((item, index) => {
+    check(slug + " item " + index + " name", !!(item && item.name));
+    check(slug + " item " + index + " paraphrases", paraphrases(slug, item.name));
+    const itemPage = item && item.source && Number.isInteger(item.source.page) ? item.source.page : entry.page;
+    const itemCited = new Set((((book.pages || []).find((row) => row.page === itemPage) || {}).lines) || []);
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", itemCited.has(line) || cited.has(line)));
+    if (item && item.source && item.source.query) {
+      check(slug + " item " + index + " query on page " + item.source.page, pageBlob(slug, item.source.page).includes(String(item.source.query).toLowerCase()));
+    }
+  });
+}
+
+const timeItems = (components["t-i-m-e-stories"] && components["t-i-m-e-stories"].items) || [];
+check("time lists 8 agent pawns", timeItems.some((item) => item.count === "8" && item.source && item.source.query === "8 AGENT PAWNS"));
+check("time lists 24 state tokens", timeItems.some((item) => item.count === "24" && item.source && item.source.query === "24 STATE TOKENS"));
+const spaceItems = (components["space-alert"] && components["space-alert"].items) || [];
+check("space alert lists 16 threat tokens", spaceItems.some((item) => item.count === "16" && item.source && item.source.query === "2 sets of 8"));
+check("space alert lists uncounted bank", spaceItems.some((item) => item.count === "" && item.name === "bank" && item.source && item.source.query === "Bank."));
+const siderealItems = (components["sidereal-confluence"] && components["sidereal-confluence"].items) || [];
+check("sidereal lists 41 research cards", siderealItems.some((item) => item.count === "41" && item.source && item.source.query === "41 Research cards"));
+check("sidereal lists uncounted player screens", siderealItems.some((item) => item.count === "" && item.name === "player screens" && item.source && item.source.query === "Player Screens (1 per race)"));
+const summonerItems = (components["summoner-wars-master-set"] && components["summoner-wars-master-set"].items) || [];
+check("summoner lists 225 cards", summonerItems.some((item) => item.count === "225" && item.source && item.source.query === "225 Cards"));
+const whitechapelItems = (components["letters-from-whitechapel"] && components["letters-from-whitechapel"].items) || [];
+check("whitechapel lists 19 clue markers", whitechapelItems.some((item) => item.count === "19" && item.source && item.source.query === "19 Transparent yellow plastic Clue markers"));
+const horizonsItems = (components["horizons-of-spirit-island"] && components["horizons-of-spirit-island"].items) || [];
+check("horizons lists 27 explorer tokens", horizonsItems.some((item) => item.count === "27" && item.source && item.source.query === "27 EXPLORER TOKENS"));
+check("horizons lists 5 power progression cards", horizonsItems.some((item) => item.count === "5" && item.source && item.source.query === "5 POWER PROGRESSION CARDS"));
+
+check("sidereal first-player stays absent", !firstPlayer["sidereal-confluence"]);
+check("horizons first-player stays absent", !firstPlayer["horizons-of-spirit-island"]);
+
+for (const [name, reason] of Object.entries(skipped)) {
+  check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 203", sw.includes('var VERSION = "2026.11.21.203";'));
+check("no stale 202", !sw.includes("2026.11.21.202"));
+check("rules version 203", rules.includes("v.203 (VERSION 2026.11.21.203)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v203 enrichment ok (" + slugs.length + " games)");

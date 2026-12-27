@@ -164,7 +164,13 @@ const laterAdded = [
   "star-wars-rebellion",
   "twilight-struggle",
   "ticket-to-ride-legacy-legends-of-the-west",
-  "pax-pamir-second-edition"
+  "pax-pamir-second-edition",
+  "t-i-m-e-stories",
+  "space-alert",
+  "sidereal-confluence",
+  "summoner-wars-master-set",
+  "letters-from-whitechapel",
+  "horizons-of-spirit-island"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
@@ -260,9 +266,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.202";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.203";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.202 (VERSION 2026.11.21.202)"));
+check("rules version 184", rules.includes("v.203 (VERSION 2026.11.21.203)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
