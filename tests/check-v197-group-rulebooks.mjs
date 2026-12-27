@@ -55,7 +55,7 @@ const indexed = {
   },
   "twilight-struggle": {
     needles: ["twilight struggle", "ussr", "defcon"],
-    rulebook: "https://www.gmtgames.com/living_rules/TSRules2nd.pdf",
+    rulebook: "https://www.gmtgames.com/living_rules/TS_Rules_Deluxe.pdf",
     firstPlayer: true
   },
   "undaunted-stalingrad": {
