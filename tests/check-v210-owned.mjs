@@ -190,6 +190,23 @@ check("gather pages", JSON.parse(fs.readFileSync(path.join(root, "rulebooks/inde
   check("gather setup line stays intact", page1.some((line) => line.includes("Shuffle the deck and deal a hand of 5 cards")));
   check("gather components section is clean", componentsAt >= 0 && page1.slice(componentsAt, componentsAt + 8).join("|") === "COMPONENTS|16 Resource Production Tokens|4 Rugwort Tokens|2 Reference Cards|25 Critter Cards|53 Resource Cards|23 Construction Cards|7 Event Cards");
   check("gather index drops punchboard labels", page1.every((line) => !/Punchboard|FRONT/.test(line)));
+  const page2 = (book.pages.find((page) => page.page === 2) || {}).lines || [];
+  const scoringAt = page2.indexOf("SCORING");
+  const exampleAt = page2.indexOf("SCORING EXAMPLE");
+  const faqsAt = page2.indexOf("FAQS");
+  const captions = [
+    "(Because the Harvester and Gatherer both occupy the Homestead, it is worth 5 instead of 2. The Harvester and Gatherer then add +2 in total.)",
+    "(Without the Teacher, the School scores no bonus points.)",
+    "(Note that this Town has 2 Markets.)",
+    "(Because it is occupied by The Mayor, the Town Hall scores for itself, the Homestead, and one of the Markets, totaling to +3 bonus points.)",
+    "(Resource Production Tokens do not contribute to the score, except as a tiebreaker.)",
+    "(Unplayed cards do not contribute to the score.)",
+    "(Rugwort scores -2 points as the Player has no Watchtower and never paid to remove him.)"
+  ];
+  check("gather page 2 drops the fool card line", page2.every((line) => line !== "Place in any Player’s Town." && !line.includes("Place in any Player")));
+  check("gather scoring example follows scoring", scoringAt >= 0 && exampleAt === page2.indexOf("If still tied, Players share the victory!") + 1 && faqsAt > exampleAt);
+  check("gather scoring example captions", captions.every((caption, index) => page2[exampleAt + 1 + index] === caption));
+  check("gather scoring example has no card-art text", page2.slice(exampleAt + 1, exampleAt + 1 + captions.length).every((line) => !/copies|Punchboard|Place in any Player|Draw 1 card/.test(line)));
 }
 
 check("cod first player", firstPlayer["corps-of-discovery-duo"].query === "Player 2 takes the" && firstPlayer["corps-of-discovery-duo"].page === 5);
