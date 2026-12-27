@@ -30,11 +30,9 @@ const slugs = [
 const skipped = {
   "rallyman-gt first-player": "first-player.json already has a sourced rallyman-gt rule",
   "rallyman-gt startingResources": "startingResources was already filled from the rulebook",
-  "rallyman-gt BGG metadata": "BoardGameGeek HTML is blocked by Cloudflare, the XML API returns 401, and the public geekdo item payload has no weight, rating, rank, or player poll",
   "kelp-shark-vs-octopus first-player": "first-player.json already has a sourced kelp rule",
   "kelp-shark-vs-octopus startingResources": "startingResources was already filled from the rulebook",
   "kelp-shark-vs-octopus player-count setup": "the rulebook is a 2-player game and does not vary setup by player count",
-  "kelp-shark-vs-octopus dice bag": "the components page lists the dice bag as the garbled line \"5 1 Dice Bag\"",
   "qe first-player": "first-player.json already has a sourced qe rule",
   "qe startingResources": "startingResources was already filled from the rulebook",
   "qe components": "components.json already has a qe checklist",
@@ -222,13 +220,30 @@ for (const slug of componentAdded) {
   (entry.items || []).forEach((item, index) => {
     check(slug + " item " + index + " name", !!(item && item.name));
     check(slug + " item " + index + " paraphrases", paraphrases(slug, item.name));
-    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", cited.has(line)));
+    const itemPage = item && item.source && Number.isInteger(item.source.page) ? item.source.page : entry.page;
+    const itemCited = new Set((((book.pages || []).find((row) => row.page === itemPage) || {}).lines) || []);
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", itemCited.has(line) || cited.has(line)));
+    if (item && item.source && item.source.query) {
+      check(slug + " item " + index + " query on page " + item.source.page, pageBlob(slug, item.source.page).includes(String(item.source.query).toLowerCase()));
+    }
   });
 }
 check("gentle rain components stay absent", !components["a-gentle-rain"] && !previousComponents["a-gentle-rain"]);
 check("qe components kept", JSON.stringify(components.qe) === JSON.stringify(previousComponents.qe));
 
-check("rallyman still missing unverified BGG stats", !now.enrich["rallyman-gt"].weight && !now.enrich["rallyman-gt"].bggRating && !now.enrich["rallyman-gt"].bggRank && !now.enrich["rallyman-gt"].playerPoll);
+const rally = now.enrich["rallyman-gt"];
+check("rallyman weight", rally.weight === 2.2);
+check("rallyman rating", rally.bggRating === 7.1);
+check("rallyman rank", rally.bggRank === 1386);
+check("rallyman poll best", rally.playerPoll && rally.playerPoll.best === "4");
+check("rallyman poll recommended", rally.playerPoll && rally.playerPoll.recommended === "1–6");
+const kelpItems = (components["kelp-shark-vs-octopus"] && components["kelp-shark-vs-octopus"].items) || [];
+const diceBag = kelpItems.find((item) => item && item.name === "dice bag");
+const octopusBag = kelpItems.find((item) => item && item.name === "octopus bag");
+check("kelp lists 1 dice bag", !!(diceBag && diceBag.count === "1" && diceBag.source && diceBag.source.page === 3 && diceBag.source.query === "Dice Bag"));
+check("kelp dice bag query on page 3", pageBlob("kelp-shark-vs-octopus", 3).includes("dice bag"));
+check("kelp lists 1 octopus bag", !!(octopusBag && octopusBag.count === "1" && octopusBag.source && octopusBag.source.page === 5 && octopusBag.source.query === "Octopus bag"));
+check("kelp octopus bag query on page 5", pageBlob("kelp-shark-vs-octopus", 5).includes("octopus bag"));
 check("qe player-count setup added", !!(now.enrich.qe.setupByPlayerCount && now.enrich.qe.setupByPlayerCount["5"]));
 check("ludwig first-game setup added", !!(now.enrich["castles-of-mad-king-ludwig-collectors-edition"].firstGameSetup));
 check("kelp first-game setup added", !!(now.enrich["kelp-shark-vs-octopus"].firstGameSetup));

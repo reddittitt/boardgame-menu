@@ -2259,11 +2259,33 @@
       },
       {
         "count": "1",
+        "name": "dice bag",
+        "lines": [
+          "5 1 Dice Bag"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Dice Bag"
+        }
+      },
+      {
+        "count": "1",
         "name": "double-sided board",
         "lines": [
           "1 Doublesided",
           "Board"
         ]
+      },
+      {
+        "count": "1",
+        "name": "octopus bag",
+        "lines": [
+          "and 7 shells) into the Octopus bag."
+        ],
+        "source": {
+          "page": 5,
+          "query": "Octopus bag"
+        }
       }
     ]
   },
