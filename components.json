@@ -6472,6 +6472,17 @@
     "bggId": "371932",
     "items": [
       {
+        "count": "1",
+        "name": "main board",
+        "lines": [
+          "1 main board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 main board"
+        }
+      },
+      {
         "count": "4",
         "name": "player boards",
         "lines": [

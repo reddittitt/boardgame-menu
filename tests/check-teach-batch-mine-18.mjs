@@ -118,7 +118,7 @@ check("burgle rulebook", burgle.rulebook === "https://bgquick-rulebooks-relay.bg
 check("burgle roof", JSON.stringify(burgle.teachingScript).includes("roof") && JSON.stringify(burgle.teachingScript).includes("three safes"));
 
 const stop = games.enrich["cant-stop"];
-check("cant stop rulebook", stop.rulebook === "https://drive.google.com/file/d/1bzwXHpoMOzAZGH21uEbFCSc5yjT9bDkC/view");
+check("cant stop rulebook", stop.rulebook === "https://drive.google.com/uc?export=download&id=1bzwXHpoMOzAZGH21uEbFCSc5yjT9bDkC");
 check("cant stop three", JSON.stringify(stop.teachingScript).includes("three"));
 
 const uni = games.enrich["unicorn-glitterluck-cloud-stacking"];

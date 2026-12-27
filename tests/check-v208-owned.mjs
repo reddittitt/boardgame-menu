@@ -161,8 +161,8 @@ for (const slug of indexed) {
   check(slug + " searchable", now.enrich[slug].rulebookSearchable === true);
 }
 
-check("cant-stop keeps its Drive view URL", now.enrich["cant-stop"].rulebook === "https://drive.google.com/file/d/1bzwXHpoMOzAZGH21uEbFCSc5yjT9bDkC/view");
-check("navoria rulebook added", now.enrich["explorers-of-navoria"].rulebook === "https://drive.google.com/file/d/1O6d_htcl0pgvNT_mJiob_emU9iw-dN84/view?usp=drive_link");
+check("cant-stop uses the Drive download URL", now.enrich["cant-stop"].rulebook === "https://drive.google.com/uc?export=download&id=1bzwXHpoMOzAZGH21uEbFCSc5yjT9bDkC");
+check("navoria rulebook added", now.enrich["explorers-of-navoria"].rulebook === "https://drive.google.com/uc?export=download&id=1O6d_htcl0pgvNT_mJiob_emU9iw-dN84");
 check("cant-stop first player", firstPlayer["cant-stop"].query === "The youngest player starts" && firstPlayer["cant-stop"].page === 1);
 check("navoria first player", firstPlayer["explorers-of-navoria"].query === "Randomly determine the first" && firstPlayer["explorers-of-navoria"].page === 5);
 check("cant-stop query on page", pageBlob("cant-stop", 1).includes("the youngest player starts"));
@@ -212,6 +212,8 @@ for (const slug of ["explorers-of-navoria", "unmatched-adventures-teenage-mutant
 const navoriaItems = (components["explorers-of-navoria"] && components["explorers-of-navoria"].items) || [];
 check("navoria lists 60 townsfolk", navoriaItems.some((item) => item.count === "60" && item.name === "townsfolk cards"));
 check("navoria lists draw bag", navoriaItems.some((item) => item.count === "1" && item.name === "draw bag"));
+check("navoria lists main board", navoriaItems.some((item) => item.count === "1" && item.name === "main board" && item.source && item.source.query === "1 main board" && item.source.page === 3));
+check("navoria main board query on page", pageBlob("explorers-of-navoria", 3).includes("1 main board"));
 
 check("parks pending removed", now.enrich["parks-europe"].rulesStatus !== "pending" && !now.enrich["parks-europe"].rulesStatus);
 check("parks reminders filled", filled(now.enrich["parks-europe"].remindersText));
