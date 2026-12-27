@@ -36,7 +36,6 @@ const skipped = {
   "fiction player-count setup": "the rulebook does not vary setup by player count",
   "fiction firstGameSetup": "the rulebook has no distinct first-game setup",
   "fiction timer": "the timer is listed as not provided and is not a box component",
-  "fiction dry-erase markers": "the setup lists show one marker per side and never state the box total",
   "ai-space-puzzle first-player": "first-player.json already has a sourced ai-space-puzzle rule",
   "ai-space-puzzle startingResources": "startingResources was already filled from the rulebook",
   "ai-space-puzzle player-count setup": "the rulebook does not vary setup by player count",
@@ -261,7 +260,7 @@ const fictionItems = (components.fiction && components.fiction.items) || [];
 check("fiction lists 56 book cards", fictionItems.some((item) => item.count === "56" && item.name === "book cards" && item.source && item.source.query === "from deck of 56" && item.source.page === 1));
 check("fiction lists 60 clue tokens", fictionItems.some((item) => item.count === "60" && item.source && item.source.query === "60 Clue tokens"));
 check("fiction omits the timer", fictionItems.every((item) => !(item.source && item.source.query === "10 minute timer") && item.name !== "10 minute timer (not provided)"));
-check("fiction omits setup marker rows", fictionItems.every((item) => !(item.source && item.source.query === "1 Dry-erase marker")));
+check("fiction lists one uncounted dry-erase marker row", fictionItems.filter((item) => item && item.name === "dry-erase markers").length === 1 && fictionItems.some((item) => item.count === "" && item.name === "dry-erase markers" && Array.isArray(item.lines) && item.lines.length === 1 && item.lines[0] === "1 Dry-erase marker" && item.source && item.source.page === 1 && item.source.query === "1 Dry-erase marker"));
 const spaceItems = (components["ai-space-puzzle"] && components["ai-space-puzzle"].items) || [];
 check("ai space lists 16 room tiles", spaceItems.some((item) => item.count === "16" && item.source && item.source.query === "16 Room tiles"));
 check("ai space lists uncounted screen", spaceItems.some((item) => item.count === "" && item.name === "AI screen" && item.source && item.source.query === "AI screen"));
