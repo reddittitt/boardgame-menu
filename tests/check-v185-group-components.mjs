@@ -199,9 +199,9 @@ check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.it
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 185", sw.includes('var VERSION = "2026.11.21.195";'));
+check("version 185", sw.includes('var VERSION = "2026.11.21.196";'));
 check("no stale 184", !sw.includes("2026.11.21.184"));
-check("rules version 185", rules.includes("v.195 (VERSION 2026.11.21.195)"));
+check("rules version 185", rules.includes("v.196 (VERSION 2026.11.21.196)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -227,7 +227,7 @@ check("index.html catalog only adds v186 collection gaps", (() => {
   }
   delete left.enrich["rallyman-gt"];
   delete right.enrich["rallyman-gt"];
-  ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
+  ["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"].forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   if (left.enrich["raiders-of-scythia"] && right.enrich["raiders-of-scythia"]) {
     delete left.enrich["raiders-of-scythia"].startingResources;
     delete right.enrich["raiders-of-scythia"].startingResources;

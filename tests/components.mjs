@@ -1,4 +1,5 @@
 /* Component checklists quote their counts from a rulebook file or a BoardGameGeek line.
+   VERSION 2026.11.21.196
    Run: node tests/components.mjs */
 import fs from "fs";
 import path from "path";
@@ -152,7 +153,7 @@ assert(!enoughItems([{ count: "1", name: "Rulebook" }]), "one item rejected when
 assert(!enoughItems([{ count: "", name: "Game board" }]), "one uncounted item is rejected");
 
 const sw = read("sw.js");
-assert(/var VERSION = "2026\.11\.21\.195";/.test(sw), "service worker version");
+assert(/var VERSION = "2026\.11\.21\.196";/.test(sw), "service worker version");
 assert(sw.includes("./components.json"), "components.json is a shell file");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const originAt = sw.indexOf("url.origin !== self.location.origin", fetchAt);

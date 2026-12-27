@@ -1216,7 +1216,7 @@ for (const slug of slugs) {
       delete rightVideo.commonMistakes;
       delete rightVideo.rulesGlossary;
     }
-    if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species", "tac-tac-jack", "hollywood-1947", "sequoia", "bear-raid", "ragnarocks", "fiction", "avant-carde", "ai-space-puzzle", "catacombs-and-castles", "tetrarchia", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "iwo-jima-1945", "domain", "smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade"].includes(slug)) {
+    if (["a-gentle-rain", "doomtown-reloaded", "everdell-duo", "roll-through-the-ages-the-bronze-age", "the-search-for-lost-species", "tac-tac-jack", "hollywood-1947", "sequoia", "bear-raid", "ragnarocks", "fiction", "avant-carde", "ai-space-puzzle", "catacombs-and-castles", "tetrarchia", "psychic-pizza-deliverers-go-to-the-ghost-town", "braintopia", "kraken-attack", "shh", "pharaohs-gulo-gulo", "pick-a-pepper", "forbidden-bridge", "iwo-jima-1945", "domain", "smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"].includes(slug)) {
       ["rulebook", "rulebookPublisher", "rulebookSearchable", "quickStart", "turnStructure", "endOfGame", "endGameScoring", "startingResources", "rulesStatus"].forEach((key) => {
         delete leftVideo[key];
         delete rightVideo[key];
@@ -1383,7 +1383,7 @@ for (const slug of slugs) {
         delete rightFields[key];
       });
     }
-    const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade"]);
+    const v192Fill = new Set(["qe","dixit-journey","a-gentle-rain","kelp-shark-vs-octopus","roll-through-the-ages-the-bronze-age","everdell-duo","the-search-for-lost-species","santorini-pantheon-edition","fleet-the-dice-game-second-edition","doomtown-reloaded","tac-tac-jack","hollywood-1947","sequoia","bear-raid","ragnarocks","fiction","avant-carde","ai-space-puzzle","catacombs-and-castles","tetrarchia","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","shh","pharaohs-gulo-gulo","pick-a-pepper","forbidden-bridge","iwo-jima-1945","domain","smash-up-disney-edition","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","memory","checkers","nemos-war-the-ultimate-edition","rococo-deluxe-edition","suburbia-collectors-edition","stockpile-epic-edition","pyramid-arcade","carcassonne-big-box-4","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","axis-and-allies-1941","blood-rage","horizons-of-spirit-island","kahuna","letters-from-whitechapel","pax-pamir-second-edition","sidereal-confluence","space-alert"]);
     if (v192Fill.has(slug)) continue;
     assert(JSON.stringify(leftFields) === JSON.stringify(rightFields), slug + " catalog fields changed");
   }
@@ -1401,8 +1401,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "195"].join(".");
-const currentEscaped = ["2026", "11", "21", "195"].join("\\.");
+const currentVersion = ["2026", "11", "21", "196"].join(".");
+const currentEscaped = ["2026", "11", "21", "196"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",

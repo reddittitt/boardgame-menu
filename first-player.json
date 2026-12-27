@@ -233,6 +233,12 @@
     "query": "Give a random player the First Player Token",
     "from": "index"
   },
+  "axis-and-allies-1941": {
+    "text": "Each round the powers act in the printed order, beginning with the Soviet Union.",
+    "page": 6,
+    "query": "Soviet Union",
+    "from": "index"
+  },
   "azul": {
     "text": "The player who most recently visited Portugal takes the starting player marker (F).",
     "page": 2,
@@ -333,6 +339,12 @@
     "text": "Blue acts first, then yellow, then red, then green.",
     "page": 1,
     "query": "The order of play is as",
+    "from": "index"
+  },
+  "blood-rage": {
+    "text": "The player born furthest north takes the First Player token and opens the First Age.",
+    "page": 11,
+    "query": "born furthest to the north",
     "from": "index"
   },
   "bohnanza": {
@@ -471,6 +483,12 @@
     "text": "Turns move clockwise, and the youngest person at the table opens play.",
     "page": 4,
     "query": "starting with the youngest player",
+    "from": "index"
+  },
+  "carcassonne-big-box-4": {
+    "text": "The table may choose the opening player, or the youngest player may begin.",
+    "page": 2,
+    "query": "youngest player begin",
     "from": "index"
   },
   "carcassonne-hunters-and-gatherers": {
@@ -1343,6 +1361,12 @@
     "query": "Randomly choose a player to be the first active player",
     "from": "index"
   },
+  "kahuna": {
+    "text": "Whoever more desperately needs a vacation takes the first turn, then the two players alternate.",
+    "page": 2,
+    "query": "needs a vacation",
+    "from": "index"
+  },
   "kanagawa": {
     "text": "Choose the first player however you like.",
     "page": 7,
@@ -1425,6 +1449,12 @@
     "text": "The Land side opens, and in a team game the youngest Land teammate takes that first turn.",
     "page": 6,
     "query": "Land goes first",
+    "from": "index"
+  },
+  "letters-from-whitechapel": {
+    "text": "One player takes Jack the Ripper, and the other players share the detectives.",
+    "page": 6,
+    "query": "One player becomes Jack",
     "from": "index"
   },
   "lewis-and-clark-the-expedition": {
@@ -1835,6 +1865,12 @@
     "query": "The player who last used a",
     "from": "index"
   },
+  "pax-pamir-second-edition": {
+    "text": "After every player has chosen a starting loyalty, the last player to choose takes the opening turn.",
+    "page": 4,
+    "query": "take the first turn",
+    "from": "index"
+  },
   "pente": {
     "text": "Chance decides who places the opening stone on the center point.",
     "page": 1,
@@ -2073,6 +2109,12 @@
     "text": "The youngest player becomes first player and takes the matching token.",
     "page": 5,
     "query": "The youngest player becomes the First Player",
+    "from": "index"
+  },
+  "robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition": {
+    "text": "The youngest player becomes First Player and takes the First Player token.",
+    "page": 5,
+    "query": "youngest player becomes the First Player",
     "from": "index"
   },
   "rococo-deluxe-edition": {
@@ -2421,6 +2463,12 @@
     "text": "The youngest player, or whoever says Sorry most often, takes the opening turn, and play moves left.",
     "page": 1,
     "query": "The youngest player (or the one who says",
+    "from": "index"
+  },
+  "space-alert": {
+    "text": "When actions resolve, the captain acts first and play continues clockwise.",
+    "page": 4,
+    "query": "starting with the captain",
     "from": "index"
   },
   "splendor": {
