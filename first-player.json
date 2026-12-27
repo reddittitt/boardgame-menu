@@ -467,6 +467,12 @@
     "query": "The last player to water a plant",
     "from": "index"
   },
+  "cant-stop": {
+    "text": "The youngest player opens the game, then turns continue clockwise.",
+    "page": 1,
+    "query": "The youngest player starts",
+    "from": "index"
+  },
   "caper-europe": {
     "text": "The Round Tracker icon shows which Mastermind leads that round.",
     "page": 4,
@@ -963,6 +969,12 @@
     "text": "The group names who opens, using any lighthearted criterion they like, and play then moves clockwise.",
     "page": 1,
     "query": "player to go first",
+    "from": "index"
+  },
+  "explorers-of-navoria": {
+    "text": "The table randomly chooses who opens, and that player takes turn-order space 1.",
+    "page": 5,
+    "query": "Randomly determine the first",
     "from": "index"
   },
   "ezra-and-nehemiah": {

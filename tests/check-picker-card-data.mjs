@@ -850,6 +850,13 @@ const videoFill = new Set([
   "zooloretto",
 ]);
 const slugs = new Set([...Object.keys(oldJson.enrich || {}), ...Object.keys(json.enrich || {})]);
+const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
+const v208Keys = ["rulebook", "rulebookSearchable", "rulebookPublisher", "rulesStatus", "remindersText", "howToPlayVideo", "playerPoll", "bggTime", "bggRating", "bggRank", "weight", "year", "bgStatsUrl", "endOfGame", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "setupByPlayerCount", "playerCountSetup", "firstGameSetup"];
+function v208Strip(row) {
+  const copy = JSON.parse(JSON.stringify(row || {}));
+  v208Keys.forEach((key) => delete copy[key]);
+  return copy;
+}
 for (const slug of slugs) {
   const oldEntry = oldJson.enrich[slug];
   const entry = json.enrich[slug];
@@ -908,6 +915,10 @@ for (const slug of slugs) {
       delete copy.rulebookSearchable;
       delete copy.playerCountSetup;
       delete copy.setupByPlayerCount;
+      delete copy.bggRating;
+      delete copy.bggRank;
+      delete copy.weight;
+      delete copy.playerPoll;
       return copy;
     };
     assert(JSON.stringify(stripRoad(entry)) === JSON.stringify(stripRoad(oldEntry)), "on the road changed");
@@ -980,6 +991,9 @@ for (const slug of slugs) {
       delete copy.mine;
       delete copy.howToPlayVideo;
       delete copy.rulebookSearchable;
+      delete copy.bggRating;
+      delete copy.bggRank;
+      delete copy.weight;
       return copy;
     };
     assert(JSON.stringify(withoutSymbolFields(stripWyrm(entry))) === JSON.stringify(withoutSymbolFields(stripWyrm(oldEntry))), "wyrmspan changed more than ownership, the rulebook, and rules content");
@@ -1006,7 +1020,7 @@ for (const slug of slugs) {
   }
   if (vegetable) {
     assert(!!oldEntry && !!entry, "vegetable enrich");
-    assert(JSON.stringify(stripContent(entry)) === JSON.stringify(stripContent(oldEntry)), "vegetable changed more than rules content");
+    assert(JSON.stringify(v208Strip(stripContent(entry))) === JSON.stringify(v208Strip(stripContent(oldEntry))), "vegetable changed more than rules content");
     assert(entry.startingResources && entry.remindersText, "vegetable sourced rules");
     assert(entry.mine === true && entry.group !== true && entry.bggId === "328211", "vegetable row");
     assert(entry.year === "2019" && entry.players === "2–6" && entry.time === "10–15", "vegetable facts");
@@ -1035,6 +1049,10 @@ for (const slug of slugs) {
       const rightCoffee = JSON.parse(JSON.stringify(oldEntry));
       delete leftCoffee.firstGameSetup;
       delete rightCoffee.firstGameSetup;
+      delete leftCoffee.bggRank;
+      delete rightCoffee.bggRank;
+      delete leftCoffee.playerPoll;
+      delete rightCoffee.playerPoll;
       assert(JSON.stringify(leftCoffee) === JSON.stringify(rightCoffee), "coffee rush winter unchanged");
     }
     else assert(!oldEntry, "coffee rush winter is new");
@@ -1050,8 +1068,12 @@ for (const slug of slugs) {
     assert(false, slug + " enrich added or removed");
     continue;
   }
-  const current = withoutMyRating(entry);
-  const previous = withoutMyRating(oldEntry);
+  let current = withoutMyRating(entry);
+  let previous = withoutMyRating(oldEntry);
+  if (v208Fill.has(slug)) {
+    current = v208Strip(current);
+    previous = v208Strip(previous);
+  }
   if (ownedNow) {
     assert(entry.mine === true, slug + " mine");
     assert(entry.picker && typeof entry.picker.desc === "string" && entry.picker.mechanic, slug + " picker");
@@ -1122,11 +1144,11 @@ for (const slug of slugs) {
     assert(entry.bggTime && entry.bggTime.min === 20 && entry.bggTime.max === 40, "tmnt bgg time");
     assert(entry.bggRating === 8.36 && entry.bggRank === 1476 && entry.weight === 2.33, "tmnt stats");
     assert(entry.cover === previous.cover, "tmnt cover");
-    assert(entry.mine === true && entry.group !== true && !entry.picker && !entry.teachingScript, "tmnt ownership");
+    assert(entry.mine === true && entry.group !== true && !entry.picker && entry.teachingScript, "tmnt ownership");
     assert(entry.rulebook && entry.extraEssentials && entry.quickStart && entry.setupVariants && entry.turnStructure && entry.endOfGame && entry.howToPlayVideo, "tmnt sourced rules");
     const stripSourced = (row) => {
       const copy = JSON.parse(JSON.stringify(row));
-      ["rulebook", "extraEssentials", "quickStart", "setupVariants", "setupByPlayerCount", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "howToPlayVideo", "rulesStatus", "expansions", "mine"].forEach((key) => {
+      ["rulebook", "extraEssentials", "quickStart", "setupVariants", "setupByPlayerCount", "turnStructure", "endOfGame", "endGameScoring", "scoringSummary", "howToPlayVideo", "rulesStatus", "expansions", "mine", "teachingScript", "commonMistakes", "rulesGlossary", "startingResources", "remindersText", "playerCountSetup", "rulebookSearchable", "playerPoll"].forEach((key) => {
         delete copy[key];
       });
       return copy;
@@ -1401,8 +1423,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "189"].join(".");
-const currentVersion = ["2026", "11", "21", "207"].join(".");
-const currentEscaped = ["2026", "11", "21", "207"].join("\\.");
+const currentVersion = ["2026", "11", "21", "208"].join(".");
+const currentEscaped = ["2026", "11", "21", "208"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",

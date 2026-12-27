@@ -70,7 +70,7 @@ assert(traffic && traffic.year === "2027" && traffic.time === "60–120", "infam
 assert(traffic.players === "1–5", "infamous players");
 assert(turtles && turtles.slug === "unmatched-adventures-teenage-mutant-ninja-turtles", "tmnt page");
 assert(turtles.year === "2025" && turtles.players === "1–4" && turtles.time === "20–40", "tmnt facts");
-assert(!turtles.teachingScript && !turtles.picker && turtles.mine === true, "tmnt has no invented picker");
+assert(turtles.teachingScript && !turtles.picker && turtles.mine === true, "tmnt has no invented picker");
 assert(turtles.rulebook && turtles.extraEssentials && turtles.quickStart && turtles.setupVariants && turtles.turnStructure && turtles.endOfGame && turtles.howToPlayVideo, "tmnt sourced rules");
 assert(turtles.mine === true && turtles.group !== true, "tmnt ownership flags");
 assert(JSON.stringify((json.ownersByBggId || {})["425276"]) === '["Cody"]', "tmnt is Cody-owned");
@@ -129,7 +129,7 @@ const zeek = seedFromOwners("Zeek", [
 ]);
 assert(zeek.length === 1 && zeek[0].bggId === 3, "another owner's shelf still seeds a shared preorder");
 
-assert(sw.includes('var VERSION = "2026.11.21.207";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.208";'), "service worker version");
 assert(sw.includes('"./preordered.js"'), "preordered.js is in the shell");
 assert(sw.includes('"./data/preordered.json"'), "preordered.json is in the shell");
 const fetchAt = sw.indexOf('addEventListener("fetch"');

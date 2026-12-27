@@ -188,7 +188,8 @@ const laterAdded = [
   "smash-up-disney-edition",
   "shh",
   "pharaohs-gulo-gulo",
-  "pick-a-pepper"
+  "pick-a-pepper",
+  "explorers-of-navoria"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
@@ -284,9 +285,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.207";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.208";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.207 (VERSION 2026.11.21.207)"));
+check("rules version 184", rules.includes("v.208 (VERSION 2026.11.21.208)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -321,6 +322,8 @@ check("index.html catalog only adds v186 collection gaps", (() => {
     delete left.enrich["kelp-shark-vs-octopus"].expansions;
     delete right.enrich["kelp-shark-vs-octopus"].expansions;
   }
+    const v208Drop = ["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"];
+  v208Drop.forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   return JSON.stringify(left) === JSON.stringify(right);
 })());
 
