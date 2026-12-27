@@ -3104,6 +3104,28 @@
         }
       },
       {
+        "count": "",
+        "name": "dollar coins in different denominations",
+        "lines": [
+          "Dollar coins in different denominations"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Dollar coins in different denominations"
+        }
+      },
+      {
+        "count": "",
+        "name": "bank slips",
+        "lines": [
+          "Bank slips"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Bank slips"
+        }
+      },
+      {
         "count": "1",
         "name": "rules booklet",
         "lines": [
@@ -3198,6 +3220,40 @@
         "source": {
           "page": 2,
           "query": "Cylinders (55)"
+        }
+      },
+      {
+        "count": "",
+        "name": "loyalty dials and player boards",
+        "lines": [
+          "Loyalty Dial and Player",
+          "Board in each player color"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Loyalty Dial and Player"
+        }
+      },
+      {
+        "count": "",
+        "name": "favored suit marker",
+        "lines": [
+          "Favored Suit Marker"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Favored Suit Marker"
+        }
+      },
+      {
+        "count": "",
+        "name": "ruler tokens",
+        "lines": [
+          "Ruler Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Ruler Tokens"
         }
       },
       {

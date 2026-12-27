@@ -258,8 +258,18 @@ const tiItems = (components["twilight-imperium-fourth-edition"] && components["t
 check("ti lists 354 plastic units", tiItems.some((item) => item.count === "354" && item.source && item.source.query === "354 Plastic Units"));
 const legacyItems = (components["ticket-to-ride-legacy-legends-of-the-west"] && components["ticket-to-ride-legacy-legends-of-the-west"].items) || [];
 check("legacy lists 280 plastic trains", legacyItems.some((item) => item.count === "280" && item.source && item.source.query === "plastic trains"));
+check("legacy lists uncounted dollar coins", legacyItems.some((item) => item.count === "" && item.name === "dollar coins in different denominations" && item.source && item.source.page === 3 && item.source.query === "Dollar coins in different denominations"));
+check("legacy lists uncounted bank slips", legacyItems.some((item) => item.count === "" && item.name === "bank slips" && item.source && item.source.page === 3 && item.source.query === "Bank slips"));
+check("legacy dollar coins query on page 3", pageBlob("ticket-to-ride-legacy-legends-of-the-west", 3).includes("dollar coins in different denominations"));
+check("legacy bank slips query on page 3", pageBlob("ticket-to-ride-legacy-legends-of-the-west", 3).includes("bank slips"));
 const paxItems = (components["pax-pamir-second-edition"] && components["pax-pamir-second-edition"].items) || [];
 check("pax lists 142 cards", paxItems.some((item) => item.count === "142" && item.source && item.source.page === 3));
+check("pax lists uncounted loyalty dials and player boards", paxItems.some((item) => item.count === "" && item.name === "loyalty dials and player boards" && item.source && item.source.page === 2 && item.source.query === "Loyalty Dial and Player"));
+check("pax lists uncounted ruler tokens", paxItems.some((item) => item.count === "" && item.name === "ruler tokens" && item.source && item.source.page === 2 && item.source.query === "Ruler Tokens"));
+check("pax lists uncounted favored suit marker", paxItems.some((item) => item.count === "" && item.name === "favored suit marker" && item.source && item.source.page === 2 && item.source.query === "Favored Suit Marker"));
+check("pax loyalty query on page 2", pageBlob("pax-pamir-second-edition", 2).includes("loyalty dial and player"));
+check("pax ruler tokens query on page 2", pageBlob("pax-pamir-second-edition", 2).includes("ruler tokens"));
+check("pax favored suit marker query on page 2", pageBlob("pax-pamir-second-edition", 2).includes("favored suit marker"));
 
 for (const [slug, meta] of Object.entries(bggMeta)) {
   const game = now.enrich[slug];
