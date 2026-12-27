@@ -5097,25 +5097,14 @@
     "bggId": "",
     "items": [
       {
-        "count": "1",
-        "name": "dry-erase marker",
-        "lines": [
-          "1 Dry-erase marker"
-        ],
-        "source": {
-          "page": 1,
-          "query": "1 Dry-erase marker"
-        }
-      },
-      {
-        "count": "1",
-        "name": "book card",
+        "count": "56",
+        "name": "book cards",
         "lines": [
           "1 Book card (from deck of 56)"
         ],
         "source": {
           "page": 1,
-          "query": "1 Book card"
+          "query": "from deck of 56"
         }
       },
       {
@@ -5138,17 +5127,6 @@
         "source": {
           "page": 1,
           "query": "60 Clue tokens"
-        }
-      },
-      {
-        "count": "1",
-        "name": "guesser dry-erase marker",
-        "lines": [
-          "1 Dry-erase marker"
-        ],
-        "source": {
-          "page": 1,
-          "query": "1 Dry-erase marker"
         }
       },
       {
@@ -5182,17 +5160,6 @@
         "source": {
           "page": 1,
           "query": "3 Fact/Fiction tokens"
-        }
-      },
-      {
-        "count": "",
-        "name": "10 minute timer (not provided)",
-        "lines": [
-          "10 minute timer (not provided)"
-        ],
-        "source": {
-          "page": 1,
-          "query": "10 minute timer"
         }
       }
     ]
