@@ -304,10 +304,25 @@ USER_AGENTS = (
 )
 
 
+def drive_file_id(url: str) -> str | None:
+    match = re.search(r"drive\.google\.com/file/d/([^/?#]+)", url, re.I)
+    if match:
+        return match.group(1)
+    match = re.search(r"drive\.google\.com/(?:open|uc)\?[^#]*\bid=([^&#]+)", url, re.I)
+    if match:
+        return match.group(1)
+    return None
+
+
 def candidate_urls(url: str) -> list[str]:
     urls = [url]
     if "dropbox.com" in url.lower() and "dl=0" in url:
         urls.append(url.replace("dl=0", "dl=1"))
+    file_id = drive_file_id(url)
+    if file_id:
+        download_url = "https://drive.google.com/uc?export=download&id=" + file_id
+        if download_url not in urls:
+            urls.append(download_url)
     return urls
 
 

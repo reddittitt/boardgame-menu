@@ -11,6 +11,7 @@ import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
+const v208Fill = new Set(["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"]);
 function check(name, ok) {
   if (!ok) failures.push(name);
   console.log((ok ? "ok " : "FAIL ") + name);
@@ -156,12 +157,12 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
 check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
-check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug]));
+check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || slug === "cant-stop" || slug === "explorers-of-navoria"));
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
 const laterEnrich = new Set(["twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","blood-rage","axis-and-allies-1941","horizons-of-spirit-island","kahuna","letters-from-whitechapel","sidereal-confluence","space-alert","summoner-wars-master-set","t-i-m-e-stories","the-uzzle","undaunted-stalingrad","wavelength","santorini-pantheon-edition","fleet-the-dice-game-second-edition","trains-rising-sun","doomtown-reloaded","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kiri-ai-the-duel","avant-carde","suspend","psychic-pizza-deliverers-go-to-the-ghost-town","braintopia","kraken-attack","stop-thief","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"]);
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the eight games changed", changed.every((slug) => slugs.includes(slug) || laterEnrich.has(slug)));
+check("only the eight games changed", changed.every((slug) => v208Fill.has(slug) || slugs.includes(slug) || laterEnrich.has(slug)));
 check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
@@ -208,7 +209,7 @@ for (const slug of slugs) {
 }
 
 const componentAdded = ["rallyman-gt", "kelp-shark-vs-octopus", "the-search-for-lost-species"];
-const laterComponents = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"];
+const laterComponents = ["twilight-imperium-fourth-edition", "star-wars-rebellion", "twilight-struggle", "ticket-to-ride-legacy-legends-of-the-west", "pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria"];
 check("three new component lists", componentAdded.every((slug) => !!components[slug]));
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || laterComponents.includes(slug)));
 for (const slug of componentAdded) {
@@ -257,9 +258,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 201", sw.includes('var VERSION = "2026.11.21.207";'));
+check("version 201", sw.includes('var VERSION = "2026.11.21.208";'));
 check("no stale 200", !sw.includes("2026.11.21.200"));
-check("rules version 201", rules.includes("v.207 (VERSION 2026.11.21.207)"));
+check("rules version 201", rules.includes("v.208 (VERSION 2026.11.21.208)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

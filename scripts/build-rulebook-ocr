@@ -169,11 +169,26 @@ def clean_lines(raw_lines: list[str]) -> list[str]:
     return cleaned
 
 
+def drive_file_id(url: str) -> str | None:
+    match = re.search(r"drive\.google\.com/file/d/([^/?#]+)", url, re.I)
+    if match:
+        return match.group(1)
+    match = re.search(r"drive\.google\.com/(?:open|uc)\?[^#]*\bid=([^&#]+)", url, re.I)
+    if match:
+        return match.group(1)
+    return None
+
+
 def download(url: str, dest: Path) -> None:
     errors: list[str] = []
     candidates = [url]
     if "dropbox.com" in url.lower() and "dl=0" in url:
         candidates.append(url.replace("dl=0", "dl=1"))
+    file_id = drive_file_id(url)
+    if file_id:
+        download_url = "https://drive.google.com/uc?export=download&id=" + file_id
+        if download_url not in candidates:
+            candidates.append(download_url)
     for candidate in candidates:
         for agent in USER_AGENTS:
             request = urllib.request.Request(candidate, headers={"User-Agent": agent, "Accept": "application/pdf,*/*"})
@@ -230,7 +245,7 @@ def ocr_tsv(image: Path) -> str:
         ["tesseract", str(image), "stdout", "-l", "eng", "--oem", "1", "--psm", "3", "tsv"],
         check=True,
         capture_output=True,
-        timeout=180,
+        timeout=360,
     )
     return proc.stdout.decode("utf-8", errors="replace")
 
@@ -414,7 +429,7 @@ def read_prepared(image: Path, page_width: float, page_height: float, rotation: 
         ["tesseract", str(image), "stdout", "-l", "eng", "--oem", "1", "--psm", psm, "tsv"],
         check=True,
         capture_output=True,
-        timeout=180,
+        timeout=360,
     )
     tsv = proc.stdout.decode("utf-8", errors="replace")
     pixel_w, pixel_h = image_size(image)

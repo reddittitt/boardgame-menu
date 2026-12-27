@@ -179,10 +179,6 @@ const EXCLUDE_WITHOUT_PICKER = [
 const DASH_WEIGHT = [
   "air-land-and-sea-critters-at-war",
   "critters-at-war-flies-lies-and-supplies",
-  "explorers-of-navoria",
-  "finspan",
-  "fractured-sky",
-  "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper"
 ];
 const DASH_RATING = DASH_WEIGHT.filter((slug) => slug !== "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper");
 
@@ -302,7 +298,7 @@ for (const slug of DASH_RATING) {
   assert(pickCategories(games[slug]).rating === "BGG \u2014 / 10", slug + " rating dash");
 }
 const salt = games["sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper"];
-assert(salt.bggRating === 8 && !Number.isFinite(salt.weight), "salt expansion gap");
+assert(salt.bggRating === 8 && salt.weight === 2, "salt expansion gap");
 assert(pickCategories(salt).rating === "BGG 8.0 / 10", "salt rating");
 const azul = pickCategories(games.azul);
 assert(azul.type === "Puzzle / tile" && azul.style === "Competitive" && azul.time === "30\u201345 min", "Azul tags " + JSON.stringify(azul));

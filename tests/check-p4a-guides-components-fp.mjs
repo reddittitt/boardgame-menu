@@ -179,7 +179,7 @@ for (const slug of guideGames) {
 }
 
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
-check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || ["pictures","quiddler","sol-last-days-of-a-star","tabannusi-builders-of-ur","tainted-grail-the-fall-of-avalon","thats-not-a-hat-pop-culture","rallyman-gt","kelp-shark-vs-octopus","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"].includes(slug)));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug) || ["pictures","quiddler","sol-last-days-of-a-star","tabannusi-builders-of-ur","tainted-grail-the-fall-of-avalon","thats-not-a-hat-pop-culture","rallyman-gt","kelp-shark-vs-octopus","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria"].includes(slug)));
 check("lairs stays absent from components", !components.lairs && !previousComponents.lairs);
 
 for (const slug of componentAdded) {
@@ -206,7 +206,7 @@ for (const slug of Object.keys(componentSkipped)) {
 }
 
 check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
-check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug)));
+check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug) || slug === "cant-stop" || slug === "explorers-of-navoria"));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
 check("lairs stays absent from first-player.json", !Object.prototype.hasOwnProperty.call(firstPlayer, "lairs"));
 
@@ -232,9 +232,9 @@ for (const slug of Object.keys(firstSkipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 179", sw.includes('var VERSION = "2026.11.21.207";'));
+check("version 179", sw.includes('var VERSION = "2026.11.21.208";'));
 check("no stale 178", !sw.includes("2026.11.21.178"));
-check("rules version 179", rules.includes("v.207 (VERSION 2026.11.21.207)"));
+check("rules version 179", rules.includes("v.208 (VERSION 2026.11.21.208)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -290,6 +290,8 @@ check("index.html otherwise unchanged", (() => {
     delete left.enrich["kelp-shark-vs-octopus"].expansions;
     delete right.enrich["kelp-shark-vs-octopus"].expansions;
   }
+    const v208Drop = ["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"];
+  v208Drop.forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   return JSON.stringify(left) === JSON.stringify(right);
 })());
 

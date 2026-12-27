@@ -6463,5 +6463,110 @@
         }
       }
     ]
+  },
+  "explorers-of-navoria": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/explorers-of-navoria.json",
+    "page": 3,
+    "bggId": "371932",
+    "items": [
+      {
+        "count": "4",
+        "name": "player boards",
+        "lines": [
+          "4 player boards"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "markers",
+        "lines": [
+          "4@ markers",
+          "(1 in each colour)"
+        ]
+      },
+      {
+        "count": "60",
+        "name": "townsfolk cards",
+        "lines": [
+          "60 townsfolk cards",
+          "(12 of each type)"
+        ]
+      },
+      {
+        "count": "54",
+        "name": "goods tokens",
+        "lines": [
+          "54 goods tokens"
+        ]
+      },
+      {
+        "count": "36",
+        "name": "trading post tokens",
+        "lines": [
+          "36 trading post",
+          "tokens (9 in",
+          "each colour)"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "turn-order markers",
+        "lines": [
+          "4 turn-order",
+          "markers (1 in",
+          "each colour)"
+        ]
+      },
+      {
+        "count": "15",
+        "name": "action tokens",
+        "lines": [
+          "15 action tokens",
+          "(3 of each type)"
+        ]
+      },
+      {
+        "count": "10",
+        "name": "favour tiles",
+        "lines": [
+          "10 favour tiles"
+        ]
+      },
+      {
+        "count": "16",
+        "name": "favour markers",
+        "lines": [
+          "16 favour",
+          "markers (4 in",
+          "each colour)"
+        ]
+      },
+      {
+        "count": "12",
+        "name": "exploration markers",
+        "lines": [
+          "12 exploration",
+          "markers (3 in",
+          "each colour)"
+        ]
+      },
+      {
+        "count": "4",
+        "name": "reference cards",
+        "lines": [
+          "4 reference",
+          "cards"
+        ]
+      },
+      {
+        "count": "1",
+        "name": "draw bag",
+        "lines": [
+          "1 draw bag"
+        ]
+      }
+    ]
   }
 }

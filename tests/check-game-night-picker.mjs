@@ -270,12 +270,12 @@ nightExclude.forEach(function (slug) {
   assert(api.pickEventPool(game, cfg) === false, slug + " is still in the game night pool");
   assert(!pooled.some(function (row) { return row.slug === slug; }), slug + " was counted in the pool");
 });
-assert(pooled.length === 80, "game night pool " + pooled.length);
+assert(pooled.length === 83, "game night pool " + pooled.length);
 ["catan", "jaipur", "brass-pittsburgh", "growing-grounds", "radlands", "gloomhaven"].forEach(function (slug) {
   assert(games[slug], "missing fixture " + slug);
   assert(api.pickEventPool(games[slug], cfg) === false, slug + " should be out of the pool");
 });
-assert(api.pickerDifficulty(games["radlands"]) === "", "Radlands has no weight");
+assert(api.pickerDifficulty(games["radlands"]) !== "", "Radlands weight filled");
 assert(games["growing-grounds"].preordered === true, "Growing Grounds is preordered");
 assert(!games["gloomhaven"].owners.includes("Cody"), "fixture game is not Cody's");
 assert(excludeSlugs.includes("spot-it"), "Spot it is a vacation exclusion");

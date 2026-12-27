@@ -146,6 +146,8 @@ const laterAdded = [
   "shh",
   "pharaohs-gulo-gulo",
   "pick-a-pepper"
+,
+  "explorers-of-navoria"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -264,7 +266,7 @@ check("snailed it does not treat 18 points as a component count", !!(snail && sn
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 160", sw.includes('var VERSION = "2026.11.21.207";'));
+check("version 160", sw.includes('var VERSION = "2026.11.21.208";'));
 check("no stale 159", !sw.includes("2026.11.21.159"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

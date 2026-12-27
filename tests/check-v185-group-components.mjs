@@ -123,7 +123,7 @@ for (const slug of previousKeys) {
   else preserved += 1;
 }
 check("zero modifications or deletions of pre-existing keys", preserved === previousKeys.length);
-check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || ["rallyman-gt","kelp-shark-vs-octopus","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper"].includes(slug)));
+check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || ["rallyman-gt","kelp-shark-vs-octopus","the-search-for-lost-species","twilight-imperium-fourth-edition","star-wars-rebellion","twilight-struggle","ticket-to-ride-legacy-legends-of-the-west","pax-pamir-second-edition","t-i-m-e-stories","space-alert","sidereal-confluence","summoner-wars-master-set","letters-from-whitechapel","horizons-of-spirit-island","undaunted-stalingrad","fleet-the-dice-game-second-edition","kahuna","wits-and-wagers-its-vegas-baby","the-ark-of-the-covenant","tac-tac-jack","tetrarchia","hollywood-1947","sequoia","bear-raid","lignum","ragnarocks","fiction","ai-space-puzzle","catacombs-and-castles","axis-and-allies-1941","kraken-attack","pyramid-poker","smash-up-disney-edition","shh","pharaohs-gulo-gulo","pick-a-pepper","explorers-of-navoria"].includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
 
 for (const slug of added) {
@@ -199,9 +199,9 @@ check("that's not a hat does not invent an 80-card gift total", !!(hat && hat.it
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 185", sw.includes('var VERSION = "2026.11.21.207";'));
+check("version 185", sw.includes('var VERSION = "2026.11.21.208";'));
 check("no stale 184", !sw.includes("2026.11.21.184"));
-check("rules version 185", rules.includes("v.207 (VERSION 2026.11.21.207)"));
+check("rules version 185", rules.includes("v.208 (VERSION 2026.11.21.208)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
@@ -236,6 +236,8 @@ check("index.html catalog only adds v186 collection gaps", (() => {
     delete left.enrich["kelp-shark-vs-octopus"].expansions;
     delete right.enrich["kelp-shark-vs-octopus"].expansions;
   }
+    const v208Drop = ["a-place-for-all-my-books", "altera", "annulet", "brass-pittsburgh", "candy-land-bluey", "cant-stop", "catan-on-the-road", "coffee-rush-winter", "corps-of-discovery-duo", "everdell-journeys", "explorers-of-navoria", "finspan", "fliptoons-season-2", "fractured-sky", "gather-an-everdell-card-game", "growing-grounds", "hypothetically", "kingdomino-origins", "my-lil-everdell", "night-at-the-zoo", "ostia-mariner-edition", "parks-europe", "radlands", "rage", "sea-salt-and-paper-includes-expansions-extra-salt-and-extra-pepper", "soar", "tag-team-arthurs-legacy", "tag-team-snk-arcade-legends", "thunder-road-ignition", "unmatched-adventures-teenage-mutant-ninja-turtles", "vegetable-stock", "wingspan-pocket", "wyrmspan"];
+  v208Drop.forEach((slug) => { delete left.enrich[slug]; delete right.enrich[slug]; });
   return JSON.stringify(left) === JSON.stringify(right);
 })());
 
