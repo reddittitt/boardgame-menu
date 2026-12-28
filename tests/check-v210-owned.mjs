@@ -17,6 +17,7 @@ function check(name, ok) {
 }
 
 const v211Fill = new Set(["acquire","archduke","backgammon","burgle-bros-3-future-flip","century-golem-edition","chronicles-of-crime","cover-your-assets","deep-regrets","explorers-of-navoria","five-crowns","for-sale","forest-shuffle","fractured-sky","graft","jaipur","monopoly-deal","moonrakers-titan-edition","moonrollers","my-lil-everdell","new-york-zoo","pan-am","parks-second-edition","pillars-of-fate","play-nine","raccoon-tycoon","rage","ravine","sail","scales-of-fate","sequence","shallow-regrets","survive-the-island","tag-team-arthurs-legacy","the-crew-journey-to-the-ends-of-the-earth","time-to-panic","unicorn-glitterluck-cloud-stacking","unmatched-adventures-teenage-mutant-ninja-turtles","wandering-towers","watergate"]);
+const v212Fill = new Set(["forbidden-bridge","patrician-towers-of-influence","true-colors","iwo-jima-1945","taj","domain","ultimatch","disney-mickey-and-the-beanstalk"]);
 const indexed = [
   "corps-of-discovery-duo",
   "ra-the-dice-game",
@@ -319,14 +320,14 @@ for (const [name, reason] of Object.entries(skipped)) {
 }
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the four games changed", changed.every((slug) => indexed.includes(slug) || v211Fill.has(slug)));
+check("only the four games changed", changed.every((slug) => indexed.includes(slug) || v211Fill.has(slug) || v212Fill.has(slug)));
 check("every indexed game changed", indexed.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].quickStart)));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 210", sw.includes('var VERSION = "2026.11.21.211";'));
+check("version 210", sw.includes('var VERSION = "2026.11.21.212";'));
 check("no stale 209", !sw.includes("2026.11.21.209"));
-check("rules version 210", rules.includes("v.211 (VERSION 2026.11.21.211)"));
+check("rules version 210", rules.includes("v.212 (VERSION 2026.11.21.212)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

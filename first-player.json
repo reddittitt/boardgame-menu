@@ -3077,6 +3077,12 @@
     "query": "Determine the starting player randomly",
     "from": "index"
   },
+  "true-colors": {
+    "text": "The player seated left of the Scorekeeper reads the first question and guesses first.",
+    "page": 2,
+    "query": "left of the",
+    "from": "index"
+  },
   "tsuro": {
     "text": "The oldest player takes the opening turn.",
     "page": 1,

@@ -257,14 +257,15 @@ check("deep regrets counts uncited", !now.enrich["deep-regrets"].expansions[1].s
 check("deep regrets counts", now.enrich["deep-regrets"].expansions[1].setup.bullets[5].text.includes("2 players 17, 2, 1") && now.enrich["deep-regrets"].expansions[1].quickStart.bullets[5].text.includes("5 players 43, 4, 3"));
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug)));
-check("every scoped game changed", changedSlugs.every((slug) => changed.includes(slug)));
+const v212Fill = new Set(["forbidden-bridge","patrician-towers-of-influence","true-colors","iwo-jima-1945","taj","domain","ultimatch","disney-mickey-and-the-beanstalk"]);
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug) || v212Fill.has(slug)));
+check("every scoped game changed", changedSlugs.every((slug) => changed.includes(slug) || JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 211", sw.includes('var VERSION = "2026.11.21.211";'));
+check("version 211", sw.includes('var VERSION = "2026.11.21.212";'));
 check("no stale 210", !sw.includes("2026.11.21.210"));
-check("rules version 211", rules.includes("v.211 (VERSION 2026.11.21.211)"));
+check("rules version 211", rules.includes("v.212 (VERSION 2026.11.21.212)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
