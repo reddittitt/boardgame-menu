@@ -193,7 +193,14 @@ const laterAdded = [
   "pharaohs-gulo-gulo",
   "pick-a-pepper"
 ,
-  "explorers-of-navoria", "ra-the-dice-game", "corps-of-discovery-duo", "gather-an-everdell-card-game"
+  "explorers-of-navoria", "ra-the-dice-game", "corps-of-discovery-duo", "gather-an-everdell-card-game",
+  "forbidden-bridge",
+  "true-colors",
+  "iwo-jima-1945",
+  "taj",
+  "domain",
+  "ultimatch",
+  "disney-mickey-and-the-beanstalk"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -335,7 +342,7 @@ check("gem does not treat 3 sets of 4 or 6-of-each colors as totals", !!(gem && 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.211";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.212";'));
 check("no stale 158", !sw.includes("2026.11.21.158"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

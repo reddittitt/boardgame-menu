@@ -157,7 +157,7 @@ let teaching = 0;
 for (const slug of Object.keys(games.enrich)) {
   if (games.enrich[slug] && games.enrich[slug].teachingScript) teaching += 1;
 }
-check("teachingScript count stays 640", teaching === 640);
+check("teachingScript count stays 648", teaching === 648);
 
 for (const slug of slugs) {
   const game = games.enrich[slug];
@@ -228,7 +228,7 @@ check("lairs was not given a teaching script", !games.enrich.lairs.teachingScrip
 check("lairs glossary stays empty", !games.enrich.lairs.rulesGlossary);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 152", sw.includes('var VERSION = "2026.11.21.211";'));
+check("version 152", sw.includes('var VERSION = "2026.11.21.212";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

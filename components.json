@@ -6821,5 +6821,695 @@
         ]
       }
     ]
+  },
+  "forbidden-bridge":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/forbidden-bridge.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "bridge",
+        "lines": [
+          "Bridge (2 spans, 13 planks, 7 railings); Idol Cliff with 2"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Bridge (2 spans, 13 planks, 7 railings)"
+        }
+      },
+      {
+        "count": "",
+        "name": "Idol Cliff with hands and platform",
+        "lines": [
+          "Bridge (2 spans, 13 planks, 7 railings); Idol Cliff with 2"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Idol Cliff with 2"
+        }
+      },
+      {
+        "count": "",
+        "name": "Climbing Cliff",
+        "lines": [
+          "hands and platform; 2-pc. Climbing Cliff; Gameboard"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2-pc. Climbing Cliff"
+        }
+      },
+      {
+        "count": "",
+        "name": "gameboard",
+        "lines": [
+          "hands and platform; 2-pc. Climbing Cliff; Gameboard"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Gameboard"
+        }
+      },
+      {
+        "count": "8",
+        "name": "plastic rock pieces",
+        "lines": [
+          "with 8 plastic rock pieces and 4 cardboard sides; 4"
+        ],
+        "source": {
+          "page": 1,
+          "query": "8 plastic rock pieces"
+        }
+      },
+      {
+        "count": "4",
+        "name": "cardboard sides",
+        "lines": [
+          "with 8 plastic rock pieces and 4 cardboard sides; 4"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 cardboard sides"
+        }
+      },
+      {
+        "count": "4",
+        "name": "explorer pawns",
+        "lines": [
+          "Explorer Pawns; 4 Canoes; 15 Jewels with storage bag:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Explorer Pawns"
+        }
+      },
+      {
+        "count": "4",
+        "name": "canoes",
+        "lines": [
+          "Explorer Pawns; 4 Canoes; 15 Jewels with storage bag:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 Canoes"
+        }
+      },
+      {
+        "count": "15",
+        "name": "jewels with storage bag",
+        "lines": [
+          "Explorer Pawns; 4 Canoes; 15 Jewels with storage bag:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "15 Jewels"
+        }
+      },
+      {
+        "count": "2",
+        "name": "dice",
+        "lines": [
+          "2 Dice; Label Sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 Dice"
+        }
+      },
+      {
+        "count": "",
+        "name": "label sheet",
+        "lines": [
+          "2 Dice; Label Sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Label Sheet"
+        }
+      }
+    ]
+  },
+  "true-colors":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/true-colors.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "216",
+        "name": "voting cards",
+        "lines": [
+          "216 voting cards, 120 two-sided To begin, all players—at the same"
+        ],
+        "source": {
+          "page": 1,
+          "query": "216 voting cards"
+        }
+      },
+      {
+        "count": "120",
+        "name": "two-sided question cards",
+        "lines": [
+          "216 voting cards, 120 two-sided To begin, all players—at the same"
+        ],
+        "source": {
+          "page": 1,
+          "query": "120 two-sided"
+        }
+      },
+      {
+        "count": "6",
+        "name": "plastic voting boxes",
+        "lines": [
+          "question cards, 6 plastic voting boxes, time—secretly read their questions."
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 plastic voting boxes"
+        }
+      },
+      {
+        "count": "6",
+        "name": "plastic clips",
+        "lines": [
+          "6 plastic clips, card tray, scorepad fal Each player then decides which"
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 plastic clips"
+        }
+      },
+      {
+        "count": "",
+        "name": "card tray",
+        "lines": [
+          "6 plastic clips, card tray, scorepad fal Each player then decides which"
+        ],
+        "source": {
+          "page": 1,
+          "query": "card tray"
+        }
+      },
+      {
+        "count": "",
+        "name": "scorepad",
+        "lines": [
+          "6 plastic clips, card tray, scorepad fal Each player then decides which"
+        ],
+        "source": {
+          "page": 1,
+          "query": "scorepad"
+        }
+      }
+    ]
+  },
+  "iwo-jima-1945":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/iwo-jima-1945.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "game board",
+        "lines": [
+          "The game board represents the island of Iwo Jima and"
+        ],
+        "source": {
+          "page": 2,
+          "query": "game board"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Japanese AI activation cards",
+        "lines": [
+          "has a deck of 36 AI Activation Cards. The cards tell the"
+        ],
+        "source": {
+          "page": 3,
+          "query": "36 AI Activation Cards"
+        }
+      },
+      {
+        "count": "36",
+        "name": "USMC tactic cards",
+        "lines": [
+          "36 Tactic Cards. The cards give various bonuses to the"
+        ],
+        "source": {
+          "page": 3,
+          "query": "36 Tactic Cards"
+        }
+      },
+      {
+        "count": "",
+        "name": "bunker cubes",
+        "lines": [
+          "BUNKER CUBES: Brown wooden cubes are"
+        ],
+        "source": {
+          "page": 3,
+          "query": "BUNKER CUBES"
+        }
+      },
+      {
+        "count": "",
+        "name": "USMC regiment markers",
+        "lines": [
+          "USMC MARKERS: The USMC regiment wooden markers Cohesion may never go lower than 1 or higher than 12."
+        ],
+        "source": {
+          "page": 4,
+          "query": "USMC MARKERS"
+        }
+      },
+      {
+        "count": "",
+        "name": "Japanese markers",
+        "lines": [
+          "JAPANESE MARKERS: The Japanese formation wooden"
+        ],
+        "source": {
+          "page": 4,
+          "query": "JAPANESE MARKERS"
+        }
+      },
+      {
+        "count": "",
+        "name": "exhaustion cubes",
+        "lines": [
+          "EXHAUSTION CUBES: These cubes show regiments that"
+        ],
+        "source": {
+          "page": 4,
+          "query": "EXHAUSTION CUBES"
+        }
+      },
+      {
+        "count": "3",
+        "name": "gold infiltration cubes",
+        "lines": [
+          "Place the three gold cubes in the three Japanese"
+        ],
+        "source": {
+          "page": 5,
+          "query": "Place the three gold cubes"
+        }
+      }
+    ]
+  },
+  "taj":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/taj.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "30",
+        "name": "cards",
+        "lines": [
+          "30 Cards: from the Display are out of the game. If the vote is tied, no action is taken."
+        ],
+        "source": {
+          "page": 1,
+          "query": "30 Cards"
+        }
+      },
+      {
+        "count": "10",
+        "name": "secret goal cards",
+        "lines": [
+          "10SecretGoals 8 VotingCards 1 Taj Mahal (Taj)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "10SecretGoals"
+        }
+      },
+      {
+        "count": "8",
+        "name": "voting cards",
+        "lines": [
+          "10SecretGoals 8 VotingCards 1 Taj Mahal (Taj)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "8 VotingCards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Taj Mahal card",
+        "lines": [
+          "10SecretGoals 8 VotingCards 1 Taj Mahal (Taj)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Taj Mahal"
+        }
+      },
+      {
+        "count": "1",
+        "name": "reference card",
+        "lines": [
+          "1 Reference Card"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Reference Card"
+        }
+      },
+      {
+        "count": "10",
+        "name": "rug cards",
+        "lines": [
+          "the right side. Shuffle all 10 Rug Cards, then lay them out vertically ES oR"
+        ],
+        "source": {
+          "page": 1,
+          "query": "10 Rug Cards"
+        }
+      }
+    ]
+  },
+  "domain":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/domain.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "plastic game board",
+        "lines": [
+          "EQUIPMENT A plastic game board 26 shapes:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "plastic game board"
+        }
+      },
+      {
+        "count": "26",
+        "name": "shapes",
+        "lines": [
+          "EQUIPMENT A plastic game board 26 shapes:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "26 shapes"
+        }
+      },
+      {
+        "count": "2",
+        "name": "crosses",
+        "lines": [
+          "2 crosses, 2 large 2 long bars, 2 squares,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 crosses"
+        }
+      },
+      {
+        "count": "2",
+        "name": "large shapes",
+        "lines": [
+          "2 crosses, 2 large 2 long bars, 2 squares,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 large"
+        }
+      },
+      {
+        "count": "2",
+        "name": "long bars",
+        "lines": [
+          "2 crosses, 2 large 2 long bars, 2 squares,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 long bars"
+        }
+      },
+      {
+        "count": "2",
+        "name": "squares",
+        "lines": [
+          "2 crosses, 2 large 2 long bars, 2 squares,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 squares"
+        }
+      },
+      {
+        "count": "2",
+        "name": "small T shapes",
+        "lines": [
+          "2smallT's, 4 angles, 6 medium bars, 6 small bars"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2smallT's"
+        }
+      },
+      {
+        "count": "4",
+        "name": "angles",
+        "lines": [
+          "2smallT's, 4 angles, 6 medium bars, 6 small bars"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 angles"
+        }
+      },
+      {
+        "count": "6",
+        "name": "medium bars",
+        "lines": [
+          "2smallT's, 4 angles, 6 medium bars, 6 small bars"
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 medium bars"
+        }
+      },
+      {
+        "count": "6",
+        "name": "small bars",
+        "lines": [
+          "2smallT's, 4 angles, 6 medium bars, 6 small bars"
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 small bars"
+        }
+      }
+    ]
+  },
+  "ultimatch":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/ultimatch.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "48",
+        "name": "cards",
+        "lines": [
+          "48 cards (8 each of Red, Orange, Yellow, Green, Blue,"
+        ],
+        "source": {
+          "page": 1,
+          "query": "48 cards"
+        }
+      },
+      {
+        "count": "5",
+        "name": "player aid cards",
+        "lines": [
+          "5 Player Aid Cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "5 Player Aid Cards"
+        }
+      },
+      {
+        "count": "",
+        "name": "rules",
+        "lines": [
+          "Rules"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Rules"
+        }
+      }
+    ]
+  },
+  "disney-mickey-and-the-beanstalk":   {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/disney-mickey-and-the-beanstalk.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Golden Harp",
+        "lines": [
+          "Contents: 1 Golden Harp, 4 Character Figures, 4 Character Mats, 1 Giant"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Golden Harp"
+        }
+      },
+      {
+        "count": "4",
+        "name": "character figures",
+        "lines": [
+          "Contents: 1 Golden Harp, 4 Character Figures, 4 Character Mats, 1 Giant"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 Character Figures"
+        }
+      },
+      {
+        "count": "4",
+        "name": "character mats",
+        "lines": [
+          "Contents: 1 Golden Harp, 4 Character Figures, 4 Character Mats, 1 Giant"
+        ],
+        "source": {
+          "page": 1,
+          "query": "4 Character Mats"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Giant mover with base",
+        "lines": [
+          "Mover with Base, 1 Lock Box Mat, 1 Sliding Vine, 2 Beanstalk Boards, 1 Castle"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Mover with Base"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Lock Box mat",
+        "lines": [
+          "Mover with Base, 1 Lock Box Mat, 1 Sliding Vine, 2 Beanstalk Boards, 1 Castle"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Lock Box Mat"
+        }
+      },
+      {
+        "count": "1",
+        "name": "sliding vine",
+        "lines": [
+          "Mover with Base, 1 Lock Box Mat, 1 Sliding Vine, 2 Beanstalk Boards, 1 Castle"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Sliding Vine"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Beanstalk boards",
+        "lines": [
+          "Mover with Base, 1 Lock Box Mat, 1 Sliding Vine, 2 Beanstalk Boards, 1 Castle"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 Beanstalk"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Castle Floor board",
+        "lines": [
+          "Mover with Base, 1 Lock Box Mat, 1 Sliding Vine, 2 Beanstalk Boards, 1 Castle"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Castle"
+        }
+      },
+      {
+        "count": "1",
+        "name": "floor piece",
+        "lines": [
+          "Floor Board, 1 Floor Piece, 1 Table Board, 1 Spinner, 44 Tokens, Instructions"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Floor Piece"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Table board",
+        "lines": [
+          "Floor Board, 1 Floor Piece, 1 Table Board, 1 Spinner, 44 Tokens, Instructions"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Table Board"
+        }
+      },
+      {
+        "count": "1",
+        "name": "spinner",
+        "lines": [
+          "Floor Board, 1 Floor Piece, 1 Table Board, 1 Spinner, 44 Tokens, Instructions"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Spinner"
+        }
+      },
+      {
+        "count": "44",
+        "name": "tokens",
+        "lines": [
+          "Floor Board, 1 Floor Piece, 1 Table Board, 1 Spinner, 44 Tokens, Instructions"
+        ],
+        "source": {
+          "page": 1,
+          "query": "44 Tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "instructions",
+        "lines": [
+          "Floor Board, 1 Floor Piece, 1 Table Board, 1 Spinner, 44 Tokens, Instructions"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Instructions"
+        }
+      }
+    ]
   }
 }
