@@ -923,6 +923,12 @@
     "query": "The bravest player begins",
     "from": "index"
   },
+  "dune-imperium": {
+    "text": "A first player is chosen at random and takes the First Player marker.",
+    "page": 5,
+    "query": "Determine a first player randomly",
+    "from": "index"
+  },
   "dune-imperium-uprising": {
     "text": "The Objective card that shows the First Player marker decides who receives it.",
     "page": 5,
@@ -939,6 +945,12 @@
     "text": "After everyone is ready, a starting player is chosen at random and receives both player tokens.",
     "page": 2,
     "query": "randomly choose a starting",
+    "from": "index"
+  },
+  "eclipse-second-dawn-for-the-galaxy": {
+    "text": "The Start Player tile goes to whoever has spent the least time on Terra.",
+    "page": 5,
+    "query": "spent the least time on planet Terra",
     "from": "index"
   },
   "el-grande": {
@@ -1155,6 +1167,12 @@
     "text": "The group selects someone to hold the Star, and that person opens the round.",
     "page": 1,
     "query": "they are the first player",
+    "from": "index"
+  },
+  "gaia-project": {
+    "text": "Players pick a first player by any method, and that player takes the first player marker.",
+    "page": 4,
+    "query": "Determine a first player using the method of your choice",
     "from": "index"
   },
   "galaxy-trucker": {
@@ -2937,6 +2955,12 @@
     "text": "The Finder seated left of the Knower takes the opening turn.",
     "page": 2,
     "query": "left of the Knower goes first",
+    "from": "index"
+  },
+  "through-the-ages-a-new-story-of-civilization": {
+    "text": "The table chooses a starting player by any method, and that player stays first for the whole game.",
+    "page": 2,
+    "query": "Choose the starting player however you like",
     "from": "index"
   },
   "through-the-desert": {

@@ -8811,5 +8811,1572 @@
         }
       }
     ]
+  },
+  "dune-imperium": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/dune-imperium.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "Game board",
+        "lines": [
+          "Game board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Game board"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Reserve cards",
+        "lines": [
+          "24 Reserve cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "24 Reserve cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Arrakis Liaison",
+        "lines": [
+          "8 Arrakis Liaison"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Arrakis Liaison"
+        }
+      },
+      {
+        "count": "10",
+        "name": "The Spice Must Flow",
+        "lines": [
+          "10 The Spice Must Flow"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 The Spice Must Flow"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Foldspace",
+        "lines": [
+          "6 Foldspace"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Foldspace"
+        }
+      },
+      {
+        "count": "",
+        "name": "Board Space Guide sheet",
+        "lines": [
+          "Board Space Guide sheet"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Board Space Guide sheet"
+        }
+      },
+      {
+        "count": "15",
+        "name": "water tokens",
+        "lines": [
+          "15 water tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "15 water tokens"
+        }
+      },
+      {
+        "count": "18",
+        "name": "Conflict cards",
+        "lines": [
+          "18 Conflict cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "18 Conflict cards"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Conflict I",
+        "lines": [
+          "4 Conflict I"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Conflict I"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Conflict II",
+        "lines": [
+          "10 Conflict II"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Conflict II"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Conflict III",
+        "lines": [
+          "4 Conflict III"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Conflict III"
+        }
+      },
+      {
+        "count": "40",
+        "name": "Intrigue cards",
+        "lines": [
+          "40 Intrigue cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "40 Intrigue cards"
+        }
+      },
+      {
+        "count": "67",
+        "name": "Imperium Deck cards",
+        "lines": [
+          "67 Imperium Deck cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "67 Imperium Deck cards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Leaders",
+        "lines": [
+          "8 Leaders"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Leaders"
+        }
+      },
+      {
+        "count": "",
+        "name": "10-card starting deck",
+        "lines": [
+          "10-card starting deck"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10-card starting deck"
+        }
+      },
+      {
+        "count": "16",
+        "name": "cubes",
+        "lines": [
+          "16 cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "16 cubes"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Control markers",
+        "lines": [
+          "3 Control markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Control markers"
+        }
+      },
+      {
+        "count": "4",
+        "name": "large Solari tokens",
+        "lines": [
+          "4 large (worth 5)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 large (worth 5)"
+        }
+      },
+      {
+        "count": "20",
+        "name": "small Solari tokens",
+        "lines": [
+          "20 small (worth 1)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Solari tokens"
+        }
+      },
+      {
+        "count": "3",
+        "name": "large spice tokens",
+        "lines": [
+          "3 large (worth 5)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 large (worth 5)"
+        }
+      },
+      {
+        "count": "20",
+        "name": "small spice tokens",
+        "lines": [
+          "20 small (worth 1)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Spice tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "Mentat",
+        "lines": [
+          "Mentat"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Mentat"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Alliance tokens",
+        "lines": [
+          "4 Alliance tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Alliance tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "First Player marker",
+        "lines": [
+          "First Player",
+          "marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "First Player"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Baron Harkonnen tokens",
+        "lines": [
+          "4 Baron Harkonnen tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Baron Harkonnen tokens"
+        }
+      },
+      {
+        "count": "2",
+        "name": "discs",
+        "lines": [
+          "2 discs"
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 discs"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Score marker",
+        "lines": [
+          "1 Score marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Score marker"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Councilor token",
+        "lines": [
+          "1 Councilor token"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Councilor token"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Agents",
+        "lines": [
+          "3 Agents"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Agents"
+        }
+      },
+      {
+        "count": "31",
+        "name": "House Hagal cards",
+        "lines": [
+          "31 House Hagal cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "31 House Hagal cards"
+        }
+      },
+      {
+        "count": "",
+        "name": "Combat marker",
+        "lines": [
+          "Combat marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Combat marker"
+        }
+      },
+      {
+        "count": "",
+        "name": "House Hagal rules sheet",
+        "lines": [
+          "House Hagal rules sheet"
+        ],
+        "source": {
+          "page": 3,
+          "query": "House Hagal rules sheet"
+        }
+      }
+    ]
+  },
+  "gaia-project": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/gaia-project.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "10",
+        "name": "Space Sector Tiles",
+        "lines": [
+          "10 Space Sector Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Space Sector Tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Research Board",
+        "lines": [
+          "1 Research Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Research Board"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Double-Sided Faction Boards",
+        "lines": [
+          "7 Double-Sided Faction Boards"
+        ],
+        "source": {
+          "page": 2,
+          "query": "7 Double-Sided Faction Boards"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Final Scoring Tiles",
+        "lines": [
+          "6 Final Scoring Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Final Scoring Tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Scoring Board",
+        "lines": [
+          "1 Scoring Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Scoring Board"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Round Scoring Tiles",
+        "lines": [
+          "10 Round Scoring Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Round Scoring Tiles"
+        }
+      },
+      {
+        "count": "15",
+        "name": "Advanced Tech Tiles",
+        "lines": [
+          "15 Advanced Tech Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "15 Advanced Tech Tiles"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Round Boosters",
+        "lines": [
+          "10 Round Boosters"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Round Boosters"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Standard Tech Tiles",
+        "lines": [
+          "36 Standard Tech Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "36 Standard Tech Tiles"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Gaia Planet Tokens",
+        "lines": [
+          "12 Gaia Planet Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "12 Gaia Planet Tokens"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Space Stations",
+        "lines": [
+          "6 Space Stations"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Space Stations"
+        }
+      },
+      {
+        "count": "19",
+        "name": "Federation Tokens",
+        "lines": [
+          "19 Federation Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "19 Federation Tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Lost Planet Token",
+        "lines": [
+          "1 Lost Planet Token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Lost Planet Token"
+        }
+      },
+      {
+        "count": "15",
+        "name": "Record Tokens",
+        "lines": [
+          "15 Record Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "15 Record Tokens"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Action Tokens",
+        "lines": [
+          "20 Action Tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "20 Action Tokens"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Automa Faction Cards",
+        "lines": [
+          "7 Faction Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Faction Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Terraforming Reference Card",
+        "lines": [
+          "1 Terraforming",
+          "Reference Card"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Terraforming"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Player Aids",
+        "lines": [
+          "4 Player Aids"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Player Aids"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Turn Order Card",
+        "lines": [
+          "1 Turn Order Card"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Turn Order Card"
+        }
+      },
+      {
+        "count": "17",
+        "name": "Decision Cards",
+        "lines": [
+          "17 Decision Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "17 Decision Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Automa Rulebook",
+        "lines": [
+          "1 Automa Rulebook"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Automa Rulebook"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Automa Player Aid",
+        "lines": [
+          "1 Automa Player Aid"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Automa Player Aid"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Mines in each player color",
+        "lines": [
+          "8 Mines"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Mines"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Trading Stations in each player color",
+        "lines": [
+          "4 Trading",
+          "Stations"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Trading"
+        }
+      },
+      {
+        "count": "14",
+        "name": "Credit Markers in each player color",
+        "lines": [
+          "14 Credit",
+          "Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "14 Credit"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Academies in each player color",
+        "lines": [
+          "3 Research 2 Academies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 Academies"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Planetary Institute in each player color",
+        "lines": [
+          "1 Planetary",
+          "Institute"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Planetary"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Gaiaformers in each player color",
+        "lines": [
+          "3 Gaiaformers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Gaiaformers"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Knowledge Markers in each player color",
+        "lines": [
+          "7 Knowledge"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Knowledge"
+        }
+      },
+      {
+        "count": "50",
+        "name": "Power Tokens in each player color",
+        "lines": [
+          "50 Power",
+          "Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "50 Power"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Player Tokens in each player color",
+        "lines": [
+          "7 Player",
+          "Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Player"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Brainstone",
+        "lines": [
+          "1 Brainstone"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Brainstone"
+        }
+      },
+      {
+        "count": "25",
+        "name": "Satellites in each player color",
+        "lines": [
+          "25 Satellites"
+        ],
+        "source": {
+          "page": 3,
+          "query": "25 Satellites"
+        }
+      },
+      {
+        "count": "1",
+        "name": "First Player Marker",
+        "lines": [
+          "1 First Player",
+          "Marker"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 First Player"
+        }
+      }
+    ]
+  },
+  "slay-the-spire-the-board-game": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/slay-the-spire-the-board-game.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "36",
+        "name": "Status",
+        "lines": [
+          "36 Status"
+        ],
+        "source": {
+          "page": 3,
+          "query": "36 Status"
+        }
+      },
+      {
+        "count": "4",
+        "name": "1st Encounters",
+        "lines": [
+          "4 1st Encounters"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 1st Encounters"
+        }
+      },
+      {
+        "count": "43",
+        "name": "Encounters",
+        "lines": [
+          "43 Encounters"
+        ],
+        "source": {
+          "page": 3,
+          "query": "43 Encounters"
+        }
+      },
+      {
+        "count": "89",
+        "name": "Summons",
+        "lines": [
+          "89 Summons"
+        ],
+        "source": {
+          "page": 3,
+          "query": "89 Summons"
+        }
+      },
+      {
+        "count": "27",
+        "name": "Elites",
+        "lines": [
+          "27 Elites"
+        ],
+        "source": {
+          "page": 3,
+          "query": "27 Elites"
+        }
+      },
+      {
+        "count": "51",
+        "name": "Events",
+        "lines": [
+          "51 Events"
+        ],
+        "source": {
+          "page": 3,
+          "query": "51 Events"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Prismatic Shard",
+        "lines": [
+          "4 Prismatic",
+          "Shard"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Prismatic"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Solo Relic",
+        "lines": [
+          "1 Solo",
+          "Relic"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Solo"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Boss Relics",
+        "lines": [
+          "20 Boss",
+          "Relics"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 Boss"
+        }
+      },
+      {
+        "count": "58",
+        "name": "Relics",
+        "lines": [
+          "58 Relics 29 Potions"
+        ],
+        "source": {
+          "page": 3,
+          "query": "58 Relics"
+        }
+      },
+      {
+        "count": "29",
+        "name": "Potions",
+        "lines": [
+          "58 Relics 29 Potions"
+        ],
+        "source": {
+          "page": 3,
+          "query": "29 Potions"
+        }
+      },
+      {
+        "count": "113",
+        "name": "Tokens",
+        "lines": [
+          "113 Tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "113 Tokens"
+        }
+      },
+      {
+        "count": "450",
+        "name": "Sleeves",
+        "lines": [
+          "450 Sleeves"
+        ],
+        "source": {
+          "page": 3,
+          "query": "450 Sleeves"
+        }
+      },
+      {
+        "count": "31",
+        "name": "Dividers",
+        "lines": [
+          "31 Dividers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "31 Dividers"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Small Dividers",
+        "lines": [
+          "8 Small Dividers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Small Dividers"
+        }
+      },
+      {
+        "count": "",
+        "name": "HP Board",
+        "lines": [
+          "HP Board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "HP Board"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Main Boards",
+        "lines": [
+          "2 Main Boards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 Main Boards"
+        }
+      },
+      {
+        "count": "",
+        "name": "Merchant Board/Player Aid",
+        "lines": [
+          "Merchant Board/Player Aid"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Merchant Board/Player Aid"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Minis",
+        "lines": [
+          "4 Minis"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Minis"
+        }
+      },
+      {
+        "count": "14",
+        "name": "Neow's Blessing",
+        "lines": [
+          "14 Neow’s Blessing"
+        ],
+        "source": {
+          "page": 3,
+          "query": "14 Neow"
+        }
+      },
+      {
+        "count": "112",
+        "name": "Small Cards",
+        "lines": [
+          "112 Small Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "112 Small Cards"
+        }
+      },
+      {
+        "count": "381",
+        "name": "Player Cards",
+        "lines": [
+          "381 Player Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "381 Player Cards"
+        }
+      },
+      {
+        "count": "85",
+        "name": "Ironclad cards",
+        "lines": [
+          "85 Ironclad (red)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "85 Ironclad (red)"
+        }
+      },
+      {
+        "count": "87",
+        "name": "Silent cards",
+        "lines": [
+          "87 Silent (green)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "87 Silent (green)"
+        }
+      },
+      {
+        "count": "85",
+        "name": "Defect cards",
+        "lines": [
+          "85 Defect (blue)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "85 Defect (blue)"
+        }
+      },
+      {
+        "count": "85",
+        "name": "Watcher cards",
+        "lines": [
+          "85 Watcher (purple)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "85 Watcher (purple)"
+        }
+      },
+      {
+        "count": "17",
+        "name": "Curses",
+        "lines": [
+          "17 Curses"
+        ],
+        "source": {
+          "page": 3,
+          "query": "17 Curses"
+        }
+      },
+      {
+        "count": "22",
+        "name": "Colorless",
+        "lines": [
+          "22 Colorless"
+        ],
+        "source": {
+          "page": 3,
+          "query": "22 Colorless"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Daze",
+        "lines": [
+          "10 Daze"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Daze"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Boot Meeple",
+        "lines": [
+          "1 Boot",
+          "Meeple"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Boot"
+        }
+      },
+      {
+        "count": "50",
+        "name": "Plastic Cubes",
+        "lines": [
+          "50 Plastic",
+          "Cubes"
+        ],
+        "source": {
+          "page": 3,
+          "query": "50 Plastic"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Player Boards",
+        "lines": [
+          "4 Player Boards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Player Boards"
+        }
+      },
+      {
+        "count": "11",
+        "name": "Boss Cards",
+        "lines": [
+          "11 Boss Cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "11 Boss Cards"
+        }
+      }
+    ]
+  },
+  "eclipse-second-dawn-for-the-galaxy": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/eclipse-second-dawn-for-the-galaxy.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "18",
+        "name": "Ships per civilization",
+        "lines": [
+          "has: 18 Ships (8 Interceptors, 4 Cruisers,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "18 Ships (8 Interceptors"
+        }
+      },
+      {
+        "count": "33",
+        "name": "Population Cubes per civilization",
+        "lines": [
+          "2 Dreadnoughts, 4 Starbases), 33 Population"
+        ],
+        "source": {
+          "page": 3,
+          "query": "33 Population"
+        }
+      },
+      {
+        "count": "16",
+        "name": "Influence Discs per civilization",
+        "lines": [
+          "Cubes, 16 Influence Discs, 3 Ambassador Tiles."
+        ],
+        "source": {
+          "page": 3,
+          "query": "16 Influence Discs"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Ambassador Tiles per civilization",
+        "lines": [
+          "Cubes, 16 Influence Discs, 3 Ambassador Tiles."
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Ambassador Tiles"
+        }
+      },
+      {
+        "count": "43",
+        "name": "Sectors",
+        "lines": [
+          "sector hexes 43 Sectors: 10 Inner Sectors"
+        ],
+        "source": {
+          "page": 3,
+          "query": "43 Sectors"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Galactic Center Sector",
+        "lines": [
+          "381–382); 1 Galactic Center Sector (001),"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Galactic Center Sector"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Starting Sectors",
+        "lines": [
+          "6 Starting Sectors (221–232), 4 Guardian"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Starting Sectors"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Species Boards",
+        "lines": [
+          "boards & Trays 6 Species Boards (two-sided),"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Species Boards"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Species Trays",
+        "lines": [
+          "6 Species Trays (Tray + Lid), 6 Control Board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Species Trays"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Control Board tops",
+        "lines": [
+          "6 Species Trays (Tray + Lid), 6 Control Board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Control Board"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Control Board bottoms",
+        "lines": [
+          "tops, 6 Control Board bottoms, 1 Tech Tray,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Control Board bottoms"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Tech Tray",
+        "lines": [
+          "tops, 6 Control Board bottoms, 1 Tech Tray,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Tech Tray"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Upgrade Tray",
+        "lines": [
+          "1 Upgrade Tray, 2 Table Trays, 1 Base Tray."
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Upgrade Tray"
+        }
+      },
+      {
+        "count": "2",
+        "name": "Table Trays",
+        "lines": [
+          "1 Upgrade Tray, 2 Table Trays, 1 Base Tray."
+        ],
+        "source": {
+          "page": 3,
+          "query": "2 Table Trays"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Base Tray",
+        "lines": [
+          "1 Upgrade Tray, 2 Table Trays, 1 Base Tray."
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Base Tray"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Galactic Center Defense System miniature",
+        "lines": [
+          "miniatures 1 Galactic Center Defense"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Galactic Center Defense"
+        }
+      },
+      {
+        "count": "14",
+        "name": "Ancients miniatures",
+        "lines": [
+          "System, 14 Ancients, 4 Guardians, 12 Orbitals,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "14 Ancients"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Guardian miniatures",
+        "lines": [
+          "System, 14 Ancients, 4 Guardians, 12 Orbitals,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Guardians"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Orbital miniatures",
+        "lines": [
+          "System, 14 Ancients, 4 Guardians, 12 Orbitals,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 Orbitals"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Monolith miniatures",
+        "lines": [
+          "10 Monoliths."
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Monoliths"
+        }
+      },
+      {
+        "count": "24",
+        "name": "custom 6-sided dice",
+        "lines": [
+          "miscellaneous 24 custom 6-sided dice"
+        ],
+        "source": {
+          "page": 3,
+          "query": "24 custom 6-sided dice"
+        }
+      },
+      {
+        "count": "114",
+        "name": "Tech Tiles",
+        "lines": [
+          "tiles 114 Tech Tiles (39 different), 282 Ship"
+        ],
+        "source": {
+          "page": 3,
+          "query": "114 Tech Tiles"
+        }
+      },
+      {
+        "count": "282",
+        "name": "Ship Part Tiles",
+        "lines": [
+          "tiles 114 Tech Tiles (39 different), 282 Ship"
+        ],
+        "source": {
+          "page": 3,
+          "query": "282 Ship"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Discovery Tiles",
+        "lines": [
+          "Part Tiles (24 different), 36 Discovery Tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "36 Discovery Tiles"
+        }
+      },
+      {
+        "count": "19",
+        "name": "Colony Ship Tiles",
+        "lines": [
+          "(24 different), 19 Colony Ship Tiles, 6 Blueprint"
+        ],
+        "source": {
+          "page": 3,
+          "query": "19 Colony Ship Tiles"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Blueprint Tiles",
+        "lines": [
+          "(24 different), 19 Colony Ship Tiles, 6 Blueprint"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Blueprint"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Warp Portal Tile",
+        "lines": [
+          "Tiles (2 Ancient, 2 Galactic Center Defense"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Warp Portal Tile"
+        }
+      },
+      {
+        "count": "33",
+        "name": "Reputation Tiles",
+        "lines": [
+          "System, 2 Guardian), 1 Warp Portal Tile,"
+        ],
+        "source": {
+          "page": 3,
+          "query": "33 Reputation Tiles"
+        }
+      },
+      {
+        "count": "10",
+        "name": "extra Orbital/Monolith Tiles",
+        "lines": [
+          "33 Reputation Tiles, 10 extra Orbital/Monolith"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 extra Orbital/Monolith"
+        }
+      },
+      {
+        "count": "5",
+        "name": "extra Colony Ship Tiles",
+        "lines": [
+          "Tiles, 5 extra Colony Ship Tiles, 1 Start Player"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 extra Colony Ship Tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Start Player Tile",
+        "lines": [
+          "Tiles, 5 extra Colony Ship Tiles, 1 Start Player"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Start Player"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Summary Tiles",
+        "lines": [
+          "Tile, 6 Summary Tiles, 1 Traitor Tile, 4 Info Tiles."
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 Summary Tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Traitor Tile",
+        "lines": [
+          "Tile, 6 Summary Tiles, 1 Traitor Tile, 4 Info Tiles."
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Traitor Tile"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Info Tiles",
+        "lines": [
+          "Tile, 6 Summary Tiles, 1 Traitor Tile, 4 Info Tiles."
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Info Tiles"
+        }
+      },
+      {
+        "count": "",
+        "name": "Storage Markers",
+        "lines": [
+          "Storage Markers (6 each in orange, pink, and"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Storage Markers (6 each"
+        }
+      },
+      {
+        "count": "12",
+        "name": "purple Damage Cubes",
+        "lines": [
+          "brown), 12 purple Damage Cubes, 1 Round"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 purple Damage Cubes"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Round Marker",
+        "lines": [
+          "brown), 12 purple Damage Cubes, 1 Round"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Round"
+        }
+      },
+      {
+        "count": "1",
+        "name": "black Reputation Tile Bag",
+        "lines": [
+          "Marker, 1 black Reputation Tile Bag, 1 white"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 black Reputation Tile Bag"
+        }
+      },
+      {
+        "count": "1",
+        "name": "white Tech Tile Bag",
+        "lines": [
+          "Marker, 1 black Reputation Tile Bag, 1 white"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 white"
+        }
+      }
+    ]
   }
 }
