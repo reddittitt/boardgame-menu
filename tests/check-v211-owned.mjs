@@ -137,7 +137,12 @@ check("preordered snapshot unchanged", preordered === previousPreordered);
 check("mine flags unchanged", changedSlugs.every((slug) => now.enrich[slug].mine === prev.enrich[slug].mine));
 check("burgle-bros untouched", JSON.stringify(now.enrich["burgle-bros"]) === JSON.stringify(prev.enrich["burgle-bros"]));
 
-check("crew english url", now.enrich["the-crew-journey-to-the-ends-of-the-earth"].rulebook === crewUrl);
+const crew = now.enrich["the-crew-journey-to-the-ends-of-the-earth"];
+const crewText = JSON.stringify(crew);
+check("crew small time marker", crew.teachingScript.bullets[1].text.includes("the small time marker") && !crew.teachingScript.bullets[1].text.includes("the small clock"));
+check("crew discard wording", crew.quickStart.bullets.some((row) => String(row.text).includes("discard-a-task step")) && crew.teachingScript.bullets.some((row) => JSON.stringify(row).includes("discard-a-task step")) && crew.remindersText.bullets.some((row) => String(row.text).includes("can never be discarded")) && crew.commonMistakes.bullets.some((row) => row.lead === "Discarding a random task"));
+check("crew no bury leftover", !/\bbury|\bburied|\bburying|\bclock\b/i.test(crewText));
+check("crew english url", crew.rulebook === crewUrl);
 check("unicorn english url", now.enrich["unicorn-glitterluck-cloud-stacking"].rulebook === uniUrl);
 check("crew searchable", now.enrich["the-crew-journey-to-the-ends-of-the-earth"].rulebookSearchable === true);
 check("unicorn searchable", now.enrich["unicorn-glitterluck-cloud-stacking"].rulebookSearchable === true);
@@ -154,6 +159,22 @@ check("crew english index", crewBook.pages.length === 24 && crewBlob.includes("y
 check("unicorn english index", uniBook.pages.length === 6 && uniBlob.includes("cooperative unicorn stacking game") && uniBlob.includes("thunderstorm") && uniBlob.includes("baby unicorn rosalie"));
 check("chronicles eight pages", cocBook.pages.length === 8 && cocBook.pages.map((page) => page.page).join(",") === "1,2,3,4,5,6,7,8");
 check("chronicles lines restored", cocBlob.includes("in the city of london") && cocBlob.includes("the quicker you solve the case") && cocBlob.includes("forensic experts") && !(cocBook.pages[0].lines || []).includes("ensic experts are sent out to crack"));
+{
+  const cocOcr = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/ocr/chronicles-of-crime.json"), "utf8"));
+  const pageLines = (num) => ((cocBook.pages || []).find((page) => page.page === num) || {}).lines || [];
+  const fold = (value) => String(value || "").replace(/[\u2018\u2019]/g, "'").toLowerCase();
+  const pageText = (num) => fold(pageLines(num).join(" ").replace(/\s+/g, " ").trim());
+  const indexOfLine = (num, needle) => pageLines(num).findIndex((line) => fold(line).includes(needle));
+  check("chronicles ocr matches index", JSON.stringify((cocOcr.pages || []).map((page) => page.lines)) === JSON.stringify((cocBook.pages || []).map((page) => page.lines)));
+  check("chronicles motive is key", pageText(1).includes("motive is key") && !pageText(1).includes("motive ts key"));
+  check("chronicles free application", pageText(2).includes("chronicles of crime requires a free app") && pageText(2).includes("it's impossible to play without the app") && pageText(2).includes("doesn't require any") && pageText(2).includes("changed within") && !pageText(2).includes("it's impossible to without") && !pageText(2).includes("doesn't eq") && !pageText(2).includes("changed withii"));
+  check("chronicles content counts", pageText(2).includes("1 evidence board") && pageText(2).includes("40 character") && pageText(2).includes("40 evidence category"));
+  check("chronicles setup unscrambled", indexOfLine(3, "each scenario offers a unique") >= 0 && indexOfLine(3, "each scenario offers a unique") < indexOfLine(3, "place the location boards") && indexOfLine(3, "mine your score as a team") < indexOfLine(3, "place the location boards") && pageText(3).includes("20 evidence slots") && !pageText(3).includes("lambeth"));
+  check("chronicles scan warning", pageText(4).includes("warning: in some rare cases, scanning") && pageText(4).includes("may not work because of") && pageText(4).includes("the light in the room") && pageText(4).includes("sleeved cards") && pageText(4).includes("dirt on the"));
+  check("chronicles discover columns", indexOfLine(5, "stay face down until explicitly named") < indexOfLine(5, "if you are unsure where a character") && indexOfLine(5, "new characters should be placed") < indexOfLine(5, "if you are unsure where a character") && pageText(5).includes("special item cards immediately go on the") && pageText(5).includes("search the face-down stack and place it face-up on the") && pageText(5).includes("you scan the location f"));
+  check("chronicles glasses note", pageText(6).includes("important: if you experience the game") && pageText(6).includes("without the vr glasses") && pageText(6).includes("are are clues to place on the evidence board") && indexOfLine(6, "in panoramic view") < indexOfLine(6, "you have 40 seconds"));
+  check("chronicles time columns", indexOfLine(7, "in the world of chronicles of crime") < indexOfLine(7, "each time you scan an item") && indexOfLine(7, "time is not always your friend") < indexOfLine(7, "ending") && pageText(7).includes("5 minutes of the in-game time") && pageText(7).includes("20 minutes of in-game time"));
+}
 
 check("crew first player english", firstPlayer["the-crew-journey-to-the-ends-of-the-earth"].query === "Whoever has the helicopter" && firstPlayer["the-crew-journey-to-the-ends-of-the-earth"].page === 8);
 check("unicorn first player english", firstPlayer["unicorn-glitterluck-cloud-stacking"].query === "last player to fl y over the clouds" && firstPlayer["unicorn-glitterluck-cloud-stacking"].page === 3);
