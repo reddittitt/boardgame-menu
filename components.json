@@ -7818,5 +7818,998 @@
         }
       }
     ]
+  },
+  "pyramid-arcade": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pyramid-arcade.json",
+    "page": 4,
+    "bggId": "",
+    "items": [
+      {
+        "count": "90",
+        "name": "pyramids",
+        "lines": [
+          "90 Pyramids (3 Trios in each of 10 colors)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "90 Pyramids"
+        }
+      },
+      {
+        "count": "9",
+        "name": "dice",
+        "lines": [
+          "9 Dice (3 Standard dice, 3 Lightning dice, 1 Pyramid die, 1 Color die, 1 Treehouse die)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "9 Dice"
+        }
+      },
+      {
+        "count": "3",
+        "name": "big gameboards",
+        "lines": [
+          "3 Big Gameboards (Volcano board, The Wheel, two-sided Martian Chess / WW5 board)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "3 Big Gameboards"
+        }
+      },
+      {
+        "count": "8",
+        "name": "mini-gameboards",
+        "lines": [
+          "8 Mini-Gameboards (6 square Looney Ludo boards, 2 round Lunar Invaders boards)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "8 Mini-Gameboards"
+        }
+      },
+      {
+        "count": "3",
+        "name": "decks of cards",
+        "lines": [
+          "3 Decks of Cards (Pyramid Arcade cards, Twin Win cards, Zark City cards)"
+        ],
+        "source": {
+          "page": 4,
+          "query": "3 Decks of Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "turn token",
+        "lines": [
+          "1 Turn Token"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Turn Token"
+        }
+      },
+      {
+        "count": "1",
+        "name": "drawstring bag",
+        "lines": [
+          "1 Drawstring bag"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Drawstring bag"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Starship Captain sticker",
+        "lines": [
+          "1 Starship Captain sticker"
+        ],
+        "source": {
+          "page": 4,
+          "query": "Starship Captain sticker"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Looney Labs catalog",
+        "lines": [
+          "1 Looney Labs catalog"
+        ],
+        "source": {
+          "page": 4,
+          "query": "Looney Labs catalog"
+        }
+      },
+      {
+        "count": "1",
+        "name": "plastic tray",
+        "lines": [
+          "1 Plastic tray"
+        ],
+        "source": {
+          "page": 4,
+          "query": "1 Plastic tray"
+        }
+      },
+      {
+        "count": "1",
+        "name": "rulebook",
+        "lines": [
+          "This Rulebook"
+        ],
+        "source": {
+          "page": 4,
+          "query": "This Rulebook"
+        }
+      }
+    ]
+  },
+  "robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "9",
+        "name": "action dice",
+        "lines": [
+          "9 Action dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "9 Action dice"
+        }
+      },
+      {
+        "count": "12",
+        "name": "food",
+        "lines": [
+          "12 x food"
+        ],
+        "source": {
+          "page": 2,
+          "query": "12 x food"
+        }
+      },
+      {
+        "count": "7",
+        "name": "fur",
+        "lines": [
+          "7 x fur"
+        ],
+        "source": {
+          "page": 2,
+          "query": "7 x fur"
+        }
+      },
+      {
+        "count": "15",
+        "name": "black markers",
+        "lines": [
+          "15 Black",
+          "markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "15 Black"
+        }
+      },
+      {
+        "count": "15",
+        "name": "white markers",
+        "lines": [
+          "15 White",
+          "markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "15 White"
+        }
+      },
+      {
+        "count": "5",
+        "name": "wound markers",
+        "lines": [
+          "5 Wound",
+          "markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "5 Wound"
+        }
+      },
+      {
+        "count": "22",
+        "name": "discovery tokens",
+        "lines": [
+          "22 Discovery tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "22 Discovery tokens"
+        }
+      },
+      {
+        "count": "12",
+        "name": "special wound tokens",
+        "lines": [
+          "12 Special",
+          "Wound tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "12 Special"
+        }
+      },
+      {
+        "count": "6",
+        "name": "number tokens",
+        "lines": [
+          "6 Number",
+          "tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Number"
+        }
+      },
+      {
+        "count": "5",
+        "name": "blue markers",
+        "lines": [
+          "5 Blue",
+          "markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "5 Blue"
+        }
+      },
+      {
+        "count": "22",
+        "name": "additional tokens",
+        "lines": [
+          "22 Additional tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "22 Additional tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "round marker",
+        "lines": [
+          "1 Round",
+          "marker"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Round"
+        }
+      },
+      {
+        "count": "10",
+        "name": "neutral action pawns",
+        "lines": [
+          "10 Neutral",
+          "Action pawns"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Neutral"
+        }
+      },
+      {
+        "count": "5",
+        "name": "nonperishable food",
+        "lines": [
+          "5 x nonperishable",
+          "food"
+        ],
+        "source": {
+          "page": 2,
+          "query": "5 x nonperishable"
+        }
+      },
+      {
+        "count": "8",
+        "name": "player action pawns",
+        "lines": [
+          "8 Player",
+          "Action pawns"
+        ],
+        "source": {
+          "page": 2,
+          "query": "8 Player"
+        }
+      },
+      {
+        "count": "20",
+        "name": "determination tokens",
+        "lines": [
+          "20 Determination",
+          "tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "20 Determination"
+        }
+      },
+      {
+        "count": "30",
+        "name": "pawn stickers",
+        "lines": [
+          "30 Pawn",
+          "stickers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "30 Pawn"
+        }
+      },
+      {
+        "count": "",
+        "name": "custom wooden resource markers",
+        "lines": [
+          "Custom wooden Resource markers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Custom wooden Resource markers"
+        }
+      },
+      {
+        "count": "18",
+        "name": "wood",
+        "lines": [
+          "18 x wood"
+        ],
+        "source": {
+          "page": 2,
+          "query": "18 x wood"
+        }
+      },
+      {
+        "count": "3",
+        "name": "weather tokens",
+        "lines": [
+          "3 Weather tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Weather tokens"
+        }
+      },
+      {
+        "count": "3",
+        "name": "weather dice",
+        "lines": [
+          "3 Weather dice"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Weather dice"
+        }
+      },
+      {
+        "count": "3",
+        "name": "adventure tokens",
+        "lines": [
+          "3 Adventure tokens"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Adventure tokens"
+        }
+      },
+      {
+        "count": "5",
+        "name": "time-consuming action tokens",
+        "lines": [
+          "5 x timeconsuming",
+          "Action"
+        ],
+        "source": {
+          "page": 2,
+          "query": "5 x timeconsuming"
+        }
+      },
+      {
+        "count": "",
+        "name": "additional food",
+        "lines": [
+          "additional",
+          "food"
+        ],
+        "source": {
+          "page": 2,
+          "query": "additional food"
+        }
+      },
+      {
+        "count": "",
+        "name": "additional wood",
+        "lines": [
+          "additional",
+          "wood"
+        ],
+        "source": {
+          "page": 2,
+          "query": "additional wood"
+        }
+      },
+      {
+        "count": "1",
+        "name": "first player token",
+        "lines": [
+          "1 First Player token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 First Player token"
+        }
+      },
+      {
+        "count": "1",
+        "name": "camp/shelter token",
+        "lines": [
+          "1 Camp/Shelter token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Camp/Shelter token"
+        }
+      },
+      {
+        "count": "11",
+        "name": "island tiles",
+        "lines": [
+          "11 Island tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "11 Island tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "basket token",
+        "lines": [
+          "1 Basket",
+          "token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Basket"
+        }
+      },
+      {
+        "count": "4",
+        "name": "greater danger markers",
+        "lines": [
+          "4 x greater",
+          "danger"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 x greater"
+        }
+      },
+      {
+        "count": "1",
+        "name": "sack token",
+        "lines": [
+          "1 Sack",
+          "token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Sack"
+        }
+      },
+      {
+        "count": "1",
+        "name": "shortcut token",
+        "lines": [
+          "1 Shortcut",
+          "token"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Shortcut"
+        }
+      },
+      {
+        "count": "73",
+        "name": "event cards",
+        "lines": [
+          "73 Event cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "73 Event cards"
+        }
+      },
+      {
+        "count": "3",
+        "name": "wreckage cards",
+        "lines": [
+          "3 Wreckage cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Wreckage cards"
+        }
+      },
+      {
+        "count": "52",
+        "name": "mystery cards",
+        "lines": [
+          "52 Mystery cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "52 Mystery cards"
+        }
+      },
+      {
+        "count": "90",
+        "name": "adventure cards",
+        "lines": [
+          "90 Adventure cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "90 Adventure cards"
+        }
+      },
+      {
+        "count": "30",
+        "name": "invention cards",
+        "lines": [
+          "30 Invention cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "30 Invention cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Arrange Camp card",
+        "lines": [
+          "1 “Arrange Camp”",
+          "card"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Arrange Camp"
+        }
+      },
+      {
+        "count": "8",
+        "name": "starting equipment cards",
+        "lines": [
+          "8 Starting Equipment",
+          "cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Starting Equipment"
+        }
+      },
+      {
+        "count": "4",
+        "name": "scenario sheets",
+        "lines": [
+          "4 Scenario sheets"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Scenario sheets"
+        }
+      },
+      {
+        "count": "16",
+        "name": "beast cards",
+        "lines": [
+          "16 Beast cards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "16 Beast cards"
+        }
+      },
+      {
+        "count": "4",
+        "name": "character sheets",
+        "lines": [
+          "4 Character sheets"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Character sheets"
+        }
+      },
+      {
+        "count": "1",
+        "name": "game board",
+        "lines": [
+          "1 Game board"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Game board"
+        }
+      },
+      {
+        "count": "",
+        "name": "Friday card and white action pawn",
+        "lines": [
+          "Friday",
+          "card and Action",
+          "pawn (white)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "pawn (white)"
+        }
+      },
+      {
+        "count": "",
+        "name": "Dog card and purple action pawn",
+        "lines": [
+          "card and Action",
+          "pawn (purple)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "pawn (purple)"
+        }
+      },
+      {
+        "count": "16",
+        "name": "character miniatures",
+        "lines": [
+          "16 Character miniatures (2 for each representation of the Character)"
+        ],
+        "source": {
+          "page": 39,
+          "query": "16 Character miniatures"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Friday miniature",
+        "lines": [
+          "1 Friday Additional Character miniature"
+        ],
+        "source": {
+          "page": 39,
+          "query": "1 Friday Additional Character miniature"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Dog miniature",
+        "lines": [
+          "1 Dog Animal Companion miniature"
+        ],
+        "source": {
+          "page": 39,
+          "query": "1 Dog Animal Companion miniature"
+        }
+      },
+      {
+        "count": "8",
+        "name": "leader bases",
+        "lines": [
+          "8 Leader bases"
+        ],
+        "source": {
+          "page": 39,
+          "query": "8 Leader bases"
+        }
+      }
+    ]
+  },
+  "stockpile-epic-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/stockpile-epic-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "turn marker",
+        "lines": [
+          "TURN MARKER"
+        ],
+        "source": {
+          "page": 2,
+          "query": "TURN MARKER"
+        }
+      },
+      {
+        "count": "",
+        "name": "stock tickers",
+        "lines": [
+          "STOCK TICKERS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "STOCK TICKERS"
+        }
+      },
+      {
+        "count": "",
+        "name": "company cards",
+        "lines": [
+          "COMPANY CARDS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "COMPANY CARDS"
+        }
+      },
+      {
+        "count": "",
+        "name": "currency cards",
+        "lines": [
+          "CURRENCY CARDS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "CURRENCY CARDS"
+        }
+      },
+      {
+        "count": "",
+        "name": "player boards",
+        "lines": [
+          "PLAYER BOARDS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "PLAYER BOARDS"
+        }
+      },
+      {
+        "count": "60",
+        "name": "stock cards",
+        "lines": [
+          "STOCK CARDS",
+          "(10x6 KINDS=60)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10x6 KINDS=60"
+        }
+      },
+      {
+        "count": "",
+        "name": "bidding meeples",
+        "lines": [
+          "BIDDING",
+          "MEEPLES"
+        ],
+        "source": {
+          "page": 2,
+          "query": "BIDDING MEEPLES"
+        }
+      },
+      {
+        "count": "12",
+        "name": "trading fee cards",
+        "lines": [
+          "TRADING FEE CARDS",
+          "(4x3 KINDS=12)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4x3 KINDS=12"
+        }
+      },
+      {
+        "count": "",
+        "name": "first player token",
+        "lines": [
+          "FIRST PLAYER TOKEN"
+        ],
+        "source": {
+          "page": 2,
+          "query": "FIRST PLAYER TOKEN"
+        }
+      },
+      {
+        "count": "8",
+        "name": "action cards",
+        "lines": [
+          "ACTION CARDS",
+          "(4x2 KINDS=8)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4x2 KINDS=8"
+        }
+      },
+      {
+        "count": "",
+        "name": "market deck",
+        "lines": [
+          "MARKET DECK"
+        ],
+        "source": {
+          "page": 2,
+          "query": "MARKET DECK"
+        }
+      },
+      {
+        "count": "6",
+        "name": "shareholder certificates",
+        "lines": [
+          "SHAREHOLDER",
+          "CERTIFICATES (6)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "CERTIFICATES (6)"
+        }
+      },
+      {
+        "count": "17",
+        "name": "investor cards",
+        "lines": [
+          "INVESTOR CARDS (17)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "INVESTOR CARDS (17)"
+        }
+      },
+      {
+        "count": "9",
+        "name": "promo investor cards",
+        "lines": [
+          "+ PROMO INVESTOR CARDS (9)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "PROMO INVESTOR CARDS (9)"
+        }
+      },
+      {
+        "count": "44",
+        "name": "investment strategy cards",
+        "lines": [
+          "INVESTMENT STRATEGY CARDS",
+          "(44) + PROMO INVESTMENT"
+        ],
+        "source": {
+          "page": 3,
+          "query": "INVESTMENT STRATEGY CARDS"
+        }
+      },
+      {
+        "count": "8",
+        "name": "promo investment strategy cards",
+        "lines": [
+          "STRATEGY CARDS (8)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "STRATEGY CARDS (8)"
+        }
+      },
+      {
+        "count": "1",
+        "name": "first player card",
+        "lines": [
+          "FIRST PLAYER",
+          "CARD (1)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "CARD (1)"
+        }
+      },
+      {
+        "count": "5",
+        "name": "reference cards",
+        "lines": [
+          "REFERENCE CARDS (5)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "REFERENCE CARDS (5)"
+        }
+      },
+      {
+        "count": "18",
+        "name": "commodity cards",
+        "lines": [
+          "COMMODITY CARDS (18)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "COMMODITY CARDS (18)"
+        }
+      },
+      {
+        "count": "40",
+        "name": "bond cards",
+        "lines": [
+          "BOND CARDS (40)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "BOND CARDS (40)"
+        }
+      },
+      {
+        "count": "1",
+        "name": "annual forecast board",
+        "lines": [
+          "ANNUAL FORECAST BOARD (1)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "ANNUAL FORECAST BOARD (1)"
+        }
+      },
+      {
+        "count": "2",
+        "name": "blocking tokens",
+        "lines": [
+          "BLOCKING TOKENS (2)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "BLOCKING TOKENS (2)"
+        }
+      },
+      {
+        "count": "6",
+        "name": "forecast dice",
+        "lines": [
+          "FORECAST DICE (6)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "FORECAST DICE (6)"
+        }
+      },
+      {
+        "count": "7",
+        "name": "tax cards",
+        "lines": [
+          "TAX CARDS (7)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "TAX CARDS (7)"
+        }
+      },
+      {
+        "count": "16",
+        "name": "forecast cards",
+        "lines": [
+          "FORECAST CARDS (16)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "FORECAST CARDS (16)"
+        }
+      }
+    ]
   }
 }
