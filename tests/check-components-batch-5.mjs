@@ -179,7 +179,7 @@ const laterAdded = [
   "domain",
   "ultimatch",
   "disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","stockpile-epic-edition"
-];
+,"dune-imperium","gaia-project","slay-the-spire-the-board-game","eclipse-second-dawn-for-the-galaxy"];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
 for (const slug of added) {
@@ -303,7 +303,7 @@ check("otys does not treat per-player key rates or diagram side labels as compon
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 159", sw.includes('var VERSION = "2026.11.21.215";'));
+check("version 159", sw.includes('var VERSION = "2026.11.21.216";'));
 check("no stale 159", !sw.includes("2026.11.21.159"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

@@ -227,15 +227,16 @@ const v211Fill = new Set(["acquire","archduke","backgammon","burgle-bros-3-futur
 const v212Fill = new Set(["forbidden-bridge","patrician-towers-of-influence","true-colors","iwo-jima-1945","taj","domain","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","stockpile-epic-edition"]);
 const v214Fill = new Set(["the-uzzle","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi","carcassonne-big-box-4"]);
 const v215Fill = new Set(["nemos-war-the-ultimate-edition","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","rococo-deluxe-edition","stockpile-epic-edition","suburbia-collectors-edition"]);
+const v216Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy"]);
 const allowed = new Set([...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky", "corps-of-discovery-duo", "ra-the-dice-game", "gather-an-everdell-card-game", "everdell-journeys"]);
-check("only scoped games changed", changed.every((slug) => allowed.has(slug) || v211Fill.has(slug) || v212Fill.has(slug) || v214Fill.has(slug) || v215Fill.has(slug)));
+check("only scoped games changed", changed.every((slug) => allowed.has(slug) || v211Fill.has(slug) || v212Fill.has(slug) || v214Fill.has(slug) || v215Fill.has(slug) || v216Fill.has(slug)));
 check("every scoped game changed", [...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky"].every((slug) => changed.includes(slug) || JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 209", sw.includes('var VERSION = "2026.11.21.215";'));
+check("version 209", sw.includes('var VERSION = "2026.11.21.216";'));
 check("no stale 208", !sw.includes("2026.11.21.208"));
-check("rules version 209", rules.includes("v.215 (VERSION 2026.11.21.215)"));
+check("rules version 209", rules.includes("v.216 (VERSION 2026.11.21.216)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
