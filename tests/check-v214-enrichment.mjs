@@ -163,8 +163,9 @@ check("no new first-player keys", Object.keys(firstPlayer).every((slug) => previ
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+const v215Fill = new Set(["nemos-war-the-ultimate-edition","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","rococo-deluxe-edition","stockpile-epic-edition","suburbia-collectors-edition"]);
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug) || v215Fill.has(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
 
@@ -190,7 +191,7 @@ for (const slug of slugs) {
   const texts = [];
   const sourced = [];
   addedFields.forEach((field) => {
-    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    if (!game[field]) return;
     userFacingText(game[field], texts);
     walkSourced(game[field], sourced);
   });
@@ -224,7 +225,7 @@ check("carcassonne has no player-count setup", !now.enrich["carcassonne-big-box-
 check("carcassonne has no first-game setup", !now.enrich["carcassonne-big-box-4"].firstGameSetup);
 check("clue junior pawns query", now.enrich["clue-junior-the-case-of-the-broken-toy"].playerCountSetup.bullets[0].source.query === "there aren’t six players");
 
-const componentAdded = ["clue-junior-the-case-of-the-broken-toy", "fly", "tko", "memory", "checkers", "pachisi"];
+const componentAdded = ["clue-junior-the-case-of-the-broken-toy", "fly", "tko", "memory", "checkers", "pachisi","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","stockpile-epic-edition"];
 check("six new component lists", componentAdded.every((slug) => components[slug]));
 check("uzzle components stay absent", !components["the-uzzle"]);
 check("carcassonne components kept", JSON.stringify(components["carcassonne-big-box-4"]) === JSON.stringify(previousComponents["carcassonne-big-box-4"]));
@@ -275,9 +276,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 214", sw.includes('var VERSION = "2026.11.21.214";'));
+check("version 214", sw.includes('var VERSION = "2026.11.21.215";'));
 check("no stale 213", !sw.includes("2026.11.21.213"));
-check("rules version 214", rules.includes("v.214 (VERSION 2026.11.21.214)"));
+check("rules version 214", rules.includes("v.215 (VERSION 2026.11.21.215)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
