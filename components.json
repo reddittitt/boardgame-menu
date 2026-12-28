@@ -9460,6 +9460,18 @@
         }
       },
       {
+        "count": "3",
+        "name": "Research Labs in each player color",
+        "lines": [
+          "3 Research 2 Academies",
+          "Labs"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Research"
+        }
+      },
+      {
         "count": "2",
         "name": "Academies in each player color",
         "lines": [
@@ -9715,6 +9727,18 @@
         "source": {
           "page": 3,
           "query": "450 Sleeves"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Ascension Reference",
+        "lines": [
+          "1 Ascension",
+          "Reference"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Ascension"
         }
       },
       {
@@ -10324,7 +10348,7 @@
       },
       {
         "count": "",
-        "name": "Storage Markers",
+        "name": "Storage Markers in orange, pink, and brown, 6 of each color",
         "lines": [
           "Storage Markers (6 each in orange, pink, and"
         ],

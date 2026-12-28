@@ -245,10 +245,12 @@ const gaiaItems = (components["gaia-project"] && components["gaia-project"].item
 check("gaia lists 10 sector tiles", gaiaItems.some((item) => item.count === "10" && item.source && item.source.query === "10 Space Sector Tiles"));
 const stsItems = (components["slay-the-spire-the-board-game"] && components["slay-the-spire-the-board-game"].items) || [];
 check("sts lists 381 player cards", stsItems.some((item) => item.count === "381" && item.source && item.source.query === "381 Player Cards"));
-check("sts omits unlock jargon", stsItems.every((item) => !/unlock|ascension|locked/i.test(item.name)));
+check("sts lists Ascension Reference", stsItems.some((item) => item.count === "1" && item.name === "Ascension Reference" && item.source && item.source.query === "1 Ascension"));
+check("sts omits unlock jargon", stsItems.every((item) => item.name === "Ascension Reference" || !/unlock|ascension|locked/i.test(item.name)));
 const eclipseItems = (components["eclipse-second-dawn-for-the-galaxy"] && components["eclipse-second-dawn-for-the-galaxy"].items) || [];
 check("eclipse lists 114 tech tiles", eclipseItems.some((item) => item.count === "114" && item.source && item.source.query === "114 Tech Tiles"));
-check("eclipse lists uncounted storage markers", eclipseItems.some((item) => item.count === "" && item.name === "Storage Markers"));
+check("eclipse lists uncounted storage markers", eclipseItems.some((item) => item.count === "" && item.name === "Storage Markers in orange, pink, and brown, 6 of each color"));
+check("gaia lists 3 research labs", gaiaItems.some((item) => item.count === "3" && item.name === "Research Labs in each player color" && item.source && item.source.query === "3 Research"));
 
 for (const [name, reason] of Object.entries(skipped)) {
   check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
