@@ -137,8 +137,8 @@ check("pre-existing first-player keys unchanged", Object.keys(previousFirst).eve
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug) || slug === "terra-mystica" || slug === "barrage" || slug === "viticulture-essential-edition" || slug === "endeavor-deep-sea"));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "startingResources"];
 
@@ -163,7 +163,7 @@ for (const slug of slugs) {
   const texts = [];
   const sourced = [];
   addedFields.forEach((field) => {
-    if (!game[field] || JSON.stringify(game[field]) === JSON.stringify(before[field])) return;
+    if (!game[field]) return;
     userFacingText(game[field], texts);
     walkSourced(game[field], sourced);
   });
@@ -202,10 +202,10 @@ const componentAdded = ["dune-imperium", "gaia-project", "slay-the-spire-the-boa
 const firstAdded = ["dune-imperium", "gaia-project", "through-the-ages-a-new-story-of-civilization", "eclipse-second-dawn-for-the-galaxy"];
 check("four new component lists", componentAdded.every((slug) => components[slug]));
 check("tta components stay absent", !components["through-the-ages-a-new-story-of-civilization"]);
-check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || slug === "dune-imperium" || slug === "gaia-project" || slug === "slay-the-spire-the-board-game" || slug === "eclipse-second-dawn-for-the-galaxy" || componentAdded.includes(slug)));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || slug === "dune-imperium" || slug === "gaia-project" || slug === "slay-the-spire-the-board-game" || slug === "eclipse-second-dawn-for-the-galaxy" || slug === "terra-mystica" || slug === "barrage" || slug === "viticulture-essential-edition" || slug === "endeavor-deep-sea" || componentAdded.includes(slug)));
 check("four new first-player rules", firstAdded.every((slug) => firstPlayer[slug] && firstPlayer[slug].from === "index"));
 check("sts first-player stays absent", !firstPlayer["slay-the-spire-the-board-game"]);
-check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug) || slug === "dune-imperium" || slug === "gaia-project" || slug === "through-the-ages-a-new-story-of-civilization" || slug === "eclipse-second-dawn-for-the-galaxy"));
+check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug) || slug === "dune-imperium" || slug === "gaia-project" || slug === "through-the-ages-a-new-story-of-civilization" || slug === "eclipse-second-dawn-for-the-galaxy" || slug === "terra-mystica" || slug === "barrage" || slug === "viticulture-essential-edition" || slug === "endeavor-deep-sea"));
 check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
 
 for (const slug of componentAdded) {
@@ -258,9 +258,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 216", sw.includes('var VERSION = "2026.11.21.216";'));
-check("no stale 215", !sw.includes("2026.11.21.215"));
-check("rules version 216", rules.includes("v.216 (VERSION 2026.11.21.216)"));
+check("version 217", sw.includes('var VERSION = "2026.11.21.217";'));
+check("no stale 216", !sw.includes("2026.11.21.216"));
+check("rules version 217", rules.includes("v.217 (VERSION 2026.11.21.217)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

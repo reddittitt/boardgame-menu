@@ -293,6 +293,12 @@
     "query": "Palladius goes first",
     "from": "index"
   },
+  "barrage": {
+    "text": "In a full game, players choose companies in a random opening order, then turn order runs opposite that choice order.",
+    "page": 11,
+    "query": "placed in the opposite order to that with which players selected",
+    "from": "index"
+  },
   "battle-line": {
     "text": "The player who did not deal takes the opening turn, and the two players then alternate.",
     "page": 1,
@@ -963,6 +969,12 @@
     "text": "The first player is determined randomly.",
     "page": 21,
     "query": "the first player is determined randomly",
+    "from": "index"
+  },
+  "endeavor-deep-sea": {
+    "text": "A start player is chosen at random and receives the Wave marker.",
+    "page": 4,
+    "query": "Randomly choose a start player",
     "from": "index"
   },
   "everdell": {
@@ -2753,6 +2765,12 @@
     "query": "Randomly determine the first player",
     "from": "index"
   },
+  "terra-mystica": {
+    "text": "The Starting player token goes to whoever most recently dug a planting bed.",
+    "page": 5,
+    "query": "most recently has dug a planting bed",
+    "from": "index"
+  },
   "terraforming-mars": {
     "text": "The player who most recently won a game of Terraforming Mars is given the first player marker.",
     "page": 7,
@@ -3189,6 +3207,12 @@
     "text": "Choose the First Player randomly.",
     "page": 4,
     "query": "Choose the First Player randomly",
+    "from": "index"
+  },
+  "viticulture-essential-edition": {
+    "text": "Claimed rooster tokens are shaken, and the drawn color becomes first player.",
+    "page": 4,
+    "query": "randomly pick one. The player with that",
     "from": "index"
   },
   "vivid-memories": {
