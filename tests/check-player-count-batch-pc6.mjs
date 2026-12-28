@@ -231,7 +231,7 @@ for (const slug of added) {
     ["quickStart","turnStructure","endGameScoring","rulesStatus"].forEach((key) => { delete strippedNow[key]; delete strippedPrev[key]; });
   }
   ["bggRating","bggRank","weight","year","playerPoll","bggTime","rulebookSearchable","remindersText","rulesStatus"].forEach((key) => { delete strippedNow[key]; delete strippedPrev[key]; });
-  if (v218Fill.has(slug) || v219Fill.has(slug) || v220Fill.has(slug)) {
+  if (v220Fill.has(slug)) {
     delete strippedNow.startingResources;
     delete strippedPrev.startingResources;
   }
