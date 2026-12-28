@@ -174,6 +174,8 @@ for (const slug of slugs) {
 }
 
 check("terra player-count setup added", !!(now.enrich["terra-mystica"].playerCountSetup));
+check("terra player-count setup keeps the Bonus-card bullet", !!(now.enrich["terra-mystica"].playerCountSetup && Array.isArray(now.enrich["terra-mystica"].playerCountSetup.bullets) && now.enrich["terra-mystica"].playerCountSetup.bullets.length === 1 && now.enrich["terra-mystica"].playerCountSetup.bullets[0].lead === "Bonus cards"));
+check("terra player-count setup omits first-game dwellings", !JSON.stringify(now.enrich["terra-mystica"].playerCountSetup).includes("First dwellings"));
 check("terra first-game setup added", !!(now.enrich["terra-mystica"].firstGameSetup));
 check("terra has no setupByPlayerCount", !now.enrich["terra-mystica"].setupByPlayerCount);
 check("barrage player-count setup added", !!(now.enrich.barrage.playerCountSetup));
