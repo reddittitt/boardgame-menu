@@ -196,7 +196,7 @@ const laterAdded = [
   "taj",
   "domain",
   "ultimatch",
-  "disney-mickey-and-the-beanstalk"
+  "disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 check("lairs stays absent from components", !data.lairs && !previous.lairs);
@@ -292,9 +292,9 @@ check("lie does not split 10 of each die face out of the 30", !!(lie && lie.item
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 184", sw.includes('var VERSION = "2026.11.21.213";'));
+check("version 184", sw.includes('var VERSION = "2026.11.21.214";'));
 check("no stale 183", !sw.includes("2026.11.21.183"));
-check("rules version 184", rules.includes("v.213 (VERSION 2026.11.21.213)"));
+check("rules version 184", rules.includes("v.214 (VERSION 2026.11.21.214)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

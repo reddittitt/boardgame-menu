@@ -159,7 +159,8 @@ check("no other new first-player keys", Object.keys(firstPlayer).every((slug) =>
 check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
+const v214Fill = new Set(["the-uzzle","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi","carcassonne-big-box-4"]);
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug) || v214Fill.has(slug)));
 check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
@@ -220,7 +221,7 @@ check("beanstalk has no player-count setup", !now.enrich["disney-mickey-and-the-
 check("beanstalk first-game setup added", !!(now.enrich["disney-mickey-and-the-beanstalk"].firstGameSetup));
 check("forbidden bridge extras query", now.enrich["forbidden-bridge"].playerCountSetup.bullets[0].source.query === "Place any extra explorers and canoes");
 
-const componentAdded = ["forbidden-bridge", "true-colors", "iwo-jima-1945", "taj", "domain", "ultimatch", "disney-mickey-and-the-beanstalk"];
+const componentAdded = ["forbidden-bridge", "true-colors", "iwo-jima-1945", "taj", "domain", "ultimatch", "disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi"];
 check("seven new component lists", componentAdded.every((slug) => components[slug]));
 check("patrician components kept", JSON.stringify(components["patrician-towers-of-influence"]) === JSON.stringify(previousComponents["patrician-towers-of-influence"]));
 check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
@@ -273,9 +274,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 212", sw.includes('var VERSION = "2026.11.21.213";'));
+check("version 212", sw.includes('var VERSION = "2026.11.21.214";'));
 check("no stale 211", !sw.includes("2026.11.21.211"));
-check("rules version 212", rules.includes("v.213 (VERSION 2026.11.21.213)"));
+check("rules version 212", rules.includes("v.214 (VERSION 2026.11.21.214)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

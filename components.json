@@ -7511,5 +7511,312 @@
         }
       }
     ]
+  },
+  "clue-junior-the-case-of-the-broken-toy": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/clue-junior-the-case-of-the-broken-toy.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "gameboard",
+        "lines": [
+          "Contents : Gameboard, 6 character pawns, 6 furniture tokens, 7 white bases, 7 yellow"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Gameboard"
+        }
+      },
+      {
+        "count": "6",
+        "name": "character pawns",
+        "lines": [
+          "Contents : Gameboard, 6 character pawns, 6 furniture tokens, 7 white bases, 7 yellow"
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 character pawns"
+        }
+      },
+      {
+        "count": "6",
+        "name": "furniture tokens",
+        "lines": [
+          "Contents : Gameboard, 6 character pawns, 6 furniture tokens, 7 white bases, 7 yellow"
+        ],
+        "source": {
+          "page": 1,
+          "query": "6 furniture tokens"
+        }
+      },
+      {
+        "count": "7",
+        "name": "white bases",
+        "lines": [
+          "Contents : Gameboard, 6 character pawns, 6 furniture tokens, 7 white bases, 7 yellow"
+        ],
+        "source": {
+          "page": 1,
+          "query": "7 white bases"
+        }
+      },
+      {
+        "count": "7",
+        "name": "yellow bases",
+        "lines": [
+          "bases, detective notepad, die, and label sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "7 yellow"
+        }
+      },
+      {
+        "count": "",
+        "name": "detective notepad",
+        "lines": [
+          "bases, detective notepad, die, and label sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "detective notepad"
+        }
+      },
+      {
+        "count": "",
+        "name": "die",
+        "lines": [
+          "bases, detective notepad, die, and label sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "die, and label sheet"
+        }
+      },
+      {
+        "count": "",
+        "name": "label sheet",
+        "lines": [
+          "bases, detective notepad, die, and label sheet"
+        ],
+        "source": {
+          "page": 1,
+          "query": "label sheet"
+        }
+      }
+    ]
+  },
+  "fly": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/fly.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "27",
+        "name": "table cards",
+        "lines": [
+          "27 Table Cards 2 Swatter Cards 1 Sky Card be"
+        ],
+        "source": {
+          "page": 1,
+          "query": "27 Table Cards"
+        }
+      },
+      {
+        "count": "2",
+        "name": "swatter cards",
+        "lines": [
+          "27 Table Cards 2 Swatter Cards 1 Sky Card be"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 Swatter Cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "sky card",
+        "lines": [
+          "27 Table Cards 2 Swatter Cards 1 Sky Card be"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 Sky Card"
+        }
+      }
+    ]
+  },
+  "tko": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/tko.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "2",
+        "name": "action selection cards",
+        "lines": [
+          "2 Action Selection 8 Point Markers Player B chooses:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "2 Action Selection"
+        }
+      },
+      {
+        "count": "8",
+        "name": "point markers",
+        "lines": [
+          "2 Action Selection 8 Point Markers Player B chooses:"
+        ],
+        "source": {
+          "page": 1,
+          "query": "8 Point Markers"
+        }
+      },
+      {
+        "count": "1",
+        "name": "TKO champ belt",
+        "lines": [
+          "1 TKO Champ Belt (2 sets of 4)"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 TKO Champ Belt"
+        }
+      },
+      {
+        "count": "16",
+        "name": "boxer cards",
+        "lines": [
+          "Play) (16 Cards Total) i Each |"
+        ],
+        "source": {
+          "page": 1,
+          "query": "16 Cards Total"
+        }
+      }
+    ]
+  },
+  "memory": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/memory.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "72",
+        "name": "picture cards",
+        "lines": [
+          "72 picture cards"
+        ],
+        "source": {
+          "page": 1,
+          "query": "72 picture cards"
+        }
+      },
+      {
+        "count": "1",
+        "name": "plastic storage tray",
+        "lines": [
+          "1 plastic storage tray"
+        ],
+        "source": {
+          "page": 1,
+          "query": "1 plastic storage tray"
+        }
+      }
+    ]
+  },
+  "checkers": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/checkers.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "checker board",
+        "lines": [
+          "The checker board is divided into 64 alternate light and dark squares."
+        ],
+        "source": {
+          "page": 1,
+          "query": "The checker board"
+        }
+      },
+      {
+        "count": "12",
+        "name": "light colored men",
+        "lines": [
+          "There are twenty-four men. One player uses twelve light colored men"
+        ],
+        "source": {
+          "page": 1,
+          "query": "twelve light colored men"
+        }
+      },
+      {
+        "count": "12",
+        "name": "dark colored men",
+        "lines": [
+          "and the other player uses twelve dark colored men."
+        ],
+        "source": {
+          "page": 1,
+          "query": "twelve dark colored men"
+        }
+      }
+    ]
+  },
+  "pachisi": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/pachisi.json",
+    "page": 1,
+    "bggId": "",
+    "items": [
+      {
+        "count": "",
+        "name": "gameboard",
+        "lines": [
+          "Gameboard, 16 animal pawns, 2 | } LA A"
+        ],
+        "source": {
+          "page": 1,
+          "query": "Gameboard"
+        }
+      },
+      {
+        "count": "16",
+        "name": "animal pawns",
+        "lines": [
+          "Gameboard, 16 animal pawns, 2 | } LA A"
+        ],
+        "source": {
+          "page": 1,
+          "query": "16 animal pawns"
+        }
+      },
+      {
+        "count": "2",
+        "name": "wooden dice",
+        "lines": [
+          "wooden dice. H 7 y"
+        ],
+        "source": {
+          "page": 1,
+          "query": "wooden dice"
+        }
+      }
+    ]
   }
 }

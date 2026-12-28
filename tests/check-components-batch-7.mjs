@@ -138,7 +138,7 @@ const laterAdded = [
   "taj",
   "domain",
   "ultimatch",
-  "disney-mickey-and-the-beanstalk"
+  "disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi"
 ];
 check("no unexpected new keys", Object.keys(data).every((slug) => previous[slug] || added.includes(slug) || laterAdded.includes(slug)));
 
@@ -240,7 +240,7 @@ check("worlds fair does not treat 91 shuffled cards or 22 supporters per player 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-check("version 161", sw.includes('var VERSION = "2026.11.21.213";'));
+check("version 161", sw.includes('var VERSION = "2026.11.21.214";'));
 check("no stale 160", !sw.includes("2026.11.21.160"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
