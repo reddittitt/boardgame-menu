@@ -202,6 +202,9 @@ check("pyramid has no first-game setup", !now.enrich["pyramid-arcade"].firstGame
 check("pyramid teach stays a collection", JSON.stringify(now.enrich["pyramid-arcade"].teachingScript).toLowerCase().includes("separate pyramid games"));
 check("robinson setup by player count added", !!(now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].setupByPlayerCount && now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].setupByPlayerCount["1"] && now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].setupByPlayerCount["4"]));
 check("robinson first-game setup added", !!(now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].firstGameSetup));
+check("robinson first-game uses Food Crates", now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].firstGameSetup.bullets[0].source.query === "Wreckage card Food Crates");
+check("robinson first-game later wreckage", now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].firstGameSetup.bullets[1].source.query === "any Wreckage card");
+check("robinson teach still names Castaways", JSON.stringify(now.enrich["robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition"].teachingScript).includes("Castaways"));
 check("rococo setup by player count added", !!(now.enrich["rococo-deluxe-edition"].setupByPlayerCount && now.enrich["rococo-deluxe-edition"].setupByPlayerCount["1"] && now.enrich["rococo-deluxe-edition"].setupByPlayerCount["5"]));
 check("rococo has no first-game setup", !now.enrich["rococo-deluxe-edition"].firstGameSetup);
 check("stockpile player-count setup added", !!(now.enrich["stockpile-epic-edition"].playerCountSetup));
