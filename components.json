@@ -10402,5 +10402,1176 @@
         }
       }
     ]
+  },
+  "terra-mystica": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/terra-mystica.json",
+    "page": 3,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Game board showing the starting map",
+        "lines": [
+          "1 Game board with the map in its initial state"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Game board with the map"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Cult board with four Cult tracks and Orders",
+        "lines": [
+          "1 Cult board",
+          "(with the four Cult tracks",
+          "and Orders)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Cult board"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Double-sided Faction boards",
+        "lines": [
+          "7 double-sided Faction boards",
+          "(each side displays a different faction)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 double-sided Faction boards"
+        }
+      },
+      {
+        "count": "56",
+        "name": "Double-sided Terrain tiles",
+        "lines": [
+          "56 Terrain tiles",
+          "(double-sided)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "56 Terrain tiles"
+        }
+      },
+      {
+        "count": "",
+        "name": "8 Dwellings in each faction color",
+        "lines": [
+          "per faction color (green, yellow, blue, brown, red, black, grey):",
+          "8 Dwellings"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 Dwellings"
+        }
+      },
+      {
+        "count": "65",
+        "name": "Natural-colored Workers",
+        "lines": [
+          "65 natural-colored Workers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "65 natural-colored Workers"
+        }
+      },
+      {
+        "count": "",
+        "name": "4 Trading houses in each faction color",
+        "lines": [
+          "4 Trading houses"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Trading houses"
+        }
+      },
+      {
+        "count": "40",
+        "name": "Small Coins of value 1",
+        "lines": [
+          "40 small Coins (value 1)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "40 small Coins (value 1)"
+        }
+      },
+      {
+        "count": "",
+        "name": "1 Stronghold in each faction color",
+        "lines": [
+          "1 Stronghold"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Stronghold"
+        }
+      },
+      {
+        "count": "25",
+        "name": "Medium Coins of value 2",
+        "lines": [
+          "25 medium Coins (value 2)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "25 medium Coins (value 2)"
+        }
+      },
+      {
+        "count": "",
+        "name": "3 Temples in each faction color",
+        "lines": [
+          "3 Temples"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Temples"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Big Coins of value 5",
+        "lines": [
+          "20 big Coins (value 5)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 big Coins (value 5)"
+        }
+      },
+      {
+        "count": "",
+        "name": "1 Sanctuary in each faction color",
+        "lines": [
+          "1 Sanctuary"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Sanctuary"
+        }
+      },
+      {
+        "count": "65",
+        "name": "Purple Power tokens",
+        "lines": [
+          "65 purple Power tokens",
+          "(occasionally simply called Power)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "65 purple Power tokens"
+        }
+      },
+      {
+        "count": "",
+        "name": "7 Priests in each faction color",
+        "lines": [
+          "7 Priests"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Priests"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Orange Starting player token",
+        "lines": [
+          "1 orange Starting player token"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 orange Starting player token"
+        }
+      },
+      {
+        "count": "",
+        "name": "7 Markers in each faction color",
+        "lines": [
+          "7 Markers"
+        ],
+        "source": {
+          "page": 3,
+          "query": "7 Markers"
+        }
+      },
+      {
+        "count": "",
+        "name": "3 Bridges in each faction color",
+        "lines": [
+          "3 Bridges"
+        ],
+        "source": {
+          "page": 3,
+          "query": "3 Bridges"
+        }
+      },
+      {
+        "count": "17",
+        "name": "Action tokens for Power and Special actions",
+        "lines": [
+          "17 Action tokens",
+          "(used for Power and",
+          "Special actions)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "17 Action tokens"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Town tiles",
+        "lines": [
+          "10 Town tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "10 Town tiles"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Rectangular Scoring tiles",
+        "lines": [
+          "8 rectangular Scoring tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 rectangular Scoring tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Game end token",
+        "lines": [
+          "1 Game end token"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Game end token"
+        }
+      },
+      {
+        "count": "5",
+        "name": "100 Victory points tokens",
+        "lines": [
+          "5 “100 Victory points” tokens"
+        ],
+        "source": {
+          "page": 3,
+          "query": "100 Victory points"
+        }
+      },
+      {
+        "count": "28",
+        "name": "Oval Favor tiles, 1+3+3 per Cult",
+        "lines": [
+          "28 oval Favor tiles",
+          "(1+3+3 tiles per Cult)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "28 oval Favor tiles"
+        }
+      },
+      {
+        "count": "9",
+        "name": "Bonus cards depicted as scrolls",
+        "lines": [
+          "9 Bonus cards",
+          "(depicted as scrolls)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "9 Bonus cards"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Actions Overview tiles",
+        "lines": [
+          "5 “Actions” Overview tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "Actions” Overview tiles"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Zip-lock bags",
+        "lines": [
+          "12 zip-lock bags"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 zip-lock bags"
+        }
+      },
+      {
+        "count": "",
+        "name": "English rule book plus appendices",
+        "lines": [
+          "this rule book plus appendices in English"
+        ],
+        "source": {
+          "page": 3,
+          "query": "appendices in English"
+        }
+      },
+      {
+        "count": "",
+        "name": "French rule book plus appendices",
+        "lines": [
+          "this rule book plus appendices in French"
+        ],
+        "source": {
+          "page": 3,
+          "query": "appendices in French"
+        }
+      }
+    ]
+  },
+  "barrage": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/barrage.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "1",
+        "name": "Patent Office Board",
+        "lines": [
+          "1 Patent",
+          "Office Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Office Board"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Double-sided Map",
+        "lines": [
+          "1 Double Sided Map"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Double Sided Map"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Management Board",
+        "lines": [
+          "1 Management",
+          "Board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Management"
+        }
+      },
+      {
+        "count": "7",
+        "name": "Executive Officer Tiles",
+        "lines": [
+          "7 Executive Officer Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "7 Executive Officer Tiles"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Anton Krylov Special Technology Tile",
+        "lines": [
+          "+ 1 Anton Krylov’s",
+          "Special Technology Tile"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Special Technology Tile"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Energy Track",
+        "lines": [
+          "1 Energy Track"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 Energy Track"
+        }
+      },
+      {
+        "count": "15",
+        "name": "Advanced Technology Tiles",
+        "lines": [
+          "15 Advanced Technology Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "15 Advanced Technology Tiles"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Bonus Tiles",
+        "lines": [
+          "6 Bonus Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Bonus Tiles"
+        }
+      },
+      {
+        "count": "10",
+        "name": "Starting Setup Tiles",
+        "lines": [
+          "10 Starting",
+          "Setup Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "10 Starting"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Neutral Elevations",
+        "lines": [
+          "3 Neutral",
+          "Elevations"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Neutral"
+        }
+      },
+      {
+        "count": "45",
+        "name": "Private Contract Tiles",
+        "lines": [
+          "45 Private",
+          "Contract Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "45 Private"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Starting Contract Tiles",
+        "lines": [
+          "4 Starting",
+          "Contract Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 Starting"
+        }
+      },
+      {
+        "count": "6",
+        "name": "National Contract Tiles",
+        "lines": [
+          "6 National",
+          "Contract Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 National"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Objective Tiles",
+        "lines": [
+          "6 Objective Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 Objective Tiles"
+        }
+      },
+      {
+        "count": "3",
+        "name": "Neutral Bases",
+        "lines": [
+          "3 Neutral",
+          "Bases"
+        ],
+        "source": {
+          "page": 2,
+          "query": "3 Neutral"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Headstream Tiles",
+        "lines": [
+          "8 Headstream",
+          "Tiles"
+        ],
+        "source": {
+          "page": 2,
+          "query": "8 Headstream"
+        }
+      },
+      {
+        "count": "30",
+        "name": "Water Drops",
+        "lines": [
+          "30 Water",
+          "Drops"
+        ],
+        "source": {
+          "page": 2,
+          "query": "30 Water"
+        }
+      },
+      {
+        "count": "",
+        "name": "Hydroelectric Credits in values 1, 3, and 5",
+        "lines": [
+          "Hydroelectric",
+          "Credits",
+          "24 of value 1,",
+          "20 of value 3,",
+          "14 of value 5"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Hydroelectric Credits"
+        }
+      },
+      {
+        "count": "34",
+        "name": "Excavators, plus the printed value-1, value-3, and value-5 breakdown lines",
+        "lines": [
+          "34 Excavators 26 Concrete Mixers",
+          "24 of value 1,",
+          "16 of value 1,",
+          "6 of value 3,",
+          "4 of value 5",
+          "Excavators and Concrete Mixers are referred to as Machineries"
+        ],
+        "source": {
+          "page": 2,
+          "query": "34 Excavators"
+        }
+      },
+      {
+        "count": "26",
+        "name": "Concrete Mixers",
+        "lines": [
+          "34 Excavators 26 Concrete Mixers"
+        ],
+        "source": {
+          "page": 2,
+          "query": "26 Concrete Mixers"
+        }
+      },
+      {
+        "count": "",
+        "name": "5 Bases for each of the 4 companies",
+        "lines": [
+          "5 Bases",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Bases"
+        }
+      },
+      {
+        "count": "",
+        "name": "5 Elevations for each of the 4 companies",
+        "lines": [
+          "5 Elevations",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Elevations"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Company Boards",
+        "lines": [
+          "4 Company Boards"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Company Boards"
+        }
+      },
+      {
+        "count": "",
+        "name": "5 Conduits for each of the 4 companies",
+        "lines": [
+          "5 Conduits",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Conduits"
+        }
+      },
+      {
+        "count": "",
+        "name": "4 Powerhouses for each of the 4 companies",
+        "lines": [
+          "4 Powerhouses",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Powerhouses"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Construction Wheels with a circular base and rotating mechanism",
+        "lines": [
+          "4 Construction Wheels",
+          "(formed by a circular base and a rotating mechanism)"
+        ],
+        "source": {
+          "page": 3,
+          "query": "4 Construction Wheels"
+        }
+      },
+      {
+        "count": "",
+        "name": "Basic Technology Tiles, five in every company color",
+        "lines": [
+          "5 Basic",
+          "Technology",
+          "Tiles",
+          "for each of the 4",
+          "companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 Basic"
+        }
+      },
+      {
+        "count": "",
+        "name": "Turn Order Marker, one in every company color",
+        "lines": [
+          "1 Turn Order Marker",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Turn Order Marker"
+        }
+      },
+      {
+        "count": "",
+        "name": "Energy Marker, one in every company color",
+        "lines": [
+          "1 Energy Marker",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Energy Marker"
+        }
+      },
+      {
+        "count": "",
+        "name": "Victory Point Marker, one in every company color",
+        "lines": [
+          "1 Victory Point Marker",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Victory Point Marker"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Automa Tiles",
+        "lines": [
+          "20 Automa Tiles"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 Automa Tiles"
+        }
+      },
+      {
+        "count": "",
+        "name": "Player Aid, one in every company color",
+        "lines": [
+          "1 Player Aid",
+          "for each of the 4",
+          "companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 Player Aid"
+        }
+      },
+      {
+        "count": "",
+        "name": "12 Engineers for each of the 4 companies",
+        "lines": [
+          "12 Engineers",
+          "for each of the 4 companies"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 Engineers"
+        }
+      }
+    ]
+  },
+  "viticulture-essential-edition": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/viticulture-essential-edition.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "42",
+        "name": "Vine cards, green deck",
+        "lines": [
+          "42 vine cards",
+          "(green deck)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "42 vine cards"
+        }
+      },
+      {
+        "count": "30",
+        "name": "Worker meeples in 6 different colors",
+        "lines": [
+          "30 worker meeples in 6 different colors"
+        ],
+        "source": {
+          "page": 2,
+          "query": "30 worker meeples in 6 different colors"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Gray temporary worker",
+        "lines": [
+          "and 1 gray temporary worker"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 gray temporary worker"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Wine order cards, purple deck",
+        "lines": [
+          "36 wine order cards",
+          "(purple deck)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "36 wine order cards"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Grande worker meeples",
+        "lines": [
+          "6 grande worker meeples"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 grande worker meeples"
+        }
+      },
+      {
+        "count": "38",
+        "name": "Summer visitor cards, yellow deck",
+        "lines": [
+          "38 summer visitor cards",
+          "(yellow deck)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "38 summer visitor cards"
+        }
+      },
+      {
+        "count": "38",
+        "name": "Winter visitor cards, blue deck",
+        "lines": [
+          "38 winter visitor cards",
+          "blue deck)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "38 winter visitor cards"
+        }
+      },
+      {
+        "count": "18",
+        "name": "Large field cards with a field on both sides",
+        "lines": [
+          "18 field cards",
+          "(large size; field on front & back)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "18 field cards"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Large Automa cards with beige backs",
+        "lines": [
+          "24 Automa cards",
+          "(large size; beige back)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "24 Automa cards"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Large red and blue cards",
+        "lines": [
+          "36 red and blue cards",
+          "(large size))"
+        ],
+        "source": {
+          "page": 2,
+          "query": "36 red and blue cards"
+        }
+      },
+      {
+        "count": "48",
+        "name": "Glass grape and wine tokens",
+        "lines": [
+          "48 grape and wine tokens (glass)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "48 grape and wine tokens (glass)"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Wake-up rooster tokens",
+        "lines": [
+          "6 wake-up tokens (roosters)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 wake-up tokens (roosters)"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Victory point cork tokens",
+        "lines": [
+          "6 victory point tokens (corks)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 victory point tokens (corks)"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Residual payment wine-bottle tokens",
+        "lines": [
+          "6 residual payment tracker tokens (wine bottles)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 residual payment tracker tokens"
+        }
+      },
+      {
+        "count": "48",
+        "name": "Wooden structure tokens, eight unique pieces per player color",
+        "lines": [
+          "48 wooden structure tokens (8 unique tokens for each color)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "48 wooden structure tokens"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Game board",
+        "lines": [
+          "1 game board"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 game board"
+        }
+      },
+      {
+        "count": "72",
+        "name": "Punch-board lira coins, 52 bronze 1s, 12 silver 2s, and 8 gold 5s",
+        "lines": [
+          "72 punch board lira coins",
+          "(52 bronze 1 coins, 12 silver 2 coins, 8 gold 5 coins)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "72 punch board lira coins"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Vineyard mats",
+        "lines": [
+          "6 vineyard mats"
+        ],
+        "source": {
+          "page": 2,
+          "query": "6 vineyard mats"
+        }
+      },
+      {
+        "count": "1",
+        "name": "First-player grape token",
+        "lines": [
+          "1 first-player token (grapes)"
+        ],
+        "source": {
+          "page": 2,
+          "query": "1 first-player token (grapes)"
+        }
+      },
+      {
+        "count": "",
+        "name": "Rule Book and Quick-Reference Guide",
+        "lines": [
+          "Rule Book & Quick-Reference Guide"
+        ],
+        "source": {
+          "page": 2,
+          "query": "Rule Book & Quick-Reference Guide"
+        }
+      }
+    ]
+  },
+  "endeavor-deep-sea": {
+    "source": "rulebook",
+    "label": "Rulebook",
+    "origin": "rulebooks/index/endeavor-deep-sea.json",
+    "page": 2,
+    "bggId": "",
+    "items": [
+      {
+        "count": "37",
+        "name": "Ocean boards",
+        "lines": [
+          "37 OCEAN BOARDS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "37 OCEAN BOARDS"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Player mats",
+        "lines": [
+          "4 PLAYER MATS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 PLAYER MATS"
+        }
+      },
+      {
+        "count": "36",
+        "name": "Dive tokens",
+        "lines": [
+          "36 DIVE TOKENS"
+        ],
+        "source": {
+          "page": 2,
+          "query": "36 DIVE TOKENS"
+        }
+      },
+      {
+        "count": "51",
+        "name": "Specialist tiles",
+        "lines": [
+          "51 SPECIALIST TILES"
+        ],
+        "source": {
+          "page": 2,
+          "query": "51 SPECIALIST TILES"
+        }
+      },
+      {
+        "count": "4",
+        "name": "Team Leader tiles",
+        "lines": [
+          "4 TEAM LEADER TILES"
+        ],
+        "source": {
+          "page": 2,
+          "query": "4 TEAM LEADER TILES"
+        }
+      },
+      {
+        "count": "5",
+        "name": "Double-sided Scenario sheets",
+        "lines": [
+          "5 DOUBLE-SIDED SCENARIO SHEETS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "5 DOUBLE-SIDED SCENARIO SHEETS"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Bonus Goal cards",
+        "lines": [
+          "6 BONUS GOAL CARDS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 BONUS GOAL CARDS"
+        }
+      },
+      {
+        "count": "6",
+        "name": "Setback cards",
+        "lines": [
+          "6 SETBACK CARDS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "6 SETBACK CARDS"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Score pad",
+        "lines": [
+          "1 SCORE PAD"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 SCORE PAD"
+        }
+      },
+      {
+        "count": "24",
+        "name": "Journals",
+        "lines": [
+          "24 JOURNALS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "24 JOURNALS"
+        }
+      },
+      {
+        "count": "8",
+        "name": "Anchor Journals",
+        "lines": [
+          "8 ANCHOR JOURNALS"
+        ],
+        "source": {
+          "page": 3,
+          "query": "8 ANCHOR JOURNALS"
+        }
+      },
+      {
+        "count": "1",
+        "name": "Wave marker",
+        "lines": [
+          "1 WAVE MARKER"
+        ],
+        "source": {
+          "page": 3,
+          "query": "1 WAVE MARKER"
+        }
+      },
+      {
+        "count": "120",
+        "name": "Discs, 30 for each player",
+        "lines": [
+          "120 DISCS",
+          "30 FOR EACH PLAYER"
+        ],
+        "source": {
+          "page": 3,
+          "query": "120 DISCS"
+        }
+      },
+      {
+        "count": "80",
+        "name": "Impact markers, 20 for each player",
+        "lines": [
+          "80 IMPACT MARKERS",
+          "20 FOR EACH PLAYER"
+        ],
+        "source": {
+          "page": 3,
+          "query": "80 IMPACT MARKERS"
+        }
+      },
+      {
+        "count": "20",
+        "name": "Track cubes, 5 for each player",
+        "lines": [
+          "20 TRACK CUBES",
+          "5 FOR EACH PLAYER"
+        ],
+        "source": {
+          "page": 3,
+          "query": "20 TRACK CUBES"
+        }
+      },
+      {
+        "count": "12",
+        "name": "Vessels, 3 for each player",
+        "lines": [
+          "12 VESSELS",
+          "3 FOR EACH PLAYER"
+        ],
+        "source": {
+          "page": 3,
+          "query": "12 VESSELS"
+        }
+      }
+    ]
   }
 }

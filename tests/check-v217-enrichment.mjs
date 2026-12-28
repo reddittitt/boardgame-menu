@@ -1,0 +1,282 @@
+/* v.217: rulebook-sourced enrichment for four unowned catalog games. New lines
+   are checked against the cited page and against the whole rulebook so
+   that no run of more than 8 words is copied, with hyphen-split and
+   hyphen-joined sequences. Curly apostrophes are normalized first.
+   node tests/check-v217-enrichment.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "terra-mystica",
+  "barrage",
+  "viticulture-essential-edition",
+  "endeavor-deep-sea"
+];
+
+const skipped = {
+  "terra-mystica setupByPlayerCount": "the per-count Bonus card table is not readable, so setupByPlayerCount was not used",
+  "barrage setupByPlayerCount": "this core rulebook has no distinct setup entry for every catalog player count, including solo",
+  "viticulture-essential-edition firstGameSetup": "the rulebook has no distinct first-game setup",
+  "viticulture-essential-edition setupByPlayerCount": "setup is grouped by 2, 3-4, 5-6, and solo rather than a distinct entry for every catalog count",
+  "endeavor-deep-sea firstGameSetup": "Mission 1 is a recommended first scenario, not a distinct first-game setup step",
+  "endeavor-deep-sea setupByPlayerCount": "only solo changes setup, so a sourced playerCountSetup bullet was used"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source && typeof value.source === "object" && value.source.query) out.push(value);
+    Object.keys(value).forEach((key) => {
+      if (key !== "source") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "players" || key === "origin" || key === "label" || key === "lines" || key === "count" || key === "bggId") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+
+check("four target games", slugs.length === 4);
+check("lairs is not a target", !slugs.includes("lairs"));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("pre-existing first-player keys unchanged", Object.keys(previousFirst).every((slug) => JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("pre-existing component keys unchanged", Object.keys(previousComponents).every((slug) => JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
+
+const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup", "startingResources"];
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  check(slug + " stays unowned", game.unowned === true && before.unowned === true);
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  check(slug + " teachingScript added", !!(game.teachingScript && Array.isArray(game.teachingScript.bullets) && game.teachingScript.bullets.length >= 5));
+  check(slug + " commonMistakes present", Array.isArray(game.commonMistakes) && game.commonMistakes.length > 0);
+  check(slug + " rulesGlossary present", Array.isArray(game.rulesGlossary) && game.rulesGlossary.length > 0);
+  check(slug + " startingResources added", !!(game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
+  for (const key of Object.keys(before)) {
+    if (addedFields.includes(key)) continue;
+    check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+  const texts = [];
+  const sourced = [];
+  addedFields.forEach((field) => {
+    if (!game[field]) return;
+    userFacingText(game[field], texts);
+    walkSourced(game[field], sourced);
+  });
+  check(slug + " new text paraphrases", texts.every((text) => paraphrases(slug, text)));
+  check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
+  check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
+  check(slug + " sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().split(/\s+/).length >= 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+check("terra player-count setup added", !!(now.enrich["terra-mystica"].playerCountSetup));
+check("terra first-game setup added", !!(now.enrich["terra-mystica"].firstGameSetup));
+check("terra has no setupByPlayerCount", !now.enrich["terra-mystica"].setupByPlayerCount);
+check("barrage player-count setup added", !!(now.enrich.barrage.playerCountSetup));
+check("barrage first-game setup added", !!(now.enrich.barrage.firstGameSetup));
+check("barrage has no setupByPlayerCount", !now.enrich.barrage.setupByPlayerCount);
+check("viticulture player-count setup added", !!(now.enrich["viticulture-essential-edition"].playerCountSetup));
+check("viticulture has no first-game setup", !now.enrich["viticulture-essential-edition"].firstGameSetup);
+check("viticulture has no setupByPlayerCount", !now.enrich["viticulture-essential-edition"].setupByPlayerCount);
+check("endeavor player-count setup added", !!(now.enrich["endeavor-deep-sea"].playerCountSetup));
+check("endeavor has no first-game setup", !now.enrich["endeavor-deep-sea"].firstGameSetup);
+check("endeavor has no setupByPlayerCount", !now.enrich["endeavor-deep-sea"].setupByPlayerCount);
+check("endeavor stays spoiler-free", !/mission 2|mission 3|setback card named|renowned adventurer/i.test(JSON.stringify({
+  teachingScript: now.enrich["endeavor-deep-sea"].teachingScript,
+  commonMistakes: now.enrich["endeavor-deep-sea"].commonMistakes,
+  rulesGlossary: now.enrich["endeavor-deep-sea"].rulesGlossary,
+  playerCountSetup: now.enrich["endeavor-deep-sea"].playerCountSetup,
+  startingResources: now.enrich["endeavor-deep-sea"].startingResources
+})));
+check("viticulture campaign stays spoiler-free", !/campaign challenge|aggressive variant/i.test(JSON.stringify({
+  teachingScript: now.enrich["viticulture-essential-edition"].teachingScript,
+  commonMistakes: now.enrich["viticulture-essential-edition"].commonMistakes,
+  rulesGlossary: now.enrich["viticulture-essential-edition"].rulesGlossary,
+  playerCountSetup: now.enrich["viticulture-essential-edition"].playerCountSetup,
+  startingResources: now.enrich["viticulture-essential-edition"].startingResources
+})));
+
+const componentAdded = slugs;
+const firstAdded = slugs;
+check("four new component lists", componentAdded.every((slug) => components[slug]));
+check("no unexpected new component keys", Object.keys(components).every((slug) => previousComponents[slug] || componentAdded.includes(slug)));
+check("four new first-player rules", firstAdded.every((slug) => firstPlayer[slug] && firstPlayer[slug].from === "index"));
+check("no unexpected new first-player keys", Object.keys(firstPlayer).every((slug) => previousFirst[slug] || firstAdded.includes(slug)));
+check("first-player keys stay sorted", JSON.stringify(Object.keys(firstPlayer)) === JSON.stringify(Object.keys(firstPlayer).slice().sort()));
+
+for (const slug of componentAdded) {
+  const entry = components[slug];
+  check(slug + " component source rulebook", entry.source === "rulebook");
+  check(slug + " component origin", entry.origin === "rulebooks/index/" + slug + ".json");
+  const book = JSON.parse(fs.readFileSync(path.join(root, entry.origin), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === entry.page);
+  const cited = new Set((page && page.lines) || []);
+  check(slug + " component items", Array.isArray(entry.items) && entry.items.length > 0);
+  const names = [];
+  (entry.items || []).forEach((item, index) => {
+    names.push(String(item && item.name || "").toLowerCase());
+    check(slug + " item " + index + " name", !!(item && item.name));
+    check(slug + " item " + index + " paraphrases", paraphrases(slug, item.name));
+    const itemPage = item && item.source && Number.isInteger(item.source.page) ? item.source.page : entry.page;
+    const itemCited = new Set((((book.pages || []).find((row) => row.page === itemPage) || {}).lines) || []);
+    (item.lines || []).forEach((line) => check(slug + " item " + index + " line on cited page", itemCited.has(line) || cited.has(line)));
+    if (item && item.source && item.source.query) {
+      check(slug + " item " + index + " query on page " + item.source.page, pageBlob(slug, item.source.page).includes(String(item.source.query).toLowerCase()));
+    }
+  });
+  check(slug + " no duplicate component names", names.length === new Set(names).size);
+}
+
+for (const slug of firstAdded) {
+  const row = firstPlayer[slug];
+  check(slug + " first-player text", typeof row.text === "string" && row.text.trim().length > 10);
+  check(slug + " first-player query on page", pageBlob(slug, row.page).includes(String(row.query).toLowerCase()));
+  check(slug + " first-player paraphrases", paraphrases(slug, row.text));
+}
+
+const terraItems = (components["terra-mystica"] && components["terra-mystica"].items) || [];
+check("terra lists 56 terrain tiles", terraItems.some((item) => item.count === "56" && item.source && item.source.query === "56 Terrain tiles"));
+check("terra lists uncounted dwellings", terraItems.some((item) => item.count === "" && item.name === "8 Dwellings in each faction color"));
+const barrageItems = (components.barrage && components.barrage.items) || [];
+check("barrage lists 30 water drops", barrageItems.some((item) => item.count === "30" && item.source && item.source.query === "30 Water"));
+check("barrage lists uncounted credits", barrageItems.some((item) => item.count === "" && /Hydroelectric Credits in values 1, 3, and 5/.test(item.name)));
+check("barrage lists uncounted bases", barrageItems.some((item) => item.count === "" && item.name === "5 Bases for each of the 4 companies"));
+const vitiItems = (components["viticulture-essential-edition"] && components["viticulture-essential-edition"].items) || [];
+check("viticulture lists 42 vine cards", vitiItems.some((item) => item.count === "42" && item.source && item.source.query === "42 vine cards"));
+check("viticulture lists uncounted rule book", vitiItems.some((item) => item.count === "" && item.name === "Rule Book and Quick-Reference Guide"));
+const endeavorItems = (components["endeavor-deep-sea"] && components["endeavor-deep-sea"].items) || [];
+check("endeavor lists 37 ocean boards", endeavorItems.some((item) => item.count === "37" && item.source && item.source.query === "37 OCEAN BOARDS"));
+check("endeavor lists 120 discs", endeavorItems.some((item) => item.count === "120" && item.source && item.source.query === "120 DISCS"));
+
+for (const [name, reason] of Object.entries(skipped)) {
+  check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 217", sw.includes('var VERSION = "2026.11.21.217";'));
+check("no stale 216", !sw.includes("2026.11.21.216"));
+check("rules version 217", rules.includes("v.217 (VERSION 2026.11.21.217)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v217 enrichment ok (" + slugs.length + " games)");
