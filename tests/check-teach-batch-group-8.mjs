@@ -55,7 +55,7 @@ check("stop thief sourced setup", !!(games.enrich["stop-thief"].quickStart && ga
 check("tac tac jack sourced setup", !!(games.enrich["tac-tac-jack"].quickStart && games.enrich["tac-tac-jack"].quickStart.bullets && games.enrich["tac-tac-jack"].quickStart.bullets.length));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 124", sw.includes('var VERSION = "2026.11.21.217";'));
+check("version 124", sw.includes('var VERSION = "2026.11.21.218";'));
 check("no stale 123", !sw.includes("2026.11.21.123"));
 check("origin guard", sw.includes("if (url.origin !== self.location.origin) return;"));
 

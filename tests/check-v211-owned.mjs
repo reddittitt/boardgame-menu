@@ -262,14 +262,15 @@ const v214Fill = new Set(["the-uzzle","clue-junior-the-case-of-the-broken-toy","
 const v215Fill = new Set(["nemos-war-the-ultimate-edition","pyramid-arcade","robinson-crusoe-adventures-on-the-cursed-island-collectors-edition-gamefound-edition","rococo-deluxe-edition","stockpile-epic-edition","suburbia-collectors-edition"]);
 const v216Fill = new Set(["dune-imperium","gaia-project","slay-the-spire-the-board-game","through-the-ages-a-new-story-of-civilization","eclipse-second-dawn-for-the-galaxy","terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
 const v217Fill = new Set(["terra-mystica","barrage","viticulture-essential-edition","endeavor-deep-sea"]);
-check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug) || v212Fill.has(slug) || v214Fill.has(slug) || v215Fill.has(slug) || v216Fill.has(slug) || v217Fill.has(slug)));
+const v218Fill = new Set(["terraforming-mars","spirit-island","the-castles-of-burgundy","great-western-trail","nemesis","a-feast-for-odin","scythe","lost-ruins-of-arnak","orl-ans","kanban-ev","crokinole","puerto-rico","cascadia","caverna-the-cave-farmers","agricola"]);
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug) || v212Fill.has(slug) || v214Fill.has(slug) || v215Fill.has(slug) || v216Fill.has(slug) || v217Fill.has(slug) || v218Fill.has(slug)));
 check("every scoped game changed", changedSlugs.every((slug) => changed.includes(slug) || JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 211", sw.includes('var VERSION = "2026.11.21.217";'));
+check("version 211", sw.includes('var VERSION = "2026.11.21.218";'));
 check("no stale 210", !sw.includes("2026.11.21.210"));
-check("rules version 211", rules.includes("v.217 (VERSION 2026.11.21.217)"));
+check("rules version 211", rules.includes("v.218 (VERSION 2026.11.21.218)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
