@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Phone-width check for Rules questions, Go Deeper, and count-specific play time.
-   VERSION 2026.11.21.224 */
+   VERSION 2026.11.21.225 */
 import { chromium } from "playwright";
 import http from "http";
 import fs from "fs";
@@ -97,7 +97,7 @@ check("container go deeper present", (await page.locator("#go-deeper").count()) 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 check("worker ignores other origins", /url\.origin !== self\.location\.origin\) return;/.test(sw));
-check("cache version bumped", /var VERSION = "2026\.11\.21\.224"/.test(sw));
+check("cache version bumped", /var VERSION = "2026\.11\.21\.225"/.test(sw));
 
 await browser.close();
 server.close();
