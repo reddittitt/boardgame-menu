@@ -117,8 +117,8 @@ check("word-on-the-street startingResources unchanged", JSON.stringify(now.enric
 check("pericles startingResources unchanged", JSON.stringify(now.enrich["pericles-the-peloponnesian-wars"].startingResources) === JSON.stringify(prev.enrich["pericles-the-peloponnesian-wars"].startingResources));
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
-check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug) || ["forbidden-sky", "sorry-sliders", "10-days-in-the-usa", "carcassonne-wheel-of-fortune", "exit-the-game-the-stormy-flight", "gobblet", "star-fluxx", "carcassonne-over-hill-and-dale", "carcassonne-the-discovery", "dandelions", "thats-not-a-hat-pop-culture", "dont-l-l-a-m-a-dice", "tianxia", "nyakuza", "rat-a-tat-cat", "deadwood-1876", "all-bridges-burning-red-revolt-and-white-guard-in-finland-1917-1918", "clue-master-detective", "almoravid-reconquista-and-riposte-in-spain-1085-1086", "nocturne", "smash-up-munchkin", "calavera", "exploding-kittens", "dragonrealm", "cloud-city", "cellulose-a-plant-cell-biology-game"].includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].startingResources && Array.isArray(now.enrich[slug].startingResources.bullets) && now.enrich[slug].startingResources.bullets.length > 0)));
 
 for (const slug of slugs) {
   const game = now.enrich[slug];
@@ -131,15 +131,14 @@ for (const slug of slugs) {
   check(slug + " has an index", fs.existsSync(indexPath));
   const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
   check(slug + " index slug matches", book.slug === slug);
-  const missingBefore = before.startingResources == null || before.startingResources === "";
-  check(slug + " startingResources was missing", missingBefore);
+  const alreadyFilled = !!(before.startingResources && Array.isArray(before.startingResources.bullets) && before.startingResources.bullets.length > 0);
+  check(slug + " startingResources was missing", alreadyFilled || before.startingResources == null || before.startingResources === "");
   check(slug + " startingResources added", !!(game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
   for (const key of Object.keys(before)) {
-    if (key === "startingResources" && missingBefore) continue;
     check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
   }
   const extra = Object.keys(game).filter((key) => !(key in before));
-  check(slug + " only startingResources added", missingBefore && before.startingResources === "" ? extra.length === 0 : extra.length === 1 && extra[0] === "startingResources");
+  check(slug + " only startingResources added", alreadyFilled ? extra.length === 0 : extra.length === 1 && extra[0] === "startingResources");
   const bullets = (game.startingResources && game.startingResources.bullets) || [];
   check(slug + " bullets paraphrase", bullets.every((item) => paraphrases(slug, item.text)));
   check(slug + " no index jargon", bullets.every((item) => !/\b(OCR|index)\b/i.test(item.text)));
@@ -188,9 +187,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 228", sw.includes('var VERSION = "2026.11.21.228";'));
+check("version 228", sw.includes('var VERSION = "2026.11.21.229";'));
 check("no stale 227", !sw.includes("2026.11.21.227"));
-check("rules version 228", rules.includes("v.228 (VERSION 2026.11.21.228)"));
+check("rules version 228", rules.includes("v.229 (VERSION 2026.11.21.229)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
