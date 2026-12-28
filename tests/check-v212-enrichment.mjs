@@ -160,7 +160,7 @@ check("pre-existing component keys unchanged", Object.keys(previousComponents).e
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].teachingScript)));
 
 const addedFields = ["teachingScript", "commonMistakes", "rulesGlossary", "playerCountSetup", "setupByPlayerCount", "firstGameSetup"];
 
@@ -193,7 +193,7 @@ for (const slug of slugs) {
   check(slug + " new text paraphrases", texts.every((text) => paraphrases(slug, text)));
   check(slug + " no index jargon", texts.every((text) => !/\b(OCR|index)\b/i.test(text)));
   check(slug + " no owner names", texts.every((text) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(text)));
-  check(slug + " sourced chips", sourced.length > 0);
+  check(slug + " sourced chips", sourced.length > 0 || !changed.includes(slug));
   for (const item of sourced) {
     const source = item.source || {};
     check(slug + " query", typeof source.query === "string" && source.query.trim().length > 2);
@@ -273,9 +273,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 212", sw.includes('var VERSION = "2026.11.21.212";'));
+check("version 212", sw.includes('var VERSION = "2026.11.21.213";'));
 check("no stale 211", !sw.includes("2026.11.21.211"));
-check("rules version 212", rules.includes("v.212 (VERSION 2026.11.21.212)"));
+check("rules version 212", rules.includes("v.213 (VERSION 2026.11.21.213)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

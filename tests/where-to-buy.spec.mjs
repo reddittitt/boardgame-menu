@@ -8,7 +8,6 @@ const ARTIFACTS = "/opt/cursor/artifacts";
 const SHIPPING = "Prices are the item price and don\u2019t include shipping.";
 const NO_OFFERS = [
   "agent-avenue",
-  "hanabi",
   "chess",
   "backgammon",
   "lairs",
@@ -16,10 +15,11 @@ const NO_OFFERS = [
 ];
 const DROPPED = [
   "gruntz",
-  "patchwork",
   "sail",
   "air-land-and-sea-critters-at-war",
-  "scales-of-fate"
+  "ark-nova",
+  "hive-pocket",
+  "onitama"
 ];
 
 function slugify(value) {
@@ -138,7 +138,10 @@ test("two-player list shows a from price without changing order", async ({ page 
   await expect(page.locator('a.card[href="/game/azul/"] .wtb-from')).toHaveText("From $38.95 \u00b7 Where to buy");
   await expect(page.locator('a.card[href="/game/everdell-the-complete-collection/"] .wtb-from')).toHaveText("From $349.99 \u00b7 Where to buy");
   await expect(page.locator('a.card[href="/game/splendor-duel/"] .wtb-from')).toHaveText("From $26.39 \u00b7 Where to buy");
-  await expect(page.locator('a.card[href="/game/the-fox-in-the-forest/"] .wtb-from')).toHaveText("Used from $12.00 \u00b7 Where to buy");
+  await expect(page.locator('a.card[href="/game/the-fox-in-the-forest/"] .wtb-from')).toHaveText("Used from $11.00 \u00b7 Where to buy");
+  await expect(page.locator('a.card[href="/game/hanabi/"] .wtb-from')).toHaveText("From $10.47 \u00b7 Where to buy");
+  await expect(page.locator('a.card[href="/game/patchwork/"] .wtb-from')).toHaveText("Used from $34.00 \u00b7 Where to buy");
+  await expect(page.locator('a.card[href="/game/scales-of-fate/"] .wtb-from')).toHaveText("Used from $35.00 \u00b7 Where to buy");
   for (const slug of DROPPED) {
     const card = page.locator('a.card[href="/game/' + slug + '/"]');
     await expect(card).toHaveCount(1);
@@ -250,7 +253,7 @@ test("game pages list dated store prices and skip games with no offers", async (
   await expect(azul.nth(0).locator(".where-to-buy-price")).toHaveText("$38.95");
   await expect(azul.nth(0).locator(".where-to-buy-msrp")).toHaveText("$39.99");
   await expect(azul.nth(0).locator(".where-to-buy-stock")).toHaveText("In stock");
-  await expect(azul.nth(0).locator(".where-to-buy-when")).toHaveText("as of Dec 20, 2026, 7:17 PM ET");
+  await expect(azul.nth(0).locator(".where-to-buy-when")).toHaveText("as of Dec 27, 2026, 7:20 PM ET");
   await expect(azul.nth(0).locator(".where-to-buy-condition")).toHaveCount(0);
   await expect(azul.nth(0).locator(".where-to-buy-title")).toHaveText("Azul (2nd Edition)");
   await expect(azul.nth(0).locator("a")).toHaveAttribute("href", "https://www.nobleknight.com/P/2147740367/Azul");
@@ -286,22 +289,26 @@ test("game pages list dated store prices and skip games with no offers", async (
   await expect(pandemic).toHaveCount(2);
   await expect(pandemic.nth(0).locator(".where-to-buy-price")).toHaveText("$45.95");
   await expect(pandemic.nth(0).locator(".where-to-buy-title")).toHaveText("Pandemic (2nd Edition)");
-  await expect(pandemic.nth(1).locator(".where-to-buy-condition")).toHaveText("Used, SW (VG+/New)");
-  await expect(pandemic.nth(1).locator(".where-to-buy-price")).toHaveText("$43.95");
+  await expect(pandemic.nth(1).locator(".where-to-buy-condition")).toHaveText("Used, NM");
+  await expect(pandemic.nth(1).locator(".where-to-buy-price")).toHaveText("$40.00");
 
   await openGame(page, "patchwork");
   await expect(page.locator("h2.title")).toHaveText("Patchwork");
-  await expect(page.locator("#where-to-buy")).toHaveCount(0);
-  await expect(page.locator(".detail")).not.toContainText("Where to buy");
+  const patchwork = page.locator("#where-to-buy .where-to-buy-offer");
+  await expect(patchwork).toHaveCount(1);
+  await expect(patchwork.locator(".where-to-buy-condition")).toHaveText("Used, VG+/NM");
+  await expect(patchwork.locator(".where-to-buy-price")).toHaveText("$34.00");
+  await expect(patchwork.locator(".where-to-buy-store")).toHaveText("Noble Knight");
+  await alignBuy(page);
   await expectNoOverflow(page);
   await setTheme(page, "");
   await shot(page, "where-to-buy-patchwork-" + width + "-light");
   await setTheme(page, "dark");
-  await expect(page.locator("#where-to-buy")).toHaveCount(0);
+  await expect(page.locator("#where-to-buy")).toBeVisible();
   await expectNoOverflow(page);
   await shot(page, "where-to-buy-patchwork-" + width + "-dark");
   await setTheme(page, "");
-  for (const slug of ["gruntz", "sail", "air-land-and-sea-critters-at-war", "scales-of-fate"]) {
+  for (const slug of ["gruntz", "sail", "air-land-and-sea-critters-at-war", "ark-nova", "hive-pocket", "onitama"]) {
     await openGame(page, slug);
     await expect(page.locator("h2.title")).toBeVisible();
     await expect(page.locator("#where-to-buy")).toHaveCount(0);
@@ -313,16 +320,30 @@ test("game pages list dated store prices and skip games with no offers", async (
   await expect(splendor).toHaveCount(2);
   await expect(splendor.nth(0).locator(".where-to-buy-store")).toHaveText("GameNerdz");
   await expect(splendor.nth(0).locator(".where-to-buy-price")).toHaveText("$26.39");
-  await expect(splendor.nth(0).locator(".where-to-buy-stock")).toHaveText("127 in stock");
+  await expect(splendor.nth(0).locator(".where-to-buy-stock")).toHaveText("118 in stock");
   await expect(splendor.nth(1).locator(".where-to-buy-store")).toHaveText("Noble Knight");
   await expect(splendor.nth(1).locator(".where-to-buy-price")).toHaveText("$29.95");
 
   await openGame(page, "the-fox-in-the-forest");
   const fox = page.locator("#where-to-buy .where-to-buy-offer");
   await expect(fox).toHaveCount(1);
-  await expect(fox.locator(".where-to-buy-condition")).toHaveText("Used, VG+/NM");
-  await expect(fox.locator(".where-to-buy-price")).toHaveText("$12.00");
+  await expect(fox.locator(".where-to-buy-condition")).toHaveText("Used, Fair/NM");
+  await expect(fox.locator(".where-to-buy-price")).toHaveText("$11.00");
   await expect(fox.locator(".where-to-buy-store")).toHaveText("Noble Knight");
+
+  await openGame(page, "hanabi");
+  const hanabi = page.locator("#where-to-buy .where-to-buy-offer");
+  await expect(hanabi).toHaveCount(1);
+  await expect(hanabi.locator(".where-to-buy-store")).toHaveText("GameNerdz");
+  await expect(hanabi.locator(".where-to-buy-price")).toHaveText("$10.47");
+  await expect(hanabi.locator(".where-to-buy-stock")).toHaveText("4 in stock");
+
+  await openGame(page, "scales-of-fate");
+  const scales = page.locator("#where-to-buy .where-to-buy-offer");
+  await expect(scales).toHaveCount(1);
+  await expect(scales.locator(".where-to-buy-condition")).toHaveText("Used, NM");
+  await expect(scales.locator(".where-to-buy-price")).toHaveText("$35.00");
+  await expect(scales.locator(".where-to-buy-store")).toHaveText("Noble Knight");
 
   await openGame(page, "pillars-of-fate");
   const pillars = page.locator("#where-to-buy .where-to-buy-offer");
@@ -339,15 +360,11 @@ test("game pages list dated store prices and skip games with no offers", async (
 
   await openGame(page, "ticket-to-ride");
   const ticket = page.locator("#where-to-buy .where-to-buy-offer");
-  await expect(ticket).toHaveCount(3);
+  await expect(ticket).toHaveCount(1);
   await expect(ticket.nth(0).locator(".where-to-buy-store")).toHaveText("GameNerdz");
   await expect(ticket.nth(0).locator(".where-to-buy-title")).toHaveText("Ticket to Ride (Refresh)");
-  await expect(ticket.nth(0).locator(".where-to-buy-stock")).toHaveText("141 in stock");
-  await expect(ticket.nth(1).locator(".where-to-buy-condition")).toHaveText("Used, Fair/NM");
-  await expect(ticket.nth(1).locator(".where-to-buy-price")).toHaveText("$30.00");
-  await expect(ticket.nth(1).locator(".where-to-buy-title")).toHaveCount(0);
-  await expect(ticket.nth(2).locator(".where-to-buy-store")).toHaveText("Miniature Market");
-  await expect(ticket.nth(2).locator(".where-to-buy-title")).toHaveText("Ticket to Ride (Refresh)");
+  await expect(ticket.nth(0).locator(".where-to-buy-stock")).toHaveText("137 in stock");
+  await expect(ticket.nth(0).locator(".where-to-buy-price")).toHaveText("$39.99");
   await alignBuy(page);
   await setTheme(page, "");
   await expectNoOverflow(page);
