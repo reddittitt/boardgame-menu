@@ -1,0 +1,186 @@
+/* v.219: rulebook-sourced startingResources for up to 20 indexed group games.
+   New lines are checked against the cited page and against the whole rulebook
+   so that no run of more than 8 words is copied, with hyphen-split and
+   hyphen-joined sequences. Curly apostrophes are normalized first.
+   node tests/check-v219-starting-resources.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const slugs = [
+  "power-grid",
+  "tzolkin-the-mayan-calendar",
+  "the-gallerist",
+  "maracaibo",
+  "race-for-the-galaxy",
+  "five-tribes-the-djinns-of-naqala",
+  "el-grande",
+  "clank-a-deck-building-adventure",
+  "teotihuacan-city-of-gods",
+  "robinson-crusoe-adventures-on-the-cursed-island",
+  "tigris-and-euphrates",
+  "raiders-of-the-north-sea",
+  "tainted-grail-the-fall-of-avalon",
+  "dominion",
+  "mombasa",
+  "iberia",
+  "planet-unknown",
+  "the-7th-continent",
+  "roll-for-the-galaxy"
+];
+
+const skipped = {
+  "vinhos-deluxe-edition": "the rulebook index has no setup or starting-resource entry, and starting money is not stated",
+  "iberia starting hand counts": "the starting-hand table lists player counts, but the card amounts are not readable",
+  "tzolkin-the-mayan-calendar starting corn": "player setup lists the board, workers, wealth tiles, and markers, but a starting corn amount is not stated",
+  "tainted-grail-the-fall-of-avalon starting resource amounts": "starting resource values are referred to the back of the character tile, and the amounts themselves are not readable"
+};
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+
+check("nineteen filled games", slugs.length === 19);
+check("lairs is not a target", !slugs.includes("lairs"));
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("vinhos startingResources unchanged", JSON.stringify(now.enrich["vinhos-deluxe-edition"].startingResources) === JSON.stringify(prev.enrich["vinhos-deluxe-edition"].startingResources));
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+
+for (const slug of slugs) {
+  const game = now.enrich[slug];
+  const before = prev.enrich[slug] || {};
+  check(slug + " stays in catalog", !!game);
+  if (!game) continue;
+  check(slug + " stays group", game.group === true && before.group === true);
+  check(slug + " flags unchanged", game.group === before.group && game.mine === before.mine && game.unowned === before.unowned);
+  const indexPath = path.join(root, "rulebooks/index", slug + ".json");
+  check(slug + " has an index", fs.existsSync(indexPath));
+  const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  check(slug + " index slug matches", book.slug === slug);
+  check(slug + " startingResources was missing", before.startingResources == null || before.startingResources === "");
+  check(slug + " startingResources added", !!(game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
+  for (const key of Object.keys(before)) {
+    check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
+  }
+  const extra = Object.keys(game).filter((key) => !(key in before));
+  check(slug + " only startingResources added", extra.length === 1 && extra[0] === "startingResources");
+  const bullets = (game.startingResources && game.startingResources.bullets) || [];
+  check(slug + " bullets paraphrase", bullets.every((item) => paraphrases(slug, item.text)));
+  check(slug + " no index jargon", bullets.every((item) => !/\b(OCR|index)\b/i.test(item.text)));
+  check(slug + " no owner names", bullets.every((item) => !/\b(Cody|Zeek|Tim|John|Ryan|Andrew)\b/.test(item.text)));
+  for (const item of bullets) {
+    const source = item.source || {};
+    check(slug + " query", typeof source.query === "string" && source.query.trim().split(/\s+/).length >= 2);
+    check(slug + " page", Number.isInteger(source.page) && source.page >= 1);
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+check("power grid elektro", JSON.stringify(now.enrich["power-grid"].startingResources).includes("50 Elektro"));
+check("tzolkin workers", JSON.stringify(now.enrich["tzolkin-the-mayan-calendar"].startingResources).includes("3 workers"));
+check("gallerist money", JSON.stringify(now.enrich["the-gallerist"].startingResources).includes("10 money"));
+check("maracaibo doubloons", JSON.stringify(now.enrich.maracaibo.startingResources).includes("8 doubloons"));
+check("race start world", JSON.stringify(now.enrich["race-for-the-galaxy"].startingResources).includes("start world"));
+check("five tribes gold", JSON.stringify(now.enrich["five-tribes-the-djinns-of-naqala"].startingResources).includes("50 gold"));
+check("el grande caballeros", JSON.stringify(now.enrich["el-grande"].startingResources).includes("7 caballeros"));
+check("clank starting deck", JSON.stringify(now.enrich["clank-a-deck-building-adventure"].startingResources).includes("6 Burgles"));
+check("teotihuacan cocoa", JSON.stringify(now.enrich["teotihuacan-city-of-gods"].startingResources).includes("Cocoa starts"));
+check("crusoe action pawns", JSON.stringify(now.enrich["robinson-crusoe-adventures-on-the-cursed-island"].startingResources).includes("2 action pawns"));
+check("tigris six tiles", JSON.stringify(now.enrich["tigris-and-euphrates"].startingResources).includes("six tiles"));
+check("raiders silver", JSON.stringify(now.enrich["raiders-of-the-north-sea"].startingResources).includes("2 silver"));
+check("tainted grail tray", JSON.stringify(now.enrich["tainted-grail-the-fall-of-avalon"].startingResources).includes("character tray"));
+check("dominion coppers", JSON.stringify(now.enrich.dominion.startingResources).includes("7 Coppers"));
+check("mombasa pound", JSON.stringify(now.enrich.mombasa.startingResources).includes("1 pound"));
+check("iberia role card", JSON.stringify(now.enrich.iberia.startingResources).includes("role card"));
+check("planet unknown trackers", JSON.stringify(now.enrich["planet-unknown"].startingResources).includes("resource color"));
+check("seventh continent dice", JSON.stringify(now.enrich["the-7th-continent"].startingResources).includes("4 in solo"));
+check("roll credits", JSON.stringify(now.enrich["roll-for-the-galaxy"].startingResources).includes("8 Galactic Credits"));
+
+for (const [name, reason] of Object.entries(skipped)) {
+  check(name + " skip reason recorded", typeof reason === "string" && reason.length > 20);
+}
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 219", sw.includes('var VERSION = "2026.11.21.219";'));
+check("no stale 218", !sw.includes("2026.11.21.218"));
+check("rules version 219", rules.includes("v.219 (VERSION 2026.11.21.219)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v219 starting resources ok (" + slugs.length + " games)");
