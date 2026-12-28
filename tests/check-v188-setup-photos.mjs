@@ -96,9 +96,9 @@ checkImage(tmntSlug, 1600, 1067);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 188", sw.includes('var VERSION = "2026.11.21.223";'));
+check("version 188", sw.includes('var VERSION = "2026.11.21.224";'));
 check("no stale 187", !sw.includes("2026.11.21.187"));
-check("rules version 188", rules.includes("v.223 (VERSION 2026.11.21.223)"));
+check("rules version 188", rules.includes("v.224 (VERSION 2026.11.21.224)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
