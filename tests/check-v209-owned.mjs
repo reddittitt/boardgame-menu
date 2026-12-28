@@ -224,16 +224,17 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 const v211Fill = new Set(["acquire","archduke","backgammon","burgle-bros-3-future-flip","century-golem-edition","chronicles-of-crime","cover-your-assets","deep-regrets","explorers-of-navoria","five-crowns","for-sale","forest-shuffle","fractured-sky","graft","jaipur","monopoly-deal","moonrakers-titan-edition","moonrollers","my-lil-everdell","new-york-zoo","pan-am","parks-second-edition","pillars-of-fate","play-nine","raccoon-tycoon","rage","ravine","sail","scales-of-fate","sequence","shallow-regrets","survive-the-island","tag-team-arthurs-legacy","the-crew-journey-to-the-ends-of-the-earth","time-to-panic","unicorn-glitterluck-cloud-stacking","unmatched-adventures-teenage-mutant-ninja-turtles","wandering-towers","watergate"]);
-const v212Fill = new Set(["forbidden-bridge","patrician-towers-of-influence","true-colors","iwo-jima-1945","taj","domain","ultimatch","disney-mickey-and-the-beanstalk"]);
+const v212Fill = new Set(["forbidden-bridge","patrician-towers-of-influence","true-colors","iwo-jima-1945","taj","domain","ultimatch","disney-mickey-and-the-beanstalk","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi"]);
+const v214Fill = new Set(["the-uzzle","clue-junior-the-case-of-the-broken-toy","fly","tko","memory","checkers","pachisi","carcassonne-big-box-4"]);
 const allowed = new Set([...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky", "corps-of-discovery-duo", "ra-the-dice-game", "gather-an-everdell-card-game", "everdell-journeys"]);
-check("only scoped games changed", changed.every((slug) => allowed.has(slug) || v211Fill.has(slug) || v212Fill.has(slug)));
+check("only scoped games changed", changed.every((slug) => allowed.has(slug) || v211Fill.has(slug) || v212Fill.has(slug) || v214Fill.has(slug)));
 check("every scoped game changed", [...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky"].every((slug) => changed.includes(slug) || JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 209", sw.includes('var VERSION = "2026.11.21.213";'));
+check("version 209", sw.includes('var VERSION = "2026.11.21.214";'));
 check("no stale 208", !sw.includes("2026.11.21.208"));
-check("rules version 209", rules.includes("v.213 (VERSION 2026.11.21.213)"));
+check("rules version 209", rules.includes("v.214 (VERSION 2026.11.21.214)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
