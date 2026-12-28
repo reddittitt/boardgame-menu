@@ -122,7 +122,7 @@ check("cant stop rulebook", stop.rulebook === "https://drive.google.com/uc?expor
 check("cant stop three", JSON.stringify(stop.teachingScript).includes("three"));
 
 const uni = games.enrich["unicorn-glitterluck-cloud-stacking"];
-check("unicorn rulebook", uni.rulebook === "https://cdn.hff.de/image/upload/v1/22/41/70/85/22417085.pdf");
+check("unicorn rulebook", uni.rulebook === "https://cdn.shopify.com/s/files/1/0559/3445/1810/files/UnicornGlitterluckCloudStacking-Instructions.pdf?v=1733249686");
 check("unicorn easier", JSON.stringify(uni.firstGameSetup).includes("four thunderstorm"));
 
 const spies = games.enrich["air-land-and-sea-spies-lies-and-supplies"];

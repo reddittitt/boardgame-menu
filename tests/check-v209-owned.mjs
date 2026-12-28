@@ -211,7 +211,7 @@ check("fractured scout query fixed", sky.includes("layers can pay 2 Gold to Scou
 check("fractured round query fixed", sky.includes("nce all players have placed their 3rd Airship and set their turn order markers") && !sky.includes("once all players have placed their 3rd airship and set their turn order markers, the round is over"));
 check("fractured scout query on page", pageBlob("fractured-sky", 9).includes("layers can pay 2 gold to scout at a hidden starfall"));
 check("fractured round query on page", pageBlob("fractured-sky", 10).includes("nce all players have placed their 3rd airship and set their turn order markers"));
-check("fractured other text kept", sky === skyBefore || sky.replaceAll("layers can pay 2 Gold to Scout at a Hidden Starfall", "players can pay 2 gold to scout at a hidden starfall").replaceAll("nce all players have placed their 3rd Airship and set their turn order markers", "once all players have placed their 3rd airship and set their turn order markers, the round is over") === skyBefore);
+check("fractured other text kept", sky.replaceAll("The rules are on a card in the box.", "The rules are a card in the box. That card's text was not found as a public file, so the turn and the scoring are not copied here.") === skyBefore);
 
 const two = JSON.stringify(now.enrich["the-two-towers-trick-taking-game"].remindersText) + JSON.stringify(now.enrich["the-two-towers-trick-taking-game"].rulesGlossary);
 check("two towers stays spoiler light", !/chapter 2[0-9]|burden|part 2/i.test(two));
@@ -223,15 +223,16 @@ for (const [name, reason] of Object.entries(skipped)) {
 }
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+const v211Fill = new Set(["acquire","archduke","backgammon","burgle-bros-3-future-flip","century-golem-edition","chronicles-of-crime","cover-your-assets","deep-regrets","explorers-of-navoria","five-crowns","for-sale","forest-shuffle","fractured-sky","graft","jaipur","monopoly-deal","moonrakers-titan-edition","moonrollers","my-lil-everdell","new-york-zoo","pan-am","parks-second-edition","pillars-of-fate","play-nine","raccoon-tycoon","rage","ravine","sail","scales-of-fate","sequence","shallow-regrets","survive-the-island","tag-team-arthurs-legacy","the-crew-journey-to-the-ends-of-the-earth","time-to-panic","unicorn-glitterluck-cloud-stacking","unmatched-adventures-teenage-mutant-ninja-turtles","wandering-towers","watergate"]);
 const allowed = new Set([...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky", "corps-of-discovery-duo", "ra-the-dice-game", "gather-an-everdell-card-game", "everdell-journeys"]);
-check("only scoped games changed", changed.every((slug) => allowed.has(slug)));
+check("only scoped games changed", changed.every((slug) => allowed.has(slug) || v211Fill.has(slug)));
 check("every scoped game changed", [...reminderSlugs, ...glossarySlugs, "winnie-the-pooh-serious-detective", "fractured-sky"].every((slug) => changed.includes(slug) || JSON.stringify(now.enrich[slug]) === JSON.stringify(prev.enrich[slug])));
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 209", sw.includes('var VERSION = "2026.11.21.210";'));
+check("version 209", sw.includes('var VERSION = "2026.11.21.211";'));
 check("no stale 208", !sw.includes("2026.11.21.208"));
-check("rules version 209", rules.includes("v.210 (VERSION 2026.11.21.210)"));
+check("rules version 209", rules.includes("v.211 (VERSION 2026.11.21.211)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

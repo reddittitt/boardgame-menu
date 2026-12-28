@@ -2798,7 +2798,7 @@
   "the-crew-journey-to-the-ends-of-the-earth": {
     "text": "Whoever holds the 4 helicopter is Guide and leads the first trick.",
     "page": 8,
-    "query": "Wer den 4er-Heli hat",
+    "query": "Whoever has the helicopter",
     "from": "index"
   },
   "the-crew-mission-deep-sea": {
@@ -3128,7 +3128,7 @@
   "unicorn-glitterluck-cloud-stacking": {
     "text": "Whoever last flew over the clouds is starting player and rolls first.",
     "page": 3,
-    "query": "Wer zuletzt in einem Flugzeug über die Wolken gefl ogen ist",
+    "query": "last player to fl y over the clouds",
     "from": "index"
   },
   "unmatched": {

@@ -59,7 +59,7 @@ const keptMistakes = {
   "catan-dice-game": { count: 5, phrase: "which counts as minus 2 points" },
   "fluxx": { count: 5, phrase: "You can only discard if compelled to by a Hand Limit or similar compulsion." },
   "thats-a-question": { count: 5, phrase: "You cannot play both kickers on the same guess." },
-  "moonrakers-titan-edition": { count: 7, phrase: "Prestige is a race to 10." }
+  "moonrakers-titan-edition": { count: 6, phrase: "Prestige is a race to 10." }
 };
 
 function pageText(slug, pageNum) {
@@ -201,7 +201,7 @@ check("brian boru says points", JSON.stringify(games.enrich["brian-boru-high-kin
 check("galaxy trucker says cosmic credits", JSON.stringify(games.enrich["galaxy-trucker"].teachingScript).includes("cosmic credits"));
 check("horrified stays cooperative", JSON.stringify(games.enrich["horrified-american-monsters"].teachingScript).toLowerCase().includes("together"));
 check("garden guests stays silent", JSON.stringify(games.enrich["garden-guests"].teachingScript).toLowerCase().includes("strategy"));
-check("moonrakers kept its mistakes", Array.isArray(games.enrich["moonrakers-titan-edition"].commonMistakes) && games.enrich["moonrakers-titan-edition"].commonMistakes.length === 7);
+check("moonrakers kept its mistakes", Array.isArray(games.enrich["moonrakers-titan-edition"].commonMistakes) && games.enrich["moonrakers-titan-edition"].commonMistakes.length === 6);
 check("moonrakers kept its glossary", Array.isArray(games.enrich["moonrakers-titan-edition"].rulesGlossary) && games.enrich["moonrakers-titan-edition"].rulesGlossary.length === 3);
 check("yahtzee kept its mistakes", !!(games.enrich.yahtzee.commonMistakes && games.enrich.yahtzee.commonMistakes.bullets));
 check("garden guests kept its mistakes", !!(games.enrich["garden-guests"].commonMistakes && games.enrich["garden-guests"].commonMistakes.bullets));
@@ -211,7 +211,7 @@ check("crokinole now has a teaching script", !!games.enrich.crokinole.teachingSc
 check("dixit journey teaching script is filled from the expansion sheet", !!games.enrich["dixit-journey"].teachingScript);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("version 148", sw.includes('var VERSION = "2026.11.21.210";'));
+check("version 148", sw.includes('var VERSION = "2026.11.21.211";'));
 check("no stale 148", !sw.includes("2026.11.21.148"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

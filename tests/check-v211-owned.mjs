@@ -1,0 +1,286 @@
+/* v.211: final cleanup of owned-game rulebooks, citations, and leftover
+   process notes. New or rewritten rule text is checked against the cited
+   page and against the whole rulebook so that no run of more than 8 words
+   is copied, with hyphen-split and hyphen-joined sequences. Curly
+   apostrophes are normalized first.
+   node tests/check-v211-owned.mjs */
+import { execFileSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+function check(name, ok) {
+  if (!ok) failures.push(name);
+  console.log((ok ? "ok " : "FAIL ") + name);
+}
+
+const rebuilt = [
+  "the-crew-journey-to-the-ends-of-the-earth",
+  "unicorn-glitterluck-cloud-stacking",
+  "chronicles-of-crime"
+];
+const changedSlugs = [
+  "acquire", "archduke", "backgammon", "burgle-bros-3-future-flip", "century-golem-edition",
+  "chronicles-of-crime", "cover-your-assets", "deep-regrets", "explorers-of-navoria",
+  "five-crowns", "for-sale", "forest-shuffle", "fractured-sky", "graft", "jaipur",
+  "monopoly-deal", "moonrakers-titan-edition", "moonrollers", "my-lil-everdell",
+  "new-york-zoo", "pan-am", "parks-second-edition", "pillars-of-fate", "play-nine",
+  "raccoon-tycoon", "rage", "ravine", "sail", "scales-of-fate", "sequence",
+  "shallow-regrets", "survive-the-island", "tag-team-arthurs-legacy",
+  "the-crew-journey-to-the-ends-of-the-earth", "time-to-panic",
+  "unicorn-glitterluck-cloud-stacking", "unmatched-adventures-teenage-mutant-ninja-turtles",
+  "wandering-towers", "watergate"
+];
+
+function catalogOf(source) {
+  const open = source.indexOf(">", source.indexOf('<script id="games-json"')) + 1;
+  return JSON.parse(source.slice(open, source.indexOf("</script>", open)));
+}
+
+function pageBlob(slug, pageNum) {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  const page = (book.pages || []).find((item) => item.page === pageNum);
+  if (!page) return "";
+  return (page.lines || []).map((line) => String(line || "").replace(/\u0007/g, "")).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function words(value, hyphenSplit) {
+  let text = String(value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (hyphenSplit) text = text.replace(/-/g, " ");
+  else text = text.replace(/-/g, "");
+  return text.replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+
+function indexWords(slug, hyphenSplit) {
+  const dataIndex = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index", slug + ".json"), "utf8"));
+  let text = (dataIndex.pages || []).map((page) => (page.lines || []).join(" ")).join(" ");
+  text = text.replace(/\u0007/g, " ");
+  return words(text, hyphenSplit);
+}
+
+function copiedFromIndex(text, blobWords, hyphenSplitText) {
+  const tw = words(text, hyphenSplitText);
+  if (tw.length <= 8) return false;
+  const gram = new Set();
+  for (let i = 0; i + 9 <= blobWords.length; i++) gram.add(blobWords.slice(i, i + 9).join(" "));
+  for (let i = 0; i + 9 <= tw.length; i++) {
+    if (gram.has(tw.slice(i, i + 9).join(" "))) return true;
+  }
+  return false;
+}
+
+function paraphrases(slug, text) {
+  const split = indexWords(slug, true);
+  const joined = indexWords(slug, false);
+  return !copiedFromIndex(text, split, true) &&
+    !copiedFromIndex(text, joined, false) &&
+    !copiedFromIndex(text, split, false) &&
+    !copiedFromIndex(text, joined, true);
+}
+
+function walkSourced(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (Array.isArray(value)) {
+    value.forEach((item) => walkSourced(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    if (value.source && typeof value.source === "object" && value.source.query) out.push(value);
+    Object.keys(value).forEach((key) => {
+      if (key !== "source") walkSourced(value[key], out);
+    });
+  }
+  return out;
+}
+
+function userFacingText(value, out) {
+  out = out || [];
+  if (!value) return out;
+  if (typeof value === "string") {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => userFacingText(item, out));
+    return out;
+  }
+  if (typeof value === "object") {
+    Object.keys(value).forEach((key) => {
+      if (key === "source" || key === "query" || key === "page" || key === "players" || key === "origin" || key === "label" || key === "lines" || key === "count" || key === "bggId" || key === "cover" || key === "url" || key === "bgStatsUrl" || key === "youtube") return;
+      userFacingText(value[key], out);
+    });
+  }
+  return out;
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const now = catalogOf(html);
+const previousHtml = execFileSync("git", ["show", "origin/main:index.html"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const prev = catalogOf(previousHtml);
+const components = JSON.parse(fs.readFileSync(path.join(root, "components.json"), "utf8"));
+const previousComponents = JSON.parse(execFileSync("git", ["show", "origin/main:components.json"], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+const firstPlayer = JSON.parse(fs.readFileSync(path.join(root, "first-player.json"), "utf8"));
+const previousFirst = JSON.parse(execFileSync("git", ["show", "origin/main:first-player.json"], { cwd: root, encoding: "utf8" }));
+const preordered = fs.readFileSync(path.join(root, "data/preordered.json"), "utf8");
+const previousPreordered = execFileSync("git", ["show", "origin/main:data/preordered.json"], { cwd: root, encoding: "utf8" });
+
+const crewUrl = "https://cdn.shopify.com/s/files/1/0104/6331/3977/files/691866_Crew_3_Rulebook.pdf?v=1785867665";
+const uniUrl = "https://cdn.shopify.com/s/files/1/0559/3445/1810/files/UnicornGlitterluckCloudStacking-Instructions.pdf?v=1733249686";
+
+check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.stringify(prev.enrich.lairs));
+check("names unchanged", JSON.stringify(now.names) === JSON.stringify(prev.names));
+check("owners unchanged", JSON.stringify(now.ownersByBggId) === JSON.stringify(prev.ownersByBggId));
+check("preordered snapshot unchanged", preordered === previousPreordered);
+check("mine flags unchanged", changedSlugs.every((slug) => now.enrich[slug].mine === prev.enrich[slug].mine));
+check("burgle-bros untouched", JSON.stringify(now.enrich["burgle-bros"]) === JSON.stringify(prev.enrich["burgle-bros"]));
+
+const crew = now.enrich["the-crew-journey-to-the-ends-of-the-earth"];
+const crewText = JSON.stringify(crew);
+check("crew small time marker", crew.teachingScript.bullets[1].text.includes("the small time marker") && !crew.teachingScript.bullets[1].text.includes("the small clock"));
+check("crew discard wording", crew.quickStart.bullets.some((row) => String(row.text).includes("discard-a-task step")) && crew.teachingScript.bullets.some((row) => JSON.stringify(row).includes("discard-a-task step")) && crew.remindersText.bullets.some((row) => String(row.text).includes("can never be discarded")) && crew.commonMistakes.bullets.some((row) => row.lead === "Discarding a random task"));
+check("crew no bury leftover", !/\bbury|\bburied|\bburying|\bclock\b/i.test(crewText));
+check("crew english url", crew.rulebook === crewUrl);
+check("unicorn english url", now.enrich["unicorn-glitterluck-cloud-stacking"].rulebook === uniUrl);
+check("crew searchable", now.enrich["the-crew-journey-to-the-ends-of-the-earth"].rulebookSearchable === true);
+check("unicorn searchable", now.enrich["unicorn-glitterluck-cloud-stacking"].rulebookSearchable === true);
+check("no german crew url", !html.includes("4002051687250_DieCrew3_Anleitung_DE_web.pdf"));
+check("no german unicorn url", !html.includes("cdn.hff.de/image/upload/v1/22/41/70/85/22417085.pdf"));
+
+const crewBook = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/the-crew-journey-to-the-ends-of-the-earth.json"), "utf8"));
+const uniBook = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/unicorn-glitterluck-cloud-stacking.json"), "utf8"));
+const cocBook = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/index/chronicles-of-crime.json"), "utf8"));
+const crewBlob = (crewBook.pages || []).map((page) => (page.lines || []).join(" ")).join(" ").toLowerCase();
+const uniBlob = (uniBook.pages || []).map((page) => (page.lines || []).join(" ")).join(" ").toLowerCase();
+const cocBlob = (cocBook.pages || []).map((page) => (page.lines || []).join(" ")).join(" ").toLowerCase();
+check("crew english index", crewBook.pages.length === 24 && crewBlob.includes("you win together") && crewBlob.includes("helicopter") && !crewBlob.includes("gewinnt gemeinsam"));
+check("unicorn english index", uniBook.pages.length === 6 && uniBlob.includes("cooperative unicorn stacking game") && uniBlob.includes("thunderstorm") && uniBlob.includes("baby unicorn rosalie"));
+check("chronicles eight pages", cocBook.pages.length === 8 && cocBook.pages.map((page) => page.page).join(",") === "1,2,3,4,5,6,7,8");
+check("chronicles lines restored", cocBlob.includes("in the city of london") && cocBlob.includes("the quicker you solve the case") && cocBlob.includes("forensic experts") && !(cocBook.pages[0].lines || []).includes("ensic experts are sent out to crack"));
+{
+  const cocOcr = JSON.parse(fs.readFileSync(path.join(root, "rulebooks/ocr/chronicles-of-crime.json"), "utf8"));
+  const pageLines = (num) => ((cocBook.pages || []).find((page) => page.page === num) || {}).lines || [];
+  const fold = (value) => String(value || "").replace(/[\u2018\u2019]/g, "'").toLowerCase();
+  const pageText = (num) => fold(pageLines(num).join(" ").replace(/\s+/g, " ").trim());
+  const indexOfLine = (num, needle) => pageLines(num).findIndex((line) => fold(line).includes(needle));
+  check("chronicles ocr matches index", JSON.stringify((cocOcr.pages || []).map((page) => page.lines)) === JSON.stringify((cocBook.pages || []).map((page) => page.lines)));
+  check("chronicles motive is key", pageText(1).includes("motive is key") && !pageText(1).includes("motive ts key"));
+  check("chronicles free application", pageText(2).includes("chronicles of crime requires a free app") && pageText(2).includes("it's impossible to play without the app") && pageText(2).includes("doesn't require any") && pageText(2).includes("changed within") && !pageText(2).includes("it's impossible to without") && !pageText(2).includes("doesn't eq") && !pageText(2).includes("changed withii"));
+  check("chronicles content counts", pageText(2).includes("1 evidence board") && pageText(2).includes("40 character") && pageText(2).includes("40 evidence category"));
+  check("chronicles setup unscrambled", indexOfLine(3, "each scenario offers a unique") >= 0 && indexOfLine(3, "each scenario offers a unique") < indexOfLine(3, "place the location boards") && indexOfLine(3, "mine your score as a team") < indexOfLine(3, "place the location boards") && pageText(3).includes("20 evidence slots") && !pageText(3).includes("lambeth"));
+  check("chronicles scan warning", pageText(4).includes("warning: in some rare cases, scanning") && pageText(4).includes("may not work because of") && pageText(4).includes("the light in the room") && pageText(4).includes("sleeved cards") && pageText(4).includes("dirt on the"));
+  check("chronicles discover columns", indexOfLine(5, "stay face down until explicitly named") < indexOfLine(5, "if you are unsure where a character") && indexOfLine(5, "new characters should be placed") < indexOfLine(5, "if you are unsure where a character") && pageText(5).includes("special item cards immediately go on the") && pageText(5).includes("search the face-down stack and place it face-up on the") && pageText(5).includes("you scan the location f"));
+  check("chronicles glasses note", pageText(6).includes("important: if you experience the game") && pageText(6).includes("without the vr glasses") && pageText(6).includes("are are clues to place on the evidence board") && indexOfLine(6, "in panoramic view") < indexOfLine(6, "you have 40 seconds"));
+  check("chronicles time columns", indexOfLine(7, "in the world of chronicles of crime") < indexOfLine(7, "each time you scan an item") && indexOfLine(7, "time is not always your friend") < indexOfLine(7, "ending") && pageText(7).includes("5 minutes of the in-game time") && pageText(7).includes("20 minutes of in-game time"));
+}
+
+check("crew first player english", firstPlayer["the-crew-journey-to-the-ends-of-the-earth"].query === "Whoever has the helicopter" && firstPlayer["the-crew-journey-to-the-ends-of-the-earth"].page === 8);
+check("unicorn first player english", firstPlayer["unicorn-glitterluck-cloud-stacking"].query === "last player to fl y over the clouds" && firstPlayer["unicorn-glitterluck-cloud-stacking"].page === 3);
+check("crew first player query on page", pageBlob("the-crew-journey-to-the-ends-of-the-earth", 8).includes("whoever has the helicopter"));
+check("unicorn first player query on page", pageBlob("unicorn-glitterluck-cloud-stacking", 3).includes("last player to fl y over the clouds"));
+check("crew components english", components["the-crew-journey-to-the-ends-of-the-earth"].items.some((item) => item.name === "Large cards (playing cards)" && item.count === "40"));
+check("unicorn components english", components["unicorn-glitterluck-cloud-stacking"].items.some((item) => item.name === "unicorns" && item.count === "4"));
+check("other first-player keys unchanged", Object.keys(previousFirst).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(firstPlayer[slug]) === JSON.stringify(previousFirst[slug])));
+check("other component keys unchanged", Object.keys(previousComponents).every((slug) => slug === "the-crew-journey-to-the-ends-of-the-earth" || slug === "unicorn-glitterluck-cloud-stacking" || JSON.stringify(components[slug]) === JSON.stringify(previousComponents[slug])));
+
+for (const slug of rebuilt) {
+  const sourced = [];
+  walkSourced(now.enrich[slug], sourced);
+  if (slug === "unicorn-glitterluck-cloud-stacking") {
+    check(slug + " first-player citation", !!(firstPlayer[slug] && firstPlayer[slug].query && firstPlayer[slug].page));
+    check(slug + " first-player query on page", pageBlob(slug, firstPlayer[slug].page).includes(String(firstPlayer[slug].query).toLowerCase()));
+    check(slug + " component lines on page", (components[slug].items || []).every((item) => (item.lines || []).every((line) => ((uniBook.pages.find((page) => page.page === components[slug].page) || {}).lines || []).includes(line))));
+  } else {
+    check(slug + " has citations", sourced.length > 0);
+  }
+  for (const item of sourced) {
+    const source = item.source || {};
+    check(slug + " query on page " + source.page, pageBlob(slug, source.page).includes(String(source.query).toLowerCase()));
+  }
+}
+
+const navoria = now.enrich["explorers-of-navoria"];
+const navoriaText = JSON.stringify([navoria.quickStart, navoria.turnStructure, navoria.remindersText, navoria.endGameScoring]);
+check("navoria quickStart setup", navoriaText.includes("Put the main board in the middle of the table.") && navoriaText.includes("Choose a first player at random"));
+check("navoria four phases", ["Recruit", "Gather", "Income", "Return"].every((lead) => (navoria.turnStructure || []).some((row) => row.lead === lead)));
+check("navoria reminders added", Array.isArray(navoria.remindersText.bullets) && navoria.remindersText.bullets.length >= 5);
+check("navoria scoring soldiers and favour", navoriaText.includes("soldier") && navoriaText.includes("favour"));
+check("navoria stale notes gone", !/Do not invent a teach from a preview|When Dranda posts a rulebook|Left blank rather than guessed|pledge page/i.test(JSON.stringify(navoria)));
+{
+  const texts = [];
+  const sourced = [];
+  ["quickStart", "turnStructure", "remindersText", "endGameScoring"].forEach((field) => {
+    userFacingText(navoria[field], texts);
+    walkSourced(navoria[field], sourced);
+  });
+  check("navoria paraphrases", texts.every((text) => paraphrases("explorers-of-navoria", text)));
+  check("navoria sourced chips", sourced.length > 0);
+  for (const item of sourced) {
+    check("navoria query on page " + item.source.page, pageBlob("explorers-of-navoria", item.source.page).includes(String(item.source.query).toLowerCase()));
+  }
+}
+
+const coc = now.enrich["chronicles-of-crime"];
+check("chronicles scoring bullet", coc.endGameScoring.bullets[1].lead === "Score" && /deduction/i.test(coc.endGameScoring.bullets[1].text) && /faster/i.test(coc.endGameScoring.bullets[1].text) && coc.endGameScoring.bullets[1].source.page === 7);
+check("chronicles scoring query", pageBlob("chronicles-of-crime", 7).includes("the quicker you solve the case"));
+
+const moon = now.enrich["moonrakers-titan-edition"];
+check("moonrakers hazards note removed", moon.playerCountSetup.length === 1 && moon.playerCountSetup[0].lead === "Same");
+check("moonrakers credits line", moon.quickStart[6].text === "Each player starts with 2 credits.");
+check("moonrakers mistakes merged", moon.commonMistakes[0].text === "Each player starts with 2 credits." && moon.commonMistakes[0].source && moon.commonMistakes[0].source.page === 9);
+check("moonrakers query on page", pageBlob("moonrakers-titan-edition", 9).includes("each player starts the game with"));
+
+const jargonNeedles = [
+  "image PDF in this repo",
+  "read with OCR",
+  "OCR of the",
+  "OCR could read",
+  "did not OCR cleanly",
+  "did not extract",
+  "text layer",
+  "two-column text layer",
+  "Kosmos German booklet",
+  "Jagd um die Welt",
+  "in this site's files",
+  "acquire.txt",
+  "archduke.txt",
+  "backgammon.txt",
+  "the old page dealt 10 credits",
+  "not 10."
+];
+const catalogBlob = JSON.stringify(changedSlugs.map((slug) => now.enrich[slug]));
+check("removed jargon gone from changed games", jargonNeedles.every((needle) => !catalogBlob.toLowerCase().includes(needle.toLowerCase()) || needle === "not 10."));
+check("moonrakers no longer says not 10", !JSON.stringify(moon).includes("not 10."));
+check("deep regrets counts uncited", !now.enrich["deep-regrets"].expansions[1].setup.bullets[5].source && !now.enrich["deep-regrets"].expansions[1].quickStart.bullets[5].source);
+check("deep regrets counts", now.enrich["deep-regrets"].expansions[1].setup.bullets[5].text.includes("2 players 17, 2, 1") && now.enrich["deep-regrets"].expansions[1].quickStart.bullets[5].text.includes("5 players 43, 4, 3"));
+
+const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
+check("only scoped games changed", changed.every((slug) => changedSlugs.includes(slug)));
+check("every scoped game changed", changedSlugs.every((slug) => changed.includes(slug)));
+
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
+check("version 211", sw.includes('var VERSION = "2026.11.21.211";'));
+check("no stale 210", !sw.includes("2026.11.21.210"));
+check("rules version 211", rules.includes("v.211 (VERSION 2026.11.21.211)"));
+const fetchAt = sw.indexOf('addEventListener("fetch"');
+const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
+const respondAt = sw.indexOf("respondWith", fetchAt);
+check("origin guard precedes respondWith", fetchAt > 0 && guardAt > fetchAt && guardAt < respondAt);
+check("account nav hidden", html.includes("window.BGQ_HIDE_ACCOUNT_NAV = true"));
+check("bag remote locked", html.includes('unlock.owner === "reddittitt" && unlock.repo === "bgquick-storage"'));
+
+const pending = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" }).split("\n");
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n");
+check("no pdf in this change", [...pending, ...untracked].every((name) => !name.toLowerCase().endsWith(".pdf")));
+
+const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");
+check("check stays offline", !/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(selfText));
+
+if (failures.length) {
+  console.error(failures.length + " failed\n" + failures.join("\n"));
+  process.exit(1);
+}
+console.log("v211 owned ok");
