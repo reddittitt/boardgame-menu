@@ -7112,14 +7112,14 @@
         }
       },
       {
-        "count": "",
-        "name": "formation markers",
+        "count": "3",
+        "name": "gold infiltration cubes",
         "lines": [
-          "FORMATION MARKERS: Units (USMC regiments, or"
+          "Place the three gold cubes in the three Japanese"
         ],
         "source": {
-          "page": 4,
-          "query": "FORMATION MARKERS"
+          "page": 5,
+          "query": "Place the three gold cubes"
         }
       }
     ]

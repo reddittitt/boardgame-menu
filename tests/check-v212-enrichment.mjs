@@ -53,7 +53,8 @@ const skipped = {
   "ultimatch startingResources": "startingResources was already filled from the rulebook",
   "ultimatch firstGameSetup": "the rulebook has no distinct first-game setup",
   "disney-mickey-and-the-beanstalk first-player": "first-player.json already has a sourced beanstalk rule",
-  "disney-mickey-and-the-beanstalk startingResources": "startingResources was already filled from the rulebook"
+  "disney-mickey-and-the-beanstalk startingResources": "startingResources was already filled from the rulebook",
+  "disney-mickey-and-the-beanstalk player-count setup": "the rulebook states no player-count setup variation"
 };
 
 function catalogOf(source) {
@@ -215,8 +216,9 @@ check("domain has no player-count setup", !now.enrich.domain.setupByPlayerCount 
 check("domain has no first-game setup", !now.enrich.domain.firstGameSetup);
 check("ultimatch player-count setup added", !!(now.enrich.ultimatch.setupByPlayerCount && now.enrich.ultimatch.setupByPlayerCount["1"] && now.enrich.ultimatch.setupByPlayerCount["5"]));
 check("ultimatch has no first-game setup", !now.enrich.ultimatch.firstGameSetup);
-check("beanstalk player-count setup added", !!(now.enrich["disney-mickey-and-the-beanstalk"].playerCountSetup));
+check("beanstalk has no player-count setup", !now.enrich["disney-mickey-and-the-beanstalk"].setupByPlayerCount && !now.enrich["disney-mickey-and-the-beanstalk"].playerCountSetup);
 check("beanstalk first-game setup added", !!(now.enrich["disney-mickey-and-the-beanstalk"].firstGameSetup));
+check("forbidden bridge extras query", now.enrich["forbidden-bridge"].playerCountSetup.bullets[0].source.query === "Place any extra explorers and canoes");
 
 const componentAdded = ["forbidden-bridge", "true-colors", "iwo-jima-1945", "taj", "domain", "ultimatch", "disney-mickey-and-the-beanstalk"];
 check("seven new component lists", componentAdded.every((slug) => components[slug]));
@@ -251,6 +253,8 @@ check("true colors lists uncounted tray", colorsItems.some((item) => item.count 
 const iwoItems = (components["iwo-jima-1945"] && components["iwo-jima-1945"].items) || [];
 check("iwo lists 36 activation cards", iwoItems.some((item) => item.count === "36" && item.source && item.source.query === "36 AI Activation Cards"));
 check("iwo lists 36 tactic cards", iwoItems.some((item) => item.count === "36" && item.source && item.source.query === "36 Tactic Cards"));
+check("iwo lists 3 gold infiltration cubes", iwoItems.some((item) => item.count === "3" && item.name === "gold infiltration cubes" && item.source && item.source.query === "Place the three gold cubes" && item.source.page === 5));
+check("iwo omits duplicate formation markers", iwoItems.every((item) => item.name !== "formation markers"));
 const tajItems = (components.taj && components.taj.items) || [];
 check("taj lists 30 cards", tajItems.some((item) => item.count === "30" && item.source && item.source.query === "30 Cards"));
 check("taj lists 10 rug cards", tajItems.some((item) => item.count === "10" && item.source && item.source.query === "10 Rug Cards"));
