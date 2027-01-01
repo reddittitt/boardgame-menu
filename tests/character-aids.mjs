@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Character aids for the asymmetric games whose unique text is in the
    official booklet. Each checked phrase is also in the rulebook index.
-   VERSION 2026.11.21.234 */
+   VERSION 2026.11.21.235 */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -132,7 +132,7 @@ const dune = games["dune-imperium-uprising"];
 check("dune has no character row", dune && !dune.characters);
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-check("sw version", /var VERSION = "2026\.11\.21\.234";/.test(sw));
+check("sw version", /var VERSION = "2026\.11\.21\.235";/.test(sw));
 check("sw cross-origin return", sw.includes("if (url.origin !== self.location.origin) return;"));
 check("sw no pdf added", !fs.existsSync(path.join(root, "rulebooks/marvel-villainous.pdf")));
 

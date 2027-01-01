@@ -11,7 +11,9 @@ import {
   isoDate,
   normalizeSlot,
   playCountsByGame,
-  tenByTenProgress
+  tenByTenProgress,
+  restrictedTenByTen,
+  tenByTenAccepts
 } from "./goals-core.mjs";
 
 export var OPEN_SLOT = "Open – free pick";
@@ -100,8 +102,12 @@ export function gameFitsSlot(game, catalogGame, limits, weekHasHeavy, monthExten
 
 function tenIds(payload, swaps) {
   var ten = tenByTenProgress(payload, { plays: [] }, swaps);
+  var index = buildIdIndex(payload);
   var ids = {};
-  ten.rows.forEach(function (row) { ids[asId(row.bggId)] = true; });
+  ten.rows.forEach(function (row) {
+    var id = canonicalGameId(row.bggId, index) || asId(row.bggId);
+    if (id) ids[id] = true;
+  });
   return ids;
 }
 
@@ -288,6 +294,19 @@ export function replanSchedule(payload, playsDoc, options) {
   Object.keys(playsByGame).forEach(function (key) {
     var id = Number(key);
     var plays = playsByGame[key].slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (ten[Number(key)]) {
+      var restricted = restrictedTenByTen(payload, Number(key), swaps);
+      if (restricted) {
+        var countIndex = buildIdIndex(payload);
+        var eligible = [];
+        plays.forEach(function (play) {
+          if (tenByTenAccepts(restricted, play.bggId, countIndex)) eligible.push(play);
+        });
+        // Fellowship satisfies the play-once group, but every scheduled Two Towers session is a 10x10 session.
+        plays = eligible;
+        if (!plays.length) return;
+      }
+    }
     var entries = plannedEntries(weeks).filter(function (entry) {
       return gameKey(payload, entry.game.bggId) === id;
     }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -325,6 +344,11 @@ export function replanSchedule(payload, playsDoc, options) {
       (slot.games || []).forEach(function (game) {
         var key = gameKey(payload, game.bggId);
         var plays = playsByGame[key] || [];
+        var restricted = ten[key] ? restrictedTenByTen(payload, key, swaps) : null;
+        if (restricted) {
+          var countIndex = buildIdIndex(payload);
+          plays = plays.filter(function (play) { return tenByTenAccepts(restricted, play.bggId, countIndex); });
+        }
         var count = playCount(plays);
         var satisfied = ten[key] ? count >= 10 || count > 0 : count > 0;
         if (satisfied) {

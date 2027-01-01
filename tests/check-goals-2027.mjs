@@ -14,6 +14,7 @@ import {
 import {
   UNPAIRED_MESSAGE,
   buildGoalsPayload,
+  expansionMapFromThings,
   collectionProgress,
   collectionTiles,
   fourWeekPlan,
@@ -230,6 +231,91 @@ const swapped = tenByTenProgress(payload, fixturePlays, { "900011": 900021 });
 const swapRow = swapped.rows.find(function (row) { return row.swappedFrom === 900011; });
 assert(swapRow && swapRow.name === "Fixture Reserve One" && swapRow.shown === 3, "reserve swap counts grouped reserve plays");
 assert(swapped.total === 3, "swapped-out main no longer counts");
+
+const restrictCollection = JSON.parse(JSON.stringify(collection));
+restrictCollection.games.push(
+  { bggId: 900050, name: "Fixture Ring Fellowship", bggIds: [900050, 900051], status: "owned", preordered: false, weightClass: "medium", lengthClass: "short", sizeLengthClass: "medium-short", maxMinutes: 45, siteSlug: "fixture-ring-fellowship", minPlayers: 1, maxPlayers: 4 },
+  { bggId: 900060, name: "Fixture Tag Base", bggIds: [900060, 900061], status: "owned", preordered: false, weightClass: "light", lengthClass: "short", sizeLengthClass: "light-short", maxMinutes: 30, siteSlug: "fixture-tag-base", minPlayers: 2, maxPlayers: 4 }
+);
+const restrictTen = JSON.parse(JSON.stringify(tenByTen));
+restrictTen.main.push(
+  { bggId: 900051, name: "Fixture Two Towers", target: 10, tenByTenBggIds: [900051] },
+  { bggId: 900060, name: "Fixture Tag Base", target: 10, tenByTenBggIds: [900060, 900061] }
+);
+const restrictPayload = buildGoalsPayload(restrictCollection, restrictTen, plan, {});
+const packedTen = restrictPayload.tenByTen.main.find(function (row) { return row.bggId === 900051; });
+assert(packedTen && packedTen.tenByTenBggIds && packedTen.tenByTenBggIds.join(",") === "900051", "payload keeps tenByTenBggIds");
+const fellowshipPlay = { plays: [{ id: "fellow", date: "2027-01-08", quantity: 1, bggId: 900050, name: "Fixture Ring Fellowship", codyPlayed: true }] };
+const towersPlay = { plays: [{ id: "towers", date: "2027-01-08", quantity: 1, bggId: 900051, name: "Fixture Two Towers", codyPlayed: true }] };
+const tagPlay = { plays: [{ id: "tag", date: "2027-01-08", quantity: 1, bggId: 900061, name: "Fixture Tag Expansion", codyPlayed: true }] };
+const fellowshipTen = tenByTenProgress(restrictPayload, fellowshipPlay, {}).rows.find(function (row) { return row.bggId === 900051; });
+const towersTen = tenByTenProgress(restrictPayload, towersPlay, {}).rows.find(function (row) { return row.bggId === 900051; });
+const tagTen = tenByTenProgress(restrictPayload, tagPlay, {}).rows.find(function (row) { return row.bggId === 900060; });
+assert(fellowshipTen && fellowshipTen.plays === 0, "a Fellowship-like play does not advance the Two Towers-like 10x10");
+assert(towersTen && towersTen.plays === 1, "a Two Towers-like play advances its 10x10");
+assert(tagTen && tagTen.plays === 1, "a Tag Team expansion play advances the grouped 10x10");
+assert(collectionProgress(restrictPayload, fellowshipPlay).counts.once[900050] === true, "a Fellowship-like play still counts for play-once");
+const fallbackTen = JSON.parse(JSON.stringify(tenByTen));
+fallbackTen.main.push({ bggId: 900002, name: "Fixture Grouped Pair", target: 10 });
+const fallbackPayload = buildGoalsPayload(collection, fallbackTen, plan, {});
+const fallbackRow = tenByTenProgress(fallbackPayload, { plays: [{ id: "pair-alt", date: "2027-01-08", quantity: 1, bggId: 900003, name: "Fixture Grouped Pair Alt", codyPlayed: true }] }, {}).rows.find(function (row) { return row.bggId === 900002; });
+assert(fallbackRow && fallbackRow.plays === 1, "without tenByTenBggIds a grouped member still counts for the 10x10");
+const expansionMap = expansionMapFromThings({
+  "900050": { expansions: [[900052, "Fixture Fellowship Expansion"]] },
+  "900051": { expansions: [[900053, "Fixture Towers Expansion"]] }
+}, restrictCollection.games);
+assert(expansionMap["900052"] === 900050 && expansionMap["900053"] === 900051, "expansions map to their specific group member");
+const splitMerge = mergePlayDocs(
+  { plays: [{ id: "sync-fellow", date: "2027-01-08", quantity: 1, bggId: 900050, name: "Fixture Ring Fellowship", codyPlayed: true }] },
+  [{ id: "local-towers", date: "2027-01-08", quantity: 1, bggId: 900051, name: "Fixture Two Towers" }],
+  restrictPayload
+);
+assert(splitMerge.plays.some(function (play) { return play.id === "local-towers"; }), "different restricted members on the same day are not merged");
+
+const restrictPlan = JSON.parse(JSON.stringify(restrictPayload));
+restrictPlan.plan.weeks.find(function (week) { return week.week === 2; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-09",
+  games: [{ bggId: 900051, name: "Fixture Two Towers", tenByTen: true, purpose: "10x10" }]
+});
+restrictPlan.plan.weeks.find(function (week) { return week.week === 4; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-23",
+  games: [{ bggId: 900051, name: "Fixture Two Towers", tenByTen: true, purpose: "10x10" }]
+});
+const fellowshipReplan = replanSchedule(restrictPlan, fellowshipPlay, { today: "2027-01-10" });
+assert(fellowshipReplan.weeks.some(function (week) {
+  return (week.slots || []).some(function (slot) {
+    return slot.date === "2027-01-23" && (slot.games || []).some(function (game) { return game.bggId === 900051; });
+  });
+}), "a Fellowship-like play does not retire a later Two Towers-like 10x10 session");
+const towersReplan = replanSchedule(restrictPlan, towersPlay, { today: "2027-01-10" });
+assert(!towersReplan.weeks.some(function (week) {
+  return (week.slots || []).some(function (slot) {
+    return slot.date === "2027-01-23" && (slot.games || []).some(function (game) { return game.bggId === 900051; });
+  });
+}), "an eligible Two Towers-like play retires a later 10x10 session");
+const restrictWeek = restrictPlan.plan.weeks.find(function (week) { return week.week === 2; });
+const fellowshipTiles = weekTiles(restrictPlan, fellowshipPlay, restrictWeek, "2027-01-09", []);
+const towersTiles = weekTiles(restrictPlan, towersPlay, restrictWeek, "2027-01-09", []);
+assert(fellowshipTiles.some(function (tile) { return tile.date === "2027-01-09" && tile.state !== "done"; }), "a Fellowship-like play does not complete the Two Towers-like weekly tile");
+assert(towersTiles.some(function (tile) { return tile.date === "2027-01-09" && tile.state === "done"; }), "a Two Towers-like play completes its weekly tile");
+const restrictPace = paceTracker(restrictPlan, fellowshipPlay, {}, "2027-01-09", restrictPlan);
+assert(restrictPace.week.remaining.some(function (game) { return game.date === "2027-01-09" && game.bggId === 900050; }), "Fellowship-like play leaves the Two Towers-like session remaining this week");
+assert(restrictPace.month.actualTen === 0, "tracker 10x10 count ignores a Fellowship-like play");
+const towersPace = paceTracker(restrictPlan, towersPlay, {}, "2027-01-09", restrictPlan);
+assert(towersPace.month.actualTen === 1, "tracker 10x10 count includes an eligible Two Towers-like play");
+restrictPace.week.remaining.forEach(function (game) {
+  if (game.date < restrictPace.month.start || game.date > restrictPace.month.end) return;
+  assert(restrictPace.month.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), "restricted weekly remaining session also remains in the month: " + game.bggId + " " + game.date);
+});
+restrictPace.month.remaining.forEach(function (game) {
+  if (game.date < restrictPace.week.start || game.date > restrictPace.week.end) return;
+  assert(restrictPace.week.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), "restricted monthly remaining session also remains in the week: " + game.bggId + " " + game.date);
+});
+assert(fellowshipReplan.weeks.some(function (week) {
+  return (week.slots || []).some(function (slot) {
+    return (slot.games || []).some(function (game) { return game.bggId === 900051; });
+  });
+}), "a missed Two Towers-like session stays on the schedule after a Fellowship-like play");
 
 const pair = normalizeSlot(payload.plan.weeks[1].slots[1], payload.plan.slots);
 assert(pair.day === "Wednesday" && pair.players === "2", "wednesday pair slot fields");
@@ -549,7 +635,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.234";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.235";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
