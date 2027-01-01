@@ -1,0 +1,399 @@
+{
+  "generated": "fixture",
+  "games": [
+    {
+      "bggId": 900001,
+      "name": "Fixture Alpha Market",
+      "bggIds": [
+        900001
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 30,
+      "siteSlug": "fixture-alpha-market",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900002,
+      "name": "Fixture Grouped Pair",
+      "bggIds": [
+        900002,
+        900003
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 40,
+      "siteSlug": "fixture-grouped-pair",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900004,
+      "name": "Fixture Base Harbor",
+      "bggIds": [
+        900004
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "long",
+      "sizeLengthClass": "medium-long",
+      "maxMinutes": 90,
+      "siteSlug": "fixture-base-harbor",
+      "incomingExpansions": [
+        {
+          "bggId": 900010,
+          "name": "Fixture Harbor Lights"
+        }
+      ],
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 438924,
+      "name": "Fixture Alias Target",
+      "bggIds": [
+        438924
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "heavy",
+      "lengthClass": "long",
+      "sizeLengthClass": "heavy-long",
+      "maxMinutes": 120,
+      "siteSlug": "fixture-alias-target",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900006,
+      "name": "Fixture Late Preorder",
+      "bggIds": [
+        900006
+      ],
+      "status": "preordered",
+      "preordered": true,
+      "expectedArrival": "2027-08",
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 45,
+      "siteSlug": "fixture-late-preorder",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900007,
+      "name": "Fixture Unknown Arrival",
+      "bggIds": [
+        900007
+      ],
+      "status": "preordered",
+      "preordered": true,
+      "expectedArrival": null,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 20,
+      "siteSlug": "fixture-unknown-arrival",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900011,
+      "name": "Fixture Ten One",
+      "bggIds": [
+        900011
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 20,
+      "siteSlug": "fixture-ten-one",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900012,
+      "name": "Fixture Ten Two",
+      "bggIds": [
+        900012
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 45,
+      "siteSlug": "fixture-ten-two",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900013,
+      "name": "Fixture Ten Three",
+      "bggIds": [
+        900013
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 60,
+      "siteSlug": "fixture-ten-three",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900014,
+      "name": "Fixture Ten Four",
+      "bggIds": [
+        900014
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 45,
+      "siteSlug": "fixture-ten-four",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900015,
+      "name": "Fixture Ten Five",
+      "bggIds": [
+        900015
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "long",
+      "sizeLengthClass": "medium-long",
+      "maxMinutes": 80,
+      "siteSlug": "fixture-ten-five",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900016,
+      "name": "Fixture Ten Six",
+      "bggIds": [
+        900016
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 30,
+      "siteSlug": "fixture-ten-six",
+      "minPlayers": 2,
+      "maxPlayers": 2
+    },
+    {
+      "bggId": 900017,
+      "name": "Fixture Ten Seven",
+      "bggIds": [
+        900017
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 15,
+      "siteSlug": "fixture-ten-seven",
+      "minPlayers": 2,
+      "maxPlayers": 2
+    },
+    {
+      "bggId": 900018,
+      "name": "Fixture Ten Eight",
+      "bggIds": [
+        900018
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 60,
+      "siteSlug": "fixture-ten-eight",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900019,
+      "name": "Fixture Ten Nine",
+      "bggIds": [
+        900019
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 20,
+      "siteSlug": "fixture-ten-nine",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900020,
+      "name": "Fixture Ten Ten",
+      "bggIds": [
+        900020
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 35,
+      "siteSlug": "fixture-ten-ten",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900021,
+      "name": "Fixture Reserve One",
+      "bggIds": [
+        900021,
+        900031
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 40,
+      "siteSlug": "fixture-reserve-one",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900022,
+      "name": "Fixture Reserve Two",
+      "bggIds": [
+        900022
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 45,
+      "siteSlug": "fixture-reserve-two",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900023,
+      "name": "Fixture Reserve Three",
+      "bggIds": [
+        900023
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 15,
+      "siteSlug": "fixture-reserve-three",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900024,
+      "name": "Fixture Reserve Four",
+      "bggIds": [
+        900024
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 60,
+      "siteSlug": "fixture-reserve-four",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900025,
+      "name": "Fixture Reserve Five",
+      "bggIds": [
+        900025
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 45,
+      "siteSlug": "fixture-reserve-five",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900026,
+      "name": "Fixture Reserve Six",
+      "bggIds": [
+        900026
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "short",
+      "sizeLengthClass": "medium-short",
+      "maxMinutes": 30,
+      "siteSlug": "fixture-reserve-six",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900027,
+      "name": "Fixture Reserve Seven",
+      "bggIds": [
+        900027
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "light",
+      "lengthClass": "short",
+      "sizeLengthClass": "light-short",
+      "maxMinutes": 20,
+      "siteSlug": "fixture-reserve-seven",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    },
+    {
+      "bggId": 900028,
+      "name": "Fixture Reserve Eight",
+      "bggIds": [
+        900028
+      ],
+      "status": "owned",
+      "preordered": false,
+      "weightClass": "medium",
+      "lengthClass": "long",
+      "sizeLengthClass": "medium-long",
+      "maxMinutes": 120,
+      "siteSlug": "fixture-reserve-eight",
+      "minPlayers": 1,
+      "maxPlayers": 4
+    }
+  ]
+}

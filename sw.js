@@ -16,7 +16,7 @@
    /play/ is a separate static app. Those navigations and assets pass
    through so this worker never substitutes the BGQuick shell.
 */
-var VERSION = "2026.11.21.230";
+var VERSION = "2026.11.21.231";
 var SHELL = "bgquick-shell-" + VERSION;
 var DATA = "bgquick-data";
 var IMAGES = "bgquick-images";
@@ -65,7 +65,11 @@ var SHELL_FILES = [
   "./plays.js",
   "./plays-core.mjs",
   "./vote-builder.js",
-  "./vote-events-core.mjs"
+  "./vote-events-core.mjs",
+  "./goals.js",
+  "./goals-core.mjs",
+  "./goals-crypto.mjs",
+  "./goals-replan.mjs"
 ];
 var lastQuota = false;
 
@@ -480,6 +484,9 @@ self.addEventListener("fetch", function (event) {
   if (isJson(url)) {
     var jsonGate = gate();
     event.waitUntil(jsonGate.promise);
+    /* Goals ciphertext is network-first so a new plays file shows up.
+       data/goals-2027.enc.json and data/goals-2027-plays.enc.json
+       may be cached only as ciphertext. */
     event.respondWith(fetch(new Request(request.url, {
       method: "GET",
       cache: "reload",

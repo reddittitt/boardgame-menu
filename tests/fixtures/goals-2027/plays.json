@@ -1,0 +1,88 @@
+{
+  "v": 1,
+  "kind": "goals-2027-plays",
+  "updated": "2027-01-08T12:00:00.000Z",
+  "plays": [
+    {
+      "id": "p-group",
+      "date": "2027-01-05",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 900003,
+      "name": "Fixture Grouped Pair Alt",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-exp",
+      "date": "2027-01-06",
+      "quantity": 1,
+      "incomplete": true,
+      "bggId": 900010,
+      "name": "Fixture Harbor Lights",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-dup",
+      "date": "2027-01-07",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 900011,
+      "name": "Fixture Ten One",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-dup",
+      "date": "2027-01-07",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 900011,
+      "name": "Fixture Ten One",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-qty",
+      "date": "2027-01-08",
+      "quantity": 12,
+      "incomplete": false,
+      "bggId": 900011,
+      "name": "Fixture Ten One",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-reserve",
+      "date": "2027-01-08",
+      "quantity": 3,
+      "incomplete": false,
+      "bggId": 900031,
+      "name": "Fixture Reserve One Alt",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-skip-player",
+      "date": "2027-01-08",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 900012,
+      "name": "Fixture Ten Two",
+      "codyPlayed": false
+    },
+    {
+      "id": "p-old",
+      "date": "2026-12-31",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 900013,
+      "name": "Fixture Ten Three",
+      "codyPlayed": true
+    },
+    {
+      "id": "p-alias",
+      "date": "2027-01-09",
+      "quantity": 1,
+      "incomplete": false,
+      "bggId": 270239,
+      "name": "Fixture Alias Source",
+      "codyPlayed": true
+    }
+  ]
+}
