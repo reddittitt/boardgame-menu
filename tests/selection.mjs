@@ -1,5 +1,5 @@
 /* Condition engine + selection-aware Root/Wingspan coverage.
-   VERSION 2026.11.21.233
+   VERSION 2026.11.21.234
    Run: node tests/selection.mjs */
 import fs from "fs";
 import path from "path";
@@ -122,7 +122,7 @@ function quotedCount(item) {
 }
 
 const sw = read("sw.js");
-assert(/var VERSION = "2026\.11\.21\.233";/.test(sw), "service worker version");
+assert(/var VERSION = "2026\.11\.21\.234";/.test(sw), "service worker version");
 assert(sw.includes("./components.json"), "components shell");
 assert(sw.includes("./selection.mjs"), "selection module is in the app shell");
 assert(sw.includes("./expansion-guides.json"), "expansion guide is in the app shell");

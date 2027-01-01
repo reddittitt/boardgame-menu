@@ -333,6 +333,27 @@ export function upcomingWeeks(payload, today) {
   });
 }
 
+export function fourWeekPlan(payload, playsDoc, today, offPlanPlays) {
+  var weeks = payload && payload.plan && Array.isArray(payload.plan.weeks) ? payload.plan.weeks : [];
+  var current = findWeek(payload, today);
+  var startIdx = 0;
+  if (current) {
+    startIdx = weeks.findIndex(function (week) { return week === current || (week.week === current.week && week.start === current.start); });
+    if (startIdx < 0) startIdx = 0;
+  }
+  return weeks.slice(startIdx, startIdx + 4).map(function (week, idx) {
+    return {
+      week: week.week,
+      start: week.start,
+      end: week.end,
+      catchUpBuffer: week.catchUpBuffer === true,
+      note: week.note || "",
+      current: idx === 0,
+      tiles: weekTiles(payload, playsDoc, week, today, offPlanPlays, { splitDays: true })
+    };
+  });
+}
+
 export function playedThisWeek(payload, playsDoc, week, game) {
   if (!week) return false;
   var counts = playCountsByGame(payload, playsDoc);
@@ -777,45 +798,67 @@ function slotGames(slot) {
   return games;
 }
 
-export function weekTiles(payload, playsDoc, week, today, offPlanPlays) {
+function tileFromSlot(payload, playsDoc, week, view, games, idx, extra) {
+  extra = extra || {};
+  var playedFlags = games.map(function (game) {
+    return playedThisWeek(payload, playsDoc, week, game);
+  });
+  var state = "planned";
+  if (view.skipped) state = "skipped";
+  else if (!games.length) state = "free";
+  else if (playedFlags.length && playedFlags.every(Boolean)) state = "done";
+  var first = games[0] || null;
+  var catalogGame = first ? catalogGameById(payload, first.bggId) : null;
+  var badgeSource = catalogGame || first;
+  return {
+    key: extra.key || [week.week, view.id, extra.date || view.date || "", idx].join("|"),
+    kind: extra.kind || "slot",
+    slotId: view.id,
+    name: extra.name || view.name,
+    day: extra.day || view.day,
+    date: extra.date || view.date,
+    endDate: extra.endDate || view.endDate,
+    length: view.length,
+    players: view.players,
+    flexible: view.flexible,
+    conflictNote: view.conflictNote,
+    dateNote: view.dateNote,
+    skipped: view.skipped,
+    skipReason: view.skipReason,
+    open: view.open,
+    games: games,
+    state: state,
+    badge: weightLengthBadge(badgeSource) || view.length || "",
+    movedFrom: games.map(function (game) { return game.movedFrom || ""; }).filter(Boolean)[0] || "",
+    offPlan: false,
+    hold: !!(view.skipped || view.open || view.dateNote)
+  };
+}
+
+export function weekTiles(payload, playsDoc, week, today, offPlanPlays, options) {
   var tiles = [];
   if (!week) return tiles;
+  options = options || {};
   var catalog = payload && payload.plan ? payload.plan.slots : {};
   (week.slots || []).forEach(function (slot, idx) {
     var view = normalizeSlot(slot, catalog);
-    var games = slotGames(view);
-    var playedFlags = games.map(function (game) {
-      return playedThisWeek(payload, playsDoc, week, game);
-    });
-    var state = "planned";
-    if (view.skipped) state = "skipped";
-    else if (!games.length) state = "free";
-    else if (playedFlags.length && playedFlags.every(Boolean)) state = "done";
-    var first = games[0] || null;
-    var catalogGame = first ? catalogGameById(payload, first.bggId) : null;
-    var badgeSource = catalogGame || first;
-    tiles.push({
-      key: [week.week, view.id, view.date || "", idx].join("|"),
-      kind: "slot",
-      slotId: view.id,
-      name: view.name,
-      day: view.day,
-      date: view.date,
-      endDate: view.endDate,
-      length: view.length,
-      players: view.players,
-      flexible: view.flexible,
-      conflictNote: view.conflictNote,
-      dateNote: view.dateNote,
-      skipped: view.skipped,
-      skipReason: view.skipReason,
-      open: view.open,
-      games: games,
-      state: state,
-      badge: weightLengthBadge(badgeSource) || view.length || "",
-      movedFrom: games.map(function (game) { return game.movedFrom || ""; }).filter(Boolean)[0] || "",
-      offPlan: false
-    });
+    var days = Array.isArray(view.days) ? view.days : [];
+    if (options.splitDays && days.length) {
+      days.forEach(function (day, dayIdx) {
+        var dayGames = Array.isArray(day.games) ? day.games : [];
+        var dayDate = isoDate(day.date) || view.date;
+        tiles.push(tileFromSlot(payload, playsDoc, week, view, dayGames, idx + "-" + dayIdx, {
+          key: [week.week, view.id, dayDate || "", idx, dayIdx].join("|"),
+          kind: "trip-day",
+          name: view.name + (day.day ? " · day " + day.day : ""),
+          day: weekdayName(dayDate) || view.day,
+          date: dayDate,
+          endDate: view.endDate
+        }));
+      });
+      return;
+    }
+    tiles.push(tileFromSlot(payload, playsDoc, week, view, slotGames(view), idx));
   });
   var start = isoDate(week.start);
   var end = isoDate(week.end);
@@ -995,11 +1038,31 @@ export function collectionTiles(payload, playsDoc, swaps, filters) {
   });
 }
 
+var localPlaySeq = 0;
+
+function localPlaySuffix() {
+  localPlaySeq += 1;
+  var rand = "";
+  try {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      var buf = new Uint8Array(4);
+      crypto.getRandomValues(buf);
+      rand = Array.prototype.map.call(buf, function (byte) {
+        return byte.toString(16).padStart(2, "0");
+      }).join("");
+    }
+  } catch (err) {
+    rand = "";
+  }
+  if (!rand) rand = Math.random().toString(16).slice(2, 10);
+  return String(Date.now()) + "-" + localPlaySeq + "-" + rand;
+}
+
 export function makeLocalPlay(game, date) {
   var id = asId(game && game.bggId);
   var when = isoDate(date) || PLAYS_START;
   return {
-    id: "local-" + when + "-" + id + "-" + String(Date.now()),
+    id: "local-" + when + "-" + id + "-" + localPlaySuffix(),
     date: when,
     quantity: 1,
     incomplete: false,

@@ -101,8 +101,8 @@
       ".goals-pace[data-pace='on pace']{background:color-mix(in srgb,var(--brand,#0b63ff) 14%,var(--card,#fff))}",
       ".goals-kicker{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#3a3a3a);font-weight:700}",
       ".goals-mini{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}",
-      ".goals-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:3;padding:6px 0;background:color-mix(in srgb,var(--bg,#f6f7fb) 88%,transparent)}",
-      ".goals-tabs button{min-height:44px;padding:8px 4px;border-radius:12px;font-size:.82rem;font-weight:700}",
+      ".goals-tabs{display:flex;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:3;padding:6px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--bg,#f6f7fb) 88%,transparent)}",
+      ".goals-tabs button{flex:0 0 auto;min-width:72px;min-height:44px;padding:8px 10px;border-radius:12px;font-size:.82rem;font-weight:700}",
       ".goals-tabs button[aria-selected=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
       ".goals-board{display:flex;flex-direction:column;gap:10px}",
       ".goals-board-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg,#f6f7fb) 70%,var(--card,#fff));border:1px solid var(--border,#e6e6ef)}",
@@ -112,6 +112,10 @@
       ".goals-pip{aspect-ratio:1;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg,#111) 28%,var(--border,#dcdce6));background:color-mix(in srgb,var(--card,#fff) 55%,var(--border,#dcdce6));transform:scale(.92)}",
       ".goals-pip.is-on{background:var(--brand,#0b63ff);border-color:var(--brand,#0b63ff);transform:scale(1);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#0b63ff) 22%,transparent)}",
       ".goals-week{display:flex;flex-direction:column;gap:10px}",
+      ".goals-weeks{display:flex;flex-direction:column;gap:10px}",
+      ".goals-week-block{border:1px solid var(--border,#e6e6ef);border-radius:16px;padding:8px;background:color-mix(in srgb,var(--bg,#f6f7fb) 55%,var(--card,#fff))}",
+      ".goals-week-block summary{display:flex;align-items:center;min-height:44px;font-weight:750;cursor:pointer}",
+      ".goals-week-scroll{display:flex;flex-direction:column;gap:10px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}",
       ".goals-tile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;padding:10px;border-radius:18px;min-height:76px}",
       ".goals-tile[data-state=done]{border-color:color-mix(in srgb,#1f8a4c 50%,var(--border,#dcdce6));background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
       ".goals-tile[data-state=planned]{background:var(--card,#fff)}",
@@ -382,6 +386,11 @@
       var tiles = core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays);
       var found = tiles.find(function (row) { return row.key === tile.key; });
       if (found) return found;
+      var ahead = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays);
+      for (var i = 0; i < ahead.length; i++) {
+        found = (ahead[i].tiles || []).find(function (row) { return row.key === tile.key; });
+        if (found) return found;
+      }
     }
     var game = tile.games && tile.games[0];
     if (game) {
@@ -520,6 +529,7 @@
     var tabs = el("div", { className: "goals-tabs", role: "tablist", "aria-label": "Goals views" });
     [
       ["week", "This week"],
+      ["ahead", "Next 4 weeks"],
       ["board", "10x10"],
       ["year", "Year"],
       ["shelf", "Collection"]
@@ -552,29 +562,63 @@
     if (week.note) panel.appendChild(el("p", { className: "goals-muted" }, week.note));
     var list = el("div", { className: "goals-week" });
     core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays).forEach(function (tile) {
-      var btn = el("button", {
-        type: "button",
-        className: "goals-tile",
-        "data-state": tile.state,
-        "aria-label": tile.name + ", " + stateLabel(tile.state) + (tile.date ? ", " + tile.date : "")
-      });
-      var rawGame = tile.games[0] || { name: tile.name, bggId: tile.slotId };
-      var game = core.catalogGameById(model.payload, rawGame.bggId) || rawGame;
-      btn.appendChild(artNode(game));
-      var copy = el("div", { className: "goals-tile-copy" });
-      copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : (tile.open || tile.name)));
-      copy.appendChild(el("div", { className: "goals-muted" }, [tile.day, tile.date, tile.name].filter(Boolean).join(" · ")));
-      copy.appendChild(el("span", { className: "goals-chip", "data-state": tile.state }, stateLabel(tile.state)));
-      if (tile.badge) copy.appendChild(el("span", { className: "goals-badge" }, tile.badge));
-      if (tile.flexible) copy.appendChild(el("span", { className: "goals-badge" }, "flexible"));
-      if (tile.movedFrom) copy.appendChild(el("span", { className: "goals-badge" }, "moved from " + tile.movedFrom));
-      if (tile.offPlan) copy.appendChild(el("span", { className: "goals-badge" }, "Played off-plan"));
-      if (tile.conflictNote) copy.appendChild(el("p", { className: "goals-status" }, tile.conflictNote));
-      btn.appendChild(copy);
-      btn.addEventListener("click", function () { openSheet(appEl, tile, model); });
-      list.appendChild(btn);
+      list.appendChild(tileButton(tile, model, appEl));
     });
     panel.appendChild(list);
+  }
+
+  function tileButton(tile, model, appEl) {
+    var btn = el("button", {
+      type: "button",
+      className: "goals-tile",
+      "data-state": tile.state,
+      "aria-label": tile.name + ", " + stateLabel(tile.state) + (tile.date ? ", " + tile.date : "")
+    });
+    var rawGame = tile.games[0] || { name: tile.name, bggId: tile.slotId };
+    var game = core.catalogGameById(model.payload, rawGame.bggId) || rawGame;
+    btn.appendChild(artNode(game));
+    var copy = el("div", { className: "goals-tile-copy" });
+    copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : (tile.open || tile.skipReason || tile.name)));
+    var range = tile.endDate && tile.endDate !== tile.date ? tile.date + " to " + tile.endDate : tile.date;
+    copy.appendChild(el("div", { className: "goals-muted" }, [tile.day, range, tile.name].filter(Boolean).join(" · ")));
+    copy.appendChild(el("span", { className: "goals-chip", "data-state": tile.state }, stateLabel(tile.state)));
+    if (tile.badge) copy.appendChild(el("span", { className: "goals-badge" }, tile.badge));
+    if (tile.flexible) copy.appendChild(el("span", { className: "goals-badge" }, "flexible"));
+    if (tile.hold) copy.appendChild(el("span", { className: "goals-badge" }, "hold"));
+    if (tile.movedFrom) copy.appendChild(el("span", { className: "goals-badge" }, "moved from " + tile.movedFrom));
+    if (tile.offPlan) copy.appendChild(el("span", { className: "goals-badge" }, "Played off-plan"));
+    if (tile.skipReason) copy.appendChild(el("p", { className: "goals-muted" }, tile.skipReason));
+    if (tile.dateNote) copy.appendChild(el("p", { className: "goals-status" }, tile.dateNote));
+    if (tile.conflictNote) copy.appendChild(el("p", { className: "goals-status" }, tile.conflictNote));
+    btn.appendChild(copy);
+    btn.addEventListener("click", function () { openSheet(appEl, tile, model); });
+    return btn;
+  }
+
+  function paintAhead(panel, model, appEl) {
+    panel.appendChild(el("h2", null, "Next 4 weeks"));
+    var weeks = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays);
+    if (!weeks.length) {
+      panel.appendChild(el("p", { className: "goals-muted" }, "No planned weeks from today."));
+      return;
+    }
+    var wrap = el("div", { className: "goals-weeks" });
+    weeks.forEach(function (week) {
+      var block = el("details", { className: "goals-week-block" });
+      if (week.current) block.open = true;
+      var label = (week.current ? "This week · " : "") + week.start + " to " + week.end;
+      block.appendChild(el("summary", null, label));
+      if (week.catchUpBuffer) block.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
+      if (week.note) block.appendChild(el("p", { className: "goals-muted" }, week.note));
+      var list = el("div", { className: "goals-week-scroll" });
+      if (!week.tiles.length) list.appendChild(el("p", { className: "goals-muted" }, "No sessions this week."));
+      week.tiles.forEach(function (tile) {
+        list.appendChild(tileButton(tile, model, appEl));
+      });
+      block.appendChild(list);
+      wrap.appendChild(block);
+    });
+    panel.appendChild(wrap);
   }
 
   function paintBoard(panel, model, appEl) {
@@ -769,6 +813,7 @@
     paintTabs(page, appEl);
     var panel = el("div", { className: "goals-card", id: "goals-panel", role: "tabpanel" });
     if (state.tab === "board") paintBoard(panel, model, appEl);
+    else if (state.tab === "ahead") paintAhead(panel, model, appEl);
     else if (state.tab === "year") paintYear(panel, model, appEl);
     else if (state.tab === "shelf") paintShelf(panel, model, appEl);
     else paintWeek(panel, model, appEl);

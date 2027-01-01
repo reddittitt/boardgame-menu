@@ -15,7 +15,9 @@ import {
   buildGoalsPayload,
   collectionProgress,
   collectionTiles,
+  fourWeekPlan,
   heatmapBuckets,
+  makeLocalPlay,
   localCoverPath,
   localPlaysForGame,
   mergePlayDocs,
@@ -167,6 +169,7 @@ assert(goalsJs.includes("conflictNote"), "conflict note is rendered");
 assert(goalsJs.includes("flexible"), "flexible flag is rendered");
 assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
 assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
+assert(goalsJs.includes("fourWeekPlan") && goalsJs.includes("Next 4 weeks"), "four week view");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
 assert(goalsJs.includes("Remove") && goalsJs.includes("removeLocalPlay"), "local plays can be removed from the detail sheet");
 assert(goalsJs.includes("hashchange") && goalsJs.includes("leaveGoals"), "leaving the goals route clears the sheet");
@@ -309,6 +312,21 @@ const otherDay = mergePlayDocs(fixturePlays, [{ id: "local-other", date: "2027-0
 assert(playCountsQty(payload, otherDay, 900002) === 2, "local play on another date still counts");
 assert(localPlaysForGame(payload, [{ id: "local-group", date: "2027-01-05", bggId: 900003 }], { bggId: 900002 }).length === 1, "local play lookup uses grouped ids");
 
+const ahead = fourWeekPlan(payload, fixturePlays, "2027-01-08", []);
+assert(ahead.length === 4, "four week plan returns 4 weeks, got " + ahead.length);
+assert(ahead[0].start === "2027-01-04" && ahead[0].current === true, "four week plan starts at the current week");
+assert(ahead[1].start === "2027-01-11" && ahead[2].start === "2027-01-18", "four week plan keeps the next fixture weeks");
+const tripDays = ahead[1].tiles.filter(function (tile) { return tile.kind === "trip-day"; });
+assert(tripDays.length === 2 && tripDays[0].date === "2027-01-14" && tripDays[1].date === "2027-01-15", "trip days are separate rows");
+assert(ahead[1].tiles.some(function (tile) { return tile.skipped && tile.skipReason; }), "holds and skipped sessions stay visible");
+assert(ahead[1].note.indexOf("Fixture trip") === 0, "trip week keeps its note");
+const aheadLive = replanSchedule(payload, fixturePlays, { today: "2027-01-08" });
+const aheadShifted = fourWeekPlan(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: aheadLive.weeks }) }), fixturePlays, "2027-01-08", aheadLive.offPlanPlays);
+assert(aheadShifted.length === 4 && aheadShifted[0].tiles.length > 0, "four week plan reads the live replan output");
+const idA = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
+const idB = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
+assert(idA.id !== idB.id, "local play ids stay unique in the same millisecond");
+
 const xml = [
   '<plays username="fixture" total="1" page="1">',
   '<play id="55" date="2027-01-05" quantity="2" incomplete="1">',
@@ -323,7 +341,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.233";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.234";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");

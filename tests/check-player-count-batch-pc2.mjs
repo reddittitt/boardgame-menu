@@ -328,9 +328,9 @@ check("lairs enrich untouched", JSON.stringify(now.enrich.lairs) === JSON.string
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 171", sw.includes('var VERSION = "2026.11.21.233";'));
+check("version 171", sw.includes('var VERSION = "2026.11.21.234";'));
 check("no stale 170", !sw.includes("2026.11.21.170"));
-check("rules version 171", rules.includes("v.233 (VERSION 2026.11.21.233)"));
+check("rules version 171", rules.includes("v.234 (VERSION 2026.11.21.234)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
