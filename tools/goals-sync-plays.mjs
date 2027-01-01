@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /* Fetch 2027 plays from BGG and write ciphertext. Plain Node 18+, no extra packages.
    Usage: GOALS_PASSPHRASE=... plus the BGG application token in the environment.
+   Optional --force rewrites even when the play digest is unchanged.
    Never prints either secret. */
 
+import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 import { encryptJson, parseEnvelope } from "../goals-crypto.mjs";
@@ -146,6 +148,48 @@ function dedupe(plays) {
   return out;
 }
 
+export function playsDigest(plays) {
+  var rows = (Array.isArray(plays) ? plays : []).map(function (play) {
+    var quantity = Number(play && play.quantity);
+    if (!Number.isFinite(quantity) || quantity < 1) quantity = 1;
+    return [String((play && play.id) || ""), String((play && play.date) || ""), String(Math.floor(quantity))].join("\t");
+  }).sort();
+  return createHash("sha256").update(rows.join("\n")).digest("hex");
+}
+
+export function readPlaysDigest(file) {
+  if (!file || !fs.existsSync(file)) return "";
+  try {
+    var obj = JSON.parse(fs.readFileSync(file, "utf8"));
+    return obj && typeof obj.digest === "string" ? obj.digest : "";
+  } catch (err) {
+    return "";
+  }
+}
+
+export async function writeEncryptedPlays(opts) {
+  var outFile = opts && opts.outFile;
+  var plays = opts && Array.isArray(opts.plays) ? opts.plays : [];
+  var passphrase = opts && opts.passphrase;
+  var salt = opts && opts.salt;
+  var force = opts && opts.force === true;
+  var digest = playsDigest(plays);
+  if (!force && readPlaysDigest(outFile) === digest && digest) {
+    return { wrote: false, digest: digest };
+  }
+  var payload = {
+    v: 1,
+    kind: "goals-2027-plays",
+    updated: new Date().toISOString(),
+    plays: plays
+  };
+  var envelope = await encryptJson(passphrase, payload, salt || undefined);
+  envelope.digest = digest;
+  fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify(envelope) + "\n");
+  return { wrote: true, digest: digest };
+}
+
 function saltFromPlanFile(outFile) {
   var candidates = [
     path.join(path.dirname(path.resolve(outFile)), "goals-2027.enc.json"),
@@ -164,7 +208,7 @@ function saltFromPlanFile(outFile) {
 var isDirect = process.argv[1] && path.basename(process.argv[1]) === "goals-sync-plays.mjs";
 if (isDirect) {
   var outFile = argValue("--out");
-  if (!outFile) fail("Usage: node tools/goals-sync-plays.mjs --out <file>");
+  if (!outFile) fail("Usage: node tools/goals-sync-plays.mjs --out <file> [--force]");
   var passphrase = process.env.GOALS_PASSPHRASE;
   var token = process.env[TOKEN_ENV];
   if (!passphrase) fail("GOALS_PASSPHRASE is required");
@@ -173,15 +217,20 @@ if (isDirect) {
   var basePlays = await fetchAll(token, "");
   var expansionPlays = await fetchAll(token, "boardgameexpansion");
   var plays = dedupe(basePlays.concat(expansionPlays));
-  var payload = {
-    v: 1,
-    kind: "goals-2027-plays",
-    updated: new Date().toISOString(),
-    plays: plays
-  };
+  var digest = playsDigest(plays);
+  var force = process.argv.indexOf("--force") >= 0;
+  if (!force && readPlaysDigest(outFile) === digest && digest) {
+    console.log("Plays digest unchanged");
+    process.exit(0);
+  }
   var salt = saltFromPlanFile(outFile);
-  var envelope = await encryptJson(passphrase, payload, salt || undefined);
-  fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
-  fs.writeFileSync(outFile, JSON.stringify(envelope) + "\n");
+  var result = await writeEncryptedPlays({
+    outFile: outFile,
+    plays: plays,
+    passphrase: passphrase,
+    salt: salt || undefined,
+    force: true
+  });
+  if (!result.wrote) fail("Encrypted plays file was not written");
   console.log("Wrote encrypted plays file");
 }

@@ -20,7 +20,7 @@ import {
   unpairedView
 } from "../goals-core.mjs";
 import { OPEN_SLOT, replanSchedule } from "../goals-replan.mjs";
-import { parsePlaysXml, codyIsPlayer } from "../tools/goals-sync-plays.mjs";
+import { parsePlaysXml, codyIsPlayer, playsDigest, readPlaysDigest, writeEncryptedPlays } from "../tools/goals-sync-plays.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
@@ -77,15 +77,51 @@ const toolAgain = parseEnvelope(fs.readFileSync(toolOut, "utf8"));
 assert(toolAgain.salt === toolEnvelope.salt, "salt stays with the file");
 assert(toolAgain.iv !== browserEnvelope.iv, "fresh iv");
 
+function isBase64(value) {
+  return typeof value === "string" && value.length > 0 && value.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+
+function assertEnvelopeFormat(raw, label) {
+  const parsed = parseEnvelope(raw);
+  const obj = JSON.parse(raw);
+  assert(obj.v === 1, label + " v=1");
+  assert(obj.kdf === "PBKDF2-SHA256", label + " kdf");
+  assert(Number(obj.iter) >= 600000, label + " iter");
+  assert(isBase64(obj.salt) && isBase64(obj.iv) && isBase64(obj.ct), label + " base64 salt/iv/ct");
+  assert(parsed.salt === obj.salt && parsed.iv === obj.iv && parsed.ct === obj.ct, label + " reader keeps crypto fields");
+  return parsed;
+}
+
+const fixturePlanRaw = read("tests/fixtures/goals-2027/fixture-plan.enc.json");
+const fixturePlaysRaw = read("tests/fixtures/goals-2027/fixture-plays.enc.json");
+const fixturePlanEnv = parseEnvelope(fixturePlanRaw);
+const fixturePlaysEnv = parseEnvelope(fixturePlaysRaw);
+assert(fixturePlanEnv.salt === fixturePlaysEnv.salt, "fixture plays salt matches fixture plan salt");
+const fixturePlanKey = await keyFromPassphrase(TEST_PASSPHRASE, fixturePlanEnv);
+const fixturePlanPlain = await decryptEnvelope(fixturePlanEnv, fixturePlanKey);
+const fixturePlaysPlain = await decryptEnvelope(fixturePlaysEnv, fixturePlanKey);
+assert(fixturePlanPlain && fixturePlanPlain.kind === "goals-2027", "fixture plan decrypts");
+assert(fixturePlaysPlain && fixturePlaysPlain.kind === "goals-2027-plays", "fixture plays decrypts");
+
 const committedPlan = read("data/goals-2027.enc.json");
 const committedPlays = read("data/goals-2027-plays.enc.json");
-parseEnvelope(committedPlan);
-parseEnvelope(committedPlays);
+const committedPlanEnv = assertEnvelopeFormat(committedPlan, "committed plan");
+const committedPlaysEnv = assertEnvelopeFormat(committedPlays, "committed plays");
+assert(committedPlaysEnv.salt === committedPlanEnv.salt, "plays salt matches plan salt");
 fixtureNames.forEach(function (name) {
   assert(!committedPlan.includes(name), "plan ciphertext hides " + name);
   assert(!committedPlays.includes(name), "plays ciphertext hides " + name);
 });
 assert(!committedPlan.includes(TEST_PASSPHRASE) && !committedPlays.includes(TEST_PASSPHRASE), "passphrase not in ciphertext files");
+assert(!/"kind"\s*:/.test(committedPlan) && !/"collection"\s*:/.test(committedPlan) && !/"plan"\s*:/.test(committedPlan), "plan file has no plaintext payload");
+assert(!/"kind"\s*:/.test(committedPlays) && !/"plays"\s*:/.test(committedPlays) && !/"updated"\s*:/.test(committedPlays), "plays file has no plaintext payload");
+
+const digestEnvelope = Object.assign({}, JSON.parse(fixturePlaysRaw), { digest: "abc123" });
+const digestParsed = parseEnvelope(digestEnvelope);
+assert(digestParsed.salt === fixturePlaysEnv.salt && digestParsed.ct === fixturePlaysEnv.ct, "reader ignores digest field");
+assert(!Object.prototype.hasOwnProperty.call(digestParsed, "digest"), "parsed envelope drops digest");
+const digestPlain = await decryptEnvelope(digestEnvelope, fixturePlanKey);
+assert(digestPlain && digestPlain.kind === "goals-2027-plays", "decrypt ignores digest field");
 
 const html = read("index.html");
 const nav = (html.match(/<nav class="all-games-bar"[\s\S]*?<\/nav>/) || [""])[0];
@@ -179,9 +215,10 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.231";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.232";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
+assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
 assert(sw.includes("goals-2027.enc.json") && sw.includes("goals-2027-plays.enc.json"), "enc files network-first");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
@@ -342,6 +379,73 @@ assert(!/\bfetch\s*\(/.test(selfText) && !/\bhttps?\.(get|request)\s*\(/.test(se
 assert(!read("tools/goals-encrypt.mjs").includes("console.log(passphrase"), "encrypt tool hides passphrase");
 assert(!read("tools/goals-sync-plays.mjs").includes("console.log(token"), "sync tool hides token");
 assert(!read("tools/goals-sync-plays.mjs").includes("console.log(passphrase"), "sync tool hides passphrase");
+assert(read("tools/goals-sync-plays.mjs").includes("--force"), "sync tool has --force");
+assert(read("tools/goals-sync-plays.mjs").includes("digest"), "sync tool writes digest");
+assert(read("goals-crypto.mjs").includes("digest"), "browser reader mentions digest ignore");
+
+const digestA = playsDigest([
+  { id: "2", date: "2027-01-06", quantity: 1 },
+  { id: "1", date: "2027-01-05", quantity: 2 }
+]);
+const digestB = playsDigest([
+  { id: "1", date: "2027-01-05", quantity: 2 },
+  { id: "2", date: "2027-01-06", quantity: 1 }
+]);
+assert(digestA === digestB && /^[a-f0-9]{64}$/.test(digestA), "digest is order-independent sha256");
+assert(playsDigest([{ id: "1", date: "2027-01-05", quantity: 3 }]) !== digestA, "digest changes with quantity");
+
+const playsOut = path.join(tmp, "goals-2027-plays.enc.json");
+const firstWrite = await writeEncryptedPlays({
+  outFile: playsOut,
+  plays: fixturePlays.plays,
+  passphrase: TEST_PASSPHRASE,
+  salt: fixturePlanEnv.salt
+});
+assert(firstWrite.wrote === true, "first plays write");
+const firstBytes = fs.readFileSync(playsOut);
+assert(readPlaysDigest(playsOut) === playsDigest(fixturePlays.plays), "written digest matches plays");
+const writtenEnv = JSON.parse(firstBytes.toString("utf8"));
+assert(writtenEnv.digest === firstWrite.digest, "outer digest field");
+const writtenParsed = parseEnvelope(writtenEnv);
+assert(!writtenParsed.digest, "tool reader ignores written digest");
+const skipWrite = await writeEncryptedPlays({
+  outFile: playsOut,
+  plays: fixturePlays.plays,
+  passphrase: TEST_PASSPHRASE,
+  salt: fixturePlanEnv.salt
+});
+assert(skipWrite.wrote === false, "unchanged digest skips rewrite");
+assert(fs.readFileSync(playsOut).equals(firstBytes), "skipped write leaves file unchanged");
+const forcedWrite = await writeEncryptedPlays({
+  outFile: playsOut,
+  plays: fixturePlays.plays,
+  passphrase: TEST_PASSPHRASE,
+  salt: fixturePlanEnv.salt,
+  force: true
+});
+assert(forcedWrite.wrote === true, "--force rewrites");
+assert(!fs.readFileSync(playsOut).equals(firstBytes), "force write uses a new iv");
+
+const workflow = read(".github/workflows/goals-plays-sync.yml");
+assert(workflow.includes('cron: "0 10 * * *"') && workflow.includes('cron: "0 14 * * *"') && workflow.includes('cron: "0 22 * * *"') && workflow.includes('cron: "0 3 * * *"'), "sync schedule");
+assert(workflow.includes("workflow_dispatch"), "sync workflow_dispatch");
+assert(workflow.includes("ubuntu-latest") && workflow.includes('node-version: "20"'), "sync runner");
+assert(workflow.includes("ref: main"), "sync checks out main");
+assert(workflow.includes("node tools/goals-sync-plays.mjs --out data/goals-2027-plays.enc.json"), "sync command");
+const bggSecret = ["BGG", "API", "TOKEN"].join("_");
+assert(workflow.includes("secrets." + bggSecret) && workflow.includes("secrets.GOALS_PASSPHRASE"), "sync secrets");
+assert(workflow.includes("contents: write"), "sync contents write");
+assert(workflow.includes("pages: write"), "sync pages write");
+assert(!/permissions:[\s\S]*?(actions:|id-token:|deployments:|packages:)/.test(workflow), "sync permissions stay narrow");
+assert(workflow.includes("goals: sync 2027 plays"), "sync commit message");
+assert(workflow.includes("github-actions[bot]"), "sync commit author");
+assert(workflow.includes("::notice::") && workflow.includes("exit 0"), "missing secrets skip quietly");
+assert(workflow.includes("gh api -X POST repos/${{ github.repository }}/pages/builds"), "sync requests pages build");
+assert(workflow.includes("GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}"), "pages build uses GITHUB_TOKEN");
+assert(workflow.includes("steps.commit.outputs.committed == 'true'"), "pages build only after a commit");
+assert(workflow.includes("::warning::"), "pages build failure is a warning");
+assert(!/echo\s+["']?\$\{\{\s*secrets\./.test(workflow) && !workflow.includes("set -x"), "workflow does not print secrets");
+assert(!workflow.includes("VERSION"), "sync commits do not bump VERSION");
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));
