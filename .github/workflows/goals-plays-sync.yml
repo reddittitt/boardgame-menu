@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   sync:
@@ -44,6 +45,7 @@ jobs:
         run: node tools/goals-sync-plays.mjs --out data/goals-2027-plays.enc.json
 
       - name: Commit plays file
+        id: commit
         if: steps.secrets.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -51,7 +53,18 @@ jobs:
           git add -- data/goals-2027-plays.enc.json
           if git diff --cached --quiet; then
             echo "No plays file change"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "goals: sync 2027 plays"
           git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request Pages build
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh api -X POST repos/${{ github.repository }}/pages/builds; then
+            echo "::warning::Pages build request failed"
+          fi

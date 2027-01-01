@@ -435,9 +435,15 @@ assert(workflow.includes("node tools/goals-sync-plays.mjs --out data/goals-2027-
 const bggSecret = ["BGG", "API", "TOKEN"].join("_");
 assert(workflow.includes("secrets." + bggSecret) && workflow.includes("secrets.GOALS_PASSPHRASE"), "sync secrets");
 assert(workflow.includes("contents: write"), "sync contents write");
+assert(workflow.includes("pages: write"), "sync pages write");
+assert(!/permissions:[\s\S]*?(actions:|id-token:|deployments:|packages:)/.test(workflow), "sync permissions stay narrow");
 assert(workflow.includes("goals: sync 2027 plays"), "sync commit message");
 assert(workflow.includes("github-actions[bot]"), "sync commit author");
 assert(workflow.includes("::notice::") && workflow.includes("exit 0"), "missing secrets skip quietly");
+assert(workflow.includes("gh api -X POST repos/${{ github.repository }}/pages/builds"), "sync requests pages build");
+assert(workflow.includes("GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}"), "pages build uses GITHUB_TOKEN");
+assert(workflow.includes("steps.commit.outputs.committed == 'true'"), "pages build only after a commit");
+assert(workflow.includes("::warning::"), "pages build failure is a warning");
 assert(!/echo\s+["']?\$\{\{\s*secrets\./.test(workflow) && !workflow.includes("set -x"), "workflow does not print secrets");
 assert(!workflow.includes("VERSION"), "sync commits do not bump VERSION");
 
