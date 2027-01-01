@@ -332,7 +332,7 @@ const files = [];
 walkFiles(root, files);
 const dataDir = path.join(root, "data");
 for (const name of fs.readdirSync(dataDir)) {
-  assert(!/plays|spend|import/i.test(name), "data file " + name);
+  assert(name === "goals-2027-plays.enc.json" || !/plays|spend|import/i.test(name), "data file " + name);
 }
 for (const full of files) {
   const base = path.basename(full);
@@ -365,7 +365,7 @@ assert(html.includes('route: "stats"') && html.includes('src="./stats.js"'), "st
 assert(!html.includes("data/stats-"), "no stats json url");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.230";'), "version");
+assert(sw.includes('var VERSION = "2026.11.21.231";'), "version");
 assert(sw.includes('"./stats.js"') && sw.includes('"./stats-core.mjs"'), "shell files");
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);

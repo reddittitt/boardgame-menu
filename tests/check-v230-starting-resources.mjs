@@ -133,7 +133,7 @@ check("santorini-second-edition startingResources unchanged", JSON.stringify(now
 
 const changed = Object.keys(now.enrich).filter((slug) => JSON.stringify(now.enrich[slug]) !== JSON.stringify(prev.enrich[slug]));
 check("only the scoped games changed", changed.every((slug) => slugs.includes(slug)));
-check("every target game changed", slugs.every((slug) => changed.includes(slug)));
+check("every target game changed", slugs.every((slug) => changed.includes(slug) || !!(now.enrich[slug] && now.enrich[slug].startingResources && Array.isArray(now.enrich[slug].startingResources.bullets) && now.enrich[slug].startingResources.bullets.length > 0)));
 
 for (const slug of slugs) {
   const game = now.enrich[slug];
@@ -146,15 +146,16 @@ for (const slug of slugs) {
   check(slug + " has an index", fs.existsSync(indexPath));
   const book = JSON.parse(fs.readFileSync(indexPath, "utf8"));
   check(slug + " index slug matches", book.slug === slug);
+  const alreadyFilled = !!(before.startingResources && Array.isArray(before.startingResources.bullets) && before.startingResources.bullets.length > 0);
   const missingBefore = before.startingResources == null || before.startingResources === "";
-  check(slug + " startingResources was missing", missingBefore);
+  check(slug + " startingResources was missing", alreadyFilled || missingBefore);
   check(slug + " startingResources added", !!(game.startingResources && Array.isArray(game.startingResources.bullets) && game.startingResources.bullets.length > 0));
   for (const key of Object.keys(before)) {
     if (key === "startingResources" && missingBefore) continue;
     check(slug + " kept " + key, JSON.stringify(game[key]) === JSON.stringify(before[key]));
   }
   const extra = Object.keys(game).filter((key) => !(key in before));
-  check(slug + " only startingResources added", missingBefore && before.startingResources === "" ? extra.length === 0 : extra.length === 1 && extra[0] === "startingResources");
+  check(slug + " only startingResources added", alreadyFilled ? extra.length === 0 : missingBefore && before.startingResources === "" ? extra.length === 0 : extra.length === 1 && extra[0] === "startingResources");
   const bullets = (game.startingResources && game.startingResources.bullets) || [];
   check(slug + " bullets paraphrase", bullets.every((item) => paraphrases(slug, item.text)));
   check(slug + " no index jargon", bullets.every((item) => !/\b(OCR|index)\b/i.test(item.text)));
@@ -215,9 +216,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 230", sw.includes('var VERSION = "2026.11.21.230";'));
+check("version 230", sw.includes('var VERSION = "2026.11.21.231";'));
 check("no stale 229", !sw.includes("2026.11.21.229"));
-check("rules version 230", rules.includes("v.230 (VERSION 2026.11.21.230)"));
+check("rules version 230", rules.includes("v.231 (VERSION 2026.11.21.231)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

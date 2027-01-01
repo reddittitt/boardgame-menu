@@ -1,0 +1,24 @@
+{
+  "main": [
+    { "bggId": 900011, "name": "Fixture Ten One", "target": 10 },
+    { "bggId": 900012, "name": "Fixture Ten Two", "target": 10 },
+    { "bggId": 900013, "name": "Fixture Ten Three", "target": 10 },
+    { "bggId": 900014, "name": "Fixture Ten Four", "target": 10 },
+    { "bggId": 900015, "name": "Fixture Ten Five", "target": 10 },
+    { "bggId": 900016, "name": "Fixture Ten Six", "target": 10 },
+    { "bggId": 900017, "name": "Fixture Ten Seven", "target": 10 },
+    { "bggId": 900018, "name": "Fixture Ten Eight", "target": 10 },
+    { "bggId": 900019, "name": "Fixture Ten Nine", "target": 10 },
+    { "bggId": 900020, "name": "Fixture Ten Ten", "target": 10 }
+  ],
+  "reserves": [
+    { "bggId": 900021, "name": "Fixture Reserve One", "target": 10 },
+    { "bggId": 900022, "name": "Fixture Reserve Two", "target": 10 },
+    { "bggId": 900023, "name": "Fixture Reserve Three", "target": 10 },
+    { "bggId": 900024, "name": "Fixture Reserve Four", "target": 10 },
+    { "bggId": 900025, "name": "Fixture Reserve Five", "target": 10 },
+    { "bggId": 900026, "name": "Fixture Reserve Six", "target": 10 },
+    { "bggId": 900027, "name": "Fixture Reserve Seven", "target": 10 },
+    { "bggId": 900028, "name": "Fixture Reserve Eight", "target": 10 }
+  ]
+}

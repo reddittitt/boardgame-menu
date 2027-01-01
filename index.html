@@ -336123,6 +336123,7 @@
 <script defer src="./gifts.js"></script>
 <script defer src="./plays.js"></script>
 <script defer src="./vote-builder.js"></script>
+<script defer src="./goals.js"></script>
 <script>
 (function() {
   /* --- Installed-app updates and offline saves --- */
@@ -347848,6 +347849,9 @@
     if ((pieces[0] || "").toLowerCase() === "vote-builder") {
       return { route: "vote-builder" };
     }
+    if ((pieces[0] || "").toLowerCase() === "goals") {
+      return { route: "goals" };
+    }
     if ((pieces[0] || "").toLowerCase() === "pick") {
       if ((pieces[1] || "").toLowerCase() === "results") {
         return { route: "pick-results", pickQuery: params };
@@ -351358,6 +351362,7 @@
     if (route === "gifts") return "gifts";
     if (route === "plays") return "plays";
     if (route === "vote-builder") return "vote-builder";
+    if (route === "goals") return "goals";
     if (route === "detail") return "game";
     if (route === "teach") return "teach";
     return "home";
@@ -351444,6 +351449,10 @@
     } else if (parsed.route === "plays") {
       document.title = "Your plays · Board Game Quick";
       setCanonical("");
+    } else if (parsed.route === "goals") {
+      document.title = "Board Game Quick";
+      setCanonical("");
+      setUnlockRobots(true);
     } else {
       document.title = "Board Game Quick";
       setCanonical("");
@@ -351552,6 +351561,14 @@
         });
       } else if (appEl) {
         appEl.textContent = "Your plays did not load. Refresh and try again.";
+      }
+      requestAnimationFrame(scrollPageToTop);
+    } else if (parsed.route === "goals") {
+      scrollPageToTop();
+      if (window.BGQGoals && typeof window.BGQGoals.render === "function") {
+        window.BGQGoals.render({ appEl: appEl });
+      } else if (appEl) {
+        appEl.textContent = "This plan is only available on a paired device";
       }
       requestAnimationFrame(scrollPageToTop);
     } else if (parsed.route === "vote-builder") {
