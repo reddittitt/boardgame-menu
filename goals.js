@@ -32,6 +32,7 @@
     undo: null,
     monthFocus: "",
     paceFocus: "",
+    paceDetails: false,
     sheetOpen: false,
     weekOpen: null,
     loggedGame: null
@@ -115,6 +116,7 @@
       ".goals-pip{aspect-ratio:1;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg,#111) 28%,var(--border,#dcdce6));background:color-mix(in srgb,var(--card,#fff) 55%,var(--border,#dcdce6));transform:scale(.92)}",
       ".goals-pip.is-on{background:var(--brand,#0b63ff);border-color:var(--brand,#0b63ff);transform:scale(1);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#0b63ff) 22%,transparent)}",
       ".goals-pace-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}",
+      ".goals-pace-details summary{display:flex;align-items:center;min-height:44px;font-weight:750;cursor:pointer}",
       ".goals-pace-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:12px}",
       ".goals-pace-top{display:flex;justify-content:space-between;gap:8px;align-items:center}",
       ".goals-track{position:relative;height:12px;border-radius:999px;background:color-mix(in srgb,var(--border,#dcdce6) 80%,var(--card,#fff));margin:8px 0}",
@@ -443,7 +445,7 @@
     if (!state.sheet || !state.sheet.tile) return;
     var tile = currentSheetTile(model);
     state.sheet.tile = tile;
-    var detail = core.tileDetail(model.live, model.plays, tile, model.today);
+    var detail = core.tileDetail(model.live, model.plays, tile, model.today, model.payload);
     var back = el("div", { className: "goals-sheet-back", role: "presentation" });
     back.addEventListener("click", function (event) {
       if (event.target === back) closeSheet(appEl);
@@ -585,18 +587,20 @@
     box.appendChild(el("p", { className: "goals-muted" }, "Expected by today: " + card.expected));
     box.appendChild(el("p", { className: "goals-muted" }, "New games " + card.playedNew + " of " + card.plannedNew + " planned"));
     box.appendChild(el("p", { className: "goals-muted" }, "10x10 plays " + card.actualTen + " of " + card.plannedTen + " planned"));
-    if (card.remaining.length) {
-      var tiles = el("div", { className: "goals-mini-tiles" });
-      card.remaining.forEach(function (game) {
-        var btn = el("button", { type: "button", "aria-label": game.name + ", still planned" }, game.name);
-        btn.addEventListener("click", function () {
-          openSheet(appEl, game.tile, model);
+    if (state.paceDetails) {
+      if (card.remaining.length) {
+        var tiles = el("div", { className: "goals-mini-tiles" });
+        card.remaining.forEach(function (game) {
+          var btn = el("button", { type: "button", "aria-label": game.name + ", still planned" + (game.date ? " on " + game.date : "") }, game.name);
+          btn.addEventListener("click", function () {
+            openSheet(appEl, game.tile, model);
+          });
+          tiles.appendChild(btn);
         });
-        tiles.appendChild(btn);
-      });
-      box.appendChild(tiles);
-    } else {
-      box.appendChild(el("p", { className: "goals-muted" }, "No remaining planned games"));
+        box.appendChild(tiles);
+      } else {
+        box.appendChild(el("p", { className: "goals-muted" }, "No remaining planned games"));
+      }
     }
     return box;
   }
@@ -613,59 +617,80 @@
     return wrap;
   }
 
+  function readPaceDetails() {
+    try { return localStorage.getItem("bgq-goals-pace-details") === "1"; } catch (err) { return false; }
+  }
+
+  function writePaceDetails(on) {
+    state.paceDetails = !!on;
+    try { localStorage.setItem("bgq-goals-pace-details", on ? "1" : "0"); } catch (err) {}
+  }
+
   function paintPace(page, model, appEl) {
+    if (!state.paceDetailsReady) {
+      state.paceDetails = readPaceDetails();
+      state.paceDetailsReady = true;
+    }
     var pace = core.paceTracker(model.live, model.plays, state.swaps, model.today, model.payload);
     var grid = el("div", { className: "goals-pace-grid" });
     grid.appendChild(paceCard(pace.week, model, appEl));
     grid.appendChild(paceCard(pace.month, model, appEl));
     page.appendChild(grid);
 
-    var months = el("div", { className: "goals-card" });
-    months.appendChild(el("h2", null, "Months"));
-    var monthStrip = el("div", { className: "goals-strip", role: "list" });
-    pace.months.forEach(function (card) {
-      var btn = el("button", {
-        type: "button",
-        "aria-label": card.label + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
-      });
-      btn.appendChild(miniBar(card.actual, card.planned));
-      btn.appendChild(el("span", null, card.label.slice(5)));
-      btn.addEventListener("click", function () {
-        state.paceFocus = "month:" + card.label;
-        paintUnlocked(appEl);
-      });
-      monthStrip.appendChild(btn);
+    var details = el("details", { className: "goals-card goals-pace-details" });
+    details.open = !!state.paceDetails;
+    details.addEventListener("toggle", function () {
+      if (details.open === state.paceDetails) return;
+      writePaceDetails(details.open);
+      paintUnlocked(appEl);
     });
-    months.appendChild(monthStrip);
-    page.appendChild(months);
-
-    var weeks = el("div", { className: "goals-card" });
-    weeks.appendChild(el("h2", null, "Recent weeks"));
-    var weekStrip = el("div", { className: "goals-strip", role: "list" });
-    pace.weeks.forEach(function (card) {
-      var btn = el("button", {
-        type: "button",
-        "aria-label": "Week of " + card.start + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
+    details.appendChild(el("summary", null, "Details"));
+    if (state.paceDetails) {
+      var legend = el("p", { className: "goals-muted" }, "Blue bars are actual plays. Gray bars are planned plays.");
+      details.appendChild(legend);
+      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      details.appendChild(el("h2", null, "Months"));
+      var monthStrip = el("div", { className: "goals-strip", role: "list" });
+      pace.months.forEach(function (card, idx) {
+        var btn = el("button", {
+          type: "button",
+          "aria-label": monthNames[idx] + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
+        });
+        btn.appendChild(miniBar(card.actual, card.planned));
+        btn.appendChild(el("span", null, monthNames[idx]));
+        btn.addEventListener("click", function () {
+          state.paceFocus = "month:" + card.label;
+          paintUnlocked(appEl);
+        });
+        monthStrip.appendChild(btn);
       });
-      btn.appendChild(miniBar(card.actual, card.planned));
-      btn.appendChild(el("span", null, card.start.slice(5)));
-      btn.addEventListener("click", function () {
-        state.paceFocus = "week:" + card.start;
-        paintUnlocked(appEl);
+      details.appendChild(monthStrip);
+      details.appendChild(el("h2", null, "Recent weeks"));
+      var weekStrip = el("div", { className: "goals-strip", role: "list" });
+      pace.weeks.forEach(function (card) {
+        var btn = el("button", {
+          type: "button",
+          "aria-label": "Week of " + card.start + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
+        });
+        btn.appendChild(miniBar(card.actual, card.planned));
+        btn.appendChild(el("span", null, card.start.slice(5)));
+        btn.addEventListener("click", function () {
+          state.paceFocus = "week:" + card.start;
+          paintUnlocked(appEl);
+        });
+        weekStrip.appendChild(btn);
       });
-      weekStrip.appendChild(btn);
-    });
-    weeks.appendChild(weekStrip);
-    page.appendChild(weeks);
-
-    if (state.paceFocus) {
-      var kind = state.paceFocus.split(":")[0];
-      var key = state.paceFocus.slice(kind.length + 1);
-      var focus = kind === "month"
-        ? pace.months.find(function (card) { return card.label === key; })
-        : pace.weeks.find(function (card) { return card.start === key; });
-      if (focus) page.appendChild(paceCard(focus, model, appEl));
+      details.appendChild(weekStrip);
+      if (state.paceFocus) {
+        var kind = state.paceFocus.split(":")[0];
+        var key = state.paceFocus.slice(kind.length + 1);
+        var focus = kind === "month"
+          ? pace.months.find(function (card) { return card.label === key; })
+          : pace.weeks.find(function (card) { return card.start === key; });
+        if (focus) details.appendChild(paceCard(focus, model, appEl));
+      }
     }
+    page.appendChild(details);
   }
 
   function paintTabs(page, appEl) {

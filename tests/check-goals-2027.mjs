@@ -24,7 +24,10 @@ import {
   mondayOf,
   monthStrip,
   normalizeSlot,
+  nextPlannedDate,
+  paceBuildCount,
   paceTracker,
+  resetPaceCache,
   trackStatus,
   remainingBySlot,
   ringProgress,
@@ -174,6 +177,8 @@ assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && 
 assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
 assert(goalsJs.includes("fourWeekPlan") && goalsJs.includes("Next 4 weeks"), "four week view");
 assert(goalsJs.includes("paceTracker") && goalsJs.includes("On track"), "weekly and monthly tracker");
+assert(goalsJs.includes("Details") && goalsJs.includes("Blue bars are actual plays"), "tracker details and legend");
+assert(goalsJs.includes("bgq-goals-pace-details"), "details expander is remembered locally");
 assert(goalsJs.includes("Free pick") && goalsJs.includes("weekOpen"), "free slots and week open state");
 assert(goalsJs.includes("has-undo"), "undo bar leaves room for the sheet close button");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
@@ -390,6 +395,34 @@ const febStart = { plays: [{ id: "feb", date: "2027-02-01", quantity: 1, bggId: 
 assert(paceTracker(payload, janEnd, {}, "2027-01-31", payload).month.actual === 1, "month includes its last day");
 assert(paceTracker(payload, febStart, {}, "2027-02-01", payload).month.actual === 1, "next month starts on the first");
 assert(paceTracker(payload, janEnd, {}, "2027-02-01", payload).month.actual === 0, "January play leaves the February card");
+
+const febPayload = JSON.parse(JSON.stringify(payload));
+febPayload.plan.weeks.push({
+  week: 6, start: "2027-02-15", end: "2027-02-21", catchUpBuffer: false,
+  slots: [{ slot: "weeknight", label: "Fixture Thursday family", date: "2027-02-19", games: [{ bggId: 900011, name: "Fixture Ten One" }] }]
+});
+const tenEarly = { plays: [{ id: "ten-early", date: "2027-01-22", quantity: 1, bggId: 900011, name: "Fixture Ten One", codyPlayed: true }] };
+const tenRemain = paceTracker(febPayload, tenEarly, {}, "2027-02-19", febPayload);
+assert(tenRemain.week.remaining.some(function (game) { return game.bggId === 900011 && game.date === "2027-02-19"; }), "a prior 10x10 play does not hide the weekly remaining session");
+assert(tenRemain.month.remaining.some(function (game) { return game.bggId === 900011 && game.date === "2027-02-19"; }), "a prior 10x10 play does not hide the monthly remaining session");
+
+const originalJan = paceTracker(payload, { plays: [] }, {}, "2027-02-02", payload).months[0].planned;
+const behindPlays = { plays: [{ id: "behind", date: "2027-01-05", quantity: 1, bggId: 900015, name: "Fixture Ten Five", codyPlayed: true }] };
+const behindLive = replanSchedule(payload, behindPlays, { today: "2027-02-02" });
+const behindPace = paceTracker(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: behindLive.weeks }) }), behindPlays, {}, "2027-02-02", payload);
+assert(behindPace.months[0].planned === originalJan, "past month planned count stays on the original plan, got " + behindPace.months[0].planned + " vs " + originalJan);
+assert(behindPace.months[0].expected === originalJan, "past month expected uses the original plan");
+assert(behindPace.months[0].status === "Behind" || behindPace.months[0].actual < behindPace.months[0].expected, "falling behind stays visible for the month");
+
+resetPaceCache();
+paceTracker(payload, fixturePlays, {}, "2027-01-08", payload);
+const builds = paceBuildCount();
+paceTracker(payload, fixturePlays, {}, "2027-01-08", payload);
+assert(paceBuildCount() === builds, "pace tracker reuses the period model until plays, plan, or today change");
+
+const earlyTripNext = replanSchedule(payload, earlyTripPlays, { today: "2027-01-12" });
+const earlyTripNextLive = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: earlyTripNext.weeks }) });
+assert(nextPlannedDate(earlyTripNextLive, { bggId: 900018 }, "2027-01-12", payload) !== "2027-01-14", "early trip play does not keep the stale trip date");
 
 const xml = [
   '<plays username="fixture" total="1" page="1">',
