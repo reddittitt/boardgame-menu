@@ -354,6 +354,147 @@ export function fourWeekPlan(payload, playsDoc, today, offPlanPlays, originalPay
   });
 }
 
+function addDays(iso, days) {
+  var parts = String(iso || "").split("-");
+  var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+export function mondayOf(iso) {
+  var date = isoDate(iso);
+  if (!date) return "";
+  var parts = date.split("-");
+  var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  var day = dt.getUTCDay();
+  var diff = day === 0 ? -6 : 1 - day;
+  dt.setUTCDate(dt.getUTCDate() + diff);
+  return dt.toISOString().slice(0, 10);
+}
+
+export function trackStatus(actual, expected) {
+  var a = Number(actual) || 0;
+  var e = Number(expected) || 0;
+  if (a + 0.001 >= e) return "On track";
+  if (e - a <= 1) return "Slightly behind";
+  return "Behind";
+}
+
+function plannedSessions(live, playsDoc, start, end, original) {
+  var weeks = live && live.plan && Array.isArray(live.plan.weeks) ? live.plan.weeks : [];
+  var sessions = [];
+  weeks.forEach(function (week) {
+    weekTiles(live, playsDoc, week, end, [], { splitDays: true, original: original || live }).forEach(function (tile) {
+      if (tile.offPlan || tile.skipped) return;
+      var date = isoDate(tile.date);
+      if (!date || date < start || date > end) return;
+      (tile.games || []).forEach(function (game) {
+        sessions.push({ date: date, game: game, tile: tile });
+      });
+    });
+  });
+  return sessions;
+}
+
+function playsInRange(playsDoc, start, end) {
+  return qualifyingPlays(playsDoc).filter(function (play) {
+    return play.date >= start && play.date <= end;
+  });
+}
+
+function firstPlayDates(payload, playsDoc) {
+  var counts = playCountsByGame(payload, playsDoc);
+  var first = {};
+  Object.keys(counts.dates).forEach(function (id) {
+    var dates = (counts.dates[id] || []).slice().sort();
+    if (dates.length) first[id] = dates[0];
+  });
+  return { counts: counts, first: first };
+}
+
+function periodCard(live, playsDoc, swaps, today, start, end, original, label) {
+  var sessions = plannedSessions(live, playsDoc, start, end, original);
+  var planned = sessions.length;
+  var expected = sessions.filter(function (row) { return row.date <= today; }).length;
+  var plays = playsInRange(playsDoc, start, end);
+  var actual = plays.reduce(function (sum, play) { return sum + play.quantity; }, 0);
+  var info = firstPlayDates(live, playsDoc);
+  var tenIds = tenIdSet(live, swaps);
+  var plannedNewIds = {};
+  var plannedTen = 0;
+  sessions.forEach(function (row) {
+    var id = canonicalGameId(row.game.bggId, info.counts.index) || asId(row.game.bggId);
+    if (!id) return;
+    var first = info.first[id];
+    if (!first || first >= start) plannedNewIds[id] = true;
+    if (tenIds[id]) plannedTen += 1;
+  });
+  var playedNew = 0;
+  Object.keys(info.first).forEach(function (id) {
+    if (info.first[id] >= start && info.first[id] <= end) playedNew += 1;
+  });
+  var actualTen = 0;
+  plays.forEach(function (play) {
+    var id = canonicalGameId(play.bggId, info.counts.index) || asId(play.bggId);
+    if (tenIds[id]) actualTen += play.quantity;
+  });
+  var remaining = [];
+  var seen = {};
+  sessions.forEach(function (row) {
+    var id = canonicalGameId(row.game.bggId, info.counts.index) || asId(row.game.bggId);
+    if (!id || seen[id] || info.counts.once[id]) return;
+    seen[id] = true;
+    remaining.push({
+      bggId: id,
+      name: (catalogGameById(live, id) || row.game).name || row.game.name,
+      tile: row.tile
+    });
+  });
+  var status = trackStatus(actual, expected);
+  return {
+    label: label,
+    start: start,
+    end: end,
+    planned: planned,
+    actual: actual,
+    expected: expected,
+    status: status,
+    plannedNew: Object.keys(plannedNewIds).length,
+    playedNew: playedNew,
+    plannedTen: plannedTen,
+    actualTen: actualTen,
+    remaining: remaining,
+    percent: planned > 0 ? Math.round((actual / planned) * 100) : (actual > 0 ? 100 : 0),
+    expectedPercent: planned > 0 ? Math.max(0, Math.min(100, (expected / planned) * 100)) : 0
+  };
+}
+
+export function paceTracker(live, playsDoc, swaps, today, original) {
+  var date = isoDate(today) || PLAYS_START;
+  var weekStart = mondayOf(date);
+  var weekEnd = addDays(weekStart, 6);
+  var monthStart = date.slice(0, 7) + "-01";
+  var monthEnd = date.slice(0, 7) + "-" + String(daysInMonth(Number(date.slice(0, 4)), Number(date.slice(5, 7)))).padStart(2, "0");
+  var year = date.slice(0, 4);
+  var months = [];
+  for (var m = 1; m <= 12; m++) {
+    var key = year + "-" + String(m).padStart(2, "0");
+    var start = key + "-01";
+    var end = key + "-" + String(daysInMonth(Number(year), m)).padStart(2, "0");
+    months.push(periodCard(live, playsDoc, swaps, date, start, end, original, key));
+  }
+  var weeks = [];
+  for (var i = 7; i >= 0; i--) {
+    var startW = addDays(weekStart, -7 * i);
+    weeks.push(periodCard(live, playsDoc, swaps, date, startW, addDays(startW, 6), original, startW));
+  }
+  return {
+    week: periodCard(live, playsDoc, swaps, date, weekStart, weekEnd, original, "This week"),
+    month: periodCard(live, playsDoc, swaps, date, monthStart, monthEnd, original, "This month"),
+    months: months,
+    weeks: weeks
+  };
+}
+
 export function playedThisWeek(payload, playsDoc, week, game) {
   if (!week) return false;
   var counts = playCountsByGame(payload, playsDoc);

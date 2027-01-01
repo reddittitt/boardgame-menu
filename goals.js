@@ -31,6 +31,7 @@
     sheet: null,
     undo: null,
     monthFocus: "",
+    paceFocus: "",
     sheetOpen: false,
     weekOpen: null,
     loggedGame: null
@@ -113,6 +114,24 @@
       ".goals-pips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}",
       ".goals-pip{aspect-ratio:1;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg,#111) 28%,var(--border,#dcdce6));background:color-mix(in srgb,var(--card,#fff) 55%,var(--border,#dcdce6));transform:scale(.92)}",
       ".goals-pip.is-on{background:var(--brand,#0b63ff);border-color:var(--brand,#0b63ff);transform:scale(1);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#0b63ff) 22%,transparent)}",
+      ".goals-pace-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}",
+      ".goals-pace-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:12px}",
+      ".goals-pace-top{display:flex;justify-content:space-between;gap:8px;align-items:center}",
+      ".goals-track{position:relative;height:12px;border-radius:999px;background:color-mix(in srgb,var(--border,#dcdce6) 80%,var(--card,#fff));margin:8px 0}",
+      ".goals-track > span{display:block;height:100%;border-radius:999px;background:var(--brand,#0b63ff)}",
+      ".goals-track > i{position:absolute;top:-3px;width:3px;height:18px;background:var(--fg,#111);border-radius:2px}",
+      ".goals-chip[data-track='On track']{background:#146c38;color:#fff;border-color:#146c38}",
+      ".goals-chip[data-track='Slightly behind']{background:#8a4b08;color:#fff;border-color:#8a4b08}",
+      ".goals-chip[data-track='Behind']{background:#8f1d14;color:#fff;border-color:#8f1d14}",
+      ".goals-mini-tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}",
+      ".goals-mini-tiles button{min-height:44px;padding:6px 10px}",
+      ".goals-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}",
+      ".goals-strip button{flex:0 0 auto;min-width:44px;min-height:64px;padding:6px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}",
+      ".goals-mini-bar{display:flex;align-items:flex-end;gap:2px;height:28px}",
+      ".goals-mini-bar b,.goals-mini-bar em{display:block;width:8px;border-radius:3px 3px 0 0}",
+      ".goals-mini-bar b{background:var(--brand,#0b63ff)}",
+      ".goals-mini-bar em{background:color-mix(in srgb,var(--fg,#111) 28%,var(--card,#fff))}",
+      "@media (min-width:720px){.goals-pace-grid{grid-template-columns:1fr 1fr}}",
       ".goals-week{display:flex;flex-direction:column;gap:10px}",
       ".goals-weeks{display:flex;flex-direction:column;gap:10px}",
       ".goals-week-block{border:1px solid var(--border,#e6e6ef);border-radius:16px;padding:8px;background:color-mix(in srgb,var(--bg,#f6f7fb) 55%,var(--card,#fff))}",
@@ -540,6 +559,115 @@
     page.appendChild(head);
   }
 
+  function paceCard(card, model, appEl) {
+    var box = el("div", { className: "goals-pace-card" });
+    var top = el("div", { className: "goals-pace-top" });
+    top.appendChild(el("h2", null, card.label));
+    top.appendChild(el("span", {
+      className: "goals-chip",
+      "data-track": card.status,
+      "aria-label": card.status + ", " + card.actual + " plays done of " + card.planned + " planned, " + card.expected + " expected by today"
+    }, card.status));
+    box.appendChild(top);
+    box.appendChild(el("p", { className: "goals-status" }, card.actual + " of " + card.planned + " plays"));
+    var track = el("div", {
+      className: "goals-track",
+      role: "img",
+      "aria-label": card.actual + " completed of " + card.planned + " planned, expected by today " + card.expected
+    });
+    var fill = el("span");
+    fill.style.width = Math.max(0, Math.min(100, card.percent)) + "%";
+    var mark = el("i");
+    mark.style.left = "calc(" + card.expectedPercent + "% - 1px)";
+    track.appendChild(fill);
+    track.appendChild(mark);
+    box.appendChild(track);
+    box.appendChild(el("p", { className: "goals-muted" }, "Expected by today: " + card.expected));
+    box.appendChild(el("p", { className: "goals-muted" }, "New games " + card.playedNew + " of " + card.plannedNew + " planned"));
+    box.appendChild(el("p", { className: "goals-muted" }, "10x10 plays " + card.actualTen + " of " + card.plannedTen + " planned"));
+    if (card.remaining.length) {
+      var tiles = el("div", { className: "goals-mini-tiles" });
+      card.remaining.forEach(function (game) {
+        var btn = el("button", { type: "button", "aria-label": game.name + ", still planned" }, game.name);
+        btn.addEventListener("click", function () {
+          openSheet(appEl, game.tile, model);
+        });
+        tiles.appendChild(btn);
+      });
+      box.appendChild(tiles);
+    } else {
+      box.appendChild(el("p", { className: "goals-muted" }, "No remaining planned games"));
+    }
+    return box;
+  }
+
+  function miniBar(actual, planned) {
+    var wrap = el("span", { className: "goals-mini-bar", "aria-hidden": "true" });
+    var a = el("b");
+    var p = el("em");
+    var max = Math.max(actual, planned, 1);
+    a.style.height = Math.round((actual / max) * 28) + "px";
+    p.style.height = Math.round((planned / max) * 28) + "px";
+    wrap.appendChild(a);
+    wrap.appendChild(p);
+    return wrap;
+  }
+
+  function paintPace(page, model, appEl) {
+    var pace = core.paceTracker(model.live, model.plays, state.swaps, model.today, model.payload);
+    var grid = el("div", { className: "goals-pace-grid" });
+    grid.appendChild(paceCard(pace.week, model, appEl));
+    grid.appendChild(paceCard(pace.month, model, appEl));
+    page.appendChild(grid);
+
+    var months = el("div", { className: "goals-card" });
+    months.appendChild(el("h2", null, "Months"));
+    var monthStrip = el("div", { className: "goals-strip", role: "list" });
+    pace.months.forEach(function (card) {
+      var btn = el("button", {
+        type: "button",
+        "aria-label": card.label + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
+      });
+      btn.appendChild(miniBar(card.actual, card.planned));
+      btn.appendChild(el("span", null, card.label.slice(5)));
+      btn.addEventListener("click", function () {
+        state.paceFocus = "month:" + card.label;
+        paintUnlocked(appEl);
+      });
+      monthStrip.appendChild(btn);
+    });
+    months.appendChild(monthStrip);
+    page.appendChild(months);
+
+    var weeks = el("div", { className: "goals-card" });
+    weeks.appendChild(el("h2", null, "Recent weeks"));
+    var weekStrip = el("div", { className: "goals-strip", role: "list" });
+    pace.weeks.forEach(function (card) {
+      var btn = el("button", {
+        type: "button",
+        "aria-label": "Week of " + card.start + ", " + card.actual + " actual, " + card.planned + " planned, " + card.status
+      });
+      btn.appendChild(miniBar(card.actual, card.planned));
+      btn.appendChild(el("span", null, card.start.slice(5)));
+      btn.addEventListener("click", function () {
+        state.paceFocus = "week:" + card.start;
+        paintUnlocked(appEl);
+      });
+      weekStrip.appendChild(btn);
+    });
+    weeks.appendChild(weekStrip);
+    page.appendChild(weeks);
+
+    if (state.paceFocus) {
+      var kind = state.paceFocus.split(":")[0];
+      var key = state.paceFocus.slice(kind.length + 1);
+      var focus = kind === "month"
+        ? pace.months.find(function (card) { return card.label === key; })
+        : pace.weeks.find(function (card) { return card.start === key; });
+      if (focus) page.appendChild(paceCard(focus, model, appEl));
+    }
+  }
+
   function paintTabs(page, appEl) {
     var tabs = el("div", { className: "goals-tabs", role: "tablist", "aria-label": "Goals views" });
     [
@@ -837,6 +965,7 @@
     var page = el("div", { className: "goals-page" });
     page.appendChild(el("h1", null, "2027 Goals"));
     paintHero(page, model);
+    paintPace(page, model, appEl);
     paintTabs(page, appEl);
     var panel = el("div", { className: "goals-card", id: "goals-panel", role: "tabpanel" });
     if (state.tab === "board") paintBoard(panel, model, appEl);

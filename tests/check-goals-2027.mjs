@@ -21,8 +21,11 @@ import {
   localCoverPath,
   localPlaysForGame,
   mergePlayDocs,
+  mondayOf,
   monthStrip,
   normalizeSlot,
+  paceTracker,
+  trackStatus,
   remainingBySlot,
   ringProgress,
   tenByTenBoard,
@@ -170,6 +173,7 @@ assert(goalsJs.includes("flexible"), "flexible flag is rendered");
 assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
 assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
 assert(goalsJs.includes("fourWeekPlan") && goalsJs.includes("Next 4 weeks"), "four week view");
+assert(goalsJs.includes("paceTracker") && goalsJs.includes("On track"), "weekly and monthly tracker");
 assert(goalsJs.includes("Free pick") && goalsJs.includes("weekOpen"), "free slots and week open state");
 assert(goalsJs.includes("has-undo"), "undo bar leaves room for the sheet close button");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
@@ -348,6 +352,44 @@ if ((earlyTripSlot.games || []).length) {
 const idA = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
 const idB = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
 assert(idA.id !== idB.id, "local play ids stay unique in the same millisecond");
+
+assert(mondayOf("2027-01-01") === "2026-12-28", "weeks start Monday, Jan 1 2027 is Friday");
+assert(mondayOf("2027-01-04") === "2027-01-04", "Monday stays Monday");
+assert(mondayOf("2027-01-10") === "2027-01-04", "Sunday belongs to the Monday week");
+assert(trackStatus(3, 3) === "On track" && trackStatus(2, 3) === "Slightly behind" && trackStatus(1, 3) === "Behind", "track status bands");
+
+const paceLive = replanSchedule(payload, fixturePlays, { today: "2027-01-08" });
+const pacePayload = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: paceLive.weeks }) });
+const pace = paceTracker(pacePayload, fixturePlays, {}, "2027-01-08", payload);
+assert(pace.week.start === "2027-01-04" && pace.week.end === "2027-01-10", "this week is Monday to Sunday");
+assert(pace.month.start === "2027-01-01" && pace.month.end === "2027-01-31", "this month is the calendar month");
+assert(pace.week.actual > 0 && pace.month.actual >= pace.week.actual, "actual plays include the week and month");
+assert(pace.week.expected <= pace.week.planned, "expected by today cannot exceed planned sessions");
+assert(pace.months.length === 12 && pace.weeks.length === 8, "month strip and eight recent weeks");
+
+const offPlanPacePlays = { plays: fixturePlays.plays.concat([{ id: "off-pace", date: "2027-01-08", quantity: 1, bggId: 900001, name: "Fixture Alpha Market", codyPlayed: true }]) };
+const offPlanLive = replanSchedule(payload, offPlanPacePlays, { today: "2027-01-08" });
+const offPlanPace = paceTracker(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: offPlanLive.weeks }) }), offPlanPacePlays, {}, "2027-01-08", payload);
+assert(offPlanPace.week.actual === pace.week.actual + 1, "off-plan plays count toward weekly actual");
+
+const earlyPacePlays = { plays: [{ id: "early-pace", date: "2027-01-08", quantity: 1, bggId: 900013, name: "Fixture Ten Three", codyPlayed: true }] };
+const earlyPaceLive = replanSchedule(payload, earlyPacePlays, { today: "2027-01-08" });
+const earlyPace = paceTracker(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: earlyPaceLive.weeks }) }), earlyPacePlays, {}, "2027-01-08", payload);
+assert(earlyPace.week.actual >= 1, "an early play counts in the week it happened");
+
+const sundayPlays = { plays: [{ id: "sun", date: "2027-01-10", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const mondayPlays = { plays: [{ id: "mon", date: "2027-01-11", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const sundayPace = paceTracker(payload, sundayPlays, {}, "2027-01-10", payload);
+const mondayPace = paceTracker(payload, mondayPlays, {}, "2027-01-11", payload);
+assert(sundayPace.week.start === "2027-01-04" && sundayPace.week.actual === 1, "Sunday play stays in the Monday week");
+assert(mondayPace.week.start === "2027-01-11" && mondayPace.week.actual === 1, "Monday play starts the next week");
+assert(paceTracker(payload, sundayPlays, {}, "2027-01-11", payload).week.actual === 0, "prior Sunday drops out of the new week");
+
+const janEnd = { plays: [{ id: "jan", date: "2027-01-31", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const febStart = { plays: [{ id: "feb", date: "2027-02-01", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+assert(paceTracker(payload, janEnd, {}, "2027-01-31", payload).month.actual === 1, "month includes its last day");
+assert(paceTracker(payload, febStart, {}, "2027-02-01", payload).month.actual === 1, "next month starts on the first");
+assert(paceTracker(payload, janEnd, {}, "2027-02-01", payload).month.actual === 0, "January play leaves the February card");
 
 const xml = [
   '<plays username="fixture" total="1" page="1">',
