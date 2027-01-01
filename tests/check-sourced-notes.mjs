@@ -2,6 +2,7 @@
 /* Play time by player count and official common-mistake quotes.
    Every quote is taken from the rulebook index and must match it. */
 import fs from "fs";
+import os from "os";
 import path from "path";
 import http from "http";
 import { fileURLToPath } from "url";
@@ -580,8 +581,16 @@ const fetchAt = sw.indexOf('self.addEventListener("fetch"');
 const originAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 check("fetch handler returns before other origins", originAt > fetchAt && originAt < sw.indexOf("respondWith", fetchAt));
 
-const shots = process.env.SHOT_DIR || "/opt/cursor/artifacts";
-fs.mkdirSync(shots, { recursive: true });
+function shotDir() {
+  const preferred = process.env.SHOT_DIR || "/opt/cursor/artifacts";
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch (err) {
+    return fs.mkdtempSync(path.join(os.tmpdir(), "sourced-notes-"));
+  }
+}
+const shots = shotDir();
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
   const rel = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);

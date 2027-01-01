@@ -415,7 +415,7 @@ function firstPlayDates(payload, playsDoc) {
   return { counts: counts, first: first };
 }
 
-function remainingSessions(sessions, plays, index, today) {
+function assignSessions(sessions, plays, index) {
   var rows = [];
   sessions.forEach(function (row) {
     var id = canonicalGameId(row.game.bggId, index) || asId(row.game.bggId);
@@ -448,12 +448,18 @@ function remainingSessions(sessions, plays, index, today) {
     var pick = same[0] || earlier[0] || later[0];
     if (pick) pick.satisfied = true;
   });
-  return rows.filter(function (row) { return !row.satisfied && row.date >= today; }).sort(function (a, b) {
+  return rows;
+}
+
+function remainingFromAssignment(assigned, start, end, today) {
+  return assigned.filter(function (row) {
+    return !row.satisfied && row.date >= today && row.date >= start && row.date <= end;
+  }).sort(function (a, b) {
     return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
   });
 }
 
-function periodCard(live, playsDoc, swaps, today, start, end, original, label, baselineSessions, liveSessions) {
+function periodCard(live, playsDoc, swaps, today, start, end, original, label, baselineSessions, liveSessions, assigned) {
   var past = end < today;
   var base = sessionsIn(baselineSessions, start, end);
   var liveRows = sessionsIn(liveSessions, start, end);
@@ -482,11 +488,10 @@ function periodCard(live, playsDoc, swaps, today, start, end, original, label, b
     var id = canonicalGameId(play.bggId, info.counts.index) || asId(play.bggId);
     if (tenIds[id]) actualTen += play.quantity;
   });
-  var remaining = remainingSessions(liveRows, plays, info.counts.index, today).map(function (row) {
-    var id = canonicalGameId(row.game.bggId, info.counts.index) || asId(row.game.bggId);
+  var remaining = remainingFromAssignment(assigned, start, end, today).map(function (row) {
     return {
-      bggId: id,
-      name: (catalogGameById(live, id) || row.game).name || row.game.name,
+      bggId: row.id,
+      name: (catalogGameById(live, row.id) || row.game).name || row.game.name,
       date: row.date,
       tile: row.tile
     };
@@ -537,6 +542,7 @@ export function paceTracker(live, playsDoc, swaps, today, original) {
   var baseline = original || live;
   var baselineSessions = plannedSessions(baseline, playsDoc, baseline);
   var liveSessions = plannedSessions(live, playsDoc, baseline);
+  var assigned = assignSessions(liveSessions, qualifyingPlays(playsDoc), buildIdIndex(live));
   var weekStart = mondayOf(date);
   var weekEnd = addDays(weekStart, 6);
   var monthStart = date.slice(0, 7) + "-01";
@@ -547,16 +553,16 @@ export function paceTracker(live, playsDoc, swaps, today, original) {
     var monthKeyName = year + "-" + String(m).padStart(2, "0");
     var start = monthKeyName + "-01";
     var end = monthKeyName + "-" + String(daysInMonth(Number(year), m)).padStart(2, "0");
-    months.push(periodCard(live, playsDoc, swaps, date, start, end, baseline, monthKeyName, baselineSessions, liveSessions));
+    months.push(periodCard(live, playsDoc, swaps, date, start, end, baseline, monthKeyName, baselineSessions, liveSessions, assigned));
   }
   var weeks = [];
   for (var i = 7; i >= 0; i--) {
     var startW = addDays(weekStart, -7 * i);
-    weeks.push(periodCard(live, playsDoc, swaps, date, startW, addDays(startW, 6), baseline, startW, baselineSessions, liveSessions));
+    weeks.push(periodCard(live, playsDoc, swaps, date, startW, addDays(startW, 6), baseline, startW, baselineSessions, liveSessions, assigned));
   }
   var value = {
-    week: periodCard(live, playsDoc, swaps, date, weekStart, weekEnd, baseline, "This week", baselineSessions, liveSessions),
-    month: periodCard(live, playsDoc, swaps, date, monthStart, monthEnd, baseline, "This month", baselineSessions, liveSessions),
+    week: periodCard(live, playsDoc, swaps, date, weekStart, weekEnd, baseline, "This week", baselineSessions, liveSessions, assigned),
+    month: periodCard(live, playsDoc, swaps, date, monthStart, monthEnd, baseline, "This month", baselineSessions, liveSessions, assigned),
     months: months,
     weeks: weeks
   };

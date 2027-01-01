@@ -184,8 +184,10 @@ assert(!goalsJs.slice(goalsJs.indexOf("function paceCard"), goalsJs.indexOf("fun
 assert(goalsJs.includes("clearPaceCache") && goalsJs.includes("resetPaceCache"), "pace cache can be cleared");
 assert(/function forgetDevice[\s\S]*clearPaceCache/.test(goalsJs), "forget this device clears the pace cache");
 assert(/function paintUnpaired[\s\S]*clearPaceCache/.test(goalsJs), "locking the page clears the pace cache");
-assert(read("goals-core.mjs").includes("remainingSessions"), "plays match planned sessions one to one");
+assert(read("goals-core.mjs").includes("assignSessions") && read("goals-core.mjs").includes("remainingFromAssignment"), "plays match planned sessions once for the year");
 assert(read("tests/check-collection-gaps.mjs").includes("os.tmpdir"), "collection gap screenshots fall back to a temp dir");
+assert(read("tests/check-rules-questions.mjs").includes("os.tmpdir"), "rules question screenshots fall back to a temp dir");
+assert(read("tests/check-sourced-notes.mjs").includes("os.tmpdir"), "sourced note screenshots fall back to a temp dir");
 assert(goalsJs.includes("Free pick") && goalsJs.includes("weekOpen"), "free slots and week open state");
 assert(goalsJs.includes("has-undo"), "undo bar leaves room for the sheet close button");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
@@ -445,6 +447,70 @@ assert(jan15Pace.month.remaining.some(function (game) { return game.bggId === 90
 jan15Pace.week.remaining.forEach(function (game) {
   assert(jan15Pace.month.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), "Jan 15 weekly remaining session also remains in the month: " + game.bggId + " " + game.date);
 });
+
+function remainingKeys(card) {
+  return card.remaining.map(function (game) { return game.bggId + "|" + game.date; }).sort();
+}
+function assertWeekMonthAgree(pace, label) {
+  pace.week.remaining.forEach(function (game) {
+    if (game.date < pace.month.start || game.date > pace.month.end) return;
+    assert(pace.month.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), label + " weekly remaining is also monthly: " + game.bggId + " " + game.date);
+  });
+  pace.month.remaining.forEach(function (game) {
+    if (game.date < pace.week.start || game.date > pace.week.end) return;
+    assert(pace.week.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), label + " monthly remaining is also weekly: " + game.bggId + " " + game.date);
+  });
+  const monthStrip = pace.months.find(function (card) { return card.start === pace.month.start; });
+  const weekStrip = pace.weeks.find(function (card) { return card.start === pace.week.start; });
+  assert(monthStrip && remainingKeys(monthStrip).join(",") === remainingKeys(pace.month).join(","), label + " month strip uses the same remaining assignment");
+  assert(weekStrip && remainingKeys(weekStrip).join(",") === remainingKeys(pace.week).join(","), label + " week strip uses the same remaining assignment");
+}
+
+const lateJan = JSON.parse(JSON.stringify(repeatJan));
+lateJan.plan.weeks.push({
+  week: 6, start: "2027-02-01", end: "2027-02-07", catchUpBuffer: false,
+  slots: [{ slot: "weeknight", label: "Fixture Thursday family", date: "2027-02-04", games: [{ bggId: 900014, name: "Fixture Ten Four" }] }]
+});
+const jan26Play = { plays: [{ id: "jan26", date: "2027-01-26", quantity: 1, bggId: 900014, name: "Fixture Ten Four", codyPlayed: true }] };
+const lateLive = replanSchedule(lateJan, jan26Play, { today: "2027-01-28" });
+const latePayload = Object.assign({}, lateJan, { plan: Object.assign({}, lateJan.plan, { weeks: lateLive.weeks }) });
+assert(lateLive.weeks.some(function (week) {
+  return (week.slots || []).some(function (slot) {
+    return slot.date === "2027-01-28" && (slot.games || []).some(function (game) { return game.bggId === 900014; });
+  });
+}), "replan keeps the Jan 28 session after a late Jan 26 play");
+const latePace = paceTracker(latePayload, jan26Play, {}, "2027-01-28", lateJan);
+assert(latePace.week.remaining.some(function (game) { return game.bggId === 900014 && game.date === "2027-01-28"; }), "late Jan 26 play leaves the Jan 28 weekly session remaining");
+assert(latePace.month.remaining.some(function (game) { return game.bggId === 900014 && game.date === "2027-01-28"; }), "late Jan 26 play leaves the Jan 28 monthly session remaining");
+assertWeekMonthAgree(latePace, "Jan 26 late play");
+
+const earlyMid = JSON.parse(JSON.stringify(repeatMid));
+earlyMid.plan.weeks.find(function (week) { return week.week === 4; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-23",
+  games: [{ bggId: 900012, name: "Fixture Ten Two" }]
+});
+const jan12Play = { plays: [{ id: "jan12", date: "2027-01-12", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const earlyMidLive = replanSchedule(earlyMid, jan12Play, { today: "2027-01-15" });
+const earlyPayload = Object.assign({}, earlyMid, { plan: Object.assign({}, earlyMid.plan, { weeks: earlyMidLive.weeks }) });
+assert(earlyMidLive.weeks.some(function (week) {
+  return (week.slots || []).some(function (slot) {
+    return slot.date === "2027-01-15" && (slot.games || []).some(function (game) { return game.bggId === 900012; });
+  });
+}), "replan keeps the Jan 15 session after a Jan 12 play");
+const earlyAgree = paceTracker(earlyPayload, jan12Play, {}, "2027-01-15", earlyMid);
+assert(earlyAgree.week.remaining.some(function (game) { return game.bggId === 900012 && game.date === "2027-01-15"; }), "Jan 12 play leaves the Jan 15 weekly session remaining");
+assert(earlyAgree.month.remaining.some(function (game) { return game.bggId === 900012 && game.date === "2027-01-15"; }), "Jan 12 play leaves the Jan 15 monthly session remaining");
+assertWeekMonthAgree(earlyAgree, "Jan 12 early play");
+
+function addUtcDays(iso, days) {
+  const date = new Date(iso + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+for (let day = "2027-01-01"; day <= "2027-12-31"; day = addUtcDays(day, 1)) {
+  const yearPace = paceTracker(payload, fixturePlays, {}, day, payload);
+  assertWeekMonthAgree(yearPace, "fixture year " + day);
+}
 
 const originalJan = paceTracker(payload, { plays: [] }, {}, "2027-02-02", payload).months[0].planned;
 const behindPlays = { plays: [{ id: "behind", date: "2027-01-05", quantity: 1, bggId: 900015, name: "Fixture Ten Five", codyPlayed: true }] };

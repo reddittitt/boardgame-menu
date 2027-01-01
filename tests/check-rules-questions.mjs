@@ -4,12 +4,21 @@
 import { chromium } from "playwright";
 import http from "http";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const shots = process.env.SHOT_DIR || "/opt/cursor/artifacts";
-fs.mkdirSync(shots, { recursive: true });
+function shotDir() {
+  const preferred = process.env.SHOT_DIR || "/opt/cursor/artifacts";
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch (err) {
+    return fs.mkdtempSync(path.join(os.tmpdir(), "rules-questions-"));
+  }
+}
+const shots = shotDir();
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
