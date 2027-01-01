@@ -16,7 +16,10 @@
   var cryptoMod = null;
   var core = null;
   var replanMod = null;
+  var replanImpl = null;
   var renderGen = 0;
+  var playsVersion = 0;
+  var replanMemo = { plan: null, playsVersion: -1, today: "", swapsKey: "", model: null, builds: 0 };
   var state = {
     paired: false,
     unlocked: false,
@@ -267,6 +270,18 @@
     if (core && typeof core.resetPaceCache === "function") core.resetPaceCache();
   }
 
+  function bumpPlaysVersion() {
+    playsVersion += 1;
+  }
+
+  function clearReplanCache() {
+    replanMemo = { plan: null, playsVersion: -1, today: "", swapsKey: "", model: null, builds: 0 };
+  }
+
+  function replanBuildCount() {
+    return replanMemo.builds;
+  }
+
   function clearSheet() {
     var oldSheet = document.querySelector(".goals-sheet-back");
     if (oldSheet) oldSheet.remove();
@@ -276,6 +291,7 @@
 
   function paintUnpaired(appEl, message) {
     clearPaceCache();
+    clearReplanCache();
     clearSheet();
     appEl.replaceChildren();
     var page = el("div", { className: "goals-page" });
@@ -313,11 +329,32 @@
 
   function liveModel() {
     var payload = state.payload;
-    var plays = livePlays();
     var today = todayIso();
-    var replanned = replanMod.replanSchedule(payload, plays, { today: today, swaps: state.swaps });
+    var swapsKey = JSON.stringify(state.swaps || {});
+    if (
+      replanMemo.model &&
+      replanMemo.plan === payload &&
+      replanMemo.playsVersion === playsVersion &&
+      replanMemo.today === today &&
+      replanMemo.swapsKey === swapsKey
+    ) {
+      return replanMemo.model;
+    }
+    var plays = livePlays();
+    var schedule = replanImpl || replanMod.replanSchedule;
+    replanMemo.builds += 1;
+    var replanned = schedule(payload, plays, { today: today, swaps: state.swaps });
     var live = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: replanned.weeks }) });
-    return { payload: payload, plays: plays, today: today, replanned: replanned, live: live };
+    var model = { payload: payload, plays: plays, today: today, replanned: replanned, live: live };
+    replanMemo = {
+      plan: payload,
+      playsVersion: playsVersion,
+      today: today,
+      swapsKey: swapsKey,
+      model: model,
+      builds: replanMemo.builds
+    };
+    return model;
   }
 
   function artNode(game, sizeClass) {
@@ -518,6 +555,7 @@
   function logLocalPlay(appEl, game) {
     var play = core.makeLocalPlay(game, todayIso());
     state.localPlays = (state.localPlays || []).concat([play]);
+    bumpPlaysVersion();
     state.undo = play;
     state.loggedGame = { bggId: game.bggId, name: game.name };
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
@@ -525,6 +563,7 @@
 
   function removeLocalPlay(appEl, playId) {
     state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== playId; });
+    bumpPlaysVersion();
     if (state.undo && state.undo.id === playId) state.undo = null;
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
   }
@@ -533,6 +572,7 @@
     if (!state.undo) return;
     var id = state.undo.id;
     state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== id; });
+    bumpPlaysVersion();
     state.undo = null;
     state.loggedGame = null;
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
@@ -1081,12 +1121,14 @@
     }).then(function (data) {
       state.payload = data.payload;
       state.plays = data.plays || { plays: [], updated: "" };
+      bumpPlaysVersion();
       state.unlocked = true;
       state.paired = true;
       return Promise.all([loadSwaps(), loadLocalPlays()]);
     }).then(function (pair) {
       state.swaps = pair[0] && typeof pair[0] === "object" && !Array.isArray(pair[0]) ? pair[0] : {};
       state.localPlays = Array.isArray(pair[1]) ? pair[1] : [];
+      bumpPlaysVersion();
       if (!isGoals()) return;
       document.title = "2027 Goals · Board Game Quick";
       paintUnlocked(appEl);
@@ -1128,6 +1170,7 @@
     state.unlocked = false;
     state.paired = false;
     clearPaceCache();
+    clearReplanCache();
     Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).catch(function () {}).then(function () {
       document.title = "Board Game Quick";
       paintUnpaired(appEl, "");
@@ -1140,6 +1183,7 @@
     state.undo = null;
     state.loggedGame = null;
     clearPaceCache();
+    clearReplanCache();
     clearSheet();
   }
 
@@ -1183,6 +1227,11 @@
 
   window.BGQGoals = {
     render: render,
-    unpairedMessage: UNPAIRED
+    unpairedMessage: UNPAIRED,
+    replanBuildCount: replanBuildCount,
+    setReplanSchedule: function (fn) {
+      replanImpl = typeof fn === "function" ? fn : null;
+      clearReplanCache();
+    }
   };
 })();

@@ -1,6 +1,7 @@
 /* Private 2027 goals page. Run: node tests/check-goals-2027.mjs */
 import { execFileSync } from "child_process";
 import fs from "fs";
+import http from "http";
 import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -184,6 +185,10 @@ assert(!goalsJs.slice(goalsJs.indexOf("function paceCard"), goalsJs.indexOf("fun
 assert(goalsJs.includes("clearPaceCache") && goalsJs.includes("resetPaceCache"), "pace cache can be cleared");
 assert(/function forgetDevice[\s\S]*clearPaceCache/.test(goalsJs), "forget this device clears the pace cache");
 assert(/function paintUnpaired[\s\S]*clearPaceCache/.test(goalsJs), "locking the page clears the pace cache");
+assert(goalsJs.includes("replanMemo") && goalsJs.includes("playsVersion"), "replan result is cached across repaints");
+assert(/function forgetDevice[\s\S]*clearReplanCache/.test(goalsJs), "forget this device clears the replan cache");
+assert(/function paintUnpaired[\s\S]*clearReplanCache/.test(goalsJs), "locking the page clears the replan cache");
+assert(goalsJs.includes("replanBuildCount") && goalsJs.includes("setReplanSchedule"), "replan calls can be counted");
 assert(read("goals-core.mjs").includes("assignSessions") && read("goals-core.mjs").includes("remainingFromAssignment"), "plays match planned sessions once for the year");
 assert(read("tests/check-collection-gaps.mjs").includes("os.tmpdir"), "collection gap screenshots fall back to a temp dir");
 assert(read("tests/check-rules-questions.mjs").includes("os.tmpdir"), "rules question screenshots fall back to a temp dir");
@@ -791,6 +796,85 @@ assert(workflow.includes("steps.commit.outputs.committed == 'true'"), "pages bui
 assert(workflow.includes("::warning::"), "pages build failure is a warning");
 assert(!/echo\s+["']?\$\{\{\s*secrets\./.test(workflow) && !workflow.includes("set -x"), "workflow does not print secrets");
 assert(!workflow.includes("VERSION"), "sync commits do not bump VERSION");
+
+const fixturePlanBytes = fs.readFileSync(path.join(root, "tests/fixtures/goals-2027/fixture-plan.enc.json"));
+const fixturePlaysBytes = fs.readFileSync(path.join(root, "tests/fixtures/goals-2027/fixture-plays.enc.json"));
+const goalsServer = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://127.0.0.1");
+  const rel = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
+  if (rel === "/data/goals-2027.enc.json") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(fixturePlanBytes);
+    return;
+  }
+  if (rel === "/data/goals-2027-plays.enc.json") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(fixturePlaysBytes);
+    return;
+  }
+  const file = path.join(root, rel);
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    res.writeHead(404);
+    res.end("missing");
+    return;
+  }
+  const type = file.endsWith(".js") || file.endsWith(".mjs")
+    ? "text/javascript; charset=utf-8"
+    : file.endsWith(".json")
+      ? "application/json"
+      : file.endsWith(".css")
+        ? "text/css; charset=utf-8"
+        : "text/html; charset=utf-8";
+  res.writeHead(200, { "content-type": type });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => goalsServer.listen(0, "127.0.0.1", resolve));
+const goalsOrigin = "http://127.0.0.1:" + goalsServer.address().port;
+const { chromium } = await import("playwright");
+const goalsBrowser = await chromium.launch();
+const goalsPage = await goalsBrowser.newPage({ viewport: { width: 390, height: 844 } });
+await goalsPage.goto(goalsOrigin + "/index.html#/goals", { waitUntil: "domcontentloaded" });
+await goalsPage.locator("#goals-passphrase").waitFor({ state: "visible", timeout: 15000 });
+await goalsPage.evaluate(async () => {
+  const replan = await import("./goals-replan.mjs");
+  window.__replanCalls = 0;
+  window.BGQGoals.setReplanSchedule(function () {
+    window.__replanCalls += 1;
+    return replan.replanSchedule.apply(null, arguments);
+  });
+});
+await goalsPage.locator("#goals-passphrase").fill(TEST_PASSPHRASE);
+await goalsPage.getByRole("button", { name: "Open on this device" }).click();
+await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
+const afterUnlock = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterUnlock === 1, "unlock runs replan once, got " + afterUnlock);
+for (const tab of ["4 weeks", "10x10", "Year", "Shelf", "Week"]) {
+  await goalsPage.getByRole("tab", { name: tab, exact: true }).click();
+}
+const afterTabs = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterTabs === 1, "tab switches reuse the cached replan, got " + afterTabs);
+await goalsPage.getByRole("tab", { name: "4 weeks", exact: true }).click();
+const weekTile = goalsPage.locator("#goals-panel .goals-tile").first();
+await weekTile.waitFor({ state: "visible", timeout: 5000 });
+await weekTile.click();
+const sheet = goalsPage.locator(".goals-sheet");
+await sheet.waitFor({ state: "visible", timeout: 5000 });
+const logBtn = sheet.getByRole("button", { name: /Log a device-only play/ });
+await logBtn.click();
+await goalsPage.getByRole("button", { name: "Undo" }).waitFor({ state: "visible", timeout: 5000 });
+const afterLog = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterLog === 2, "logging a play reruns replan once, got " + afterLog);
+await goalsPage.locator(".goals-sheet").getByRole("button", { name: "Close" }).click();
+await goalsPage.locator(".goals-sheet").waitFor({ state: "hidden", timeout: 5000 });
+await goalsPage.getByRole("tab", { name: "4 weeks", exact: true }).click();
+const afterLogTab = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterLogTab === 2, "tab switch after a log still reuses the cached replan, got " + afterLogTab);
+await goalsPage.getByRole("button", { name: "Undo" }).click();
+await goalsPage.getByRole("button", { name: "Undo" }).waitFor({ state: "hidden", timeout: 5000 });
+const afterUndo = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterUndo === 3, "undo reruns replan once, got " + afterUndo);
+await goalsBrowser.close();
+goalsServer.close();
 
 if (failures.length) {
   console.error(failures.length + " failed\n" + failures.join("\n"));
