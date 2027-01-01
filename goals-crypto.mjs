@@ -46,6 +46,7 @@ export function parseEnvelope(raw) {
   var iter = Number(obj.iter);
   if (!Number.isFinite(iter) || iter < GOALS_ITERATIONS) throw new Error("weak kdf");
   if (!obj.salt || !obj.iv || !obj.ct) throw new Error("bad envelope");
+  /* Extra outer fields such as digest are ignored. */
   return {
     v: GOALS_ENVELOPE_VERSION,
     kdf: GOALS_KDF,
