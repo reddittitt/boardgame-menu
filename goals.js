@@ -31,7 +31,9 @@
     sheet: null,
     undo: null,
     monthFocus: "",
-    sheetOpen: false
+    sheetOpen: false,
+    weekOpen: null,
+    loggedGame: null
   };
 
   function el(tag, attrs, text) {
@@ -101,8 +103,8 @@
       ".goals-pace[data-pace='on pace']{background:color-mix(in srgb,var(--brand,#0b63ff) 14%,var(--card,#fff))}",
       ".goals-kicker{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#3a3a3a);font-weight:700}",
       ".goals-mini{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}",
-      ".goals-tabs{display:flex;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:3;padding:6px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--bg,#f6f7fb) 88%,transparent)}",
-      ".goals-tabs button{flex:0 0 auto;min-width:72px;min-height:44px;padding:8px 10px;border-radius:12px;font-size:.82rem;font-weight:700}",
+      ".goals-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:3;padding:6px 0;background:color-mix(in srgb,var(--bg,#f6f7fb) 88%,transparent)}",
+      ".goals-tabs button{flex:1 1 30%;min-width:0;min-height:44px;padding:8px 6px;border-radius:12px;font-size:.78rem;font-weight:700}",
       ".goals-tabs button[aria-selected=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
       ".goals-board{display:flex;flex-direction:column;gap:10px}",
       ".goals-board-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg,#f6f7fb) 70%,var(--card,#fff));border:1px solid var(--border,#e6e6ef)}",
@@ -114,7 +116,10 @@
       ".goals-week{display:flex;flex-direction:column;gap:10px}",
       ".goals-weeks{display:flex;flex-direction:column;gap:10px}",
       ".goals-week-block{border:1px solid var(--border,#e6e6ef);border-radius:16px;padding:8px;background:color-mix(in srgb,var(--bg,#f6f7fb) 55%,var(--card,#fff))}",
-      ".goals-week-block summary{display:flex;align-items:center;min-height:44px;font-weight:750;cursor:pointer}",
+      ".goals-week-block summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;cursor:pointer;list-style:none}",
+      ".goals-week-block summary::-webkit-details-marker{display:none}",
+      ".goals-week-block summary::before{content:'▸';display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;flex:0 0 44px}",
+      ".goals-week-block[open] summary::before{content:'▾'}",
       ".goals-week-scroll{display:flex;flex-direction:column;gap:10px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}",
       ".goals-tile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;padding:10px;border-radius:18px;min-height:76px}",
       ".goals-tile[data-state=done]{border-color:color-mix(in srgb,#1f8a4c 50%,var(--border,#dcdce6));background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
@@ -150,6 +155,7 @@
       ".goals-game .goals-art{width:100%;height:92px;border-radius:14px}",
       ".goals-sheet-back{position:fixed;inset:0;background:color-mix(in srgb,#000 46%,transparent);z-index:20;display:flex;align-items:flex-end;justify-content:center}",
       ".goals-sheet{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#111);border-radius:22px 22px 0 0;padding:16px 16px 28px;box-shadow:0 -12px 40px color-mix(in srgb,#000 24%,transparent)}",
+      ".goals-sheet.has-undo{padding-bottom:96px}",
       ".goals-sheet p{margin:0 0 8px;line-height:1.4}",
       ".goals-sheet h2{margin:4px 0 10px;font-size:1.12rem}",
       ".goals-sheet .goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:14px;margin:0 0 12px}",
@@ -375,6 +381,7 @@
   function closeSheet(appEl) {
     state.sheet = null;
     state.sheetOpen = false;
+    state.loggedGame = null;
     paintUnlocked(appEl);
   }
 
@@ -383,14 +390,20 @@
     if (!tile) return null;
     if (tile.key) {
       var week = core.findWeek(model.live, model.today);
-      var tiles = core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays);
+      var tiles = core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays, { original: model.payload });
       var found = tiles.find(function (row) { return row.key === tile.key; });
-      if (found) return found;
-      var ahead = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays);
+      if (found && (!state.loggedGame || (found.games || []).some(function (game) { return String(game.bggId) === String(state.loggedGame.bggId); }))) return found;
+      var ahead = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays, model.payload);
       for (var i = 0; i < ahead.length; i++) {
         found = (ahead[i].tiles || []).find(function (row) { return row.key === tile.key; });
-        if (found) return found;
+        if (found && (!state.loggedGame || (found.games || []).some(function (game) { return String(game.bggId) === String(state.loggedGame.bggId); }))) return found;
       }
+    }
+    if (state.loggedGame) {
+      return Object.assign({}, tile, {
+        state: "done",
+        games: [{ bggId: state.loggedGame.bggId, name: state.loggedGame.name }]
+      });
     }
     var game = tile.games && tile.games[0];
     if (game) {
@@ -417,7 +430,7 @@
       if (event.target === back) closeSheet(appEl);
     });
     var sheet = el("div", {
-      className: "goals-sheet" + (state.sheetOpen ? " is-open" : ""),
+      className: "goals-sheet" + (state.sheetOpen ? " is-open" : "") + (state.undo ? " has-undo" : ""),
       role: "dialog",
       "aria-modal": "true",
       "aria-labelledby": "goals-sheet-title"
@@ -480,6 +493,7 @@
     var play = core.makeLocalPlay(game, todayIso());
     state.localPlays = (state.localPlays || []).concat([play]);
     state.undo = play;
+    state.loggedGame = { bggId: game.bggId, name: game.name };
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
   }
 
@@ -494,6 +508,7 @@
     var id = state.undo.id;
     state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== id; });
     state.undo = null;
+    state.loggedGame = null;
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
   }
 
@@ -528,11 +543,11 @@
   function paintTabs(page, appEl) {
     var tabs = el("div", { className: "goals-tabs", role: "tablist", "aria-label": "Goals views" });
     [
-      ["week", "This week"],
-      ["ahead", "Next 4 weeks"],
+      ["week", "Week"],
+      ["ahead", "4 weeks"],
       ["board", "10x10"],
       ["year", "Year"],
-      ["shelf", "Collection"]
+      ["shelf", "Shelf"]
     ].forEach(function (pair) {
       var btn = el("button", {
         type: "button",
@@ -561,7 +576,7 @@
     if (week.catchUpBuffer) panel.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
     if (week.note) panel.appendChild(el("p", { className: "goals-muted" }, week.note));
     var list = el("div", { className: "goals-week" });
-    core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays).forEach(function (tile) {
+    core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays, { original: model.payload }).forEach(function (tile) {
       list.appendChild(tileButton(tile, model, appEl));
     });
     panel.appendChild(list);
@@ -578,13 +593,13 @@
     var game = core.catalogGameById(model.payload, rawGame.bggId) || rawGame;
     btn.appendChild(artNode(game));
     var copy = el("div", { className: "goals-tile-copy" });
-    copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : (tile.open || tile.skipReason || tile.name)));
-    var range = tile.endDate && tile.endDate !== tile.date ? tile.date + " to " + tile.endDate : tile.date;
-    copy.appendChild(el("div", { className: "goals-muted" }, [tile.day, range, tile.name].filter(Boolean).join(" · ")));
-    copy.appendChild(el("span", { className: "goals-chip", "data-state": tile.state }, stateLabel(tile.state)));
+    var emptyLabel = tile.skipped ? tile.name : (tile.open || "Free pick");
+    copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : emptyLabel));
+    copy.appendChild(el("div", { className: "goals-muted" }, [tile.day, tile.date, tile.name].filter(Boolean).join(" · ")));
+    copy.appendChild(el("span", { className: "goals-chip", "data-state": tile.state === "free" ? "free" : tile.state }, tile.state === "free" ? "Free pick" : stateLabel(tile.state)));
     if (tile.badge) copy.appendChild(el("span", { className: "goals-badge" }, tile.badge));
     if (tile.flexible) copy.appendChild(el("span", { className: "goals-badge" }, "flexible"));
-    if (tile.hold) copy.appendChild(el("span", { className: "goals-badge" }, "hold"));
+    if (tile.skipped) copy.appendChild(el("span", { className: "goals-badge" }, "hold"));
     if (tile.movedFrom) copy.appendChild(el("span", { className: "goals-badge" }, "moved from " + tile.movedFrom));
     if (tile.offPlan) copy.appendChild(el("span", { className: "goals-badge" }, "Played off-plan"));
     if (tile.skipReason) copy.appendChild(el("p", { className: "goals-muted" }, tile.skipReason));
@@ -597,15 +612,27 @@
 
   function paintAhead(panel, model, appEl) {
     panel.appendChild(el("h2", null, "Next 4 weeks"));
-    var weeks = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays);
+    var weeks = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays, model.payload);
     if (!weeks.length) {
       panel.appendChild(el("p", { className: "goals-muted" }, "No planned weeks from today."));
       return;
     }
+    if (!state.weekOpen) {
+      state.weekOpen = {};
+      var firstBusy = weeks.findIndex(function (week) { return (week.tiles || []).length > 0; });
+      weeks.forEach(function (week, idx) {
+        var open = idx === 0 || idx === 1;
+        if (firstBusy > 0) open = idx === firstBusy || idx === firstBusy + 1;
+        state.weekOpen[week.start] = open;
+      });
+    }
     var wrap = el("div", { className: "goals-weeks" });
     weeks.forEach(function (week) {
       var block = el("details", { className: "goals-week-block" });
-      if (week.current) block.open = true;
+      block.open = !!state.weekOpen[week.start];
+      block.addEventListener("toggle", function () {
+        state.weekOpen[week.start] = block.open;
+      });
       var label = (week.current ? "This week · " : "") + week.start + " to " + week.end;
       block.appendChild(el("summary", null, label));
       if (week.catchUpBuffer) block.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
@@ -931,6 +958,8 @@
     state.undo = null;
     state.sheet = null;
     state.sheetOpen = false;
+    state.loggedGame = null;
+    state.weekOpen = null;
     state.unlocked = false;
     state.paired = false;
     Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).catch(function () {}).then(function () {
@@ -943,6 +972,7 @@
     state.sheet = null;
     state.sheetOpen = false;
     state.undo = null;
+    state.loggedGame = null;
     clearSheet();
   }
 

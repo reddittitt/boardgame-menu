@@ -170,6 +170,8 @@ assert(goalsJs.includes("flexible"), "flexible flag is rendered");
 assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
 assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
 assert(goalsJs.includes("fourWeekPlan") && goalsJs.includes("Next 4 weeks"), "four week view");
+assert(goalsJs.includes("Free pick") && goalsJs.includes("weekOpen"), "free slots and week open state");
+assert(goalsJs.includes("has-undo"), "undo bar leaves room for the sheet close button");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
 assert(goalsJs.includes("Remove") && goalsJs.includes("removeLocalPlay"), "local plays can be removed from the detail sheet");
 assert(goalsJs.includes("hashchange") && goalsJs.includes("leaveGoals"), "leaving the goals route clears the sheet");
@@ -312,17 +314,37 @@ const otherDay = mergePlayDocs(fixturePlays, [{ id: "local-other", date: "2027-0
 assert(playCountsQty(payload, otherDay, 900002) === 2, "local play on another date still counts");
 assert(localPlaysForGame(payload, [{ id: "local-group", date: "2027-01-05", bggId: 900003 }], { bggId: 900002 }).length === 1, "local play lookup uses grouped ids");
 
-const ahead = fourWeekPlan(payload, fixturePlays, "2027-01-08", []);
+const ahead = fourWeekPlan(payload, fixturePlays, "2027-01-08", [], payload);
 assert(ahead.length === 4, "four week plan returns 4 weeks, got " + ahead.length);
 assert(ahead[0].start === "2027-01-04" && ahead[0].current === true, "four week plan starts at the current week");
 assert(ahead[1].start === "2027-01-11" && ahead[2].start === "2027-01-18", "four week plan keeps the next fixture weeks");
 const tripDays = ahead[1].tiles.filter(function (tile) { return tile.kind === "trip-day"; });
 assert(tripDays.length === 2 && tripDays[0].date === "2027-01-14" && tripDays[1].date === "2027-01-15", "trip days are separate rows");
+assert(tripDays.every(function (tile) { return !tile.endDate || tile.endDate === tile.date; }), "trip-day rows use a single date");
 assert(ahead[1].tiles.some(function (tile) { return tile.skipped && tile.skipReason; }), "holds and skipped sessions stay visible");
+assert(ahead[1].tiles.filter(function (tile) { return tile.state === "free"; }).every(function (tile) { return !tile.hold; }), "ordinary free slots are not holds");
 assert(ahead[1].note.indexOf("Fixture trip") === 0, "trip week keeps its note");
 const aheadLive = replanSchedule(payload, fixturePlays, { today: "2027-01-08" });
-const aheadShifted = fourWeekPlan(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: aheadLive.weeks }) }), fixturePlays, "2027-01-08", aheadLive.offPlanPlays);
+const aheadShifted = fourWeekPlan(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: aheadLive.weeks }) }), fixturePlays, "2027-01-08", aheadLive.offPlanPlays, payload);
 assert(aheadShifted.length === 4 && aheadShifted[0].tiles.length > 0, "four week plan reads the live replan output");
+
+const earlyTripPlays = { plays: [{ id: "trip-early", date: "2027-01-08", quantity: 1, bggId: 900018, name: "Fixture Ten Eight", codyPlayed: true }] };
+const earlyTrip = replanSchedule(payload, earlyTripPlays, { today: "2027-01-12" });
+const earlyTripLive = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: earlyTrip.weeks }) });
+const earlyTripWeek = earlyTripLive.plan.weeks.find(function (week) { return week.week === 3; });
+const earlyTripSlot = earlyTripWeek.slots.find(function (slot) { return slot.slot === "mountainTrip"; });
+assert(!(earlyTripSlot.games || []).some(function (game) { return game.bggId === 900018; }), "early trip play leaves slot.games");
+assert((earlyTripSlot.days || []).some(function (day) { return (day.games || []).some(function (game) { return game.bggId === 900018; }); }), "replan leaves slot.days stale");
+const earlyTripPlan = fourWeekPlan(earlyTripLive, earlyTripPlays, "2027-01-12", earlyTrip.offPlanPlays, payload);
+const earlyTripTiles = earlyTripPlan.find(function (week) { return week.week === 3; }).tiles;
+assert(!earlyTripTiles.some(function (tile) { return tile.kind === "trip-day" && (tile.games || []).some(function (game) { return game.bggId === 900018; }); }), "trip-day rows drop a game replan removed");
+const earlyThisWeek = weekTiles(earlyTripLive, earlyTripPlays, earlyTripWeek, "2027-01-12", earlyTrip.offPlanPlays, { original: payload });
+assert(!earlyThisWeek.some(function (tile) { return (tile.games || []).some(function (game) { return game.bggId === 900018; }); }), "This week trip tile drops a game replan removed");
+const addedTripGames = earlyTripTiles.filter(function (tile) { return tile.kind === "trip-any" || tile.kind === "trip-day"; }).flatMap(function (tile) { return tile.games || []; });
+assert(addedTripGames.some(function (game) { return game.bggId !== 900018 && game.bggId !== 900019; }) || (earlyTripSlot.games || []).length === 0, "a game replan adds shows on the trip");
+if ((earlyTripSlot.games || []).length) {
+  assert(earlyTripTiles.some(function (tile) { return tile.kind === "trip-any" && (tile.games || []).some(function (game) { return game.bggId === earlyTripSlot.games[0].bggId; }); }), "backfilled trip game appears as anytime");
+}
 const idA = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
 const idB = makeLocalPlay({ bggId: 900001, name: "Fixture Alpha Market" }, "2027-01-08");
 assert(idA.id !== idB.id, "local play ids stay unique in the same millisecond");
