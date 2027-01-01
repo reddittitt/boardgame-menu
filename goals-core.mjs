@@ -166,7 +166,41 @@ export function activeTenByTen(payload, swaps) {
       role: "main"
     };
   });
+  rows.forEach(function (row) {
+    var sourceList = row.swappedFrom ? reserves : main;
+    var source = sourceList.find(function (item) { return asId(item.bggId) === row.bggId; });
+    if (source && Array.isArray(source.tenByTenBggIds)) {
+      row.tenByTenBggIds = source.tenByTenBggIds.map(asId);
+    }
+  });
   return { rows: rows, reserves: reserves, usedReserves: usedReserves };
+}
+
+export function memberGameId(bggId, index) {
+  // Resolve the actual member (including its expansions) without combining the play-once group.
+  var id = asId(bggId);
+  if (!id || !index) return 0;
+  if (id === MOONRAKERS_FROM) id = MOONRAKERS_TO;
+  var alias = index.aliases[String(id)] != null ? index.aliases[String(id)] : index.aliases[id];
+  if (alias) id = asId(alias) || id;
+  var expansion = index.expansions[String(id)] != null ? index.expansions[String(id)] : index.expansions[id];
+  if (expansion) id = asId(expansion) || id;
+  if (id === MOONRAKERS_FROM) id = MOONRAKERS_TO;
+  return id;
+}
+
+export function tenByTenAccepts(game, bggId, index) {
+  return !game || !Array.isArray(game.tenByTenBggIds) ||
+    game.tenByTenBggIds.map(asId).indexOf(memberGameId(bggId, index)) !== -1;
+}
+
+export function restrictedTenByTen(payload, bggId, swaps) {
+  var index = buildIdIndex(payload);
+  var primary = canonicalGameId(bggId, index) || asId(bggId);
+  return activeTenByTen(payload, swaps).rows.find(function (row) {
+    return Array.isArray(row.tenByTenBggIds) &&
+      (canonicalGameId(row.bggId, index) || asId(row.bggId)) === primary;
+  }) || null;
 }
 
 export function tenByTenProgress(payload, playsDoc, swaps) {
@@ -175,7 +209,13 @@ export function tenByTenProgress(payload, playsDoc, swaps) {
   var rows = active.rows.map(function (game) {
     var primary = canonicalGameId(game.bggId, counts.index) || asId(game.bggId);
     var n = counts.qty[primary] || 0;
-    if (!n && Array.isArray(game.bggIds)) {
+    if (Array.isArray(game.tenByTenBggIds)) {
+      n = 0;
+      counts.plays.forEach(function (play) {
+        if (canonicalGameId(play.bggId, counts.index) === primary &&
+            tenByTenAccepts(game, play.bggId, counts.index)) n += play.quantity;
+      });
+    } else if (!n && Array.isArray(game.bggIds)) {
       game.bggIds.forEach(function (id) {
         var mapped = canonicalGameId(id, counts.index) || asId(id);
         if (mapped !== primary) n += counts.qty[mapped] || 0;
@@ -415,7 +455,7 @@ function firstPlayDates(payload, playsDoc) {
   return { counts: counts, first: first };
 }
 
-function assignSessions(sessions, plays, index) {
+function assignSessions(sessions, plays, index, payload, swaps) {
   var rows = [];
   sessions.forEach(function (row) {
     var id = canonicalGameId(row.game.bggId, index) || asId(row.game.bggId);
@@ -433,11 +473,23 @@ function assignSessions(sessions, plays, index) {
     var id = canonicalGameId(play.bggId, index) || asId(play.bggId);
     if (!id) return;
     var qty = play.quantity || 1;
-    for (var i = 0; i < qty; i++) units.push({ id: id, date: play.date });
+    for (var i = 0; i < qty; i++) units.push({ id: id, date: play.date, rawId: play.bggId });
   });
   units.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  var restricted = payload ? activeTenByTen(payload, swaps).rows.filter(function (row) {
+    return Array.isArray(row.tenByTenBggIds);
+  }) : [];
   units.forEach(function (play) {
-    var open = rows.filter(function (row) { return row.id === play.id && !row.satisfied; });
+    var open = rows.filter(function (row) {
+      if (row.id !== play.id || row.satisfied) return false;
+      if (row.game.tenByTen === true || String(row.game.purpose || "").indexOf("10x10") === 0) {
+        var tenRow = restricted.find(function (item) {
+          return (canonicalGameId(item.bggId, index) || asId(item.bggId)) === row.id;
+        });
+        if (tenRow && !tenByTenAccepts(tenRow, play.rawId, index)) return false;
+      }
+      return true;
+    });
     var same = open.filter(function (row) { return row.date === play.date; });
     var earlier = open.filter(function (row) { return row.date < play.date; }).sort(function (a, b) {
       return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
@@ -484,9 +536,13 @@ function periodCard(live, playsDoc, swaps, today, start, end, original, label, b
     if (info.first[id] >= start && info.first[id] <= end) playedNew += 1;
   });
   var actualTen = 0;
+  var activeTen = activeTenByTen(live, swaps).rows;
   plays.forEach(function (play) {
     var id = canonicalGameId(play.bggId, info.counts.index) || asId(play.bggId);
-    if (tenIds[id]) actualTen += play.quantity;
+    var tenRow = activeTen.find(function (row) {
+      return (canonicalGameId(row.bggId, info.counts.index) || asId(row.bggId)) === id;
+    });
+    if (tenIds[id] && tenByTenAccepts(tenRow, play.bggId, info.counts.index)) actualTen += play.quantity;
   });
   var remaining = remainingFromAssignment(assigned, start, end, today).map(function (row) {
     return {
@@ -542,7 +598,7 @@ export function paceTracker(live, playsDoc, swaps, today, original) {
   var baseline = original || live;
   var baselineSessions = plannedSessions(baseline, playsDoc, baseline);
   var liveSessions = plannedSessions(live, playsDoc, baseline);
-  var assigned = assignSessions(liveSessions, qualifyingPlays(playsDoc), buildIdIndex(live));
+  var assigned = assignSessions(liveSessions, qualifyingPlays(playsDoc), buildIdIndex(live), live, swaps);
   var weekStart = mondayOf(date);
   var weekEnd = addDays(weekStart, 6);
   var monthStart = date.slice(0, 7) + "-01";
@@ -752,12 +808,14 @@ export function buildGoalsPayload(collection, tenByTen, plan, extras) {
       var match = cleaned.find(function (row) {
         return row.bggId === id || (row.bggIds || []).indexOf(id) !== -1;
       });
-      return {
+      var packed = {
         bggId: id,
         name: String(game.name || (match && match.name) || ""),
         bggIds: match ? match.bggIds : [id],
         target: TEN_TARGET
       };
+      if (Array.isArray(game.tenByTenBggIds)) packed.tenByTenBggIds = game.tenByTenBggIds.map(asId);
+      return packed;
     });
   }
   var expansions = extras.expansions && typeof extras.expansions === "object" ? extras.expansions : {};
@@ -789,7 +847,8 @@ export function expansionMapFromThings(things, games) {
   var owned = {};
   (Array.isArray(games) ? games : []).forEach(function (game) {
     var ids = Array.isArray(game.bggIds) && game.bggIds.length ? game.bggIds : [game.bggId];
-    ids.forEach(function (id) { owned[asId(id)] = asId(game.bggId); });
+    // Keep the member that owns the expansion; canonicalGameId still maps it to the group.
+    ids.forEach(function (id) { owned[asId(id)] = asId(id); });
     owned[asId(game.bggId)] = asId(game.bggId);
   });
   Object.keys(owned).forEach(function (id) {
@@ -803,10 +862,17 @@ export function expansionMapFromThings(things, games) {
   return map;
 }
 
-function playMatchKey(play, index) {
+function playMatchKey(play, index, payload) {
   var id = index ? (canonicalGameId(play && play.bggId, index) || asId(play && play.bggId)) : asId(play && play.bggId);
   var date = isoDate(play && play.date);
   if (!id || !date) return "";
+  if (payload) {
+    var restricted = activeTenByTen(payload, {}).rows.find(function (row) {
+      return Array.isArray(row.tenByTenBggIds) &&
+        (canonicalGameId(row.bggId, index) || asId(row.bggId)) === id;
+    });
+    if (restricted) return id + "|" + date + "|" + (tenByTenAccepts(restricted, play.bggId, index) ? "10" : "once");
+  }
   return id + "|" + date;
 }
 
@@ -823,7 +889,7 @@ export function mergePlayDocs(synced, localPlays, payload) {
   var pool = {};
   qualifyingPlays({ plays: rows }).forEach(function (play) {
     if (play.source === "device") return;
-    var key = playMatchKey(play, index);
+    var key = playMatchKey(play, index, payload);
     if (!key) return;
     pool[key] = (pool[key] || 0) + play.quantity;
   });
@@ -839,7 +905,7 @@ export function mergePlayDocs(synced, localPlays, payload) {
       codyPlayed: true,
       source: "device"
     };
-    var key = playMatchKey(local, index);
+    var key = playMatchKey(local, index, payload);
     var available = key ? (pool[key] || 0) : 0;
     if (available > 0) {
       var used = Math.min(available, local.quantity);
@@ -1059,7 +1125,15 @@ function slotGames(slot, originalSlot) {
 function tileFromSlot(payload, playsDoc, week, view, games, idx, extra) {
   extra = extra || {};
   var playedFlags = games.map(function (game) {
-    return playedThisWeek(payload, playsDoc, week, game);
+    var restricted = (game.tenByTen === true || String(game.purpose || "").indexOf("10x10") === 0)
+      ? restrictedTenByTen(payload, game.bggId, {}) : null;
+    if (!restricted || !week) return playedThisWeek(payload, playsDoc, week, game);
+    var index = buildIdIndex(payload);
+    return qualifyingPlays(playsDoc).some(function (play) {
+      return play.date >= week.start && play.date <= week.end &&
+        canonicalGameId(play.bggId, index) === (canonicalGameId(game.bggId, index) || asId(game.bggId)) &&
+        tenByTenAccepts(restricted, play.bggId, index);
+    });
   });
   var state = "planned";
   if (view.skipped) state = "skipped";
@@ -1269,7 +1343,11 @@ export function monthStrip(payload, today) {
 function tenIdSet(payload, swaps) {
   var ids = {};
   var board = tenByTenProgress(payload, { plays: [] }, swaps);
-  board.rows.forEach(function (row) { ids[asId(row.bggId)] = true; });
+  var index = buildIdIndex(payload);
+  board.rows.forEach(function (row) {
+    var id = canonicalGameId(row.bggId, index) || asId(row.bggId);
+    if (id) ids[id] = true;
+  });
   return ids;
 }
 

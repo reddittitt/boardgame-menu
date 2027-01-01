@@ -1463,8 +1463,8 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
 }
 
 const previousVersion = ["2026", "11", "21", "214"].join(".");
-const currentVersion = ["2026", "11", "21", "234"].join(".");
-const currentEscaped = ["2026", "11", "21", "234"].join("\\.");
+const currentVersion = ["2026", "11", "21", "235"].join(".");
+const currentEscaped = ["2026", "11", "21", "235"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",
