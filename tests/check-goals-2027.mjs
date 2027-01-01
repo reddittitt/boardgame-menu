@@ -253,7 +253,7 @@ const towersTen = tenByTenProgress(restrictPayload, towersPlay, {}).rows.find(fu
 const tagTen = tenByTenProgress(restrictPayload, tagPlay, {}).rows.find(function (row) { return row.bggId === 900060; });
 assert(fellowshipTen && fellowshipTen.plays === 0, "a Fellowship-like play does not advance the Two Towers-like 10x10");
 assert(towersTen && towersTen.plays === 1, "a Two Towers-like play advances its 10x10");
-assert(tagTen && tagTen.plays === 1, "a Tag Team expansion play advances the grouped 10x10");
+assert(tagTen && tagTen.plays === 1, "a listed group member play advances the grouped 10x10");
 assert(collectionProgress(restrictPayload, fellowshipPlay).counts.once[900050] === true, "a Fellowship-like play still counts for play-once");
 const fallbackTen = JSON.parse(JSON.stringify(tenByTen));
 fallbackTen.main.push({ bggId: 900002, name: "Fixture Grouped Pair", target: 10 });
