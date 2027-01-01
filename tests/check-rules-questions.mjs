@@ -1,15 +1,24 @@
 #!/usr/bin/env node
 /* Phone-width check for Rules questions, Go Deeper, and count-specific play time.
-   VERSION 2026.11.21.233 */
+   VERSION 2026.11.21.234 */
 import { chromium } from "playwright";
 import http from "http";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const shots = process.env.SHOT_DIR || "/opt/cursor/artifacts";
-fs.mkdirSync(shots, { recursive: true });
+function shotDir() {
+  const preferred = process.env.SHOT_DIR || "/opt/cursor/artifacts";
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch (err) {
+    return fs.mkdtempSync(path.join(os.tmpdir(), "rules-questions-"));
+  }
+}
+const shots = shotDir();
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
@@ -97,7 +106,7 @@ check("container go deeper present", (await page.locator("#go-deeper").count()) 
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 check("worker ignores other origins", /url\.origin !== self\.location\.origin\) return;/.test(sw));
-check("cache version bumped", /var VERSION = "2026\.11\.21\.233"/.test(sw));
+check("cache version bumped", /var VERSION = "2026\.11\.21\.234"/.test(sw));
 
 await browser.close();
 server.close();
