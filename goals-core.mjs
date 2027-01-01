@@ -241,19 +241,25 @@ export function normalizeSlot(slot, catalog) {
   if (!length && src.plannedMinutes) length = String(src.plannedMinutes) + " min";
   var day = src.day || meta.day || weekdayName(src.date) || "";
   var conflict = src.conflictNote || src.conflict || meta.conflictNote || meta.conflict || "";
+  var dateNote = src.dateNote || meta.dateNote || "";
   return {
     id: src.slot || "",
     name: src.name || src.label || meta.name || meta.label || src.slot || "Session",
     day: day,
     date: src.date || "",
     start: src.start || src.date || "",
-    end: src.end || "",
+    end: src.endDate || src.end || "",
+    endDate: src.endDate || src.end || "",
+    days: Array.isArray(src.days) ? src.days : [],
     players: src.players || src.playerCount || meta.players || meta.playerCount || "",
     length: length,
     flexible: src.flexible === true || meta.flexible === true,
     conflictNote: conflict ? String(conflict) : "",
+    dateNote: dateNote ? String(dateNote) : "",
     dateStatus: src.dateStatus || meta.dates || "",
     open: src.open || "",
+    skipped: src.skipped === true,
+    skipReason: src.skipReason || "",
     games: Array.isArray(src.games) ? src.games : []
   };
 }
@@ -454,15 +460,19 @@ export function normalizePlan(plan) {
           day: view.day,
           date: view.date,
           start: slot.start || "",
-          end: slot.end || "",
+          end: view.endDate || slot.end || "",
+          endDate: view.endDate || "",
+          days: view.days,
           players: view.players,
           length: view.length,
           plannedMinutes: slot.plannedMinutes || null,
-          maxMinutes: slot.maxMinutes || null,
           flexible: view.flexible,
           conflictNote: view.conflictNote,
+          dateNote: view.dateNote,
           dateStatus: view.dateStatus,
           open: view.open,
+          skipped: view.skipped,
+          skipReason: view.skipReason,
           games: view.games
         };
       })

@@ -214,7 +214,9 @@
   function slotMetaLine(view) {
     var bits = [];
     if (view.day) bits.push(view.day);
-    if (view.date) bits.push(view.date);
+    if (view.date && (view.endDate || view.end) && (view.endDate || view.end) !== view.date) {
+      bits.push(view.date + " to " + (view.endDate || view.end));
+    } else if (view.date) bits.push(view.date);
     else if (view.start && view.end) bits.push(view.start + " to " + view.end);
     else if (view.start) bits.push(view.start);
     if (view.players) bits.push(/^\d+$/.test(String(view.players)) ? view.players + " players" : String(view.players));
@@ -229,6 +231,8 @@
     if (meta) parent.appendChild(el("p", { className: "goals-muted" }, meta));
     if (view.flexible) parent.appendChild(el("p", { className: "goals-muted" }, "Flexible slot"));
     if (view.conflictNote) parent.appendChild(el("p", { className: "goals-status" }, view.conflictNote));
+    if (view.dateNote) parent.appendChild(el("p", { className: "goals-status" }, view.dateNote));
+    if (view.skipped) parent.appendChild(el("p", { className: "goals-muted" }, view.skipReason || "Skipped"));
     if (!view.date && view.dateStatus) parent.appendChild(el("p", { className: "goals-muted" }, view.dateStatus));
     else if (view.dateStatus && /TBD/i.test(view.dateStatus)) parent.appendChild(el("p", { className: "goals-muted" }, view.dateStatus));
       if (view.open) parent.appendChild(el("p", { className: "goals-muted" }, view.open));
@@ -244,6 +248,18 @@
       list.appendChild(item);
     });
     parent.appendChild(list);
+    (view.days || []).forEach(function (day) {
+      var dayBlock = el("div");
+      dayBlock.appendChild(el("p", { className: "goals-muted" }, (day.date || ("Day " + day.day))));
+      var dayList = el("ul", { className: "goals-list" });
+      (day.games || []).forEach(function (game) {
+        var item = el("li", null, game.name);
+        appendTags(item, game);
+        dayList.appendChild(item);
+      });
+      dayBlock.appendChild(dayList);
+      parent.appendChild(dayBlock);
+    });
   }
 
   function paintUnlocked(appEl) {

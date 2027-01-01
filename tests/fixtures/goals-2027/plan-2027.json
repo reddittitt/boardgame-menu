@@ -1,47 +1,42 @@
 {
   "generated": "fixture",
   "slots": {
-    "slotA": {
-      "label": "Fixture Wednesday Pair",
-      "day": "Wednesday",
+    "tuesday": {
+      "label": "Fixture Tuesday table",
+      "players": "2-4",
+      "window": "60-70 minutes of play"
+    },
+    "wednesdayCouples": {
+      "label": "Fixture Wednesday pair",
       "players": "2",
-      "window": "usually up to 60 min, occasionally up to 90",
-      "flexible": false,
-      "maxMinutes": 60,
-      "extendedMaxMinutes": 90,
-      "extendedOnceAMonth": true
+      "window": "usually up to 60 minutes; at most once a month, about 90 minutes"
     },
-    "slotB": {
-      "label": "Fixture Thursday Family",
-      "day": "Thursday",
+    "weeknight": {
+      "label": "Fixture Thursday family",
       "players": "3",
-      "window": "60-90 min",
-      "flexible": false,
-      "maxMinutes": 90
+      "window": "about 1 hour"
     },
-    "slotC": {
-      "label": "Fixture Friday Open",
-      "day": "Friday",
+    "fridayMora": {
+      "label": "Fixture Friday flexible",
       "players": "3-5",
-      "window": "about 2 hours",
-      "flexible": true,
-      "maxMinutes": 120
+      "window": "about 2 hours of play"
     },
-    "slotD": {
-      "label": "Fixture Weekend Trip",
-      "day": "Thursday",
+    "saturdayMorning": {
+      "label": "Fixture Saturday morning",
+      "players": "2",
+      "window": "a few hours"
+    },
+    "gameDay": {
+      "label": "Fixture monthly table",
+      "players": "4 or more",
+      "window": "3-9 PM"
+    },
+    "mountainTrip": {
+      "label": "Fixture trip",
       "players": "4-6",
       "window": "4 days",
-      "flexible": false,
-      "maxMinutes": 240
-    },
-    "slotE": {
-      "label": "Fixture Monthly Table",
-      "day": "Saturday",
-      "players": "4+",
-      "window": "3-9 PM",
-      "flexible": false,
-      "maxMinutes": 180
+      "dates": "2027-01-14 through 2027-01-17",
+      "days": 4
     }
   },
   "checkpoints": {
@@ -80,63 +75,51 @@
       "catchUpBuffer": false,
       "slots": [
         {
-          "slot": "slotA",
-          "name": "Fixture Wednesday Pair",
-          "day": "Wednesday",
+          "slot": "tuesday",
+          "label": "Fixture Tuesday table",
+          "date": "2027-01-05",
+          "plannedMinutes": 70,
+          "games": [
+            { "bggId": 900015, "name": "Fixture Ten Five", "purpose": "10x10 + first play", "minutes": 70, "sizeLengthClass": "medium-short", "players": "1-4", "tenByTen": true }
+          ]
+        },
+        {
+          "slot": "wednesdayCouples",
+          "label": "Fixture Wednesday pair",
           "date": "2027-01-06",
-          "players": "2",
-          "length": "usually up to 60 min, occasionally up to 90",
-          "flexible": false,
+          "plannedMinutes": 45,
           "games": [
-            {
-              "bggId": 900016,
-              "name": "Fixture Ten Six",
-              "sizeLengthClass": "medium-short",
-              "players": "2",
-              "minutes": 45
-            }
-          ],
-          "maxMinutes": 60,
-          "extendedMaxMinutes": 90,
-          "extendedOnceAMonth": true
+            { "bggId": 900016, "name": "Fixture Ten Six", "purpose": "10x10 + first play", "minutes": 30, "sizeLengthClass": "medium-short", "players": "2-2", "tenByTen": true }
+          ]
         },
         {
-          "slot": "slotB",
-          "name": "Fixture Thursday Family",
-          "day": "Thursday",
+          "slot": "weeknight",
+          "label": "Fixture Thursday family",
           "date": "2027-01-07",
-          "players": "3",
-          "length": "60-90 min",
+          "plannedMinutes": 45,
           "games": [
-            {
-              "bggId": 900001,
-              "name": "Fixture Alpha Market",
-              "sizeLengthClass": "light-short",
-              "players": "3",
-              "minutes": 45
-            }
-          ],
-          "maxMinutes": 90
+            { "bggId": 900001, "name": "Fixture Alpha Market", "purpose": "first play", "minutes": 30, "sizeLengthClass": "light-short", "players": "3-4" }
+          ]
         },
         {
-          "slot": "slotC",
-          "name": "Fixture Friday Open",
-          "day": "Friday",
+          "slot": "fridayMora",
+          "label": "Fixture Friday flexible",
           "date": "2027-01-08",
-          "players": "3-5",
-          "length": "about 2 hours",
+          "plannedMinutes": 65,
           "flexible": true,
           "games": [
-            {
-              "bggId": 900015,
-              "name": "Fixture Ten Five",
-              "sizeLengthClass": "medium-long",
-              "heavyOrLong": true,
-              "players": "3-5",
-              "minutes": 45
-            }
+            { "bggId": 900004, "name": "Fixture Base Harbor", "purpose": "first play", "minutes": 90, "sizeLengthClass": "medium-long", "players": "1-5", "heavyOrLong": true }
+          ]
+        },
+        {
+          "slot": "saturdayMorning",
+          "label": "Fixture Saturday morning",
+          "date": "2027-01-09",
+          "plannedMinutes": 30,
+          "games": [
+            { "bggId": 900017, "name": "Fixture Ten Seven", "purpose": "10x10 + first play", "minutes": 15, "sizeLengthClass": "medium-short", "players": "2-2", "tenByTen": true }
           ],
-          "maxMinutes": 120
+          "dateStatus": "assumed"
         }
       ]
     },
@@ -147,26 +130,71 @@
       "catchUpBuffer": false,
       "slots": [
         {
-          "slot": "slotD",
-          "name": "Fixture Weekend Trip",
-          "day": "Thursday",
-          "date": "2027-01-14",
-          "start": "2027-01-14",
-          "end": "2027-01-17",
-          "players": "4-6",
-          "length": "4 days",
+          "slot": "tuesday",
+          "label": "Fixture Tuesday table",
+          "date": "2027-01-12",
+          "plannedMinutes": 60,
           "games": [
+            { "bggId": 900013, "name": "Fixture Ten Three", "purpose": "10x10 + first play", "minutes": 60, "sizeLengthClass": "medium-short", "players": "2-4", "tenByTen": true }
+          ]
+        },
+        {
+          "slot": "wednesdayCouples",
+          "label": "Fixture Wednesday pair",
+          "date": "2027-01-13",
+          "plannedMinutes": 40,
+          "games": [
+            { "bggId": 900002, "name": "Fixture Grouped Pair", "purpose": "first play", "minutes": 40, "sizeLengthClass": "medium-short", "players": "2-2" }
+          ]
+        },
+        {
+          "slot": "weeknight",
+          "label": "Fixture Thursday family",
+          "date": "2027-01-14",
+          "plannedMinutes": 0,
+          "games": [],
+          "skipped": true,
+          "skipReason": "Fixture trip starts Thursday Jan 14."
+        },
+        {
+          "slot": "mountainTrip",
+          "label": "Fixture trip",
+          "date": "2027-01-14",
+          "plannedMinutes": 120,
+          "games": [
+            { "bggId": 900018, "name": "Fixture Ten Eight", "purpose": "first play", "minutes": 45, "sizeLengthClass": "medium-short", "players": "1-5" }
+          ],
+          "dateStatus": "confirmed",
+          "days": [
             {
-              "bggId": 900002,
-              "name": "Fixture Grouped Pair",
-              "sizeLengthClass": "medium-short",
-              "players": "4-6",
-              "minutes": 45
+              "day": 1,
+              "date": "2027-01-14",
+              "games": [
+                { "bggId": 900018, "name": "Fixture Ten Eight", "purpose": "first play", "minutes": 45, "sizeLengthClass": "medium-short", "players": "1-5" }
+              ]
+            },
+            {
+              "day": 2,
+              "date": "2027-01-15",
+              "games": [
+                { "bggId": 900019, "name": "Fixture Ten Nine", "purpose": "first play", "minutes": 20, "sizeLengthClass": "light-short", "players": "2-6" }
+              ]
             }
           ],
-          "maxMinutes": 240
+          "endDate": "2027-01-17"
+        },
+        {
+          "slot": "fridayMora",
+          "label": "Fixture Friday flexible",
+          "date": "2027-01-15",
+          "plannedMinutes": 0,
+          "games": [],
+          "flexible": true,
+          "skipped": true,
+          "skipReason": "Fixture trip Jan 14-17."
         }
-      ]
+      ],
+      "note": "Fixture trip Thursday Jan 14 through Sunday Jan 17."
     },
     {
       "week": 4,
@@ -175,23 +203,23 @@
       "catchUpBuffer": false,
       "slots": [
         {
-          "slot": "slotE",
-          "name": "Fixture Monthly Table",
-          "day": "Saturday",
+          "slot": "gameDay",
+          "label": "Fixture monthly table",
           "date": "2027-01-23",
-          "players": "4+",
-          "length": "3-9 PM",
+          "plannedMinutes": 180,
           "games": [
-            {
-              "bggId": 900004,
-              "name": "Fixture Base Harbor",
-              "sizeLengthClass": "medium-long",
-              "heavyOrLong": true,
-              "players": "4+",
-              "minutes": 45
-            }
+            { "bggId": 438924, "name": "Fixture Alias Target", "purpose": "first play", "minutes": 120, "sizeLengthClass": "heavy-long", "players": "1-4", "heavyOrLong": true }
+          ]
+        },
+        {
+          "slot": "weeknight",
+          "label": "Fixture Thursday family",
+          "date": "2027-01-21",
+          "plannedMinutes": 45,
+          "games": [
+            { "bggId": 900011, "name": "Fixture Ten One", "purpose": "first play", "minutes": 20, "sizeLengthClass": "light-short", "players": "1-4" }
           ],
-          "maxMinutes": 180
+          "dateNote": "Fixture holiday note. Move this family night if needed."
         }
       ]
     },
@@ -202,16 +230,12 @@
       "catchUpBuffer": true,
       "slots": [
         {
-          "slot": "slotB",
-          "name": "Fixture Thursday Family",
-          "day": "Thursday",
+          "slot": "weeknight",
+          "label": "Fixture Thursday family",
           "date": "2027-03-25",
-          "players": "3",
-          "length": "60-90 min",
-          "open": "catch-up / free choice",
-          "conflictNote": "Optional fixture conflict note",
+          "plannedMinutes": 0,
           "games": [],
-          "maxMinutes": 90
+          "open": "catch-up / free choice"
         }
       ]
     }

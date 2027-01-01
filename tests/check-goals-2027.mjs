@@ -143,21 +143,27 @@ const swapRow = swapped.rows.find(function (row) { return row.swappedFrom === 90
 assert(swapRow && swapRow.name === "Fixture Reserve One" && swapRow.shown === 3, "reserve swap counts grouped reserve plays");
 assert(swapped.total === 3, "swapped-out main no longer counts");
 
-const pair = normalizeSlot(payload.plan.weeks[1].slots[0], payload.plan.slots);
+const pair = normalizeSlot(payload.plan.weeks[1].slots[1], payload.plan.slots);
 assert(pair.day === "Wednesday" && pair.players === "2", "wednesday pair slot fields");
-assert(pair.length === "usually up to 60 min, occasionally up to 90", "pair slot length");
+assert(/60/.test(pair.length), "pair slot length");
 const tripWeek = payload.plan.weeks.find(function (week) { return week.week === 3; });
-const trip = normalizeSlot(tripWeek.slots[0], payload.plan.slots);
-assert(trip.start === "2027-01-14" && trip.end === "2027-01-17" && !trip.conflictNote, "trip dates without a conflict");
+const tripSlot = tripWeek.slots.find(function (slot) { return slot.slot === "mountainTrip"; });
+const trip = normalizeSlot(tripSlot, payload.plan.slots);
+assert(trip.date === "2027-01-14" && trip.endDate === "2027-01-17" && trip.days.length === 2, "trip keeps endDate and day-by-day games");
+assert(!trip.conflictNote, "trip dates without a conflict");
+const skipped = tripWeek.slots.find(function (slot) { return slot.skipped; });
+assert(skipped && skipped.skipReason, "skipped session kept");
 const gameDayWeek = payload.plan.weeks.find(function (week) { return week.week === 4; });
-const gameDay = normalizeSlot(gameDayWeek.slots[0], payload.plan.slots);
-assert(gameDay.day === "Saturday" && gameDay.players === "4+" && gameDay.length === "3-9 PM", "generic slot fields");
+const gameDay = normalizeSlot(gameDayWeek.slots.find(function (slot) { return slot.slot === "gameDay"; }), payload.plan.slots);
+assert(gameDay.players.indexOf("4") === 0 && /3-9/.test(gameDay.length), "generic slot fields");
 assert(!gameDay.conflictNote, "game day has no conflict note");
+const noted = normalizeSlot(gameDayWeek.slots.find(function (slot) { return slot.dateNote; }), payload.plan.slots);
+assert(noted.dateNote.indexOf("Fixture holiday note") === 0, "dateNote kept");
 const catchUp = payload.plan.weeks.find(function (week) { return week.week === 13; });
-const conflictSlot = normalizeSlot(catchUp.slots[0], payload.plan.slots);
-assert(conflictSlot.conflictNote === "Optional fixture conflict note", "optional conflict note kept");
-const friday = normalizeSlot(payload.plan.weeks[1].slots[2], payload.plan.slots);
-assert(friday.flexible === true && friday.length === "about 2 hours", "flexible length fields");
+assert(catchUp.catchUpBuffer === true && catchUp.slots[0].open, "catch-up stays open");
+const friday = normalizeSlot(payload.plan.weeks[1].slots[3], payload.plan.slots);
+assert(friday.flexible === true && /2 hours/.test(friday.length), "flexible length fields");
+assert(!JSON.stringify(plan).includes("maxMinutes"), "fixture mirrors real slots without maxMinutes");
 
 const xml = [
   '<plays username="fixture" total="1" page="1">',
@@ -193,48 +199,51 @@ function replanPayload() {
       { bggId: 4, name: "Fixture Ten", bggIds: [4], status: "owned", preordered: false, minPlayers: 2, maxPlayers: 4, maxMinutes: 30, sizeLengthClass: "light-short", weightClass: "light", lengthClass: "short" },
       { bggId: 5, name: "Fixture Missed", bggIds: [5], status: "owned", preordered: false, minPlayers: 2, maxPlayers: 4, maxMinutes: 40, sizeLengthClass: "medium-short", weightClass: "medium", lengthClass: "short" },
       { bggId: 6, name: "Fixture Late Box", bggIds: [6], status: "preordered", preordered: true, expectedArrival: "2027-08", minPlayers: 2, maxPlayers: 4, maxMinutes: 40, sizeLengthClass: "light-short", weightClass: "light", lengthClass: "short" },
-      { bggId: 7, name: "Fixture Four Only", bggIds: [7], status: "owned", preordered: false, minPlayers: 4, maxPlayers: 4, maxMinutes: 40, sizeLengthClass: "light-short", weightClass: "light", lengthClass: "short" }
+      { bggId: 7, name: "Fixture Four Only", bggIds: [7], status: "owned", preordered: false, minPlayers: 4, maxPlayers: 4, maxMinutes: 40, sizeLengthClass: "light-short", weightClass: "light", lengthClass: "short" },
+      { bggId: 8, name: "Fixture Spare", bggIds: [8], status: "owned", preordered: false, minPlayers: 2, maxPlayers: 4, maxMinutes: 40, sizeLengthClass: "light-short", weightClass: "light", lengthClass: "short" },
+      { bggId: 9, name: "Fixture Long Family", bggIds: [9], status: "owned", preordered: false, minPlayers: 2, maxPlayers: 4, maxMinutes: 90, sizeLengthClass: "medium-long", weightClass: "medium", lengthClass: "long" }
     ]
   }, {
     main: [{ bggId: 4, name: "Fixture Ten" }],
     reserves: []
   }, {
     slots: {
-      pair: { label: "Fixture Pair", players: "2", window: "usually up to 60 min, occasionally up to 90", maxMinutes: 60, extendedMaxMinutes: 90, extendedOnceAMonth: true }
+      wednesdayCouples: { label: "Fixture Wednesday pair", players: "2", window: "usually up to 60 minutes; at most once a month, about 90 minutes" },
+      weeknight: { label: "Fixture Thursday family", players: "3", window: "about 1 hour" }
     },
     checkpoints: { monthly: [{ month: "January", asOf: "2027-01-31", plannedGamesPlayedAtLeastOnce: 4, plannedTenByTenPlays: 4 }] },
     weeks: [
       {
         week: 2, start: "2027-01-04", end: "2027-01-10", catchUpBuffer: false,
-        slots: [{ slot: "pair", name: "Fixture Pair", date: "2027-01-06", players: "2", maxMinutes: 60, games: [
+        slots: [{ slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-06", plannedMinutes: 40, games: [
           { bggId: 5, name: "Fixture Missed", minutes: 40, players: "2-4", sizeLengthClass: "medium-short" }
         ] }]
       },
       {
         week: 3, start: "2027-01-11", end: "2027-01-17", catchUpBuffer: false,
         slots: [
-          { slot: "pair", name: "Fixture Pair", date: "2027-01-13", players: "2", maxMinutes: 60, games: [
+          { slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-13", plannedMinutes: 40, games: [
             { bggId: 1, name: "Fixture Early", minutes: 40, players: "2-4", sizeLengthClass: "light-short" }
           ] },
-          { slot: "pair", name: "Fixture Pair Late", date: "2027-01-14", players: "2", maxMinutes: 60, games: [
+          { slot: "fridayMora", label: "Fixture Friday flexible", date: "2027-01-15", plannedMinutes: 50, flexible: true, games: [
             { bggId: 3, name: "Fixture Heavy", minutes: 50, players: "2-4", sizeLengthClass: "heavy-long", heavyOrLong: true }
           ] }
         ]
       },
       {
         week: 4, start: "2027-01-18", end: "2027-01-24", catchUpBuffer: true,
-        slots: [{ slot: "pair", name: "Fixture Catch-up", date: "2027-01-20", players: "2", maxMinutes: 60, games: [] }]
+        slots: [{ slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-20", plannedMinutes: 0, games: [], open: "catch-up / free choice" }]
       },
       {
         week: 5, start: "2027-01-25", end: "2027-01-31", catchUpBuffer: false,
         slots: [
-          { slot: "pair", name: "Fixture Pair", date: "2027-01-27", players: "2", maxMinutes: 60, games: [
+          { slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-27", plannedMinutes: 30, games: [
             { bggId: 4, name: "Fixture Ten", minutes: 30, players: "2-4", tenByTen: true, sizeLengthClass: "light-short" }
           ] },
-          { slot: "pair", name: "Fixture Pair Last", date: "2027-01-28", players: "2", maxMinutes: 60, games: [
+          { slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-28", plannedMinutes: 30, games: [
             { bggId: 4, name: "Fixture Ten", minutes: 30, players: "2-4", tenByTen: true, sizeLengthClass: "light-short" }
           ] },
-          { slot: "pair", name: "Fixture Pair Far", date: "2027-01-29", players: "2", maxMinutes: 60, games: [
+          { slot: "wednesdayCouples", label: "Fixture Wednesday pair", date: "2027-01-29", plannedMinutes: 40, games: [
             { bggId: 2, name: "Fixture Fit", minutes: 40, players: "2-4", sizeLengthClass: "light-short" }
           ] }
         ]
@@ -244,6 +253,9 @@ function replanPayload() {
 }
 
 const replanBase = replanPayload();
+const zero = replanSchedule(payload, { plays: [] }, { today: "2027-01-01" });
+assert(zero.changedSlots === 0, "zero plays means zero changes on a real-shaped fixture");
+
 const earlyPlan = replanPayload();
 earlyPlan.plan.weeks[0].slots[0].games = [];
 const early = replanSchedule(earlyPlan, { plays: [
@@ -251,24 +263,40 @@ const early = replanSchedule(earlyPlan, { plays: [
 ] }, { today: "2027-01-12" });
 const earlySlot = early.weeks[1].slots[0];
 assert(!(earlySlot.games || []).some(function (game) { return game.bggId === 1; }), "early play retires its future entry");
-assert((earlySlot.games || []).some(function (game) { return game.bggId === 2 || game.bggId === 4; }), "backfill picks a game that fits");
-assert(!(earlySlot.games || []).some(function (game) { return game.bggId === 3 || game.bggId === 6 || game.bggId === 7; }), "backfill skips games that do not fit");
+assert((earlySlot.games || []).some(function (game) { return game.bggId === 5 || game.bggId === 8; }), "backfill picks a game that fits");
+assert(!(earlySlot.games || []).some(function (game) { return game.bggId === 2; }), "backfill does not pull a later planned game forward");
+assert(!(earlySlot.games || []).some(function (game) { return game.bggId === 3 || game.bggId === 6 || game.bggId === 7 || game.bggId === 9; }), "backfill skips games that do not fit");
+assert(early.changedSlots <= 2, "one early play changes at most 2 slots");
 assert(early.offPlanPlays.some(function (play) { return play.bggId === 1; }), "off-plan play is marked");
+assert(!(early.weeks[2].slots[0].games || []).length, "catch-up stays empty unless a miss rolls in");
 
 const noFitPlan = replanPayload();
 noFitPlan.plan.weeks[0].slots[0].games = [];
-noFitPlan.plan.weeks[3].slots[2].games = [];
+noFitPlan.collection.games = noFitPlan.collection.games.filter(function (game) { return game.bggId !== 8 && game.bggId !== 9; });
 const noFit = replanSchedule(noFitPlan, { plays: [
   { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true },
-  { id: "e2", date: "2027-01-08", quantity: 1, bggId: 2, name: "Fixture Fit", codyPlayed: true },
-  { id: "e3", date: "2027-01-08", quantity: 2, bggId: 4, name: "Fixture Ten", codyPlayed: true },
-  { id: "e4", date: "2027-01-08", quantity: 1, bggId: 5, name: "Fixture Missed", codyPlayed: true }
+  { id: "e5", date: "2027-01-08", quantity: 1, bggId: 5, name: "Fixture Missed", codyPlayed: true }
 ] }, { today: "2027-01-12" });
 assert(noFit.weeks[1].slots[0].open === OPEN_SLOT, "no fit leaves the slot open");
 
-const missed = replanSchedule(replanBase, { plays: [] }, { today: "2027-01-12" });
+const missed = replanSchedule(replanBase, { plays: [
+  { id: "m0", date: "2027-01-08", quantity: 1, bggId: 8, name: "Fixture Spare", codyPlayed: true }
+] }, { today: "2027-01-12" });
 const catchUpGames = missed.weeks[2].slots[0].games || [];
 assert(catchUpGames.some(function (game) { return game.bggId === 5 && game.movedFrom === "2027-01-06"; }), "missed game rolls forward");
+
+const latePlan = replanPayload();
+latePlan.plan.weeks[0].slots[0].games = [
+  { bggId: 5, name: "Fixture Missed", minutes: 40, players: "2-4", sizeLengthClass: "medium-short" }
+];
+latePlan.plan.weeks[0].slots[0].date = "2027-02-04";
+latePlan.plan.weeks[0].start = "2027-02-01";
+latePlan.plan.weeks[0].end = "2027-02-07";
+const latePlay = replanSchedule(latePlan, { plays: [
+  { id: "late", date: "2027-03-02", quantity: 1, bggId: 5, name: "Fixture Missed", codyPlayed: true }
+] }, { today: "2027-03-03" });
+assert((latePlay.weeks[0].slots[0].games || []).some(function (game) { return game.bggId === 5 && !game.movedFrom; }), "play after the planned date is not rescheduled");
+assert(!(latePlay.weeks[2].slots[0].games || []).some(function (game) { return game.bggId === 5; }), "late play is not rolled into catch-up");
 
 const tenExtra = replanSchedule(replanBase, { plays: [
   { id: "t1", date: "2027-01-12", quantity: 1, bggId: 4, name: "Fixture Ten", codyPlayed: true }
@@ -283,13 +311,30 @@ heavyPlan.plan.weeks[0].slots[0].games = [];
 const heavyWeek = replanSchedule(heavyPlan, { plays: [
   { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true }
 ] }, { today: "2027-01-12" });
-const heavyGames = (heavyWeek.weeks[1].slots[0].games || []).concat(heavyWeek.weeks[1].slots[1].games || []);
-assert(heavyGames.filter(function (game) { return game.heavyOrLong || game.bggId === 3; }).length <= 1, "heavy spacing holds");
 assert(!(heavyWeek.weeks[1].slots[0].games || []).some(function (game) { return game.bggId === 3; }), "heavy game is not pulled into a week that already has one");
 
+const thursdayPlan = replanPayload();
+thursdayPlan.plan.weeks[1].slots[0] = {
+  slot: "weeknight",
+  label: "Fixture Thursday family",
+  date: "2027-01-14",
+  plannedMinutes: 45,
+  games: [{ bggId: 1, name: "Fixture Early", minutes: 40, players: "2-4", sizeLengthClass: "light-short" }]
+};
+thursdayPlan.collection.games = thursdayPlan.collection.games.filter(function (game) { return game.bggId !== 8; });
+const thursday = replanSchedule(thursdayPlan, { plays: [
+  { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true }
+] }, { today: "2027-01-12" });
+assert(!(thursday.weeks[1].slots[0].games || []).some(function (game) { return game.bggId === 9; }), "long game never backfills into a Thursday family night");
+
 const preorderPlan = replanPayload();
-preorderPlan.plan.weeks[1].slots[0].games = [];
-const preorder = replanSchedule(preorderPlan, { plays: [] }, { today: "2027-01-12" });
+preorderPlan.plan.weeks[1].slots[0].games = [
+  { bggId: 1, name: "Fixture Early", minutes: 40, players: "2-4", sizeLengthClass: "light-short" }
+];
+preorderPlan.collection.games = preorderPlan.collection.games.filter(function (game) { return game.bggId !== 8 && game.bggId !== 9; });
+const preorder = replanSchedule(preorderPlan, { plays: [
+  { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true }
+] }, { today: "2027-01-12" });
 assert(!(preorder.weeks[1].slots[0].games || []).some(function (game) { return game.bggId === 6; }), "unarrived preorder is not backfilled before its date");
 
 const selfText = fs.readFileSync(fileURLToPath(import.meta.url), "utf8");

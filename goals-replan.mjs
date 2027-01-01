@@ -16,6 +16,16 @@ import {
 
 export var OPEN_SLOT = "Open – free pick";
 
+var SLOT_LIMITS = {
+  tuesday: { maxMinutes: 70 },
+  wednesdayCouples: { maxMinutes: 60, extendedMaxMinutes: 90, extendedOnceAMonth: true },
+  weeknight: { maxMinutes: 60, noHeavyOrLong: true },
+  fridayMora: { maxMinutes: 120 },
+  saturdayMorning: { maxMinutes: 180 },
+  gameDay: { maxMinutes: 360 },
+  mountainTrip: { maxMinutes: 360 }
+};
+
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -31,47 +41,20 @@ function parsePlayerRange(text) {
   return { min: 1, max: 99 };
 }
 
-function parseWindowLimits(text, slot) {
-  var raw = String(text || "");
-  var max = Number(slot && slot.maxMinutes) || 0;
-  var extended = Number(slot && slot.extendedMaxMinutes) || 0;
-  var once = slot && slot.extendedOnceAMonth === true;
-  if (!max) {
-    var usually = raw.match(/usually up to\s*(\d+)/i) || raw.match(/up to\s*(\d+)/i);
-    var range = raw.match(/(\d+)\s*[-–]\s*(\d+)\s*min/i);
-    var hours = raw.match(/(\d+(?:\.\d+)?)\s*hours?/i);
-    var about = raw.match(/about\s*(\d+)\s*min/i);
-    if (usually) max = Number(usually[1]);
-    else if (range) max = Number(range[2]);
-    else if (about) max = Number(about[1]);
-    else if (hours) max = Math.round(Number(hours[1]) * 60);
-    else if (slot && slot.plannedMinutes) max = Number(slot.plannedMinutes) || 0;
-  }
-  if (!extended) {
-    var rare = raw.match(/(\d+)\s*minutes?/i);
-    if (/90/.test(raw) && /once a month|occasionally|rarely/i.test(raw)) {
-      extended = 90;
-      once = true;
-    } else if (rare && Number(rare[1]) > max) {
-      extended = Number(rare[1]);
-    }
-  }
-  if (!max) max = 240;
-  return { maxMinutes: max, extendedMaxMinutes: extended, extendedOnceAMonth: once };
-}
-
 export function slotLimits(slot, catalog) {
   var view = normalizeSlot(slot, catalog);
   var meta = catalog && slot && catalog[slot.slot] ? catalog[slot.slot] : {};
   var players = parsePlayerRange(view.players || meta.players || "");
-  var limits = parseWindowLimits(view.length || meta.window || "", Object.assign({}, meta, slot, view));
+  var typed = SLOT_LIMITS[view.id] || {};
+  var max = Number(slot && slot.maxMinutes) || Number(meta.maxMinutes) || typed.maxMinutes || 0;
   return {
     view: view,
     playersMin: players.min,
     playersMax: players.max,
-    maxMinutes: limits.maxMinutes,
-    extendedMaxMinutes: limits.extendedMaxMinutes,
-    extendedOnceAMonth: limits.extendedOnceAMonth
+    maxMinutes: max || 60,
+    extendedMaxMinutes: Number(slot && slot.extendedMaxMinutes) || typed.extendedMaxMinutes || 0,
+    extendedOnceAMonth: (slot && slot.extendedOnceAMonth === true) || typed.extendedOnceAMonth === true,
+    noHeavyOrLong: typed.noHeavyOrLong === true
   };
 }
 
@@ -95,8 +78,10 @@ function arrivalDate(game) {
   return "9999-12-31";
 }
 
-export function gameFitsSlot(game, catalogGame, limits, weekHasHeavy, monthExtendedUsed) {
+export function gameFitsSlot(game, catalogGame, limits, weekHasHeavy, monthExtendedUsed, allowOpen) {
   if (!game || !limits) return false;
+  if (limits.view && limits.view.skipped) return false;
+  if (limits.view && limits.view.open && !allowOpen) return false;
   var arrive = arrivalDate(catalogGame || game);
   var slotDate = isoDate(limits.view.date || limits.view.start);
   if (arrive && slotDate && arrive > slotDate) return false;
@@ -108,6 +93,7 @@ export function gameFitsSlot(game, catalogGame, limits, weekHasHeavy, monthExten
   var fitsExtended = limits.extendedMaxMinutes && minutes <= limits.extendedMaxMinutes && !monthExtendedUsed;
   if (!fitsNormal && !fitsExtended) return false;
   var heavy = heavyOrLong(game) || heavyOrLong(catalogGame);
+  if (limits.noHeavyOrLong && (heavy || (catalogGame && catalogGame.lengthClass === "long") || minutes > 60)) return false;
   if (heavy && weekHasHeavy) return false;
   return true;
 }
@@ -130,11 +116,10 @@ function catalogGame(payload, bggId) {
   return index.gameByPrimary[primary] || null;
 }
 
-function weekHasHeavy(week, skip) {
+function weekHasHeavy(week) {
   var found = false;
   (week.slots || []).forEach(function (slot) {
     (slot.games || []).forEach(function (game) {
-      if (skip && skip(game, slot)) return;
       if (heavyOrLong(game)) found = true;
     });
   });
@@ -155,42 +140,71 @@ function slotUsesExtended(slot, limits, payload) {
 
 function plannedEntries(weeks) {
   var entries = [];
-  weeks.forEach(function (week, wi) {
-    (week.slots || []).forEach(function (slot, si) {
-      (slot.games || []).forEach(function (game, gi) {
-        entries.push({ week: week, wi: wi, slot: slot, si: si, game: game, gi: gi, date: isoDate(slot.date || week.start) });
+  weeks.forEach(function (week) {
+    (week.slots || []).forEach(function (slot) {
+      (slot.games || []).forEach(function (game) {
+        entries.push({ week: week, slot: slot, game: game, date: isoDate(slot.date || week.start) });
       });
     });
   });
   return entries;
 }
 
-function removeGameAt(slot, index) {
-  slot.games.splice(index, 1);
+function slotKey(week, slot) {
+  return [week.week, slot.slot, slot.date || ""].join("|");
 }
 
-function futureSlots(weeks, today) {
-  var out = [];
+function snapshotSlots(weeks) {
+  var map = {};
   weeks.forEach(function (week) {
     (week.slots || []).forEach(function (slot) {
-      var date = isoDate(slot.date || week.start);
-      if (date && date >= today) out.push({ week: week, slot: slot, date: date });
+      map[slotKey(week, slot)] = JSON.stringify({
+        games: slot.games || [],
+        open: slot.open || ""
+      });
     });
   });
-  return out;
+  return map;
 }
 
-function nextUnplayed(payload, playsDoc, weeks, today, limits, week, monthExtendedUsed) {
+function changedSlotCount(before, weeks) {
+  var after = snapshotSlots(weeks);
+  var keys = {};
+  Object.keys(before).forEach(function (key) { keys[key] = true; });
+  Object.keys(after).forEach(function (key) { keys[key] = true; });
+  var n = 0;
+  Object.keys(keys).forEach(function (key) {
+    if (before[key] !== after[key]) n += 1;
+  });
+  return n;
+}
+
+function originallyOpen(slot, week) {
+  if (!slot) return true;
+  if (slot.skipped === true) return true;
+  if (week && week.catchUpBuffer) return true;
+  if (slot.open) return true;
+  return !(slot.games && slot.games.length);
+}
+
+function playCount(plays) {
+  return (plays || []).reduce(function (sum, play) { return sum + (play.quantity || 1); }, 0);
+}
+
+function nextUnplayed(payload, playsDoc, weeks, limits, week, monthExtendedUsed) {
   var progress = collectionProgress(payload, playsDoc);
   var scheduled = {};
   weeks.forEach(function (item) {
     (item.slots || []).forEach(function (slot) {
-      var date = isoDate(slot.date || item.start);
-      if (date && date >= today) {
-        (slot.games || []).forEach(function (game) {
+      (slot.games || []).forEach(function (game) {
+        scheduled[gameKey(payload, game.bggId)] = true;
+      });
+      (slot.days || []).forEach(function (day) {
+        (day.games || []).forEach(function (game) {
           scheduled[gameKey(payload, game.bggId)] = true;
         });
-      }
+      });
+      void slot;
     });
   });
   var heavy = weekHasHeavy(week);
@@ -213,32 +227,6 @@ function nextUnplayed(payload, playsDoc, weeks, today, limits, week, monthExtend
   return null;
 }
 
-function laterPlannedFit(payload, playsDoc, weeks, today, fromDate, limits, week, monthExtendedUsed) {
-  var progress = collectionProgress(payload, playsDoc);
-  var played = {};
-  progress.counts.index.games.forEach(function (game) {
-    if (progress.counts.once[asId(game.bggId)]) played[asId(game.bggId)] = true;
-  });
-  var heavy = weekHasHeavy(week);
-  var found = null;
-  weeks.forEach(function (item) {
-    (item.slots || []).forEach(function (slot) {
-      var date = isoDate(slot.date || item.start);
-      if (!date || date <= fromDate) return;
-      (slot.games || []).forEach(function (game, gi) {
-        if (found) return;
-        if (item.catchUpBuffer || game.movedFrom) return;
-        var key = gameKey(payload, game.bggId);
-        if (played[key] && !(game.tenByTen)) return;
-        if (gameFitsSlot(game, catalogGame(payload, game.bggId), limits, heavy, monthExtendedUsed)) {
-          found = { slot: slot, index: gi, game: game };
-        }
-      });
-    });
-  });
-  return found;
-}
-
 export function replanSchedule(payload, playsDoc, options) {
   options = options || {};
   var today = isoDate(options.today) || isoDate(new Date().toISOString().slice(0, 10));
@@ -246,10 +234,11 @@ export function replanSchedule(payload, playsDoc, options) {
   var plan = payload && payload.plan ? payload.plan : { weeks: [], slots: {} };
   var weeks = clone(plan.weeks || []);
   var catalog = plan.slots || {};
+  var before = snapshotSlots(weeks);
   var counts = playCountsByGame(payload, playsDoc);
   var ten = tenIds(payload, swaps);
   var offPlan = [];
-  var changed = false;
+  var freed = {};
 
   counts.plays.forEach(function (play) {
     var key = gameKey(payload, play.bggId);
@@ -275,6 +264,19 @@ export function replanSchedule(payload, playsDoc, options) {
     }
   });
 
+  if (!counts.plays.length) {
+    var unchanged = clone(payload);
+    unchanged.plan = { slots: catalog, weeks: weeks, checkpoints: plan.checkpoints };
+    return {
+      weeks: weeks,
+      offPlanPlays: offPlan,
+      pace: headerProgress(unchanged, playsDoc, swaps, today),
+      changed: false,
+      changedSlots: 0,
+      openLabel: OPEN_SLOT
+    };
+  }
+
   var playsByGame = {};
   counts.plays.forEach(function (play) {
     var key = gameKey(payload, play.bggId);
@@ -291,24 +293,24 @@ export function replanSchedule(payload, playsDoc, options) {
     }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     if (!entries.length) return;
     if (ten[id]) {
-      var retire = plays.reduce(function (sum, play) { return sum + (play.quantity || 1); }, 0);
-      var future = entries.filter(function (entry) { return entry.date >= today; });
+      var retire = playCount(plays);
+      var future = entries.filter(function (entry) { return entry.date > plays[0].date; });
       while (retire > 0 && future.length) {
         var last = future.pop();
         var idx = last.slot.games.indexOf(last.game);
         if (idx >= 0) {
-          removeGameAt(last.slot, idx);
-          changed = true;
+          last.slot.games.splice(idx, 1);
+          freed[slotKey(last.week, last.slot)] = true;
         }
         retire -= 1;
       }
-    } else if (counts.once[id]) {
+    } else {
       entries.forEach(function (entry) {
         if (entry.date > plays[0].date) {
           var idx = entry.slot.games.indexOf(entry.game);
           if (idx >= 0) {
-            removeGameAt(entry.slot, idx);
-            changed = true;
+            entry.slot.games.splice(idx, 1);
+            freed[slotKey(entry.week, entry.slot)] = true;
           }
         }
       });
@@ -322,23 +324,35 @@ export function replanSchedule(payload, playsDoc, options) {
       var kept = [];
       (slot.games || []).forEach(function (game) {
         var key = gameKey(payload, game.bggId);
-        var playedByDate = (playsByGame[key] || []).some(function (play) { return play.date <= date; });
-        if (playedByDate) {
+        var plays = playsByGame[key] || [];
+        var count = playCount(plays);
+        var satisfied = ten[key] ? count >= 10 || count > 0 : count > 0;
+        if (satisfied) {
           kept.push(game);
           return;
         }
         var moved = false;
         var candidates = [];
         weeks.forEach(function (item) {
+          if (!item.catchUpBuffer) return;
           (item.slots || []).forEach(function (next) {
             var nextDate = isoDate(next.date || item.start);
-            if (nextDate && nextDate >= today) candidates.push({ week: item, slot: next, date: nextDate });
+            if (nextDate && nextDate >= today && !next.skipped) {
+              candidates.push({ week: item, slot: next, date: nextDate });
+            }
           });
         });
+        if (!candidates.length) {
+          weeks.forEach(function (item) {
+            (item.slots || []).forEach(function (next) {
+              var nextDate = isoDate(next.date || item.start);
+              if (nextDate && nextDate >= today && !next.skipped && !originallyOpen(next, item)) {
+                candidates.push({ week: item, slot: next, date: nextDate });
+              }
+            });
+          });
+        }
         candidates.sort(function (a, b) {
-          var ac = a.week.catchUpBuffer ? 0 : 1;
-          var bc = b.week.catchUpBuffer ? 0 : 1;
-          if (ac !== bc) return ac - bc;
           if (a.date === b.date) return 0;
           return a.date < b.date ? -1 : 1;
         });
@@ -351,13 +365,13 @@ export function replanSchedule(payload, playsDoc, options) {
               if (slotUsesExtended(other, limits, payload)) monthUsed = true;
             });
           });
-          if (!gameFitsSlot(game, catalogGame(payload, game.bggId), limits, weekHasHeavy(candidates[i].week), monthUsed)) continue;
+          if (!gameFitsSlot(game, catalogGame(payload, game.bggId), limits, weekHasHeavy(candidates[i].week), monthUsed, true)) continue;
           var copy = clone(game);
           copy.movedFrom = date;
           candidates[i].slot.games = candidates[i].slot.games || [];
           candidates[i].slot.games.push(copy);
+          candidates[i].slot.open = "";
           moved = true;
-          changed = true;
           break;
         }
         if (!moved) kept.push(game);
@@ -366,43 +380,36 @@ export function replanSchedule(payload, playsDoc, options) {
     });
   });
 
-  futureSlots(weeks, today).forEach(function (item) {
-    if ((item.slot.games || []).length) return;
-    var limits = slotLimits(item.slot, catalog);
-    var monthUsed = false;
-    weeks.forEach(function (week) {
-      if (monthKey(week.start) !== monthKey(item.date)) return;
-      (week.slots || []).forEach(function (slot) {
-        if (slotUsesExtended(slot, limits, payload)) monthUsed = true;
+  weeks.forEach(function (week) {
+    (week.slots || []).forEach(function (slot) {
+      var key = slotKey(week, slot);
+      if (!freed[key]) return;
+      if (slot.skipped || week.catchUpBuffer) return;
+      if ((slot.games || []).length) return;
+      var date = isoDate(slot.date || week.start);
+      var limits = slotLimits(slot, catalog);
+      var monthUsed = false;
+      weeks.forEach(function (item) {
+        if (monthKey(item.start) !== monthKey(date)) return;
+        (item.slots || []).forEach(function (other) {
+          if (slotUsesExtended(other, limits, payload)) monthUsed = true;
+        });
       });
+      var fill = nextUnplayed(payload, playsDoc, weeks, limits, week, monthUsed);
+      if (fill) slot.games = [fill];
+      else slot.open = OPEN_SLOT;
     });
-    var pulled = laterPlannedFit(payload, playsDoc, weeks, today, item.date, limits, item.week, monthUsed);
-    if (pulled) {
-      var moved = pulled.slot.games.splice(pulled.index, 1)[0];
-      item.slot.games = [moved];
-      item.slot.open = "";
-      changed = true;
-      return;
-    }
-    var fill = nextUnplayed(payload, playsDoc, weeks, today, limits, item.week, monthUsed);
-    if (fill) {
-      item.slot.games = [fill];
-      item.slot.open = "";
-      changed = true;
-      return;
-    }
-    item.slot.open = OPEN_SLOT;
-    changed = true;
   });
 
   var live = clone(payload);
   live.plan = { slots: catalog, weeks: weeks, checkpoints: plan.checkpoints };
-  var pace = headerProgress(live, playsDoc, swaps, today);
+  var changedSlots = changedSlotCount(before, weeks);
   return {
     weeks: weeks,
     offPlanPlays: offPlan,
-    pace: pace,
-    changed: changed,
+    pace: headerProgress(live, playsDoc, swaps, today),
+    changed: changedSlots > 0,
+    changedSlots: changedSlots,
     openLabel: OPEN_SLOT
   };
 }
