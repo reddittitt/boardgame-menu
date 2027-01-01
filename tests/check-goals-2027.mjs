@@ -16,6 +16,8 @@ import {
   collectionProgress,
   collectionTiles,
   heatmapBuckets,
+  localCoverPath,
+  localPlaysForGame,
   mergePlayDocs,
   monthStrip,
   normalizeSlot,
@@ -166,10 +168,19 @@ assert(goalsJs.includes("flexible"), "flexible flag is rendered");
 assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
 assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
+assert(goalsJs.includes("Remove") && goalsJs.includes("removeLocalPlay"), "local plays can be removed from the detail sheet");
+assert(goalsJs.includes("hashchange") && goalsJs.includes("leaveGoals"), "leaving the goals route clears the sheet");
+assert(goalsJs.includes("catalogGameById"), "week tiles resolve catalog games for covers");
+assert(goalsJs.includes("has-cover"), "loaded covers hide the initials fallback");
+assert(goalsJs.includes(".goals-sheet button") && goalsJs.includes("min-height:44px"), "sheet buttons keep 44px tap targets");
 assert(goalsJs.includes("prefers-reduced-motion"), "reduced motion is respected");
 assert(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(goalsJs), "goals page does not hard-code external urls");
 
 const payload = buildGoalsPayload(collection, tenByTen, plan, {});
+function playCountsQty(payload, playsDoc, bggId) {
+  const counts = collectionProgress(payload, playsDoc).counts;
+  return counts.qty[bggId] || 0;
+}
 const progress = collectionProgress(payload, fixturePlays);
 assert(progress.played === 5, "played count groups expansion alias and ignores skipped plays, got " + progress.played);
 assert(progress.remaining.some(function (game) { return game.name === "Fixture Late Preorder"; }), "preorder remains");
@@ -268,11 +279,35 @@ const tens = collectionTiles(payload, fixturePlays, {}, { tenByTen: true });
 assert(tens.length === 10 && tens.every(function (game) { return game.tenByTen; }), "10x10 filter");
 const searchHits = collectionTiles(payload, fixturePlays, {}, { search: "harbor" });
 assert(searchHits.length === 1 && searchHits[0].name === "Fixture Base Harbor", "collection search");
-assert(collectionTiles(payload, fixturePlays, {}, {})[0].cover.indexOf("./covers/") === 0, "cover path stays local");
+assert(collectionTiles(payload, fixturePlays, {}, {})[0].cover === "", "missing covers are not requested");
+assert(localCoverPath({ siteSlug: "azul" }) === "./covers/azul.webp", "known cover stays local");
+assert(localCoverPath({ siteSlug: "the-quacks-of-quedlinburg" }) === "./covers/the-quacks-of-quedlinburg.jpg", "known jpg cover stays local");
+assert(localCoverPath({ siteSlug: "fixture-alpha-market" }) === "", "unknown cover slug is skipped");
 
-const merged = mergePlayDocs(fixturePlays, [{ id: "local-1", date: "2027-01-10", quantity: 1, bggId: 900012, name: "Fixture Ten Two" }]);
+const merged = mergePlayDocs(fixturePlays, [{ id: "local-1", date: "2027-01-10", quantity: 1, bggId: 900012, name: "Fixture Ten Two" }], payload);
 assert(collectionProgress(payload, merged).played === 6, "device-local play counts toward progress");
 assert(merged.plays[merged.plays.length - 1].source === "device", "local play stays marked as device");
+
+const groupedLocal = mergePlayDocs(fixturePlays, [{ id: "local-group", date: "2027-01-05", quantity: 1, bggId: 900002, name: "Fixture Grouped Pair" }], payload);
+assert(collectionProgress(payload, groupedLocal).played === 5, "grouped local play is superseded by the synced play");
+assert(playCountsQty(payload, groupedLocal, 900002) === 1, "grouped ids do not double count");
+
+const expansionLocal = mergePlayDocs(fixturePlays, [{ id: "local-exp", date: "2027-01-06", quantity: 1, bggId: 900004, name: "Fixture Base Harbor" }], payload);
+assert(playCountsQty(payload, expansionLocal, 900004) === 1, "expansion synced play supersedes the base local play");
+
+const aliasLocal = mergePlayDocs(fixturePlays, [{ id: "local-alias", date: "2027-01-09", quantity: 1, bggId: 438924, name: "Fixture Alias Target" }], payload);
+assert(playCountsQty(payload, aliasLocal, 438924) === 1, "alias synced play supersedes the canonical local play");
+
+const reserveLocal = mergePlayDocs(fixturePlays, [{ id: "local-reserve", date: "2027-01-08", quantity: 1, bggId: 900021, name: "Fixture Reserve One" }], payload);
+assert(playCountsQty(payload, reserveLocal, 900021) === 3, "grouped reserve quantity is not increased by a superseded local play");
+
+const qtySynced = { plays: [{ id: "sync-qty", date: "2027-01-11", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const qtyLocal = mergePlayDocs(qtySynced, [{ id: "local-qty", date: "2027-01-11", quantity: 2, bggId: 900012, name: "Fixture Ten Two" }], payload);
+assert(playCountsQty(payload, qtyLocal, 900012) === 2, " leftover local quantity remains after a smaller synced play");
+
+const otherDay = mergePlayDocs(fixturePlays, [{ id: "local-other", date: "2027-01-12", quantity: 1, bggId: 900002, name: "Fixture Grouped Pair" }], payload);
+assert(playCountsQty(payload, otherDay, 900002) === 2, "local play on another date still counts");
+assert(localPlaysForGame(payload, [{ id: "local-group", date: "2027-01-05", bggId: 900003 }], { bggId: 900002 }).length === 1, "local play lookup uses grouped ids");
 
 const xml = [
   '<plays username="fixture" total="1" page="1">',

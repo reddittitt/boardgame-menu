@@ -78,10 +78,10 @@
       ".goals-page h2{margin:0 0 10px;font-size:1.12rem}",
       ".goals-page h3{margin:12px 0 6px;font-size:1rem}",
       ".goals-page p{margin:0 0 8px;line-height:1.4}",
-      ".goals-page button,.goals-page summary,.goals-page input,.goals-page select{box-sizing:border-box;min-height:44px;font:inherit;color:var(--fg,#111)}",
-      ".goals-page button{padding:8px 12px;border-radius:14px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);cursor:pointer}",
-      ".goals-page input,.goals-page select{width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);font-size:16px}",
-      ".goals-page button:focus-visible,.goals-page a:focus-visible,.goals-page summary:focus-visible,.goals-page input:focus-visible,.goals-page select:focus-visible{outline:3px solid var(--brand,#0b63ff);outline-offset:2px}",
+      ".goals-page button,.goals-page summary,.goals-page input,.goals-page select,.goals-sheet button,.goals-sheet input,.goals-undo button{box-sizing:border-box;min-width:44px;min-height:44px;font:inherit;color:var(--fg,#111)}",
+      ".goals-page button,.goals-sheet button,.goals-undo button{padding:8px 12px;border-radius:14px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);cursor:pointer}",
+      ".goals-page input,.goals-page select,.goals-sheet input{width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);font-size:16px}",
+      ".goals-page button:focus-visible,.goals-page a:focus-visible,.goals-page summary:focus-visible,.goals-page input:focus-visible,.goals-page select:focus-visible,.goals-sheet button:focus-visible,.goals-undo button:focus-visible{outline:3px solid var(--brand,#0b63ff);outline-offset:2px}",
       ".goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:0 10px 24px color-mix(in srgb,var(--fg,#111) 6%,transparent)}",
       ".goals-muted{color:var(--muted,#3a3a3a);font-size:.9rem}",
       ".goals-status{font-weight:650}",
@@ -118,12 +118,13 @@
       ".goals-tile[data-state=free]{border-style:dashed}",
       ".goals-tile[data-state=skipped]{opacity:.72}",
       ".goals-art{width:64px;height:64px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:0 0 auto}",
-      ".goals-art img{width:100%;height:100%;object-fit:cover;display:block}",
+      ".goals-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
       ".goals-art span{position:relative;z-index:1}",
+      ".goals-art.has-cover span{visibility:hidden}",
       ".goals-tile-copy{min-width:0}",
       ".goals-tile-copy strong{display:block}",
       ".goals-badge,.goals-chip{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;border:1px solid var(--border,#dcdce6);font-size:.74rem;font-weight:700;margin:2px 4px 0 0}",
-      ".goals-chip[data-state=done]{background:#1f8a4c;color:#fff;border-color:#1f8a4c}",
+      ".goals-chip[data-state=done]{background:#146c38;color:#fff;border-color:#146c38}",
       ".goals-chip[data-state=planned]{background:color-mix(in srgb,var(--brand,#0b63ff) 16%,var(--card,#fff))}",
       ".goals-chip[data-state=free]{background:color-mix(in srgb,var(--fg,#111) 8%,var(--card,#fff))}",
       ".goals-heat-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}",
@@ -145,11 +146,13 @@
       ".goals-game .goals-art{width:100%;height:92px;border-radius:14px}",
       ".goals-sheet-back{position:fixed;inset:0;background:color-mix(in srgb,#000 46%,transparent);z-index:20;display:flex;align-items:flex-end;justify-content:center}",
       ".goals-sheet{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#111);border-radius:22px 22px 0 0;padding:16px 16px 28px;box-shadow:0 -12px 40px color-mix(in srgb,#000 24%,transparent)}",
+      ".goals-sheet p{margin:0 0 8px;line-height:1.4}",
+      ".goals-sheet h2{margin:4px 0 10px;font-size:1.12rem}",
+      ".goals-sheet .goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:14px;margin:0 0 12px}",
       ".goals-sheet .goals-actions button,.goals-sheet > button{width:100%}",
-      ".goals-sheet h2{margin-top:4px}",
       ".goals-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}",
       ".goals-undo{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:var(--fg,#111);color:var(--bg,#fff)}",
-      ".goals-undo button{background:var(--bg,#fff);color:var(--fg,#111)}",
+      ".goals-undo button{background:var(--bg,#fff);color:var(--fg,#111);min-width:44px;min-height:44px}",
       ".goals-swap{flex:1 1 12rem;min-width:0}",
       "@media (min-width:720px){.goals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.goals-hero{grid-template-columns:160px 1fr}.goals-ring,.goals-ring svg{width:160px;height:160px}}",
       "@media (prefers-reduced-motion:no-preference){.goals-pip.is-on{animation:goals-pop .38s cubic-bezier(.2,.9,.2,1) both}.goals-tile,.goals-game,.goals-month{transition:transform .16s ease,box-shadow .16s ease}.goals-tile:active,.goals-game:active,.goals-month:active{transform:scale(.98)}.goals-sheet:not(.is-open){animation:goals-up .28s ease both}}",
@@ -269,7 +272,7 @@
   }
 
   function livePlays() {
-    return core.mergePlayDocs(state.plays || { plays: [], updated: "" }, state.localPlays || []);
+    return core.mergePlayDocs(state.plays || { plays: [], updated: "" }, state.localPlays || [], state.payload);
   }
 
   function liveModel() {
@@ -290,6 +293,10 @@
     var cover = core.localCoverPath(game);
     if (cover) {
       var img = el("img", { alt: "", src: cover });
+      img.addEventListener("load", function () {
+        wrap.classList.add("has-cover");
+        initials.hidden = true;
+      });
       img.addEventListener("error", function () {
         if (img.parentNode) img.parentNode.removeChild(img);
       });
@@ -367,9 +374,35 @@
     paintUnlocked(appEl);
   }
 
+  function currentSheetTile(model) {
+    var tile = state.sheet && state.sheet.tile;
+    if (!tile) return null;
+    if (tile.key) {
+      var week = core.findWeek(model.live, model.today);
+      var tiles = core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays);
+      var found = tiles.find(function (row) { return row.key === tile.key; });
+      if (found) return found;
+    }
+    var game = tile.games && tile.games[0];
+    if (game) {
+      var catalog = core.catalogGameById(model.payload, game.bggId) || game;
+      var shelf = core.collectionTiles(model.payload, model.plays, state.swaps, {});
+      var hit = shelf.find(function (row) { return String(row.bggId) === String(catalog.bggId || game.bggId); });
+      if (hit) {
+        return Object.assign({}, tile, {
+          state: hit.played ? "done" : "planned",
+          games: [{ bggId: hit.bggId, name: hit.name, siteSlug: hit.siteSlug }]
+        });
+      }
+    }
+    return tile;
+  }
+
   function paintSheet(appEl, model) {
     if (!state.sheet || !state.sheet.tile) return;
-    var detail = core.tileDetail(model.live, model.plays, state.sheet.tile, model.today);
+    var tile = currentSheetTile(model);
+    state.sheet.tile = tile;
+    var detail = core.tileDetail(model.live, model.plays, tile, model.today);
     var back = el("div", { className: "goals-sheet-back", role: "presentation" });
     back.addEventListener("click", function (event) {
       if (event.target === back) closeSheet(appEl);
@@ -412,6 +445,17 @@
       });
       card.appendChild(log);
       card.appendChild(el("p", { className: "goals-muted" }, "On-device plays stay here and stay separate from synced plays."));
+      core.localPlaysForGame(model.payload, state.localPlays, game).forEach(function (play) {
+        var row = el("div", { className: "goals-actions" });
+        row.appendChild(el("span", { className: "goals-muted" }, "On this device · " + play.date));
+        var remove = el("button", { type: "button" }, "Remove");
+        remove.setAttribute("aria-label", "Remove the device-only play of " + game.name + " on " + play.date);
+        remove.addEventListener("click", function () {
+          removeLocalPlay(appEl, play.id);
+        });
+        row.appendChild(remove);
+        card.appendChild(row);
+      });
       sheet.appendChild(card);
     });
     var close = el("button", { type: "button" }, "Close");
@@ -427,7 +471,12 @@
     var play = core.makeLocalPlay(game, todayIso());
     state.localPlays = (state.localPlays || []).concat([play]);
     state.undo = play;
-    if (state.sheet && state.sheet.tile) state.sheet.tile.state = "done";
+    saveLocalPlays().then(function () { paintUnlocked(appEl); });
+  }
+
+  function removeLocalPlay(appEl, playId) {
+    state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== playId; });
+    if (state.undo && state.undo.id === playId) state.undo = null;
     saveLocalPlays().then(function () { paintUnlocked(appEl); });
   }
 
@@ -509,7 +558,8 @@
         "data-state": tile.state,
         "aria-label": tile.name + ", " + stateLabel(tile.state) + (tile.date ? ", " + tile.date : "")
       });
-      var game = tile.games[0] || { name: tile.name, bggId: tile.slotId };
+      var rawGame = tile.games[0] || { name: tile.name, bggId: tile.slotId };
+      var game = core.catalogGameById(model.payload, rawGame.bggId) || rawGame;
       btn.appendChild(artNode(game));
       var copy = el("div", { className: "goals-tile-copy" });
       copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : (tile.open || tile.name)));
@@ -844,9 +894,27 @@
     });
   }
 
+  function leaveGoals() {
+    state.sheet = null;
+    state.sheetOpen = false;
+    state.undo = null;
+    clearSheet();
+  }
+
+  if (!window.BGQGoalsHashBound) {
+    window.BGQGoalsHashBound = true;
+    window.addEventListener("hashchange", function () {
+      if (!isGoals()) leaveGoals();
+    });
+  }
+
   function render(opts) {
     var appEl = opts && opts.appEl ? opts.appEl : document.getElementById("app");
     if (!appEl) return;
+    if (!isGoals()) {
+      leaveGoals();
+      return;
+    }
     ensureStyles();
     var gen = ++renderGen;
     document.title = "Board Game Quick";
