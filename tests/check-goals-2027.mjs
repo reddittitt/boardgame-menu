@@ -179,6 +179,13 @@ assert(goalsJs.includes("fourWeekPlan") && goalsJs.includes("Next 4 weeks"), "fo
 assert(goalsJs.includes("paceTracker") && goalsJs.includes("On track"), "weekly and monthly tracker");
 assert(goalsJs.includes("Details") && goalsJs.includes("Blue bars are actual plays"), "tracker details and legend");
 assert(goalsJs.includes("bgq-goals-pace-details"), "details expander is remembered locally");
+assert(goalsJs.includes("remainingBlock") && goalsJs.indexOf("paceCard(pace.week") < goalsJs.indexOf("remainingBlock(pace.week"), "remaining tiles render below the Details control");
+assert(!goalsJs.slice(goalsJs.indexOf("function paceCard"), goalsJs.indexOf("function remainingBlock")).includes("card.remaining"), "pace cards do not hold remaining tiles");
+assert(goalsJs.includes("clearPaceCache") && goalsJs.includes("resetPaceCache"), "pace cache can be cleared");
+assert(/function forgetDevice[\s\S]*clearPaceCache/.test(goalsJs), "forget this device clears the pace cache");
+assert(/function paintUnpaired[\s\S]*clearPaceCache/.test(goalsJs), "locking the page clears the pace cache");
+assert(read("goals-core.mjs").includes("remainingSessions"), "plays match planned sessions one to one");
+assert(read("tests/check-collection-gaps.mjs").includes("os.tmpdir"), "collection gap screenshots fall back to a temp dir");
 assert(goalsJs.includes("Free pick") && goalsJs.includes("weekOpen"), "free slots and week open state");
 assert(goalsJs.includes("has-undo"), "undo bar leaves room for the sheet close button");
 assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
@@ -405,6 +412,39 @@ const tenEarly = { plays: [{ id: "ten-early", date: "2027-01-22", quantity: 1, b
 const tenRemain = paceTracker(febPayload, tenEarly, {}, "2027-02-19", febPayload);
 assert(tenRemain.week.remaining.some(function (game) { return game.bggId === 900011 && game.date === "2027-02-19"; }), "a prior 10x10 play does not hide the weekly remaining session");
 assert(tenRemain.month.remaining.some(function (game) { return game.bggId === 900011 && game.date === "2027-02-19"; }), "a prior 10x10 play does not hide the monthly remaining session");
+
+const repeatJan = JSON.parse(JSON.stringify(payload));
+repeatJan.plan.weeks.find(function (week) { return week.week === 3; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-17",
+  games: [{ bggId: 900014, name: "Fixture Ten Four" }]
+});
+repeatJan.plan.weeks.push({
+  week: 5, start: "2027-01-25", end: "2027-01-31", catchUpBuffer: false,
+  slots: [{ slot: "weeknight", label: "Fixture Thursday family", date: "2027-01-28", games: [{ bggId: 900014, name: "Fixture Ten Four" }] }]
+});
+const jan17Play = { plays: [{ id: "jan17", date: "2027-01-17", quantity: 1, bggId: 900014, name: "Fixture Ten Four", codyPlayed: true }] };
+const jan28Pace = paceTracker(repeatJan, jan17Play, {}, "2027-01-28", repeatJan);
+assert(jan28Pace.week.remaining.some(function (game) { return game.bggId === 900014 && game.date === "2027-01-28"; }), "Jan 17 play leaves the Jan 28 weekly session remaining");
+assert(jan28Pace.month.remaining.some(function (game) { return game.bggId === 900014 && game.date === "2027-01-28"; }), "Jan 17 play leaves the Jan 28 monthly session remaining");
+jan28Pace.week.remaining.forEach(function (game) {
+  assert(jan28Pace.month.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), "weekly remaining session also remains in the month: " + game.bggId + " " + game.date);
+});
+
+const repeatMid = JSON.parse(JSON.stringify(payload));
+repeatMid.plan.weeks.find(function (week) { return week.week === 2; }).slots.find(function (slot) { return slot.date === "2027-01-07"; }).games = [
+  { bggId: 900012, name: "Fixture Ten Two" }
+];
+repeatMid.plan.weeks.find(function (week) { return week.week === 3; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-15",
+  games: [{ bggId: 900012, name: "Fixture Ten Two" }]
+});
+const jan7Play = { plays: [{ id: "jan7", date: "2027-01-07", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const jan15Pace = paceTracker(repeatMid, jan7Play, {}, "2027-01-15", repeatMid);
+assert(jan15Pace.week.remaining.some(function (game) { return game.bggId === 900012 && game.date === "2027-01-15"; }), "Jan 7 play leaves the Jan 15 weekly session remaining");
+assert(jan15Pace.month.remaining.some(function (game) { return game.bggId === 900012 && game.date === "2027-01-15"; }), "Jan 7 play leaves the Jan 15 monthly session remaining");
+jan15Pace.week.remaining.forEach(function (game) {
+  assert(jan15Pace.month.remaining.some(function (row) { return row.bggId === game.bggId && row.date === game.date; }), "Jan 15 weekly remaining session also remains in the month: " + game.bggId + " " + game.date);
+});
 
 const originalJan = paceTracker(payload, { plays: [] }, {}, "2027-02-02", payload).months[0].planned;
 const behindPlays = { plays: [{ id: "behind", date: "2027-01-05", quantity: 1, bggId: 900015, name: "Fixture Ten Five", codyPlayed: true }] };

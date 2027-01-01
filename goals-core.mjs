@@ -415,6 +415,44 @@ function firstPlayDates(payload, playsDoc) {
   return { counts: counts, first: first };
 }
 
+function remainingSessions(sessions, plays, index, today) {
+  var rows = [];
+  sessions.forEach(function (row) {
+    var id = canonicalGameId(row.game.bggId, index) || asId(row.game.bggId);
+    if (!id) return;
+    rows.push({
+      date: row.date,
+      game: row.game,
+      tile: row.tile,
+      id: id,
+      satisfied: false
+    });
+  });
+  var units = [];
+  plays.forEach(function (play) {
+    var id = canonicalGameId(play.bggId, index) || asId(play.bggId);
+    if (!id) return;
+    var qty = play.quantity || 1;
+    for (var i = 0; i < qty; i++) units.push({ id: id, date: play.date });
+  });
+  units.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  units.forEach(function (play) {
+    var open = rows.filter(function (row) { return row.id === play.id && !row.satisfied; });
+    var same = open.filter(function (row) { return row.date === play.date; });
+    var earlier = open.filter(function (row) { return row.date < play.date; }).sort(function (a, b) {
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+    var later = open.filter(function (row) { return row.date > play.date; }).sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+    var pick = same[0] || earlier[0] || later[0];
+    if (pick) pick.satisfied = true;
+  });
+  return rows.filter(function (row) { return !row.satisfied && row.date >= today; }).sort(function (a, b) {
+    return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+  });
+}
+
 function periodCard(live, playsDoc, swaps, today, start, end, original, label, baselineSessions, liveSessions) {
   var past = end < today;
   var base = sessionsIn(baselineSessions, start, end);
@@ -440,29 +478,18 @@ function periodCard(live, playsDoc, swaps, today, start, end, original, label, b
     if (info.first[id] >= start && info.first[id] <= end) playedNew += 1;
   });
   var actualTen = 0;
-  var pool = {};
   plays.forEach(function (play) {
     var id = canonicalGameId(play.bggId, info.counts.index) || asId(play.bggId);
-    if (!id) return;
-    pool[id] = (pool[id] || 0) + play.quantity;
     if (tenIds[id]) actualTen += play.quantity;
   });
-  var remaining = [];
-  liveRows.filter(function (row) { return row.date >= today; }).sort(function (a, b) {
-    return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
-  }).forEach(function (row) {
+  var remaining = remainingSessions(liveRows, plays, info.counts.index, today).map(function (row) {
     var id = canonicalGameId(row.game.bggId, info.counts.index) || asId(row.game.bggId);
-    if (!id) return;
-    if (pool[id] > 0) {
-      pool[id] -= 1;
-      return;
-    }
-    remaining.push({
+    return {
       bggId: id,
       name: (catalogGameById(live, id) || row.game).name || row.game.name,
       date: row.date,
       tile: row.tile
-    });
+    };
   });
   var status = trackStatus(actual, expected);
   return {

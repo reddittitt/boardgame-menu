@@ -263,6 +263,10 @@
     });
   }
 
+  function clearPaceCache() {
+    if (core && typeof core.resetPaceCache === "function") core.resetPaceCache();
+  }
+
   function clearSheet() {
     var oldSheet = document.querySelector(".goals-sheet-back");
     if (oldSheet) oldSheet.remove();
@@ -271,6 +275,7 @@
   }
 
   function paintUnpaired(appEl, message) {
+    clearPaceCache();
     clearSheet();
     appEl.replaceChildren();
     var page = el("div", { className: "goals-page" });
@@ -587,21 +592,25 @@
     box.appendChild(el("p", { className: "goals-muted" }, "Expected by today: " + card.expected));
     box.appendChild(el("p", { className: "goals-muted" }, "New games " + card.playedNew + " of " + card.plannedNew + " planned"));
     box.appendChild(el("p", { className: "goals-muted" }, "10x10 plays " + card.actualTen + " of " + card.plannedTen + " planned"));
-    if (state.paceDetails) {
-      if (card.remaining.length) {
-        var tiles = el("div", { className: "goals-mini-tiles" });
-        card.remaining.forEach(function (game) {
-          var btn = el("button", { type: "button", "aria-label": game.name + ", still planned" + (game.date ? " on " + game.date : "") }, game.name);
-          btn.addEventListener("click", function () {
-            openSheet(appEl, game.tile, model);
-          });
-          tiles.appendChild(btn);
-        });
-        box.appendChild(tiles);
-      } else {
-        box.appendChild(el("p", { className: "goals-muted" }, "No remaining planned games"));
-      }
+    return box;
+  }
+
+  function remainingBlock(card, model, appEl) {
+    var box = el("div", { className: "goals-pace-card" });
+    box.appendChild(el("h2", null, card.label + " remaining"));
+    if (!card.remaining.length) {
+      box.appendChild(el("p", { className: "goals-muted" }, "No remaining planned games"));
+      return box;
     }
+    var tiles = el("div", { className: "goals-mini-tiles" });
+    card.remaining.forEach(function (game) {
+      var btn = el("button", { type: "button", "aria-label": game.name + ", still planned" + (game.date ? " on " + game.date : "") }, game.name);
+      btn.addEventListener("click", function () {
+        openSheet(appEl, game.tile, model);
+      });
+      tiles.appendChild(btn);
+    });
+    box.appendChild(tiles);
     return box;
   }
 
@@ -689,6 +698,8 @@
           : pace.weeks.find(function (card) { return card.start === key; });
         if (focus) details.appendChild(paceCard(focus, model, appEl));
       }
+      details.appendChild(remainingBlock(pace.week, model, appEl));
+      details.appendChild(remainingBlock(pace.month, model, appEl));
     }
     page.appendChild(details);
   }
@@ -1116,6 +1127,7 @@
     state.weekOpen = null;
     state.unlocked = false;
     state.paired = false;
+    clearPaceCache();
     Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).catch(function () {}).then(function () {
       document.title = "Board Game Quick";
       paintUnpaired(appEl, "");
@@ -1127,6 +1139,7 @@
     state.sheetOpen = false;
     state.undo = null;
     state.loggedGame = null;
+    clearPaceCache();
     clearSheet();
   }
 
