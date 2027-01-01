@@ -176,9 +176,9 @@ for (const [name, reason] of Object.entries(skipped)) {
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 221", sw.includes('var VERSION = "2026.11.21.232";'));
+check("version 221", sw.includes('var VERSION = "2026.11.21.233";'));
 check("no stale 220", !sw.includes("2026.11.21.220"));
-check("rules version 221", rules.includes("v.232 (VERSION 2026.11.21.232)"));
+check("rules version 221", rules.includes("v.233 (VERSION 2026.11.21.233)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);

@@ -14,10 +14,20 @@ import {
   UNPAIRED_MESSAGE,
   buildGoalsPayload,
   collectionProgress,
+  collectionTiles,
+  heatmapBuckets,
+  localCoverPath,
+  localPlaysForGame,
+  mergePlayDocs,
+  monthStrip,
   normalizeSlot,
   remainingBySlot,
+  ringProgress,
+  tenByTenBoard,
   tenByTenProgress,
-  unpairedView
+  tileDetail,
+  unpairedView,
+  weekTiles
 } from "../goals-core.mjs";
 import { OPEN_SLOT, replanSchedule } from "../goals-replan.mjs";
 import { parsePlaysXml, codyIsPlayer, playsDigest, readPlaysDigest, writeEncryptedPlays } from "../tools/goals-sync-plays.mjs";
@@ -152,11 +162,25 @@ fixtureNames.forEach(function (name) {
   assert(!read("goals-core.mjs").includes(name), "core has no fixture name " + name);
 });
 assert(!/tuesday|weeknight|fridayMora|saturdayMorning|mountainTrip|Awana/.test(goalsJs), "slots are not hard-coded");
-assert(goalsJs.includes("normalizeSlot"), "slots render from plan data");
+assert(goalsJs.includes("weekTiles") && read("goals-core.mjs").includes("normalizeSlot"), "slots render from plan data");
 assert(goalsJs.includes("conflictNote"), "conflict note is rendered");
 assert(goalsJs.includes("flexible"), "flexible flag is rendered");
+assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
+assert(goalsJs.includes("collectionTiles") && goalsJs.includes("monthStrip"), "collection and year views");
+assert(goalsJs.includes("Log a play on this device") && goalsJs.includes("Undo"), "device-local plays can be logged and undone");
+assert(goalsJs.includes("Remove") && goalsJs.includes("removeLocalPlay"), "local plays can be removed from the detail sheet");
+assert(goalsJs.includes("hashchange") && goalsJs.includes("leaveGoals"), "leaving the goals route clears the sheet");
+assert(goalsJs.includes("catalogGameById"), "week tiles resolve catalog games for covers");
+assert(goalsJs.includes("has-cover"), "loaded covers hide the initials fallback");
+assert(goalsJs.includes(".goals-sheet button") && goalsJs.includes("min-height:44px"), "sheet buttons keep 44px tap targets");
+assert(goalsJs.includes("prefers-reduced-motion"), "reduced motion is respected");
+assert(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(goalsJs), "goals page does not hard-code external urls");
 
 const payload = buildGoalsPayload(collection, tenByTen, plan, {});
+function playCountsQty(payload, playsDoc, bggId) {
+  const counts = collectionProgress(payload, playsDoc).counts;
+  return counts.qty[bggId] || 0;
+}
 const progress = collectionProgress(payload, fixturePlays);
 assert(progress.played === 5, "played count groups expansion alias and ignores skipped plays, got " + progress.played);
 assert(progress.remaining.some(function (game) { return game.name === "Fixture Late Preorder"; }), "preorder remains");
@@ -201,6 +225,90 @@ const friday = normalizeSlot(payload.plan.weeks[1].slots[3], payload.plan.slots)
 assert(friday.flexible === true && /2 hours/.test(friday.length), "flexible length fields");
 assert(!JSON.stringify(plan).includes("maxMinutes"), "fixture mirrors real slots without maxMinutes");
 
+const ringStart = ringProgress(payload, fixturePlays, {}, "2027-01-01");
+assert(ringStart.played === 5 && ringStart.total === collection.games.length, "ring counts played once");
+assert(ringStart.percent === Math.round((5 / collection.games.length) * 100), "ring percent");
+assert(ringStart.expected === 0 && ringStart.status === "ahead", "jan 1 pace is ahead of a zero marker");
+const ringMid = ringProgress(payload, fixturePlays, {}, "2027-01-16");
+assert(ringMid.expected > 3 && ringMid.expected < 5, "mid-january expected pace interpolates, got " + ringMid.expected);
+assert(ringMid.expectedPercent > 0 && ringMid.expectedPercent < 100, "pace marker sits on the ring");
+assert(ringMid.status === "ahead" || ringMid.status === "on pace" || ringMid.status === "behind", "pace status word");
+
+const board = tenByTenBoard(payload, fixturePlays, {});
+assert(board.rows.length === 10, "10x10 board has 10 rows");
+assert(board.rows.every(function (row) { return row.pips.length === 10; }), "each row has 10 pips");
+const tenOne = board.rows.find(function (row) { return row.name === "Fixture Ten One"; });
+assert(tenOne && tenOne.pips.filter(function (pip) { return pip.filled; }).length === 10, "filled pips cap at 10");
+const tenTwo = board.rows.find(function (row) { return row.name === "Fixture Ten Two"; });
+assert(tenTwo && tenTwo.shown === 0 && tenTwo.pips.every(function (pip) { return !pip.filled; }), "skipped player plays do not fill pips");
+assert(board.reserves.length === 8, "reserves stay off the main board");
+
+const week2 = payload.plan.weeks.find(function (week) { return week.week === 2; });
+const tiles = weekTiles(payload, fixturePlays, week2, "2027-01-08", []);
+assert(tiles.length === 5, "week 2 has five slot tiles");
+assert(tiles.every(function (tile) { return tile.state === "done" || tile.state === "planned" || tile.state === "free"; }), "week tiles use done/planned/free");
+const thursdayTile = tiles.find(function (tile) { return tile.date === "2027-01-07"; });
+assert(thursdayTile && thursdayTile.state === "planned", "unplayed thursday stays planned");
+const fridayTile = tiles.find(function (tile) { return tile.date === "2027-01-08"; });
+assert(fridayTile && fridayTile.state === "done", "harbor expansion play marks friday done");
+assert(fridayTile.badge, "week tile carries a weight/length badge");
+const detail = tileDetail(payload, fixturePlays, fridayTile, "2027-01-08");
+assert(detail.games[0] && detail.games[0].plays >= 1, "detail sheet lists plays so far");
+assert(detail.games[0].why.indexOf("Fixture Friday flexible") !== -1, "detail explains the slot");
+const later = tileDetail(payload, fixturePlays, tiles.find(function (tile) { return tile.date === "2027-01-05"; }), "2027-01-04");
+assert(later.games[0].nextDate === "2027-01-05" || later.games[0].nextDate === "", "detail next planned date");
+
+const heat = heatmapBuckets(fixturePlays, 2027);
+assert(heat.days.length === 365, "2027 heatmap has every day");
+const jan8 = heat.days.find(function (day) { return day.date === "2027-01-08"; });
+assert(jan8 && jan8.count >= 12 && jan8.level === 4, "heatmap buckets quantity");
+assert(heat.days.find(function (day) { return day.date === "2027-01-01"; }).count === 0, "empty heatmap day");
+
+const months = monthStrip(payload, "2027-01-08");
+assert(months.length === 12 && months[0].current === true, "month strip marks january");
+assert(months[0].checkpoint && months[0].checkpoint.plannedGamesPlayedAtLeastOnce === 8, "january checkpoint marked");
+assert(months[2].catchUp.length === 1 && months[2].quarterly === true, "quarterly catch-up week marked");
+
+const unplayed = collectionTiles(payload, fixturePlays, {}, { unplayed: true });
+assert(unplayed.every(function (game) { return !game.played; }) && unplayed.length === collection.games.length - 5, "unplayed filter");
+const heavy = collectionTiles(payload, fixturePlays, {}, { heavyLong: true });
+assert(heavy.some(function (game) { return game.name === "Fixture Base Harbor"; }) && heavy.every(function (game) { return game.heavyOrLong; }), "heavy/long filter");
+const pre = collectionTiles(payload, fixturePlays, {}, { preordered: true });
+assert(pre.length === 2 && pre.every(function (game) { return game.preordered; }), "preordered filter");
+const tens = collectionTiles(payload, fixturePlays, {}, { tenByTen: true });
+assert(tens.length === 10 && tens.every(function (game) { return game.tenByTen; }), "10x10 filter");
+const searchHits = collectionTiles(payload, fixturePlays, {}, { search: "harbor" });
+assert(searchHits.length === 1 && searchHits[0].name === "Fixture Base Harbor", "collection search");
+assert(collectionTiles(payload, fixturePlays, {}, {})[0].cover === "", "missing covers are not requested");
+assert(localCoverPath({ siteSlug: "azul" }) === "./covers/azul.webp", "known cover stays local");
+assert(localCoverPath({ siteSlug: "the-quacks-of-quedlinburg" }) === "./covers/the-quacks-of-quedlinburg.jpg", "known jpg cover stays local");
+assert(localCoverPath({ siteSlug: "fixture-alpha-market" }) === "", "unknown cover slug is skipped");
+
+const merged = mergePlayDocs(fixturePlays, [{ id: "local-1", date: "2027-01-10", quantity: 1, bggId: 900012, name: "Fixture Ten Two" }], payload);
+assert(collectionProgress(payload, merged).played === 6, "device-local play counts toward progress");
+assert(merged.plays[merged.plays.length - 1].source === "device", "local play stays marked as device");
+
+const groupedLocal = mergePlayDocs(fixturePlays, [{ id: "local-group", date: "2027-01-05", quantity: 1, bggId: 900002, name: "Fixture Grouped Pair" }], payload);
+assert(collectionProgress(payload, groupedLocal).played === 5, "grouped local play is superseded by the synced play");
+assert(playCountsQty(payload, groupedLocal, 900002) === 1, "grouped ids do not double count");
+
+const expansionLocal = mergePlayDocs(fixturePlays, [{ id: "local-exp", date: "2027-01-06", quantity: 1, bggId: 900004, name: "Fixture Base Harbor" }], payload);
+assert(playCountsQty(payload, expansionLocal, 900004) === 1, "expansion synced play supersedes the base local play");
+
+const aliasLocal = mergePlayDocs(fixturePlays, [{ id: "local-alias", date: "2027-01-09", quantity: 1, bggId: 438924, name: "Fixture Alias Target" }], payload);
+assert(playCountsQty(payload, aliasLocal, 438924) === 1, "alias synced play supersedes the canonical local play");
+
+const reserveLocal = mergePlayDocs(fixturePlays, [{ id: "local-reserve", date: "2027-01-08", quantity: 1, bggId: 900021, name: "Fixture Reserve One" }], payload);
+assert(playCountsQty(payload, reserveLocal, 900021) === 3, "grouped reserve quantity is not increased by a superseded local play");
+
+const qtySynced = { plays: [{ id: "sync-qty", date: "2027-01-11", quantity: 1, bggId: 900012, name: "Fixture Ten Two", codyPlayed: true }] };
+const qtyLocal = mergePlayDocs(qtySynced, [{ id: "local-qty", date: "2027-01-11", quantity: 2, bggId: 900012, name: "Fixture Ten Two" }], payload);
+assert(playCountsQty(payload, qtyLocal, 900012) === 2, " leftover local quantity remains after a smaller synced play");
+
+const otherDay = mergePlayDocs(fixturePlays, [{ id: "local-other", date: "2027-01-12", quantity: 1, bggId: 900002, name: "Fixture Grouped Pair" }], payload);
+assert(playCountsQty(payload, otherDay, 900002) === 2, "local play on another date still counts");
+assert(localPlaysForGame(payload, [{ id: "local-group", date: "2027-01-05", bggId: 900003 }], { bggId: 900002 }).length === 1, "local play lookup uses grouped ids");
+
 const xml = [
   '<plays username="fixture" total="1" page="1">',
   '<play id="55" date="2027-01-05" quantity="2" incomplete="1">',
@@ -215,7 +323,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.232";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.233";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
@@ -306,6 +414,17 @@ assert(!(earlySlot.games || []).some(function (game) { return game.bggId === 3 |
 assert(early.changedSlots <= 2, "one early play changes at most 2 slots");
 assert(early.offPlanPlays.some(function (play) { return play.bggId === 1; }), "off-plan play is marked");
 assert(!(early.weeks[2].slots[0].games || []).length, "catch-up stays empty unless a miss rolls in");
+const earlyLive = Object.assign({}, earlyPlan, { plan: Object.assign({}, earlyPlan.plan, { weeks: early.weeks }) });
+const earlyPlayWeek = earlyLive.plan.weeks[0];
+const earlyLaterWeek = earlyLive.plan.weeks[1];
+const earlyPlayTiles = weekTiles(earlyLive, { plays: [
+  { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true }
+] }, earlyPlayWeek, "2027-01-12", early.offPlanPlays);
+const earlyLaterTiles = weekTiles(earlyLive, { plays: [
+  { id: "e1", date: "2027-01-08", quantity: 1, bggId: 1, name: "Fixture Early", codyPlayed: true }
+] }, earlyLaterWeek, "2027-01-12", early.offPlanPlays);
+assert(earlyPlayTiles.some(function (tile) { return tile.offPlan && tile.name === "Fixture Early"; }), "off-plan play becomes a week tile");
+assert(!earlyLaterTiles.some(function (tile) { return (tile.games || []).some(function (game) { return game.bggId === 1; }) && !tile.offPlan; }), "early play frees its later slot tile");
 
 const noFitPlan = replanPayload();
 noFitPlan.plan.weeks[0].slots[0].games = [];
@@ -321,6 +440,11 @@ const missed = replanSchedule(replanBase, { plays: [
 ] }, { today: "2027-01-12" });
 const catchUpGames = missed.weeks[2].slots[0].games || [];
 assert(catchUpGames.some(function (game) { return game.bggId === 5 && game.movedFrom === "2027-01-06"; }), "missed game rolls forward");
+const missedLive = Object.assign({}, replanBase, { plan: Object.assign({}, replanBase.plan, { weeks: missed.weeks }) });
+const missedTiles = weekTiles(missedLive, { plays: [
+  { id: "m0", date: "2027-01-08", quantity: 1, bggId: 8, name: "Fixture Spare", codyPlayed: true }
+] }, missedLive.plan.weeks[2], "2027-01-12", missed.offPlanPlays);
+assert(missedTiles.some(function (tile) { return tile.movedFrom === "2027-01-06" && (tile.games || []).some(function (game) { return game.bggId === 5; }); }), "missed game tile shows the moved slot");
 
 const latePlan = replanPayload();
 latePlan.plan.weeks[0].slots[0].games = [

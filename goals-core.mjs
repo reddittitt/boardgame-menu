@@ -97,7 +97,8 @@ export function qualifyingPlays(playsDoc) {
       quantity: Math.floor(qty),
       incomplete: row.incomplete === true,
       bggId: asId(row.bggId),
-      name: String(row.name || "")
+      name: String(row.name || ""),
+      source: row.source === "device" ? "device" : "sync"
     });
   });
   return out;
@@ -564,3 +565,769 @@ export function expansionMapFromThings(things, games) {
   });
   return map;
 }
+
+function playMatchKey(play, index) {
+  var id = index ? (canonicalGameId(play && play.bggId, index) || asId(play && play.bggId)) : asId(play && play.bggId);
+  var date = isoDate(play && play.date);
+  if (!id || !date) return "";
+  return id + "|" + date;
+}
+
+function playQuantity(play) {
+  var qty = Number(play && play.quantity);
+  if (!Number.isFinite(qty) || qty < 1) qty = 1;
+  return Math.floor(qty);
+}
+
+export function mergePlayDocs(synced, localPlays, payload) {
+  var base = synced && typeof synced === "object" ? synced : { plays: [], updated: "" };
+  var rows = Array.isArray(base.plays) ? base.plays.slice() : [];
+  var index = payload ? buildIdIndex(payload) : null;
+  var pool = {};
+  qualifyingPlays({ plays: rows }).forEach(function (play) {
+    if (play.source === "device") return;
+    var key = playMatchKey(play, index);
+    if (!key) return;
+    pool[key] = (pool[key] || 0) + play.quantity;
+  });
+  (Array.isArray(localPlays) ? localPlays : []).forEach(function (row) {
+    if (!row || typeof row !== "object") return;
+    var local = {
+      id: String(row.id || ""),
+      date: row.date,
+      quantity: playQuantity(row),
+      incomplete: row.incomplete === true,
+      bggId: row.bggId,
+      name: row.name,
+      codyPlayed: true,
+      source: "device"
+    };
+    var key = playMatchKey(local, index);
+    var available = key ? (pool[key] || 0) : 0;
+    if (available > 0) {
+      var used = Math.min(available, local.quantity);
+      pool[key] = available - used;
+      local.quantity -= used;
+    }
+    if (local.quantity > 0) rows.push(local);
+  });
+  return { plays: rows, updated: base.updated || "" };
+}
+
+export function localPlaysForGame(payload, localPlays, game) {
+  var index = payload ? buildIdIndex(payload) : null;
+  var want = index ? (canonicalGameId(game && game.bggId, index) || asId(game && game.bggId)) : asId(game && game.bggId);
+  return (Array.isArray(localPlays) ? localPlays : []).filter(function (row) {
+    if (!row) return false;
+    var got = index ? (canonicalGameId(row.bggId, index) || asId(row.bggId)) : asId(row.bggId);
+    return want && got === want;
+  });
+}
+
+export function gameInitials(name) {
+  var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+}
+
+export function tileHue(id) {
+  var n = asId(id) || 1;
+  return (n * 47) % 360;
+}
+
+export function localCoverPath(game) {
+  var slug = String(game && game.siteSlug || "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return "";
+  var ext = LOCAL_COVERS[slug];
+  if (!ext) return "";
+  return "./covers/" + slug + "." + ext;
+}
+
+export function catalogGameById(payload, bggId) {
+  var index = buildIdIndex(payload);
+  var primary = canonicalGameId(bggId, index) || asId(bggId);
+  return index.gameByPrimary[primary] || null;
+}
+
+export function weightLengthBadge(game) {
+  if (!game) return "";
+  var bits = [];
+  if (game.weightClass) bits.push(String(game.weightClass));
+  if (game.lengthClass) bits.push(String(game.lengthClass));
+  if (!bits.length && game.sizeLengthClass) bits.push(String(game.sizeLengthClass).replace(/-/g, " · "));
+  var minutes = Number(game.minutes) || Number(game.maxMinutes) || 0;
+  if (minutes) bits.push(minutes + " min");
+  return bits.join(" · ");
+}
+
+export function ringProgress(payload, playsDoc, swaps, today) {
+  var header = headerProgress(payload, playsDoc, swaps, today);
+  var total = Number(header.total) || 0;
+  var played = Number(header.played) || 0;
+  var expected = Number(header.playExpected) || 0;
+  var percent = total > 0 ? Math.round((played / total) * 100) : 0;
+  var expectedPercent = total > 0 ? Math.max(0, Math.min(100, (expected / total) * 100)) : 0;
+  var tenTarget = Number(header.tenTarget) || 0;
+  var tenTotal = Number(header.tenTotal) || 0;
+  return {
+    played: played,
+    total: total,
+    percent: percent,
+    expected: expected,
+    expectedPercent: expectedPercent,
+    status: header.playStatus,
+    tenTotal: tenTotal,
+    tenTarget: tenTarget,
+    tenPercent: tenTarget > 0 ? Math.round((tenTotal / tenTarget) * 100) : 0,
+    tenExpected: Number(header.tenExpected) || 0,
+    tenStatus: header.tenStatus,
+    checkpoint: header.checkpoint
+  };
+}
+
+export function tenByTenBoard(payload, playsDoc, swaps) {
+  var ten = tenByTenProgress(payload, playsDoc, swaps);
+  var rows = ten.rows.map(function (row) {
+    var pips = [];
+    for (var i = 0; i < TEN_TARGET; i++) {
+      pips.push({ index: i, filled: i < row.shown });
+    }
+    return {
+      bggId: row.bggId,
+      name: row.name,
+      plays: row.plays,
+      shown: row.shown,
+      target: row.target,
+      swappedFrom: row.swappedFrom,
+      swappedFromName: row.swappedFromName,
+      pips: pips
+    };
+  });
+  return {
+    rows: rows,
+    reserves: ten.reserves,
+    usedReserves: ten.usedReserves,
+    total: ten.total,
+    target: ten.target
+  };
+}
+
+function gameIds(game) {
+  var ids = Array.isArray(game && game.bggIds) && game.bggIds.length ? game.bggIds.slice() : [];
+  if (game && game.bggId) ids.push(game.bggId);
+  return ids.map(asId).filter(Boolean);
+}
+
+function playsForGame(payload, playsDoc, game) {
+  var counts = playCountsByGame(payload, playsDoc);
+  var seen = {};
+  var dates = [];
+  var qty = 0;
+  gameIds(game).forEach(function (id) {
+    var primary = canonicalGameId(id, counts.index) || id;
+    if (seen[primary]) return;
+    seen[primary] = true;
+    qty += counts.qty[primary] || 0;
+    (counts.dates[primary] || []).forEach(function (date) { dates.push(date); });
+  });
+  dates.sort();
+  return { qty: qty, dates: dates, once: qty > 0 };
+}
+
+export function nextPlannedDate(payload, game, today) {
+  var weeks = payload && payload.plan && Array.isArray(payload.plan.weeks) ? payload.plan.weeks : [];
+  var date = isoDate(today);
+  var ids = {};
+  gameIds(game).forEach(function (id) { ids[id] = true; });
+  var index = buildIdIndex(payload);
+  var want = canonicalGameId(game && game.bggId, index) || asId(game && game.bggId);
+  for (var w = 0; w < weeks.length; w++) {
+    var slots = Array.isArray(weeks[w].slots) ? weeks[w].slots : [];
+    for (var s = 0; s < slots.length; s++) {
+      var slotDate = isoDate(slots[s].date || weeks[w].start);
+      if (date && slotDate && slotDate < date) continue;
+      var games = Array.isArray(slots[s].games) ? slots[s].games : [];
+      for (var g = 0; g < games.length; g++) {
+        var got = canonicalGameId(games[g].bggId, index) || asId(games[g].bggId);
+        if (got === want || ids[asId(games[g].bggId)]) return slotDate;
+      }
+      var days = Array.isArray(slots[s].days) ? slots[s].days : [];
+      for (var d = 0; d < days.length; d++) {
+        var dayDate = isoDate(days[d].date) || slotDate;
+        if (date && dayDate && dayDate < date) continue;
+        var dayGames = Array.isArray(days[d].games) ? days[d].games : [];
+        for (var dg = 0; dg < dayGames.length; dg++) {
+          var dayId = canonicalGameId(dayGames[dg].bggId, index) || asId(dayGames[dg].bggId);
+          if (dayId === want || ids[asId(dayGames[dg].bggId)]) return dayDate;
+        }
+      }
+    }
+  }
+  return "";
+}
+
+function slotGames(slot) {
+  var games = Array.isArray(slot && slot.games) ? slot.games.slice() : [];
+  (Array.isArray(slot && slot.days) ? slot.days : []).forEach(function (day) {
+    (Array.isArray(day.games) ? day.games : []).forEach(function (game) {
+      if (!games.some(function (row) { return asId(row.bggId) === asId(game.bggId); })) games.push(game);
+    });
+  });
+  return games;
+}
+
+export function weekTiles(payload, playsDoc, week, today, offPlanPlays) {
+  var tiles = [];
+  if (!week) return tiles;
+  var catalog = payload && payload.plan ? payload.plan.slots : {};
+  (week.slots || []).forEach(function (slot, idx) {
+    var view = normalizeSlot(slot, catalog);
+    var games = slotGames(view);
+    var playedFlags = games.map(function (game) {
+      return playedThisWeek(payload, playsDoc, week, game);
+    });
+    var state = "planned";
+    if (view.skipped) state = "skipped";
+    else if (!games.length) state = "free";
+    else if (playedFlags.length && playedFlags.every(Boolean)) state = "done";
+    var first = games[0] || null;
+    var catalogGame = first ? catalogGameById(payload, first.bggId) : null;
+    var badgeSource = catalogGame || first;
+    tiles.push({
+      key: [week.week, view.id, view.date || "", idx].join("|"),
+      kind: "slot",
+      slotId: view.id,
+      name: view.name,
+      day: view.day,
+      date: view.date,
+      endDate: view.endDate,
+      length: view.length,
+      players: view.players,
+      flexible: view.flexible,
+      conflictNote: view.conflictNote,
+      dateNote: view.dateNote,
+      skipped: view.skipped,
+      skipReason: view.skipReason,
+      open: view.open,
+      games: games,
+      state: state,
+      badge: weightLengthBadge(badgeSource) || view.length || "",
+      movedFrom: games.map(function (game) { return game.movedFrom || ""; }).filter(Boolean)[0] || "",
+      offPlan: false
+    });
+  });
+  var start = isoDate(week.start);
+  var end = isoDate(week.end);
+  (Array.isArray(offPlanPlays) ? offPlanPlays : []).forEach(function (play, idx) {
+    if (!play || !isoDate(play.date) || play.date < start || play.date > end) return;
+    var catalogGame = catalogGameById(payload, play.bggId);
+    tiles.push({
+      key: "off|" + (play.id || idx),
+      kind: "off-plan",
+      slotId: "",
+      name: (catalogGame && catalogGame.name) || play.name || "Off-plan play",
+      day: weekdayName(play.date),
+      date: play.date,
+      endDate: "",
+      length: "",
+      players: "",
+      flexible: false,
+      conflictNote: "",
+      dateNote: "",
+      skipped: false,
+      skipReason: "",
+      open: "",
+      games: [{ bggId: play.bggId, name: (catalogGame && catalogGame.name) || play.name }],
+      state: "done",
+      badge: weightLengthBadge(catalogGame),
+      movedFrom: "",
+      offPlan: true
+    });
+  });
+  void today;
+  return tiles;
+}
+
+export function tileDetail(payload, playsDoc, tile, today) {
+  var games = tile && Array.isArray(tile.games) ? tile.games : [];
+  var rows = games.map(function (game) {
+    var catalog = catalogGameById(payload, game.bggId) || game;
+    var history = playsForGame(payload, playsDoc, catalog);
+    var why = [];
+    if (game.purpose) why.push(String(game.purpose));
+    if (tile && tile.name) why.push("Slotted for " + tile.name);
+    if (tile && tile.day) why.push(tile.day);
+    if (tile && tile.length) why.push(tile.length);
+    if (tile && tile.flexible) why.push("Flexible slot");
+    if (game.movedFrom) why.push("Moved from " + game.movedFrom);
+    if (tile && tile.offPlan) why.push("Played off-plan");
+    if (game.tenByTen) why.push("Counts toward 10x10");
+    return {
+      bggId: catalog.bggId || game.bggId,
+      name: catalog.name || game.name,
+      plays: history.qty,
+      dates: history.dates,
+      why: why.join(" · "),
+      nextDate: nextPlannedDate(payload, catalog, today),
+      badge: weightLengthBadge(catalog) || weightLengthBadge(game),
+      siteSlug: catalog.siteSlug || "",
+      tenByTen: game.tenByTen === true
+    };
+  });
+  return {
+    title: tile && tile.name ? tile.name : "Session",
+    state: tile && tile.state ? tile.state : "planned",
+    date: tile && tile.date ? tile.date : "",
+    day: tile && tile.day ? tile.day : "",
+    length: tile && tile.length ? tile.length : "",
+    players: tile && tile.players ? tile.players : "",
+    conflictNote: tile && tile.conflictNote ? tile.conflictNote : "",
+    dateNote: tile && tile.dateNote ? tile.dateNote : "",
+    skipReason: tile && tile.skipReason ? tile.skipReason : "",
+    open: tile && tile.open ? tile.open : "",
+    games: rows
+  };
+}
+
+function yearDays(year) {
+  var days = [];
+  var cursor = new Date(Date.UTC(year, 0, 1));
+  while (cursor.getUTCFullYear() === year) {
+    var iso = cursor.toISOString().slice(0, 10);
+    days.push(iso);
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return days;
+}
+
+export function heatmapBuckets(playsDoc, year) {
+  var y = Number(year) || 2027;
+  var counts = {};
+  qualifyingPlays(playsDoc).forEach(function (play) {
+    if (play.date.slice(0, 4) !== String(y)) return;
+    counts[play.date] = (counts[play.date] || 0) + play.quantity;
+  });
+  var days = yearDays(y).map(function (date) {
+    var n = counts[date] || 0;
+    var level = 0;
+    if (n >= 4) level = 4;
+    else if (n === 3) level = 3;
+    else if (n === 2) level = 2;
+    else if (n === 1) level = 1;
+    return { date: date, count: n, level: level, weekday: weekdayName(date) };
+  });
+  var max = days.reduce(function (hi, day) { return Math.max(hi, day.count); }, 0);
+  return { year: y, days: days, max: max, total: days.reduce(function (sum, day) { return sum + day.count; }, 0) };
+}
+
+export function monthStrip(payload, today) {
+  var weeks = payload && payload.plan && Array.isArray(payload.plan.weeks) ? payload.plan.weeks : [];
+  var monthly = payload && payload.plan && payload.plan.checkpoints && Array.isArray(payload.plan.checkpoints.monthly)
+    ? payload.plan.checkpoints.monthly
+    : [];
+  var date = isoDate(today) || PLAYS_START;
+  var year = date.slice(0, 4);
+  var months = [];
+  for (var m = 1; m <= 12; m++) {
+    var key = year + "-" + String(m).padStart(2, "0");
+    var catchUp = weeks.filter(function (week) {
+      return week.catchUpBuffer === true && monthKey(week.start) === key;
+    }).map(function (week) {
+      return { week: week.week, start: week.start, end: week.end };
+    });
+    var checkpoint = monthly.find(function (row) { return monthKey(row.asOf) === key; }) || null;
+    months.push({
+      key: key,
+      month: m,
+      current: date.slice(0, 7) === key,
+      catchUp: catchUp,
+      quarterly: catchUp.length > 0 && (m === 3 || m === 6 || m === 9 || m === 12),
+      checkpoint: checkpoint ? {
+        asOf: checkpoint.asOf,
+        plannedGamesPlayedAtLeastOnce: checkpoint.plannedGamesPlayedAtLeastOnce,
+        plannedTenByTenPlays: checkpoint.plannedTenByTenPlays
+      } : null
+    });
+  }
+  return months;
+}
+
+function tenIdSet(payload, swaps) {
+  var ids = {};
+  var board = tenByTenProgress(payload, { plays: [] }, swaps);
+  board.rows.forEach(function (row) { ids[asId(row.bggId)] = true; });
+  return ids;
+}
+
+export function collectionTiles(payload, playsDoc, swaps, filters) {
+  filters = filters || {};
+  var counts = playCountsByGame(payload, playsDoc);
+  var tenIds = tenIdSet(payload, swaps);
+  var query = String(filters.search || "").trim().toLowerCase();
+  var games = counts.index.games.map(function (game) {
+    var id = asId(game.bggId);
+    var played = !!counts.once[id];
+    return {
+      bggId: id,
+      name: game.name,
+      played: played,
+      plays: counts.qty[id] || 0,
+      preordered: game.preordered === true || game.status === "preordered",
+      arrived: gameArrived(game),
+      arrival: arrivalNote(game),
+      heavyOrLong: heavyOrLong(game),
+      tenByTen: !!tenIds[id],
+      badge: weightLengthBadge(game),
+      siteSlug: game.siteSlug || "",
+      initials: gameInitials(game.name),
+      hue: tileHue(id),
+      cover: localCoverPath(game)
+    };
+  });
+  return games.filter(function (game) {
+    if (filters.unplayed && game.played) return false;
+    if (filters.heavyLong && !game.heavyOrLong) return false;
+    if (filters.preordered && !game.preordered) return false;
+    if (filters.tenByTen && !game.tenByTen) return false;
+    if (query && String(game.name || "").toLowerCase().indexOf(query) === -1) return false;
+    return true;
+  });
+}
+
+export function makeLocalPlay(game, date) {
+  var id = asId(game && game.bggId);
+  var when = isoDate(date) || PLAYS_START;
+  return {
+    id: "local-" + when + "-" + id + "-" + String(Date.now()),
+    date: when,
+    quantity: 1,
+    incomplete: false,
+    bggId: id,
+    name: String(game && game.name || ""),
+    codyPlayed: true,
+    source: "device"
+  };
+}
+
+export var LOCAL_COVERS = {
+  "20-strong": "webp",
+  "7-wonders-architects": "webp",
+  "7-wonders-dice": "webp",
+  "7-wonders-duel": "webp",
+  "7-wonders-second-edition": "webp",
+  "7-wonders": "webp",
+  "a-gest-of-robin-hood": "webp",
+  "a-place-for-all-my-books": "webp",
+  "acquire": "webp",
+  "aeon-trespass-odyssey": "webp",
+  "age-of-innovation": "webp",
+  "agent-avenue": "webp",
+  "air-land-and-sea-critters-at-war": "webp",
+  "air-land-sea-critters-at-war": "webp",
+  "altera": "webp",
+  "an-infamous-traffic-second-edition": "webp",
+  "anachrony": "webp",
+  "android-netrunner": "webp",
+  "annulet": "webp",
+  "archduke": "webp",
+  "arcs": "webp",
+  "ark-nova": "webp",
+  "arkham-horror-the-card-game-revised-core-set": "webp",
+  "arkham-horror-the-card-game": "webp",
+  "azul-duel": "webp",
+  "azul": "webp",
+  "backgammon": "webp",
+  "bad-company": "webp",
+  "barony": "webp",
+  "barrage": "webp",
+  "blokus": "webp",
+  "blood-on-the-clocktower": "webp",
+  "bomb-busters": "webp",
+  "boreal": "webp",
+  "brass-birmingham": "webp",
+  "brass-lancashire": "webp",
+  "brass-pittsburgh": "webp",
+  "brick-like-this": "webp",
+  "brink": "webp",
+  "burgle-bros-2-the-casino-capers": "webp",
+  "burgle-bros-3-future-flip": "webp",
+  "burgle-bros": "webp",
+  "camel-up-the-card-game": "webp",
+  "camel-up": "webp",
+  "candy-land-bluey": "webp",
+  "cant-stop": "webp",
+  "caper-europe": "webp",
+  "captain-flip": "webp",
+  "cartographers": "webp",
+  "castle-combo": "webp",
+  "catan-on-the-road": "webp",
+  "catan": "webp",
+  "catch-sketch": "webp",
+  "catch-the-moon": "webp",
+  "caylus-1303": "webp",
+  "celestia": "webp",
+  "century-golem-edition": "webp",
+  "chess": "webp",
+  "chronicles-of-crime": "webp",
+  "civolution": "webp",
+  "clank-catacombs": "webp",
+  "clank-legacy-acquisitions-incorporated": "webp",
+  "clans-of-caledonia": "webp",
+  "codenames": "webp",
+  "coffee-rush-winter": "webp",
+  "coin-age": "webp",
+  "concordia": "webp",
+  "container": "webp",
+  "corps-of-discovery-duo": "webp",
+  "corps-of-discovery-ultimate-edition": "webp",
+  "cover-your-assets": "webp",
+  "cozy-stickerville": "webp",
+  "critters-at-war-flies-lies-and-supplies": "webp",
+  "cryptid": "webp",
+  "cthulhu-death-may-die": "webp",
+  "cubeo": "webp",
+  "cult-following": "webp",
+  "darwins-journey": "webp",
+  "decrypto": "webp",
+  "deep-regrets": "webp",
+  "dice-of-pirates": "webp",
+  "dice-throne": "webp",
+  "dont-get-got": "webp",
+  "dorfromantik-the-board-game": "webp",
+  "dragon-castle": "webp",
+  "dune-imperium-uprising": "webp",
+  "dune-imperium": "webp",
+  "dungeon-fighter": "webp",
+  "dutch-blitz": "webp",
+  "earth": "webp",
+  "eclipse-second-dawn-for-the-galaxy": "webp",
+  "endeavor-deep-sea": "webp",
+  "eternal-decks": "webp",
+  "everdell-journeys": "webp",
+  "everdell": "webp",
+  "exploding-minions": "webp",
+  "explorers-of-navoria": "webp",
+  "final-girl-core-box": "webp",
+  "finspan": "webp",
+  "fire-tower": "webp",
+  "five-crowns": "webp",
+  "flamecraft": "webp",
+  "flamme-rouge": "webp",
+  "flip-7": "webp",
+  "fliptoons-season-2": "webp",
+  "fliptoons": "webp",
+  "fog-of-love": "webp",
+  "food-chain-island": "webp",
+  "food-chain-magnate": "webp",
+  "for-sale-autorama": "webp",
+  "for-sale": "webp",
+  "forbidden-island": "webp",
+  "forest-shuffle": "webp",
+  "foundations-of-metropolis": "webp",
+  "fractured-sky": "webp",
+  "frosthaven": "webp",
+  "gaia-project": "webp",
+  "galactic-cruise": "webp",
+  "gather-an-everdell-card-game": "webp",
+  "gatsby": "webp",
+  "gloomhaven-buttons-and-bugs": "webp",
+  "got-five": "webp",
+  "graft": "webp",
+  "great-western-trail-new-zealand": "webp",
+  "great-western-trail-second-edition": "webp",
+  "growing-grounds": "webp",
+  "gruntz": "webp",
+  "hanabi": "webp",
+  "harmonies": "webp",
+  "harvest": "webp",
+  "heat-pedal-to-the-metal": "webp",
+  "hegemony-lead-your-class-to-victory": "webp",
+  "hive-pocket": "webp",
+  "honors-end": "webp",
+  "hot-streak": "webp",
+  "hypothetically": "webp",
+  "iki": "webp",
+  "inheritors": "webp",
+  "inhuman-conditions": "webp",
+  "inkling": "webp",
+  "jaipur": "webp",
+  "john-company-second-edition": "webp",
+  "jungo": "webp",
+  "kinfire-delve-vainglorys-grotto": "webp",
+  "kingdom-death-monster": "webp",
+  "kingdomino-origins": "webp",
+  "kingdomino": "webp",
+  "klask": "webp",
+  "lairs": "webp",
+  "le-havre": "webp",
+  "light-speed-arena": "webp",
+  "lisboa": "webp",
+  "long-shot": "webp",
+  "lost-cities": "webp",
+  "magic-maze-pocket": "webp",
+  "magical-athlete-second-wind": "webp",
+  "magical-athlete": "webp",
+  "mansions-of-madness-second-edition": "webp",
+  "marvel-champions-the-card-game": "webp",
+  "marvel-villainous": "webp",
+  "masques": "webp",
+  "mechs-vs-minions": "webp",
+  "men-nefer": "webp",
+  "mindbug-first-contact": "webp",
+  "mini-rogue": "webp",
+  "money": "webp",
+  "monkey-palace": "webp",
+  "monopoly-deal": "webp",
+  "moon-colony-bloodbath": "webp",
+  "moon": "webp",
+  "moonrakers-titan-edition": "webp",
+  "moonrakers": "webp",
+  "moonrollers": "webp",
+  "mountain-goats-legacy": "webp",
+  "my-gold-mine": "webp",
+  "my-lil-everdell": "webp",
+  "mycelia": "webp",
+  "mythic-mischief-vol-II": "webp",
+  "mythic-mischief-vol-ii": "webp",
+  "mythic-mischief": "webp",
+  "new-york-zoo": "webp",
+  "night-at-the-zoo": "webp",
+  "nimalia": "webp",
+  "oath": "webp",
+  "oathsworn-into-the-deepwood": "webp",
+  "obsession": "webp",
+  "on-mars": "webp",
+  "one-deck-dungeon": "webp",
+  "onitama": "webp",
+  "ostia-mariner-edition": "webp",
+  "paladins-of-the-west-kingdom": "webp",
+  "palm-island": "webp",
+  "pan-am": "webp",
+  "pandemic-legacy-season-0": "webp",
+  "pandemic-legacy-season-1": "webp",
+  "pandemic-legacy-season-2": "webp",
+  "pandemic": "webp",
+  "parks-europe": "webp",
+  "parks-second-edition": "webp",
+  "parks": "webp",
+  "patchwork": "webp",
+  "patterns": "webp",
+  "pillars-of-fate": "webp",
+  "play-nine": "webp",
+  "point-city": "webp",
+  "point-galaxy": "webp",
+  "point-salad": "webp",
+  "prey-another-day": "webp",
+  "project-elite": "webp",
+  "project-l": "webp",
+  "ra-the-dice-game": "webp",
+  "raccoon-tycoon": "webp",
+  "radlands": "webp",
+  "rage": "webp",
+  "rallyman-gt": "webp",
+  "ravine": "webp",
+  "rebel-princess-deluxe-edition": "webp",
+  "revive": "webp",
+  "rival-cities": "webp",
+  "rook": "webp",
+  "root": "webp",
+  "rummikub": "webp",
+  "sagrada": "webp",
+  "sail": "webp",
+  "scales-of-fate": "webp",
+  "scout": "webp",
+  "sea-salt-and-paper": "webp",
+  "sequence": "webp",
+  "seti": "webp",
+  "shallow-regrets": "webp",
+  "shobu": "webp",
+  "similo": "webp",
+  "skip-bo": "webp",
+  "skulls-of-sedlec-essential-collection": "webp",
+  "sky-team": "webp",
+  "slay-the-spire-the-board-game": "webp",
+  "sleeping-gods": "webp",
+  "sniper-elite-the-board-game": "webp",
+  "soar": "webp",
+  "solstis": "webp",
+  "space-base": "webp",
+  "spicy": "webp",
+  "splendor-duel": "webp",
+  "splendor": "webp",
+  "spots": "webp",
+  "square-one": "webp",
+  "star-wars-imperial-assault": "webp",
+  "star-wars-the-deckbuilding-game": "webp",
+  "star-wars-villainous": "webp",
+  "startups": "webp",
+  "stella-dixit-universe": "webp",
+  "stomp-the-plank": "webp",
+  "survive-the-island": "webp",
+  "tacta": "webp",
+  "tag-team-arthurs-legacy": "webp",
+  "tag-team-snk-arcade-legends": "webp",
+  "tag-team": "webp",
+  "tak": "webp",
+  "take-time": "webp",
+  "targi": "webp",
+  "tenby": "webp",
+  "tend": "webp",
+  "terra-mystica": "webp",
+  "thats-not-a-hat": "webp",
+  "the-architects-of-amytis": "webp",
+  "the-castles-of-burgundy-the-dice-game": "webp",
+  "the-crew-journey-to-the-ends-of-the-earth": "webp",
+  "the-crew-mission-deep-sea": "webp",
+  "the-crew-the-quest-for-planet-nine": "webp",
+  "the-fellowship-of-the-ring-trick-taking-game": "webp",
+  "the-fox-in-the-forest": "webp",
+  "the-gang": "webp",
+  "the-lord-of-the-rings-duel-for-middle-earth": "webp",
+  "the-lord-of-the-rings-the-fellowship-of-the-ring-trick-taking-game": "webp",
+  "the-old-kings-crown": "webp",
+  "the-quacks-of-quedlinburg": "jpg",
+  "the-two-towers-trick-taking-game": "webp",
+  "the-vale-of-eternity": "webp",
+  "the-white-castle": "webp",
+  "through-the-ages-a-new-story-of-civilization": "webp",
+  "thunder-road-ignition": "webp",
+  "thunder-road-vendetta-maximum-chrome": "webp",
+  "thunder-road-vendetta": "webp",
+  "thunder-road": "webp",
+  "ticket-to-ride-first-journey-u-s": "webp",
+  "ticket-to-ride": "webp",
+  "time-to-panic": "webp",
+  "tiny-epic-galaxies": "webp",
+  "tiny-towns": "webp",
+  "too-many-bones": "webp",
+  "toy-battle": "webp",
+  "trek-12-himalaya": "webp",
+  "trio": "webp",
+  "turing-machine": "webp",
+  "typeset": "webp",
+  "underwater-cities": "webp",
+  "unicorn-glitterluck-cloud-stacking": "webp",
+  "unmatched-adventures-tales-to-amaze": "webp",
+  "unmatched-adventures-teenage-mutant-ninja-turtles": "webp",
+  "unmatched-battle-of-legends-volume-one": "webp",
+  "unmatched-brains-and-brawn": "webp",
+  "unmatched-houdini-vs-the-genie": "webp",
+  "unmatched-stars-and-stripes": "webp",
+  "unmatched": "webp",
+  "vegetable-stock": "webp",
+  "vinhos-deluxe-edition": "webp",
+  "viticulture-essential-edition": "webp",
+  "voidfall": "webp",
+  "wandering-towers": "webp",
+  "war-of-the-ring-the-card-game": "webp",
+  "watergate": "webp",
+  "welcome-to-the-moon": "webp",
+  "wingspan-pocket": "webp",
+  "wingspan": "webp",
+  "winnie-the-pooh-serious-detective": "webp",
+  "wizard": "webp",
+  "wondrous-creatures": "webp",
+  "wyrmspan": "webp",
+  "zenith": "webp",
+};

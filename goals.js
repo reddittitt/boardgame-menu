@@ -11,6 +11,7 @@
   var STORE = "kv";
   var KEY_ID = "device-key";
   var SWAP_ID = "swaps";
+  var LOCAL_ID = "local-plays";
 
   var cryptoMod = null;
   var core = null;
@@ -23,7 +24,14 @@
     payload: null,
     plays: null,
     swaps: {},
-    key: null
+    localPlays: [],
+    key: null,
+    tab: "week",
+    filters: { unplayed: false, heavyLong: false, preordered: false, tenByTen: false, search: "" },
+    sheet: null,
+    undo: null,
+    monthFocus: "",
+    sheetOpen: false
   };
 
   function el(tag, attrs, text) {
@@ -52,35 +60,107 @@
     return y + "-" + m + "-" + d;
   }
 
+  function reducedMotion() {
+    try {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (err) {
+      return false;
+    }
+  }
+
   function ensureStyles() {
     if (document.getElementById("goals-styles")) return;
     var style = document.createElement("style");
     style.id = "goals-styles";
     style.textContent = [
-      ".goals-page{min-width:0;max-width:100%;overflow-wrap:anywhere;color:var(--fg,#111);padding:0 0 24px}",
-      ".goals-page h1{margin:0 0 8px;font-size:1.6rem}",
-      ".goals-page h2{margin:18px 0 8px;font-size:1.15rem}",
+      ".goals-page{min-width:0;max-width:100%;overflow-wrap:anywhere;color:var(--fg,#111);padding:0 0 88px}",
+      ".goals-page h1{margin:0 0 8px;font-size:1.55rem;letter-spacing:-.02em}",
+      ".goals-page h2{margin:0 0 10px;font-size:1.12rem}",
       ".goals-page h3{margin:12px 0 6px;font-size:1rem}",
       ".goals-page p{margin:0 0 8px;line-height:1.4}",
-      ".goals-page button,.goals-page summary,.goals-page input,.goals-page select{box-sizing:border-box;min-height:44px;font:inherit;color:var(--fg,#111)}",
-      ".goals-page button{padding:8px 12px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);cursor:pointer}",
-      ".goals-page input,.goals-page select{width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff)}",
-      ".goals-page button:focus-visible,.goals-page a:focus-visible,.goals-page summary:focus-visible,.goals-page input:focus-visible,.goals-page select:focus-visible{outline:3px solid var(--brand,#0b63ff);outline-offset:2px}",
-      ".goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:16px;padding:12px;margin:0 0 12px}",
+      ".goals-page button,.goals-page summary,.goals-page input,.goals-page select,.goals-sheet button,.goals-sheet input,.goals-undo button{box-sizing:border-box;min-width:44px;min-height:44px;font:inherit;color:var(--fg,#111)}",
+      ".goals-page button,.goals-sheet button,.goals-undo button{padding:8px 12px;border-radius:14px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);cursor:pointer}",
+      ".goals-page input,.goals-page select,.goals-sheet input{width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--border,#dcdce6);background:var(--card,#fff);font-size:16px}",
+      ".goals-page button:focus-visible,.goals-page a:focus-visible,.goals-page summary:focus-visible,.goals-page input:focus-visible,.goals-page select:focus-visible,.goals-sheet button:focus-visible,.goals-undo button:focus-visible{outline:3px solid var(--brand,#0b63ff);outline-offset:2px}",
+      ".goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:0 10px 24px color-mix(in srgb,var(--fg,#111) 6%,transparent)}",
       ".goals-muted{color:var(--muted,#3a3a3a);font-size:.9rem}",
       ".goals-status{font-weight:650}",
-      ".goals-bar-track{height:10px;border-radius:999px;background:var(--border,#dcdce6);overflow:hidden;margin:6px 0}",
-      ".goals-bar-fill{display:block;height:100%;background:var(--fg,#111);border-radius:999px}",
-      ".goals-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border,#e6e6ef)}",
-      ".goals-row:last-child{border-bottom:0}",
-      ".goals-name{flex:1 1 10rem;min-width:0}",
-      ".goals-count{font-variant-numeric:tabular-nums;font-weight:650}",
-      ".goals-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;border:1px solid var(--border,#dcdce6);font-size:.75rem}",
-      ".goals-check{color:var(--brand,#0b63ff);font-weight:700;margin-right:4px}",
-      ".goals-list{margin:0;padding:0;list-style:none}",
-      ".goals-list li{margin:0 0 6px}",
+      ".goals-hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}",
+      ".goals-ring{width:132px;height:132px;position:relative}",
+      ".goals-ring svg{width:132px;height:132px;transform:rotate(-90deg)}",
+      ".goals-ring-track,.goals-ring-fill{fill:none;stroke-width:10}",
+      ".goals-ring-track{stroke:color-mix(in srgb,var(--border,#dcdce6) 80%,var(--fg,#111) 8%)}",
+      ".goals-ring-fill{stroke:var(--brand,#0b63ff);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}",
+      ".goals-ring-pace{fill:var(--fg,#111);stroke:var(--card,#fff);stroke-width:2}",
+      ".goals-ring-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}",
+      ".goals-ring-core strong{font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1}",
+      ".goals-ring-core span{font-size:.78rem;color:var(--muted,#3a3a3a)}",
+      ".goals-pace{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.82rem;border:1px solid var(--border,#dcdce6)}",
+      ".goals-pace[data-pace=ahead]{background:color-mix(in srgb,#1f8a4c 18%,var(--card,#fff));color:#146c38}",
+      ".goals-pace[data-pace=behind]{background:color-mix(in srgb,#b42318 16%,var(--card,#fff));color:#8f1d14}",
+      ".goals-pace[data-pace='on pace']{background:color-mix(in srgb,var(--brand,#0b63ff) 14%,var(--card,#fff))}",
+      ".goals-kicker{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#3a3a3a);font-weight:700}",
+      ".goals-mini{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}",
+      ".goals-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:3;padding:6px 0;background:color-mix(in srgb,var(--bg,#f6f7fb) 88%,transparent)}",
+      ".goals-tabs button{min-height:44px;padding:8px 4px;border-radius:12px;font-size:.82rem;font-weight:700}",
+      ".goals-tabs button[aria-selected=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".goals-board{display:flex;flex-direction:column;gap:10px}",
+      ".goals-board-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg,#f6f7fb) 70%,var(--card,#fff));border:1px solid var(--border,#e6e6ef)}",
+      ".goals-board-head{display:flex;justify-content:space-between;gap:8px;align-items:center}",
+      ".goals-board-name{font-weight:700;min-width:0}",
+      ".goals-pips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}",
+      ".goals-pip{aspect-ratio:1;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg,#111) 28%,var(--border,#dcdce6));background:color-mix(in srgb,var(--card,#fff) 55%,var(--border,#dcdce6));transform:scale(.92)}",
+      ".goals-pip.is-on{background:var(--brand,#0b63ff);border-color:var(--brand,#0b63ff);transform:scale(1);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#0b63ff) 22%,transparent)}",
+      ".goals-week{display:flex;flex-direction:column;gap:10px}",
+      ".goals-tile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;padding:10px;border-radius:18px;min-height:76px}",
+      ".goals-tile[data-state=done]{border-color:color-mix(in srgb,#1f8a4c 50%,var(--border,#dcdce6));background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
+      ".goals-tile[data-state=planned]{background:var(--card,#fff)}",
+      ".goals-tile[data-state=free]{border-style:dashed}",
+      ".goals-tile[data-state=skipped]{opacity:.72}",
+      ".goals-art{width:64px;height:64px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:0 0 auto}",
+      ".goals-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
+      ".goals-art span{position:relative;z-index:1}",
+      ".goals-art.has-cover span{visibility:hidden}",
+      ".goals-tile-copy{min-width:0}",
+      ".goals-tile-copy strong{display:block}",
+      ".goals-badge,.goals-chip{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;border:1px solid var(--border,#dcdce6);font-size:.74rem;font-weight:700;margin:2px 4px 0 0}",
+      ".goals-chip[data-state=done]{background:#146c38;color:#fff;border-color:#146c38}",
+      ".goals-chip[data-state=planned]{background:color-mix(in srgb,var(--brand,#0b63ff) 16%,var(--card,#fff))}",
+      ".goals-chip[data-state=free]{background:color-mix(in srgb,var(--fg,#111) 8%,var(--card,#fff))}",
+      ".goals-heat-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}",
+      ".goals-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;width:max-content}",
+      ".goals-heat i{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--fg,#111) 12%,var(--card,#fff));display:block;border:1px solid color-mix(in srgb,var(--fg,#111) 10%,transparent)}",
+      ".goals-heat i[data-level='1']{background:color-mix(in srgb,var(--brand,#0b63ff) 35%,var(--card,#fff))}",
+      ".goals-heat i[data-level='2']{background:color-mix(in srgb,var(--brand,#0b63ff) 55%,var(--card,#fff))}",
+      ".goals-heat i[data-level='3']{background:color-mix(in srgb,var(--brand,#0b63ff) 75%,var(--card,#fff))}",
+      ".goals-heat i[data-level='4']{background:var(--brand,#0b63ff)}",
+      ".goals-months{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}",
+      ".goals-month{flex:0 0 auto;min-width:72px;min-height:72px;border-radius:16px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}",
+      ".goals-month[aria-current=true]{border-color:var(--brand,#0b63ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#0b63ff) 30%,transparent)}",
+      ".goals-month .mark{font-size:.7rem;font-weight:700}",
+      ".goals-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}",
+      ".goals-filters button[aria-pressed=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".goals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
+      ".goals-game{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;min-height:148px;text-align:left}",
+      ".goals-game[data-played=true]{background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
+      ".goals-game .goals-art{width:100%;height:92px;border-radius:14px}",
+      ".goals-sheet-back{position:fixed;inset:0;background:color-mix(in srgb,#000 46%,transparent);z-index:20;display:flex;align-items:flex-end;justify-content:center}",
+      ".goals-sheet{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#111);border-radius:22px 22px 0 0;padding:16px 16px 28px;box-shadow:0 -12px 40px color-mix(in srgb,#000 24%,transparent)}",
+      ".goals-sheet p{margin:0 0 8px;line-height:1.4}",
+      ".goals-sheet h2{margin:4px 0 10px;font-size:1.12rem}",
+      ".goals-sheet .goals-card{background:var(--card,#fff);border:1px solid var(--border,#e6e6ef);border-radius:20px;padding:14px;margin:0 0 12px}",
+      ".goals-sheet .goals-actions button,.goals-sheet > button{width:100%}",
       ".goals-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}",
-      ".goals-swap{flex:1 1 12rem;min-width:0}"
+      ".goals-undo{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:var(--fg,#111);color:var(--bg,#fff)}",
+      ".goals-undo button{background:var(--bg,#fff);color:var(--fg,#111);min-width:44px;min-height:44px}",
+      ".goals-swap{flex:1 1 12rem;min-width:0}",
+      "@media (min-width:720px){.goals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.goals-hero{grid-template-columns:160px 1fr}.goals-ring,.goals-ring svg{width:160px;height:160px}}",
+      "@media (prefers-reduced-motion:no-preference){.goals-pip.is-on{animation:goals-pop .38s cubic-bezier(.2,.9,.2,1) both}.goals-tile,.goals-game,.goals-month{transition:transform .16s ease,box-shadow .16s ease}.goals-tile:active,.goals-game:active,.goals-month:active{transform:scale(.98)}.goals-sheet:not(.is-open){animation:goals-up .28s ease both}}",
+      "@keyframes goals-pop{from{transform:scale(.4);opacity:.2}to{transform:scale(1);opacity:1}}",
+      "@keyframes goals-up{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}",
+      "@media (prefers-reduced-motion:reduce){.goals-page,.goals-page *,.goals-sheet-back,.goals-sheet-back *{transition:none !important;animation:none !important}}",
+      ":root[data-theme=dark] .goals-pace[data-pace=ahead],:root[data-theme=darkwood] .goals-pace[data-pace=ahead],:root[data-theme=neongrid] .goals-pace[data-pace=ahead]{color:#b7f0cb}",
+      ":root[data-theme=dark] .goals-pace[data-pace=behind],:root[data-theme=darkwood] .goals-pace[data-pace=behind],:root[data-theme=neongrid] .goals-pace[data-pace=behind]{color:#ffc9c4}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -152,7 +232,15 @@
     });
   }
 
+  function clearSheet() {
+    var oldSheet = document.querySelector(".goals-sheet-back");
+    if (oldSheet) oldSheet.remove();
+    var undo = document.querySelector(".goals-undo");
+    if (undo) undo.remove();
+  }
+
   function paintUnpaired(appEl, message) {
+    clearSheet();
     appEl.replaceChildren();
     var page = el("div", { className: "goals-page" });
     var card = el("div", { className: "goals-card" });
@@ -183,128 +271,342 @@
     appEl.appendChild(page);
   }
 
-  function bar(fill, total) {
-    var track = el("div", { className: "goals-bar-track" });
-    var inner = el("span", { className: "goals-bar-fill" });
-    var pct = total > 0 ? Math.max(0, Math.min(100, (fill / total) * 100)) : 0;
-    inner.style.width = pct + "%";
-    track.appendChild(inner);
-    return track;
+  function livePlays() {
+    return core.mergePlayDocs(state.plays || { plays: [], updated: "" }, state.localPlays || [], state.payload);
   }
 
-  function gameTags(game) {
-    var tags = [];
-    if (core.heavyOrLong(game)) {
-      if (game.weightClass === "heavy" || String(game.sizeLengthClass || "").indexOf("heavy") !== -1) tags.push("heavy");
-      if (game.lengthClass === "long" || String(game.sizeLengthClass || "").indexOf("long") !== -1 || game.heavyOrLong) {
-        if (tags.indexOf("long") === -1 && (game.lengthClass === "long" || String(game.sizeLengthClass || "").indexOf("long") !== -1 || game.heavyOrLong)) {
-          tags.push(game.heavyOrLong && tags.indexOf("heavy") === -1 && tags.indexOf("long") === -1 ? "heavy/long" : "long");
-        }
-      }
-    }
-    return tags;
-  }
-
-  function appendTags(node, game) {
-    gameTags(game).forEach(function (tag) {
-      node.appendChild(el("span", { className: "goals-tag" }, tag));
-    });
-  }
-
-  function slotMetaLine(view) {
-    var bits = [];
-    if (view.day) bits.push(view.day);
-    if (view.date && (view.endDate || view.end) && (view.endDate || view.end) !== view.date) {
-      bits.push(view.date + " to " + (view.endDate || view.end));
-    } else if (view.date) bits.push(view.date);
-    else if (view.start && view.end) bits.push(view.start + " to " + view.end);
-    else if (view.start) bits.push(view.start);
-    if (view.players) bits.push(/^\d+$/.test(String(view.players)) ? view.players + " players" : String(view.players));
-    if (view.length) bits.push(view.length);
-    return bits.join(" · ");
-  }
-
-  function appendSlot(parent, slot, payload, plays, week, showChecks) {
-    var view = core.normalizeSlot(slot, payload.plan && payload.plan.slots);
-    parent.appendChild(el("h3", null, view.name));
-    var meta = slotMetaLine(view);
-    if (meta) parent.appendChild(el("p", { className: "goals-muted" }, meta));
-    if (view.flexible) parent.appendChild(el("p", { className: "goals-muted" }, "Flexible slot"));
-    if (view.conflictNote) parent.appendChild(el("p", { className: "goals-status" }, view.conflictNote));
-    if (view.dateNote) parent.appendChild(el("p", { className: "goals-status" }, view.dateNote));
-    if (view.skipped) parent.appendChild(el("p", { className: "goals-muted" }, view.skipReason || "Skipped"));
-    if (!view.date && view.dateStatus) parent.appendChild(el("p", { className: "goals-muted" }, view.dateStatus));
-    else if (view.dateStatus && /TBD/i.test(view.dateStatus)) parent.appendChild(el("p", { className: "goals-muted" }, view.dateStatus));
-      if (view.open) parent.appendChild(el("p", { className: "goals-muted" }, view.open));
-    var list = el("ul", { className: "goals-list" });
-    (view.games || []).forEach(function (game) {
-      var item = el("li");
-      if (showChecks && core.playedThisWeek(payload, plays, week, game)) {
-        item.appendChild(el("span", { className: "goals-check" }, "✓"));
-      }
-      item.appendChild(document.createTextNode(game.name));
-      if (game.movedFrom) item.appendChild(el("span", { className: "goals-muted" }, " moved from " + game.movedFrom));
-      appendTags(item, game);
-      list.appendChild(item);
-    });
-    parent.appendChild(list);
-    (view.days || []).forEach(function (day) {
-      var dayBlock = el("div");
-      dayBlock.appendChild(el("p", { className: "goals-muted" }, (day.date || ("Day " + day.day))));
-      var dayList = el("ul", { className: "goals-list" });
-      (day.games || []).forEach(function (game) {
-        var item = el("li", null, game.name);
-        appendTags(item, game);
-        dayList.appendChild(item);
-      });
-      dayBlock.appendChild(dayList);
-      parent.appendChild(dayBlock);
-    });
-  }
-
-  function paintUnlocked(appEl) {
+  function liveModel() {
     var payload = state.payload;
-    var plays = state.plays || { plays: [], updated: "" };
+    var plays = livePlays();
     var today = todayIso();
     var replanned = replanMod.replanSchedule(payload, plays, { today: today, swaps: state.swaps });
     var live = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: replanned.weeks }) });
-    var header = replanned.pace;
-    var ten = core.tenByTenProgress(payload, plays, state.swaps);
-    var week = core.findWeek(live, today);
-    var upcoming = core.upcomingWeeks(live, today);
-    var remaining = core.remainingBySlot(live, plays);
+    return { payload: payload, plays: plays, today: today, replanned: replanned, live: live };
+  }
 
-    appEl.replaceChildren();
-    var page = el("div", { className: "goals-page" });
-    page.appendChild(el("h1", null, "2027 Goals"));
-
-    var head = el("div", { className: "goals-card" });
-    head.appendChild(el("p", { className: "goals-status" }, "Played " + header.played + " of " + header.total));
-    head.appendChild(bar(header.played, header.total));
-    head.appendChild(el("p", { className: "goals-muted" }, header.playStatus + " for this month's checkpoint"));
-    if (replanned.changed) head.appendChild(el("p", { className: "goals-muted" }, "Pace recalculated from plays"));
-    head.appendChild(el("p", { className: "goals-status" }, "10x10: " + header.tenTotal + " of " + header.tenTarget));
-    head.appendChild(bar(header.tenTotal, header.tenTarget));
-    head.appendChild(el("p", { className: "goals-muted" }, header.tenStatus + " for this month's checkpoint"));
-    if (plays.updated) {
-      head.appendChild(el("p", { className: "goals-muted" }, "Plays updated " + core.formatUpdated(plays.updated)));
+  function artNode(game, sizeClass) {
+    var wrap = el("div", { className: "goals-art" + (sizeClass ? " " + sizeClass : "") });
+    var hue = core.tileHue(game && game.bggId);
+    wrap.style.background = "linear-gradient(145deg,hsl(" + hue + " 62% 42%),hsl(" + ((hue + 38) % 360) + " 58% 28%))";
+    var initials = el("span", null, core.gameInitials(game && game.name));
+    wrap.appendChild(initials);
+    var cover = core.localCoverPath(game);
+    if (cover) {
+      var img = el("img", { alt: "", src: cover });
+      img.addEventListener("load", function () {
+        wrap.classList.add("has-cover");
+        initials.hidden = true;
+      });
+      img.addEventListener("error", function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+      });
+      wrap.appendChild(img);
     }
-    page.appendChild(head);
+    return wrap;
+  }
 
-    var tenCard = el("div", { className: "goals-card" });
-    tenCard.appendChild(el("h2", null, "10x10"));
-    ten.rows.forEach(function (row) {
-      var line = el("div", { className: "goals-row" });
-      var name = el("div", { className: "goals-name" }, row.name);
+  function ringNode(ring) {
+    var size = 132;
+    var r = 52;
+    var c = 2 * Math.PI * r;
+    var pct = Math.max(0, Math.min(100, ring.percent));
+    var dash = (pct / 100) * c;
+    var pace = Math.max(0, Math.min(100, ring.expectedPercent));
+    var angle = (pace / 100) * 2 * Math.PI;
+    var px = 66 + r * Math.cos(angle);
+    var py = 66 + r * Math.sin(angle);
+    var box = el("div", {
+      className: "goals-ring",
+      role: "img",
+      "aria-label": ring.played + " of " + ring.total + " games played, " + ring.percent + " percent, " + ring.status
+    });
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 132 132");
+    svg.setAttribute("aria-hidden", "true");
+    function circle(cls, extra) {
+      var node = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      node.setAttribute("cx", "66");
+      node.setAttribute("cy", "66");
+      node.setAttribute("r", String(r));
+      node.setAttribute("class", cls);
+      if (extra) Object.keys(extra).forEach(function (key) { node.setAttribute(key, extra[key]); });
+      return node;
+    }
+    svg.appendChild(circle("goals-ring-track"));
+    var fill = circle("goals-ring-fill", {
+      "stroke-dasharray": String(c),
+      "stroke-dashoffset": String(c - dash)
+    });
+    svg.appendChild(fill);
+    var marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    marker.setAttribute("class", "goals-ring-pace");
+    marker.setAttribute("cx", String(px));
+    marker.setAttribute("cy", String(py));
+    marker.setAttribute("r", "5");
+    svg.appendChild(marker);
+    box.appendChild(svg);
+    var coreEl = el("div", { className: "goals-ring-core" });
+    coreEl.appendChild(el("strong", null, String(ring.played)));
+    coreEl.appendChild(el("span", null, "of " + ring.total));
+    coreEl.appendChild(el("span", null, ring.percent + "%"));
+    box.appendChild(coreEl);
+    void size;
+    return box;
+  }
+
+  function stateLabel(tileState) {
+    if (tileState === "done") return "Done";
+    if (tileState === "free") return "Free";
+    if (tileState === "skipped") return "Skipped";
+    return "Planned";
+  }
+
+  function openSheet(appEl, tile, model) {
+    state.sheet = { tile: tile };
+    state.sheetOpen = false;
+    paintUnlocked(appEl);
+    void model;
+  }
+
+  function closeSheet(appEl) {
+    state.sheet = null;
+    state.sheetOpen = false;
+    paintUnlocked(appEl);
+  }
+
+  function currentSheetTile(model) {
+    var tile = state.sheet && state.sheet.tile;
+    if (!tile) return null;
+    if (tile.key) {
+      var week = core.findWeek(model.live, model.today);
+      var tiles = core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays);
+      var found = tiles.find(function (row) { return row.key === tile.key; });
+      if (found) return found;
+    }
+    var game = tile.games && tile.games[0];
+    if (game) {
+      var catalog = core.catalogGameById(model.payload, game.bggId) || game;
+      var shelf = core.collectionTiles(model.payload, model.plays, state.swaps, {});
+      var hit = shelf.find(function (row) { return String(row.bggId) === String(catalog.bggId || game.bggId); });
+      if (hit) {
+        return Object.assign({}, tile, {
+          state: hit.played ? "done" : "planned",
+          games: [{ bggId: hit.bggId, name: hit.name, siteSlug: hit.siteSlug }]
+        });
+      }
+    }
+    return tile;
+  }
+
+  function paintSheet(appEl, model) {
+    if (!state.sheet || !state.sheet.tile) return;
+    var tile = currentSheetTile(model);
+    state.sheet.tile = tile;
+    var detail = core.tileDetail(model.live, model.plays, tile, model.today);
+    var back = el("div", { className: "goals-sheet-back", role: "presentation" });
+    back.addEventListener("click", function (event) {
+      if (event.target === back) closeSheet(appEl);
+    });
+    var sheet = el("div", {
+      className: "goals-sheet" + (state.sheetOpen ? " is-open" : ""),
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": "goals-sheet-title"
+    });
+    sheet.appendChild(el("p", { className: "goals-kicker" }, (detail.day || "Session") + (detail.date ? " · " + detail.date : "")));
+    sheet.appendChild(el("h2", { id: "goals-sheet-title" }, detail.title));
+    sheet.appendChild(el("p", { className: "goals-chip", "data-state": detail.state }, stateLabel(detail.state)));
+    if (detail.length) sheet.appendChild(el("p", { className: "goals-muted" }, detail.length));
+    if (detail.players) sheet.appendChild(el("p", { className: "goals-muted" }, String(detail.players) + " players"));
+    if (detail.conflictNote) sheet.appendChild(el("p", { className: "goals-status" }, detail.conflictNote));
+    if (detail.dateNote) sheet.appendChild(el("p", { className: "goals-status" }, detail.dateNote));
+    if (detail.skipReason) sheet.appendChild(el("p", { className: "goals-muted" }, detail.skipReason));
+    if (detail.open) sheet.appendChild(el("p", { className: "goals-muted" }, detail.open));
+    if (!detail.games.length) {
+      sheet.appendChild(el("p", { className: "goals-muted" }, "This slot is free. Pick a game that fits the night."));
+    }
+    detail.games.forEach(function (game) {
+      var card = el("div", { className: "goals-card" });
+      var top = el("div", { className: "goals-board-head" });
+      top.appendChild(artNode(game));
+      var copy = el("div", { className: "goals-tile-copy" });
+      copy.appendChild(el("strong", null, game.name));
+      if (game.badge) copy.appendChild(el("span", { className: "goals-badge" }, game.badge));
+      top.appendChild(copy);
+      card.appendChild(top);
+      card.appendChild(el("p", { className: "goals-status" }, game.plays ? game.plays + " play" + (game.plays === 1 ? "" : "s") + " so far" : "No plays yet"));
+      if (game.dates.length) card.appendChild(el("p", { className: "goals-muted" }, game.dates.join(", ")));
+      card.appendChild(el("p", null, game.why || "On this week's plan"));
+      card.appendChild(el("p", { className: "goals-muted" }, game.nextDate ? "Next planned date " + game.nextDate : "No later date on the plan"));
+      var log = el("button", { type: "button" }, "Log a play on this device");
+      log.setAttribute("aria-label", "Log a device-only play of " + game.name);
+      log.addEventListener("click", function () {
+        logLocalPlay(appEl, game);
+      });
+      card.appendChild(log);
+      card.appendChild(el("p", { className: "goals-muted" }, "On-device plays stay here and stay separate from synced plays."));
+      core.localPlaysForGame(model.payload, state.localPlays, game).forEach(function (play) {
+        var row = el("div", { className: "goals-actions" });
+        row.appendChild(el("span", { className: "goals-muted" }, "On this device · " + play.date));
+        var remove = el("button", { type: "button" }, "Remove");
+        remove.setAttribute("aria-label", "Remove the device-only play of " + game.name + " on " + play.date);
+        remove.addEventListener("click", function () {
+          removeLocalPlay(appEl, play.id);
+        });
+        row.appendChild(remove);
+        card.appendChild(row);
+      });
+      sheet.appendChild(card);
+    });
+    var close = el("button", { type: "button" }, "Close");
+    close.addEventListener("click", function () { closeSheet(appEl); });
+    sheet.appendChild(close);
+    back.appendChild(sheet);
+    document.body.appendChild(back);
+    if (!state.sheetOpen) close.focus();
+    state.sheetOpen = true;
+  }
+
+  function logLocalPlay(appEl, game) {
+    var play = core.makeLocalPlay(game, todayIso());
+    state.localPlays = (state.localPlays || []).concat([play]);
+    state.undo = play;
+    saveLocalPlays().then(function () { paintUnlocked(appEl); });
+  }
+
+  function removeLocalPlay(appEl, playId) {
+    state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== playId; });
+    if (state.undo && state.undo.id === playId) state.undo = null;
+    saveLocalPlays().then(function () { paintUnlocked(appEl); });
+  }
+
+  function undoLocalPlay(appEl) {
+    if (!state.undo) return;
+    var id = state.undo.id;
+    state.localPlays = (state.localPlays || []).filter(function (row) { return row.id !== id; });
+    state.undo = null;
+    saveLocalPlays().then(function () { paintUnlocked(appEl); });
+  }
+
+  function paintHero(page, model) {
+    var ring = core.ringProgress(model.live, model.plays, state.swaps, model.today);
+    var head = el("div", { className: "goals-card" });
+    var hero = el("div", { className: "goals-hero" });
+    hero.appendChild(ringNode(ring));
+    var copy = el("div");
+    copy.appendChild(el("p", { className: "goals-kicker" }, "Play everything once"));
+    copy.appendChild(el("p", { className: "goals-status" }, "Played " + ring.played + " of " + ring.total));
+    var pace = el("span", { className: "goals-pace", "data-pace": ring.status }, ring.status);
+    copy.appendChild(pace);
+    copy.appendChild(el("p", { className: "goals-muted" }, "Pace marker sits at " + Math.round(ring.expected) + " games for today"));
+    if (model.replanned.changed) copy.appendChild(el("p", { className: "goals-muted" }, "Pace recalculated from plays"));
+    var ten = el("div", { className: "goals-mini" });
+    ten.appendChild(el("span", null, "10x10"));
+    ten.appendChild(el("strong", null, ring.tenTotal + " of " + ring.tenTarget));
+    copy.appendChild(ten);
+    copy.appendChild(el("p", { className: "goals-muted" }, ring.tenStatus + " for this month's checkpoint"));
+    if (state.plays && state.plays.updated) {
+      copy.appendChild(el("p", { className: "goals-muted" }, "Plays updated " + core.formatUpdated(state.plays.updated)));
+    }
+    if ((state.localPlays || []).length) {
+      copy.appendChild(el("p", { className: "goals-muted" }, state.localPlays.length + " on-device play" + (state.localPlays.length === 1 ? "" : "s") + " included"));
+    }
+    hero.appendChild(copy);
+    head.appendChild(hero);
+    page.appendChild(head);
+  }
+
+  function paintTabs(page, appEl) {
+    var tabs = el("div", { className: "goals-tabs", role: "tablist", "aria-label": "Goals views" });
+    [
+      ["week", "This week"],
+      ["board", "10x10"],
+      ["year", "Year"],
+      ["shelf", "Collection"]
+    ].forEach(function (pair) {
+      var btn = el("button", {
+        type: "button",
+        role: "tab",
+        id: "goals-tab-" + pair[0],
+        "aria-selected": state.tab === pair[0] ? "true" : "false",
+        "aria-controls": "goals-panel"
+      }, pair[1]);
+      btn.addEventListener("click", function () {
+        state.tab = pair[0];
+        paintUnlocked(appEl);
+      });
+      tabs.appendChild(btn);
+    });
+    page.appendChild(tabs);
+  }
+
+  function paintWeek(panel, model, appEl) {
+    var week = core.findWeek(model.live, model.today);
+    panel.appendChild(el("h2", null, "This week"));
+    if (!week) {
+      panel.appendChild(el("p", { className: "goals-muted" }, "No planned week for today."));
+      return;
+    }
+    panel.appendChild(el("p", { className: "goals-muted" }, week.start + " to " + week.end));
+    if (week.catchUpBuffer) panel.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
+    if (week.note) panel.appendChild(el("p", { className: "goals-muted" }, week.note));
+    var list = el("div", { className: "goals-week" });
+    core.weekTiles(model.live, model.plays, week, model.today, model.replanned.offPlanPlays).forEach(function (tile) {
+      var btn = el("button", {
+        type: "button",
+        className: "goals-tile",
+        "data-state": tile.state,
+        "aria-label": tile.name + ", " + stateLabel(tile.state) + (tile.date ? ", " + tile.date : "")
+      });
+      var rawGame = tile.games[0] || { name: tile.name, bggId: tile.slotId };
+      var game = core.catalogGameById(model.payload, rawGame.bggId) || rawGame;
+      btn.appendChild(artNode(game));
+      var copy = el("div", { className: "goals-tile-copy" });
+      copy.appendChild(el("strong", null, tile.games.length ? tile.games.map(function (row) { return row.name; }).join(", ") : (tile.open || tile.name)));
+      copy.appendChild(el("div", { className: "goals-muted" }, [tile.day, tile.date, tile.name].filter(Boolean).join(" · ")));
+      copy.appendChild(el("span", { className: "goals-chip", "data-state": tile.state }, stateLabel(tile.state)));
+      if (tile.badge) copy.appendChild(el("span", { className: "goals-badge" }, tile.badge));
+      if (tile.flexible) copy.appendChild(el("span", { className: "goals-badge" }, "flexible"));
+      if (tile.movedFrom) copy.appendChild(el("span", { className: "goals-badge" }, "moved from " + tile.movedFrom));
+      if (tile.offPlan) copy.appendChild(el("span", { className: "goals-badge" }, "Played off-plan"));
+      if (tile.conflictNote) copy.appendChild(el("p", { className: "goals-status" }, tile.conflictNote));
+      btn.appendChild(copy);
+      btn.addEventListener("click", function () { openSheet(appEl, tile, model); });
+      list.appendChild(btn);
+    });
+    panel.appendChild(list);
+  }
+
+  function paintBoard(panel, model, appEl) {
+    var board = core.tenByTenBoard(model.payload, model.plays, state.swaps);
+    panel.appendChild(el("h2", null, "10x10"));
+    panel.appendChild(el("p", { className: "goals-muted" }, board.total + " of " + board.target + " plays"));
+    var wrap = el("div", { className: "goals-board" });
+    board.rows.forEach(function (row) {
+      var line = el("div", { className: "goals-board-row" });
+      var head = el("div", { className: "goals-board-head" });
+      var name = el("div", { className: "goals-board-name" }, row.name);
       if (row.swappedFromName) name.appendChild(el("span", { className: "goals-muted" }, " (swapped in for " + row.swappedFromName + ")"));
-      line.appendChild(name);
-      line.appendChild(el("div", { className: "goals-count" }, row.shown + " of 10"));
+      head.appendChild(name);
+      head.appendChild(el("div", { className: "goals-status" }, row.shown + " of 10"));
+      line.appendChild(head);
+      var pips = el("div", {
+        className: "goals-pips",
+        role: "img",
+        "aria-label": row.name + " " + row.shown + " of 10 plays"
+      });
+      row.pips.forEach(function (pip, idx) {
+        var dot = el("span", { className: "goals-pip" + (pip.filled ? " is-on" : "") });
+        if (!reducedMotion()) dot.style.animationDelay = (idx * 28) + "ms";
+        pips.appendChild(dot);
+      });
+      line.appendChild(pips);
       var select = el("select", { className: "goals-swap", "aria-label": "Swap " + row.name });
       var keep = el("option", { value: "" }, row.swappedFrom ? "Restore original" : "Keep this game");
       select.appendChild(keep);
-      ten.reserves.forEach(function (reserve) {
+      board.reserves.forEach(function (reserve) {
         var id = String(reserve.bggId);
-        if (ten.usedReserves[reserve.bggId] && String(row.bggId) !== id) return;
+        if (board.usedReserves[reserve.bggId] && String(row.bggId) !== id) return;
         var opt = el("option", { value: id }, reserve.name + " (optional swap)");
         if (String(row.bggId) === id) opt.selected = true;
         select.appendChild(opt);
@@ -316,79 +618,161 @@
         saveSwaps().then(function () { paintUnlocked(appEl); });
       });
       line.appendChild(select);
-      tenCard.appendChild(line);
+      wrap.appendChild(line);
     });
-    tenCard.appendChild(el("h3", null, "Reserves"));
-    ten.reserves.forEach(function (reserve) {
-      var line = el("div", { className: "goals-row" });
-      line.appendChild(el("div", { className: "goals-name" }, reserve.name));
+    panel.appendChild(wrap);
+    var details = el("details");
+    details.appendChild(el("summary", null, "Reserves"));
+    board.reserves.forEach(function (reserve) {
+      var line = el("div", { className: "goals-board-head" });
+      line.appendChild(el("div", { className: "goals-board-name" }, reserve.name));
       line.appendChild(el("div", { className: "goals-muted" }, "optional swap"));
-      tenCard.appendChild(line);
+      details.appendChild(line);
     });
-    page.appendChild(tenCard);
+    panel.appendChild(details);
+  }
 
-    var weekCard = el("div", { className: "goals-card" });
-    weekCard.appendChild(el("h2", null, "This week"));
-    if (!week) {
-      weekCard.appendChild(el("p", { className: "goals-muted" }, "No planned week for today."));
-    } else {
-      weekCard.appendChild(el("p", { className: "goals-muted" }, week.start + " to " + week.end));
-      if (week.catchUpBuffer) weekCard.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
-      if (week.note) weekCard.appendChild(el("p", { className: "goals-muted" }, week.note));
-      (week.slots || []).forEach(function (slot) {
-        appendSlot(weekCard, slot, payload, plays, week, true);
-      });
-      (replanned.offPlanPlays || []).filter(function (play) {
-        return week && play.date >= week.start && play.date <= week.end;
-      }).forEach(function (play) {
-        var line = el("p", null, play.name + " ");
-        line.appendChild(el("span", { className: "goals-tag" }, "Played off-plan"));
-        weekCard.appendChild(line);
-      });
-    }
-    page.appendChild(weekCard);
+  function paintYear(panel, model, appEl) {
+    panel.appendChild(el("h2", null, "2027 plays"));
+    var heat = core.heatmapBuckets(model.plays, 2027);
+    panel.appendChild(el("p", { className: "goals-muted" }, heat.total + " plays logged across the year"));
+    var scroller = el("div", { className: "goals-heat-wrap" });
+    var grid = el("div", {
+      className: "goals-heat",
+      role: "img",
+      "aria-label": "Calendar heatmap of plays in 2027, " + heat.total + " plays"
+    });
+    var firstWeekday = heat.days.length ? new Date(heat.days[0].date + "T00:00:00Z").getUTCDay() : 0;
+    for (var pad = 0; pad < firstWeekday; pad++) grid.appendChild(el("i", { "aria-hidden": "true" }));
+    heat.days.forEach(function (day) {
+      var cell = el("i", { "data-level": String(day.level), title: day.date + ": " + day.count });
+      grid.appendChild(cell);
+    });
+    scroller.appendChild(grid);
+    panel.appendChild(scroller);
 
-    var upcomingCard = el("div", { className: "goals-card" });
-    upcomingCard.appendChild(el("h2", null, "Upcoming weeks"));
-    var months = {};
-    var monthOrder = [];
-    upcoming.forEach(function (item) {
-      var key = core.monthKey(item.start) || "later";
-      if (!months[key]) {
-        months[key] = [];
-        monthOrder.push(key);
+    panel.appendChild(el("h2", null, "Months"));
+    var strip = el("div", { className: "goals-months", role: "list" });
+    var months = core.monthStrip(model.live, model.today);
+    months.forEach(function (month) {
+      var btn = el("button", {
+        type: "button",
+        className: "goals-month",
+        role: "listitem",
+        "aria-current": month.current ? "true" : "false",
+        "aria-label": month.key + (month.catchUp.length ? ", catch-up week" : "") + (month.checkpoint ? ", checkpoint" : "")
+      });
+      btn.appendChild(el("strong", null, month.key.slice(5)));
+      if (month.quarterly || month.catchUp.length) btn.appendChild(el("span", { className: "mark" }, "Catch-up"));
+      if (month.checkpoint) btn.appendChild(el("span", { className: "mark" }, "Checkpoint"));
+      btn.addEventListener("click", function () {
+        state.monthFocus = month.key;
+        paintUnlocked(appEl);
+      });
+      strip.appendChild(btn);
+    });
+    panel.appendChild(strip);
+    var focus = state.monthFocus || model.today.slice(0, 7);
+    var focusMonth = months.find(function (row) { return row.key === focus; }) || months[0];
+    if (focusMonth) {
+      var note = el("div", { className: "goals-card" });
+      note.appendChild(el("p", { className: "goals-status" }, focusMonth.key));
+      if (focusMonth.checkpoint) {
+        note.appendChild(el("p", { className: "goals-muted" }, "Checkpoint " + focusMonth.checkpoint.asOf + ": " + focusMonth.checkpoint.plannedGamesPlayedAtLeastOnce + " games, " + focusMonth.checkpoint.plannedTenByTenPlays + " 10x10 plays"));
+      } else {
+        note.appendChild(el("p", { className: "goals-muted" }, "No monthly checkpoint on this strip."));
       }
-      months[key].push(item);
-    });
-    monthOrder.forEach(function (key) {
-      var details = el("details");
-      details.appendChild(el("summary", null, key));
-      months[key].forEach(function (item) {
-        var block = el("div");
-        block.appendChild(el("p", { className: "goals-status" }, "Week of " + item.start));
-        if (item.catchUpBuffer) block.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
-        (item.slots || []).forEach(function (slot) {
-          appendSlot(block, slot, payload, plays, item, false);
+      if (focusMonth.catchUp.length) {
+        focusMonth.catchUp.forEach(function (week) {
+          note.appendChild(el("p", null, "Catch-up week " + week.start + " to " + week.end));
         });
-        details.appendChild(block);
-      });
-      upcomingCard.appendChild(details);
-    });
-    page.appendChild(upcomingCard);
+      }
+      panel.appendChild(note);
+    }
+  }
 
-    var remainCard = el("div", { className: "goals-card" });
-    remainCard.appendChild(el("h2", null, "Not played yet"));
-    remaining.forEach(function (group) {
-      remainCard.appendChild(el("h3", null, group.label));
-      var list = el("ul", { className: "goals-list" });
-      group.games.forEach(function (game) {
-        var item = el("li", null, game.name);
-        if (!game.arrived) item.appendChild(el("span", { className: "goals-muted" }, " — " + game.arrival));
-        list.appendChild(item);
-      });
-      remainCard.appendChild(list);
+  function paintShelf(panel, model, appEl) {
+    panel.appendChild(el("h2", null, "Collection"));
+    var search = el("input", {
+      type: "search",
+      value: state.filters.search || "",
+      placeholder: "Search games",
+      "aria-label": "Search collection"
     });
-    page.appendChild(remainCard);
+    search.addEventListener("input", function () {
+      state.filters.search = search.value;
+      paintUnlocked(appEl);
+      var again = appEl.querySelector("input[type=search]");
+      if (again) {
+        again.focus();
+        again.setSelectionRange(again.value.length, again.value.length);
+      }
+    });
+    panel.appendChild(search);
+    var filters = el("div", { className: "goals-filters" });
+    [
+      ["unplayed", "Unplayed"],
+      ["heavyLong", "Heavy / long"],
+      ["preordered", "Preordered"],
+      ["tenByTen", "10x10"]
+    ].forEach(function (pair) {
+      var btn = el("button", {
+        type: "button",
+        "aria-pressed": state.filters[pair[0]] ? "true" : "false"
+      }, pair[1]);
+      btn.addEventListener("click", function () {
+        state.filters[pair[0]] = !state.filters[pair[0]];
+        paintUnlocked(appEl);
+      });
+      filters.appendChild(btn);
+    });
+    panel.appendChild(filters);
+    var tiles = core.collectionTiles(model.payload, model.plays, state.swaps, state.filters);
+    panel.appendChild(el("p", { className: "goals-muted" }, tiles.length + " games"));
+    var grid = el("div", { className: "goals-grid" });
+    tiles.forEach(function (game) {
+      var btn = el("button", {
+        type: "button",
+        className: "goals-game",
+        "data-played": game.played ? "true" : "false",
+        "aria-label": game.name + (game.played ? ", played" : ", unplayed")
+      });
+      btn.appendChild(artNode(game));
+      btn.appendChild(el("strong", null, game.name));
+      btn.appendChild(el("span", { className: "goals-chip", "data-state": game.played ? "done" : "planned" }, game.played ? "Played" : "Unplayed"));
+      if (game.badge) btn.appendChild(el("span", { className: "goals-badge" }, game.badge));
+      if (game.preordered) btn.appendChild(el("span", { className: "goals-badge" }, game.arrival || "preordered"));
+      if (game.tenByTen) btn.appendChild(el("span", { className: "goals-badge" }, "10x10"));
+      btn.addEventListener("click", function () {
+        openSheet(appEl, {
+          name: game.name,
+          day: "",
+          date: "",
+          length: game.badge,
+          players: "",
+          state: game.played ? "done" : "planned",
+          games: [{ bggId: game.bggId, name: game.name }],
+          offPlan: false
+        }, model);
+      });
+      grid.appendChild(btn);
+    });
+    panel.appendChild(grid);
+  }
+
+  function paintUnlocked(appEl) {
+    var model = liveModel();
+    appEl.replaceChildren();
+    var page = el("div", { className: "goals-page" });
+    page.appendChild(el("h1", null, "2027 Goals"));
+    paintHero(page, model);
+    paintTabs(page, appEl);
+    var panel = el("div", { className: "goals-card", id: "goals-panel", role: "tabpanel" });
+    if (state.tab === "board") paintBoard(panel, model, appEl);
+    else if (state.tab === "year") paintYear(panel, model, appEl);
+    else if (state.tab === "shelf") paintShelf(panel, model, appEl);
+    else paintWeek(panel, model, appEl);
+    page.appendChild(panel);
 
     var forget = el("div", { className: "goals-actions" });
     var forgetBtn = el("button", { type: "button" }, "Forget this device");
@@ -398,6 +782,17 @@
     forget.appendChild(forgetBtn);
     page.appendChild(forget);
     appEl.appendChild(page);
+    var oldSheet = document.querySelector(".goals-sheet-back");
+    if (oldSheet) oldSheet.remove();
+    paintSheet(appEl, model);
+    if (state.undo) {
+      var bar = el("div", { className: "goals-undo", role: "status" });
+      bar.appendChild(el("span", null, "Logged on this device"));
+      var undo = el("button", { type: "button" }, "Undo");
+      undo.addEventListener("click", function () { undoLocalPlay(appEl); });
+      bar.appendChild(undo);
+      appEl.appendChild(bar);
+    }
   }
 
   function saveSwaps() {
@@ -412,6 +807,21 @@
     return idbGet(SWAP_ID).then(function (blob) {
       if (!blob) return {};
       return cryptoMod.decryptWithKey(blob, state.key).catch(function () { return {}; });
+    });
+  }
+
+  function saveLocalPlays() {
+    if (!state.key) return Promise.resolve();
+    return cryptoMod.encryptWithKey(state.key, state.localPlays || []).then(function (blob) {
+      return idbSet(LOCAL_ID, blob);
+    });
+  }
+
+  function loadLocalPlays() {
+    if (!state.key) return Promise.resolve([]);
+    return idbGet(LOCAL_ID).then(function (blob) {
+      if (!blob) return [];
+      return cryptoMod.decryptWithKey(blob, state.key).catch(function () { return []; });
     });
   }
 
@@ -436,9 +846,10 @@
       state.plays = data.plays || { plays: [], updated: "" };
       state.unlocked = true;
       state.paired = true;
-      return loadSwaps();
-    }).then(function (swaps) {
-      state.swaps = swaps && typeof swaps === "object" ? swaps : {};
+      return Promise.all([loadSwaps(), loadLocalPlays()]);
+    }).then(function (pair) {
+      state.swaps = pair[0] && typeof pair[0] === "object" && !Array.isArray(pair[0]) ? pair[0] : {};
+      state.localPlays = Array.isArray(pair[1]) ? pair[1] : [];
       if (!isGoals()) return;
       document.title = "2027 Goals · Board Game Quick";
       paintUnlocked(appEl);
@@ -471,17 +882,39 @@
     state.payload = null;
     state.plays = null;
     state.swaps = {};
+    state.localPlays = [];
+    state.undo = null;
+    state.sheet = null;
+    state.sheetOpen = false;
     state.unlocked = false;
     state.paired = false;
-    Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID)]).catch(function () {}).then(function () {
+    Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).catch(function () {}).then(function () {
       document.title = "Board Game Quick";
       paintUnpaired(appEl, "");
+    });
+  }
+
+  function leaveGoals() {
+    state.sheet = null;
+    state.sheetOpen = false;
+    state.undo = null;
+    clearSheet();
+  }
+
+  if (!window.BGQGoalsHashBound) {
+    window.BGQGoalsHashBound = true;
+    window.addEventListener("hashchange", function () {
+      if (!isGoals()) leaveGoals();
     });
   }
 
   function render(opts) {
     var appEl = opts && opts.appEl ? opts.appEl : document.getElementById("app");
     if (!appEl) return;
+    if (!isGoals()) {
+      leaveGoals();
+      return;
+    }
     ensureStyles();
     var gen = ++renderGen;
     document.title = "Board Game Quick";
@@ -495,7 +928,7 @@
         return;
       }
       return unlockWithKey(appEl, key).catch(function () {
-        return Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID)]).then(function () {
+        return Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).then(function () {
           if (gen !== renderGen || !isGoals()) return;
           paintUnpaired(appEl, "");
         });
