@@ -1462,9 +1462,9 @@ for (const slug of ["kingdomino-origins", "air-land-and-sea-critters-at-war", "c
   assert(JSON.stringify(games[slug].owners) === '["Cody"]', slug + " owners " + JSON.stringify(games[slug].owners));
 }
 
-const previousVersion = ["2026", "11", "21", "236"].join(".");
-const currentVersion = ["2026", "11", "21", "237"].join(".");
-const currentEscaped = ["2026", "11", "21", "237"].join("\\.");
+const previousVersion = ["2026", "11", "21", "237"].join(".");
+const currentVersion = ["2026", "11", "21", "238"].join(".");
+const currentEscaped = ["2026", "11", "21", "238"].join("\\.");
 assert(!html.includes(previousVersion), "index still says the previous version");
 const pinned = [
   "sw.js",

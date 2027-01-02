@@ -674,6 +674,97 @@ const liveNightPayload = Object.assign({}, payload, { plan: Object.assign({}, pa
 const liveNights = yearNightView(liveNightPayload, fixturePlays, "2027-01-08", payload, { slotId: busiest.id });
 assert(liveNights.nights.length === oneSlotNights.nights.length, "nights view reads the live replan without dropping fixture nights");
 assert(!/Awana|Moras/.test(goalsJs + read("goals-core.mjs")), "site code has no hard-coded night labels");
+const pastNights = yearNightView(payload, { plays: [] }, "2027-01-20", payload, {});
+const emptyPast = pastNights.nights.find(function (night) { return night.date < "2027-01-20" && !(night.games || []).length; });
+assert(emptyPast, "fixture plan has a past night with no games");
+assert(emptyPast.status === "free" || emptyPast.status === "none", "past empty nights stay neutral, got " + emptyPast.status);
+assert(emptyPast.status !== "missed", "past empty nights are not marked missed");
+const partialPayload = JSON.parse(JSON.stringify(payload));
+const partialNight = pastNights.nights.find(function (night) { return night.date < "2027-01-20" && (night.games || []).length === 1; });
+assert(partialNight, "fixture plan has a past night with one game");
+partialPayload.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date !== partialNight.date || slot.slot !== partialNight.slotId) return;
+    slot.games = (slot.games || []).concat([{
+      bggId: 900001,
+      name: "Fixture Alpha Market",
+      purpose: "first play",
+      minutes: 30,
+      sizeLengthClass: "light-short",
+      players: "1-4"
+    }]);
+  });
+});
+const partialPlays = {
+  plays: [{
+    id: "partial-night",
+    date: partialNight.date,
+    quantity: 1,
+    bggId: partialNight.games[0].bggId,
+    name: partialNight.games[0].name,
+    codyPlayed: true
+  }]
+};
+const partialView = yearNightView(partialPayload, partialPlays, "2027-01-20", partialPayload, { slotId: partialNight.slotId });
+const partialRow = partialView.nights.find(function (night) { return night.date === partialNight.date; });
+assert(partialRow && partialRow.games.length >= 2, "partial night lists both planned games");
+assert(partialRow.status === "partial", "a partly played past night is partly played, got " + (partialRow && partialRow.status));
+const futurePartialPayload = JSON.parse(JSON.stringify(payload));
+const futureNight = yearNightView(payload, { plays: [] }, "2027-01-12", payload, {}).nights.find(function (night) {
+  return night.date > "2027-01-12" && night.date <= "2027-01-17" && (night.games || []).length >= 1;
+});
+assert(futureNight, "fixture plan has a future night later in the current week");
+futurePartialPayload.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date !== futureNight.date || slot.slot !== futureNight.slotId) return;
+    slot.games = (slot.games || []).concat([{
+      bggId: 900001,
+      name: "Fixture Alpha Market",
+      purpose: "first play",
+      minutes: 30,
+      sizeLengthClass: "light-short",
+      players: "1-4"
+    }]);
+  });
+});
+const futurePartialView = yearNightView(futurePartialPayload, {
+  plays: [{
+    id: "early-future",
+    date: "2027-01-12",
+    quantity: 1,
+    bggId: futureNight.games[0].bggId,
+    name: futureNight.games[0].name,
+    codyPlayed: true
+  }]
+}, "2027-01-12", futurePartialPayload, { slotId: futureNight.slotId });
+const futurePartialRow = futurePartialView.nights.find(function (night) { return night.date === futureNight.date; });
+assert(futurePartialRow && futurePartialRow.status === "upcoming", "a future night with an early play stays upcoming, got " + (futurePartialRow && futurePartialRow.status));
+assert(futurePartialRow.status !== "partial", "partly played is only for past nights");
+const baselineToday = "2027-01-08";
+const baselineOriginal = yearNightView(payload, { plays: [] }, baselineToday, payload, {});
+const missedBaseline = baselineOriginal.nights.find(function (night) {
+  return night.date < baselineToday && night.date >= "2027-01-04" && (night.games || []).length > 0;
+});
+assert(missedBaseline, "fixture plan has a past night in the current week");
+const liveCleared = JSON.parse(JSON.stringify(payload));
+liveCleared.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date === missedBaseline.date && slot.slot === missedBaseline.slotId) slot.games = [];
+  });
+});
+const baselineView = yearNightView(liveCleared, { plays: [] }, baselineToday, payload, { slotId: missedBaseline.slotId });
+const baselineNight = baselineView.nights.find(function (night) { return night.date === missedBaseline.date; });
+assert(baselineNight && baselineNight.games.length > 0, "past current-week nights keep the original-plan games");
+assert(baselineNight.status === "missed", "a missed current-week night stays missed after replan clears the live slot, got " + (baselineNight && baselineNight.status));
+assert(baselineNight.status !== "free", "a missed night does not become free after replanning");
+assert(goalsJs.includes("goals-chip-scroll") && goalsJs.includes("goals-chip-row"), "chip rows use the scroll shell markup");
+assert(goalsJs.includes("overflow-x:clip") && !/\.goals-page\{[^}]*overflow-x:hidden/.test(goalsJs), "goals page does not hide overflow in a way that breaks sticky tabs");
+assert(goalsJs.includes("data-fade-left") && goalsJs.includes("data-fade-right"), "chip fades update from scroll position");
+assert(goalsJs.indexOf("appEl.appendChild(page)") < goalsJs.lastIndexOf("revealSelectedChips(page)"), "selected chips scroll into view after the page is attached");
+assert(goalsJs.includes("scroll-snap-type") && goalsJs.includes("overflow-x:auto"), "narrow chip rows scroll sideways");
+assert(goalsJs.includes("safeDecode") && goalsJs.includes("decodeURIComponent"), "hash params decode safely");
+assert(goalsJs.includes("Show all") && goalsJs.includes("nightCountsOpen"), "game counts can collapse on a phone");
+assert(goalsJs.includes("cachedNightView") && goalsJs.includes("nightViews"), "nights year view is cached on the live model");
 
 const earlyTripPlays = { plays: [{ id: "trip-early", date: "2027-01-08", quantity: 1, bggId: 900018, name: "Fixture Ten Eight", codyPlayed: true }] };
 const earlyTrip = replanSchedule(payload, earlyTripPlays, { today: "2027-01-12" });
@@ -873,7 +964,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.237";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.238";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
@@ -1187,7 +1278,77 @@ await nightChips.nth(0).click();
 const afterNightChips = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterNightChips === 1, "switching night chips reuses the cached replan, got " + afterNightChips);
 await goalsPage.setViewportSize({ width: 320, height: 720 });
-const nightChipBox = await nightChips.first().boundingBox();
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+async function selectedChipBox(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  return page.evaluate(() => {
+    const row = document.querySelector("#goals-panel .goals-chip-row");
+    const selected = row && row.querySelector("button[aria-pressed=true]");
+    const shell = row && row.parentNode;
+    if (!row || !selected) return null;
+    const rowBox = row.getBoundingClientRect();
+    const selBox = selected.getBoundingClientRect();
+    const fade = 18;
+    const leftInset = shell.getAttribute("data-fade-left") === "true" ? fade : 0;
+    const rightInset = shell.getAttribute("data-fade-right") === "true" ? fade : 0;
+    return {
+      scrollLeft: row.scrollLeft,
+      overflow: row.scrollWidth > row.clientWidth + 1,
+      fullyVisible: selBox.left >= rowBox.left - 1 && selBox.right <= rowBox.right + 1,
+      clearOfFade: selBox.left >= rowBox.left + leftInset - 1 && selBox.right <= rowBox.right - rightInset + 1,
+      fadeLeft: shell.getAttribute("data-fade-left"),
+      fadeRight: shell.getAttribute("data-fade-right")
+    };
+  });
+}
+const narrowChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+const middleIndex = Math.max(1, Math.floor((await narrowChips.count()) / 2));
+await narrowChips.nth(middleIndex).click();
+const middleScroll = await selectedChipBox(goalsPage);
+assert(middleScroll && middleScroll.fullyVisible && middleScroll.clearOfFade, "selected middle chip is fully visible in its row");
+await narrowChips.last().click();
+const chipScroll = await selectedChipBox(goalsPage);
+assert(chipScroll && chipScroll.fullyVisible && chipScroll.clearOfFade, "selected last chip is fully visible in its row");
+assert(!chipScroll.overflow || chipScroll.scrollLeft > 0, "selecting a later chip scrolls the row, got " + (chipScroll && chipScroll.scrollLeft));
+assert(chipScroll.fadeLeft === "true" || chipScroll.scrollLeft <= 1, "left fade appears after the row scrolls");
+await goalsPage.setViewportSize({ width: 390, height: 844 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const mid390 = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+await mid390.nth(middleIndex).click();
+const middle390 = await selectedChipBox(goalsPage);
+assert(middle390 && middle390.fullyVisible && middle390.clearOfFade, "selected middle chip stays fully visible at 390px");
+await mid390.last().click();
+const last390 = await selectedChipBox(goalsPage);
+assert(last390 && last390.fullyVisible && last390.clearOfFade, "selected last chip stays fully visible at 390px");
+await goalsPage.setViewportSize({ width: 320, height: 720 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const startFade = await goalsPage.evaluate(() => {
+  const row = document.querySelector("#goals-panel .goals-chip-row");
+  row.scrollLeft = 0;
+  row.dispatchEvent(new Event("scroll"));
+  const shell = row.parentNode;
+  return {
+    fadeLeft: shell.getAttribute("data-fade-left"),
+    fadeRight: shell.getAttribute("data-fade-right"),
+    overflow: row.scrollWidth > row.clientWidth + 1
+  };
+});
+assert(startFade.fadeLeft === "false", "no left fade at scrollLeft 0");
+assert(!startFade.overflow || startFade.fadeRight === "true", "right fade shows when more chips remain");
+const endFade = await goalsPage.evaluate(() => {
+  const row = document.querySelector("#goals-panel .goals-chip-row");
+  row.scrollLeft = row.scrollWidth;
+  row.dispatchEvent(new Event("scroll"));
+  const shell = row.parentNode;
+  return {
+    fadeLeft: shell.getAttribute("data-fade-left"),
+    fadeRight: shell.getAttribute("data-fade-right"),
+    overflow: row.scrollWidth > row.clientWidth + 1
+  };
+});
+assert(!endFade.overflow || endFade.fadeRight === "false", "no right fade at the end of the row");
+assert(!endFade.overflow || endFade.fadeLeft === "true", "left fade shows after scrolling to the end");
+const nightChipBox = await narrowChips.first().boundingBox();
 assert(nightChipBox && nightChipBox.height >= 44, "night chips keep 44px tap targets at 320px");
 const nightsOverflow = await goalsPage.evaluate(() => document.documentElement.scrollWidth <= 320 + 1);
 assert(nightsOverflow, "nights tab fits a 320px viewport");
@@ -1219,6 +1380,30 @@ await goalsPage.getByRole("button", { name: "Undo" }).click();
 await goalsPage.getByRole("button", { name: "Undo" }).waitFor({ state: "hidden", timeout: 5000 });
 const afterUndo = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterUndo === 3, "undo reruns replan once, got " + afterUndo);
+await goalsPage.setViewportSize({ width: 320, height: 720 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const reloadChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+await reloadChips.last().click();
+await goalsPage.reload({ waitUntil: "domcontentloaded" });
+await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const reloadScroll = await selectedChipBox(goalsPage);
+assert(reloadScroll && reloadScroll.fullyVisible && reloadScroll.clearOfFade, "selected chip stays fully visible after reload");
+await goalsPage.goto(goalsOrigin + "/index.html#/goals?tab=%E0%A4%A", { waitUntil: "domcontentloaded" });
+await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 15000 });
+const badHashText = await goalsPage.locator("body").innerText();
+assert(!badHashText.includes("That passphrase did not open the plan."), "malformed hash does not look like a wrong passphrase");
+assert(badHashText.includes("2027 Goals"), "malformed hash still unlocks the goals page");
+const pairContext = await goalsBrowser.newContext();
+const pairPage = await pairContext.newPage();
+await pairPage.goto(goalsOrigin + "/index.html#/goals?tab=%E0%A4%A", { waitUntil: "domcontentloaded" });
+await pairPage.locator("#goals-passphrase").waitFor({ state: "visible", timeout: 15000 });
+await pairPage.locator("#goals-passphrase").fill(TEST_PASSPHRASE);
+await pairPage.getByRole("button", { name: "Open on this device" }).click();
+await pairPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
+const pairHashText = await pairPage.locator("body").innerText();
+assert(!pairHashText.includes("That passphrase did not open the plan."), "pairing with a malformed hash still opens the plan");
+await pairContext.close();
 await goalsBrowser.close();
 goalsServer.close();
 
