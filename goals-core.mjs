@@ -1534,10 +1534,11 @@ function nightStatus(tile, today, games) {
   if (!rows.length) return tile && tile.skipped ? "none" : "free";
   var playedCount = rows.filter(function (game) { return game && game.status === "played"; }).length;
   if (playedCount === rows.length || (tile && tile.state === "done" && playedCount === rows.length)) return "played";
-  if (playedCount > 0) return "partial";
-  if (tile && tile.state === "done") return "played";
   var date = isoDate(tile && tile.date);
-  if (date && isoDate(today) && date < isoDate(today)) return "missed";
+  var past = date && isoDate(today) && date < isoDate(today);
+  if (playedCount > 0 && past) return "partial";
+  if (tile && tile.state === "done") return "played";
+  if (past) return "missed";
   return "upcoming";
 }
 
@@ -1587,12 +1588,24 @@ export function yearNightView(live, playsDoc, today, original, filter) {
   }
   var liveWeeks = live && live.plan && Array.isArray(live.plan.weeks) ? live.plan.weeks : [];
   var nights = [];
+  var todayIso = isoDate(today);
   liveWeeks.forEach(function (week) {
-    var past = isoDate(week.end) && isoDate(today) && isoDate(week.end) < isoDate(today);
-    var srcPayload = past ? original : live;
-    var srcWeek = past ? (originalWeekMatch(original, week) || week) : week;
-    var tiles = weekTiles(srcPayload, playsDoc, srcWeek, today, [], { splitDays: true, original: original });
-    tiles.forEach(function (tile) {
+    var origWeek = originalWeekMatch(original, week) || week;
+    var liveTiles = weekTiles(live, playsDoc, week, today, [], { splitDays: true, original: original });
+    var origTiles = weekTiles(original, playsDoc, origWeek, today, [], { splitDays: true, original: original });
+    var chosen = [];
+    origTiles.forEach(function (tile) {
+      var date = isoDate(tile && tile.date);
+      if (date && todayIso && date <= todayIso) chosen.push({ tile: tile, payload: original, week: origWeek });
+    });
+    liveTiles.forEach(function (tile) {
+      var date = isoDate(tile && tile.date);
+      if (!date || !todayIso || date > todayIso) chosen.push({ tile: tile, payload: live, week: week });
+    });
+    chosen.forEach(function (row) {
+      var tile = row.tile;
+      var srcPayload = row.payload;
+      var srcWeek = row.week;
       if (!tile || tile.offPlan || !tile.slotId) return;
       if ((filter.slotId || filter.companion) && !slotIds[tile.slotId]) return;
       var date = isoDate(tile.date);

@@ -709,7 +709,58 @@ const partialView = yearNightView(partialPayload, partialPlays, "2027-01-20", pa
 const partialRow = partialView.nights.find(function (night) { return night.date === partialNight.date; });
 assert(partialRow && partialRow.games.length >= 2, "partial night lists both planned games");
 assert(partialRow.status === "partial", "a partly played past night is partly played, got " + (partialRow && partialRow.status));
+const futurePartialPayload = JSON.parse(JSON.stringify(payload));
+const futureNight = yearNightView(payload, { plays: [] }, "2027-01-12", payload, {}).nights.find(function (night) {
+  return night.date > "2027-01-12" && night.date <= "2027-01-17" && (night.games || []).length >= 1;
+});
+assert(futureNight, "fixture plan has a future night later in the current week");
+futurePartialPayload.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date !== futureNight.date || slot.slot !== futureNight.slotId) return;
+    slot.games = (slot.games || []).concat([{
+      bggId: 900001,
+      name: "Fixture Alpha Market",
+      purpose: "first play",
+      minutes: 30,
+      sizeLengthClass: "light-short",
+      players: "1-4"
+    }]);
+  });
+});
+const futurePartialView = yearNightView(futurePartialPayload, {
+  plays: [{
+    id: "early-future",
+    date: "2027-01-12",
+    quantity: 1,
+    bggId: futureNight.games[0].bggId,
+    name: futureNight.games[0].name,
+    codyPlayed: true
+  }]
+}, "2027-01-12", futurePartialPayload, { slotId: futureNight.slotId });
+const futurePartialRow = futurePartialView.nights.find(function (night) { return night.date === futureNight.date; });
+assert(futurePartialRow && futurePartialRow.status === "upcoming", "a future night with an early play stays upcoming, got " + (futurePartialRow && futurePartialRow.status));
+assert(futurePartialRow.status !== "partial", "partly played is only for past nights");
+const baselineToday = "2027-01-08";
+const baselineOriginal = yearNightView(payload, { plays: [] }, baselineToday, payload, {});
+const missedBaseline = baselineOriginal.nights.find(function (night) {
+  return night.date < baselineToday && night.date >= "2027-01-04" && (night.games || []).length > 0;
+});
+assert(missedBaseline, "fixture plan has a past night in the current week");
+const liveCleared = JSON.parse(JSON.stringify(payload));
+liveCleared.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date === missedBaseline.date && slot.slot === missedBaseline.slotId) slot.games = [];
+  });
+});
+const baselineView = yearNightView(liveCleared, { plays: [] }, baselineToday, payload, { slotId: missedBaseline.slotId });
+const baselineNight = baselineView.nights.find(function (night) { return night.date === missedBaseline.date; });
+assert(baselineNight && baselineNight.games.length > 0, "past current-week nights keep the original-plan games");
+assert(baselineNight.status === "missed", "a missed current-week night stays missed after replan clears the live slot, got " + (baselineNight && baselineNight.status));
+assert(baselineNight.status !== "free", "a missed night does not become free after replanning");
 assert(goalsJs.includes("goals-chip-scroll") && goalsJs.includes("goals-chip-row"), "chip rows use the scroll shell markup");
+assert(goalsJs.includes("overflow-x:clip") && !/\.goals-page\{[^}]*overflow-x:hidden/.test(goalsJs), "goals page does not hide overflow in a way that breaks sticky tabs");
+assert(goalsJs.includes("data-fade-left") && goalsJs.includes("data-fade-right"), "chip fades update from scroll position");
+assert(goalsJs.indexOf("appEl.appendChild(page)") < goalsJs.lastIndexOf("revealSelectedChips(page)"), "selected chips scroll into view after the page is attached");
 assert(goalsJs.includes("scroll-snap-type") && goalsJs.includes("overflow-x:auto"), "narrow chip rows scroll sideways");
 assert(goalsJs.includes("safeDecode") && goalsJs.includes("decodeURIComponent"), "hash params decode safely");
 assert(goalsJs.includes("Show all") && goalsJs.includes("nightCountsOpen"), "game counts can collapse on a phone");
@@ -1227,7 +1278,54 @@ await nightChips.nth(0).click();
 const afterNightChips = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterNightChips === 1, "switching night chips reuses the cached replan, got " + afterNightChips);
 await goalsPage.setViewportSize({ width: 320, height: 720 });
-const nightChipBox = await nightChips.first().boundingBox();
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const narrowChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+await narrowChips.last().click();
+const chipScroll = await goalsPage.evaluate(() => {
+  const row = document.querySelector("#goals-panel .goals-chip-row");
+  const selected = row && row.querySelector("button[aria-pressed=true]");
+  const shell = row && row.parentNode;
+  if (!row || !selected) return null;
+  const rowBox = row.getBoundingClientRect();
+  const selBox = selected.getBoundingClientRect();
+  return {
+    scrollLeft: row.scrollLeft,
+    overflow: row.scrollWidth > row.clientWidth + 1,
+    fullyVisible: selBox.left >= rowBox.left - 1 && selBox.right <= rowBox.right + 1,
+    fadeLeft: shell.getAttribute("data-fade-left"),
+    fadeRight: shell.getAttribute("data-fade-right")
+  };
+});
+assert(chipScroll && chipScroll.fullyVisible, "selected chip is fully visible in its row");
+assert(!chipScroll.overflow || chipScroll.scrollLeft > 0, "selecting a later chip scrolls the row, got " + (chipScroll && chipScroll.scrollLeft));
+assert(chipScroll.fadeLeft === "true" || chipScroll.scrollLeft <= 1, "left fade appears after the row scrolls");
+const startFade = await goalsPage.evaluate(() => {
+  const row = document.querySelector("#goals-panel .goals-chip-row");
+  row.scrollLeft = 0;
+  row.dispatchEvent(new Event("scroll"));
+  const shell = row.parentNode;
+  return {
+    fadeLeft: shell.getAttribute("data-fade-left"),
+    fadeRight: shell.getAttribute("data-fade-right"),
+    overflow: row.scrollWidth > row.clientWidth + 1
+  };
+});
+assert(startFade.fadeLeft === "false", "no left fade at scrollLeft 0");
+assert(!startFade.overflow || startFade.fadeRight === "true", "right fade shows when more chips remain");
+const endFade = await goalsPage.evaluate(() => {
+  const row = document.querySelector("#goals-panel .goals-chip-row");
+  row.scrollLeft = row.scrollWidth;
+  row.dispatchEvent(new Event("scroll"));
+  const shell = row.parentNode;
+  return {
+    fadeLeft: shell.getAttribute("data-fade-left"),
+    fadeRight: shell.getAttribute("data-fade-right"),
+    overflow: row.scrollWidth > row.clientWidth + 1
+  };
+});
+assert(!endFade.overflow || endFade.fadeRight === "false", "no right fade at the end of the row");
+assert(!endFade.overflow || endFade.fadeLeft === "true", "left fade shows after scrolling to the end");
+const nightChipBox = await narrowChips.first().boundingBox();
 assert(nightChipBox && nightChipBox.height >= 44, "night chips keep 44px tap targets at 320px");
 const nightsOverflow = await goalsPage.evaluate(() => document.documentElement.scrollWidth <= 320 + 1);
 assert(nightsOverflow, "nights tab fits a 320px viewport");

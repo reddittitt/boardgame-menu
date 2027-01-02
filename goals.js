@@ -189,7 +189,7 @@
       ".goals-chip-row button[aria-pressed=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
       ".goals-game-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}",
       ".goals-game-counts button{min-height:44px}",
-      "@media (max-width:430px){.goals-page,.goals-card,#goals-panel{max-width:100%;overflow-x:hidden}.goals-chip-scroll{overflow:hidden}.goals-chip-scroll:before,.goals-chip-scroll:after{content:'';position:absolute;top:0;bottom:0;width:18px;pointer-events:none;z-index:1}.goals-chip-scroll:before{left:0;background:linear-gradient(to right,var(--card,#fff),transparent)}.goals-chip-scroll:after{right:0;background:linear-gradient(to left,var(--card,#fff),transparent)}.goals-chip-row{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.goals-chip-row::-webkit-scrollbar{display:none;height:0}.goals-chip-row button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}}",
+      "@media (max-width:430px){.goals-page{max-width:100%;overflow-x:clip}.goals-card,#goals-panel{max-width:100%}.goals-chip-scroll{overflow:hidden}.goals-chip-scroll:before,.goals-chip-scroll:after{content:'';position:absolute;top:0;bottom:0;width:18px;pointer-events:none;z-index:1;opacity:0}.goals-chip-scroll[data-fade-left=true]:before,.goals-chip-scroll[data-fade-right=true]:after{opacity:1}.goals-chip-scroll:before{left:0;background:linear-gradient(to right,var(--card,#fff),transparent)}.goals-chip-scroll:after{right:0;background:linear-gradient(to left,var(--card,#fff),transparent)}.goals-chip-row{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.goals-chip-row::-webkit-scrollbar{display:none;height:0}.goals-chip-row button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}}",
       ".goals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
       ".goals-game{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;min-height:148px;text-align:left}",
       ".goals-game[data-played=true]{background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
@@ -798,13 +798,32 @@
     try { return window.matchMedia && window.matchMedia("(max-width: 430px)").matches; } catch (err) { return true; }
   }
 
+  function updateChipFades(row) {
+    var shell = row && row.parentNode;
+    if (!shell || !shell.classList || !shell.classList.contains("goals-chip-scroll")) return;
+    var max = Math.max(0, row.scrollWidth - row.clientWidth);
+    var left = row.scrollLeft > 1;
+    var right = max > 1 && row.scrollLeft < max - 1;
+    shell.setAttribute("data-fade-left", left ? "true" : "false");
+    shell.setAttribute("data-fade-right", right ? "true" : "false");
+  }
+
   function revealSelectedChips(root) {
     var scope = root || document;
     var rows = scope.querySelectorAll(".goals-chip-row");
     for (var i = 0; i < rows.length; i++) {
-      var selected = rows[i].querySelector("button[aria-pressed=true]");
-      if (selected && selected.scrollIntoView) {
-        selected.scrollIntoView({ inline: "nearest", block: "nearest" });
+      var row = rows[i];
+      var selected = row.querySelector("button[aria-pressed=true]");
+      if (selected) {
+        var left = selected.offsetLeft;
+        var right = left + selected.offsetWidth;
+        if (left < row.scrollLeft) row.scrollLeft = left;
+        else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = Math.max(0, right - row.clientWidth);
+      }
+      updateChipFades(row);
+      if (!row.getAttribute("data-fade-bound")) {
+        row.setAttribute("data-fade-bound", "1");
+        row.addEventListener("scroll", function (event) { updateChipFades(event.currentTarget); });
       }
     }
   }
@@ -1307,7 +1326,6 @@
     else if (state.tab === "shelf") paintShelf(panel, model, appEl);
     else paintWeek(panel, model, appEl);
     page.appendChild(panel);
-    revealSelectedChips(page);
 
     var forget = el("div", { className: "goals-actions" });
     var forgetBtn = el("button", { type: "button" }, "Forget this device");
@@ -1317,6 +1335,7 @@
     forget.appendChild(forgetBtn);
     page.appendChild(forget);
     appEl.appendChild(page);
+    revealSelectedChips(page);
     var oldSheet = document.querySelector(".goals-sheet-back");
     if (oldSheet) oldSheet.remove();
     paintSheet(appEl, model);
