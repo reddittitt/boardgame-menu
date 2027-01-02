@@ -133,10 +133,138 @@ export function arrivalNote(game) {
   return when ? "arriving " + when : "arrival date unknown";
 }
 
-export function activeTenByTen(payload, swaps) {
-  var ten = payload && payload.tenByTen ? payload.tenByTen : {};
-  var main = Array.isArray(ten.main) ? ten.main.slice() : [];
-  var reserves = Array.isArray(ten.reserves) ? ten.reserves.slice() : [];
+var tenByTenMemo = { payload: null, playsKey: "", today: "", value: null, builds: 0 };
+
+export function resetTenByTenCache() {
+  tenByTenMemo = { payload: null, playsKey: "", today: "", value: null, builds: 0 };
+}
+
+export function tenByTenCacheBuildCount() {
+  return tenByTenMemo.builds;
+}
+
+function playsCacheKey(playsDoc) {
+  var rows = playsDoc && Array.isArray(playsDoc.plays) ? playsDoc.plays : [];
+  return JSON.stringify(rows);
+}
+
+function rankingPayload(payload, original) {
+  return original && original.tenByTen ? original : payload;
+}
+
+function cloneTenEntry(game) {
+  var packed = {
+    bggId: asId(game && game.bggId),
+    name: game && game.name,
+    bggIds: Array.isArray(game && game.bggIds) && game.bggIds.length ? game.bggIds.map(asId) : [asId(game && game.bggId)],
+    target: game && game.target
+  };
+  if (game && Array.isArray(game.tenByTenBggIds)) packed.tenByTenBggIds = game.tenByTenBggIds.map(asId);
+  return packed;
+}
+
+function tenByTenCountedPlays(game, counts) {
+  var primary = canonicalGameId(game.bggId, counts.index) || asId(game.bggId);
+  var n = counts.qty[primary] || 0;
+  if (Array.isArray(game.tenByTenBggIds)) {
+    n = 0;
+    counts.plays.forEach(function (play) {
+      if (canonicalGameId(play.bggId, counts.index) === primary &&
+          tenByTenAccepts(game, play.bggId, counts.index)) n += play.quantity;
+    });
+  } else if (!n && Array.isArray(game.bggIds)) {
+    game.bggIds.forEach(function (id) {
+      var mapped = canonicalGameId(id, counts.index) || asId(id);
+      if (mapped !== primary) n += counts.qty[mapped] || 0;
+    });
+  }
+  return n;
+}
+
+function plannedTenByTenPlays(payload, game, index) {
+  var primary = canonicalGameId(game.bggId, index) || asId(game.bggId);
+  var n = 0;
+  var weeks = payload && payload.plan && Array.isArray(payload.plan.weeks) ? payload.plan.weeks : [];
+  weeks.forEach(function (week) {
+    (week.slots || []).forEach(function (slot) {
+      var slotIds = {};
+      function take(planned) {
+        var id = asId(planned && planned.bggId);
+        if (!id) return;
+        var plannedPrimary = canonicalGameId(planned.bggId, index) || id;
+        if (plannedPrimary !== primary) return;
+        if (!tenByTenAccepts(game, planned.bggId, index)) return;
+        n += 1;
+      }
+      (slot.games || []).forEach(function (planned) {
+        slotIds[asId(planned && planned.bggId)] = true;
+        take(planned);
+      });
+      (slot.days || []).forEach(function (day) {
+        (day.games || []).forEach(function (planned) {
+          if (slotIds[asId(planned && planned.bggId)]) return;
+          take(planned);
+        });
+      });
+    });
+  });
+  return n;
+}
+
+function copyTenSplit(split) {
+  return {
+    main: (split.main || []).map(cloneTenEntry),
+    reserves: (split.reserves || []).map(cloneTenEntry)
+  };
+}
+
+export function rankedTenByTen(payload, playsDoc, today, original) {
+  var source = rankingPayload(payload, original);
+  var date = isoDate(today) || "";
+  var playsKey = playsCacheKey(playsDoc);
+  if (
+    tenByTenMemo.value &&
+    tenByTenMemo.payload === source &&
+    tenByTenMemo.playsKey === playsKey &&
+    tenByTenMemo.today === date
+  ) {
+    return copyTenSplit(tenByTenMemo.value);
+  }
+  var ten = source && source.tenByTen ? source.tenByTen : {};
+  var storedMain = Array.isArray(ten.main) ? ten.main : [];
+  var storedReserves = Array.isArray(ten.reserves) ? ten.reserves : [];
+  var pool = storedMain.concat(storedReserves);
+  var counts = playCountsByGame(source, playsDoc || { plays: [] });
+  var ranked = pool.map(function (game, order) {
+    return {
+      game: game,
+      order: order,
+      plays: tenByTenCountedPlays(game, counts),
+      planned: plannedTenByTenPlays(source, game, counts.index)
+    };
+  }).sort(function (a, b) {
+    if (a.plays !== b.plays) return b.plays - a.plays;
+    if (a.planned !== b.planned) return b.planned - a.planned;
+    return a.order - b.order;
+  });
+  var value = {
+    main: ranked.slice(0, 10).map(function (row) { return cloneTenEntry(row.game); }),
+    reserves: ranked.slice(10).map(function (row) { return cloneTenEntry(row.game); })
+  };
+  tenByTenMemo = {
+    payload: source,
+    playsKey: playsKey,
+    today: date,
+    value: value,
+    builds: tenByTenMemo.builds + 1
+  };
+  return copyTenSplit(value);
+}
+
+export function activeTenByTen(payload, swaps, playsDoc, today, original) {
+  var split = rankedTenByTen(payload, playsDoc, today, original);
+  var main = split.main;
+  var reserves = split.reserves;
   var chosen = swaps && typeof swaps === "object" ? swaps : {};
   var usedReserves = {};
   var rows = main.map(function (game) {
@@ -194,33 +322,21 @@ export function tenByTenAccepts(game, bggId, index) {
     game.tenByTenBggIds.map(asId).indexOf(memberGameId(bggId, index)) !== -1;
 }
 
-export function restrictedTenByTen(payload, bggId, swaps) {
+export function restrictedTenByTen(payload, bggId, swaps, playsDoc, today, original) {
   var index = buildIdIndex(payload);
   var primary = canonicalGameId(bggId, index) || asId(bggId);
-  return activeTenByTen(payload, swaps).rows.find(function (row) {
+  return activeTenByTen(payload, swaps, playsDoc, today, original).rows.find(function (row) {
     return Array.isArray(row.tenByTenBggIds) &&
       (canonicalGameId(row.bggId, index) || asId(row.bggId)) === primary;
   }) || null;
 }
 
-export function tenByTenProgress(payload, playsDoc, swaps) {
-  var counts = playCountsByGame(payload, playsDoc);
-  var active = activeTenByTen(payload, swaps);
+export function tenByTenProgress(payload, playsDoc, swaps, today, original) {
+  var source = rankingPayload(payload, original);
+  var counts = playCountsByGame(source, playsDoc);
+  var active = activeTenByTen(source, swaps, playsDoc, today, source);
   var rows = active.rows.map(function (game) {
-    var primary = canonicalGameId(game.bggId, counts.index) || asId(game.bggId);
-    var n = counts.qty[primary] || 0;
-    if (Array.isArray(game.tenByTenBggIds)) {
-      n = 0;
-      counts.plays.forEach(function (play) {
-        if (canonicalGameId(play.bggId, counts.index) === primary &&
-            tenByTenAccepts(game, play.bggId, counts.index)) n += play.quantity;
-      });
-    } else if (!n && Array.isArray(game.bggIds)) {
-      game.bggIds.forEach(function (id) {
-        var mapped = canonicalGameId(id, counts.index) || asId(id);
-        if (mapped !== primary) n += counts.qty[mapped] || 0;
-      });
-    }
+    var n = tenByTenCountedPlays(game, counts);
     var capped = Math.min(TEN_TARGET, n);
     return {
       bggId: game.bggId,
@@ -455,7 +571,7 @@ function firstPlayDates(payload, playsDoc) {
   return { counts: counts, first: first };
 }
 
-function assignSessions(sessions, plays, index, payload, swaps) {
+function assignSessions(sessions, plays, index, payload, swaps, playsDoc, today, original) {
   var rows = [];
   sessions.forEach(function (row) {
     var id = canonicalGameId(row.game.bggId, index) || asId(row.game.bggId);
@@ -476,7 +592,7 @@ function assignSessions(sessions, plays, index, payload, swaps) {
     for (var i = 0; i < qty; i++) units.push({ id: id, date: play.date, rawId: play.bggId });
   });
   units.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  var restricted = payload ? activeTenByTen(payload, swaps).rows.filter(function (row) {
+  var restricted = payload ? activeTenByTen(payload, swaps, playsDoc, today, original).rows.filter(function (row) {
     return Array.isArray(row.tenByTenBggIds);
   }) : [];
   units.forEach(function (play) {
@@ -521,7 +637,7 @@ function periodCard(live, playsDoc, swaps, today, start, end, original, label, b
   var plays = playsInRange(playsDoc, start, end);
   var actual = plays.reduce(function (sum, play) { return sum + play.quantity; }, 0);
   var info = firstPlayDates(live, playsDoc);
-  var tenIds = tenIdSet(live, swaps);
+  var tenIds = tenIdSet(original || live, swaps, playsDoc, today, original);
   var plannedNewIds = {};
   var plannedTen = 0;
   plannedRows.forEach(function (row) {
@@ -536,7 +652,7 @@ function periodCard(live, playsDoc, swaps, today, start, end, original, label, b
     if (info.first[id] >= start && info.first[id] <= end) playedNew += 1;
   });
   var actualTen = 0;
-  var activeTen = activeTenByTen(live, swaps).rows;
+  var activeTen = activeTenByTen(original || live, swaps, playsDoc, today, original).rows;
   plays.forEach(function (play) {
     var id = canonicalGameId(play.bggId, info.counts.index) || asId(play.bggId);
     var tenRow = activeTen.find(function (row) {
@@ -598,7 +714,7 @@ export function paceTracker(live, playsDoc, swaps, today, original) {
   var baseline = original || live;
   var baselineSessions = plannedSessions(baseline, playsDoc, baseline);
   var liveSessions = plannedSessions(live, playsDoc, baseline);
-  var assigned = assignSessions(liveSessions, qualifyingPlays(playsDoc), buildIdIndex(live), live, swaps);
+  var assigned = assignSessions(liveSessions, qualifyingPlays(playsDoc), buildIdIndex(live), live, swaps, playsDoc, date, baseline);
   var weekStart = mondayOf(date);
   var weekEnd = addDays(weekStart, 6);
   var monthStart = date.slice(0, 7) + "-01";
@@ -700,9 +816,9 @@ export function paceStatus(actual, expected) {
   return "on pace";
 }
 
-export function headerProgress(payload, playsDoc, swaps, today) {
+export function headerProgress(payload, playsDoc, swaps, today, original) {
   var collection = collectionProgress(payload, playsDoc);
-  var ten = tenByTenProgress(payload, playsDoc, swaps);
+  var ten = tenByTenProgress(payload, playsDoc, swaps, today, original);
   var playExpected = expectedByDate(payload, today, "plannedGamesPlayedAtLeastOnce");
   var tenExpected = expectedByDate(payload, today, "plannedTenByTenPlays");
   return {
@@ -862,12 +978,12 @@ export function expansionMapFromThings(things, games) {
   return map;
 }
 
-function playMatchKey(play, index, payload) {
+function playMatchKey(play, index, payload, playsDoc, today) {
   var id = index ? (canonicalGameId(play && play.bggId, index) || asId(play && play.bggId)) : asId(play && play.bggId);
   var date = isoDate(play && play.date);
   if (!id || !date) return "";
   if (payload) {
-    var restricted = activeTenByTen(payload, {}).rows.find(function (row) {
+    var restricted = activeTenByTen(payload, {}, playsDoc, today, payload).rows.find(function (row) {
       return Array.isArray(row.tenByTenBggIds) &&
         (canonicalGameId(row.bggId, index) || asId(row.bggId)) === id;
     });
@@ -882,14 +998,20 @@ function playQuantity(play) {
   return Math.floor(qty);
 }
 
-export function mergePlayDocs(synced, localPlays, payload) {
+export function mergePlayDocs(synced, localPlays, payload, today) {
   var base = synced && typeof synced === "object" ? synced : { plays: [], updated: "" };
   var rows = Array.isArray(base.plays) ? base.plays.slice() : [];
   var index = payload ? buildIdIndex(payload) : null;
   var pool = {};
+  var provisional = {
+    plays: rows.concat((Array.isArray(localPlays) ? localPlays : []).map(function (row) {
+      if (!row || typeof row !== "object") return row;
+      return Object.assign({}, row, { codyPlayed: true, source: "device" });
+    }))
+  };
   qualifyingPlays({ plays: rows }).forEach(function (play) {
     if (play.source === "device") return;
-    var key = playMatchKey(play, index, payload);
+    var key = playMatchKey(play, index, payload, provisional, today);
     if (!key) return;
     pool[key] = (pool[key] || 0) + play.quantity;
   });
@@ -905,7 +1027,7 @@ export function mergePlayDocs(synced, localPlays, payload) {
       codyPlayed: true,
       source: "device"
     };
-    var key = playMatchKey(local, index, payload);
+    var key = playMatchKey(local, index, payload, provisional, today);
     var available = key ? (pool[key] || 0) : 0;
     if (available > 0) {
       var used = Math.min(available, local.quantity);
@@ -964,8 +1086,8 @@ export function weightLengthBadge(game) {
   return bits.join(" · ");
 }
 
-export function ringProgress(payload, playsDoc, swaps, today) {
-  var header = headerProgress(payload, playsDoc, swaps, today);
+export function ringProgress(payload, playsDoc, swaps, today, original) {
+  var header = headerProgress(payload, playsDoc, swaps, today, original);
   var total = Number(header.total) || 0;
   var played = Number(header.played) || 0;
   var expected = Number(header.playExpected) || 0;
@@ -989,8 +1111,8 @@ export function ringProgress(payload, playsDoc, swaps, today) {
   };
 }
 
-export function tenByTenBoard(payload, playsDoc, swaps) {
-  var ten = tenByTenProgress(payload, playsDoc, swaps);
+export function tenByTenBoard(payload, playsDoc, swaps, today, original) {
+  var ten = tenByTenProgress(payload, playsDoc, swaps, today, original);
   var rows = ten.rows.map(function (row) {
     var pips = [];
     for (var i = 0; i < TEN_TARGET; i++) {
@@ -1126,7 +1248,7 @@ function tileFromSlot(payload, playsDoc, week, view, games, idx, extra) {
   extra = extra || {};
   var playedFlags = games.map(function (game) {
     var restricted = (game.tenByTen === true || String(game.purpose || "").indexOf("10x10") === 0)
-      ? restrictedTenByTen(payload, game.bggId, {}) : null;
+      ? restrictedTenByTen(payload, game.bggId, {}, playsDoc, extra.today, extra.original) : null;
     if (!restricted || !week) return playedThisWeek(payload, playsDoc, week, game);
     var index = buildIdIndex(payload);
     return qualifyingPlays(playsDoc).some(function (play) {
@@ -1187,7 +1309,9 @@ export function weekTiles(payload, playsDoc, week, today, offPlanPlays, options)
           name: view.name + (day.day ? " · day " + day.day : ""),
           day: weekdayName(dayDate) || view.day,
           date: dayDate,
-          endDate: dayDate
+          endDate: dayDate,
+          today: today,
+          original: options.original || payload
         }));
       });
       if (trip.anytime.length) {
@@ -1195,6 +1319,8 @@ export function weekTiles(payload, playsDoc, week, today, offPlanPlays, options)
           key: [week.week, view.id, "anytime", idx].join("|"),
           kind: "trip-any",
           name: "Anytime on the trip",
+          today: today,
+          original: options.original || payload,
           day: view.day,
           date: view.date,
           endDate: view.date
@@ -1202,7 +1328,10 @@ export function weekTiles(payload, playsDoc, week, today, offPlanPlays, options)
       }
       return;
     }
-    tiles.push(tileFromSlot(payload, playsDoc, week, view, slotGames(slot, originalSlot), idx));
+    tiles.push(tileFromSlot(payload, playsDoc, week, view, slotGames(slot, originalSlot), idx, {
+      today: today,
+      original: options.original || payload
+    }));
   });
   var start = isoDate(week.start);
   var end = isoDate(week.end);
@@ -1340,9 +1469,9 @@ export function monthStrip(payload, today) {
   return months;
 }
 
-function tenIdSet(payload, swaps) {
+function tenIdSet(payload, swaps, playsDoc, today, original) {
   var ids = {};
-  var board = tenByTenProgress(payload, { plays: [] }, swaps);
+  var board = tenByTenProgress(payload, playsDoc || { plays: [] }, swaps, today, original);
   var index = buildIdIndex(payload);
   board.rows.forEach(function (row) {
     var id = canonicalGameId(row.bggId, index) || asId(row.bggId);
@@ -1351,10 +1480,10 @@ function tenIdSet(payload, swaps) {
   return ids;
 }
 
-export function collectionTiles(payload, playsDoc, swaps, filters) {
+export function collectionTiles(payload, playsDoc, swaps, filters, today, original) {
   filters = filters || {};
   var counts = playCountsByGame(payload, playsDoc);
-  var tenIds = tenIdSet(payload, swaps);
+  var tenIds = tenIdSet(payload, swaps, playsDoc, today, original);
   var query = String(filters.search || "").trim().toLowerCase();
   var games = counts.index.games.map(function (game) {
     var id = asId(game.bggId);

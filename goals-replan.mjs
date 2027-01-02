@@ -19,7 +19,7 @@ import {
 export var OPEN_SLOT = "Open – free pick";
 
 var SLOT_LIMITS = {
-  tuesday: { maxMinutes: 70 },
+  tuesday: { maxMinutes: 60 },
   wednesdayCouples: { maxMinutes: 60, extendedMaxMinutes: 90, extendedOnceAMonth: true },
   weeknight: { maxMinutes: 60, noHeavyOrLong: true },
   fridayMora: { maxMinutes: 120 },
@@ -100,8 +100,8 @@ export function gameFitsSlot(game, catalogGame, limits, weekHasHeavy, monthExten
   return true;
 }
 
-function tenIds(payload, swaps) {
-  var ten = tenByTenProgress(payload, { plays: [] }, swaps);
+function tenIds(payload, swaps, playsDoc, today) {
+  var ten = tenByTenProgress(payload, playsDoc || { plays: [] }, swaps, today);
   var index = buildIdIndex(payload);
   var ids = {};
   ten.rows.forEach(function (row) {
@@ -242,7 +242,7 @@ export function replanSchedule(payload, playsDoc, options) {
   var catalog = plan.slots || {};
   var before = snapshotSlots(weeks);
   var counts = playCountsByGame(payload, playsDoc);
-  var ten = tenIds(payload, swaps);
+  var ten = tenIds(payload, swaps, playsDoc, today);
   var offPlan = [];
   var freed = {};
 
@@ -276,7 +276,7 @@ export function replanSchedule(payload, playsDoc, options) {
     return {
       weeks: weeks,
       offPlanPlays: offPlan,
-      pace: headerProgress(unchanged, playsDoc, swaps, today),
+      pace: headerProgress(payload, playsDoc, swaps, today, payload),
       changed: false,
       changedSlots: 0,
       openLabel: OPEN_SLOT
@@ -295,7 +295,7 @@ export function replanSchedule(payload, playsDoc, options) {
     var id = Number(key);
     var plays = playsByGame[key].slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     if (ten[Number(key)]) {
-      var restricted = restrictedTenByTen(payload, Number(key), swaps);
+      var restricted = restrictedTenByTen(payload, Number(key), swaps, playsDoc, today);
       if (restricted) {
         var countIndex = buildIdIndex(payload);
         var eligible = [];
@@ -344,7 +344,7 @@ export function replanSchedule(payload, playsDoc, options) {
       (slot.games || []).forEach(function (game) {
         var key = gameKey(payload, game.bggId);
         var plays = playsByGame[key] || [];
-        var restricted = ten[key] ? restrictedTenByTen(payload, key, swaps) : null;
+        var restricted = ten[key] ? restrictedTenByTen(payload, key, swaps, playsDoc, today) : null;
         if (restricted) {
           var countIndex = buildIdIndex(payload);
           plays = plays.filter(function (play) { return tenByTenAccepts(restricted, play.bggId, countIndex); });
@@ -431,7 +431,7 @@ export function replanSchedule(payload, playsDoc, options) {
   return {
     weeks: weeks,
     offPlanPlays: offPlan,
-    pace: headerProgress(live, playsDoc, swaps, today),
+    pace: headerProgress(payload, playsDoc, swaps, today, payload),
     changed: changedSlots > 0,
     changedSlots: changedSlots,
     openLabel: OPEN_SLOT

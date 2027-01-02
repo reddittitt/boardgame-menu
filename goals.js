@@ -268,6 +268,7 @@
 
   function clearPaceCache() {
     if (core && typeof core.resetPaceCache === "function") core.resetPaceCache();
+    if (core && typeof core.resetTenByTenCache === "function") core.resetTenByTenCache();
   }
 
   function bumpPlaysVersion() {
@@ -324,7 +325,7 @@
   }
 
   function livePlays() {
-    return core.mergePlayDocs(state.plays || { plays: [], updated: "" }, state.localPlays || [], state.payload);
+    return core.mergePlayDocs(state.plays || { plays: [], updated: "" }, state.localPlays || [], state.payload, todayIso());
   }
 
   function liveModel() {
@@ -471,7 +472,7 @@
     var game = tile.games && tile.games[0];
     if (game) {
       var catalog = core.catalogGameById(model.payload, game.bggId) || game;
-      var shelf = core.collectionTiles(model.payload, model.plays, state.swaps, {});
+      var shelf = core.collectionTiles(model.payload, model.plays, state.swaps, {}, model.today, model.payload);
       var hit = shelf.find(function (row) { return String(row.bggId) === String(catalog.bggId || game.bggId); });
       if (hit) {
         return Object.assign({}, tile, {
@@ -579,7 +580,7 @@
   }
 
   function paintHero(page, model) {
-    var ring = core.ringProgress(model.live, model.plays, state.swaps, model.today);
+    var ring = core.ringProgress(model.payload, model.plays, state.swaps, model.today, model.payload);
     var head = el("div", { className: "goals-card" });
     var hero = el("div", { className: "goals-hero" });
     hero.appendChild(ringNode(ring));
@@ -853,7 +854,7 @@
   }
 
   function paintBoard(panel, model, appEl) {
-    var board = core.tenByTenBoard(model.payload, model.plays, state.swaps);
+    var board = core.tenByTenBoard(model.payload, model.plays, state.swaps, model.today, model.payload);
     panel.appendChild(el("h2", null, "10x10"));
     panel.appendChild(el("p", { className: "goals-muted" }, board.total + " of " + board.target + " plays"));
     var wrap = el("div", { className: "goals-board" });
@@ -1002,7 +1003,7 @@
       filters.appendChild(btn);
     });
     panel.appendChild(filters);
-    var tiles = core.collectionTiles(model.payload, model.plays, state.swaps, state.filters);
+    var tiles = core.collectionTiles(model.payload, model.plays, state.swaps, state.filters, model.today, model.payload);
     panel.appendChild(el("p", { className: "goals-muted" }, tiles.length + " games"));
     var grid = el("div", { className: "goals-grid" });
     tiles.forEach(function (game) {

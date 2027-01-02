@@ -18,6 +18,8 @@ import {
   collectionProgress,
   collectionTiles,
   fourWeekPlan,
+  findWeek,
+  headerProgress,
   heatmapBuckets,
   makeLocalPlay,
   localCoverPath,
@@ -29,7 +31,10 @@ import {
   nextPlannedDate,
   paceBuildCount,
   paceTracker,
+  rankedTenByTen,
   resetPaceCache,
+  resetTenByTenCache,
+  tenByTenCacheBuildCount,
   trackStatus,
   remainingBySlot,
   ringProgress,
@@ -39,7 +44,7 @@ import {
   unpairedView,
   weekTiles
 } from "../goals-core.mjs";
-import { OPEN_SLOT, replanSchedule } from "../goals-replan.mjs";
+import { OPEN_SLOT, replanSchedule, slotLimits } from "../goals-replan.mjs";
 import { parsePlaysXml, codyIsPlayer, playsDigest, readPlaysDigest, writeEncryptedPlays } from "../tools/goals-sync-plays.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -226,11 +231,21 @@ assert(!remainNames.some(function (game) { return game.name === "Fixture Alias T
 const ten = tenByTenProgress(payload, fixturePlays, {});
 const one = ten.rows.find(function (row) { return row.name === "Fixture Ten One"; });
 assert(one && one.plays === 13 && one.shown === 10, "10x10 cap and dedupe");
-assert(ten.total === 10, "reserve plays stay out until swapped, total " + ten.total);
-const swapped = tenByTenProgress(payload, fixturePlays, { "900011": 900021 });
+assert(ten.rows.some(function (row) { return row.bggId === 900021; }), "logged reserve plays can move that reserve onto the main list");
+assert(!ten.rows.some(function (row) { return row.bggId === 900020; }), "the displaced stored main game becomes a reserve");
+assert(ten.total === 13, "promoted reserve plays count toward 10x10, total " + ten.total);
+const swapPlays = {
+  plays: [900011, 900012, 900013, 900014, 900015, 900016, 900017, 900018, 900019, 900020].map(function (id, idx) {
+    return { id: "main-" + id, date: "2027-01-08", quantity: 4, bggId: id, name: "Fixture Ten " + (idx + 1), codyPlayed: true };
+  }).concat([{ id: "p-reserve", date: "2027-01-08", quantity: 3, bggId: 900031, name: "Fixture Reserve One Alt", codyPlayed: true }])
+};
+const swapBase = tenByTenProgress(payload, swapPlays, {});
+assert(swapBase.rows.every(function (row) { return row.bggId !== 900021; }), "a reserve with fewer plays than the main list stays a reserve");
+assert(swapBase.total === 40, "reserve plays stay out until swapped when the reserve is still a reserve, total " + swapBase.total);
+const swapped = tenByTenProgress(payload, swapPlays, { "900011": 900021 });
 const swapRow = swapped.rows.find(function (row) { return row.swappedFrom === 900011; });
 assert(swapRow && swapRow.name === "Fixture Reserve One" && swapRow.shown === 3, "reserve swap counts grouped reserve plays");
-assert(swapped.total === 3, "swapped-out main no longer counts");
+assert(swapped.total === 39, "swapped-out main no longer counts, total " + swapped.total);
 
 const restrictCollection = JSON.parse(JSON.stringify(collection));
 restrictCollection.games.push(
@@ -238,10 +253,8 @@ restrictCollection.games.push(
   { bggId: 900060, name: "Fixture Tag Base", bggIds: [900060, 900061], status: "owned", preordered: false, weightClass: "light", lengthClass: "short", sizeLengthClass: "light-short", maxMinutes: 30, siteSlug: "fixture-tag-base", minPlayers: 2, maxPlayers: 4 }
 );
 const restrictTen = JSON.parse(JSON.stringify(tenByTen));
-restrictTen.main.push(
-  { bggId: 900051, name: "Fixture Two Towers", target: 10, tenByTenBggIds: [900051] },
-  { bggId: 900060, name: "Fixture Tag Base", target: 10, tenByTenBggIds: [900060, 900061] }
-);
+restrictTen.main[1] = { bggId: 900051, name: "Fixture Two Towers", target: 10, tenByTenBggIds: [900051] };
+restrictTen.main[3] = { bggId: 900060, name: "Fixture Tag Base", target: 10, tenByTenBggIds: [900060, 900061] };
 const restrictPayload = buildGoalsPayload(restrictCollection, restrictTen, plan, {});
 const packedTen = restrictPayload.tenByTen.main.find(function (row) { return row.bggId === 900051; });
 assert(packedTen && packedTen.tenByTenBggIds && packedTen.tenByTenBggIds.join(",") === "900051", "payload keeps tenByTenBggIds");
@@ -271,6 +284,121 @@ const splitMerge = mergePlayDocs(
   restrictPayload
 );
 assert(splitMerge.plays.some(function (play) { return play.id === "local-towers"; }), "different restricted members on the same day are not merged");
+
+resetTenByTenCache();
+const emptyRank = rankedTenByTen(payload, { plays: [] }, "2027-01-01");
+assert(emptyRank.main.map(function (row) { return row.bggId; }).join(",") === "900011,900013,900015,900016,900017,900018,900019,900012,900014,900020", "with no plays the main list is the 10 entries with the most planned plays, then stored order");
+assert(emptyRank.reserves.map(function (row) { return row.bggId; }).join(",") === "900021,900022,900023,900024,900025,900026,900027,900028", "with no plays reserves stay options");
+const plannedBoost = JSON.parse(JSON.stringify(payload));
+plannedBoost.plan.weeks.find(function (week) { return week.week === 2; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-10",
+  games: [{ bggId: 900028, name: "Fixture Reserve Eight", tenByTen: true, purpose: "10x10" }]
+});
+plannedBoost.plan.weeks.find(function (week) { return week.week === 4; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-24",
+  games: [{ bggId: 900028, name: "Fixture Reserve Eight", tenByTen: true, purpose: "10x10" }]
+});
+const plannedRank = rankedTenByTen(plannedBoost, { plays: [] }, "2027-01-01");
+assert(plannedRank.main.some(function (row) { return row.bggId === 900028; }), "with no plays a reserve with more planned plays enters the main list");
+assert(plannedRank.reserves.some(function (row) { return row.bggId === 900020; }), "the stored main game with fewer planned plays becomes a reserve");
+const loggedReserve = { plays: [{ id: "promo", date: "2027-01-08", quantity: 1, bggId: 900022, name: "Fixture Reserve Two", codyPlayed: true }] };
+const loggedRank = rankedTenByTen(payload, loggedReserve, "2027-01-08");
+assert(loggedRank.main.some(function (row) { return row.bggId === 900022; }), "after logged plays a reserve with more counted plays moves into the main list");
+assert(loggedRank.reserves.some(function (row) { return row.bggId === 900020; }), "the displaced entry becomes a reserve");
+assert(tenByTenProgress(payload, loggedReserve, {}).rows.some(function (row) { return row.bggId === 900022 && row.plays === 1; }), "promoted reserve plays count on the board");
+const tiePlan = JSON.parse(JSON.stringify(payload));
+tiePlan.plan.weeks.find(function (week) { return week.week === 4; }).slots.push({
+  slot: "saturdayMorning", label: "Fixture Saturday morning", date: "2027-01-24",
+  games: [{ bggId: 900014, name: "Fixture Ten Four", purpose: "first play" }]
+});
+const tieRank = rankedTenByTen(tiePlan, { plays: [] }, "2027-01-01");
+assert(tieRank.main.findIndex(function (row) { return row.bggId === 900014; }) < tieRank.main.findIndex(function (row) { return row.bggId === 900012; }), "tied play counts fall back to planned plays");
+const orderRank = rankedTenByTen(payload, { plays: [] }, "2027-01-01");
+assert(orderRank.main.findIndex(function (row) { return row.bggId === 900012; }) < orderRank.main.findIndex(function (row) { return row.bggId === 900014; }), "remaining ties keep stored main-then-reserve order");
+const restrictRankPayload = restrictPayload;
+const fellowRankProgress = tenByTenProgress(restrictRankPayload, fellowshipPlay, {});
+assert(fellowRankProgress.rows.some(function (row) { return row.bggId === 900051 && row.plays === 0; }), "a Fellowship-like play does not count toward the Two Towers-like ranking");
+const towersRank = rankedTenByTen(restrictRankPayload, towersPlay, "2027-01-08");
+const towersProgress = tenByTenProgress(restrictRankPayload, towersPlay, {});
+assert(towersProgress.rows.some(function (row) { return row.bggId === 900051 && row.plays === 1; }), "an eligible Two Towers-like play counts in ranking");
+assert(towersRank.main[0].bggId === 900051, "the restricted entry with the eligible play ranks first");
+const tagRankProgress = tenByTenProgress(restrictRankPayload, tagPlay, {});
+assert(tagRankProgress.rows.some(function (row) { return row.bggId === 900060 && row.plays === 1; }), "a listed group member play counts toward the grouped ranking");
+const savedSwap = tenByTenProgress(payload, { plays: [] }, { "900011": 900022 });
+assert(savedSwap.rows.some(function (row) { return row.bggId === 900022 && row.swappedFrom === 900011; }), "a saved swap still swaps a dynamic reserve into the dynamic main list");
+assert(savedSwap.reserves.some(function (row) { return row.bggId === 900022; }), "swap select still offers current dynamic reserves");
+const staleKey = tenByTenProgress(payload, loggedReserve, { "900020": 900023 });
+assert(!staleKey.rows.some(function (row) { return row.swappedFrom === 900020; }), "a stale swap is ignored when the keyed game is no longer in the dynamic main list");
+assert(staleKey.rows.some(function (row) { return row.bggId === 900022; }), "the promoted reserve stays on the main list after a stale keyed swap");
+const staleReserve = tenByTenProgress(payload, loggedReserve, { "900011": 900022 });
+assert(!staleReserve.rows.some(function (row) { return row.swappedFrom === 900011 && row.bggId === 900022; }), "a stale swap is ignored when the reserve is now in the dynamic main list");
+resetTenByTenCache();
+rankedTenByTen(payload, { plays: [] }, "2027-01-01");
+const tenBuilds = tenByTenCacheBuildCount();
+rankedTenByTen(payload, { plays: [] }, "2027-01-01");
+assert(tenByTenCacheBuildCount() === tenBuilds, "dynamic 10x10 split is cached until payload, plays, or today change");
+rankedTenByTen(payload, loggedReserve, "2027-01-01");
+assert(tenByTenCacheBuildCount() === tenBuilds + 1, "dynamic 10x10 split recomputes when plays change");
+
+function liveFromReplan(original, playsDoc, today) {
+  const liveResult = replanSchedule(original, playsDoc, { today: today });
+  return {
+    liveResult: liveResult,
+    live: Object.assign({}, original, { plan: Object.assign({}, original.plan, { weeks: liveResult.weeks }) })
+  };
+}
+function renderGoalsViews(original, playsDoc, today) {
+  const packed = liveFromReplan(original, playsDoc, today);
+  const live = packed.live;
+  ringProgress(original, playsDoc, {}, today, original);
+  headerProgress(original, playsDoc, {}, today, original);
+  paceTracker(live, playsDoc, {}, today, original);
+  tenByTenBoard(original, playsDoc, {}, today, original);
+  collectionTiles(original, playsDoc, {}, {}, today, original);
+  const week = findWeek(live, today);
+  weekTiles(live, playsDoc, week, today, packed.liveResult.offPlanPlays, { original: original });
+  fourWeekPlan(live, playsDoc, today, packed.liveResult.offPlanPlays, original);
+  return packed;
+}
+function tenLists(original, playsDoc, today) {
+  const board = tenByTenBoard(original, playsDoc, {}, today, original);
+  return {
+    main: board.rows.map(function (row) { return row.bggId; }).join(","),
+    reserves: board.reserves.map(function (row) { return row.bggId; }).join(",")
+  };
+}
+resetTenByTenCache();
+renderGoalsViews(payload, fixturePlays, "2027-03-01");
+const warmedBuilds = tenByTenCacheBuildCount();
+for (let i = 0; i < 11; i++) renderGoalsViews(payload, fixturePlays, "2027-03-01");
+assert(tenByTenCacheBuildCount() === warmedBuilds, "repeated board, shelf, header, tracker, tiles, and 4-week renders reuse one 10x10 ranking, got " + tenByTenCacheBuildCount() + " vs " + warmedBuilds);
+
+const sharedPlays = {
+  plays: [
+    { id: "half-1", date: "2027-01-05", quantity: 1, bggId: 900015, name: "Fixture Ten Five", codyPlayed: true },
+    { id: "half-2", date: "2027-01-06", quantity: 1, bggId: 900016, name: "Fixture Ten Six", codyPlayed: true },
+    { id: "half-3", date: "2027-01-09", quantity: 1, bggId: 900017, name: "Fixture Ten Seven", codyPlayed: true },
+    { id: "reserve-extra", date: "2027-01-01", quantity: 1, bggId: 900022, name: "Fixture Reserve Two", codyPlayed: true }
+  ]
+};
+const sharedToday = "2027-02-15";
+const sharedPacked = liveFromReplan(payload, sharedPlays, sharedToday);
+const originalLists = tenLists(payload, sharedPlays, sharedToday);
+const liveRanked = rankedTenByTen(sharedPacked.live, sharedPlays, sharedToday, payload);
+assert(liveRanked.main.map(function (row) { return row.bggId; }).join(",") === originalLists.main, "replanned ranking uses the original stored plan");
+assert(liveRanked.reserves.map(function (row) { return row.bggId; }).join(",") === originalLists.reserves, "replanned reserves use the original stored plan");
+headerProgress(payload, sharedPlays, {}, sharedToday, payload);
+paceTracker(sharedPacked.live, sharedPlays, {}, sharedToday, payload);
+const shelfTen = collectionTiles(payload, sharedPlays, {}, { tenByTen: true }, sharedToday, payload).map(function (game) { return game.bggId; }).sort(function (a, b) { return a - b; }).join(",");
+const boardTen = originalLists.main.split(",").map(Number).sort(function (a, b) { return a - b; }).join(",");
+assert(shelfTen === boardTen, "shelf 10x10 games match the board main list after replan");
+const headerTen = tenByTenProgress(payload, sharedPlays, {}, sharedToday, payload);
+assert(headerTen.rows.map(function (row) { return row.bggId; }).join(",") === originalLists.main, "header uses the same main list as the board after replan");
+assert(headerTen.reserves.map(function (row) { return row.bggId; }).join(",") === originalLists.reserves, "header uses the same reserves as the board after replan");
+const trackerTen = tenByTenProgress(sharedPacked.live, sharedPlays, {}, sharedToday, payload);
+assert(trackerTen.rows.map(function (row) { return row.bggId; }).join(",") === originalLists.main, "tracker uses the same main list as the board after replan");
+assert(trackerTen.reserves.map(function (row) { return row.bggId; }).join(",") === originalLists.reserves, "tracker uses the same reserves as the board after replan");
+assert(originalLists.main.split(",").indexOf("900022") !== -1, "the extra reserve play is on the shared main list");
 
 const restrictPlan = JSON.parse(JSON.stringify(restrictPayload));
 restrictPlan.plan.weeks.find(function (week) { return week.week === 2; }).slots.push({
@@ -338,6 +466,10 @@ assert(catchUp.catchUpBuffer === true && catchUp.slots[0].open, "catch-up stays 
 const friday = normalizeSlot(payload.plan.weeks[1].slots[3], payload.plan.slots);
 assert(friday.flexible === true && /2 hours/.test(friday.length), "flexible length fields");
 assert(!JSON.stringify(plan).includes("maxMinutes"), "fixture mirrors real slots without maxMinutes");
+assert(plan.slots.tuesday.window.indexOf("6:00-7:30 PM") !== -1 && /setup and teardown included/.test(plan.slots.tuesday.window), "fixture Tuesday window is 6:00-7:30 PM with setup and teardown");
+assert(slotLimits({ slot: "tuesday", date: "2027-01-05" }, payload.plan.slots).maxMinutes === 60, "Tuesday per-game limit is 60");
+assert(read("goals-replan.mjs").includes("tuesday: { maxMinutes: 60 }"), "replan Tuesday limit is 60");
+assert(!read("goals-replan.mjs").includes("tuesday: { maxMinutes: 70 }"), "old Tuesday 70-minute limit is gone");
 
 const ringStart = ringProgress(payload, fixturePlays, {}, "2027-01-01");
 assert(ringStart.played === 5 && ringStart.total === collection.games.length, "ring counts played once");
@@ -635,7 +767,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.235";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.236";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");

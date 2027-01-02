@@ -253,9 +253,9 @@ check("no pdf in this change", [...pending, ...untracked].every((name) => !name.
 
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const rules = fs.readFileSync(path.join(root, "docs/accounts/firestore.rules"), "utf8");
-check("version 195", sw.includes('var VERSION = "2026.11.21.235";'));
+check("version 195", sw.includes('var VERSION = "2026.11.21.236";'));
 check("no stale 194", !sw.includes("2026.11.21.194"));
-check("rules version 195", rules.includes("v.235 (VERSION 2026.11.21.235)"));
+check("rules version 195", rules.includes("v.236 (VERSION 2026.11.21.236)"));
 const fetchAt = sw.indexOf('addEventListener("fetch"');
 const guardAt = sw.indexOf("if (url.origin !== self.location.origin) return;", fetchAt);
 const respondAt = sw.indexOf("respondWith", fetchAt);
