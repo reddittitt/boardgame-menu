@@ -1406,6 +1406,274 @@ export function tileDetail(payload, playsDoc, tile, today, original) {
   };
 }
 
+export function slotShortName(label) {
+  var text = String(label || "").trim();
+  if (!text) return "";
+  var lower = text.toLowerCase();
+  var cut = text.length;
+  [" with ", " for ", " ("].forEach(function (token) {
+    var idx = lower.indexOf(token);
+    if (idx >= 0 && idx < cut) cut = idx;
+  });
+  return text.slice(0, cut).trim() || text;
+}
+
+export function slotCompanion(label) {
+  var text = String(label || "").trim();
+  if (!text) return "";
+  var lower = text.toLowerCase();
+  var withIdx = lower.indexOf(" with ");
+  var forIdx = lower.indexOf(" for ");
+  var raw = "";
+  var fromFor = false;
+  if (withIdx >= 0 && (forIdx < 0 || withIdx <= forIdx)) raw = text.slice(withIdx + 6);
+  else if (forIdx >= 0) {
+    raw = text.slice(forIdx + 5);
+    fromFor = true;
+  } else return "";
+  raw = raw.replace(/\s*\([^)]*\)\s*$/g, "").trim();
+  if (fromFor) raw = String(raw.split(",")[0] || "").trim();
+  raw = raw.replace(/^the\s+/i, "").trim();
+  return raw;
+}
+
+function weekdayRank(iso) {
+  var order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var idx = order.indexOf(weekdayName(iso));
+  return idx < 0 ? 7 : idx;
+}
+
+function catalogLabel(payload, slotId, fallback) {
+  var catalog = payload && payload.plan && payload.plan.slots ? payload.plan.slots : {};
+  var meta = slotId && catalog[slotId] && typeof catalog[slotId] === "object" ? catalog[slotId] : {};
+  return meta.label || meta.name || fallback || "";
+}
+
+function originalWeekMatch(original, week) {
+  var weeks = original && original.plan && Array.isArray(original.plan.weeks) ? original.plan.weeks : [];
+  return weeks.find(function (row) {
+    return row && week && row.week === week.week && row.start === week.start;
+  }) || null;
+}
+
+export function planNightSlots(payload) {
+  var weeks = payload && payload.plan && Array.isArray(payload.plan.weeks) ? payload.plan.weeks : [];
+  var catalog = payload && payload.plan ? payload.plan.slots : {};
+  var byId = {};
+  var list = [];
+  weeks.forEach(function (week) {
+    (week.slots || []).forEach(function (slot) {
+      var view = normalizeSlot(slot, catalog);
+      if (!view.id) return;
+      if (!byId[view.id]) {
+        var label = catalogLabel(payload, view.id, view.name);
+        byId[view.id] = {
+          id: view.id,
+          label: label,
+          shortName: slotShortName(label),
+          companion: slotCompanion(label),
+          firstDate: isoDate(view.date) || "",
+          nights: 0,
+          dates: {}
+        };
+        list.push(byId[view.id]);
+      }
+      var dates = [];
+      if (Array.isArray(view.days) && view.days.length) {
+        view.days.forEach(function (day) {
+          var dayDate = isoDate(day && day.date);
+          if (dayDate) dates.push(dayDate);
+        });
+      }
+      if (!dates.length && isoDate(view.date)) dates.push(isoDate(view.date));
+      dates.forEach(function (date) {
+        if (!byId[view.id].dates[date]) {
+          byId[view.id].dates[date] = true;
+          byId[view.id].nights += 1;
+        }
+        if (!byId[view.id].firstDate || date < byId[view.id].firstDate) byId[view.id].firstDate = date;
+      });
+    });
+  });
+  list.forEach(function (slot) { delete slot.dates; });
+  list.sort(function (a, b) {
+    var rank = weekdayRank(a.firstDate) - weekdayRank(b.firstDate);
+    if (rank) return rank;
+    if (a.firstDate !== b.firstDate) return a.firstDate < b.firstDate ? -1 : 1;
+    return String(a.shortName).localeCompare(String(b.shortName));
+  });
+  return list;
+}
+
+export function companionGroups(payload) {
+  var groups = [];
+  var byName = {};
+  planNightSlots(payload).forEach(function (slot) {
+    if (!slot.companion) return;
+    if (!byName[slot.companion]) {
+      byName[slot.companion] = { name: slot.companion, slotIds: [] };
+      groups.push(byName[slot.companion]);
+    }
+    if (byName[slot.companion].slotIds.indexOf(slot.id) === -1) {
+      byName[slot.companion].slotIds.push(slot.id);
+    }
+  });
+  return groups;
+}
+
+export function defaultNightSlotId(slots) {
+  var best = null;
+  (Array.isArray(slots) ? slots : []).forEach(function (slot) {
+    if (!best || slot.nights > best.nights) best = slot;
+  });
+  return best ? best.id : "";
+}
+
+function nightStatus(tile, today) {
+  if (tile && tile.state === "done") return "played";
+  var date = isoDate(tile && tile.date);
+  if (date && isoDate(today) && date < isoDate(today)) return "missed";
+  return "upcoming";
+}
+
+function gameNightStatus(payload, playsDoc, week, game, tile, today, original) {
+  if (!game) return nightStatus(tile, today);
+  var restricted = (game.tenByTen === true || String(game.purpose || "").indexOf("10x10") === 0)
+    ? restrictedTenByTen(payload, game.bggId, {}, playsDoc, today, original) : null;
+  var played = false;
+  if (!restricted || !week) played = playedThisWeek(payload, playsDoc, week, game);
+  else {
+    var index = buildIdIndex(payload);
+    played = qualifyingPlays(playsDoc).some(function (play) {
+      return play.date >= week.start && play.date <= week.end &&
+        canonicalGameId(play.bggId, index) === (canonicalGameId(game.bggId, index) || asId(game.bggId)) &&
+        tenByTenAccepts(restricted, play.bggId, index);
+    });
+  }
+  if (played) return "played";
+  var date = isoDate(tile && tile.date);
+  if (date && isoDate(today) && date < isoDate(today)) return "missed";
+  return "upcoming";
+}
+
+function nightGameRow(payload, game, status) {
+  var catalog = catalogGameById(payload, game && game.bggId) || game || {};
+  return {
+    bggId: catalog.bggId || (game && game.bggId) || 0,
+    name: catalog.name || (game && game.name) || "",
+    minutes: Number(game && game.minutes) || 0,
+    tenByTen: game && game.tenByTen === true,
+    siteSlug: catalog.siteSlug || "",
+    cover: localCoverPath(catalog),
+    status: status
+  };
+}
+
+export function yearNightView(live, playsDoc, today, original, filter) {
+  original = original || live;
+  filter = filter || {};
+  var slots = planNightSlots(original.plan ? original : live);
+  var groups = companionGroups(original.plan ? original : live);
+  var slotIds = {};
+  if (filter.slotId) slotIds[filter.slotId] = true;
+  else if (filter.companion) {
+    var group = groups.find(function (row) { return row.name === filter.companion; });
+    (group ? group.slotIds : []).forEach(function (id) { slotIds[id] = true; });
+  }
+  var liveWeeks = live && live.plan && Array.isArray(live.plan.weeks) ? live.plan.weeks : [];
+  var nights = [];
+  liveWeeks.forEach(function (week) {
+    var past = isoDate(week.end) && isoDate(today) && isoDate(week.end) < isoDate(today);
+    var srcPayload = past ? original : live;
+    var srcWeek = past ? (originalWeekMatch(original, week) || week) : week;
+    var tiles = weekTiles(srcPayload, playsDoc, srcWeek, today, [], { splitDays: true, original: original });
+    tiles.forEach(function (tile) {
+      if (!tile || tile.offPlan || !tile.slotId) return;
+      if ((filter.slotId || filter.companion) && !slotIds[tile.slotId]) return;
+      var date = isoDate(tile.date);
+      if (!date || date.slice(0, 4) !== "2027") return;
+      var label = catalogLabel(original, tile.slotId, tile.name);
+      var games = (tile.games || []).map(function (game) {
+        return nightGameRow(srcPayload, game, gameNightStatus(srcPayload, playsDoc, srcWeek, game, tile, today, original));
+      });
+      var slotMinutes = 0;
+      (srcWeek.slots || []).forEach(function (slot) {
+        if (slot && slot.slot === tile.slotId && (!slot.date || slot.date === date || (slot.endDate && date >= slot.date && date <= slot.endDate))) {
+          slotMinutes = Number(slot.plannedMinutes) || slotMinutes;
+        }
+      });
+      var gameMinutes = games.reduce(function (sum, game) { return sum + (game.minutes || 0); }, 0);
+      nights.push({
+        key: tile.key,
+        slotId: tile.slotId,
+        shortName: slotShortName(label),
+        label: label,
+        companion: slotCompanion(label),
+        date: date,
+        day: tile.day || weekdayName(date),
+        minutes: gameMinutes || slotMinutes,
+        plannedMinutes: slotMinutes || gameMinutes,
+        games: games,
+        tenByTen: games.some(function (game) { return game.tenByTen; }),
+        status: nightStatus(tile, today),
+        tile: tile
+      });
+    });
+  });
+  nights.sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return String(a.shortName).localeCompare(String(b.shortName));
+  });
+  var plannedPlays = 0;
+  var playsDone = 0;
+  var counts = {};
+  var gameOrder = [];
+  nights.forEach(function (night) {
+    night.games.forEach(function (game) {
+      plannedPlays += 1;
+      if (game.status === "played") playsDone += 1;
+      var key = String(game.bggId || game.name);
+      if (!counts[key]) {
+        counts[key] = { bggId: game.bggId, name: game.name, count: 0 };
+        gameOrder.push(key);
+      }
+      counts[key].count += 1;
+    });
+  });
+  var gameCounts = gameOrder.map(function (key) { return counts[key]; }).sort(function (a, b) {
+    if (b.count !== a.count) return b.count - a.count;
+    return String(a.name).localeCompare(String(b.name));
+  });
+  return {
+    slots: slots,
+    groups: groups,
+    defaultSlotId: defaultNightSlotId(slots),
+    nights: nights,
+    summary: {
+      nights: nights.length,
+      plannedPlays: plannedPlays,
+      playsDone: playsDone,
+      games: gameCounts
+    }
+  };
+}
+
+export function filterWeeksByCompanion(weeks, payload, companion) {
+  if (!companion) return Array.isArray(weeks) ? weeks : [];
+  var ids = {};
+  companionGroups(payload).forEach(function (group) {
+    if (group.name !== companion) return;
+    group.slotIds.forEach(function (id) { ids[id] = true; });
+  });
+  return (Array.isArray(weeks) ? weeks : []).map(function (week) {
+    return Object.assign({}, week, {
+      tiles: (week.tiles || []).filter(function (tile) {
+        return tile && tile.slotId && ids[tile.slotId];
+      })
+    });
+  });
+}
+
 function yearDays(year) {
   var days = [];
   var cursor = new Date(Date.UTC(year, 0, 1));
