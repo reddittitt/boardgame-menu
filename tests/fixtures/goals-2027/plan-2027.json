@@ -4,7 +4,7 @@
     "tuesday": {
       "label": "Fixture Tuesday table",
       "players": "2-4",
-      "window": "60-70 minutes of play"
+      "window": "6:00-7:30 PM, setup and teardown included"
     },
     "wednesdayCouples": {
       "label": "Fixture Wednesday pair",
@@ -78,9 +78,9 @@
           "slot": "tuesday",
           "label": "Fixture Tuesday table",
           "date": "2027-01-05",
-          "plannedMinutes": 70,
+          "plannedMinutes": 60,
           "games": [
-            { "bggId": 900015, "name": "Fixture Ten Five", "purpose": "10x10 + first play", "minutes": 70, "sizeLengthClass": "medium-short", "players": "1-4", "tenByTen": true }
+            { "bggId": 900015, "name": "Fixture Ten Five", "purpose": "10x10 + first play", "minutes": 60, "sizeLengthClass": "medium-short", "players": "1-4", "tenByTen": true }
           ]
         },
         {

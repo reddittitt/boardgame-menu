@@ -268,6 +268,7 @@
 
   function clearPaceCache() {
     if (core && typeof core.resetPaceCache === "function") core.resetPaceCache();
+    if (core && typeof core.resetTenByTenCache === "function") core.resetTenByTenCache();
   }
 
   function bumpPlaysVersion() {
@@ -853,7 +854,7 @@
   }
 
   function paintBoard(panel, model, appEl) {
-    var board = core.tenByTenBoard(model.payload, model.plays, state.swaps);
+    var board = core.tenByTenBoard(model.payload, model.plays, state.swaps, model.today, playsVersion);
     panel.appendChild(el("h2", null, "10x10"));
     panel.appendChild(el("p", { className: "goals-muted" }, board.total + " of " + board.target + " plays"));
     var wrap = el("div", { className: "goals-board" });
