@@ -2,27 +2,27 @@
   "generated": "fixture",
   "slots": {
     "tuesday": {
-      "label": "Fixture Tuesday table",
+      "label": "Fixture Tuesday table with the Fixture Hosts",
       "players": "2-4",
       "window": "6:00-7:30 PM, setup and teardown included"
     },
     "wednesdayCouples": {
-      "label": "Fixture Wednesday pair",
+      "label": "Fixture Wednesday pair for Fixture Pair",
       "players": "2",
       "window": "usually up to 60 minutes; at most once a month, about 90 minutes"
     },
     "weeknight": {
-      "label": "Fixture Thursday family",
+      "label": "Fixture Thursday family with Fixture Kin",
       "players": "3",
       "window": "about 1 hour"
     },
     "fridayMora": {
-      "label": "Fixture Friday flexible",
+      "label": "Fixture Friday flexible with the Fixture Hosts (flexible)",
       "players": "3-5",
       "window": "about 2 hours of play"
     },
     "saturdayMorning": {
-      "label": "Fixture Saturday morning",
+      "label": "Fixture Saturday morning with Fixture Partner",
       "players": "2",
       "window": "a few hours"
     },
@@ -76,7 +76,7 @@
       "slots": [
         {
           "slot": "tuesday",
-          "label": "Fixture Tuesday table",
+          "label": "Fixture Tuesday table with the Fixture Hosts",
           "date": "2027-01-05",
           "plannedMinutes": 60,
           "games": [
@@ -85,7 +85,7 @@
         },
         {
           "slot": "wednesdayCouples",
-          "label": "Fixture Wednesday pair",
+          "label": "Fixture Wednesday pair for Fixture Pair",
           "date": "2027-01-06",
           "plannedMinutes": 45,
           "games": [
@@ -94,7 +94,7 @@
         },
         {
           "slot": "weeknight",
-          "label": "Fixture Thursday family",
+          "label": "Fixture Thursday family with Fixture Kin",
           "date": "2027-01-07",
           "plannedMinutes": 45,
           "games": [
@@ -103,7 +103,7 @@
         },
         {
           "slot": "fridayMora",
-          "label": "Fixture Friday flexible",
+          "label": "Fixture Friday flexible with the Fixture Hosts (flexible)",
           "date": "2027-01-08",
           "plannedMinutes": 65,
           "flexible": true,
@@ -113,7 +113,7 @@
         },
         {
           "slot": "saturdayMorning",
-          "label": "Fixture Saturday morning",
+          "label": "Fixture Saturday morning with Fixture Partner",
           "date": "2027-01-09",
           "plannedMinutes": 30,
           "games": [
@@ -131,7 +131,7 @@
       "slots": [
         {
           "slot": "tuesday",
-          "label": "Fixture Tuesday table",
+          "label": "Fixture Tuesday table with the Fixture Hosts",
           "date": "2027-01-12",
           "plannedMinutes": 60,
           "games": [
@@ -140,7 +140,7 @@
         },
         {
           "slot": "wednesdayCouples",
-          "label": "Fixture Wednesday pair",
+          "label": "Fixture Wednesday pair for Fixture Pair",
           "date": "2027-01-13",
           "plannedMinutes": 40,
           "games": [
@@ -149,7 +149,7 @@
         },
         {
           "slot": "weeknight",
-          "label": "Fixture Thursday family",
+          "label": "Fixture Thursday family with Fixture Kin",
           "date": "2027-01-14",
           "plannedMinutes": 0,
           "games": [],
@@ -185,7 +185,7 @@
         },
         {
           "slot": "fridayMora",
-          "label": "Fixture Friday flexible",
+          "label": "Fixture Friday flexible with the Fixture Hosts (flexible)",
           "date": "2027-01-15",
           "plannedMinutes": 0,
           "games": [],
@@ -213,7 +213,7 @@
         },
         {
           "slot": "weeknight",
-          "label": "Fixture Thursday family",
+          "label": "Fixture Thursday family with Fixture Kin",
           "date": "2027-01-21",
           "plannedMinutes": 45,
           "games": [
@@ -231,7 +231,7 @@
       "slots": [
         {
           "slot": "weeknight",
-          "label": "Fixture Thursday family",
+          "label": "Fixture Thursday family with Fixture Kin",
           "date": "2027-03-25",
           "plannedMinutes": 0,
           "games": [],

@@ -42,7 +42,14 @@ import {
   tenByTenProgress,
   tileDetail,
   unpairedView,
-  weekTiles
+  weekTiles,
+  slotShortName,
+  slotCompanion,
+  planNightSlots,
+  companionGroups,
+  defaultNightSlotId,
+  yearNightView,
+  filterWeeksByCompanion
 } from "../goals-core.mjs";
 import { OPEN_SLOT, replanSchedule, slotLimits } from "../goals-replan.mjs";
 import { parsePlaysXml, codyIsPlayer, playsDigest, readPlaysDigest, writeEncryptedPlays } from "../tools/goals-sync-plays.mjs";
@@ -177,7 +184,11 @@ fixtureNames.forEach(function (name) {
   assert(!read("goals-core.mjs").includes(name), "core has no fixture name " + name);
 });
 assert(!/tuesday|weeknight|fridayMora|saturdayMorning|mountainTrip|Awana/.test(goalsJs), "slots are not hard-coded");
+assert(!/tuesday|weeknight|fridayMora|saturdayMorning|mountainTrip|Awana/.test(read("goals-core.mjs")), "core slots are not hard-coded");
 assert(goalsJs.includes("weekTiles") && read("goals-core.mjs").includes("normalizeSlot"), "slots render from plan data");
+assert(goalsJs.includes("Nights") && goalsJs.includes("yearNightView") && goalsJs.includes("companionGroups"), "nights tab and companion helpers");
+assert(goalsJs.includes("bgq-goals-nights"), "selected night chip is remembered");
+assert(goalsJs.includes("filterWeeksByCompanion"), "next 4 weeks can filter by company");
 assert(goalsJs.includes("conflictNote"), "conflict note is rendered");
 assert(goalsJs.includes("flexible"), "flexible flag is rendered");
 assert(goalsJs.includes("ringProgress") && goalsJs.includes("tenByTenBoard") && goalsJs.includes("heatmapBuckets"), "visual helpers drive the page");
@@ -569,6 +580,101 @@ const aheadLive = replanSchedule(payload, fixturePlays, { today: "2027-01-08" })
 const aheadShifted = fourWeekPlan(Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: aheadLive.weeks }) }), fixturePlays, "2027-01-08", aheadLive.offPlanPlays, payload);
 assert(aheadShifted.length === 4 && aheadShifted[0].tiles.length > 0, "four week plan reads the live replan output");
 
+function expectedShortName(label) {
+  const text = String(label || "").trim();
+  const lower = text.toLowerCase();
+  let cut = text.length;
+  [" with ", " for ", " ("].forEach(function (token) {
+    const idx = lower.indexOf(token);
+    if (idx >= 0 && idx < cut) cut = idx;
+  });
+  return text.slice(0, cut).trim() || text;
+}
+function expectedCompanion(label) {
+  const text = String(label || "").trim();
+  const lower = text.toLowerCase();
+  const withIdx = lower.indexOf(" with ");
+  const forIdx = lower.indexOf(" for ");
+  let raw = "";
+  let fromFor = false;
+  if (withIdx >= 0 && (forIdx < 0 || withIdx <= forIdx)) raw = text.slice(withIdx + 6);
+  else if (forIdx >= 0) {
+    raw = text.slice(forIdx + 5);
+    fromFor = true;
+  } else return "";
+  raw = raw.replace(/\s*\([^)]*\)\s*$/g, "").trim();
+  if (fromFor) raw = String(raw.split(",")[0] || "").trim();
+  return raw.replace(/^the\s+/i, "").trim();
+}
+const nightSlots = planNightSlots(payload);
+assert(nightSlots.length === Object.keys(plan.slots).length, "night chips cover every plan slot");
+nightSlots.forEach(function (slot) {
+  const label = plan.slots[slot.id] && plan.slots[slot.id].label;
+  assert(!!label, "night slot label comes from plan data");
+  assert(slot.shortName === expectedShortName(label), "short name is derived from the slot label");
+  assert(slot.companion === expectedCompanion(label), "companion group is derived from the slot label");
+  assert(slot.shortName && label.indexOf(slot.shortName) === 0, "short name is the leading part of the label");
+});
+assert(slotShortName(plan.slots[nightSlots[0].id].label) === nightSlots[0].shortName, "short-name helper matches chip text");
+const withLabels = Object.keys(plan.slots).map(function (id) { return plan.slots[id].label; }).filter(function (label) {
+  return / with /i.test(label);
+});
+assert(withLabels.length >= 2, "fixture labels include companion text");
+const groups = companionGroups(payload);
+const sharedGroup = groups.find(function (group) { return group.slotIds.length >= 2; });
+assert(sharedGroup && sharedGroup.slotIds.length >= 2, "one companion group matches two slots");
+assert(groups.every(function (group) { return group.name && group.name.indexOf("the ") !== 0; }), "companion chips drop a leading the");
+const orderedWeekdays = nightSlots.map(function (slot) { return slot.firstDate; });
+assert(orderedWeekdays.every(function (date, idx) {
+  if (!idx) return true;
+  const order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  return order.indexOf(normalizeSlot({ date: nightSlots[idx - 1].firstDate }, {}).day) <= order.indexOf(normalizeSlot({ date: date }, {}).day);
+}), "night chips are ordered by weekday");
+const defaultSlot = defaultNightSlotId(nightSlots);
+const mostNights = nightSlots.reduce(function (best, slot) { return !best || slot.nights > best.nights ? slot : best; }, null);
+assert(defaultSlot === mostNights.id, "default night chip is the slot with the most scheduled nights");
+const busiest = nightSlots.find(function (slot) { return slot.id === defaultSlot; });
+const oneSlotNights = yearNightView(payload, fixturePlays, "2027-01-08", payload, { slotId: busiest.id });
+assert(oneSlotNights.nights.length >= 2, "one slot lists more than one night");
+assert(oneSlotNights.nights.every(function (night, idx, rows) { return idx === 0 || rows[idx - 1].date <= night.date; }), "nights for one slot stay in date order");
+assert(oneSlotNights.nights.every(function (night) { return night.slotId === busiest.id; }), "slot chip lists only that slot");
+assert(oneSlotNights.summary.nights === oneSlotNights.nights.length, "summary counts nights");
+assert(oneSlotNights.summary.plannedPlays === oneSlotNights.nights.reduce(function (sum, night) { return sum + night.games.length; }, 0), "summary counts planned plays");
+assert(oneSlotNights.summary.games.every(function (game, idx, rows) { return idx === 0 || rows[idx - 1].count >= game.count; }), "per-game counts sort by count");
+const mergedNights = yearNightView(payload, fixturePlays, "2027-01-08", payload, { companion: sharedGroup.name });
+const mergedSlotIds = {};
+mergedNights.nights.forEach(function (night) { mergedSlotIds[night.slotId] = true; });
+assert(Object.keys(mergedSlotIds).length >= 2, "company filter merges two slots");
+assert(mergedNights.nights.every(function (night, idx, rows) { return idx === 0 || rows[idx - 1].date <= night.date; }), "merged company nights stay in date order");
+assert(mergedNights.nights.every(function (night) { return sharedGroup.slotIds.indexOf(night.slotId) !== -1; }), "company filter keeps matching slots only");
+assert(mergedNights.summary.plannedPlays >= oneSlotNights.summary.plannedPlays, "merged company view counts plays across slots");
+const aheadFiltered = filterWeeksByCompanion(ahead, payload, sharedGroup.name);
+assert(aheadFiltered.every(function (week) {
+  return (week.tiles || []).every(function (tile) { return sharedGroup.slotIds.indexOf(tile.slotId) !== -1; });
+}), "Next 4 weeks filter keeps matching slots");
+assert(aheadFiltered.some(function (week) { return (week.tiles || []).length > 0; }), "Next 4 weeks filter still shows matching rows");
+const openNight = oneSlotNights.nights.find(function (night) {
+  return (night.games || []).some(function (game) { return game.status !== "played"; });
+});
+assert(openNight && openNight.games.length, "a scheduled night still has an unplayed game");
+const openGame = openNight.games.find(function (game) { return game.status !== "played"; });
+const loggedNightPlays = mergePlayDocs(fixturePlays, [{
+  id: "night-log",
+  date: openNight.date,
+  quantity: 1,
+  bggId: openGame.bggId,
+  name: openGame.name
+}], payload);
+const loggedNights = yearNightView(payload, loggedNightPlays, "2027-01-08", payload, { slotId: busiest.id });
+const loggedNight = loggedNights.nights.find(function (night) { return night.date === openNight.date; });
+assert(loggedNight && loggedNight.games.some(function (game) { return game.bggId === openGame.bggId && game.status === "played"; }), "a logged play marks that night game played");
+assert(loggedNights.summary.playsDone >= oneSlotNights.summary.playsDone, "plays done so far includes the logged play");
+const liveNightModel = replanSchedule(payload, fixturePlays, { today: "2027-01-08" });
+const liveNightPayload = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: liveNightModel.weeks }) });
+const liveNights = yearNightView(liveNightPayload, fixturePlays, "2027-01-08", payload, { slotId: busiest.id });
+assert(liveNights.nights.length === oneSlotNights.nights.length, "nights view reads the live replan without dropping fixture nights");
+assert(!/Awana|Moras/.test(goalsJs + read("goals-core.mjs")), "site code has no hard-coded night labels");
+
 const earlyTripPlays = { plays: [{ id: "trip-early", date: "2027-01-08", quantity: 1, bggId: 900018, name: "Fixture Ten Eight", codyPlayed: true }] };
 const earlyTrip = replanSchedule(payload, earlyTripPlays, { today: "2027-01-12" });
 const earlyTripLive = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: earlyTrip.weeks }) });
@@ -767,7 +873,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.236";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.237";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
@@ -1066,12 +1172,34 @@ await goalsPage.getByRole("button", { name: "Open on this device" }).click();
 await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
 const afterUnlock = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterUnlock === 1, "unlock runs replan once, got " + afterUnlock);
-for (const tab of ["4 weeks", "10x10", "Year", "Shelf", "Week"]) {
+for (const tab of ["4 weeks", "Nights", "10x10", "Year", "Shelf", "Week"]) {
   await goalsPage.getByRole("tab", { name: tab, exact: true }).click();
 }
 const afterTabs = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterTabs === 1, "tab switches reuse the cached replan, got " + afterTabs);
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+await goalsPage.locator("#goals-panel .goals-chip-row button").first().waitFor({ state: "visible", timeout: 5000 });
+const nightChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+const nightChipCount = await nightChips.count();
+assert(nightChipCount >= 2, "nights tab shows slot chips from plan data");
+await nightChips.nth(1).click();
+await nightChips.nth(0).click();
+const afterNightChips = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterNightChips === 1, "switching night chips reuses the cached replan, got " + afterNightChips);
+await goalsPage.setViewportSize({ width: 320, height: 720 });
+const nightChipBox = await nightChips.first().boundingBox();
+assert(nightChipBox && nightChipBox.height >= 44, "night chips keep 44px tap targets at 320px");
+const nightsOverflow = await goalsPage.evaluate(() => document.documentElement.scrollWidth <= 320 + 1);
+assert(nightsOverflow, "nights tab fits a 320px viewport");
+await goalsPage.setViewportSize({ width: 390, height: 844 });
 await goalsPage.getByRole("tab", { name: "4 weeks", exact: true }).click();
+const withChips = goalsPage.locator("#goals-panel .goals-chip-row button");
+if (await withChips.count()) {
+  await withChips.nth(0).click();
+  if (await withChips.count() > 1) await withChips.nth(1).click();
+}
+const afterWithFilter = await goalsPage.evaluate(() => window.__replanCalls);
+assert(afterWithFilter === 1, "company filter reuses the cached replan, got " + afterWithFilter);
 const weekTile = goalsPage.locator("#goals-panel .goals-tile").first();
 await weekTile.waitFor({ state: "visible", timeout: 5000 });
 await weekTile.click();

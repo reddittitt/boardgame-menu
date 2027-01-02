@@ -38,7 +38,11 @@
     paceDetails: false,
     sheetOpen: false,
     weekOpen: null,
-    loggedGame: null
+    loggedGame: null,
+    nightSlot: "",
+    nightWith: "",
+    aheadWith: "",
+    nightsReady: false
   };
 
   function el(tag, attrs, text) {
@@ -173,6 +177,15 @@
       ".goals-month .mark{font-size:.7rem;font-weight:700}",
       ".goals-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}",
       ".goals-filters button[aria-pressed=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".goals-nights{display:flex;flex-direction:column;gap:10px}",
+      ".goals-night{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;border:1px solid var(--border,#e6e6ef);background:color-mix(in srgb,var(--bg,#f6f7fb) 55%,var(--card,#fff))}",
+      ".goals-night-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}",
+      ".goals-night-game{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:14px;min-height:52px}",
+      ".goals-night-game .goals-art{width:36px;height:36px;border-radius:10px}",
+      ".goals-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}",
+      ".goals-chip-row button{min-height:44px;min-width:44px;padding:8px 12px;border-radius:999px}",
+      ".goals-chip-row button[aria-pressed=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
+      ".goals-game-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}",
       ".goals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
       ".goals-game{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;min-height:148px;text-align:left}",
       ".goals-game[data-played=true]{background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
@@ -745,11 +758,88 @@
     page.appendChild(details);
   }
 
+  function goalsHashQuery() {
+    var raw = window.location.hash || "";
+    var q = raw.indexOf("?");
+    if (q < 0) return {};
+    var out = {};
+    raw.slice(q + 1).split("&").forEach(function (part) {
+      var pair = part.split("=");
+      if (!pair[0]) return;
+      out[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || "");
+    });
+    return out;
+  }
+
+  function readNightsPref() {
+    try { return JSON.parse(localStorage.getItem("bgq-goals-nights") || "null"); } catch (err) { return null; }
+  }
+
+  function writeNightsPref() {
+    var pref = {
+      tab: state.tab,
+      nightSlot: state.nightSlot || "",
+      nightWith: state.nightWith || "",
+      aheadWith: state.aheadWith || ""
+    };
+    try { localStorage.setItem("bgq-goals-nights", JSON.stringify(pref)); } catch (err) {}
+    var params = [];
+    if (state.tab && state.tab !== "week") params.push("tab=" + encodeURIComponent(state.tab));
+    if (state.tab === "nights" && state.nightWith) params.push("with=" + encodeURIComponent(state.nightWith));
+    else if (state.tab === "nights" && state.nightSlot) params.push("slot=" + encodeURIComponent(state.nightSlot));
+    if (state.tab === "ahead" && state.aheadWith) params.push("with=" + encodeURIComponent(state.aheadWith));
+    var next = "#/goals" + (params.length ? "?" + params.join("&") : "");
+    if ((window.location.hash || "") !== next) {
+      try { history.replaceState(null, "", next); } catch (err) {}
+    }
+  }
+
+  function restoreNightsPref(model) {
+    if (state.nightsReady) return;
+    state.nightsReady = true;
+    var hash = goalsHashQuery();
+    var pref = readNightsPref() || {};
+    var tab = hash.tab || pref.tab || state.tab;
+    if (["week", "ahead", "nights", "board", "year", "shelf"].indexOf(tab) !== -1) state.tab = tab;
+    state.nightSlot = hash.slot || pref.nightSlot || "";
+    state.nightWith = hash.with && (hash.tab === "nights" || (!hash.tab && tab === "nights")) ? hash.with : (pref.nightWith || "");
+    state.aheadWith = hash.with && (hash.tab === "ahead" || tab === "ahead") ? hash.with : (pref.aheadWith || "");
+    var view = core.yearNightView(model.live, model.plays, model.today, model.payload, {});
+    var slotIds = {};
+    view.slots.forEach(function (slot) { slotIds[slot.id] = true; });
+    var groupNames = {};
+    view.groups.forEach(function (group) { groupNames[group.name] = true; });
+    if (state.nightSlot && !slotIds[state.nightSlot]) state.nightSlot = "";
+    if (state.nightWith && !groupNames[state.nightWith]) state.nightWith = "";
+    if (state.aheadWith && !groupNames[state.aheadWith]) state.aheadWith = "";
+    if (!state.nightWith && !state.nightSlot) state.nightSlot = view.defaultSlotId;
+  }
+
+  function nightStatusLabel(status) {
+    if (status === "played") return "Played";
+    if (status === "missed") return "Missed";
+    return "Upcoming";
+  }
+
+  function paintChipRow(label, items, selected, onPick) {
+    var wrap = el("div", { className: "goals-chip-row", role: "group", "aria-label": label });
+    items.forEach(function (item) {
+      var btn = el("button", {
+        type: "button",
+        "aria-pressed": selected === item.id ? "true" : "false"
+      }, item.label);
+      btn.addEventListener("click", function () { onPick(item.id); });
+      wrap.appendChild(btn);
+    });
+    return wrap;
+  }
+
   function paintTabs(page, appEl) {
     var tabs = el("div", { className: "goals-tabs", role: "tablist", "aria-label": "Goals views" });
     [
       ["week", "Week"],
       ["ahead", "4 weeks"],
+      ["nights", "Nights"],
       ["board", "10x10"],
       ["year", "Year"],
       ["shelf", "Shelf"]
@@ -763,6 +853,7 @@
       }, pair[1]);
       btn.addEventListener("click", function () {
         state.tab = pair[0];
+        writeNightsPref();
         paintUnlocked(appEl);
       });
       tabs.appendChild(btn);
@@ -817,7 +908,23 @@
 
   function paintAhead(panel, model, appEl) {
     panel.appendChild(el("h2", null, "Next 4 weeks"));
-    var weeks = core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays, model.payload);
+    var groups = core.companionGroups(model.payload);
+    if (groups.length) {
+      var withItems = [{ id: "", label: "All" }].concat(groups.map(function (group) {
+        return { id: group.name, label: group.name };
+      }));
+      panel.appendChild(el("p", { className: "goals-kicker" }, "With"));
+      panel.appendChild(paintChipRow("Filter by who you play with", withItems, state.aheadWith || "", function (id) {
+        state.aheadWith = id;
+        writeNightsPref();
+        paintUnlocked(appEl);
+      }));
+    }
+    var weeks = core.filterWeeksByCompanion(
+      core.fourWeekPlan(model.live, model.plays, model.today, model.replanned.offPlanPlays, model.payload),
+      model.payload,
+      state.aheadWith
+    );
     if (!weeks.length) {
       panel.appendChild(el("p", { className: "goals-muted" }, "No planned weeks from today."));
       return;
@@ -843,7 +950,7 @@
       if (week.catchUpBuffer) block.appendChild(el("p", { className: "goals-muted" }, "Catch-up week"));
       if (week.note) block.appendChild(el("p", { className: "goals-muted" }, week.note));
       var list = el("div", { className: "goals-week-scroll" });
-      if (!week.tiles.length) list.appendChild(el("p", { className: "goals-muted" }, "No sessions this week."));
+      if (!week.tiles.length) list.appendChild(el("p", { className: "goals-muted" }, state.aheadWith ? "No matching sessions this week." : "No sessions this week."));
       week.tiles.forEach(function (tile) {
         list.appendChild(tileButton(tile, model, appEl));
       });
@@ -851,6 +958,93 @@
       wrap.appendChild(block);
     });
     panel.appendChild(wrap);
+  }
+
+  function paintNights(panel, model, appEl) {
+    panel.appendChild(el("h2", null, "Nights"));
+    var preview = core.yearNightView(model.live, model.plays, model.today, model.payload, {});
+    if (!preview.slots.length) {
+      panel.appendChild(el("p", { className: "goals-muted" }, "No scheduled nights on this plan."));
+      return;
+    }
+    panel.appendChild(paintChipRow("Scheduled nights", preview.slots.map(function (slot) {
+      return { id: slot.id, label: slot.shortName };
+    }), state.nightWith ? "" : state.nightSlot, function (id) {
+      state.nightSlot = id;
+      state.nightWith = "";
+      writeNightsPref();
+      paintUnlocked(appEl);
+    }));
+    if (preview.groups.length) {
+      panel.appendChild(el("p", { className: "goals-kicker" }, "With"));
+      panel.appendChild(paintChipRow("Who you play with", preview.groups.map(function (group) {
+        return { id: group.name, label: group.name };
+      }), state.nightWith, function (id) {
+        state.nightWith = state.nightWith === id ? "" : id;
+        if (state.nightWith) state.nightSlot = "";
+        else if (!state.nightSlot) state.nightSlot = preview.defaultSlotId;
+        writeNightsPref();
+        paintUnlocked(appEl);
+      }));
+    }
+    var view = core.yearNightView(model.live, model.plays, model.today, model.payload, state.nightWith
+      ? { companion: state.nightWith }
+      : { slotId: state.nightSlot });
+    var summary = view.summary;
+    panel.appendChild(el("p", { className: "goals-status" },
+      summary.nights + " night" + (summary.nights === 1 ? "" : "s") +
+      " · " + summary.plannedPlays + " planned play" + (summary.plannedPlays === 1 ? "" : "s") +
+      " · " + summary.playsDone + " done so far"));
+    if (summary.games.length) {
+      var counts = el("div", { className: "goals-game-counts" });
+      summary.games.forEach(function (game) {
+        counts.appendChild(el("span", { className: "goals-badge" }, game.name + " x" + game.count));
+      });
+      panel.appendChild(counts);
+    }
+    if (!view.nights.length) {
+      panel.appendChild(el("p", { className: "goals-muted" }, "No scheduled dates for this filter."));
+      return;
+    }
+    var list = el("div", { className: "goals-nights" });
+    view.nights.forEach(function (night) {
+      var row = el("div", { className: "goals-night", "data-status": night.status });
+      var head = el("div", { className: "goals-night-head" });
+      var title = night.date + (state.nightWith ? " · " + night.shortName : "");
+      head.appendChild(el("strong", null, title));
+      head.appendChild(el("span", {
+        className: "goals-chip",
+        "data-state": night.status === "played" ? "done" : (night.status === "missed" ? "free" : "planned")
+      }, nightStatusLabel(night.status)));
+      row.appendChild(head);
+      if (night.minutes) row.appendChild(el("p", { className: "goals-muted" }, night.minutes + " min"));
+      if (!night.games.length) {
+        row.appendChild(el("p", { className: "goals-muted" }, night.tile && night.tile.skipped ? "Hold" : "Free pick"));
+      }
+      night.games.forEach(function (game) {
+        var btn = el("button", {
+          type: "button",
+          className: "goals-night-game",
+          "aria-label": game.name + ", " + nightStatusLabel(game.status) + ", " + night.date
+        });
+        var catalog = core.catalogGameById(model.payload, game.bggId) || game;
+        btn.appendChild(artNode(catalog));
+        var copy = el("div", { className: "goals-tile-copy" });
+        copy.appendChild(el("strong", null, game.name));
+        var meta = [];
+        if (game.minutes) meta.push(game.minutes + " min");
+        meta.push(nightStatusLabel(game.status));
+        copy.appendChild(el("div", { className: "goals-muted" }, meta.join(" · ")));
+        if (game.tenByTen) copy.appendChild(el("span", { className: "goals-badge" }, "10x10"));
+        btn.appendChild(copy);
+        btn.addEventListener("click", function () {
+          openSheet(appEl, night.tile, model);
+        });
+        row.appendChild(btn);
+      });
+      list.appendChild(row);
+    });
+    panel.appendChild(list);
   }
 
   function paintBoard(panel, model, appEl) {
@@ -1038,6 +1232,7 @@
 
   function paintUnlocked(appEl) {
     var model = liveModel();
+    restoreNightsPref(model);
     appEl.replaceChildren();
     var page = el("div", { className: "goals-page" });
     page.appendChild(el("h1", null, "2027 Goals"));
@@ -1047,6 +1242,7 @@
     var panel = el("div", { className: "goals-card", id: "goals-panel", role: "tabpanel" });
     if (state.tab === "board") paintBoard(panel, model, appEl);
     else if (state.tab === "ahead") paintAhead(panel, model, appEl);
+    else if (state.tab === "nights") paintNights(panel, model, appEl);
     else if (state.tab === "year") paintYear(panel, model, appEl);
     else if (state.tab === "shelf") paintShelf(panel, model, appEl);
     else paintWeek(panel, model, appEl);
@@ -1168,8 +1364,13 @@
     state.sheetOpen = false;
     state.loggedGame = null;
     state.weekOpen = null;
+    state.nightSlot = "";
+    state.nightWith = "";
+    state.aheadWith = "";
+    state.nightsReady = false;
     state.unlocked = false;
     state.paired = false;
+    try { localStorage.removeItem("bgq-goals-nights"); } catch (err) {}
     clearPaceCache();
     clearReplanCache();
     Promise.all([idbDel(KEY_ID), idbDel(SWAP_ID), idbDel(LOCAL_ID)]).catch(function () {}).then(function () {
@@ -1183,6 +1384,7 @@
     state.sheetOpen = false;
     state.undo = null;
     state.loggedGame = null;
+    state.nightsReady = false;
     clearPaceCache();
     clearReplanCache();
     clearSheet();
