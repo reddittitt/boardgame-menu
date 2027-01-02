@@ -276,7 +276,7 @@ export function replanSchedule(payload, playsDoc, options) {
     return {
       weeks: weeks,
       offPlanPlays: offPlan,
-      pace: headerProgress(unchanged, playsDoc, swaps, today),
+      pace: headerProgress(payload, playsDoc, swaps, today, payload),
       changed: false,
       changedSlots: 0,
       openLabel: OPEN_SLOT
@@ -431,7 +431,7 @@ export function replanSchedule(payload, playsDoc, options) {
   return {
     weeks: weeks,
     offPlanPlays: offPlan,
-    pace: headerProgress(live, playsDoc, swaps, today),
+    pace: headerProgress(payload, playsDoc, swaps, today, payload),
     changed: changedSlots > 0,
     changedSlots: changedSlots,
     openLabel: OPEN_SLOT
