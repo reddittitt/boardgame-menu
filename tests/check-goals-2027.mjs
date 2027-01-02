@@ -1279,26 +1279,49 @@ const afterNightChips = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterNightChips === 1, "switching night chips reuses the cached replan, got " + afterNightChips);
 await goalsPage.setViewportSize({ width: 320, height: 720 });
 await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+async function selectedChipBox(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  return page.evaluate(() => {
+    const row = document.querySelector("#goals-panel .goals-chip-row");
+    const selected = row && row.querySelector("button[aria-pressed=true]");
+    const shell = row && row.parentNode;
+    if (!row || !selected) return null;
+    const rowBox = row.getBoundingClientRect();
+    const selBox = selected.getBoundingClientRect();
+    const fade = 18;
+    const leftInset = shell.getAttribute("data-fade-left") === "true" ? fade : 0;
+    const rightInset = shell.getAttribute("data-fade-right") === "true" ? fade : 0;
+    return {
+      scrollLeft: row.scrollLeft,
+      overflow: row.scrollWidth > row.clientWidth + 1,
+      fullyVisible: selBox.left >= rowBox.left - 1 && selBox.right <= rowBox.right + 1,
+      clearOfFade: selBox.left >= rowBox.left + leftInset - 1 && selBox.right <= rowBox.right - rightInset + 1,
+      fadeLeft: shell.getAttribute("data-fade-left"),
+      fadeRight: shell.getAttribute("data-fade-right")
+    };
+  });
+}
 const narrowChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+const middleIndex = Math.max(1, Math.floor((await narrowChips.count()) / 2));
+await narrowChips.nth(middleIndex).click();
+const middleScroll = await selectedChipBox(goalsPage);
+assert(middleScroll && middleScroll.fullyVisible && middleScroll.clearOfFade, "selected middle chip is fully visible in its row");
 await narrowChips.last().click();
-const chipScroll = await goalsPage.evaluate(() => {
-  const row = document.querySelector("#goals-panel .goals-chip-row");
-  const selected = row && row.querySelector("button[aria-pressed=true]");
-  const shell = row && row.parentNode;
-  if (!row || !selected) return null;
-  const rowBox = row.getBoundingClientRect();
-  const selBox = selected.getBoundingClientRect();
-  return {
-    scrollLeft: row.scrollLeft,
-    overflow: row.scrollWidth > row.clientWidth + 1,
-    fullyVisible: selBox.left >= rowBox.left - 1 && selBox.right <= rowBox.right + 1,
-    fadeLeft: shell.getAttribute("data-fade-left"),
-    fadeRight: shell.getAttribute("data-fade-right")
-  };
-});
-assert(chipScroll && chipScroll.fullyVisible, "selected chip is fully visible in its row");
+const chipScroll = await selectedChipBox(goalsPage);
+assert(chipScroll && chipScroll.fullyVisible && chipScroll.clearOfFade, "selected last chip is fully visible in its row");
 assert(!chipScroll.overflow || chipScroll.scrollLeft > 0, "selecting a later chip scrolls the row, got " + (chipScroll && chipScroll.scrollLeft));
 assert(chipScroll.fadeLeft === "true" || chipScroll.scrollLeft <= 1, "left fade appears after the row scrolls");
+await goalsPage.setViewportSize({ width: 390, height: 844 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const mid390 = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+await mid390.nth(middleIndex).click();
+const middle390 = await selectedChipBox(goalsPage);
+assert(middle390 && middle390.fullyVisible && middle390.clearOfFade, "selected middle chip stays fully visible at 390px");
+await mid390.last().click();
+const last390 = await selectedChipBox(goalsPage);
+assert(last390 && last390.fullyVisible && last390.clearOfFade, "selected last chip stays fully visible at 390px");
+await goalsPage.setViewportSize({ width: 320, height: 720 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
 const startFade = await goalsPage.evaluate(() => {
   const row = document.querySelector("#goals-panel .goals-chip-row");
   row.scrollLeft = 0;
@@ -1357,6 +1380,15 @@ await goalsPage.getByRole("button", { name: "Undo" }).click();
 await goalsPage.getByRole("button", { name: "Undo" }).waitFor({ state: "hidden", timeout: 5000 });
 const afterUndo = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterUndo === 3, "undo reruns replan once, got " + afterUndo);
+await goalsPage.setViewportSize({ width: 320, height: 720 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const reloadChips = goalsPage.locator("#goals-panel .goals-chip-row").first().locator("button");
+await reloadChips.last().click();
+await goalsPage.reload({ waitUntil: "domcontentloaded" });
+await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
+await goalsPage.getByRole("tab", { name: "Nights", exact: true }).click();
+const reloadScroll = await selectedChipBox(goalsPage);
+assert(reloadScroll && reloadScroll.fullyVisible && reloadScroll.clearOfFade, "selected chip stays fully visible after reload");
 await goalsPage.goto(goalsOrigin + "/index.html#/goals?tab=%E0%A4%A", { waitUntil: "domcontentloaded" });
 await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 15000 });
 const badHashText = await goalsPage.locator("body").innerText();
