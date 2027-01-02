@@ -1529,7 +1529,12 @@ export function defaultNightSlotId(slots) {
   return best ? best.id : "";
 }
 
-function nightStatus(tile, today) {
+function nightStatus(tile, today, games) {
+  var rows = Array.isArray(games) ? games : [];
+  if (!rows.length) return tile && tile.skipped ? "none" : "free";
+  var playedCount = rows.filter(function (game) { return game && game.status === "played"; }).length;
+  if (playedCount === rows.length || (tile && tile.state === "done" && playedCount === rows.length)) return "played";
+  if (playedCount > 0) return "partial";
   if (tile && tile.state === "done") return "played";
   var date = isoDate(tile && tile.date);
   if (date && isoDate(today) && date < isoDate(today)) return "missed";
@@ -1615,7 +1620,7 @@ export function yearNightView(live, playsDoc, today, original, filter) {
         plannedMinutes: slotMinutes || gameMinutes,
         games: games,
         tenByTen: games.some(function (game) { return game.tenByTen; }),
-        status: nightStatus(tile, today),
+        status: nightStatus(tile, today, games),
         tile: tile
       });
     });

@@ -42,7 +42,8 @@
     nightSlot: "",
     nightWith: "",
     aheadWith: "",
-    nightsReady: false
+    nightsReady: false,
+    nightCountsOpen: false
   };
 
   function el(tag, attrs, text) {
@@ -182,10 +183,13 @@
       ".goals-night-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}",
       ".goals-night-game{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:14px;min-height:52px}",
       ".goals-night-game .goals-art{width:36px;height:36px;border-radius:10px}",
-      ".goals-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}",
+      ".goals-chip-scroll{position:relative;max-width:100%;min-width:0;margin:0 0 10px}",
+      ".goals-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0;max-width:100%;min-width:0}",
       ".goals-chip-row button{min-height:44px;min-width:44px;padding:8px 12px;border-radius:999px}",
       ".goals-chip-row button[aria-pressed=true]{background:var(--fg,#111);color:var(--bg,#fff);border-color:var(--fg,#111)}",
-      ".goals-game-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}",
+      ".goals-game-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}",
+      ".goals-game-counts button{min-height:44px}",
+      "@media (max-width:430px){.goals-page,.goals-card,#goals-panel{max-width:100%;overflow-x:hidden}.goals-chip-scroll{overflow:hidden}.goals-chip-scroll:before,.goals-chip-scroll:after{content:'';position:absolute;top:0;bottom:0;width:18px;pointer-events:none;z-index:1}.goals-chip-scroll:before{left:0;background:linear-gradient(to right,var(--card,#fff),transparent)}.goals-chip-scroll:after{right:0;background:linear-gradient(to left,var(--card,#fff),transparent)}.goals-chip-row{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.goals-chip-row::-webkit-scrollbar{display:none;height:0}.goals-chip-row button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}}",
       ".goals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
       ".goals-game{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;min-height:148px;text-align:left}",
       ".goals-game[data-played=true]{background:color-mix(in srgb,#1f8a4c 10%,var(--card,#fff))}",
@@ -359,7 +363,7 @@
     replanMemo.builds += 1;
     var replanned = schedule(payload, plays, { today: today, swaps: state.swaps });
     var live = Object.assign({}, payload, { plan: Object.assign({}, payload.plan, { weeks: replanned.weeks }) });
-    var model = { payload: payload, plays: plays, today: today, replanned: replanned, live: live };
+    var model = { payload: payload, plays: plays, today: today, replanned: replanned, live: live, nightViews: {} };
     replanMemo = {
       plan: payload,
       playsVersion: playsVersion,
@@ -758,6 +762,10 @@
     page.appendChild(details);
   }
 
+  function safeDecode(value) {
+    try { return decodeURIComponent(String(value || "")); } catch (err) { return null; }
+  }
+
   function goalsHashQuery() {
     var raw = window.location.hash || "";
     var q = raw.indexOf("?");
@@ -766,9 +774,39 @@
     raw.slice(q + 1).split("&").forEach(function (part) {
       var pair = part.split("=");
       if (!pair[0]) return;
-      out[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || "");
+      var key = safeDecode(pair[0]);
+      var value = safeDecode(pair.slice(1).join("=") || "");
+      if (key == null || value == null || !key) return;
+      out[key] = value;
     });
     return out;
+  }
+
+  function cachedNightView(model, filter) {
+    if (!model.nightViews) model.nightViews = {};
+    var key = JSON.stringify({
+      slotId: filter && filter.slotId ? filter.slotId : "",
+      companion: filter && filter.companion ? filter.companion : ""
+    });
+    if (!model.nightViews[key]) {
+      model.nightViews[key] = core.yearNightView(model.live, model.plays, model.today, model.payload, filter || {});
+    }
+    return model.nightViews[key];
+  }
+
+  function narrowGoals() {
+    try { return window.matchMedia && window.matchMedia("(max-width: 430px)").matches; } catch (err) { return true; }
+  }
+
+  function revealSelectedChips(root) {
+    var scope = root || document;
+    var rows = scope.querySelectorAll(".goals-chip-row");
+    for (var i = 0; i < rows.length; i++) {
+      var selected = rows[i].querySelector("button[aria-pressed=true]");
+      if (selected && selected.scrollIntoView) {
+        selected.scrollIntoView({ inline: "nearest", block: "nearest" });
+      }
+    }
   }
 
   function readNightsPref() {
@@ -804,7 +842,7 @@
     state.nightSlot = hash.slot || pref.nightSlot || "";
     state.nightWith = hash.with && (hash.tab === "nights" || (!hash.tab && tab === "nights")) ? hash.with : (pref.nightWith || "");
     state.aheadWith = hash.with && (hash.tab === "ahead" || tab === "ahead") ? hash.with : (pref.aheadWith || "");
-    var view = core.yearNightView(model.live, model.plays, model.today, model.payload, {});
+    var view = cachedNightView(model, {});
     var slotIds = {};
     view.slots.forEach(function (slot) { slotIds[slot.id] = true; });
     var groupNames = {};
@@ -817,11 +855,22 @@
 
   function nightStatusLabel(status) {
     if (status === "played") return "Played";
+    if (status === "partial") return "Partly played";
     if (status === "missed") return "Missed";
+    if (status === "free") return "Free";
+    if (status === "none") return "No games";
     return "Upcoming";
   }
 
+  function nightChipState(status) {
+    if (status === "played") return "done";
+    if (status === "missed") return "free";
+    if (status === "free" || status === "none") return "free";
+    return "planned";
+  }
+
   function paintChipRow(label, items, selected, onPick) {
+    var shell = el("div", { className: "goals-chip-scroll" });
     var wrap = el("div", { className: "goals-chip-row", role: "group", "aria-label": label });
     items.forEach(function (item) {
       var btn = el("button", {
@@ -831,7 +880,8 @@
       btn.addEventListener("click", function () { onPick(item.id); });
       wrap.appendChild(btn);
     });
-    return wrap;
+    shell.appendChild(wrap);
+    return shell;
   }
 
   function paintTabs(page, appEl) {
@@ -962,7 +1012,7 @@
 
   function paintNights(panel, model, appEl) {
     panel.appendChild(el("h2", null, "Nights"));
-    var preview = core.yearNightView(model.live, model.plays, model.today, model.payload, {});
+    var preview = cachedNightView(model, {});
     if (!preview.slots.length) {
       panel.appendChild(el("p", { className: "goals-muted" }, "No scheduled nights on this plan."));
       return;
@@ -987,7 +1037,7 @@
         paintUnlocked(appEl);
       }));
     }
-    var view = core.yearNightView(model.live, model.plays, model.today, model.payload, state.nightWith
+    var view = cachedNightView(model, state.nightWith
       ? { companion: state.nightWith }
       : { slotId: state.nightSlot });
     var summary = view.summary;
@@ -997,9 +1047,19 @@
       " · " + summary.playsDone + " done so far"));
     if (summary.games.length) {
       var counts = el("div", { className: "goals-game-counts" });
-      summary.games.forEach(function (game) {
+      var collapseCounts = narrowGoals() && summary.games.length > 3 && !state.nightCountsOpen;
+      var shownGames = collapseCounts ? summary.games.slice(0, 3) : summary.games;
+      shownGames.forEach(function (game) {
         counts.appendChild(el("span", { className: "goals-badge" }, game.name + " x" + game.count));
       });
+      if (narrowGoals() && summary.games.length > 3) {
+        var toggle = el("button", { type: "button" }, state.nightCountsOpen ? "Show less" : "Show all");
+        toggle.addEventListener("click", function () {
+          state.nightCountsOpen = !state.nightCountsOpen;
+          paintUnlocked(appEl);
+        });
+        counts.appendChild(toggle);
+      }
       panel.appendChild(counts);
     }
     if (!view.nights.length) {
@@ -1014,7 +1074,7 @@
       head.appendChild(el("strong", null, title));
       head.appendChild(el("span", {
         className: "goals-chip",
-        "data-state": night.status === "played" ? "done" : (night.status === "missed" ? "free" : "planned")
+        "data-state": nightChipState(night.status)
       }, nightStatusLabel(night.status)));
       row.appendChild(head);
       if (night.minutes) row.appendChild(el("p", { className: "goals-muted" }, night.minutes + " min"));
@@ -1247,6 +1307,7 @@
     else if (state.tab === "shelf") paintShelf(panel, model, appEl);
     else paintWeek(panel, model, appEl);
     page.appendChild(panel);
+    revealSelectedChips(page);
 
     var forget = el("div", { className: "goals-actions" });
     var forgetBtn = el("button", { type: "button" }, "Forget this device");
@@ -1328,7 +1389,7 @@
       bumpPlaysVersion();
       if (!isGoals()) return;
       document.title = "2027 Goals · Board Game Quick";
-      paintUnlocked(appEl);
+      try { paintUnlocked(appEl); } catch (err) { paintUnpaired(appEl, ""); }
     });
   }
 

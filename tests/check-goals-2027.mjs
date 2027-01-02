@@ -674,6 +674,46 @@ const liveNightPayload = Object.assign({}, payload, { plan: Object.assign({}, pa
 const liveNights = yearNightView(liveNightPayload, fixturePlays, "2027-01-08", payload, { slotId: busiest.id });
 assert(liveNights.nights.length === oneSlotNights.nights.length, "nights view reads the live replan without dropping fixture nights");
 assert(!/Awana|Moras/.test(goalsJs + read("goals-core.mjs")), "site code has no hard-coded night labels");
+const pastNights = yearNightView(payload, { plays: [] }, "2027-01-20", payload, {});
+const emptyPast = pastNights.nights.find(function (night) { return night.date < "2027-01-20" && !(night.games || []).length; });
+assert(emptyPast, "fixture plan has a past night with no games");
+assert(emptyPast.status === "free" || emptyPast.status === "none", "past empty nights stay neutral, got " + emptyPast.status);
+assert(emptyPast.status !== "missed", "past empty nights are not marked missed");
+const partialPayload = JSON.parse(JSON.stringify(payload));
+const partialNight = pastNights.nights.find(function (night) { return night.date < "2027-01-20" && (night.games || []).length === 1; });
+assert(partialNight, "fixture plan has a past night with one game");
+partialPayload.plan.weeks.forEach(function (week) {
+  (week.slots || []).forEach(function (slot) {
+    if (slot.date !== partialNight.date || slot.slot !== partialNight.slotId) return;
+    slot.games = (slot.games || []).concat([{
+      bggId: 900001,
+      name: "Fixture Alpha Market",
+      purpose: "first play",
+      minutes: 30,
+      sizeLengthClass: "light-short",
+      players: "1-4"
+    }]);
+  });
+});
+const partialPlays = {
+  plays: [{
+    id: "partial-night",
+    date: partialNight.date,
+    quantity: 1,
+    bggId: partialNight.games[0].bggId,
+    name: partialNight.games[0].name,
+    codyPlayed: true
+  }]
+};
+const partialView = yearNightView(partialPayload, partialPlays, "2027-01-20", partialPayload, { slotId: partialNight.slotId });
+const partialRow = partialView.nights.find(function (night) { return night.date === partialNight.date; });
+assert(partialRow && partialRow.games.length >= 2, "partial night lists both planned games");
+assert(partialRow.status === "partial", "a partly played past night is partly played, got " + (partialRow && partialRow.status));
+assert(goalsJs.includes("goals-chip-scroll") && goalsJs.includes("goals-chip-row"), "chip rows use the scroll shell markup");
+assert(goalsJs.includes("scroll-snap-type") && goalsJs.includes("overflow-x:auto"), "narrow chip rows scroll sideways");
+assert(goalsJs.includes("safeDecode") && goalsJs.includes("decodeURIComponent"), "hash params decode safely");
+assert(goalsJs.includes("Show all") && goalsJs.includes("nightCountsOpen"), "game counts can collapse on a phone");
+assert(goalsJs.includes("cachedNightView") && goalsJs.includes("nightViews"), "nights year view is cached on the live model");
 
 const earlyTripPlays = { plays: [{ id: "trip-early", date: "2027-01-08", quantity: 1, bggId: 900018, name: "Fixture Ten Eight", codyPlayed: true }] };
 const earlyTrip = replanSchedule(payload, earlyTripPlays, { today: "2027-01-12" });
@@ -873,7 +913,7 @@ assert(codyIsPlayer([{ username: "", name: "Cody" }]) === true, "cody name match
 assert(codyIsPlayer([{ username: "other", name: "Riley" }]) === false, "other player ignored");
 
 const sw = read("sw.js");
-assert(sw.includes('var VERSION = "2026.11.21.237";'), "service worker version");
+assert(sw.includes('var VERSION = "2026.11.21.238";'), "service worker version");
 assert(sw.includes('"./goals.js"') && sw.includes('"./goals-core.mjs"') && sw.includes('"./goals-crypto.mjs"') && sw.includes('"./goals-replan.mjs"'), "shell files");
 assert(read("goals.js").includes("Played off-plan") && read("goals.js").includes("replanSchedule"), "page shows off-plan chip and replans");
 assert(read("goals.js").includes("Plays updated ") && read("goals.js").includes("plays.updated"), "page shows plays updated time");
@@ -1219,6 +1259,21 @@ await goalsPage.getByRole("button", { name: "Undo" }).click();
 await goalsPage.getByRole("button", { name: "Undo" }).waitFor({ state: "hidden", timeout: 5000 });
 const afterUndo = await goalsPage.evaluate(() => window.__replanCalls);
 assert(afterUndo === 3, "undo reruns replan once, got " + afterUndo);
+await goalsPage.goto(goalsOrigin + "/index.html#/goals?tab=%E0%A4%A", { waitUntil: "domcontentloaded" });
+await goalsPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 15000 });
+const badHashText = await goalsPage.locator("body").innerText();
+assert(!badHashText.includes("That passphrase did not open the plan."), "malformed hash does not look like a wrong passphrase");
+assert(badHashText.includes("2027 Goals"), "malformed hash still unlocks the goals page");
+const pairContext = await goalsBrowser.newContext();
+const pairPage = await pairContext.newPage();
+await pairPage.goto(goalsOrigin + "/index.html#/goals?tab=%E0%A4%A", { waitUntil: "domcontentloaded" });
+await pairPage.locator("#goals-passphrase").waitFor({ state: "visible", timeout: 15000 });
+await pairPage.locator("#goals-passphrase").fill(TEST_PASSPHRASE);
+await pairPage.getByRole("button", { name: "Open on this device" }).click();
+await pairPage.getByRole("heading", { name: "2027 Goals" }).waitFor({ state: "visible", timeout: 30000 });
+const pairHashText = await pairPage.locator("body").innerText();
+assert(!pairHashText.includes("That passphrase did not open the plan."), "pairing with a malformed hash still opens the plan");
+await pairContext.close();
 await goalsBrowser.close();
 goalsServer.close();
 
